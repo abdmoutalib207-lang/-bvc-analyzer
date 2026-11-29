@@ -1472,3 +1472,12 @@ nouvelle d'un émetteur peut donc suspendre la publication des COURS. Question
 ouverte, soumise à Abd Moutalib : restreindre la garde aux contrôles qui portent
 sur les fichiers de cotation, et laisser les autres échouer dans `tests.yml`.
 
+
+**Tranché le 29/11/2026 (accord d'Abd Moutalib).** Les tests qui relisent un
+registre extérieur du jour (dépôts AMMC, flux d'actualités réels) portent le
+marqueur `registre_exterieur` : la garde de publication les lance à part, en
+avertissement. Tout autre test reste bloquant. La liste est figée et vérifiée
+par `tests/test_garde_publication.py` (aucun test exclu ne lit un fichier de
+cotation). ⚠️ Cela n'aurait évité que le TROISIÈME blocage du 27/11 : les deux
+premiers (rupture CMT, arrondi ADH) portaient sur les données publiées et
+doivent continuer de bloquer — leur parade est d'écrire des tests sans échéance.
