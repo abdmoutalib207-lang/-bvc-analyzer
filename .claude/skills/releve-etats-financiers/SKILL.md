@@ -94,6 +94,18 @@ valeur, PUIS seulement comparer.
 | Caractère de contrôle dans un libellé extrait (« P\x07 art du groupe » dans BMCI) | écrire les regex avec `.{0,2}` entre les lettres et nettoyer la citation ; un libellé « absent » peut n'être qu'un libellé abîmé |
 | Texte et montant qui se contredisent dans un projet de résolution (BMCI 2021 : « 43 dirhams par action » pour 132 792 860 DH = 10 DH) | rendre la page, constater la contradiction, ne pas retenir le dividende (non relevé, motif écrit) |
 | Société qui ne publie du consolidé qu'à partir d'un exercice (Auto Nejma : 2023) | chaque période porte son périmètre (`social` / `consolide`) ; en social, pas de part du groupe ni de flux (« sans objet ») ; le chiffre d'affaires social peut devoir se sommer (ventes de marchandises + ventes de biens et services produits) |
+| Format comptable « - 123,45 F- » (Jet Contractors S1 2024, S1 2025, CPC 2023) : le tiret initial n'est pas un signe | ne pas lire de signe sur ces montants ; un flux dont le signe ne se vérifie ni par l'arithmétique (variation = I + II + III) ni par un comparatif propre reste vide motivé |
+| Trois colonnes dont une « PROFORMA » (JET RFA 2024 : 2024, 2023, 2023 proforma) ou « S1 N, S1 N-1, exercice N-1 » | lire l'en-tête de CHAQUE état ; jamais la proforma ; une colonne « 31/12 » d'un tableau de flux semestriel peut porter un autre exercice |
+| En-tête de colonne qui contredit ses valeurs (Eqdom S1 2026 : flux « 30/06/2025 » = exercice 2025 ; Auto Hall S1 2026 : CPC « 31 décembre 2025 » = S1 2025) | recouper la colonne à une ligne connue (le résultat net) avant de la lire ; une valeur de flux égale à celle de l'exercice est suspecte |
+| Établissement de crédit (Eqdom) : « XI. Résultat net du groupe » est le résultat de l'ENSEMBLE ; pas de « résultat d'exploitation » | RNPG = « 33. Part du groupe » ; archétype `bank`, PNB / RBE, `resultat_exploitation` vide motivé |
+| Même grandeur à deux valeurs dans une pièce (Eqdom 2023 : PNB 553 344 au CPC, 553 296 à l'état des soldes de gestion) | le chiffre du CPC ; l'écart se dit dans la cellule (ligne « produits sur titres de propriété ») |
+| Comparatifs qui divergent pour une période sans dépôt d'origine (Eqdom 2019 : flux 141 096 contre 132 916) | ne pas choisir : cellule vide « non retenu », les deux valeurs et leurs pages dans la raison |
+| Flux retraités dans le document suivant (Auto Hall 2024 : 1 319 513 devient 805 812 en comparatif) | garder le dépôt d'origine, dire le retraitement dans `note` |
+| Libellé qui contient l'année (« Intérêt hors groupe hors résultat 2024 ») : le premier jeton de la ligne est l'année | inclure l'année dans le motif de libellé |
+| Tableau des flux qui ne boucle pas (Jet 2017 : CAF + BFR ≠ flux imprimé) | relever la valeur imprimée, consigner la réserve, ne pas la « corriger » |
+| Dette nette d'un groupe dont une note ne ventile pas les passifs (Auto Hall) : formule du bilan = « Endettement » publié | calculer sur les composantes ET porter l'indicateur publié en `dette_nette_publiee` ; ne pas écrire « non isolé » sans avoir ouvert la note |
+| Texte extrait où « Passifs non courants » inclut les capitaux propres (Auto Hall) | additionner les sous-totaux avant de s'y fier |
+| Pages image : l'ordre des états ne se devine pas | planche-contact (`pypdfium2`, 12 à 16 pages par image) pour situer bilan, CPC, flux, puis rendu à 3× et lecture ; les pages de rapports de commissaires aux comptes ne sont pas les états |
 
 ## 3. Contre-vérification (verificateur-finance)
 
