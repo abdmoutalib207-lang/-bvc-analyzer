@@ -311,6 +311,7 @@ def test_main_json_avec_bourse(tmp_path, capsys):
 
 # ── les dépôts RÉELS : classement des 179 titres de depots_ammc.json ────
 
+@pytest.mark.registre_exterieur
 def test_classement_des_depots_reels(capsys):
     from pipeline.depots_ammc import charger
     entrees = charger()
@@ -336,6 +337,7 @@ def test_classement_des_depots_reels(capsys):
             assert "résultats financiers du 1er semestre" not in e["titre"].lower(), e
 
 
+@pytest.mark.registre_exterieur
 def test_file_reelle_coherente():
     from pipeline.depots_ammc import charger
     jeu = json.loads(fa.JEU.read_text(encoding="utf-8"))

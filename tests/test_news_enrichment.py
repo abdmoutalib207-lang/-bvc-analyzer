@@ -4,6 +4,8 @@ Le but est de rendre le tri éditorial reproductible sans dépendre d'un service
 externe. Les tests portent sur les faits produits (type, importance, horizon),
 pas sur une opinion de marché.
 """
+import pytest
+
 from pipeline.enrich_news import enrich_article, enrich_payload
 from pipeline import enrich_news as en
 
@@ -152,6 +154,7 @@ def test_aucune_liste_de_noms_de_sources_ne_subsiste():
     assert not hasattr(en, "_source_tier")
 
 
+@pytest.mark.registre_exterieur
 def test_sur_le_flux_reel_le_regulateur_ne_tombe_jamais_au_rang_le_plus_bas():
     """L'épreuve sur les données publiées, pas sur un bac de test."""
     import json
