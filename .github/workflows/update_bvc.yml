@@ -319,6 +319,19 @@ jobs:
       # Le coût est assumé : un test rouge suspend le bulletin du matin. C'est
       # le sens même d'un contrôle bloquant, et l'échec du job envoie un
       # courriel au propriétaire.
+      #
+      # ⚠️ 29/11/2026 — UNE SEULE EXCLUSION, PAR MARQUEUR (accord d'Abd
+      # Moutalib). Le 27/11, un dépôt AMMC publié le jour même (Cartier Saada,
+      # « trimestre de l'exercice à cheval ») a suspendu deux passages : le
+      # test qui le classait relit `depots_ammc.json`, alimenté par le monde
+      # extérieur, sans rapport avec les cours. Les tests marqués
+      # `registre_exterieur` (pytest.ini) — dépôts AMMC et flux d'actualités
+      # réels — ne bloquent plus la publication : ils tournent juste après,
+      # en avertissement, et restent bloquants dans tests.yml.
+      # Ce n'est PAS une sélection de tests autorisés : tout test non marqué
+      # bloque, y compris ceux qu'on ajoutera demain. Marquer un test exige
+      # qu'il ne lise aucun fichier de cotation (data.json, chandelles,
+      # historique, figures) — test_garde_publication.py le vérifie.
       - name: Contrôles bloquants sur le fichier généré
         if: steps.gate.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         run: |
@@ -341,8 +354,10 @@ jobs:
           # installé ici aussi, et test_terminal_compile vérifie désormais que
           # CHAQUE workflow qui lance la suite l'installe.
           npm install --no-save --no-package-lock @babel/standalone@7.29.9
-          echo "Suite complète sur le data.json généré, AVANT publication."
-          python -m pytest --tb=short -q
+          echo "Suite complète sur le data.json généré, AVANT publication (registres extérieurs à part)."
+          python -m pytest --tb=short -q -m "not registre_exterieur"
+          python -m pytest --tb=short -q -m registre_exterieur \
+            || echo "::warning::Registre extérieur (dépôts AMMC, actualités) : un test échoue — publication des cours maintenue, à corriger."
 
       # ── 4. Commit et push ─────────────────────────────────
       # N'est atteint que si les contrôles bloquants ci-dessus ont réussi :

@@ -161,6 +161,7 @@ def test_les_deux_bornes_sont_posees_aux_deux_endroits():
 
 # ── L'épreuve sur le flux publié ───────────────────────────────────────────
 
+@pytest.mark.registre_exterieur
 def test_les_depots_du_regulateur_sont_rattaches_a_leur_emetteur():
     """Le canal AMMC est le seul nativement lié à une société. S'il cessait de
     rattacher, l'onglet retomberait à l'arrêt sans que rien d'autre bouge.
