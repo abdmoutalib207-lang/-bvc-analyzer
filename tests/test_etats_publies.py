@@ -57,8 +57,9 @@ def _ligne(texte):
 
 def test_les_titres_des_lots_sont_la():
     assert TITRES == ["ADH", "ADI", "AKD", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT",
-                      "CSR", "DHO", "GAZ", "HPS", "IAM", "LBV", "LES", "LHM", "MNG", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS", "RIS",
-                      "SAF", "SGTM", "SMI", "SNA", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF"]
+                      "CSR", "DHO", "EQD", "GAZ", "HAL", "HPS", "IAM", "JET", "LBV", "LES", "LHM", "MNG", "MSA", "MUT", "NEJ", "OUL",
+                      "PPM", "RDS", "RIS", "SAF", "SBS", "SGTM", "SMI", "SNA", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE",
+                      "WAF"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():

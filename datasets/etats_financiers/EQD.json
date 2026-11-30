@@ -1,0 +1,4431 @@
+{
+ "schema": "etats_financiers/1",
+ "ticker": "EQD",
+ "nom": "Crédit Eqdom",
+ "emetteur_ammc_id": 2773,
+ "unite": "MDH",
+ "perimetre_principal": "consolide",
+ "archetype": "bank",
+ "periodes": {
+  "FY2016": {
+   "type": "annuel",
+   "cloture": "2016-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 608.835,
+     "unite_source": "KMAD",
+     "valeur_source": "608 835",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 1,
+     "citation": "III.PRODUIT NET BANCAIRE 608 835 592 617 (+/-) AUTO",
+     "entete_colonnes": "I.PRODUITS D'EXPLOITATION BANCAIRE 1 811 825 1 783 986 (+) RESULTAT NET DE L'EXERCICE 136 462 151 632",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 342.181,
+     "unite_source": "KMAD",
+     "valeur_source": "342 181",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 1,
+     "citation": "RESULTAT BRUT D'EXPLOITATION",
+     "entete_colonnes": "HORS BILAN 31/12/16 31/12/15 31/12/2016 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 136.462,
+     "unite_source": "KMAD",
+     "valeur_source": "136 462",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 1,
+     "citation": "XI. RESULTAT NET DU GROUPE 136 462 151 632 EMPRUNTS FINA",
+     "entete_colonnes": "Services des Maroc de crédit à 31-déc-16 31-déc-15",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 136.5
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 135.64,
+     "unite_source": "KMAD",
+     "valeur_source": "135 640",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 1,
+     "citation": "33. Part du groupe 135 640 150 725 INTER",
+     "entete_colonnes": "Services des Maroc de crédit à 31-déc-16 31-déc-15",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 135.6
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.822,
+     "unite_source": "KMAD",
+     "valeur_source": "822",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 1,
+     "citation": "34. Part des intérêts minoritaires 822 907",
+     "entete_colonnes": "Services des Maroc de crédit à 31-déc-16 31-déc-15",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.8
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 158.012,
+     "unite_source": "KMAD",
+     "valeur_source": "158 012",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 2,
+     "citation": "D'EXPLOITATION (I+II)",
+     "entete_colonnes": "31/12/2016 31/12/2015 détenus exercice",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 158.0
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -5.939,
+     "unite_source": "KMAD",
+     "valeur_source": "-5 939",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 2,
+     "citation": "D'INVESTISSEMENT",
+     "entete_colonnes": "D'INVESTISSEMENT -5 939 -4 808 CONSOLIDES AU 31/12/16",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -5.9
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1514.828,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "EQDOM_conso_2016.pdf",
+       "page": 1,
+       "citation": "11.Primes liées au capital",
+       "entete_colonnes": "ACTIF 31/12/16 31/12/15 PASSIF 31/12/16 31/12/15",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "EQDOM_conso_2016.pdf",
+       "page": 1,
+       "citation": "12.Capital",
+       "entete_colonnes": "ACTIF 31/12/16 31/12/15 PASSIF 31/12/16 31/12/15",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1128.838,
+       "unite_source": "KMAD",
+       "valeur_source": "1 128 838",
+       "document": "EQDOM_conso_2016.pdf",
+       "page": 1,
+       "citation": ". Part du groupe",
+       "entete_colonnes": "ACTIF 31/12/16 31/12/15 PASSIF 31/12/16 31/12/15",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 135.64,
+       "unite_source": "KMAD",
+       "valeur_source": "135 640",
+       "document": "EQDOM_conso_2016.pdf",
+       "page": 1,
+       "citation": ". Part du groupe",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 136 462 151 632",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1514.8
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5476.6
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "non lu dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "FY2017": {
+   "type": "annuel",
+   "cloture": "2017-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 558.198,
+     "unite_source": "KMAD",
+     "valeur_source": "558 198",
+     "document": "Eqdom_conso_2017_0.pdf",
+     "page": 1,
+     "citation": "III.PRODUIT NET BANCAIRE 558 198 6",
+     "entete_colonnes": "31/12/17 31/12/16 HORS BILAN 31/12/17 31/12/16",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 326.147,
+     "unite_source": "KMAD",
+     "valeur_source": "326 147",
+     "document": "Eqdom_conso_2017_0.pdf",
+     "page": 1,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 326 147 342 1",
+     "entete_colonnes": "31/12/2017 31/12/2016 (+) Créances sur les établissements de crédit et assimilés 7 656 -20 526",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 135.021,
+     "unite_source": "KMAD",
+     "valeur_source": "135 021",
+     "document": "Eqdom_conso_2017_0.pdf",
+     "page": 1,
+     "citation": "XI. RESULTAT NET DU GROUPE 135 021 136",
+     "entete_colonnes": "31/12/2017 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 135.0
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 134.26,
+     "unite_source": "KMAD",
+     "valeur_source": "134 260",
+     "document": "Eqdom_conso_2017_0.pdf",
+     "page": 1,
+     "citation": "33. Part du groupe 134 260",
+     "entete_colonnes": "31/12/2017 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 134.3
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.761,
+     "unite_source": "KMAD",
+     "valeur_source": "761",
+     "document": "Eqdom_conso_2017_0.pdf",
+     "page": 1,
+     "citation": "34. Part des intérêts minoritaires 761 822",
+     "entete_colonnes": "31/12/2017 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.8
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 151.384,
+     "unite_source": "KMAD",
+     "valeur_source": "151 384",
+     "document": "Eqdom_conso_2017_0.pdf",
+     "page": 1,
+     "citation": "D'EXPLOITATION (I+II) 151 384 158 012",
+     "entete_colonnes": "31/12/2017 31/12/2016 (+) Créances sur les établissements de crédit et assimilés 7 656 -20 526",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 151.4
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -4.625,
+     "unite_source": "KMAD",
+     "valeur_source": "-4 625",
+     "document": "Eqdom_conso_2017_0.pdf",
+     "page": 1,
+     "citation": "D'INVESTISSEMENT -4 625 -5 939",
+     "entete_colonnes": "31/12/2017 31/12/2016 (+) Créances sur les établissements de crédit et assimilés 7 656 -20 526",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -4.6
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1507.117,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_conso_2017_0.pdf",
+       "page": 1,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "ACTIF 31/12/17 31/12/16 PASSIF 31/12/17 31/12/16",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_conso_2017_0.pdf",
+       "page": 1,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "ACTIF 31/12/17 31/12/16 PASSIF 31/12/17 31/12/16",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1122.507,
+       "unite_source": "KMAD",
+       "valeur_source": "1 122 507",
+       "document": "Eqdom_conso_2017_0.pdf",
+       "page": 1,
+       "citation": ". Part du groupe 1 122 507 1 128 838",
+       "entete_colonnes": "ACTIF 31/12/17 31/12/16 PASSIF 31/12/17 31/12/16",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 134.26,
+       "unite_source": "KMAD",
+       "valeur_source": "134 260",
+       "document": "Eqdom_conso_2017_0.pdf",
+       "page": 1,
+       "citation": ". Part du groupe 134 260 135 640",
+       "entete_colonnes": "13.Immobilisations corporelles 67 695 74 556 15.Résultat net de l'exercice (+/-) 135 021 136 462",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1507.1
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1 670 250",
+     "document": "Eqdom_2017_0.pdf",
+     "page": 7,
+     "citation": "TOTAUX 1 670 250 1 670 250 100",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5156.4
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "FY2018": {
+   "type": "annuel",
+   "cloture": "2018-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 529.655,
+     "unite_source": "KMAD",
+     "valeur_source": "529 655",
+     "document": "Eqdom_conso_2018.pdf",
+     "page": 1,
+     "citation": "PRODUIT NET BANCAIRE 529 655 558 198",
+     "entete_colonnes": "94 127 138 310 31/12/2018 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 290.304,
+     "unite_source": "KMAD",
+     "valeur_source": "290 304",
+     "document": "Eqdom_conso_2018.pdf",
+     "page": 1,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 290 304 326 147",
+     "entete_colonnes": "En milliers de DH RESULTAT BRUT D'EXPLOITATION",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 130.789,
+     "unite_source": "KMAD",
+     "valeur_source": "130 789",
+     "document": "Eqdom_conso_2018.pdf",
+     "page": 1,
+     "citation": "XI. RESULTAT NET DU GROUPE 130 789 135 021",
+     "entete_colonnes": "14. Charges d'exploitation non bancaire 0 0 (+) RESULTAT NET DE L'EXERCICE 130 789 135 021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 130.8
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 130.059,
+     "unite_source": "KMAD",
+     "valeur_source": "130 059",
+     "document": "Eqdom_conso_2018.pdf",
+     "page": 1,
+     "citation": ". Part du groupe 130 059 134 260",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 130 790 135 021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 130.1
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.731,
+     "unite_source": "KMAD",
+     "valeur_source": "731",
+     "document": "Eqdom_conso_2018.pdf",
+     "page": 1,
+     "citation": ". Part des intérêts minoritaires 731 761",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 130 790 135 021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.7
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 141.095,
+     "unite_source": "KMAD",
+     "valeur_source": "141 095",
+     "document": "Eqdom_conso_2018.pdf",
+     "page": 2,
+     "citation": "D'EXPLOITATION (I+II)",
+     "entete_colonnes": "débiteur à la fin de l’exercice.",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 141.1
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -6.2,
+     "unite_source": "KMAD",
+     "valeur_source": "-6 200",
+     "document": "Eqdom_conso_2018.pdf",
+     "page": 2,
+     "citation": "D'INVESTISSEMENT",
+     "entete_colonnes": "débiteur à la fin de l’exercice.",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -6.2
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1501.885,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_conso_2018.pdf",
+       "page": 1,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "ACTIF 31/12/18 31/12/17 PASSIF 31/12/18 31/12/17",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_conso_2018.pdf",
+       "page": 1,
+       "citation": "12.Capital 167 025 167",
+       "entete_colonnes": "ACTIF 31/12/18 31/12/17 PASSIF 31/12/18 31/12/17",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1121.476,
+       "unite_source": "KMAD",
+       "valeur_source": "1 121 476",
+       "document": "Eqdom_conso_2018.pdf",
+       "page": 1,
+       "citation": ". Part du groupe 1 121 476 1 122 507",
+       "entete_colonnes": "ACTIF 31/12/18 31/12/17 PASSIF 31/12/18 31/12/17",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 130.059,
+       "unite_source": "KMAD",
+       "valeur_source": "130 059",
+       "document": "Eqdom_conso_2018.pdf",
+       "page": 1,
+       "citation": ". Part du groupe 130 059 134 260",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 130 790 135 021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1501.9
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1 670 250",
+     "document": "Eqdom_2018_0.pdf",
+     "page": 5,
+     "citation": "TOTAUX 1 670 250 1 670 250 100",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5333.5
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "FY2019": {
+   "type": "annuel",
+   "cloture": "2019-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 555.493,
+     "unite_source": "KMAD",
+     "valeur_source": "555 493",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 70,
+     "citation": "III.PRODUIT NET BANCAIRE 506 389 555 493",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 311.952,
+     "unite_source": "KMAD",
+     "valeur_source": "311 952",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 71,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 272 921 311 952",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 136.665,
+     "unite_source": "KMAD",
+     "valeur_source": "136 665",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 70,
+     "citation": "XI. RESULTAT NET DU GROUPE 35 362 136 665",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 136.7
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 135.907,
+     "unite_source": "KMAD",
+     "valeur_source": "135 907",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 68,
+     "citation": ". Part du groupe 34 598 135 907",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 35 362 136 665",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 135.9
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.758,
+     "unite_source": "KMAD",
+     "valeur_source": "758",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 68,
+     "citation": ". Part des intérêts minoritaires 764 758",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 35 362 136 665",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.8
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 132.916,
+     "unite_source": "KMAD",
+     "valeur_source": "132 916",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 56,
+     "citation": "D'EXPLOITATION (I+II) 5 933 132 916",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 141.1,
+      "arbitrage": "le tiers reprend 141,1, total de 2018 imprimé dans la colonne 31/12/2019 du RFA 2020 p.73 (identique au consolidé 2018 p.2) ; le RFS 2020 p.56 et le RFA 2021 p.84 donnent 132,916, qui boucle avec la variation de trésorerie"
+     },
+     "note": "132 916 : colonne 31/12/2019 du RFS 2020 p.56, identique à la colonne mal étiquetée « 31/12/2020 » du RFA 2021 p.84. La colonne 31/12/2019 du RFA 2020 p.73 porte les détails de 2019 mais les totaux de 2018 (141 096 et −6 200, identiques au consolidé 2018 p.2). La version retenue boucle : 132 916 − 14 548 − 130 281 = −11 913, et la trésorerie passe de 12 455 à 542. La page AMMC du RFA 2019 (eqdom-rfa-2019-0) n'a aucune pièce jointe : aucun dépôt d'origine pour 2019."
+    },
+    "flux_investissement": {
+     "valeur_mdh": -14.548,
+     "unite_source": "KMAD",
+     "valeur_source": "-14 548",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 56,
+     "citation": "D'INVESTISSEMENT -5 380 -14 548",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     },
+     "note": "−14 548 (même colonne) ; total d'exploitation 132 916 : colonne 31/12/2019 du RFS 2020 p.56, identique à la colonne mal étiquetée « 31/12/2020 » du RFA 2021 p.84. La colonne 31/12/2019 du RFA 2020 p.73 porte les détails de 2019 mais les totaux de 2018 (141 096 et −6 200, identiques au consolidé 2018 p.2). La version retenue boucle : 132 916 − 14 548 − 130 281 = −11 913, et la trésorerie passe de 12 455 à 542. La page AMMC du RFA 2019 (eqdom-rfa-2019-0) n'a aucune pièce jointe : aucun dépôt d'origine pour 2019."
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1507.512,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1121.255,
+       "unite_source": "KMAD",
+       "valeur_source": "1 121 255",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": ". Part du groupe 1 257 163 1 121 255",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 135.907,
+       "unite_source": "KMAD",
+       "valeur_source": "135 907",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": ". Part du groupe 34 598 135 907",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 35 362 136 665",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1507.5
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1 670 250",
+     "document": "Eqdom_2019_1.pdf",
+     "page": 7,
+     "citation": "TOTAUX 1 670 250 1 670 250 100",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 80.0,
+     "unite_source": "DH par action",
+     "valeur_source": "80",
+     "document": "Eqdom_2019_1.pdf",
+     "page": 1,
+     "citation": "Dividendes par action 80 DHS soit",
+     "entete_colonnes": "Affectation du résultat de l'exercice (société mère)",
+     "perimetre": "sans_objet (dividende de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "proposition d'affectation du résultat de la société mère",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5736.8
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2020": {
+   "type": "annuel",
+   "cloture": "2020-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 506.389,
+     "unite_source": "KMAD",
+     "valeur_source": "506 389",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 70,
+     "citation": "III.PRODUIT NET BANCAIRE 506 389 555 493",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 272.921,
+     "unite_source": "KMAD",
+     "valeur_source": "272 921",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 71,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 272 921 311 952",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 35.362,
+     "unite_source": "KMAD",
+     "valeur_source": "35 362",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 70,
+     "citation": "XI. RESULTAT NET DU GROUPE 35 362 136 665",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 35.4
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 34.598,
+     "unite_source": "KMAD",
+     "valeur_source": "34 598",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 68,
+     "citation": ". Part du groupe 34 598 135 907",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 35 362 136 665",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 34.6
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.764,
+     "unite_source": "KMAD",
+     "valeur_source": "764",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 68,
+     "citation": ". Part des intérêts minoritaires 764 758",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 35 362 136 665",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.8
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 17.703,
+     "unite_source": "KMAD",
+     "valeur_source": "17 703",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 73,
+     "citation": "D'EXPLOITATION (I+II) 17 703 141 096",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 17.7
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -17.658,
+     "unite_source": "KMAD",
+     "valeur_source": "-17 658",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 73,
+     "citation": "D'INVESTISSEMENT -17 658 -6 200",
+     "entete_colonnes": "31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1542.111,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1257.163,
+       "unite_source": "KMAD",
+       "valeur_source": "1 257 163",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": ". Part du groupe 1 257 163 1 121 255",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 34.598,
+       "unite_source": "KMAD",
+       "valeur_source": "34 598",
+       "document": "EQDOM_RFA_2020.pdf",
+       "page": 68,
+       "citation": ". Part du groupe 34 598 135 907",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 35 362 136 665",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1542.1
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1 670 250",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 56,
+     "citation": "TOTAUX 1 670 250 1 670 250 100",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 65.0,
+     "unite_source": "DH par action",
+     "valeur_source": "65",
+     "document": "EQDOM_RFA_2020.pdf",
+     "page": 23,
+     "citation": "Dividendes par action, 65 DHS",
+     "entete_colonnes": "Affectation du résultat de l'exercice (société mère)",
+     "perimetre": "sans_objet (dividende de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "proposition d'affectation du résultat de la société mère",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 65.0
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5685.0
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2021": {
+   "type": "annuel",
+   "cloture": "2021-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 580.758,
+     "unite_source": "KMAD",
+     "valeur_source": "580 758",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 81,
+     "citation": "III.PRODUIT NET BANCAIRE 580 758 506 389",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 334.39,
+     "unite_source": "KMAD",
+     "valeur_source": "334 390",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 82,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 334 390 272 921",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 33.291,
+     "unite_source": "KMAD",
+     "valeur_source": "33 291",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 81,
+     "citation": "XI. RESULTAT NET DU GROUPE 33 291 35 361",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 33.3
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 32.603,
+     "unite_source": "KMAD",
+     "valeur_source": "32 603",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 79,
+     "citation": ". Part du groupe 32 603 34 598",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 33 291 35 362",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 32.6
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.688,
+     "unite_source": "KMAD",
+     "valeur_source": "688",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 79,
+     "citation": ". Part des intérêts minoritaires 688 764",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 33 291 35 362",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.7
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 85.626,
+     "unite_source": "KMAD",
+     "valeur_source": "85 626",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 84,
+     "citation": "D'EXPLOITATION (I+II) 85 626 132 916",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 85.6
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -53.514,
+     "unite_source": "KMAD",
+     "valeur_source": "-53 514",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 84,
+     "citation": "D'INVESTISSEMENT -53 514 -14 548",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1466.131,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFA_2021.pdf",
+       "page": 79,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "PASSIF 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFA_2021.pdf",
+       "page": 79,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "PASSIF 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1183.178,
+       "unite_source": "KMAD",
+       "valeur_source": "1 183 178",
+       "document": "Eqdom_RFA_2021.pdf",
+       "page": 79,
+       "citation": ". Part du groupe 1 183 178 1 257 163",
+       "entete_colonnes": "PASSIF 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 32.603,
+       "unite_source": "KMAD",
+       "valeur_source": "32 603",
+       "document": "Eqdom_RFA_2021.pdf",
+       "page": 79,
+       "citation": ". Part du groupe 32 603 34 598",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 33 291 35 362",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1466.1
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1 670 250",
+     "document": "Eqdom_RFA_2021.pdf",
+     "page": 45,
+     "citation": "TOTAUX 1 670 250 1 670 250 100",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5833.8
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 40.0
+     }
+    }
+   }
+  },
+  "FY2022": {
+   "type": "annuel",
+   "cloture": "2022-12-31",
+   "donnees": {
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1.670.250",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 70,
+     "citation": "167.025.000 dirhams, divisé en 1.670.250 actions",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 589.895,
+     "unite_source": "KMAD",
+     "valeur_source": "589 895",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 48,
+     "citation": "III.PRODUIT NET BANCAIRE 589 895 580 758",
+     "entete_colonnes": "En milliers de DH 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 311.127,
+     "unite_source": "KMAD",
+     "valeur_source": "311 127",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 48,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 311 127 334 390",
+     "entete_colonnes": "En milliers de DH 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période ; le RFA 2023 imprime 311 103 en colonne comparative (retraité) : valeur du dépôt d'origine conservée",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 88.911,
+     "unite_source": "KMAD",
+     "valeur_source": "88 911",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 48,
+     "citation": "XI. RESULTAT NET DU GROUPE 88 911 33 291",
+     "entete_colonnes": "En milliers de DH 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 88.9
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 88.316,
+     "unite_source": "KMAD",
+     "valeur_source": "88 316",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 48,
+     "citation": "33. Part du groupe 88 316 32 603",
+     "entete_colonnes": "En milliers de DH 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 88.3
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.595,
+     "unite_source": "KMAD",
+     "valeur_source": "595",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 48,
+     "citation": "34. Part des intérêts minoritaires 595 688",
+     "entete_colonnes": "En milliers de DH 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.6
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 94.842,
+     "unite_source": "KMAD",
+     "valeur_source": "94 842",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 47,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'EXPLOITATION (I+II) 94 842 85 581",
+     "entete_colonnes": "En milliers de DH 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 94.8
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -15.881,
+     "unite_source": "KMAD",
+     "valeur_source": "-15 881",
+     "document": "Eqdom_RFA_2022.pdf",
+     "page": 47,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT -15 881 -53 514",
+     "entete_colonnes": "En milliers de DH 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1487.637,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFA_2022.pdf",
+       "page": 46,
+       "citation": "11.Primes liées au capital 83 325",
+       "entete_colonnes": "PASSIF 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFA_2022.pdf",
+       "page": 46,
+       "citation": "12.Capital 167 025",
+       "entete_colonnes": "PASSIF 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1148.971,
+       "unite_source": "KMAD",
+       "valeur_source": "1 148 971",
+       "document": "Eqdom_RFA_2022.pdf",
+       "page": 46,
+       "citation": ". Part du groupe (14. Réserves consolidées) 1 148 971",
+       "entete_colonnes": "PASSIF 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 88.316,
+       "unite_source": "KMAD",
+       "valeur_source": "88 316",
+       "document": "Eqdom_RFA_2022.pdf",
+       "page": 46,
+       "citation": ". Part du groupe (15. Résultat net de l'exercice) 88 316",
+       "entete_colonnes": "PASSIF 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes lues sur le rendu de la page",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1487.6
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5308.3
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non lu : projet d'affectation du dépôt en page image ou non retrouvé",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 55.0
+     }
+    }
+   }
+  },
+  "FY2023": {
+   "type": "annuel",
+   "cloture": "2023-12-31",
+   "donnees": {
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1.670.250",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 79,
+     "citation": "167.025.000 dirhams, divisé en 1.670.250",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 553.344,
+     "unite_source": "KMAD",
+     "valeur_source": "553 344",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 52,
+     "citation": "III.PRODUIT NET BANCAIRE 553 344 589 895",
+     "entete_colonnes": "En milliers de DH 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période ; l'état des soldes de gestion de la même pièce (p.53) imprime 553 296 : écart de 48 = ligne 4 « produits sur titres de propriété » du CPC",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 268.851,
+     "unite_source": "KMAD",
+     "valeur_source": "268 851",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 53,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 268 851 311 103",
+     "entete_colonnes": "En milliers de DH 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 89.125,
+     "unite_source": "KMAD",
+     "valeur_source": "89 125",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 52,
+     "citation": "XI. RESULTAT NET DU GROUPE 89 125 88 911",
+     "entete_colonnes": "En milliers de DH 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 89.1
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 88.571,
+     "unite_source": "KMAD",
+     "valeur_source": "88 571",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 52,
+     "citation": "33. Part du groupe 88 571 88 316",
+     "entete_colonnes": "En milliers de DH 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 88.6
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.554,
+     "unite_source": "KMAD",
+     "valeur_source": "554",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 52,
+     "citation": "34. Part des intérêts minoritaires 554 595",
+     "entete_colonnes": "En milliers de DH 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.6
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 66.403,
+     "unite_source": "KMAD",
+     "valeur_source": "66 403",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 54,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'EXPLOITATION (I+II) 66 403 94 842",
+     "entete_colonnes": "En milliers de DH 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 66.4
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -30.247,
+     "unite_source": "KMAD",
+     "valeur_source": "-30 247",
+     "document": "Eqdom_RFA_2023.pdf",
+     "page": 54,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT -30 247 -15 881",
+     "entete_colonnes": "En milliers de DH 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1484.344,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFA_2023.pdf",
+       "page": 51,
+       "citation": "11.Primes liées au capital 83 325",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFA_2023.pdf",
+       "page": 51,
+       "citation": "12.Capital 167 025",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1145.423,
+       "unite_source": "KMAD",
+       "valeur_source": "1 145 423",
+       "document": "Eqdom_RFA_2023.pdf",
+       "page": 51,
+       "citation": ". Part du groupe (14. Réserves consolidées) 1 145 423",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 88.571,
+       "unite_source": "KMAD",
+       "valeur_source": "88 571",
+       "document": "Eqdom_RFA_2023.pdf",
+       "page": 51,
+       "citation": ". Part du groupe (15. Résultat net de l'exercice) 88 571",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes lues sur le rendu de la page",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1484.3
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5452.9
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 55.0
+     }
+    }
+   }
+  },
+  "FY2024": {
+   "type": "annuel",
+   "cloture": "2024-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 550.137,
+     "unite_source": "KMAD",
+     "valeur_source": "550 137",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "III.PRODUIT NET BANCAIRE 601 924",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 227.712,
+     "unite_source": "KMAD",
+     "valeur_source": "227 712",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 60,
+     "citation": "RÉSULTAT BRUT D'EXPLOITATION 248 367 227 712",
+     "entete_colonnes": "I. TABLEAU DE FORMATION DES RÉSULTATS 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -4.715,
+     "unite_source": "KMAD",
+     "valeur_source": "-4 715",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "XI. RÉSULTAT NET DU GROUPE 99 261",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -4.7
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -5.32,
+     "unite_source": "KMAD",
+     "valeur_source": "-5 320",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "33. Part du groupe 98 561",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -5.3
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.605,
+     "unite_source": "KMAD",
+     "valeur_source": "605",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "34. Part des intérêts minoritaires 699",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.6
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1387.161,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "11. Primes liées au capital 83 325",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024 PASSIF 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "12. Capital 167 025",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024 PASSIF 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1142.131,
+       "unite_source": "KMAD",
+       "valeur_source": "1 142 131",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "• Part du groupe 1 136 829",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024 PASSIF 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": -5.32,
+       "unite_source": "KMAD",
+       "valeur_source": "-5 320",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "• Part du groupe 98 561",
+       "entete_colonnes": "15. Résultat net de l'exercice (+/-) 99 261 -4 715",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1387.2
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1.670.250",
+     "document": "EQDOM_RFA_2024.pdf",
+     "page": 77,
+     "citation": "167.025.000 dirhams, divisé en 1.670.250 actions",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 206.345,
+     "unite_source": "KMAD",
+     "valeur_source": "206 345",
+     "document": "EQDOM_RFA_2024.pdf",
+     "page": 53,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'EXPLOITATION (I+II) 206 345 66 403",
+     "entete_colonnes": "En milliers de DH 31/12/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 206.3
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -42.235,
+     "unite_source": "KMAD",
+     "valeur_source": "-42 235",
+     "document": "EQDOM_RFA_2024.pdf",
+     "page": 53,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT -42 235 -30 247",
+     "entete_colonnes": "En milliers de DH 31/12/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5719.6
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "FY2025": {
+   "type": "annuel",
+   "cloture": "2025-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 601.924,
+     "unite_source": "KMAD",
+     "valeur_source": "601 924",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "III.PRODUIT NET BANCAIRE 601 924",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 248.367,
+     "unite_source": "KMAD",
+     "valeur_source": "248 367",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 60,
+     "citation": "RÉSULTAT BRUT D'EXPLOITATION 248 367 227 712",
+     "entete_colonnes": "I. TABLEAU DE FORMATION DES RÉSULTATS 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 99.261,
+     "unite_source": "KMAD",
+     "valeur_source": "99 261",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "XI. RÉSULTAT NET DU GROUPE 99 261",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 99.3
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 98.561,
+     "unite_source": "KMAD",
+     "valeur_source": "98 561",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "33. Part du groupe 98 561",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 98.6
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.699,
+     "unite_source": "KMAD",
+     "valeur_source": "699",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 59,
+     "citation": "34. Part des intérêts minoritaires 699",
+     "entete_colonnes": "HORS BILAN 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.7
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 67.871,
+     "unite_source": "KMAD",
+     "valeur_source": "67 871",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 60,
+     "citation": "D’EXPLOITATION (I+II) 67 871 206 345",
+     "entete_colonnes": "I. TABLEAU DE FORMATION DES RÉSULTATS 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 67.9
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -77.804,
+     "unite_source": "KMAD",
+     "valeur_source": "-77 804",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 60,
+     "citation": "D’INVESTISSEMENT -77 804 -42 235",
+     "entete_colonnes": "(+) RÉSULTAT NET DE L'EXERCICE 99 261 -4 715 (+) Dividendes perçus 0 0",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1485.74,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "11. Primes liées au capital 83 325",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024 PASSIF 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "12. Capital 167 025",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024 PASSIF 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1136.829,
+       "unite_source": "KMAD",
+       "valeur_source": "1 136 829",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "• Part du groupe 1 136 829",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024 PASSIF 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 98.561,
+       "unite_source": "KMAD",
+       "valeur_source": "98 561",
+       "document": "Eqdom_RFA_2025.pdf",
+       "page": 58,
+       "citation": "• Part du groupe 98 561",
+       "entete_colonnes": "15. Résultat net de l'exercice (+/-) 99 261 -4 715",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1485.7
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1 670 250",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 55,
+     "citation": "TOTAUX 1 670 250 1 670 250 100",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 57.0,
+     "unite_source": "DH par action",
+     "valeur_source": "57",
+     "document": "Eqdom_RFA_2025.pdf",
+     "page": 36,
+     "citation": "distribution d’un dividende de 57 MAD par action",
+     "entete_colonnes": "Affectation du résultat de l'exercice (société mère)",
+     "perimetre": "sans_objet (dividende de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "proposition d'affectation du résultat de la société mère",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 57.0
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 6487.8
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2019": {
+   "type": "semestriel",
+   "cloture": "2019-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 272.682,
+     "unite_source": "KMAD",
+     "valeur_source": "272 682",
+     "document": "Eqdom_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "III.PRODUIT NET BANCAIRE 272 682 272 481",
+     "entete_colonnes": "30/06/19 30/06/18 HORS BILAN 30/06/19 31/12/18",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 153.799,
+     "unite_source": "KMAD",
+     "valeur_source": "153 799",
+     "document": "Eqdom_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 153 799 149 318",
+     "entete_colonnes": "30/06/2019 30/06/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 69.397,
+     "unite_source": "KMAD",
+     "valeur_source": "69 397",
+     "document": "Eqdom_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "XI. RESULTAT NET DU GROUPE 69 397 72 161",
+     "entete_colonnes": "28. Produits non courants 9 0 30-06-2019 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 69.007,
+     "unite_source": "KMAD",
+     "valeur_source": "69 007",
+     "document": "Eqdom_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "33. Part du groupe 69 007 71 7",
+     "entete_colonnes": "28. Produits non courants 9 0 30-06-2019 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.39,
+     "unite_source": "KMAD",
+     "valeur_source": "390",
+     "document": "Eqdom_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "34. Part des intérêts minoritaires 390 385 (-)",
+     "entete_colonnes": "28. Produits non courants 9 0 30-06-2019 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 124.962,
+     "unite_source": "KMAD",
+     "valeur_source": "124 962",
+     "document": "Eqdom_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "D'EXPLOITATION (I+II) 124 962 141 096",
+     "entete_colonnes": "30/06/2019 30/06/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -5.247,
+     "unite_source": "KMAD",
+     "valeur_source": "-5 247",
+     "document": "Eqdom_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "D'INVESTISSEMENT -5 247 -6 200",
+     "entete_colonnes": "30/06/2019 30/06/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1440.611,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_conso_S1_19.pdf",
+       "page": 1,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "ACTIF 30/06/19 31/12/18 PASSIF 30/06/19 31/12/18",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_conso_S1_19.pdf",
+       "page": 1,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "ACTIF 30/06/19 31/12/18 PASSIF 30/06/19 31/12/18",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1121.254,
+       "unite_source": "KMAD",
+       "valeur_source": "1 121 254",
+       "document": "Eqdom_conso_S1_19.pdf",
+       "page": 1,
+       "citation": ". Part du groupe 1 121 254 1 121 476",
+       "entete_colonnes": "ACTIF 30/06/19 31/12/18 PASSIF 30/06/19 31/12/18",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 69.007,
+       "unite_source": "KMAD",
+       "valeur_source": "69 007",
+       "document": "Eqdom_conso_S1_19.pdf",
+       "page": 1,
+       "citation": ". Part du groupe 69 007 130 059",
+       "entete_colonnes": "14.Ecarts d'acquisition 15.Résultat net de l'exercice (+/-) 69 397 130 790",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le dépôt de cette période (capital seul au bilan : 167 025 KMAD)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2020": {
+   "type": "semestriel",
+   "cloture": "2020-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 250.155,
+     "unite_source": "KMAD",
+     "valeur_source": "250 155",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 53,
+     "citation": "III.PRODUIT NET BANCAIRE 250 155 272 682",
+     "entete_colonnes": "30/06/2020 30/06/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 142.213,
+     "unite_source": "KMAD",
+     "valeur_source": "142 213",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 54,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 142 213 153 799",
+     "entete_colonnes": "31/12/2019 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 22.223,
+     "unite_source": "KMAD",
+     "valeur_source": "22 223",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 53,
+     "citation": "XI. RESULTAT NET DU GROUPE 22 223 69 397",
+     "entete_colonnes": "30/06/2020 30/06/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 22.2
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 21.825,
+     "unite_source": "KMAD",
+     "valeur_source": "21 825",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 51,
+     "citation": ". Part du groupe 21 825 135 907",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 22 223 136 665",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 21.8
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.398,
+     "unite_source": "KMAD",
+     "valeur_source": "398",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 51,
+     "citation": ". Part des intérêts minoritaires 398 758",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 22 223 136 665",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.4
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 5.933,
+     "unite_source": "KMAD",
+     "valeur_source": "5 933",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 56,
+     "citation": "D'EXPLOITATION (I+II) 5 933 132 916",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -5.38,
+     "unite_source": "KMAD",
+     "valeur_source": "-5 380",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 56,
+     "citation": "D'INVESTISSEMENT -5 380 -14 548",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1529.338,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFS_juin_2020.pdf",
+       "page": 51,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFS_juin_2020.pdf",
+       "page": 51,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1257.163,
+       "unite_source": "KMAD",
+       "valeur_source": "1 257 163",
+       "document": "Eqdom_RFS_juin_2020.pdf",
+       "page": 51,
+       "citation": ". Part du groupe 1 257 163 1 121 255",
+       "entete_colonnes": "PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 21.825,
+       "unite_source": "KMAD",
+       "valeur_source": "21 825",
+       "document": "Eqdom_RFS_juin_2020.pdf",
+       "page": 51,
+       "citation": ". Part du groupe 21 825 135 907",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 22 223 136 665",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le dépôt de cette période (capital seul au bilan : 167 025 KMAD)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "H1-2021": {
+   "type": "semestriel",
+   "cloture": "2021-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 276.261,
+     "unite_source": "KMAD",
+     "valeur_source": "276 261",
+     "document": "EQDOM_RFS_2021.pdf",
+     "page": 54,
+     "citation": "III.PRODUIT NET BANCAIRE 276 261 250 155",
+     "entete_colonnes": "30/06/2021 30/06/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 151.955,
+     "unite_source": "KMAD",
+     "valeur_source": "151 955",
+     "document": "EQDOM_RFS_2021.pdf",
+     "page": 55,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 151 955 142 213",
+     "entete_colonnes": "30/06/2021 30/06/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 20.513,
+     "unite_source": "KMAD",
+     "valeur_source": "20 513",
+     "document": "EQDOM_RFS_2021.pdf",
+     "page": 54,
+     "citation": "XI. RESULTAT NET DU GROUPE 20 513 22 223",
+     "entete_colonnes": "30/06/2021 30/06/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.5
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 20.16,
+     "unite_source": "KMAD",
+     "valeur_source": "20 160",
+     "document": "EQDOM_RFS_2021.pdf",
+     "page": 52,
+     "citation": ". Part du groupe 20 160 34 598",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 20 513 35 362",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.2
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.353,
+     "unite_source": "KMAD",
+     "valeur_source": "353",
+     "document": "EQDOM_RFS_2021.pdf",
+     "page": 52,
+     "citation": ". Part des intérêts minoritaires 353 764",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 20 513 35 362",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.4
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 12.32,
+     "unite_source": "KMAD",
+     "valeur_source": "12 320",
+     "document": "EQDOM_RFS_2021.pdf",
+     "page": 57,
+     "citation": "D'EXPLOITATION (I+II) 12 320 17 703",
+     "entete_colonnes": "30/06/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -11.817,
+     "unite_source": "KMAD",
+     "valeur_source": "-11 817",
+     "document": "EQDOM_RFS_2021.pdf",
+     "page": 57,
+     "citation": "D'INVESTISSEMENT -11 817 -17 658",
+     "entete_colonnes": "30/06/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1453.687,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "EQDOM_RFS_2021.pdf",
+       "page": 52,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "EQDOM_RFS_2021.pdf",
+       "page": 52,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1183.177,
+       "unite_source": "KMAD",
+       "valeur_source": "1 183 177",
+       "document": "EQDOM_RFS_2021.pdf",
+       "page": 52,
+       "citation": ". Part du groupe 1 183 177 1 257 163",
+       "entete_colonnes": "PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 20.16,
+       "unite_source": "KMAD",
+       "valeur_source": "20 160",
+       "document": "EQDOM_RFS_2021.pdf",
+       "page": 52,
+       "citation": ". Part du groupe 20 160 34 598",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 20 513 35 362",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le dépôt de cette période (capital seul au bilan : 167 025 KMAD)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "H1-2022": {
+   "type": "semestriel",
+   "cloture": "2022-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 300.63,
+     "unite_source": "KMAD",
+     "valeur_source": "300 630",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 54,
+     "citation": "III.PRODUIT NET BANCAIRE 300 630 276 261",
+     "entete_colonnes": "30/06/2022 30/06/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 157.679,
+     "unite_source": "KMAD",
+     "valeur_source": "157 679",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 55,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 157 679 151 955",
+     "entete_colonnes": "30/06/2022 30/06/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 46.343,
+     "unite_source": "KMAD",
+     "valeur_source": "46 343",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 54,
+     "citation": "XI. RESULTAT NET DU GROUPE 46 343 20 513",
+     "entete_colonnes": "30/06/2022 30/06/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 46.3
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 46.058,
+     "unite_source": "KMAD",
+     "valeur_source": "46 058",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 52,
+     "citation": ". Part du groupe 46 058 32 603",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 46 343 33 291",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 46.1
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.285,
+     "unite_source": "KMAD",
+     "valeur_source": "285",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 52,
+     "citation": ". Part des intérêts minoritaires 285 688",
+     "entete_colonnes": "15.Résultat net de l'exercice (+/-) 46 343 33 291",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.3
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 145.276,
+     "unite_source": "KMAD",
+     "valeur_source": "145 276",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 57,
+     "citation": "D'EXPLOITATION (I+II) 145 276 85 581",
+     "entete_colonnes": "30/06/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -4.674,
+     "unite_source": "KMAD",
+     "valeur_source": "-4 674",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 57,
+     "citation": "D'INVESTISSEMENT -4 674 -53 514",
+     "entete_colonnes": "30/06/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1445.378,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFS_juin_22.pdf",
+       "page": 52,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "PASSIF 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFS_juin_22.pdf",
+       "page": 52,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "PASSIF 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1148.97,
+       "unite_source": "KMAD",
+       "valeur_source": "1 148 970",
+       "document": "Eqdom_RFS_juin_22.pdf",
+       "page": 52,
+       "citation": ". Part du groupe 1 148 970 1 183 177",
+       "entete_colonnes": "PASSIF 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 46.058,
+       "unite_source": "KMAD",
+       "valeur_source": "46 058",
+       "document": "Eqdom_RFS_juin_22.pdf",
+       "page": 52,
+       "citation": ". Part du groupe 46 058 32 603",
+       "entete_colonnes": "15.Résultat net de l'exercice (+/-) 46 343 33 291",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1.670.250",
+     "document": "Eqdom_RFS_juin_22.pdf",
+     "page": 5,
+     "citation": "167.025.000 dirhams, divisé en 1.670.250 actions",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "H1-2023": {
+   "type": "semestriel",
+   "cloture": "2023-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 286.82,
+     "unite_source": "KMAD",
+     "valeur_source": "286 820",
+     "document": "Eqdom_RFS_2023.pdf",
+     "page": 34,
+     "citation": "III.PRODUIT NET BANCAIRE 286 820 300 630",
+     "entete_colonnes": "En milliers de DH 30/06/2023 30/06/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 56.225,
+     "unite_source": "KMAD",
+     "valeur_source": "56 225",
+     "document": "Eqdom_RFS_2023.pdf",
+     "page": 34,
+     "citation": "XI. RESULTAT NET DU GROUPE 56 225 46 343",
+     "entete_colonnes": "En milliers de DH 30/06/2023 30/06/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 56.2
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 55.969,
+     "unite_source": "KMAD",
+     "valeur_source": "55 969",
+     "document": "Eqdom_RFS_2023.pdf",
+     "page": 34,
+     "citation": "33. Part du groupe 55 969 46 058",
+     "entete_colonnes": "En milliers de DH 30/06/2023 30/06/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 56.0
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.256,
+     "unite_source": "KMAD",
+     "valeur_source": "256",
+     "document": "Eqdom_RFS_2023.pdf",
+     "page": 34,
+     "citation": "34. Part des intérêts minoritaires 256 285",
+     "entete_colonnes": "En milliers de DH 30/06/2023 30/06/2022",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.3
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1451.742,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFS_2023.pdf",
+       "page": 33,
+       "citation": "11.Primes liées au capital 83 325",
+       "entete_colonnes": "PASSIF 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFS_2023.pdf",
+       "page": 33,
+       "citation": "12.Capital 167 025",
+       "entete_colonnes": "PASSIF 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1145.423,
+       "unite_source": "KMAD",
+       "valeur_source": "1 145 423",
+       "document": "Eqdom_RFS_2023.pdf",
+       "page": 33,
+       "citation": ". Part du groupe (14. Réserves consolidées) 1 145 423",
+       "entete_colonnes": "PASSIF 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 55.969,
+       "unite_source": "KMAD",
+       "valeur_source": "55 969",
+       "document": "Eqdom_RFS_2023.pdf",
+       "page": 33,
+       "citation": ". Part du groupe (15. Résultat net de l'exercice) 55 969",
+       "entete_colonnes": "PASSIF 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes lues sur le rendu de la page",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot : état des soldes de gestion de la page image non lu",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot : tableau des flux de la page image non lu en entier",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot : tableau des flux de la page image non lu en entier",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le dépôt de cette période (capital seul au bilan : 167 025 KMAD)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "H1-2024": {
+   "type": "semestriel",
+   "cloture": "2024-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 278.425,
+     "unite_source": "KMAD",
+     "valeur_source": "278 425",
+     "document": "Eqdom_RFS_2024.pdf",
+     "page": 35,
+     "citation": "III.PRODUIT NET BANCAIRE 278 425 286 820",
+     "entete_colonnes": "En milliers de DH 30/06/2024 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 62.038,
+     "unite_source": "KMAD",
+     "valeur_source": "62 038",
+     "document": "Eqdom_RFS_2024.pdf",
+     "page": 35,
+     "citation": "XI. RESULTAT NET DU GROUPE 62 038 56 225",
+     "entete_colonnes": "En milliers de DH 30/06/2024 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 62.0
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 61.732,
+     "unite_source": "KMAD",
+     "valeur_source": "61 732",
+     "document": "Eqdom_RFS_2024.pdf",
+     "page": 35,
+     "citation": "33. Part du groupe 61 732 55 969",
+     "entete_colonnes": "En milliers de DH 30/06/2024 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 61.7
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.307,
+     "unite_source": "KMAD",
+     "valeur_source": "307",
+     "document": "Eqdom_RFS_2024.pdf",
+     "page": 35,
+     "citation": "34. Part des intérêts minoritaires 307 256",
+     "entete_colonnes": "En milliers de DH 30/06/2024 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.3
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 173.194,
+     "unite_source": "KMAD",
+     "valeur_source": "173 194",
+     "document": "Eqdom_RFS_2024.pdf",
+     "page": 34,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'EXPLOITATION (I+II) 173 194 66 403",
+     "entete_colonnes": "En milliers de DH 30/06/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -12.673,
+     "unite_source": "KMAD",
+     "valeur_source": "-12 673",
+     "document": "Eqdom_RFS_2024.pdf",
+     "page": 34,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT -12 673 -30 247",
+     "entete_colonnes": "En milliers de DH 30/06/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1454.189,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_RFS_2024.pdf",
+       "page": 33,
+       "citation": "11.Primes liées au capital 83 325",
+       "entete_colonnes": "PASSIF 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_RFS_2024.pdf",
+       "page": 33,
+       "citation": "12.Capital 167 025",
+       "entete_colonnes": "PASSIF 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1142.107,
+       "unite_source": "KMAD",
+       "valeur_source": "1 142 107",
+       "document": "Eqdom_RFS_2024.pdf",
+       "page": 33,
+       "citation": ". Part du groupe (14. Réserves consolidées) 1 142 107",
+       "entete_colonnes": "PASSIF 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 61.732,
+       "unite_source": "KMAD",
+       "valeur_source": "61 732",
+       "document": "Eqdom_RFS_2024.pdf",
+       "page": 33,
+       "citation": ". Part du groupe (15. Résultat net de l'exercice) 61 732",
+       "entete_colonnes": "PASSIF 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes lues sur le rendu de la page",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot : état des soldes de gestion de la page image non lu",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le dépôt de cette période (capital seul au bilan : 167 025 KMAD)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "H1-2025": {
+   "type": "semestriel",
+   "cloture": "2025-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 301.09,
+     "unite_source": "KMAD",
+     "valeur_source": "301 090",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "III.PRODUIT NET BANCAIRE 331 654 301 090",
+     "entete_colonnes": "I.PRODUITS D'EXPLOITATION BANCAIRE 1 224 582 1 054 516 HORS BILAN 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 138.412,
+     "unite_source": "KMAD",
+     "valeur_source": "138 412",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 146 422 138 412",
+     "entete_colonnes": "30/06/2026 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 63.236,
+     "unite_source": "KMAD",
+     "valeur_source": "63 236",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "XI. RESULTAT NET DU GROUPE 51 081 63 236",
+     "entete_colonnes": "VIII. RESULTAT AVANT IMPOTS 74 880 110 703 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 63.2
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 62.916,
+     "unite_source": "KMAD",
+     "valeur_source": "62 916",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "33. Part du groupe 50 710 62 916",
+     "entete_colonnes": "VIII. RESULTAT AVANT IMPOTS 74 880 110 703 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 62.9
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.32,
+     "unite_source": "KMAD",
+     "valeur_source": "320",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "34. Part des intérêts minoritaires 371 320 (-)",
+     "entete_colonnes": "VIII. RESULTAT AVANT IMPOTS 74 880 110 703 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.3
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "non lu : la seconde colonne du tableau des flux du S1 2026 est étiquetée 30/06/2025 mais porte les valeurs de l'exercice 2025 (67 871) ; aucun dépôt S1 2025 à l'AMMC",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "non lu : même colonne étiquetée 30/06/2025 qui porte l'exercice 2025 (−77 804)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "bilan au 30/06/2025 non publié : le bilan comparatif du S1 2026 est au 31/12/2025 ; aucun dépôt S1 2025 à l'AMMC",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le dépôt de cette période (capital seul au bilan : 167 025 KMAD)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "H1-2026": {
+   "type": "semestriel",
+   "cloture": "2026-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 331.654,
+     "unite_source": "KMAD",
+     "valeur_source": "331 654",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "III.PRODUIT NET BANCAIRE 331 654 301 090",
+     "entete_colonnes": "I.PRODUITS D'EXPLOITATION BANCAIRE 1 224 582 1 054 516 HORS BILAN 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 146.422,
+     "unite_source": "KMAD",
+     "valeur_source": "146 422",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 146 422 138 412",
+     "entete_colonnes": "30/06/2026 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 51.081,
+     "unite_source": "KMAD",
+     "valeur_source": "51 081",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "XI. RESULTAT NET DU GROUPE 51 081 63 236",
+     "entete_colonnes": "VIII. RESULTAT AVANT IMPOTS 74 880 110 703 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 51.1
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 50.71,
+     "unite_source": "KMAD",
+     "valeur_source": "50 710",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "33. Part du groupe 50 710 62 916",
+     "entete_colonnes": "VIII. RESULTAT AVANT IMPOTS 74 880 110 703 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 50.7
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.371,
+     "unite_source": "KMAD",
+     "valeur_source": "371",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "34. Part des intérêts minoritaires 371 320 (-)",
+     "entete_colonnes": "VIII. RESULTAT AVANT IMPOTS 74 880 110 703 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.4
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 230.219,
+     "unite_source": "KMAD",
+     "valeur_source": "230 219",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "D'EXPLOITATION (I+II) 230 219 67 871",
+     "entete_colonnes": "30/06/2026 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 230.2
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -78.767,
+     "unite_source": "KMAD",
+     "valeur_source": "-78 767",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 9,
+     "citation": "D'INVESTISSEMENT -78 767 -77 804",
+     "entete_colonnes": "30/06/2026 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1440.795,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ primes liées au capital + capital + réserves consolidées (part du groupe) + résultat net de l'exercice (part du groupe) — bilan passif consolidé, hors parts des minoritaires",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "primes_liees_au_capital": {
+       "valeur_mdh": 83.325,
+       "unite_source": "KMAD",
+       "valeur_source": "83 325",
+       "document": "Eqdom_S1_26_0.pdf",
+       "page": 9,
+       "citation": "11.Primes liées au capital 83 325 83 325",
+       "entete_colonnes": "ACTIF 30/06/2026 31/12/2025 PASSIF 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 167.025,
+       "unite_source": "KMAD",
+       "valeur_source": "167 025",
+       "document": "Eqdom_S1_26_0.pdf",
+       "page": 9,
+       "citation": "12.Capital 167 025 167 025",
+       "entete_colonnes": "ACTIF 30/06/2026 31/12/2025 PASSIF 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "reserves_consolidees_pg": {
+       "valeur_mdh": 1139.735,
+       "unite_source": "KMAD",
+       "valeur_source": "1 139 735",
+       "document": "Eqdom_S1_26_0.pdf",
+       "page": 9,
+       "citation": ". Part du groupe 1 139 735 1 136 810",
+       "entete_colonnes": "ACTIF 30/06/2026 31/12/2025 PASSIF 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "resultat_net_pg": {
+       "valeur_mdh": 50.71,
+       "unite_source": "KMAD",
+       "valeur_source": "50 710",
+       "document": "Eqdom_S1_26_0.pdf",
+       "page": 9,
+       "citation": ". Part du groupe 50 710 98 561",
+       "entete_colonnes": "14.Ecarts d'acquisition 15.Résultat net de l'exercice (+/-) 51 081 99 261",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "primes_liees_au_capital": "11. Primes liées au capital",
+      "capital": "12. Capital",
+      "reserves_consolidees_pg": "14. Réserves consolidées … « Part du groupe »",
+      "resultat_net_pg": "15. Résultat net de l'exercice « Part du groupe »"
+     },
+     "composantes_exclues": [
+      "parts des intérêts minoritaires (réserves et résultat)"
+     ],
+     "note": "le bilan consolidé n'imprime pas de total « capitaux propres part du groupe » : somme des quatre lignes",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1440.8
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1670250.0,
+     "unite_source": "actions",
+     "valeur_source": "1 670 250",
+     "document": "Eqdom_S1_26_0.pdf",
+     "page": 7,
+     "citation": "TOTAUX 1 670 250 1 670 250 100",
+     "entete_colonnes": "Capital social et répartition du capital (comptes de la société mère, rapport de gestion)",
+     "perimetre": "sans_objet (capital de la société mère)",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "nombre de titres imprimé tel quel, nominal 100 DH (capital 167 025 000 DH), aucune opération sur le capital",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1670250.0
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : établissement de crédit (société de financement), la dette nette n'y est pas définie (archétype « bank »)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 7193.2
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot (projet d'affectation non lu dans le dépôt de cette période)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  }
+ },
+ "documents": {
+  "EQDOM_conso_2016.pdf": {
+   "fichier": "EQDOM_conso_2016.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/EQDOM_conso_2016.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-29",
+   "sha256": "8aad569df809edea2981a8379e34b4553b00deba9631903aaf586800d8d158a8",
+   "octets": 934289,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Rapports consolidés annuels 2016"
+  },
+  "Eqdom_conso_2017_0.pdf": {
+   "fichier": "Eqdom_conso_2017_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_conso_2017_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom",
+   "sha256": "b16282daf732c3178e1bbd1bf8a2552994159495f817c1d833c21cad58651095",
+   "octets": 5080653,
+   "pages": 3,
+   "type": "H1",
+   "annee_nom_fichier": 2011,
+   "libelle_ammc": "Rapports sociaux 1er semestre 2011"
+  },
+  "Eqdom_conso_2018.pdf": {
+   "fichier": "Eqdom_conso_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_conso_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-33_2018",
+   "sha256": "a29e202467ba77547bc192f65b4480cc40f9098c9fbee548d2287de089009932",
+   "octets": 923697,
+   "pages": 5,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports consolidés annuels 2018"
+  },
+  "EQDOM_RFA_2020.pdf": {
+   "fichier": "EQDOM_RFA_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/EQDOM_RFA_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfa-2020",
+   "sha256": "9531927d2595a740a25569d95659248e253a32f8fde8ff31ae98c800596966bf",
+   "octets": 8825567,
+   "pages": 115,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports annuels 2020"
+  },
+  "Eqdom_RFA_2021.pdf": {
+   "fichier": "Eqdom_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfa-2021",
+   "sha256": "02e1e19f38330c1c54113603b44b50afae287a6e6836f526204c1f2ffcfbdb70",
+   "octets": 3936147,
+   "pages": 127,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels 2021"
+  },
+  "Eqdom_RFA_2025.pdf": {
+   "fichier": "Eqdom_RFA_2025.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFA_2025.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfa-2025",
+   "sha256": "a0b6f48f3391a3428f98a6b5ff21e924a692bdb838416d96594d1b677d7002d6",
+   "octets": 28411108,
+   "pages": 74,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports annuels 2025"
+  },
+  "Eqdom_conso_S1_19.pdf": {
+   "fichier": "Eqdom_conso_S1_19.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_conso_S1_19.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-38",
+   "sha256": "400cb7f851c8d137c8b1684cb076ab7a781c4bcb24d645df45cda203ce3f4174",
+   "octets": 1559275,
+   "pages": 2,
+   "type": "H1",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports consolidés 1er semestre 2019"
+  },
+  "Eqdom_RFS_juin_2020.pdf": {
+   "fichier": "Eqdom_RFS_juin_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFS_juin_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfs-juin-2020",
+   "sha256": "ecc29b1e4fcc907a48f2fea3bab71bedfdf959fe00548dddd780d047087578e6",
+   "octets": 1868605,
+   "pages": 62,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports 1er semestre 2020"
+  },
+  "EQDOM_RFS_2021.pdf": {
+   "fichier": "EQDOM_RFS_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/EQDOM_RFS_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfs-juin-2021",
+   "sha256": "885bad5e673f64de6185b217f732d6ef137eb87b6814b3278f2cbf85e327a13e",
+   "octets": 1694775,
+   "pages": 65,
+   "type": "H1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports 1er semestre 2021"
+  },
+  "Eqdom_RFS_juin_22.pdf": {
+   "fichier": "Eqdom_RFS_juin_22.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFS_juin_22.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfs-juin-2022",
+   "sha256": "5e2fc1b841f26017ebfe51aa8656d83154b9dce6ea2c79dd1a81d26ab16363e6",
+   "octets": 1031979,
+   "pages": 65,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre 2022"
+  },
+  "Eqdom_S1_26_0.pdf": {
+   "fichier": "Eqdom_S1_26_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_S1_26_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfs-juin-2026",
+   "sha256": "afb25873328ca393a4ad70a3dce352fa793b9eeebd40a4ad5409da784587d343",
+   "octets": 9697313,
+   "pages": 11,
+   "type": "H1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Rapports 1er semestre 2026"
+  },
+  "Eqdom_2017_0.pdf": {
+   "fichier": "Eqdom_2017_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_2017_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-0",
+   "sha256": "3c4d7e2e9f87e312b510d5ccfef29695d154e13da58393c9b3c7daa417351e8a",
+   "octets": 5644376,
+   "pages": 8,
+   "type": "H1",
+   "annee_nom_fichier": 2011,
+   "libelle_ammc": "Rapports consolidés 1er semestre 2011"
+  },
+  "Eqdom_2018_0.pdf": {
+   "fichier": "Eqdom_2018_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_2018_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-36_2018",
+   "sha256": "abd597b1438f0032fd3b4b68b928ecc39129dd833705f30814aa30a7a1a536bf",
+   "octets": 4326580,
+   "pages": 6,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports sociaux annuels 2018"
+  },
+  "Eqdom_2019_1.pdf": {
+   "fichier": "Eqdom_2019_1.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_2019_1.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-41",
+   "sha256": "933352f5926465800dd2a9bb37fb349072c9ad7642418b1c416ded369947191d",
+   "octets": 1856640,
+   "pages": 7,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux annuels 2019"
+  },
+  "Eqdom_RFA_2022.pdf": {
+   "fichier": "Eqdom_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFA_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfa-2022",
+   "sha256": "27792816596e7a017887d5cfb3a348fd73112f6678d727718b4b552dd9ff6afe",
+   "octets": 9500793,
+   "pages": 87,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels 2022"
+  },
+  "Eqdom_RFA_2023.pdf": {
+   "fichier": "Eqdom_RFA_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFA_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfa-2023",
+   "sha256": "e2dcb9152066bda4552399e4b42c711894676fca835f23a8ab76e862709726a0",
+   "octets": 6611252,
+   "pages": 96,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports annuels 2023"
+  },
+  "EQDOM_RFA_2024.pdf": {
+   "fichier": "EQDOM_RFA_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/EQDOM_RFA_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfa-2024",
+   "sha256": "e6363c802e2bd7dbe3116494d5071d7d25b79c436893dba8826ce1009735cc8b",
+   "octets": 9100379,
+   "pages": 95,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports annuels 2024"
+  },
+  "Eqdom_RFS_2023.pdf": {
+   "fichier": "Eqdom_RFS_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFS_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfs-juin-2023",
+   "sha256": "44241fe95df0b5c49dc77db4c9ab450e94d2d31f7550321287b745098a162e6f",
+   "octets": 3500490,
+   "pages": 39,
+   "type": "H1",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports 1er semestre 2023"
+  },
+  "Eqdom_RFS_2024.pdf": {
+   "fichier": "Eqdom_RFS_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Eqdom_RFS_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/eqdom-rfs-juin-2024",
+   "sha256": "864f51f8848fc700802ccd399366ea5a023ccbdc2fc8569dc7108998a0799042",
+   "octets": 3299391,
+   "pages": 39,
+   "type": "H1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports 1er semestre 2024"
+  }
+ },
+ "couverture": {
+  "attendues": 216,
+  "remplies": 151,
+  "supplementaires_remplis": 0,
+  "ecarts_ms_screener": 1,
+  "note": "Établissement de crédit (crédit à la consommation et crédit-bail), comptes consolidés en normes marocaines (plan comptable des établissements de crédit), en milliers de dirhams (KMAD) : archétype « bank » comme BMC et BOA. chiffre_affaires = produit net bancaire (PNB), ebe = résultat brut d'exploitation (RBE), dette nette sans objet, aucune ligne « résultat d'exploitation » (cellule vide motivée). RNPG = ligne « 33. Part du groupe » (la ligne « XI. Résultat net du groupe » est le résultat de l'ENSEMBLE). Capitaux propres part du groupe = somme primes + capital + réserves (part du groupe) + résultat (part du groupe). FY2022, FY2023, S1 2023 et S1 2024 : pages image, valeurs lues sur le rendu. FY2019 : aucun dépôt consolidé, colonne comparative du RFA 2020 ; flux 2019 lus au RFS 2020 p.56 (colonne 31/12/2019), les totaux 2019 du RFA 2020 p.73 étant ceux de 2018 (détails dans la cellule). FY2024 flux : RFA 2024 p.53 (page image). S1 2025 : aucun dépôt AMMC, colonne comparative du S1 2026 (le tableau des flux de ce document porte l'exercice 2025 sous l'étiquette 30/06/2025). Nombre d'actions 1 670 250 imprimé au capital de la société mère (nominal 100 DH), aucune opération sur le capital."
+ }
+}

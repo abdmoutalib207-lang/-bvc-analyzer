@@ -201,6 +201,15 @@ _RAISONS = (
     (r"^sans objet pour une assurance", _SANS_OBJET_ASSURANCE),
     (r"^comptes consolidés non publiés",
      "Non relevé : l'émetteur n'a pas publié de comptes consolidés pour cette période (comptes sociaux seulement)."),
+    # lot 10 (EQD, HAL, JET, SBS)
+    (r"^aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit",
+     "Aucune ligne « résultat d'exploitation » dans le compte de produits et charges d'un établissement de crédit "
+     "(produit net bancaire, résultat brut d'exploitation, résultat courant, résultat avant impôts)."),
+    (r"^non retenu : divergence entre comparatifs",
+     "Non retenu : les comparatifs des documents suivants donnent pour cette période deux chiffres différents, "
+     "et aucun dépôt d'origine n'existe pour la trancher."),
+    (r"^aucun intérêt minoritaire",
+     "Sans objet : aucun intérêt minoritaire (la ligne est imprimée sans montant dans le document)."),
     (r"^aucune ligne « résultat d'exploitation »",
      "Aucune ligne « résultat d'exploitation » dans les comptes consolidés aux normes marocaines d'un assureur "
      "(compte de produits et charges : résultat technique, résultat non technique, résultat avant impôt)."),
