@@ -93,13 +93,13 @@
      "valeur_mdh": 158.012,
      "unite_source": "KMAD",
      "valeur_source": "158 012",
-     "document": "Eqdom_conso_2017_0.pdf",
-     "page": 1,
-     "citation": "D'EXPLOITATION (I+II) 151 384 158 012",
-     "entete_colonnes": "31/12/2017 31/12/2016 (+) Créances sur les établissements de crédit et assimilés 7 656 -20 526",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 2,
+     "citation": "D'EXPLOITATION (I+II)",
+     "entete_colonnes": "31/12/2016 31/12/2015 détenus exercice",
      "perimetre": "consolide",
      "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 158.0
@@ -109,13 +109,13 @@
      "valeur_mdh": -5.939,
      "unite_source": "KMAD",
      "valeur_source": "-5 939",
-     "document": "Eqdom_conso_2017_0.pdf",
-     "page": 1,
-     "citation": "D'INVESTISSEMENT -4 625 -5 939",
-     "entete_colonnes": "31/12/2017 31/12/2016 (+) Créances sur les établissements de crédit et assimilés 7 656 -20 526",
+     "document": "EQDOM_conso_2016.pdf",
+     "page": 2,
+     "citation": "D'INVESTISSEMENT",
+     "entete_colonnes": "D'INVESTISSEMENT -5 939 -4 808 CONSOLIDES AU 31/12/16",
      "perimetre": "consolide",
      "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": -5.9
@@ -802,6 +802,41 @@
       "ms_valeur": 0.8
      }
     },
+    "flux_exploitation": {
+     "valeur_mdh": 132.916,
+     "unite_source": "KMAD",
+     "valeur_source": "132 916",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 56,
+     "citation": "D'EXPLOITATION (I+II) 5 933 132 916",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 141.1,
+      "arbitrage": "le tiers reprend 141,1, total de 2018 imprimé dans la colonne 31/12/2019 du RFA 2020 p.73 (identique au consolidé 2018 p.2) ; le RFS 2020 p.56 et le RFA 2021 p.84 donnent 132,916, qui boucle avec la variation de trésorerie"
+     },
+     "note": "132 916 : colonne 31/12/2019 du RFS 2020 p.56, identique à la colonne mal étiquetée « 31/12/2020 » du RFA 2021 p.84. La colonne 31/12/2019 du RFA 2020 p.73 porte les détails de 2019 mais les totaux de 2018 (141 096 et −6 200, identiques au consolidé 2018 p.2). La version retenue boucle : 132 916 − 14 548 − 130 281 = −11 913, et la trésorerie passe de 12 455 à 542. La page AMMC du RFA 2019 (eqdom-rfa-2019-0) n'a aucune pièce jointe : aucun dépôt d'origine pour 2019."
+    },
+    "flux_investissement": {
+     "valeur_mdh": -14.548,
+     "unite_source": "KMAD",
+     "valeur_source": "-14 548",
+     "document": "Eqdom_RFS_juin_2020.pdf",
+     "page": 56,
+     "citation": "D'INVESTISSEMENT -5 380 -14 548",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     },
+     "note": "−14 548 (même colonne) ; total d'exploitation 132 916 : colonne 31/12/2019 du RFS 2020 p.56, identique à la colonne mal étiquetée « 31/12/2020 » du RFA 2021 p.84. La colonne 31/12/2019 du RFA 2020 p.73 porte les détails de 2019 mais les totaux de 2018 (141 096 et −6 200, identiques au consolidé 2018 p.2). La version retenue boucle : 132 916 − 14 548 − 130 281 = −11 913, et la trésorerie passe de 12 455 à 542. La page AMMC du RFA 2019 (eqdom-rfa-2019-0) n'a aucune pièce jointe : aucun dépôt d'origine pour 2019."
+    },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": 1507.512,
      "mode": "calcul_sur_composantes_publiees",
@@ -935,21 +970,6 @@
      "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (PNB, RBE, résultat courant, résultat avant impôts) ; le RBE est porté en ebe",
      "controle_ms": {
       "resultat": "absent_ms"
-     }
-    },
-    "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non retenu : divergence entre comparatifs : aucun dépôt consolidé 2019 ; deux totaux divergents pour 2019 dans les comparatifs (flux d'exploitation 141 096 au RFA 2020 p.73, 132 916 au RFS 2020 p.56 et RFA 2021 p.84 ; 141 096 est aussi le total 2018 du S1 2019) : à trancher en revue",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 141.1
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non retenu : divergence entre comparatifs : même divergence (−6 200 au RFA 2020 p.73, −14 548 au RFS 2020 p.56 et RFA 2021 p.84 ; −6 200 est le total 2018)",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie"
      }
     }
    }
@@ -2035,38 +2055,6 @@
       "ms_valeur": 0.6
      }
     },
-    "flux_exploitation": {
-     "valeur_mdh": 206.345,
-     "unite_source": "KMAD",
-     "valeur_source": "206 345",
-     "document": "Eqdom_RFA_2025.pdf",
-     "page": 60,
-     "citation": "D’EXPLOITATION (I+II) 67 871 206 345",
-     "entete_colonnes": "I. TABLEAU DE FORMATION DES RÉSULTATS 31/12/2025 31/12/2024 31/12/2025 31/12/2024",
-     "perimetre": "consolide",
-     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
-     "statut": "lu_dans_document_ulterieur_comparatif",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 206.3
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -42.235,
-     "unite_source": "KMAD",
-     "valeur_source": "-42 235",
-     "document": "Eqdom_RFA_2025.pdf",
-     "page": 60,
-     "citation": "D’INVESTISSEMENT -77 804 -42 235",
-     "entete_colonnes": "(+) RÉSULTAT NET DE L'EXERCICE 99 261 -4 715 (+) Dividendes perçus 0 0",
-     "perimetre": "consolide",
-     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
-     "statut": "lu_dans_document_ulterieur_comparatif",
-     "controle_ms": {
-      "resultat": "absent_ms",
-      "ms_brut": "—"
-     }
-    },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": 1387.161,
      "mode": "calcul_sur_composantes_publiees",
@@ -2168,6 +2156,40 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 1670250.0
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 206.345,
+     "unite_source": "KMAD",
+     "valeur_source": "206 345",
+     "document": "EQDOM_RFA_2024.pdf",
+     "page": 53,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'EXPLOITATION (I+II) 206 345 66 403",
+     "entete_colonnes": "En milliers de DH 31/12/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 206.3
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -42.235,
+     "unite_source": "KMAD",
+     "valeur_source": "-42 235",
+     "document": "EQDOM_RFA_2024.pdf",
+     "page": 53,
+     "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT -42 235 -30 247",
+     "entete_colonnes": "En milliers de DH 31/12/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; colonne de la date de la période",
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
      }
     },
     "dette_nette": {
@@ -4401,9 +4423,9 @@
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 149,
+  "remplies": 151,
   "supplementaires_remplis": 0,
-  "ecarts_ms_screener": 0,
-  "note": "Établissement de crédit (crédit à la consommation et crédit-bail), comptes consolidés en normes marocaines (plan comptable des établissements de crédit), en milliers de dirhams (KMAD) : archétype « bank » comme BMC et BOA. chiffre_affaires = produit net bancaire (PNB), ebe = résultat brut d'exploitation (RBE), dette nette sans objet, aucune ligne « résultat d'exploitation » (cellule vide motivée). RNPG = ligne « 33. Part du groupe » (la ligne « XI. Résultat net du groupe » est le résultat de l'ENSEMBLE). Capitaux propres part du groupe = somme primes + capital + réserves (part du groupe) + résultat (part du groupe). FY2022, FY2023, S1 2023 et S1 2024 : pages image, valeurs lues sur le rendu. FY2019 : aucun dépôt consolidé, colonne comparative du RFA 2020 ; flux 2019 non retenus (comparatifs divergents). S1 2025 : aucun dépôt AMMC, colonne comparative du S1 2026 (le tableau des flux de ce document porte l'exercice 2025 sous l'étiquette 30/06/2025). Nombre d'actions 1 670 250 imprimé au capital de la société mère (nominal 100 DH), aucune opération sur le capital."
+  "ecarts_ms_screener": 1,
+  "note": "Établissement de crédit (crédit à la consommation et crédit-bail), comptes consolidés en normes marocaines (plan comptable des établissements de crédit), en milliers de dirhams (KMAD) : archétype « bank » comme BMC et BOA. chiffre_affaires = produit net bancaire (PNB), ebe = résultat brut d'exploitation (RBE), dette nette sans objet, aucune ligne « résultat d'exploitation » (cellule vide motivée). RNPG = ligne « 33. Part du groupe » (la ligne « XI. Résultat net du groupe » est le résultat de l'ENSEMBLE). Capitaux propres part du groupe = somme primes + capital + réserves (part du groupe) + résultat (part du groupe). FY2022, FY2023, S1 2023 et S1 2024 : pages image, valeurs lues sur le rendu. FY2019 : aucun dépôt consolidé, colonne comparative du RFA 2020 ; flux 2019 lus au RFS 2020 p.56 (colonne 31/12/2019), les totaux 2019 du RFA 2020 p.73 étant ceux de 2018 (détails dans la cellule). FY2024 flux : RFA 2024 p.53 (page image). S1 2025 : aucun dépôt AMMC, colonne comparative du S1 2026 (le tableau des flux de ce document porte l'exercice 2025 sous l'étiquette 30/06/2025). Nombre d'actions 1 670 250 imprimé au capital de la société mère (nominal 100 DH), aucune opération sur le capital."
  }
 }
