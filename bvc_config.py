@@ -997,6 +997,48 @@ SUSPENSIONS: dict = {
         ],
         "dernier_cours_cote": {"date": "2026-10-29", "valeur": 1490.0, "volume": 5297},
     }],
+    # Label'Vie — inscrit le 01/12/2026, AVANT la date d'effet (accord d'Abd
+    # Moutalib du 01/12 : « Ok fais le nécessaire »).
+    # Fusion-absorption de Label'Vie par Retail Holding et introduction de
+    # celle-ci (« LABEL VIE GROUPE », ticker LBG) : la cotation de Label'Vie est
+    # suspendue le 04/12/2026 pour que les teneurs de compte arrêtent les
+    # positions à convertir (8 actions Retail Holding pour 11 Label'Vie).
+    #
+    # ⚠️ SUSPENSION DATÉE DANS LE FUTUR. `est_suspendu` ne la voit qu'à partir
+    # du 04/12 (borne incluse) ; les 01, 02 et 03/12, LBV cote normalement
+    # (tests/test_suspension_lbv.py, contrôle négatif et positif).
+    #
+    # ⚠️ PAS DE REPRISE : Label'Vie est radiée de la cote le 15/12/2026 (même
+    # avis, étape 7). Le passage à Label Vie Groupe relève d'une autre PR
+    # (branche `registre/lbv-vers-label-vie-groupe`).
+    #
+    # À compléter après la séance du 03/12 : `dernier_cours_cote` (la clôture
+    # qui fixe le cours d'admission de LBG = clôture × 11/8, publié par la
+    # Bourse le 04/12). Non inscrit ici : la séance n'a pas eu lieu.
+    #
+    # Pièces (PDF non commités) : datasets/pieces/LBV/index.json.
+    "LBV": [{
+        "depuis": "2026-12-04",
+        "motif": ("fusion-absorption de Label'Vie par Retail Holding (« Label Vie Groupe », LBG) : "
+                  "suspension pour l'arrêté des positions à convertir, à raison de 8 actions "
+                  "Retail Holding pour 11 actions Label'Vie ; radiation de Label'Vie le 15/12/2026"),
+        "source": ("Bourse de Casablanca, avis n° AV-2026-147 du 27/11/2026, p. 2 (calendrier, étape 3 : "
+                   "04/12/2026) ; prospectus visé par l'AMMC le 26/11/2026 (VI/EM/035/2026), p. 1 et p. 30"),
+        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-11/av-2026-147_fr.pdf",
+        "piece": "datasets/pieces/LBV/index.json",
+        "sha256": "d5c545f7f4059ad194895c157f1fde42dcf8e8393383d0f110005eb61a8e3004",
+        "citations": [
+            {"page": 2, "texte": "- Suspension de la cotation des titres de Label'Vie."},
+            {"page": 2, "texte": "- Radiation des actions Label'Vie de la cote de la Bourse de Casablanca"},
+        ],
+        "prospectus": "AMMC, prospectus d'introduction en bourse de Retail Holding, visa VI/EM/035/2026 du 26/11/2026",
+        "prospectus_url": "https://www.casablanca-bourse.com/sites/default/files/pemetteur/2026-11/retail-holding_ipo_035_2026.pdf",
+        "prospectus_sha256": "be4645692e9e88a34bb518365109fc5ca0d764b50189f2020728812002c14624",
+        "prospectus_citations": [
+            {"page": 1, "texte": "Date de suspension de cotation du titre 4 décembre 2026 Label'Vie"},
+            {"page": 14, "texte": "à raison de 8 actions Retail Holding pour 11 actions Label'Vie."},
+        ],
+    }],
 }
 
 
