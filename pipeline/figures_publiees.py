@@ -382,7 +382,7 @@ def empreinte(racine: Path = RACINE, fin: str | None = None) -> str:
 
     import bvc_config as cfg
     h = hashlib.sha256()
-    for t in sorted(cfg.TICKERS_ALL):
+    for t in sorted(cfg.univers_au(fin) if fin else cfg.TICKERS_ALL):
         try:
             b = json.loads((racine / "pipeline" / "candles" / f"{t}.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
@@ -397,11 +397,15 @@ def construire(racine: Path = RACINE, fin: str | None = None, regles: str | None
     import bvc_config as cfg
     regles = verifier(regles or REGLES)
     freq, meta = table_frequences(racine, regles)
+    # L'univers de la date de fin (01/12/2026, CONVERSIONS) : rejouer un passé
+    # antérieur au 15/12 garde Label'Vie ; sans conversion échue, identique à
+    # TICKERS_ALL.
+    univers = cfg.univers_au(fin) if fin else cfg.TICKERS_ALL
     series = {t: charger(racine / "pipeline" / "candles" / f"{t}.json", fin)
-              for t in cfg.TICKERS_ALL}
+              for t in univers}
     cal = calendrier_marche(series)
     titres = {t: analyser(t, series[t], cal, meta["seuil_liquidite_dh"], regles)
-              for t in sorted(cfg.TICKERS_ALL)}
+              for t in sorted(univers)}
     return {
         "_quoi": "Figures, obliques, canaux et gaps constatés — faits datés, pas des prévisions",
         "_ne_pas_editer": "Produit par pipeline/figures_publiees.py ; tests/test_figures_publiees.py le contrôle.",
