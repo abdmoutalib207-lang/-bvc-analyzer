@@ -378,9 +378,15 @@ def a_savoir(ticker: str, meta: dict | None = None, jour: str | None = None) -> 
             registre="SPLITS"))
 
     for p in C.SUSPENSIONS.get(ticker, []):
+        # Une suspension inscrite AVANT sa date d'effet (LBV, avis du 27/11 pour
+        # le 04/12/2026) est annoncée, pas en vigueur : « Cotation suspendue »
+        # se lirait au présent sur un titre qui cote encore.
+        annoncee = bool(jour) and str(jour)[:10] < p["depuis"]
         faits.append(_fait(
-            p["depuis"], "suspension", "Cotation suspendue", p.get("motif") or "",
-            source=p.get("source"), url=p.get("url"), piece=p.get("piece"), sha256=p.get("piece_sha256"),
+            p["depuis"], "suspension",
+            "Suspension de cotation annoncée" if annoncee else "Cotation suspendue", p.get("motif") or "",
+            source=p.get("source"), url=p.get("url"), piece=p.get("piece"),
+            sha256=p.get("piece_sha256") or p.get("sha256"),
             pages=sorted({c["page"] for c in p.get("citations", [])}) or None, registre="SUSPENSIONS"))
         if p.get("reprise"):
             txt = "Reprise de la cotation."
