@@ -22,7 +22,9 @@ CIBLES = ["chiffre_affaires", "ebe", "resultat_exploitation", "resultat_net_ense
           "interets_minoritaires", "capitaux_propres_part_groupe", "dette_nette", "flux_exploitation",
           "flux_investissement", "nombre_actions", "dividende_par_action_propose"]
 # facteur jeton imprimé / valeur_mdh attendu selon l'unité déclarée
-FACTEUR = {"KMAD": 1e3, "MMAD": 1.0, "MDH": 1.0, "DH": 1e6, "milliards MAD": 1e-3, "actions": 1.0, "DH par action": 1.0}
+# TND / TND par action : société tunisienne (ENK, lot 12), valeur_mdh = millions de dinars tunisiens, jamais convertie en MAD
+FACTEUR = {"KMAD": 1e3, "MMAD": 1.0, "MDH": 1.0, "DH": 1e6, "milliards MAD": 1e-3, "actions": 1.0, "DH par action": 1.0,
+           "TND": 1e6, "TND par action": 1.0}
 
 
 def _nombre(tok):
@@ -78,7 +80,10 @@ def _valide_unite(c, ou):
 def test_schema(chemin):
     doc = json.loads(chemin.read_text(encoding="utf-8"))
     assert doc["ticker"] == chemin.stem
-    assert doc["unite"] == "MDH"
+    # un relevé en devise étrangère le dit : unite « MTND » + devise « TND » (ENK) ; sinon MDH
+    assert doc["unite"] == ("MTND" if doc.get("devise") == "TND" else "MDH")
+    if doc.get("devise"):
+        assert doc["devise"] == "TND" and doc["unite"] == "MTND" and doc.get("_devise_note")
     assert set(doc["periodes"]) == set(PERIODES)
     for fn, d in doc["documents"].items():
         assert re.fullmatch(r"[0-9a-f]{64}", d["sha256"]), f"{fn}: sha256"

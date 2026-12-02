@@ -630,7 +630,12 @@ def generer(releves: Path | None = None) -> dict[str, str]:
     src = Path(releves) if releves else RELEVES
     sorties, titres = {}, []
     for f in sorted(src.glob("*.json")):
-        compact = construire(json.loads(f.read_text(encoding="utf-8")))
+        releve = json.loads(f.read_text(encoding="utf-8"))
+        if releve.get("devise") not in (None, "MAD"):
+            # Relevé en devise étrangère (ENK, dinars tunisiens) : l'écran affiche « millions de DH »
+            # en dur, le publier mentirait sur l'unité. Il reste relevé, il n'est pas publié.
+            continue
+        compact = construire(releve)
         if compact is None:
             continue
         sorties[f"{compact['ticker']}.json"] = serialiser(compact)
