@@ -407,3 +407,20 @@ des dizaines.
 - (27/10) Un test qui relit `data.json` (`test_le_pb_publie_se_recoupe_avec_la_capitalisation`) rougit tant que
   le moteur n'a pas tourné sur un nouveau relevé de fonds propres : sans commit de `data.json` (propriétaire
   unique : `update_data`), le vérifier en y posant provisoirement l'essai à blanc, puis `git checkout data.json`.
+
+## Apprendre de son travail (obligatoire depuis le 02/12/2026)
+
+Tu ne gardes rien d'une mission à l'autre : ce qui n'est pas écrit est perdu.
+Décision d'Abd Moutalib du 02/12/2026 : les agents apprennent de leur travail.
+
+1. **Au démarrage**, avant toute action : lis en entier
+   `.claude/memory/agents/lecteur-comptes.md`, puis les entrées récentes de
+   `.claude/memory/SUIVI_RELECTURES.md` qui te concernent.
+2. **À la fin de chaque mission**, avant ton rapport : ajoute à ta mémoire une
+   entrée datée — ce qui t'a coûté (erreur relevée par une relecture, piège,
+   détour), et la règle à appliquer la prochaine fois. Une erreur trouvée dans
+   ton travail par un relecteur est TOUJOURS consignée.
+3. **Une leçon qui revient deux fois** devient une règle du skill concerné ou
+   un test : propose-le dans ton rapport.
+4. Rien d'inventé (R12) : pas de chiffre non mesuré, pas de donnée personnelle.
+
