@@ -147,3 +147,42 @@ def test_non_isole_exige_la_note_des_dettes_citee(chemin):
             nd = c.get("note_dettes") or {}
             assert nd.get("document") in doc["documents"] and isinstance(nd.get("page"), int) and (nd.get("citation") or "").strip(), \
                 f"{chemin.stem} {per} : « non isolé(e)s » sans note de dettes citée (note_dettes)"
+
+
+# ── trésorerie : l'ouverture de N est la clôture de N-1 (règle du lot 12) ───────────────────────
+# Le lot 12 a trouvé un tableau des flux dont les colonnes étaient dans l'ordre inverse de leur en-tête
+# (Agma RFA 2020) : ce qui l'a révélé est la chaîne de trésorerie. Les relevés qui portent les deux valeurs
+# (`flux_exploitation.tresorerie` = {ouverture, cloture}) doivent la respecter, d'un exercice à l'autre et
+# du semestre à l'exercice précédent. Aucun relevé antérieur au lot 12 ne porte ces valeurs : rien à
+# déclarer en xfail aujourd'hui ; si un relevé la viole, nommer le titre ici avec la raison, sans corriger le lot.
+OUVERTURE_A_RELIRE = {}
+
+
+def _tresoreries(doc):
+    out = {}
+    for per, p in doc["periodes"].items():
+        fe = p["donnees"].get("flux_exploitation") or {}
+        t = fe.get("tresorerie")
+        if t and fe.get("valeur_mdh") is not None:
+            out[per] = t
+    return out
+
+
+@pytest.mark.parametrize("chemin", FICHIERS, ids=lambda p: p.stem)
+def test_tresorerie_ouverture_egale_cloture_precedente(chemin):
+    if chemin.stem in OUVERTURE_A_RELIRE:
+        pytest.xfail(OUVERTURE_A_RELIRE[chemin.stem])
+    doc = json.loads(chemin.read_text(encoding="utf-8"))
+    ts = _tresoreries(doc)
+    for per, t in ts.items():
+        for k in ("ouverture", "cloture"):
+            assert isinstance(t[k].get("valeur_mdh"), (int, float)), f"{chemin.stem} {per} {k}"
+            _valide_pointeur(doc, t[k], f"{chemin.stem} {per} trésorerie {k}")
+            _valide_unite(t[k], f"{chemin.stem} {per} trésorerie {k}")
+    for per, t in ts.items():
+        an = int(per[-4:])
+        prev = ts.get(f"FY{an - 1}")
+        if prev is None:
+            continue
+        o, c = t["ouverture"]["valeur_mdh"], prev["cloture"]["valeur_mdh"]
+        assert abs(o - c) <= max(0.0025, 1e-5 * abs(c)), f"{chemin.stem} {per} : ouverture {o} ≠ clôture {c} de l'exercice {an - 1}"

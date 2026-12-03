@@ -247,6 +247,15 @@ _RAISONS = (
      "Non retenu : le tableau des flux du semestre n'imprime aucune acquisition d'immobilisations et son flux d'investissement est incohérent avec le reste du document."),
     (r"^dividende par action non imprimé",
      "Non relevé : le document n'imprime pas le dividende par action (montant global seulement)."),
+    # lot 12 (DSW, AGM, ENK, SLM)
+    (r"^aucun état consolidé : la liste AMMC",
+     "Non relevé : la liste AMMC de l'émetteur ne porte que des rapports sociaux pour cet exercice ; aucun état consolidé n'est déposé."),
+    (r"^aucun état consolidé dans le rapport annuel",
+     "Non relevé : le rapport annuel de cet exercice n'imprime que les états sociaux ; aucun état consolidé n'y figure."),
+    (r"^aucun état consolidé dans le dépôt semestriel",
+     "Non relevé : le dépôt semestriel de cette période ne contient que les comptes sociaux et le rapport de gestion ; aucun état consolidé n'y figure."),
+    (r"^états consolidés détaillés non imprimés",
+     "Non relevé : le dépôt semestriel ne donne que quatre agrégats consolidés (chiffre d'affaires, résultat d'exploitation courant, résultat net, capitaux propres), pas les états détaillés."),
     (r"non lu|non relevé|non établi|non repris",
      "Non relevé : cette ligne n'a pas été lue pour cette période (ce qui ne veut pas dire "
      "qu'elle n'est pas publiée)."),

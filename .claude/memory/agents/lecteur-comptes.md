@@ -63,3 +63,15 @@ Ce qui a coûté, mesuré sur ce lot (4 titres, 362 cellules cibles remplies sur
 À proposer comme règle ou test : (1) un test qui refuse un relevé dont l'unité n'est pas MDH sans `devise` (fait pour ENK dans ce
 lot) ; (2) la vérification ouverture(N) = clôture(N-1) du tableau des flux (récidive possible : ATL 2025, Agma 2020, Eqdom 2019 ont
 tous eu une colonne de flux décalée).
+
+### Suite du lot 12 (03/12/2026) — AGM et ENK complétés, contrôle de trésorerie
+
+- Complété après la consigne du coordinateur : ENK FY2019-FY2025 + S1 2021 (90 cellules), AGM 57. Mesuré : 37 écarts avec le tiers sur
+  ENK (contre 8 avant) dès qu'on lit des exercices où le tiers lit visiblement une autre base (IFRS) ; consigné, pas aligné.
+- **Ce qui a coûté** : un correctif de script (`str.index` sur un motif qui apparaissait deux fois) a supprimé la moitié du script
+  AGM ; rattrapé parce que le script a levé une `NameError`. → Règle : patcher par ancre UNIQUE vérifiée (`assert s.count(...) == 1`).
+  Une regex qui consomme le premier chiffre du montant (`\(?\d` au lieu d'un lookahead) a donné « 8,487 » pour 78,487 ; rattrapée par
+  la comparaison aux valeurs déjà lues. → Règle : lookahead pour tout ancrage de colonne, et relire la première valeur lue.
+- **Ce qui était faux dans mon rapport précédent** : j'avais écrit « non lus : états consolidés des RFA 2023-2025 » sans les avoir
+  ouverts. Ouverts : ils n'impriment que des états sociaux. Un « non lu » est une dette à solder, pas un motif.
+- Règle devenue test : ouverture(N) = clôture(N-1), `tests/test_etats_financiers_schema.py` (relevés portant `tresorerie`).
