@@ -20,3 +20,5 @@ baissé d'un lot à l'autre (3, 5, 7 — sur trois lots seulement, dont la
 difficulté varie). Rien ne permet encore d'alléger la relecture. La mémoire par
 agent (`.claude/memory/agents/`) est en place depuis cette date : c'est sur les
 lots suivants qu'on verra si elle fait baisser la colonne « décision ».
+
+| 13 | MIC, AFM, MGL, DAR | 56 / à venir | 0 (à confirmer par la relecture) | à venir | lot en attente de relecture |

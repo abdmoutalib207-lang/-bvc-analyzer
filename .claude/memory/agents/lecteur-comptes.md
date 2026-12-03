@@ -33,3 +33,14 @@ les erreurs étaient des **décisions** prises sans avoir tout ouvert :
 - **Motifs de cellule vide inexacts** (UNI S1 2022 « colonnes mêlées », UNI
   nombre d'actions « moyen »).
   → Règle : un motif se vérifie comme un chiffre.
+
+## 03/12/2026 — lot 13 (MIC, AFM, MGL, DAR)
+
+Ce qui a coûté :
+- **Citations d'image écrites de mémoire** : pour H1-2019 de Dari j'avais composé une citation avec des colonnes « précédent » que je n'avais pas lues (une valeur reprise d'une autre ligne). Rattrapé avant l'écriture ; règle : une citation d'image ne contient que ce qui a été lu à l'écran, le reste se tait.
+- **Regex de libellé trop large** : « Capital » matchait « …liées au capital » (capitaux propres de Maghrebail à 1 165 au lieu de 889). Le recoupement avec le total « capitaux propres et assimilés » l'a révélé. Règle : toute somme de postes se recoupe à un total imprimé ou à l'exercice suivant avant d'être gardée.
+- **Unité mal passée en paramètre** (`cell(…, "DH")` pris pour la colonne) : dette de 1 051 MDH au lieu de 1,05. Règle : lire l'ordre des arguments, et regarder tout ordre de grandeur aberrant dans le tableau de synthèse.
+- **Liste AMMC « États financiers » incomplète** : Dari n'y a ni S1 2020 ni S1 2025, mais la liste des communiqués de l'émetteur porte ces comptes. Règle : toujours ouvrir les deux listes avant d'écrire « aucun dépôt ».
+- **Signe des minoritaires** différent d'un état à l'autre dans un même dépôt (AFMA) : le signe se fixe par ensemble − part du groupe.
+- Motif réutilisé à tort : mon motif Maghrebail tombait sur celui des assureurs dans `_RAISONS` (ordre des motifs) ; je l'ai reformulé. Règle : lister toutes les raisons avec `raison_publique` avant de générer.
+Lot suivant : vérifier les S1 2020 et S1 2022 de Maghrebail (flux), les originaux image de Dari 2020 et 2024, et les valeurs du tiers FY2022-2024 de Dari restées non tranchées. Leçon récurrente à proposer en test : recouper chaque somme de postes à un total imprimé.

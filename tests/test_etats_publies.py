@@ -56,8 +56,8 @@ def _ligne(texte):
 # ── 1. sortie exacte du générateur, 2. poids ───────────────────────────────
 
 def test_les_titres_des_lots_sont_la():
-    assert TITRES == ["ADH", "ADI", "AKD", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT",
-                      "CSR", "DHO", "EQD", "GAZ", "HAL", "HPS", "IAM", "JET", "LBV", "LES", "LHM", "MNG", "MSA", "MUT", "NEJ", "OUL",
+    assert TITRES == ["ADH", "ADI", "AFM", "AKD", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT",
+                      "CSR", "DAR", "DHO", "EQD", "GAZ", "HAL", "HPS", "IAM", "JET", "LBV", "LES", "LHM", "MGL", "MIC", "MNG", "MSA", "MUT", "NEJ", "OUL",
                       "PPM", "RDS", "RIS", "SAF", "SBS", "SGTM", "SMI", "SNA", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE",
                       "WAF"]
 
@@ -135,7 +135,7 @@ def test_chaque_valeur_a_document_page_citation(t):
             assert c["s"] in ("p", "c"), ou
             source(c, ou)
             assert c.get("u") or docs[c["d"]].get("un"), f"{ou} : unité imprimée"
-    assert n > (60 if t == "SMI" else 40 if t in ("CMGP", "SRM", "T2S", "PPM") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025
+    assert n > (60 if t == "SMI" else 90 if t == "MGL" else 40 if t in ("CMGP", "SRM", "T2S", "PPM") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # MGL (lot 13) : 97 valeurs, états de FY2017 et de S1 2023 absents ou en image, pas de part du groupe ; T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025
 
 
 # ── 4. fidélité au relevé, cellule par cellule ──────────────────────────────
