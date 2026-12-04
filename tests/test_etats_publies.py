@@ -25,7 +25,10 @@ from pipeline import etats_publies as EP
 RACINE = Path(__file__).resolve().parent.parent
 RELEVES = RACINE / "datasets" / "etats_financiers"
 PUBLIES = RACINE / "datasets" / "etats_publies"
-TITRES = sorted(f.stem for f in RELEVES.glob("*.json"))
+# Relevés en devise étrangère (dinars tunisiens) : relevés mais NON publiés (l'écran dit « millions de DH » en dur).
+NON_PUBLIES = {"ENK"}
+RELEVES_LISTE = sorted(f.stem for f in RELEVES.glob("*.json"))
+TITRES = [t for t in RELEVES_LISTE if t not in NON_PUBLIES]
 STATUT = {"publie": "p", "lu_dans_document_ulterieur_comparatif": "c",
           "calcule_depuis_composantes_publiees": "k"}
 MARGES = {"marge_exploitation": ("resultat_exploitation", "chiffre_affaires"),
@@ -56,10 +59,7 @@ def _ligne(texte):
 # ── 1. sortie exacte du générateur, 2. poids ───────────────────────────────
 
 def test_les_titres_des_lots_sont_la():
-    assert TITRES == ["ADH", "ADI", "AFM", "AKD", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT",
-                      "CSR", "DAR", "DHO", "EQD", "GAZ", "HAL", "HPS", "IAM", "JET", "LBV", "LES", "LHM", "MGL", "MIC", "MNG", "MSA", "MUT", "NEJ", "OUL",
-                      "PPM", "RDS", "RIS", "SAF", "SBS", "SGTM", "SMI", "SNA", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE",
-                      "WAF"]
+    assert RELEVES_LISTE == ["ADH", "ADI", "AFM", "AGM", "AKD", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "CSR", "DAR", "DHO", "DSW", "ENK", "EQD", "GAZ", "HAL", "HPS", "IAM", "JET", "LBV", "LES", "LHM", "MGL", "MIC", "MNG", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS", "RIS", "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():
@@ -135,7 +135,7 @@ def test_chaque_valeur_a_document_page_citation(t):
             assert c["s"] in ("p", "c"), ou
             source(c, ou)
             assert c.get("u") or docs[c["d"]].get("un"), f"{ou} : unité imprimée"
-    assert n > (60 if t == "SMI" else 40 if t in ("CMGP", "SRM", "T2S", "PPM") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025
+    assert n > (60 if t == "SMI" else 40 if t in ("CMGP", "SRM", "T2S", "PPM", "AGM") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025 ; AGM (lot 12) : états consolidés en pages image lus pour FY2019-FY2022 seulement, communiqués pour le reste
 
 
 # ── 4. fidélité au relevé, cellule par cellule ──────────────────────────────
@@ -229,7 +229,7 @@ def test_variations_et_marges_recalculees(t):
                     assert b["v"] > 0 and m["v"] == round(a["v"] / b["v"] * 100, 1)
                 else:
                     assert "v" not in a or "v" not in b or b["v"] <= 0
-    assert n_var > (10 if t in ("CMGP", "SRM", "CASH", "SGTM", "VCNE", "T2S") else 25 if t in ("PPM", "UNI") else 20 if t in ("AKD", "RDS") else 50)       # PPM (comptes sociaux, états en image pour 2020-2021 et les semestres 2021-2025) et UNI (dépôts en image 2016-2018, états semestriels en image) : couverture partielle ; AKD : quatre exercices et quatre semestres seulement (introduit fin 2022) ; RDS : exercices 2019-2025, semestres 2022-2026 seulement, tableau des flux absent ; CASH, SGTM, VCNE : variations de FY2025 et H1-2026 seulement (introduits en 2025)
+    assert n_var > (10 if t in ("CMGP", "SRM", "CASH", "SGTM", "VCNE", "T2S") else 25 if t in ("PPM", "UNI", "AGM") else 20 if t in ("AKD", "RDS") else 50)       # PPM (comptes sociaux, états en image pour 2020-2021 et les semestres 2021-2025) et UNI (dépôts en image 2016-2018, états semestriels en image) : couverture partielle ; AKD : quatre exercices et quatre semestres seulement (introduit fin 2022) ; RDS : exercices 2019-2025, semestres 2022-2026 seulement, tableau des flux absent ; CASH, SGTM, VCNE : variations de FY2025 et H1-2026 seulement (introduits en 2025)
     if t in ("ADI", "MNG"):                      # pertes relues dans les relevés : des « ns » existent
         assert n_ns >= 1
 
