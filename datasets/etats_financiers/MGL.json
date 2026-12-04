@@ -1,0 +1,4231 @@
+{
+ "schema": "etats_financiers/1",
+ "ticker": "MGL",
+ "nom": "Maghrebail",
+ "emetteur_ammc_id": 2795,
+ "unite": "MDH",
+ "perimetre_principal": "social",
+ "archetype": "bank",
+ "periodes": {
+  "FY2016": {
+   "type": "annuel",
+   "cloture": "2016-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 87.1,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 388.843,
+     "unite_source": "KMAD",
+     "valeur_source": "388 843",
+     "document": "Maghrebail_2016.pdf",
+     "page": 2,
+     "citation": "PRODUIT NET 388 843 158 712",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 87.114,
+     "unite_source": "KMAD",
+     "valeur_source": "87 114",
+     "document": "Maghrebail_2016.pdf",
+     "page": 2,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 87 114 64 369",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 87.1,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 310.949,
+     "unite_source": "KMAD",
+     "valeur_source": "310 949",
+     "document": "Maghrebail_2016.pdf",
+     "page": 2,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 310 949 88 416",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 829.371,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 829.4,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 16"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 414.788,
+       "unite_source": "KMAD",
+       "valeur_source": "414 788",
+       "document": "Maghrebail_2016.pdf",
+       "page": 2,
+       "citation": "Rserves et primes lies au capital 414 788 411 569",
+       "entete_colonnes": null,
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_2016.pdf",
+       "page": 2,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": null,
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 189.051,
+       "unite_source": "KMAD",
+       "valeur_source": "189 051",
+       "document": "Maghrebail_2016.pdf",
+       "page": 2,
+       "citation": "Report  nouveau (+/-) 189 051 191 573",
+       "entete_colonnes": null,
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 87.114,
+       "unite_source": "KMAD",
+       "valeur_source": "87 114",
+       "document": "Maghrebail_2016.pdf",
+       "page": 2,
+       "citation": "Rsultat net de l'exercice (+/-) 87 114 64 369",
+       "entete_colonnes": null,
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -44.433,
+     "unite_source": "KMAD",
+     "valeur_source": "-44 433",
+     "document": "Maghrebail_2016.pdf",
+     "page": 3,
+     "citation": "III. D'EXPLOITATION -44 433 -139 811",
+     "entete_colonnes": "Autre clientle 31/12/2016 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -33.319,
+     "unite_source": "KMAD",
+     "valeur_source": "-33 319",
+     "document": "Maghrebail_2016.pdf",
+     "page": 3,
+     "citation": "IV. D'INVESTISSEMENT -33 319 -75 361",
+     "entete_colonnes": "Autre clientle 31/12/2016 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_2016.pdf",
+     "page": 5,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 47.0,
+     "unite_source": "DH par action",
+     "valeur_source": "47",
+     "document": "Maghrebail_2016.pdf",
+     "page": 1,
+     "citation": "Dividendes (47 dh) 65.056.554,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation du résultat 2016 (65 056 554 DH ÷ 1 384 182 = 47) ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "FY2017": {
+   "type": "annuel",
+   "cloture": "2017-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 93.3,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "document introuvable : la fiche AMMC de l'exercice 2017 n'a aucune pièce jointe ; les colonnes 31/12/2017 sont imprimées dans le dépôt 2018 (Maghrebail_2018.pdf, image), seules les lignes ci-dessus y ont été relues",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "document introuvable : la fiche AMMC de l'exercice 2017 n'a aucune pièce jointe ; les colonnes 31/12/2017 sont imprimées dans le dépôt 2018 (Maghrebail_2018.pdf, image), seules les lignes ci-dessus y ont été relues",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "dividende par action non imprimé dans la pièce de la période (état des résultats des trois derniers exercices relevé de l'exercice 2019 à 2025)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans la pièce de la période (le capital de 138 418 200 DH est imprimé aux exercices 2021 à 2025 avec 1 384 182 titres de 100 DH)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 351.882,
+     "unite_source": "KMAD",
+     "valeur_source": "351 882",
+     "document": "Maghrebail_2018.pdf",
+     "page": 2,
+     "citation": "III. PRODUIT NET 426 945 351 882",
+     "entete_colonnes": "COMPTE DE PRODUITS ET CHARGES (en milliers de dirhams) : 31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran; aucune pièce jointe à la fiche AMMC de l'exercice 2017 : colonne 31/12/2017 du dépôt 2018 (image, lu sur le rendu)"
+    },
+    "ebe": {
+     "valeur_mdh": 269.971,
+     "unite_source": "KMAD",
+     "valeur_source": "269 971",
+     "document": "Maghrebail_2018.pdf",
+     "page": 2,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 346 596 269 971",
+     "entete_colonnes": "ETAT DES SOLDES DE GESTION (en milliers de dirhams) : 31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran; aucune pièce jointe à la fiche AMMC de l'exercice 2017 : colonne 31/12/2017 du dépôt 2018 (image, lu sur le rendu)"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 93.315,
+     "unite_source": "KMAD",
+     "valeur_source": "93 315",
+     "document": "Maghrebail_2018.pdf",
+     "page": 2,
+     "citation": "IX. RESULTAT NET DE L'EXERCICE 100 237 93 315",
+     "entete_colonnes": "COMPTE DE PRODUITS ET CHARGES (en milliers de dirhams) : 31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 93.3,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran; aucune pièce jointe à la fiche AMMC de l'exercice 2017 : colonne 31/12/2017 du dépôt 2018 (image, lu sur le rendu)"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 857.62,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 857.6,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 17"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_2018.pdf",
+       "page": 2,
+       "citation": "11.Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF (en milliers de dirhams) : 31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_2018.pdf",
+       "page": 2,
+       "citation": "12.Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF (en milliers de dirhams) : 31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 210.729,
+       "unite_source": "KMAD",
+       "valeur_source": "210 729",
+       "document": "Maghrebail_2018.pdf",
+       "page": 2,
+       "citation": "14.Report à nouveau (+/-) 234 835 210 729",
+       "entete_colonnes": "PASSIF (en milliers de dirhams) : 31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 93.315,
+       "unite_source": "KMAD",
+       "valeur_source": "93 315",
+       "document": "Maghrebail_2018.pdf",
+       "page": 2,
+       "citation": "16.Résultat net de l'exercice (+/-) 100 237 93 315",
+       "entete_colonnes": "PASSIF (en milliers de dirhams) : 31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      }
+     },
+     "note": "aucune pièce jointe à la fiche AMMC de l'exercice 2017 : colonne 31/12/2017 du dépôt 2018 (image, lu sur le rendu) ; recoupé au total du passif 12 178 308 et au pont du report à nouveau 2018 (210 729 + 93 315 − 69 209 = 234 835)"
+    }
+   }
+  },
+  "FY2018": {
+   "type": "annuel",
+   "cloture": "2018-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 100.2,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 426.945,
+     "unite_source": "KMAD",
+     "valeur_source": "426 945",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 19,
+     "citation": "III. PRODUIT NET 383 896 426 945",
+     "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "aucun dépôt annuel exploitable à la fiche de l'exercice 2018 (document en image) : colonne 31/12/2018 du dépôt de l'exercice 2019"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 100.237,
+     "unite_source": "KMAD",
+     "valeur_source": "100 237",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 19,
+     "citation": "IX. RÉSULTAT NET DE L’EXERCICE 106 619 100 237",
+     "entete_colonnes": "HORS BILAN Notes 31/12/2019 31/12/2018 Reprises de provisions pour créances en souffrance 106 965 51 664",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 100.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "aucun dépôt annuel exploitable à la fiche de l'exercice 2018 (document en image) : colonne 31/12/2018 du dépôt de l'exercice 2019"
+    },
+    "ebe": {
+     "valeur_mdh": 346.596,
+     "unite_source": "KMAD",
+     "valeur_source": "346 596",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 20,
+     "citation": "RÉSULTAT BRÛT D’EXPLOITATION 299 353 346 596",
+     "entete_colonnes": "I - TABLEAU DE FORMATION DES RÉSULTATS 31/12/2019 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "aucun dépôt annuel exploitable à la fiche de l'exercice 2018 (document en image) : colonne 31/12/2018 du dépôt de l'exercice 2019"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 888.648,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 888.6,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 18"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 234.835,
+       "unite_source": "KMAD",
+       "valeur_source": "234 835",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Report à nouveau (+/-) 265 863 234 835",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 100.237,
+       "unite_source": "KMAD",
+       "valeur_source": "100 237",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Résultat net de l’exercice (+/-) 106 619 100 237",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "note": "aucun dépôt annuel exploitable à la fiche de l'exercice 2018 (document en image) : colonne 31/12/2018 du dépôt de l'exercice 2019"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 284.705,
+     "unite_source": "KMAD",
+     "valeur_source": "284 705",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 3,
+     "citation": "III. FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'EXPLOITATION -123 374 284 705",
+     "entete_colonnes": "publics financiers 30/06/2019 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "colonne 31/12/2018 du tableau des flux du S1 2019 (le dépôt annuel 2018 est en image)"
+    },
+    "flux_investissement": {
+     "valeur_mdh": -29.102,
+     "unite_source": "KMAD",
+     "valeur_source": "-29 102",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 3,
+     "citation": "IV. FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT -1 090 -29 102",
+     "entete_colonnes": "publics financiers 30/06/2019 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "colonne 31/12/2018 du tableau des flux du S1 2019 (le dépôt annuel 2018 est en image)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 50.0,
+     "unite_source": "DH par action",
+     "valeur_source": "50,00",
+     "document": "Maghrebail_RFA_2020.pdf",
+     "page": 6,
+     "citation": "Dividende par action 50,00 50,00 30,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "chiffres clés du RFA 2020 (colonnes 2018, 2019, 2020 : 50, 50, 30) ; pont du report à nouveau : 234 835 + 100 237 − 265 863 = 69 209 = 50 × 1 384,182"
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans la pièce de la période (le capital de 138 418 200 DH est imprimé aux exercices 2021 à 2025 avec 1 384 182 titres de 100 DH)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "FY2019": {
+   "type": "annuel",
+   "cloture": "2019-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 106.6,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 383.896,
+     "unite_source": "KMAD",
+     "valeur_source": "383 896",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 19,
+     "citation": "III. PRODUIT NET 383 896 426 945",
+     "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 106.619,
+     "unite_source": "KMAD",
+     "valeur_source": "106 619",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 19,
+     "citation": "IX. RÉSULTAT NET DE L’EXERCICE 106 619 100 237",
+     "entete_colonnes": "HORS BILAN Notes 31/12/2019 31/12/2018 Reprises de provisions pour créances en souffrance 106 965 51 664",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 106.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 299.353,
+     "unite_source": "KMAD",
+     "valeur_source": "299 353",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 20,
+     "citation": "RÉSULTAT BRÛT D’EXPLOITATION 299 353 346 596",
+     "entete_colonnes": "I - TABLEAU DE FORMATION DES RÉSULTATS 31/12/2019 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 926.058,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 926.1,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 19"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 265.863,
+       "unite_source": "KMAD",
+       "valeur_source": "265 863",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Report à nouveau (+/-) 265 863 234 835",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 106.619,
+       "unite_source": "KMAD",
+       "valeur_source": "106 619",
+       "document": "Maghrebail_RFA_2019.pdf",
+       "page": 19,
+       "citation": "Résultat net de l’exercice (+/-) 106 619 100 237",
+       "entete_colonnes": "PASSIF Notes 31/12/2019 31/12/2018 III. PRODUIT NET 383 896 426 945",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -8.12,
+     "unite_source": "KMAD",
+     "valeur_source": "-8 120",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 4,
+     "citation": "III. 104 472 -8 120",
+     "entete_colonnes": "et assimilés publics non 30/06/2020 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "colonne 31/12/2019 du tableau des flux du S1 2020 (le RFA 2019 n'imprime pas de tableau des flux) ; libellé non imprimé sur la ligne du montant"
+    },
+    "flux_investissement": {
+     "valeur_mdh": -1.763,
+     "unite_source": "KMAD",
+     "valeur_source": "-1 763",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 4,
+     "citation": "IV. -3 990 -1 763",
+     "entete_colonnes": "et assimilés publics non 30/06/2020 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "colonne 31/12/2019 du tableau des flux du S1 2020 (le RFA 2019 n'imprime pas de tableau des flux) ; libellé non imprimé sur la ligne du montant"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 21,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 50.0,
+     "unite_source": "DH par action",
+     "valeur_source": "50",
+     "document": "Maghrebail_RFA_2019.pdf",
+     "page": 21,
+     "citation": "Dividendes (50 dh) 69 209 100,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation du résultat 2019 ; pont du report à nouveau : 265 863 + 106 619 − 303 273 = 69 209 = 50 × 1 384,182 ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "FY2020": {
+   "type": "annuel",
+   "cloture": "2020-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 64.2,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 392.472,
+     "unite_source": "KMAD",
+     "valeur_source": "392 472",
+     "document": "Maghrebail_RFA_2020.pdf",
+     "page": 21,
+     "citation": "III. PRODUIT NET 392 472 383 896",
+     "entete_colonnes": "PASSIF Notes 31/12/2020 31/12/2019 Autres charges bancaires 5 241 4 237",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 64.241,
+     "unite_source": "KMAD",
+     "valeur_source": "64 241",
+     "document": "Maghrebail_RFA_2020.pdf",
+     "page": 21,
+     "citation": "IX. RÉSULTAT NET DE L’EXERCICE 64 241 106 619",
+     "entete_colonnes": "HORS BILAN Notes 31/12/2020 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 64.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 310.189,
+     "unite_source": "KMAD",
+     "valeur_source": "310 189",
+     "document": "Maghrebail_RFA_2020.pdf",
+     "page": 22,
+     "citation": "RÉSULTAT BRUT D’EXPLOITATION 310 189 299 353",
+     "entete_colonnes": "I - TABLEAU DE FORMATION DES RÉSULTATS 31/12/2020 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 921.09,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 921.1,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 20"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFA_2020.pdf",
+       "page": 21,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF Notes 31/12/2020 31/12/2019 Autres charges bancaires 5 241 4 237",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFA_2020.pdf",
+       "page": 21,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF Notes 31/12/2020 31/12/2019 Autres charges bancaires 5 241 4 237",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 303.273,
+       "unite_source": "KMAD",
+       "valeur_source": "303 273",
+       "document": "Maghrebail_RFA_2020.pdf",
+       "page": 21,
+       "citation": "Report à nouveau (+/-) 303 273 265 863",
+       "entete_colonnes": "PASSIF Notes 31/12/2020 31/12/2019 Autres charges bancaires 5 241 4 237",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 64.241,
+       "unite_source": "KMAD",
+       "valeur_source": "64 241",
+       "document": "Maghrebail_RFA_2020.pdf",
+       "page": 21,
+       "citation": "Résultat net de l’exercice (+/-) 64 241 106 619",
+       "entete_colonnes": "PASSIF Notes 31/12/2020 31/12/2019 Autres charges bancaires 5 241 4 237",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 661.742,
+     "unite_source": "KMAD",
+     "valeur_source": "661 742",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 43,
+     "citation": "III. D'EXPLOITATION -230 407 661 742",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "colonne 31/12/2020 du tableau des flux du RFA 2021 (le RFA 2020 n'imprime pas de tableau des flux)"
+    },
+    "flux_investissement": {
+     "valeur_mdh": -3.869,
+     "unite_source": "KMAD",
+     "valeur_source": "-3 869",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 43,
+     "citation": "IV. D'INVESTISSEMENT -2 840 -3 869",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "colonne 31/12/2020 du tableau des flux du RFA 2021 (le RFA 2020 n'imprime pas de tableau des flux)"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFA_2020.pdf",
+     "page": 23,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 30.0,
+     "unite_source": "DH par action",
+     "valeur_source": "30",
+     "document": "Maghrebail_RFA_2020.pdf",
+     "page": 14,
+     "citation": "Dividendes (30 dh/action) 41 525 460,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation du résultat 2020 (41 525 460 DH ÷ 1 384 182 = 30) ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "FY2021": {
+   "type": "annuel",
+   "cloture": "2021-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 99.1,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 363.141,
+     "unite_source": "KMAD",
+     "valeur_source": "363 141",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 41,
+     "citation": "III.PRODUIT NET 363 141 392 472",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 99.051,
+     "unite_source": "KMAD",
+     "valeur_source": "99 051",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 41,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 99 051 64 241",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 99.1,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 278.005,
+     "unite_source": "KMAD",
+     "valeur_source": "278 005",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 42,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 278 005 310 189",
+     "entete_colonnes": "I - TABLEAU DE FORMATION DES RESULTATS 31/12/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 978.616,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 978.6,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 21"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFA_2021.pdf",
+       "page": 39,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF NOTES 31/12/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFA_2021.pdf",
+       "page": 39,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF NOTES 31/12/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 325.989,
+       "unite_source": "KMAD",
+       "valeur_source": "325 989",
+       "document": "Maghrebail_RFA_2021.pdf",
+       "page": 39,
+       "citation": "Report à nouveau (+/-) 325 989 303 273",
+       "entete_colonnes": "PASSIF NOTES 31/12/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 99.051,
+       "unite_source": "KMAD",
+       "valeur_source": "99 051",
+       "document": "Maghrebail_RFA_2021.pdf",
+       "page": 39,
+       "citation": "Résultat net de l'exercice (+/-) 99 051 64 241",
+       "entete_colonnes": "PASSIF NOTES 31/12/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -230.407,
+     "unite_source": "KMAD",
+     "valeur_source": "-230 407",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 43,
+     "citation": "III. D'EXPLOITATION -230 407 661 742",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -2.84,
+     "unite_source": "KMAD",
+     "valeur_source": "-2 840",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 43,
+     "citation": "IV. D'INVESTISSEMENT -2 840 -3 869",
+     "entete_colonnes": "31/12/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 67,
+     "citation": "TOTAL CAPITAL 1 384 182 1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 50.0,
+     "unite_source": "DH par action",
+     "valeur_source": "50",
+     "document": "Maghrebail_RFA_2021.pdf",
+     "page": 26,
+     "citation": "Dividendes (50 dh/action) 69 209 100,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation du résultat 2021 ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "FY2022": {
+   "type": "annuel",
+   "cloture": "2022-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 119.0,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 440.734,
+     "unite_source": "KMAD",
+     "valeur_source": "440 734",
+     "document": "Maghrebail_RFA_2022.pdf",
+     "page": 38,
+     "citation": "III.PRODUIT NET 440 734 363 141",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 118.952,
+     "unite_source": "KMAD",
+     "valeur_source": "118 952",
+     "document": "Maghrebail_RFA_2022.pdf",
+     "page": 38,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 118 952 99 051",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 119.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 356.842,
+     "unite_source": "KMAD",
+     "valeur_source": "356 842",
+     "document": "Maghrebail_RFA_2022.pdf",
+     "page": 39,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 356 842 278 005",
+     "entete_colonnes": "I - TABLEAU DE FORMATION DES RESULTATS 31/12/2022 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1028.359,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFA_2022.pdf",
+       "page": 35,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF NOTES 31/12/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFA_2022.pdf",
+       "page": 35,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF NOTES 31/12/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 355.831,
+       "unite_source": "KMAD",
+       "valeur_source": "355 831",
+       "document": "Maghrebail_RFA_2022.pdf",
+       "page": 35,
+       "citation": "Report à nouveau (+/-) 355 831 325 989",
+       "entete_colonnes": "PASSIF NOTES 31/12/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 118.952,
+       "unite_source": "KMAD",
+       "valeur_source": "118 952",
+       "document": "Maghrebail_RFA_2022.pdf",
+       "page": 35,
+       "citation": "Résultat net de l'exercice (+/-) 118 952 99 051",
+       "entete_colonnes": "PASSIF NOTES 31/12/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 31.271,
+     "unite_source": "KMAD",
+     "valeur_source": "31 271",
+     "document": "Maghrebail_RFA_2022.pdf",
+     "page": 41,
+     "citation": "III. D'EXPLOITATION 31 271 -230 407",
+     "entete_colonnes": "31/12/2022 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 0.204,
+     "unite_source": "KMAD",
+     "valeur_source": "204",
+     "document": "Maghrebail_RFA_2022.pdf",
+     "page": 41,
+     "citation": "IV. D'INVESTISSEMENT 204 -2 840",
+     "entete_colonnes": "31/12/2022 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFA_2022.pdf",
+     "page": 73,
+     "citation": "TOTAL CAPITAL 1 384 182 1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 50.0,
+     "unite_source": "DH par action",
+     "valeur_source": "50",
+     "document": "Maghrebail_RFA_2022.pdf",
+     "page": 23,
+     "citation": "Dividendes (50 dh/action) 69 209 100,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation du résultat 2022 ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "FY2023": {
+   "type": "annuel",
+   "cloture": "2023-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 127.8,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 332.124,
+     "unite_source": "KMAD",
+     "valeur_source": "332 124",
+     "document": "Maghrebail_RFA_2023.pdf",
+     "page": 40,
+     "citation": "III.PRODUIT NET 332 124 440 734",
+     "entete_colonnes": "31/12/2023 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 127.808,
+     "unite_source": "KMAD",
+     "valeur_source": "127 808",
+     "document": "Maghrebail_RFA_2023.pdf",
+     "page": 40,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 127 808 118 952",
+     "entete_colonnes": "31/12/2023 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 127.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 247.655,
+     "unite_source": "KMAD",
+     "valeur_source": "247 655",
+     "document": "Maghrebail_RFA_2023.pdf",
+     "page": 42,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 247 655 356 842",
+     "entete_colonnes": "I - TABLEAU DE FORMATION DES RESULTATS 31/12/2023 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1086.958,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFA_2023.pdf",
+       "page": 38,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFA_2023.pdf",
+       "page": 38,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 405.574,
+       "unite_source": "KMAD",
+       "valeur_source": "405 574",
+       "document": "Maghrebail_RFA_2023.pdf",
+       "page": 38,
+       "citation": "Report à nouveau (+/-) 405 574 355 831",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 127.808,
+       "unite_source": "KMAD",
+       "valeur_source": "127 808",
+       "document": "Maghrebail_RFA_2023.pdf",
+       "page": 38,
+       "citation": "Résultat net de l'exercice (+/-) 127 808 118 952",
+       "entete_colonnes": "PASSIF 31/12/2023 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -293.376,
+     "unite_source": "KMAD",
+     "valeur_source": "-293 376",
+     "document": "Maghrebail_RFA_2023.pdf",
+     "page": 44,
+     "citation": "III. D'EXPLOITATION -293 376 31 271",
+     "entete_colonnes": "31/12/2023 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 0.355,
+     "unite_source": "KMAD",
+     "valeur_source": "355",
+     "document": "Maghrebail_RFA_2023.pdf",
+     "page": 44,
+     "citation": "IV. D'INVESTISSEMENT 355 204",
+     "entete_colonnes": "31/12/2023 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFA_2023.pdf",
+     "page": 76,
+     "citation": "TOTAL CAPITAL 1 384 182 1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 50.0,
+     "unite_source": "DH par action",
+     "valeur_source": "50",
+     "document": "Maghrebail_RFA_2023.pdf",
+     "page": 26,
+     "citation": "Dividendes (50 dh/action) 69 209 100,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation du résultat 2023 ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "FY2024": {
+   "type": "annuel",
+   "cloture": "2024-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 135.6,
+      "ms_libelle": "Résultat net part du groupe"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 377.618,
+     "unite_source": "KMAD",
+     "valeur_source": "377 618",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 37,
+     "citation": "III.PRODUIT NET 377 618 332 124",
+     "entete_colonnes": "31/12/2024 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 135.634,
+     "unite_source": "KMAD",
+     "valeur_source": "135 634",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 37,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 135 634 127 808",
+     "entete_colonnes": "31/12/2024 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 135.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 281.835,
+     "unite_source": "KMAD",
+     "valeur_source": "281 835",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 38,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 281 835 247 655",
+     "entete_colonnes": "I - TABLEAU DE FORMATION DES RESULTATS 31/12/2024 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1153.38276,
+     "unite_source": "DH",
+     "valeur_source": "1 153 382 760",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 58,
+     "citation": "CAPITAUX PROPRES ET ASSIMILES 1 153 382 760 1 086 957 998 1 028 359 125",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "imprimé en dirhams exacts (1 153 382 760), alors que le reste du tableau est en milliers ; total imprimé « capitaux propres et assimilés » de l'état des résultats des trois derniers exercices (bilan 2024 non parsable : composantes non lues) ; recoupé au RFA 2025 (1 153 383 KMAD)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 304.593,
+     "unite_source": "KMAD",
+     "valeur_source": "304 593",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 40,
+     "citation": "D'EXPLOITATION 304 593 - 293 376",
+     "entete_colonnes": "31/12/2024 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "bouclage_flux": {
+      "financement_mdh": -69.209,
+      "incidence_change_mdh": 0.0,
+      "variation_tresorerie_mdh": 224.57,
+      "document": "Maghrebail_RFA_2025.pdf",
+      "page": 48,
+      "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES DE FINANCEMENT -69 209 ; VARIATION NETTE DE LA TRESORERIE 224 570"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -10.813,
+     "unite_source": "KMAD",
+     "valeur_source": "- 10 813",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 40,
+     "citation": "D'INVESTISSEMENT - 10 813 355",
+     "entete_colonnes": "TABLEAU DES FLUX DE TRESORERIE : 31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "libellé « FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT » imprimé sur deux lignes ; le jeton « - 10 813 » est séparé de son signe"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 57,
+     "citation": "TOTAL CAPITAL 1 384 182 1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 53.0,
+     "unite_source": "DH par action",
+     "valeur_source": "53",
+     "document": "Maghrebail_RFA_2024.pdf",
+     "page": 24,
+     "citation": "Dividendes (53 dh/action) 73 361 646,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation du résultat 2024 ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "FY2025": {
+   "type": "annuel",
+   "cloture": "2025-12-31",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 438.374,
+     "unite_source": "KMAD",
+     "valeur_source": "438 374",
+     "document": "Maghrebail_RFA_2025.pdf",
+     "page": 46,
+     "citation": "III.PRODUIT NET 438 374 377 618",
+     "entete_colonnes": "31/12/2025 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 148.199,
+     "unite_source": "KMAD",
+     "valeur_source": "148 199",
+     "document": "Maghrebail_RFA_2025.pdf",
+     "page": 46,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 148 199 135 634",
+     "entete_colonnes": "31/12/2025 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 341.294,
+     "unite_source": "KMAD",
+     "valeur_source": "341 294",
+     "document": "Maghrebail_RFA_2025.pdf",
+     "page": 47,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 341 294 281 835",
+     "entete_colonnes": "31/12/2025 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1228.22,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFA_2025.pdf",
+       "page": 44,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "PASSIF (en millliers de dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFA_2025.pdf",
+       "page": 44,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "PASSIF (en millliers de dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 526.445,
+       "unite_source": "KMAD",
+       "valeur_source": "526 445",
+       "document": "Maghrebail_RFA_2025.pdf",
+       "page": 44,
+       "citation": "Report à nouveau (+/-) 526 445 464 173",
+       "entete_colonnes": "PASSIF (en millliers de dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 148.199,
+       "unite_source": "KMAD",
+       "valeur_source": "148 199",
+       "document": "Maghrebail_RFA_2025.pdf",
+       "page": 44,
+       "citation": "Résultat net de l'exercice (+/-) 148 199 135 634",
+       "entete_colonnes": "PASSIF (en millliers de dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 496.959,
+     "unite_source": "KMAD",
+     "valeur_source": "496 959",
+     "document": "Maghrebail_RFA_2025.pdf",
+     "page": 48,
+     "citation": "D'EXPLOITATION 496 959 304 593",
+     "entete_colonnes": "31/12/2025 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "bouclage_flux": {
+      "financement_mdh": -73.362,
+      "incidence_change_mdh": 0.0,
+      "variation_tresorerie_mdh": 424.19,
+      "document": "Maghrebail_RFA_2025.pdf",
+      "page": 48,
+      "citation": "FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES DE FINANCEMENT -73 362 ; VARIATION NETTE DE LA TRESORERIE 424 190"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 0.593,
+     "unite_source": "KMAD",
+     "valeur_source": "593",
+     "document": "Maghrebail_RFA_2025.pdf",
+     "page": 48,
+     "citation": "D'INVESTISSEMENT 593 -10 813",
+     "entete_colonnes": "31/12/2025 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFA_2025.pdf",
+     "page": 67,
+     "citation": "TOTAL CAPITAL 1 384 182 1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 53.0,
+     "unite_source": "DH par action",
+     "valeur_source": "53",
+     "document": "Maghrebail_2025_avis_AGO_13_05_26.pdf",
+     "page": 2,
+     "citation": "Dividendes (53 dh) 73 361 646,00",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "avis de convocation à l'AGO du 13/05/2026, 2e résolution (affectation du résultat 2025) ; l'état C3 « bénéfice distribué par action », colonne N, est le dividende VERSÉ pendant N (au titre de N-1), non retenu"
+    }
+   }
+  },
+  "H1-2019": {
+   "type": "semestriel",
+   "cloture": "2019-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 187.743,
+     "unite_source": "KMAD",
+     "valeur_source": "187 743",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 2,
+     "citation": "PRODUIT NET 187 743 207 452",
+     "entete_colonnes": "30/06/2019 30/06/2018 9. + Résultat des opérations de change",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 53.255,
+     "unite_source": "KMAD",
+     "valeur_source": "53 255",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 2,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 53 255 50 087",
+     "entete_colonnes": "20.Dotations aux provisions pour créances en souffrance 110 184 102 509 II - CAPACITE D'AUTOFINANCEMENT 30/06/2019 30/06/2018",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 143.988,
+     "unite_source": "KMAD",
+     "valeur_source": "143 988",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 2,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 143 988 165 524",
+     "entete_colonnes": "30/06/2019 30/06/2018 9. + Résultat des opérations de change",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 872.694,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_S1_19.pdf",
+       "page": 2,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "ACTIF 30/06/2019 31/12/2018 PASSIF 30/06/2019 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_S1_19.pdf",
+       "page": 2,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "ACTIF 30/06/2019 31/12/2018 PASSIF 30/06/2019 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 265.863,
+       "unite_source": "KMAD",
+       "valeur_source": "265 863",
+       "document": "Maghrebail_S1_19.pdf",
+       "page": 2,
+       "citation": "Report à nouveau (+/-) 265 863 234 835",
+       "entete_colonnes": "ACTIF 30/06/2019 31/12/2018 PASSIF 30/06/2019 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 53.255,
+       "unite_source": "KMAD",
+       "valeur_source": "53 255",
+       "document": "Maghrebail_S1_19.pdf",
+       "page": 2,
+       "citation": "Résultat net de l'exercice (+/-) 53 255 100 237",
+       "entete_colonnes": "ACTIF 30/06/2019 31/12/2018 PASSIF 30/06/2019 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -123.374,
+     "unite_source": "KMAD",
+     "valeur_source": "-123 374",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 3,
+     "citation": "III. FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'EXPLOITATION -123 374 284 705",
+     "entete_colonnes": "publics financiers 30/06/2019 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -1.09,
+     "unite_source": "KMAD",
+     "valeur_source": "-1 090",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 3,
+     "citation": "IV. FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT -1 090 -29 102",
+     "entete_colonnes": "publics financiers 30/06/2019 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_S1_19.pdf",
+     "page": 5,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    }
+   }
+  },
+  "H1-2020": {
+   "type": "semestriel",
+   "cloture": "2020-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 189.499,
+     "unite_source": "KMAD",
+     "valeur_source": "189 499",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 3,
+     "citation": "PRODUIT NET 189 499 187 743",
+     "entete_colonnes": "30/06/2020 30/06/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 8.388,
+     "unite_source": "KMAD",
+     "valeur_source": "8 388",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 3,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 8 388 53 255",
+     "entete_colonnes": "2 457 2 437 II - CAPACITE D'AUTOFINANCEMENT 30/06/2020 30/06/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 147.837,
+     "unite_source": "KMAD",
+     "valeur_source": "147 837",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 3,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 147 837 143 988",
+     "entete_colonnes": "30/06/2020 30/06/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 865.237,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFS_S1_2020.pdf",
+       "page": 3,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "ACTIF 30/06/2020 31/12/2019 PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFS_S1_2020.pdf",
+       "page": 3,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "ACTIF 30/06/2020 31/12/2019 PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 303.273,
+       "unite_source": "KMAD",
+       "valeur_source": "303 273",
+       "document": "Maghrebail_RFS_S1_2020.pdf",
+       "page": 3,
+       "citation": "Report à nouveau (+/-) 303 273 265 863",
+       "entete_colonnes": "ACTIF 30/06/2020 31/12/2019 PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 8.388,
+       "unite_source": "KMAD",
+       "valeur_source": "8 388",
+       "document": "Maghrebail_RFS_S1_2020.pdf",
+       "page": 3,
+       "citation": "Résultat net de l'exercice (+/-) 8 388 106 619",
+       "entete_colonnes": "ACTIF 30/06/2020 31/12/2019 PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 104.472,
+     "unite_source": "KMAD",
+     "valeur_source": "104 472",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 4,
+     "citation": "III. 104 472 -8 120",
+     "entete_colonnes": "et assimilés publics non 30/06/2020 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "libellé non imprimé sur la ligne du montant ; colonnes 30/06/2020 | 31/12/2019"
+    },
+    "flux_investissement": {
+     "valeur_mdh": -3.99,
+     "unite_source": "KMAD",
+     "valeur_source": "-3 990",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 4,
+     "citation": "IV. -3 990 -1 763",
+     "entete_colonnes": "et assimilés publics non 30/06/2020 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "libellé non imprimé sur la ligne du montant ; colonnes 30/06/2020 | 31/12/2019"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFS_S1_2020.pdf",
+     "page": 6,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    }
+   }
+  },
+  "H1-2021": {
+   "type": "semestriel",
+   "cloture": "2021-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 137.811,
+     "unite_source": "KMAD",
+     "valeur_source": "137 811",
+     "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+     "page": 2,
+     "citation": "PRODUIT NET 137 811 189 499",
+     "entete_colonnes": "30/06/2021 30/06/2020 9. + Résultat des opérations de change 1 475",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 48.641,
+     "unite_source": "KMAD",
+     "valeur_source": "48 641",
+     "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+     "page": 2,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 48 641 8 388",
+     "entete_colonnes": "II - CAPACITE D'AUTOFINANCEMENT 30/06/2021 30/06/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 93.832,
+     "unite_source": "KMAD",
+     "valeur_source": "93 832",
+     "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+     "page": 2,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 93 832 147 837",
+     "entete_colonnes": "30/06/2021 30/06/2020 9. + Résultat des opérations de change 1 475",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 928.206,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+       "page": 2,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "ACTIF 30/06/2021 31/12/2020 PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+       "page": 2,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "ACTIF 30/06/2021 31/12/2020 PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 325.989,
+       "unite_source": "KMAD",
+       "valeur_source": "325 989",
+       "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+       "page": 2,
+       "citation": "Report à nouveau (+/-) 325 989 303 273",
+       "entete_colonnes": "ACTIF 30/06/2021 31/12/2020 PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 48.641,
+       "unite_source": "KMAD",
+       "valeur_source": "48 641",
+       "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+       "page": 2,
+       "citation": "Résultat net de l'exercice (+/-) 48 641 64 241",
+       "entete_colonnes": "ACTIF 30/06/2021 31/12/2020 PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -466.31,
+     "unite_source": "KMAD",
+     "valeur_source": "-466 310",
+     "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+     "page": 3,
+     "citation": "III. -466 310 661 742",
+     "entete_colonnes": "publics financiers 30/06/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -2.319,
+     "unite_source": "KMAD",
+     "valeur_source": "-2 319",
+     "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+     "page": 3,
+     "citation": "IV. -2 319 -3 869",
+     "entete_colonnes": "publics financiers 30/06/2021 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+     "page": 5,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    }
+   }
+  },
+  "H1-2022": {
+   "type": "semestriel",
+   "cloture": "2022-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 230.061,
+     "unite_source": "KMAD",
+     "valeur_source": "230 061",
+     "document": "Maghrebail_S1_22_0.pdf",
+     "page": 2,
+     "citation": "PRODUIT NET 230 061 137 811",
+     "entete_colonnes": "30/06/2022 30/06/2021 9. + Résultat des opérations de change 1 475",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 56.661,
+     "unite_source": "KMAD",
+     "valeur_source": "56 661",
+     "document": "Maghrebail_S1_22_0.pdf",
+     "page": 2,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 56 661 48 641",
+     "entete_colonnes": "IRRECOUVRABLES II - CAPACITE D'AUTOFINANCEMENT 30/06/2022 30/06/2021",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 186.098,
+     "unite_source": "KMAD",
+     "valeur_source": "186 098",
+     "document": "Maghrebail_S1_22_0.pdf",
+     "page": 2,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 186 098 93 832",
+     "entete_colonnes": "30/06/2022 30/06/2021 9. + Résultat des opérations de change 1 475",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 966.068,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_S1_22_0.pdf",
+       "page": 2,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "ACTIF 30/06/2022 31/12/2021 PASSIF 30/06/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_S1_22_0.pdf",
+       "page": 2,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "ACTIF 30/06/2022 31/12/2021 PASSIF 30/06/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 355.831,
+       "unite_source": "KMAD",
+       "valeur_source": "355 831",
+       "document": "Maghrebail_S1_22_0.pdf",
+       "page": 2,
+       "citation": "Report à nouveau (+/-) 355 831 325 989",
+       "entete_colonnes": "ACTIF 30/06/2022 31/12/2021 PASSIF 30/06/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 56.661,
+       "unite_source": "KMAD",
+       "valeur_source": "56 661",
+       "document": "Maghrebail_S1_22_0.pdf",
+       "page": 2,
+       "citation": "Résultat net de l'exercice (+/-) 56 661 99 051",
+       "entete_colonnes": "ACTIF 30/06/2022 31/12/2021 PASSIF 30/06/2022 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -259.796,
+     "unite_source": "KMAD",
+     "valeur_source": "-259 796",
+     "document": "Maghrebail_S1_22_0.pdf",
+     "page": 3,
+     "citation": "III. -259 796 -230 407",
+     "entete_colonnes": "publics financiers 30/06/2022 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "libellé non imprimé sur la ligne du montant ; colonnes 30/06/2022 | 31/12/2021"
+    },
+    "flux_investissement": {
+     "valeur_mdh": -0.566,
+     "unite_source": "KMAD",
+     "valeur_source": "-566",
+     "document": "Maghrebail_S1_22_0.pdf",
+     "page": 3,
+     "citation": "IV. -566 -2 840",
+     "entete_colonnes": "publics financiers 30/06/2022 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "libellé non imprimé sur la ligne du montant ; colonnes 30/06/2022 | 31/12/2021"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_S1_22_0.pdf",
+     "page": 5,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    }
+   }
+  },
+  "H1-2023": {
+   "type": "semestriel",
+   "cloture": "2023-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 165.196,
+     "unite_source": "KMAD",
+     "valeur_source": "165 196",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 6,
+     "citation": "III.PRODUIT NET 196 708 165 196",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "dépôt du S1 2023 en image : colonne 30/06/2023 du dépôt du S1 2024"
+    },
+    "ebe": {
+     "valeur_mdh": 121.746,
+     "unite_source": "KMAD",
+     "valeur_source": "121 746",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 6,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 142 865 121 746",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "dépôt du S1 2023 en image : colonne 30/06/2023 du dépôt du S1 2024"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 62.726,
+     "unite_source": "KMAD",
+     "valeur_source": "62 726",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 6,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 67 807 62 726",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "dépôt du S1 2023 en image : colonne 30/06/2023 du dépôt du S1 2024"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans la pièce de la période (le capital de 138 418 200 DH est imprimé aux exercices 2021 à 2025 avec 1 384 182 titres de 100 DH)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    }
+   }
+  },
+  "H1-2024": {
+   "type": "semestriel",
+   "cloture": "2024-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 196.708,
+     "unite_source": "KMAD",
+     "valeur_source": "196 708",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 6,
+     "citation": "III.PRODUIT NET 196 708 165 196",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 67.807,
+     "unite_source": "KMAD",
+     "valeur_source": "67 807",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 6,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 67 807 62 726",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 142.865,
+     "unite_source": "KMAD",
+     "valeur_source": "142 865",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 6,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 142 865 121 746",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1085.556,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFS_juin_2024.pdf",
+       "page": 6,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "ACTIF 30/06/2024 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFS_juin_2024.pdf",
+       "page": 6,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "ACTIF 30/06/2024 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 464.173,
+       "unite_source": "KMAD",
+       "valeur_source": "464 173",
+       "document": "Maghrebail_RFS_juin_2024.pdf",
+       "page": 6,
+       "citation": "Report à nouveau (+/-) 464 173 405 574",
+       "entete_colonnes": "ACTIF 30/06/2024 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 67.807,
+       "unite_source": "KMAD",
+       "valeur_source": "67 807",
+       "document": "Maghrebail_RFS_juin_2024.pdf",
+       "page": 6,
+       "citation": "Résultat net de l'exercice (+/-) 67 807 127 808",
+       "entete_colonnes": "ACTIF 30/06/2024 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 424.457,
+     "unite_source": "KMAD",
+     "valeur_source": "424 457",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 7,
+     "citation": "D'EXPLOITATION 424 457 -293 376",
+     "entete_colonnes": "publics 30/06/2024 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -2.938,
+     "unite_source": "KMAD",
+     "valeur_source": "-2 938",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 7,
+     "citation": "D'INVESTISSEMENT -2 938",
+     "entete_colonnes": "publics 30/06/2024 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFS_juin_2024.pdf",
+     "page": 9,
+     "citation": "1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    }
+   }
+  },
+  "H1-2025": {
+   "type": "semestriel",
+   "cloture": "2025-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 215.181,
+     "unite_source": "KMAD",
+     "valeur_source": "215 181",
+     "document": "Maghrebail_RFS_S1_25.pdf",
+     "page": 6,
+     "citation": "PRODUIT NET 215 181 196 708",
+     "entete_colonnes": "30/06/2025 30/06/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 71.497,
+     "unite_source": "KMAD",
+     "valeur_source": "71 497",
+     "document": "Maghrebail_RFS_S1_25.pdf",
+     "page": 6,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 71 497 67 807",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 162.356,
+     "unite_source": "KMAD",
+     "valeur_source": "162 356",
+     "document": "Maghrebail_RFS_S1_25.pdf",
+     "page": 6,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 162 356 142 865",
+     "entete_colonnes": "30/06/2025 30/06/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1151.518,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_RFS_S1_25.pdf",
+       "page": 6,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "ACTIF 30/06/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_RFS_S1_25.pdf",
+       "page": 6,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "ACTIF 30/06/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 526.445,
+       "unite_source": "KMAD",
+       "valeur_source": "526 445",
+       "document": "Maghrebail_RFS_S1_25.pdf",
+       "page": 6,
+       "citation": "Report à nouveau (+/-) 526 445 464 173",
+       "entete_colonnes": "ACTIF 30/06/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 71.497,
+       "unite_source": "KMAD",
+       "valeur_source": "71 497",
+       "document": "Maghrebail_RFS_S1_25.pdf",
+       "page": 6,
+       "citation": "Résultat net de l'exercice (+/-) 71 497 135 634",
+       "entete_colonnes": "ACTIF 30/06/2025 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 506.459,
+     "unite_source": "KMAD",
+     "valeur_source": "506 459",
+     "document": "Maghrebail_RFS_S1_25.pdf",
+     "page": 7,
+     "citation": "D'EXPLOITATION 506 459 304 593",
+     "entete_colonnes": "publics financiers non financiers 30/06/2025 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -0.099,
+     "unite_source": "KMAD",
+     "valeur_source": "-99",
+     "document": "Maghrebail_RFS_S1_25.pdf",
+     "page": 7,
+     "citation": "D'INVESTISSEMENT -99 -10 813",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_RFS_S1_25.pdf",
+     "page": 12,
+     "citation": "TOTAL CAPITAL 1 384 182 1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    }
+   }
+  },
+  "H1-2026": {
+   "type": "semestriel",
+   "cloture": "2026-06-30",
+   "donnees": {
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie consolidés",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne « résultat d'exploitation » dans le compte de produits et charges des établissements de crédit (société de crédit-bail : produit net, résultat brut d'exploitation à l'état des soldes de gestion, résultat courant, résultat avant impôts)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque : la dette nette n'y est pas définie.",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé dans ce lot"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "chiffre_affaires": {
+     "valeur_mdh": 239.772,
+     "unite_source": "KMAD",
+     "valeur_source": "239 772",
+     "document": "Maghrebail_S1_26_0.pdf",
+     "page": 2,
+     "citation": "PRODUIT NET 239 772 215 181",
+     "entete_colonnes": "(en milliers de dirhams) 30/06/2026 30/06/2025 10. + Résultat des opérations sur produits dérivés",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 82.516,
+     "unite_source": "KMAD",
+     "valeur_source": "82 516",
+     "document": "Maghrebail_S1_26_0.pdf",
+     "page": 2,
+     "citation": "IX.RESULTAT NET DE L'EXERCICE 82 516 71 497",
+     "entete_colonnes": "dirhams)de dirhams) 30/06/2026 30/06/2025",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": 188.059,
+     "unite_source": "KMAD",
+     "valeur_source": "188 059",
+     "document": "Maghrebail_S1_26_0.pdf",
+     "page": 2,
+     "citation": "RESULTAT BRUT D'EXPLOITATION 188 059 162 356",
+     "entete_colonnes": "(en milliers de dirhams) 30/06/2026 30/06/2025 10. + Résultat des opérations sur produits dérivés",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 1237.374,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ reserves_et_primes_liees_au_capital + capital + report_a_nouveau + resultat_net_de_l_exercice — bilan passif social (postes 11, 12, 14 et 16, aucun total des capitaux propres imprimé ; ni provisions réglementées, ni subventions, ni dettes subordonnées au bilan) Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_incluses": {
+      "reserves_et_primes_liees_au_capital": "reserves et primes liees au capital",
+      "capital": "capital",
+      "report_a_nouveau": "report a nouveau",
+      "resultat_net_de_l_exercice": "resultat net de l exercice"
+     },
+     "composantes": {
+      "reserves_et_primes_liees_au_capital": {
+       "valeur_mdh": 415.158,
+       "unite_source": "KMAD",
+       "valeur_source": "415 158",
+       "document": "Maghrebail_S1_26_0.pdf",
+       "page": 2,
+       "citation": "Réserves et primes liées au capital 415 158 415 158",
+       "entete_colonnes": "millliers de dirhams) 30/06/2026 31/12/2025",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "capital": {
+       "valeur_mdh": 138.418,
+       "unite_source": "KMAD",
+       "valeur_source": "138 418",
+       "document": "Maghrebail_S1_26_0.pdf",
+       "page": 2,
+       "citation": "Capital 138 418 138 418",
+       "entete_colonnes": "millliers de dirhams) 30/06/2026 31/12/2025",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "report_a_nouveau": {
+       "valeur_mdh": 601.282,
+       "unite_source": "KMAD",
+       "valeur_source": "601 282",
+       "document": "Maghrebail_S1_26_0.pdf",
+       "page": 2,
+       "citation": "Report à nouveau (+/-) 601 282 526 445",
+       "entete_colonnes": "millliers de dirhams) 30/06/2026 31/12/2025",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_de_l_exercice": {
+       "valeur_mdh": 82.516,
+       "unite_source": "KMAD",
+       "valeur_source": "82 516",
+       "document": "Maghrebail_S1_26_0.pdf",
+       "page": 2,
+       "citation": "Résultat net de l'exercice (+/-) 82 516 148 199",
+       "entete_colonnes": "millliers de dirhams) 30/06/2026 31/12/2025",
+       "perimetre": "social",
+       "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 79.209,
+     "unite_source": "KMAD",
+     "valeur_source": "79 209",
+     "document": "Maghrebail_S1_26_0.pdf",
+     "page": 3,
+     "citation": "D'EXPLOITATION 79 209 496 959",
+     "entete_colonnes": "TABLEAU DES FLUX DE TRESORERIE (en milliers de dirhams) 30/06/2026 31/12/2025 VALEUR DES TITRES DE TRANSACTION ET DE PLACEMENT ET DES TITRES",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 0.059,
+     "unite_source": "KMAD",
+     "valeur_source": "59",
+     "document": "Maghrebail_S1_26_0.pdf",
+     "page": 3,
+     "citation": "D'INVESTISSEMENT 59 593",
+     "entete_colonnes": "TABLEAU DES FLUX DE TRESORERIE : 30/06/2026 | 31/12/2025",
+     "perimetre": "social",
+     "referentiel": "normes marocaines (CNC, plan comptable des établissements de crédit) — comptes sociaux",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "libellé « IV. FLUX DE TRESORERIE NETS PROVENANT DES ACTIVITES D'INVESTISSEMENT » sur deux lignes ; 59 = semestre, 593 = exercice 2025"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 1384182.0,
+     "unite_source": "actions",
+     "valeur_source": "1 384 182",
+     "document": "Maghrebail_S1_26_0.pdf",
+     "page": 8,
+     "citation": "TOTAL CAPITAL 1 384 182 1 384 182",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (capital de la société)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "total de l'état de répartition du capital social (nominal 100 DH, capital 138 418 200 DH)"
+    }
+   }
+  }
+ },
+ "documents": {
+  "Maghrebail_2016.pdf": {
+   "fichier": "Maghrebail_2016.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_2016.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-12",
+   "sha256": "9eb63b4e8ce31cb7385a30f7cf934832726f45b4d7de74d3f22f0aec9bf76299",
+   "octets": 1392321,
+   "pages": 6,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Maghrebail_2018.pdf": {
+   "fichier": "Maghrebail_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-16",
+   "sha256": "d2cd6cedb83537af2d8c7a0eeca06e68eabe7a6b6168709d7194825e9c370baf",
+   "octets": 12737982,
+   "pages": 8,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Maghrebail_2025_avis_AGO_13_05_26.pdf": {
+   "fichier": "Maghrebail_2025_avis_AGO_13_05_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_2025_avis_AGO_13_05_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2795",
+   "sha256": "8270043ab79f5e162489a98403e62f05e4cae6d08832f232d859b0ff1c4e3446",
+   "octets": 909223,
+   "pages": 10,
+   "type": "FY",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Communiqué annuel : résultats financiers 2025 et avis de convocation à l'AGO du 13/05/2026"
+  },
+  "Maghrebail_RFA_2019.pdf": {
+   "fichier": "Maghrebail_RFA_2019.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFA_2019.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfa-2019",
+   "sha256": "9023527c195338a0556a0d136c5c814d02e1f4b4530529bd49d48a0c05c20bec",
+   "octets": 16491832,
+   "pages": 23,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Maghrebail_RFA_2020.pdf": {
+   "fichier": "Maghrebail_RFA_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFA_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebailrfa2020",
+   "sha256": "63799157c48f3af30b3643f7f8006a831eff4a9f3b23851522a7740593f464da",
+   "octets": 7325175,
+   "pages": 25,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Maghrebail_RFA_2021.pdf": {
+   "fichier": "Maghrebail_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfa-2021",
+   "sha256": "d51300593f77811557984b1b619921637a59e1675098d06e737071e1a0ed6b0d",
+   "octets": 2930093,
+   "pages": 80,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Maghrebail_RFA_2022.pdf": {
+   "fichier": "Maghrebail_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFA_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfa-2022",
+   "sha256": "c0080d5fce68a1403cd5e4a718d695bb707e96df7ef45ab955a37c9e0194e467",
+   "octets": 6160661,
+   "pages": 85,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Maghrebail_RFA_2023.pdf": {
+   "fichier": "Maghrebail_RFA_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFA_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfa-2023",
+   "sha256": "4805d83dacd3964744c7aab4c4caa428be37dbb9a6aedbbd85f267e7a6243932",
+   "octets": 26159113,
+   "pages": 88,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Maghrebail_RFA_2024.pdf": {
+   "fichier": "Maghrebail_RFA_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFA_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfa-2024",
+   "sha256": "dd36fe6a7209a69fed82e017ad8703e4a0e9a2655bdd34532064bb573a10091e",
+   "octets": 8548714,
+   "pages": 68,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Maghrebail_RFA_2025.pdf": {
+   "fichier": "Maghrebail_RFA_2025.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFA_2025.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfa-2025",
+   "sha256": "b42dcbe782557763fa221dc7e0a1d8b27d89389694609a8d384e04bfb56f5d5b",
+   "octets": 6966960,
+   "pages": 78,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Maghrebail_RFS_S1-2021 - Copie.pdf": {
+   "fichier": "Maghrebail_RFS_S1-2021 - Copie.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFS_S1-2021%20-%20Copie.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfs-s1-2021",
+   "sha256": "43821cd1aaf3ca133d741d7104ae3b3bb40e0f0136df3a4ee9a584d7518df9a6",
+   "octets": 2382644,
+   "pages": 7,
+   "type": "H1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Maghrebail_RFS_S1_2020.pdf": {
+   "fichier": "Maghrebail_RFS_S1_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFS_S1_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfs-juin-2020",
+   "sha256": "16843441ce6b574a7ec8094c8029f3c8b000036c9721fa0e0ddde08b35f2b73a",
+   "octets": 1181827,
+   "pages": 8,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "Maghrebail_RFS_S1_25.pdf": {
+   "fichier": "Maghrebail_RFS_S1_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFS_S1_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfs-juin-2025",
+   "sha256": "d78e1da255a66b4a4b780c164f00774f7aa2c6ea55ce0c303db297b96760f444",
+   "octets": 799378,
+   "pages": 13,
+   "type": "H1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Maghrebail_RFS_juin_2024.pdf": {
+   "fichier": "Maghrebail_RFS_juin_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_RFS_juin_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfs-juin-2024",
+   "sha256": "dbecf2d60e7564853d80d861b96eef563cc48f2148ebda4e45995fdb3d9fc4c8",
+   "octets": 1632614,
+   "pages": 13,
+   "type": "H1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Maghrebail_S1_19.pdf": {
+   "fichier": "Maghrebail_S1_19.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_S1_19.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-17",
+   "sha256": "82863baa9bed72144a9444e0135aba18046cdfe94825d418202b69f93fabea3e",
+   "octets": 1157855,
+   "pages": 8,
+   "type": "H1",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "Maghrebail_S1_22_0.pdf": {
+   "fichier": "Maghrebail_S1_22_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_S1_22_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfs-juin-2022",
+   "sha256": "a108c07bae341e09619869d548fb140951f56fcfa2976380ccea0fd2350f249b",
+   "octets": 2044941,
+   "pages": 7,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Maghrebail_S1_26_0.pdf": {
+   "fichier": "Maghrebail_S1_26_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Maghrebail_S1_26_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/maghrebail-rfs-juin-2026",
+   "sha256": "8e7bc1383b1cb04b6ce6f0ed37b069d956db61c6fe52af3ba060ee923b147d06",
+   "octets": 652174,
+   "pages": 9,
+   "type": "H1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Rapports 1er semestre"
+  }
+ },
+ "couverture": {
+  "attendues": 216,
+  "remplies": 127,
+  "supplementaires_remplis": 0,
+  "ecarts_ms_screener": 0,
+  "note": "Maghrebail : société de crédit-bail, comptes SOCIAUX en milliers de dirhams (plan comptable des établissements de crédit), exercice au 31/12 ; archétype établissement de crédit : produit net, résultat brut d'exploitation, pas de dette nette."
+ }
+}

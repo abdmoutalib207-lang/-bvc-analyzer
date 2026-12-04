@@ -21,3 +21,5 @@ baissé d'un lot à l'autre (3, 5, 7 — sur trois lots seulement, dont la
 difficulté varie). Rien ne permet encore d'alléger la relecture. La mémoire par
 agent (`.claude/memory/agents/`) est en place depuis cette date : c'est sur les
 lots suivants qu'on verra si elle fait baisser la colonne « décision ».
+
+| 13 | MIC, AFM, MGL, DAR | 56 / 40 | 3 (1 dans le tirage : MGL H1-2026 colonne 31/12 ; 2 hors tirage par recalcul : MIC H1-2024 colonne 31/12, AFM FY2024 ligne décalée de l'émetteur) | 9 | dividendes MGL (définition de l'état C3, 7 cellules), 9 dividendes DAR vides ou « non proposés » à tort, 10 nombres d'actions MGL au motif faux, 3 cellules MGL H1-2023, réserve de flux MGL incomplète, motif MGL FY2017, base consolidée DAR, date de la division AFM, réserve dividendes en exploitation AFM |

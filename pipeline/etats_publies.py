@@ -247,6 +247,15 @@ _RAISONS = (
      "Non retenu : le tableau des flux du semestre n'imprime aucune acquisition d'immobilisations et son flux d'investissement est incohérent avec le reste du document."),
     (r"^dividende par action non imprimé",
      "Non relevé : le document n'imprime pas le dividende par action (montant global seulement)."),
+    # lot 13 (MIC, AFM, MGL, DAR)
+    (r"^état des soldes de gestion absent du dépôt",
+     "Non relevé : le dépôt ne contient pas l'état des soldes de gestion, la ligne « EBE » n'a donc pas été lue."),
+    (r"^aucun dividende proposé : le conseil",
+     "Aucun dividende proposé : le conseil d'administration n'a pas statué sur l'affectation du résultat de l'exercice (rapport de gestion)."),
+    (r"^comptes consolidés publiés non retenus",
+     "Non retenu : des comptes consolidés audités sont publiés à côté des comptes sociaux ; la série reste en comptes sociaux (certifiés sur dix exercices), choix entre deux bases publiées."),
+    (r"^comptes consolidés provisoires non retenus",
+     "Non retenu : le communiqué publie aussi une situation consolidée provisoire (examen limité, non auditée) ; la série reste en comptes sociaux, la même base pour toutes les périodes."),
     # lot 12 (DSW, AGM, ENK, SLM)
     (r"^aucun état consolidé : la liste AMMC",
      "Non relevé : la liste AMMC de l'émetteur ne porte que des rapports sociaux pour cet exercice ; aucun état consolidé n'est déposé."),

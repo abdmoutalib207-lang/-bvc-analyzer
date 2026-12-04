@@ -54,3 +54,29 @@ et 17 erreurs de décision, presque toutes dans des cellules VIDES d'ENK.
 Leçons revenues deux fois, à faire passer en test ou en règle : (1) cellules
 vides à motif faux (lots 10, 11, 12) ; (2) comparatif retraité retenu à la place
 de l'origine (skill depuis les lots 10-11, ENK au lot 12).
+
+## 04/12/2026 — relecture lot 13 (MIC, AFM, MGL, DAR)
+
+Tirage graine 3012, 40 cellules : 1 erreur de lecture (MGL H1-2026, colonne 31/12 prise
+pour le semestre). Deux autres chiffres faux trouvés HORS tirage, par recalcul :
+MIC H1-2024 (trésorerie actif = colonne 31/12/2023) et AFM FY2024 (flux
+d'investissement sur une ligne décalée par l'émetteur). Le reste : décisions.
+
+Ce qui a payé :
+- Chercher les valeurs IDENTIQUES entre une période et la précédente (2 erreurs sur 2
+  détectées ainsi) ; boucler la variation de trésorerie.
+- Le PONT DU REPORT À NOUVEAU (RAN N+1 = RAN N + résultat − dividende) révèle le
+  dividende réellement voté, à l'unité : il a cassé 7 dividendes MGL et 9 DAR.
+- L'état C3 des établissements de crédit donne en colonne N le dividende VERSÉ pendant N.
+- La liste des COMMUNIQUÉS porte avis d'AGO, CP post AGO et des « CP RFA » contenant des
+  comptes consolidés AUDITÉS (Dari 2024).
+
+Ce qui m'a coûté :
+- Un comparateur par regex fusionnait les nombres adjacents ; comparer des chaînes
+  formatées AVEC décimales, sinon relire à l'œil.
+- Une date de division du nominal reprise du lecteur était fausse : dater sur deux
+  bornes imprimées, jamais sur un seul BPA.
+
+Règles : faire tourner les quatre contrôles (doublons inter-périodes, identité des
+flux, pont du RAN, somme des postes face au total) AVANT le tirage ; relire les avis
+d'AGO pour tout dividende vide ou « non proposé ».

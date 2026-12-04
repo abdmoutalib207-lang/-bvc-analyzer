@@ -105,3 +105,23 @@ c'est là que se trouvaient presque toutes les erreurs de décision.
   montant (désormais écrit dans la dette nette), « sans couche texte » écrit sans vérifier (RFA 2020 et 2021 d'Agma ont une couche texte).
 - Tests ajoutés (leçons revenues deux fois) : `_nombre` à zéro isolé, dividende × actions, motif de bouclage cité, trésorerie même
   document et page que le flux avec nombre de paires affiché. Liste des cellules tirées : `datasets/etats_financiers/tirages/lot-12.json`.
+
+## 03/12/2026 — lot 13 (MIC, AFM, MGL, DAR)
+
+Ce qui a coûté :
+- **Citations d'image écrites de mémoire** : pour H1-2019 de Dari j'avais composé une citation avec des colonnes « précédent » que je n'avais pas lues (une valeur reprise d'une autre ligne). Rattrapé avant l'écriture ; règle : une citation d'image ne contient que ce qui a été lu à l'écran, le reste se tait.
+- **Regex de libellé trop large** : « Capital » matchait « …liées au capital » (capitaux propres de Maghrebail à 1 165 au lieu de 889). Le recoupement avec le total « capitaux propres et assimilés » l'a révélé. Règle : toute somme de postes se recoupe à un total imprimé ou à l'exercice suivant avant d'être gardée.
+- **Unité mal passée en paramètre** (`cell(…, "DH")` pris pour la colonne) : dette de 1 051 MDH au lieu de 1,05. Règle : lire l'ordre des arguments, et regarder tout ordre de grandeur aberrant dans le tableau de synthèse.
+- **Liste AMMC « États financiers » incomplète** : Dari n'y a ni S1 2020 ni S1 2025, mais la liste des communiqués de l'émetteur porte ces comptes. Règle : toujours ouvrir les deux listes avant d'écrire « aucun dépôt ».
+- **Signe des minoritaires** différent d'un état à l'autre dans un même dépôt (AFMA) : le signe se fixe par ensemble − part du groupe.
+- Motif réutilisé à tort : mon motif Maghrebail tombait sur celui des assureurs dans `_RAISONS` (ordre des motifs) ; je l'ai reformulé. Règle : lister toutes les raisons avec `raison_publique` avant de générer.
+Lot suivant : vérifier les S1 2020 et S1 2022 de Maghrebail (flux), les originaux image de Dari 2020 et 2024, et les valeurs du tiers FY2022-2024 de Dari restées non tranchées. Leçon récurrente à proposer en test : recouper chaque somme de postes à un total imprimé.
+
+## 04/12/2026 — corrections du lot 13 après relecture
+
+Trois chiffres faux de ma main, tous le même défaut : une colonne prise pour une autre.
+- MIC S1 2024 : trésorerie actif lue en colonne 3 d'un tableau à 3 montants (31/12/2023 au lieu du net). J'avais fixé l'indice de colonne d'après un autre semestre au format à 4 montants.
+- MGL S1 2026 : « 59 | 593 » lu 593 (colonne de l'exercice 2025).
+- AFM FY2024 : le total d'investissement était sur la ligne « Capital » (libellés décalés par l'émetteur) ; j'ai lu la ligne libellée « flux d'investissement » (dividendes reçus).
+Décisions fausses : dividendes MGL pris à l'état C3 (versé pendant N) ; « aucun dividende proposé » écrit d'après le rapport de gestion sans ouvrir l'avis d'AGO (Dari 2019, 2022, 2023) ; nombre d'actions déclaré non imprimé sans ouvrir les dix dépôts MGL ; consolidé audité Dari 2024 manqué (liste des communiqués lue pour les seuls S1) ; date de division AFM non datée sur deux bornes.
+Règles : (1) lancer `tests/test_etats_controles_croises.py` et le pont du report à nouveau avant de livrer ; (2) un indice de colonne se vérifie par document, jamais par analogie ; (3) pour tout dividende vide, lire l'avis d'AGO ; (4) avant « non imprimé », chercher le nombre dans CHAQUE dépôt ; (5) ouvrir toute la liste des communiqués, pas seulement les « Résultats financiers ».
