@@ -125,6 +125,9 @@ valeur, PUIS seulement comparer.
 | (lot 13) Société de crédit-bail (Maghrebail) : « Produit net » sans mot « bancaire », pas de total des capitaux propres au bilan | archétype `bank` sur pièce ; capitaux propres = somme des postes 11, 12, 14, 16 recoupée au total « capitaux propres et assimilés » ; un tableau en milliers peut imprimer une ligne en dirhams exacts (RFA 2024 p.58) |
 | (lot 13) Libellé de total sur deux lignes avec le montant seul sur la sienne (flux d'investissement AFMA 2019, EBE Dari 2019, Maghrebail 2024 « - 10 813 » séparé de son signe) | citer le fragment qui porte le montant, dire où est le libellé, ne pas conclure à une ligne absente |
 | (lot 13) Société qui publie des comptes consolidés provisoires non audités à côté du social (Dari 2025) | garder une seule base pour la série, mettre le consolidé en réserve avec sa page ; le tiers peut lire l'autre base : écart de base, pas d'erreur |
+| (lot 13) État C3 « bénéfice distribué par action » d'un établissement de crédit (Maghrebail) : colonne N = dividende VERSÉ pendant N, au titre de N−1 | prendre le dividende de l'exercice dans le projet d'affectation ou l'avis d'AGO ; recouper par le pont du report à nouveau (RAN N+1 = RAN N + résultat − dividende × nombre d'actions − variation des réserves) |
+| (lot 13) Dividende « non proposé » au rapport de gestion (Dari 2019, 2022, 2023) | lire l'avis d'AGO et le CP post-AGO (liste des communiqués) : l'assemblée a statué ensuite ; recouper par le pont des capitaux propres |
+| (lot 13) Colonne « 31/12 » ou colonne de l'exercice précédent prise pour le semestre (MIC S1 2024, MGL S1 2026) ; libellés décalés d'une ligne par l'émetteur (AFMA 2024) | chercher les valeurs identiques entre périodes consécutives ; boucler exploitation + investissement + financement = variation de trésorerie ; `tests/test_etats_controles_croises.py` |
 
 ## 3. Contre-vérification (verificateur-finance)
 

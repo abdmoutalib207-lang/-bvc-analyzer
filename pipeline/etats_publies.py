@@ -252,6 +252,8 @@ _RAISONS = (
      "Non relevé : le dépôt ne contient pas l'état des soldes de gestion, la ligne « EBE » n'a donc pas été lue."),
     (r"^aucun dividende proposé : le conseil",
      "Aucun dividende proposé : le conseil d'administration n'a pas statué sur l'affectation du résultat de l'exercice (rapport de gestion)."),
+    (r"^comptes consolidés publiés non retenus",
+     "Non retenu : des comptes consolidés audités sont publiés à côté des comptes sociaux ; la série reste en comptes sociaux (certifiés sur dix exercices), choix entre deux bases publiées."),
     (r"^comptes consolidés provisoires non retenus",
      "Non retenu : le communiqué publie aussi une situation consolidée provisoire (examen limité, non auditée) ; la série reste en comptes sociaux, la même base pour toutes les périodes."),
     (r"non lu|non relevé|non établi|non repris",
