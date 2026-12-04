@@ -36,7 +36,7 @@ def _nombre(tok):
     core = m.group(0)
     if "." in core and "," in core:
         core = core.replace(".", "").replace(",", ".") if core.rfind(",") > core.rfind(".") else core.replace(",", "")
-    elif re.fullmatch(r"\d{1,3}([.,]\d{3})+", core):
+    elif re.fullmatch(r"[1-9]\d{0,2}([.,]\d{3})+", core):   # « 0.650 » (dividende ENK) est 0,65, pas 650
         core = re.sub(r"[.,]", "", core)
     else:
         core = core.replace(",", ".")
@@ -44,6 +44,14 @@ def _nombre(tok):
         return float(core)
     except ValueError:
         return None
+
+
+def test_nombre_zero_virgule_trois_decimales_est_un_decimal():
+    """Leçon revenue deux fois (lot 12 : dividendes ENK « 0.650 » lus 650 par le lecteur ET par le test) :
+    un jeton « 0 » + séparateur + trois chiffres est un décimal ; « 1.234 » reste un millier."""
+    assert _nombre("0.650") == 0.65 and _nombre("0,880") == 0.88 and _nombre("0.700") == 0.7
+    assert _nombre("1.234") == 1234 and _nombre("12.345") == 12345 and _nombre("1 885 762") == 1885762
+    assert _nombre("19 500 000,000") == 19500000 and _nombre("56.572.860,00") == 56572860
 
 
 def _cellules(doc):
@@ -111,7 +119,7 @@ def test_schema(chemin):
         if cle == "resultat_exploitation":
             assert not re.match(r"\s*r[ée]sultat (d.exploitation|op[ée]rationnel) courant", cit, re.I), f"{ou}: ligne « courant » dans resultat_exploitation"
         if cle == "resultat_exploitation_courant":
-            assert re.match(r"\s*r[ée]sultat (d.exploitation|op[ée]rationnel) courant", cit, re.I), f"{ou}: courant attendu"
+            assert re.match(r"\s*(r[ée]sultat (d.exploitation|op[ée]rationnel) courant|rex\b)", cit, re.I), f"{ou}: courant attendu"
         if cle in ("ebitda_ajuste", "dette_nette_publiee"):
             assert c.get("nature"), f"{ou}: nature de l'indicateur non dite"
         ctl = c.get("controle_ms", {})
@@ -186,3 +194,75 @@ def test_tresorerie_ouverture_egale_cloture_precedente(chemin):
             continue
         o, c = t["ouverture"]["valeur_mdh"], prev["cloture"]["valeur_mdh"]
         assert abs(o - c) <= max(0.0025, 1e-5 * abs(c)), f"{chemin.stem} {per} : ouverture {o} ≠ clôture {c} de l'exercice {an - 1}"
+
+
+# ── dividende par action × nombre d'actions = total versé, quand la citation donne le total ─────────
+# Lot 12 : quatre dividendes ENK lus ×1000 (« 0.650 » pris pour 650) auraient été arrêtés par cette
+# arithmétique : « Dividendes 65% de capital soit 0.650 Dinars/action 19 500 000,000 » ÷ 30 000 000 actions.
+_GROS = re.compile(r"\d{1,3}(?:[ .]\d{3})+(?:,\d+)?")
+
+
+def _dividendes(doc):
+    for per, p in doc["periodes"].items():
+        c = p["donnees"].get("dividende_par_action_propose") or {}
+        if c.get("valeur_mdh") is None:
+            continue
+        for k, cc in (c.get("composantes") or {"": c}).items():
+            yield per, k, cc
+
+
+@pytest.mark.parametrize("chemin", FICHIERS, ids=lambda p: p.stem)
+def test_dividende_fois_actions_egale_le_total_cite(chemin):
+    doc = json.loads(chemin.read_text(encoding="utf-8"))
+    actions = {per: p["donnees"]["nombre_actions"]["valeur_mdh"] for per, p in doc["periodes"].items()
+               if (p["donnees"].get("nombre_actions") or {}).get("valeur_mdh")}
+    uniques = set(actions.values())
+    for per, k, c in _dividendes(doc):
+        n = actions.get(per) or (next(iter(uniques)) if len(uniques) == 1 else None)
+        totaux = [x for x in (_nombre(t) for t in _GROS.findall(c.get("citation") or "")) if x and x >= 100_000 and x != n]
+        if not totaux or not n:
+            continue
+        attendu = c["valeur_mdh"] * n
+        # un total, ou la somme de plusieurs (ordinaire + exceptionnel cités séparément, NEJ 2022)
+        assert any(abs(t - attendu) <= 0.005 * t for t in totaux + [sum(totaux)]), \
+            f"{chemin.stem} {per} {k} : dividende {c['valeur_mdh']} × {n} actions = {attendu:,.0f}, la citation cite {totaux}"
+
+
+# ── un motif « ne boucle pas » doit citer ses composantes ───────────────────────────────────────────
+BOUCLAGE = {"exploitation", "investissement", "financement", "change", "ouverture", "cloture"}
+
+
+@pytest.mark.parametrize("chemin", FICHIERS, ids=lambda p: p.stem)
+def test_un_motif_ne_boucle_pas_cite_ses_composantes(chemin):
+    """Lot 12 : « le tableau ne boucle pas » avait été écrit sans l'incidence des taux de change ; le motif était faux
+    pour quatre périodes. Un vide qui invoque le bouclage porte donc `bouclage` : exploitation, investissement,
+    financement, change, ouverture, clôture (valeurs lues)."""
+    doc = json.loads(chemin.read_text(encoding="utf-8"))
+    for per, cle, c in _cellules(doc):
+        if c.get("valeur_mdh") is None and re.search(r"boucl", c.get("raison_null") or "", re.I):
+            assert BOUCLAGE <= set(c.get("bouclage") or {}), f"{chemin.stem} {per} {cle} : motif de bouclage sans ses composantes"
+
+
+# ── la trésorerie jointe au flux vient du MÊME tableau (document et page) ─────────────────────────────
+def test_tresorerie_meme_document_et_page_que_le_flux():
+    n = 0
+    for chemin in FICHIERS:
+        doc = json.loads(chemin.read_text(encoding="utf-8"))
+        for per, p in doc["periodes"].items():
+            fe = p["donnees"].get("flux_exploitation") or {}
+            for k, t in (fe.get("tresorerie") or {}).items():
+                n += 1
+                assert (t.get("document"), t.get("page")) == (fe.get("document"), fe.get("page")), \
+                    f"{chemin.stem} {per} trésorerie {k} : {t.get('document')} p.{t.get('page')} ≠ flux {fe.get('document')} p.{fe.get('page')}"
+    assert n >= 40
+
+
+def test_nombre_de_paires_de_tresorerie_controlees():
+    """Montre ce que le contrôle ouverture(N) = clôture(N-1) vérifie réellement (un contrôle qui ne contrôle rien ne se voit pas)."""
+    paires = {}
+    for chemin in FICHIERS:
+        ts = _tresoreries(json.loads(chemin.read_text(encoding="utf-8")))
+        paires[chemin.stem] = sum(1 for per in ts if f"FY{int(per[-4:]) - 1}" in ts)
+    total = sum(paires.values())
+    print("paires de trésorerie contrôlées :", {k: v for k, v in paires.items() if v}, "total", total)
+    assert total >= 30
