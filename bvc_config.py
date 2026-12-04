@@ -1012,9 +1012,10 @@ SUSPENSIONS: dict = {
     # avis, étape 7). Le passage à Label Vie Groupe relève d'une autre PR
     # (branche `registre/lbv-vers-label-vie-groupe`).
     #
-    # À compléter après la séance du 03/12 : `dernier_cours_cote` (la clôture
-    # qui fixe le cours d'admission de LBG = clôture × 11/8, publié par la
-    # Bourse le 04/12). Non inscrit ici : la séance n'a pas eu lieu.
+    # Dernière séance cotée : 03/12/2026, inscrite le 04/12 après recoupement
+    # au bulletin officiel de la cote (voir `dernier_cours_cote`). C'est la
+    # clôture qui fixe le cours d'admission de LBG (× 11/8, arrondi par la
+    # Bourse : 5 019,00 MAD, avis AV-2026-149 — registre INTRODUCTIONS).
     #
     # Pièces (PDF non commités) : datasets/pieces/LBV/index.json.
     "LBV": [{
@@ -1037,6 +1038,21 @@ SUSPENSIONS: dict = {
         "prospectus_citations": [
             {"page": 1, "texte": "Date de suspension de cotation du titre 4 décembre 2026 Label'Vie"},
             {"page": 14, "texte": "à raison de 8 actions Retail Holding pour 11 actions Label'Vie."},
+        ],
+        # Séance du 03/12/2026 : nos chandelles (o 3 631, h 3 690, l 3 630,
+        # c 3 650, v 1 317) recoupées au centime et au titre près sur le
+        # bulletin de la cote de la Bourse de Casablanca n° 224 : p. 1, ligne
+        # LABEL VIE (ouverture, clôture, extrêmes, référence de la séance
+        # suivante 3 650,00) ; p. 11, « Physionomie des transactions » —
+        # 13 lignes de prix, 1 317 titres, 4 818 915,00 MAD, 97 contrats.
+        "dernier_cours_cote": {"date": "2026-12-03", "valeur": 3650.0, "volume": 1317},
+        "dernier_cours_source": ("Bourse de Casablanca, bulletin de la cote n° 224, séance du "
+                                 "03/12/2026, p. 1 (cours du jour) et p. 11 (physionomie des transactions)"),
+        "dernier_cours_url": "https://www.casablanca-bourse.com/sites/default/files/bulletins/2026-12/fr/BCFR_20261203.pdf",
+        "dernier_cours_sha256": "35340709d61e7506f7de47fb7d7559ecc2edc890a0594a9e56631d55aac70ef6",
+        "dernier_cours_citations": [
+            {"page": 1, "texte": "2 893 957 100 DIS C 120,00 2025 01/07/26 3 650,00 03/12/26 3 650,00 "
+                                 "MA0000011801 LABEL VIE 3 631,00 3 650,00 3 690,00 3 630,00"},
         ],
     }],
 }

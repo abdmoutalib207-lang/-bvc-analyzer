@@ -175,3 +175,33 @@ def test_a_la_date_la_fiche_dit_suspendue():
     # Les suspensions déjà en vigueur gardent leur intitulé.
     m = [x for x in a_savoir("MNG", {}, "2026-11-02") if x["nature"] == "suspension"]
     assert m and m[0]["titre"] == "Cotation suspendue"
+
+
+# ── la dernière séance cotée (inscrite le 04/12/2026) ────────────────────
+
+def test_le_dernier_cours_cote_est_la_veille_de_la_suspension():
+    d = _lbv()["dernier_cours_cote"]
+    assert d == {"date": "2026-12-03", "valeur": 3650.0, "volume": 1317}
+    assert d["date"] < _lbv()["depuis"]
+    assert est_suspendu("LBV", d["date"]) is None, "la dernière séance cotée n'est pas suspendue"
+
+
+def test_le_dernier_cours_cote_est_celui_de_nos_chandelles():
+    """Recoupé au bulletin de la cote n° 224 (p. 1 : o 3 631, c 3 650,
+    h 3 690, l 3 630 ; p. 11 : 1 317 titres). Si nos chandelles changeaient,
+    l'une des deux sources aurait tort : le test le dit."""
+    serie = json.loads((RACINE / "pipeline" / "candles" / "LBV.json").read_text(encoding="utf-8"))
+    b = [x for x in serie if x["d"] == "2026-12-03"]
+    assert len(b) == 1
+    assert (b[0]["o"], b[0]["h"], b[0]["l"], b[0]["c"], b[0]["v"]) == (3631.0, 3690.0, 3630.0, 3650.0, 1317)
+    assert not [x["d"] for x in serie if x["d"] >= EFFET], "aucune bougie à partir de la suspension"
+
+
+def test_le_bulletin_de_la_cote_est_indexe():
+    p = _lbv()
+    index = json.loads((RACINE / p["piece"]).read_text(encoding="utf-8"))
+    par_url = {x["url"]: x for x in index["pieces"]}
+    x = par_url[p["dernier_cours_url"]]
+    assert x["sha256"] == p["dernier_cours_sha256"] and x["commitable"] is False
+    assert [c["page"] for c in p["dernier_cours_citations"]] == [1]
+    assert "LABEL VIE 3 631,00 3 650,00 3 690,00 3 630,00" in p["dernier_cours_citations"][0]["texte"]
