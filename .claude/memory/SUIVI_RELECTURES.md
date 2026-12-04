@@ -13,6 +13,7 @@ une note non ouverte, une définition fausse, un motif inexact.
 | 9 | T2S, DHO, ARD, HPS | 56 / 40 | 0 | 3 | 2 dettes nettes (crédit-bail chiffré dans une note non ouverte), 1 texte (nominal HPS) |
 | 10 | SBS, EQD, HAL, JET | 56 / 40 | 0 | 5 | 1 total sur ligne décalée (JET 2017), 1 erreur de signe de l'émetteur prise pour un reclassement (HAL 2024), 1 définition de dette nette (HAL), 2 cellules laissées vides à tort (EQD 2019) |
 | 11 | OUL, MUT, UNI, PPM | 56 / 40 | 0 | 7 | 2 exercices déclarés « sans dépôt » à tort (MUT 2017-2018), 2 réserves incomplètes (MUT), 3 motifs ou citations inexacts (UNI) |
+| 12 | DSW, AGM, ENK, SLM | 56 / 40 | 4 (une seule cause : dividendes ENK à trois décimales ×1000) | 17 | ENK 13 (4 flux d'investissement, 5 nombres d'actions, dette nette 2023 et capitaux propres S1 2021 vides à tort, résultat d'exploitation 2024 pro forma au lieu de l'origine, motif S1 2024) ; AGM 2 ; DSW 1 (dividende exceptionnel oublié) ; SLM 1 |
 
 **Lecture au 02/12/2026.** Sur 120 cellules tirées par les relecteurs, 0 erreur
 de lecture. Les erreurs sont toutes des décisions, et leur nombre n'a pas

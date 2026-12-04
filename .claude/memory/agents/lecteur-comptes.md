@@ -33,3 +33,75 @@ les erreurs étaient des **décisions** prises sans avoir tout ouvert :
 - **Motifs de cellule vide inexacts** (UNI S1 2022 « colonnes mêlées », UNI
   nombre d'actions « moyen »).
   → Règle : un motif se vérifie comme un chiffre.
+
+## 02/12/2026 — lot 12 (DSW, AGM, ENK, SLM)
+
+Ce qui a coûté, mesuré sur ce lot (4 titres, 362 cellules cibles remplies sur 864) :
+
+- **Lot partiel, et dit tel quel.** AGM (52 cellules) et ENK (37) sont loin du reste : les états consolidés d'Agma sont des
+  pages image (un rendu à lire par exercice) et ceux d'Ennakl des pages à deux tableaux par ligne. Je suis passé au titre suivant
+  avant d'avoir ouvert les RFA 2023-2025 d'Agma et les RFA 2020-2024 d'Ennakl : ce sont des cellules « non relevé dans ce lot »,
+  pas des cellules « non publié ». → Règle : en début de titre, compter les pages image et le nombre de documents, annoncer la
+  couverture visée, et ne pas déclarer terminé un titre dont des documents listés n'ont pas été ouverts.
+- **En-tête de colonne qui ment (Agma RFA 2020).** Bilan et compte de résultat portent « 2019 | 2020 » à raison, mais le
+  tableau des flux du même rapport est dans l'ordre inverse de son en-tête ; le RFA 2021 reprend les tableaux 2019 | 2020 sans
+  l'exercice 2021. Ce qui a tranché : la chaîne de trésorerie (19 736 → 41 806 → 72 118) et le résultat net, pas l'en-tête.
+  → Règle : pour tout tableau des flux, vérifier ouverture(N) = clôture(N-1) avec le document suivant avant de lire la colonne.
+- **Un seul jeton sur une ligne n'est pas la colonne N** (Disway « Résultat minoritaire » 2022 : seule la colonne 2021 était
+  imprimée, mon lecteur a pris 6,047 pour 2022). Rattrapé par l'identité ensemble − part du groupe − minoritaires, écrite avant
+  de lancer la comparaison. → Règle : lancer l'identité sur toutes les périodes AVANT toute autre vérification.
+- **Libellé de flux sur deux lignes, montants dessous** (Salafin) : le lecteur générique a rendu « colonne absente » ; ce
+  n'était pas une absence. Et « - 1 511 » (tiret séparé) a fait échouer l'analyse d'un nombre. → Règle : un libellé sans montant se lit
+  sur la ligne suivante ; un échec de lecture se traite avant d'écrire une cellule vide.
+- **Devise étrangère (Ennakl, TND)** : le format n'a pas de place pour une autre devise (`unite` fixé à MDH par le schéma, le
+  générateur et l'écran « millions de DH » en dur). Décision prise dans le lot : relevé en millions de TND avec `unite` « MTND » et
+  `devise` « TND », non publié par le générateur ; à faire trancher (publier exige un changement d'écran).
+- Motifs : deux motifs écrits trop vite (« aucun dépôt de comptes consolidés lu », « dividende non retrouvé ») ont été
+  réécrits en « non relevé dans ce lot » avant livraison, parce que le premier se publie comme « aucun document déposé ».
+  → Règle : un motif qui contient « aucun dépôt » ne s'écrit qu'après lecture de la liste AMMC de l'émetteur.
+
+À proposer comme règle ou test : (1) un test qui refuse un relevé dont l'unité n'est pas MDH sans `devise` (fait pour ENK dans ce
+lot) ; (2) la vérification ouverture(N) = clôture(N-1) du tableau des flux (récidive possible : ATL 2025, Agma 2020, Eqdom 2019 ont
+tous eu une colonne de flux décalée).
+
+### Suite du lot 12 (03/12/2026) — AGM et ENK complétés, contrôle de trésorerie
+
+- Complété après la consigne du coordinateur : ENK FY2019-FY2025 + S1 2021 (90 cellules), AGM 57. Mesuré : 37 écarts avec le tiers sur
+  ENK (contre 8 avant) dès qu'on lit des exercices où le tiers lit visiblement une autre base (IFRS) ; consigné, pas aligné.
+- **Ce qui a coûté** : un correctif de script (`str.index` sur un motif qui apparaissait deux fois) a supprimé la moitié du script
+  AGM ; rattrapé parce que le script a levé une `NameError`. → Règle : patcher par ancre UNIQUE vérifiée (`assert s.count(...) == 1`).
+  Une regex qui consomme le premier chiffre du montant (`\(?\d` au lieu d'un lookahead) a donné « 8,487 » pour 78,487 ; rattrapée par
+  la comparaison aux valeurs déjà lues. → Règle : lookahead pour tout ancrage de colonne, et relire la première valeur lue.
+- **Ce qui était faux dans mon rapport précédent** : j'avais écrit « non lus : états consolidés des RFA 2023-2025 » sans les avoir
+  ouverts. Ouverts : ils n'impriment que des états sociaux. Un « non lu » est une dette à solder, pas un motif.
+- Règle devenue test : ouverture(N) = clôture(N-1), `tests/test_etats_financiers_schema.py` (relevés portant `tresorerie`).
+
+## 04/12/2026 — lot 12, corrections après la relecture indépendante
+
+Mesuré par la relecture : 1 erreur dans 40 cellules tirées ; hors échantillon 4 erreurs de relevé (une seule cause) et 17 erreurs de
+décision. Mon tirage (graine 12, 14 cellules par titre) ne tirait que des cellules non nulles : il ne pouvait pas voir les cellules VIDES, et
+c'est là que se trouvaient presque toutes les erreurs de décision.
+
+- **« 0.650 » lu 650** (dividendes ENK ×1000, quatre cellules). Cause double : mon lecteur (`parse`) ET le test d'unité (`_nombre`)
+  traitaient « 0.650 » comme un millier ; les deux erreurs se confirmaient l'une l'autre. Le total cité dans la citation (19 500 000 ÷
+  30 000 000) l'aurait contredit. → Règles : un « 0 » seul avant un séparateur et trois chiffres est un décimal ; un test qui relit une
+  valeur avec le même code que le lecteur ne contrôle rien ; arithmétique dividende × actions = total cité (test ajouté).
+- **Un motif de vide faux vaut une erreur de relevé.** « Le tableau ne boucle pas » (4 flux d'investissement ENK) : j'avais oublié
+  l'incidence des taux de change dans la somme. Exploitation + investissement + financement + change = clôture − ouverture boucle au
+  dinar. → Règle : écrire la somme complète avec chaque terme cité AVANT d'écrire « ne boucle pas » ; le test refuse désormais ce motif sans
+  `bouclage`.
+- **Un vide dû à une mise en page n'est pas une absence** : dette nette ENK 2023 (montant imprimé une ligne au-dessus de son libellé,
+  vérifié par le total des passifs non courants) ; capitaux propres S1 2021 (libellé « TOTAL CAPITAUX CONSOLIDES » sans « PROPRES »).
+  → Règle : quand un libellé est introuvable, chercher la valeur par l'arithmétique du total avant de vider.
+- **Pro forma contre origine** : le résultat d'exploitation FY2024 d'ENK avait été lu au comparatif pro forma du RFA suivant alors que le
+  dépôt d'origine existe (p.37). → Règle (déjà au SKILL, non appliquée) : le dépôt de la période d'abord ; ne lire le comparatif que si
+  l'origine manque, et le dire dans la note (« identique » ne s'écrit qu'après comparaison de CHAQUE ligne).
+- **Nombres d'actions laissés vides alors qu'ils étaient imprimés** (5 pour ENK, 1 pour SLM) et **dividende exceptionnel oublié** (DSW 2021 : 70 et
+  non 40). → Règle : pour chaque titre, lister les cellules vides par métrique et ouvrir le document de chaque période pour CHACUNE avant
+  de les motiver ; lire la phrase entière de l'affectation du résultat (ordinaire + exceptionnel).
+- **Motifs « aucun … publié » faux** (AGM EBITDA et endettement net : publiés en base sociale). → Règle : « aucun X » ne s'écrit qu'après
+  recherche du mot dans tout le document ; sinon « publié en base sociale seulement » avec la page.
+- Autres corrections : statut « comparatif » d'un exercice dont la pièce d'origine existe (DSW 2020), titres de placement non retranchés sans
+  montant (désormais écrit dans la dette nette), « sans couche texte » écrit sans vérifier (RFA 2020 et 2021 d'Agma ont une couche texte).
+- Tests ajoutés (leçons revenues deux fois) : `_nombre` à zéro isolé, dividende × actions, motif de bouclage cité, trésorerie même
+  document et page que le flux avec nombre de paires affiché. Liste des cellules tirées : `datasets/etats_financiers/tirages/lot-12.json`.

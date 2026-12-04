@@ -247,6 +247,15 @@ _RAISONS = (
      "Non retenu : le tableau des flux du semestre n'imprime aucune acquisition d'immobilisations et son flux d'investissement est incohérent avec le reste du document."),
     (r"^dividende par action non imprimé",
      "Non relevé : le document n'imprime pas le dividende par action (montant global seulement)."),
+    # lot 12 (DSW, AGM, ENK, SLM)
+    (r"^aucun état consolidé : la liste AMMC",
+     "Non relevé : la liste AMMC de l'émetteur ne porte que des rapports sociaux pour cet exercice ; aucun état consolidé n'est déposé."),
+    (r"^aucun état consolidé dans le rapport annuel",
+     "Non relevé : le rapport annuel de cet exercice n'imprime que les états sociaux ; aucun état consolidé n'y figure."),
+    (r"^aucun état consolidé dans le dépôt semestriel",
+     "Non relevé : le dépôt semestriel de cette période ne contient que les comptes sociaux et le rapport de gestion ; aucun état consolidé n'y figure."),
+    (r"^états consolidés détaillés non imprimés",
+     "Non relevé : le dépôt semestriel ne donne que quatre agrégats consolidés (chiffre d'affaires, résultat d'exploitation courant, résultat net, capitaux propres), pas les états détaillés."),
     (r"non lu|non relevé|non établi|non repris",
      "Non relevé : cette ligne n'a pas été lue pour cette période (ce qui ne veut pas dire "
      "qu'elle n'est pas publiée)."),
@@ -630,7 +639,12 @@ def generer(releves: Path | None = None) -> dict[str, str]:
     src = Path(releves) if releves else RELEVES
     sorties, titres = {}, []
     for f in sorted(src.glob("*.json")):
-        compact = construire(json.loads(f.read_text(encoding="utf-8")))
+        releve = json.loads(f.read_text(encoding="utf-8"))
+        if releve.get("devise") not in (None, "MAD"):
+            # Relevé en devise étrangère (ENK, dinars tunisiens) : l'écran affiche « millions de DH »
+            # en dur, le publier mentirait sur l'unité. Il reste relevé, il n'est pas publié.
+            continue
+        compact = construire(releve)
         if compact is None:
             continue
         sorties[f"{compact['ticker']}.json"] = serialiser(compact)
