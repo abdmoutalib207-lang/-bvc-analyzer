@@ -21,6 +21,21 @@ NRJ (#358) / LPH (Laprophan, introduite le 25/11, branche `registre/laprophan`).
 Jamais pour modifier ou supprimer une entrée existante (R2 inchangée).
 Consigne écrite dans `.claude/agents/collecteur-publications.md`.
 
+## ▶ 01/12/2026 — Label'Vie (LBV) → Label Vie Groupe (LBG), calendrier daté
+
+Avis AV-2026-147, prospectus VI/EM/035/2026 (pièces : `datasets/pieces/LBV/`).
+- **04/12** : suspension de LBV (`SUSPENSIONS`, branche `registre/lbv-suspension`).
+  ✅ Fait le 04/12 : cours d'admission 5 019,00 MAD (avis AV-2026-149, et non
+  5 018,75 = 3 650 × 11/8) → `INTRODUCTIONS["LBG"]["prix"]` (#397) ; clôture du
+  03/12, 3 650 pour 1 317 titres, recoupée au bulletin de la cote n° 224 →
+  `dernier_cours_cote` (#400).
+- **15/12** : radiation de LBV, première cotation de LBG (ISIN MA0000012908) —
+  bascule PAR LA DATE (`CONVERSIONS`, `univers_au`), branche
+  `registre/lbv-vers-label-vie-groupe`. Ce jour-là : vérifier le code de LBG
+  dans la charge utile CDG (et IDBourse), le nombre de titres retenu par la
+  Bourse (2 225 131 au capital, 1 056 736 admis), puis régénérer les figures
+  publiées. Historique de LBV NON rattaché à LBG (R11/R8, décision à Abd).
+
 ## ▶ ÉTAT AU 11/11/2026, 13h45 — LIRE EN PREMIER
 
 **Fusionné du 09 au 11/11** : #333 (test des gaps : deux passages du soir
