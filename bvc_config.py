@@ -726,11 +726,13 @@ INTRODUCTIONS: dict = {
     # AMMC du 23/06/2026 (« les 5 premières séances de bourse qui suivent
     # l'admission d'un titre à la cote ») : plafond de ±20 % du 15 au 19/12.
     #
-    # ⚠️ `prix` VIDE À DESSEIN : le cours d'admission est « Dernier cours de
-    # clôture de Label'Vie précédent sa suspension de cotation x 11/8 » (avis
-    # AV-2026-147, p. 1), fixé le 04/12 sur la clôture du 03/12 et publié par un
-    # avis de la Bourse ce jour-là. Il s'inscrit sur cette pièce, pas sur notre
-    # calcul (R11) — l'arrondi de la Bourse peut différer du produit exact.
+    # `prix` : le cours d'admission, « Dernier cours de clôture de Label'Vie
+    # précédent sa suspension de cotation x 11/8 » (avis AV-2026-147, p. 1),
+    # LU sur l'avis AV-2026-149 du 04/12/2026, p. 1 : « le prix ressort à
+    # 5.019,00 MAD par action ». ⚠️ Ce n'est PAS le produit exact : 3 650 × 11/8
+    # = 5 018,75 (clôture du 03/12, bulletin de la cote n° 224). La Bourse
+    # arrondit ; 5 018,75 aurait faussé de 0,005 % la variation du 15/12 et tout
+    # ce qui se compare au cours d'admission. Inscrit sur la pièce (R11).
     #
     # ⚠️ `actions` : 2 225 131 = nombre d'actions COMPOSANT LE CAPITAL après
     # l'opération (prospectus p. 21 et p. 25 ; prospectus de fusion p. 26). La
@@ -739,16 +741,19 @@ INTRODUCTIONS: dict = {
     # existantes » (p. 21). Le nombre que la Bourse retiendra pour la
     # capitalisation n'est PAS établi : à relire sur sa fiche le 15/12.
     "LBG": {
-        "date": "2026-12-15", "prix": None, "actions": 2_225_131,
+        "date": "2026-12-15", "prix": 5019.0, "actions": 2_225_131,
         "prix_formule": "dernière clôture de Label'Vie avant suspension (séance du 03/12/2026) × 11/8",
         "actions_admises": 1_056_736,
         "source": ("prospectus visé par l'AMMC le 26/11/2026 (VI/EM/035/2026), p. 14 (8 actions "
                    "Retail Holding pour 11 Label'Vie, 1 056 736 actions admises, formule du cours "
                    "d'admission), p. 15 (ISIN), p. 17 (ticker LBG, admission le 15/12/2026, secteur "
                    "Distributeurs), p. 21 et p. 25 (1 168 395 → 2 225 131 actions) ; avis de la Bourse "
-                   "de Casablanca AV-2026-147 du 27/11/2026, p. 1-2"),
-        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-11/av-2026-147_fr.pdf",
+                   "de Casablanca AV-2026-147 du 27/11/2026, p. 1-2 ; avis AV-2026-149 du 04/12/2026, "
+                   "p. 1 (cours d'admission 5 019,00 MAD)"),
+        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-12/av-2026-149_fr.pdf",
         "piece": "datasets/pieces/LBV/index.json",
+        "prix_sha256": "5cb94d560592d84d7f2e16a985fae85c1a975e06c27e39c465c2a339c01ce53e",
+        "prix_citation": {"page": 1, "texte": "le prix ressort à 5.019,00 MAD par action."},
     },
 }
 

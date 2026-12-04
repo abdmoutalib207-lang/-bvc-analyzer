@@ -140,11 +140,20 @@ def test_le_plafond_d_admission_ne_joue_qu_a_partir_du_15_12():
     assert C.plafond_variation_pct("LBV", "2026-12-03") == 10.0
 
 
-def test_le_cours_d_admission_n_est_pas_devine():
-    """Fixé le 04/12 sur la clôture du 03/12, publié par un avis de la Bourse :
-    il s'inscrit sur cette pièce, jamais sur notre propre produit × 11/8."""
+def test_le_cours_d_admission_est_celui_de_l_avis_pas_notre_produit():
+    """Avis AV-2026-149 du 04/12/2026, p. 1 : 5 019,00 MAD. Le produit exact de
+    la clôture du 03/12 (3 650, bulletin de la cote n° 224) par 11/8 vaut
+    5 018,75 : la Bourse arrondit, et c'est son chiffre qui fait foi (R11)."""
     e = C.INTRODUCTIONS["LBG"]
-    assert e["prix"] is None and "11/8" in e["prix_formule"]
+    assert e["prix"] == 5019.0
+    assert 3650 * 11 / 8 == 5018.75 != e["prix"]
+    assert abs(e["prix"] - 3650 * C.CONVERSIONS["LBV"]["facteur_cours"]) < 0.5, "arrondi, pas autre chose"
+    assert "11/8" in e["prix_formule"] and "AV-2026-149" in e["source"]
+    assert e["url"].endswith("/avis/2026-12/av-2026-149_fr.pdf")
+    assert e["prix_citation"] == {"page": 1, "texte": "le prix ressort à 5.019,00 MAD par action."}
+    index = json.loads((RACINE / e["piece"]).read_text(encoding="utf-8"))
+    x = {p["url"]: p for p in index["pieces"]}[e["url"]]
+    assert x["sha256"] == e["prix_sha256"] and x["commitable"] is False
 
 
 # ── la fiche ─────────────────────────────────────────────────────────────

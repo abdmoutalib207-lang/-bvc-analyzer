@@ -25,8 +25,10 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
 
 Avis AV-2026-147, prospectus VI/EM/035/2026 (pièces : `datasets/pieces/LBV/`).
 - **04/12** : suspension de LBV (`SUSPENSIONS`, branche `registre/lbv-suspension`).
-  Ce jour-là, relever l'avis du cours d'admission → `INTRODUCTIONS["LBG"]["prix"]`,
-  et la clôture du 03/12 → `SUSPENSIONS["LBV"][0]["dernier_cours_cote"]`.
+  ✅ Fait le 04/12 : cours d'admission 5 019,00 MAD (avis AV-2026-149, et non
+  5 018,75 = 3 650 × 11/8) → `INTRODUCTIONS["LBG"]["prix"]` (#397) ; clôture du
+  03/12, 3 650 pour 1 317 titres, recoupée au bulletin de la cote n° 224 →
+  `dernier_cours_cote` (#400).
 - **15/12** : radiation de LBV, première cotation de LBG (ISIN MA0000012908) —
   bascule PAR LA DATE (`CONVERSIONS`, `univers_au`), branche
   `registre/lbv-vers-label-vie-groupe`. Ce jour-là : vérifier le code de LBG
