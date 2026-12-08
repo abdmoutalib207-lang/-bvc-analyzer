@@ -80,3 +80,18 @@ Ce qui m'a coûté :
 Règles : faire tourner les quatre contrôles (doublons inter-périodes, identité des
 flux, pont du RAN, somme des postes face au total) AVANT le tirage ; relire les avis
 d'AGO pour tout dividende vide ou « non proposé ».
+
+## 08/12/2026 — relecture T3 lot C
+
+Mesuré : tirage graine 3301, 71 cellules publiées, 71 conformes en valeur et en colonne. Hors tirage : 1 citation fausse (PPM, deux lignes mêlées), 3 incohérences d'émetteur non mises en réserve (ENK, BAL, ALU 2025), 1 test du dépôt en échec sur la branche.
+
+Ce qui a payé :
+- Les communiqués T2 homonymes : 9M = S1 + T3 a tranché ZLD/FNB (666 − 432 = 234), prouvé que la colonne trimestrielle de trésorerie d'ENK est une variation, et trouvé BAL (377 KMAD) et ENK (726 376 DT).
+- Un séparateur ambigu (REB « -22.583 » en milliers) se tranche par le BILAN le plus proche et par la convention de l'en-tête du même document, pas par la vraisemblance.
+- Un chiffre négatif ou inférieur au net d'une filiale intégrée est net par construction, même sans le mot (REB, ZLD 97 < FNB 106).
+
+Ce qui m'a coûté :
+- Une citation mêlant deux lignes ne se lisait pas à 110 dpi : zoomer les tableaux d'images à 200 dpi avant de valider une citation.
+- Le test du lot A ramassait tirages/lot-C.json : je ne l'ai vu qu'en lançant les tests.
+
+Règles : sur tout lot trimestriel, AVANT le tirage — (1) lancer les tests du dépôt sur la branche relue ; (2) 9M = S1 + T3 avec le communiqué du trimestre précédent ; (3) chercher les soldes identiques d'un trimestre à l'autre.
