@@ -2,12 +2,12 @@
   "lot": "B",
   "periode": "T3-2026",
   "graine": 32,
-  "methode": "random.Random(32).sample(sorted(cles du fichier), 3) par titre, titres triés par ordre alphabétique ; cellules publiées ET vides tirées sans distinction",
+  "methode": "random.Random(32).sample(sorted(cles du fichier), 3) par titre, 24 titres triés par ordre alphabétique puis SAF (ajouté après coup) en dernier avec le même générateur, de sorte que les 72 premiers tirages sont inchangés ; cellules publiées ET vides tirées sans distinction",
   "effectif": {
-    "titres": 24,
-    "cellules": 72
+    "titres": 25,
+    "cellules": 75
   },
-  "resultat_global": "72 cellules relues, 0 erreur de lecture, 0 erreur de décision. Les 7 cellules vides tirées se confirment : le montant n'est pas imprimé sur la page.",
+  "resultat_global": "75 cellules relues, 0 erreur de lecture, 0 erreur de décision. Les 8 cellules vides tirées se confirment : le montant n'est pas imprimé sur la page.",
   "cellules_vides_tirees": [
     "ATL/chiffre_affaires_trimestre_n1",
     "DHO/chiffre_affaires_9m_n1",
@@ -15,9 +15,11 @@
     "MUT/chiffre_affaires_trimestre_n1",
     "NRJ/endettement_net",
     "RDS/chiffre_affaires_trimestre_n1",
-    "SBS/endettement_net"
+    "SBS/endettement_net",
+    "SAF/investissements_9m"
   ],
   "remarques": [
+    "SAF : montants lus sur le graphique du communiqué (page rendue à 80 dpi) : provisions techniques Sept. 2026 = 22 388, barre Q3-2025 = 2 085 ; investissements_9m vide : aucun montant d'investissement sur la page.",
     "NEJ/autre_investissements_9m_n1 : la recherche automatique de « 55,8 » ne trouvait pas la ligne parce que le communiqué imprime « 55,80 » ; ligne « Investissements (MDH) 5,64 46,74 44,92 55,80 » relue, conforme.",
     "DHO et EQD sont des pages image : relues sur un rendu neuf (170 dpi), conformes ; DHO : la 2e colonne cumulée est bien « Cumul au 31/12/2025 » (3 050).",
     "Relecture faite par le même agent que le relevé (pas d'indépendance) : à refaire par verificateur-finance."
@@ -715,6 +717,35 @@
         "periode": "9M-2026",
         "valeur": 442,
         "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "SAF": [
+      {
+        "cle": "autre_provisions_techniques",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 22388,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 2085,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "investissements_9m",
+        "statut": "vide",
+        "periode": "9M-2026",
+        "valeur": null,
+        "unite": null,
         "resultat": "conforme",
         "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
       }

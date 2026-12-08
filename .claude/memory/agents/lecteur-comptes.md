@@ -139,3 +139,4 @@ Règles : (1) lancer `tests/test_etats_controles_croises.py` et le pont du repor
 - Le test du lot A lit `*/*.json` donc aussi `tirages/lot-B.json` (échec « schema incorrect ») : signalé, test non modifié.
 - Piège d'outil : mon script de contrôle cherchait « 55,8 » pour « 55,80 » (faux « aucune ligne »). Format des décimales à tolérer.
 - Contre-vérification faite par moi-même (même agent) : indépendance nulle, à refaire par verificateur-finance. Règle à proposer : le tirage doit inclure les cellules vides (fait : graine 32, 72 cellules dont 7 vides).
+- SAF (SanlamAllianz Maroc) ajouté en fin de lot : 25 titres. Communiqué = graphique + texte, périmètre non dit, libellé « Chiffre d'affaires Global » (« primes émises » non imprimé) ; le T3 2025 (2 085) n'est que sur le graphique, lu au rendu. Tirage : SAF ajouté EN DERNIER avec le même générateur pour ne pas déplacer les 72 premiers tirages.
