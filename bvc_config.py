@@ -1061,9 +1061,10 @@ SUSPENSIONS: dict = {
     # avis, étape 7). Le passage à Label Vie Groupe relève d'une autre PR
     # (branche `registre/lbv-vers-label-vie-groupe`).
     #
-    # À compléter après la séance du 03/12 : `dernier_cours_cote` (la clôture
-    # qui fixe le cours d'admission de LBG = clôture × 11/8, publié par la
-    # Bourse le 04/12). Non inscrit ici : la séance n'a pas eu lieu.
+    # Dernière séance cotée : 03/12/2026, inscrite le 04/12 après recoupement
+    # au bulletin officiel de la cote (voir `dernier_cours_cote`). C'est la
+    # clôture qui fixe le cours d'admission de LBG (× 11/8, arrondi par la
+    # Bourse : 5 019,00 MAD, avis AV-2026-149 — registre INTRODUCTIONS).
     #
     # Pièces (PDF non commités) : datasets/pieces/LBV/index.json.
     "LBV": [{
@@ -1086,6 +1087,84 @@ SUSPENSIONS: dict = {
         "prospectus_citations": [
             {"page": 1, "texte": "Date de suspension de cotation du titre 4 décembre 2026 Label'Vie"},
             {"page": 14, "texte": "à raison de 8 actions Retail Holding pour 11 actions Label'Vie."},
+        ],
+        # Séance du 03/12/2026 : nos chandelles (o 3 631, h 3 690, l 3 630,
+        # c 3 650, v 1 317) recoupées au centime et au titre près sur le
+        # bulletin de la cote de la Bourse de Casablanca n° 224 : p. 1, ligne
+        # LABEL VIE (ouverture, clôture, extrêmes, référence de la séance
+        # suivante 3 650,00) ; p. 11, « Physionomie des transactions » —
+        # 13 lignes de prix, 1 317 titres, 4 818 915,00 MAD, 97 contrats.
+        "dernier_cours_cote": {"date": "2026-12-03", "valeur": 3650.0, "volume": 1317},
+        "dernier_cours_source": ("Bourse de Casablanca, bulletin de la cote n° 224, séance du "
+                                 "03/12/2026, p. 1 (cours du jour) et p. 11 (physionomie des transactions)"),
+        "dernier_cours_url": "https://www.casablanca-bourse.com/sites/default/files/bulletins/2026-12/fr/BCFR_20261203.pdf",
+        "dernier_cours_sha256": "35340709d61e7506f7de47fb7d7559ecc2edc890a0594a9e56631d55aac70ef6",
+        "dernier_cours_citations": [
+            {"page": 1, "texte": "2 893 957 100 DIS C 120,00 2025 01/07/26 3 650,00 03/12/26 3 650,00 "
+                                 "MA0000011801 LABEL VIE 3 631,00 3 650,00 3 690,00 3 630,00"},
+        ],
+    }],
+    # BMCI — inscrit le 04/12/2026, jour de la suspension (accord d'Abd
+    # Moutalib relayé le 04/12). Suspension À LA DEMANDE DE L'AMMC (loi 26-03,
+    # art. 30), « suite au dépôt d'un projet d'offre publique » (avis
+    # AV-2026-150, p. 1). Pas de reprise connue : à relire à chaque avis.
+    #
+    # ⚠️ L'AVIS NE NOMME NI L'INITIATEUR NI LE PRIX. Ce qui est établi ailleurs,
+    # sur pièce, et seulement cela (communiqué de la BMCI publié par l'AMMC,
+    # CP_BMCI_acquisition_Holmarcom.pdf, p. 1, sha256 6941809c…) :
+    #   · le 30/11/2026, Holmarcom Finance Company (HFC) a acquis sur le marché de
+    #     blocs les 66,74 % du groupe BNP Paribas « sur la base d'un prix de
+    #     672,10 dirhams par action » — prix de la CESSION DE BLOCS, pas un prix
+    #     d'offre ;
+    #   · HFC, de concert avec AtlantaSanad (8,38 %), « procédera au dépôt d'une
+    #     offre publique d'achat obligatoire » sur les actions qu'elles ne
+    #     détiennent pas.
+    # Le prix, le nombre de titres visés et la période de l'offre ne sont PAS
+    # établis : pas d'entrée OFFRES_PUBLIQUES tant que le visa et l'avis de la
+    # Bourse ne les fixent pas (R11).
+    #
+    # ⚠️ CE N'EST PAS UNE OPÉRATION SUR CAPITAL : pas de `reference_impliquee`.
+    # À la reprise, sauf pièce contraire, la variation se calcule sur la
+    # dernière clôture cotée (règle MNG du 03/11).
+    #
+    # Pièces (PDF non commités) : datasets/pieces/BMC/index.json.
+    "BMC": [{
+        "depuis": "2026-12-04",
+        "motif": "dépôt d'un projet d'offre publique — suspension à la demande de l'AMMC",
+        "source": "Bourse de Casablanca, avis n° AV-2026-150 du 04/12/2026, p. 1",
+        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-12/av-2026-150_fr.pdf",
+        "piece": "datasets/pieces/BMC/index.json",
+        "sha256": "addefd7b6e8b47e37973068e8dc4f93a05626ebcf8a324e55f3d767f1fc511fb",
+        "citations": [
+            {"page": 1, "texte": "Suite à la demande de l''Autorité Marocaine du Marché des Capitaux, la cotation "
+                                 "des titres de capital de BANQUE MAROCAINE POUR LE COMMERCE ET L''INDUSTRIE est "
+                                 "suspendue à partir du 04/12/2026, et ce suite au dépôt d''un projet d''offre "
+                                 "publique."},
+        ],
+        "communique": "BMCI, communiqué de presse du 30/11/2026 (publié par l'AMMC)",
+        "communique_url": "https://www.ammc.ma/sites/default/files/CP_BMCI_acquisition_Holmarcom.pdf",
+        "communique_sha256": "6941809cfd8034b05ff436181f5ee054db2b2019b821ec60e2504ee3f5ab16a6",
+        "communique_citations": [
+            {"page": 1, "texte": "représentant 66,74 % des actions et des droits de vote de la BMCI, sur la base "
+                                 "d'un prix de 672,10 dirhams par action"},
+            {"page": 1, "texte": "agissant de concert avec AtlantaSanad qui détient 8,38% du capital social et des "
+                                 "droits de vote de la BMCI et qui appartient au groupe HFC"},
+            {"page": 1, "texte": "procédera au dépôt d'une offre publique d'achat obligatoire visant les actions de "
+                                 "la BMCI que les deux entités ne détiennent pas."},
+        ],
+        # Séance du 03/12/2026 : nos chandelles (o 605, h 620, l 605, c 620,
+        # v 55) recoupées au bulletin de la cote n° 224 : p. 1, ligne BMCI
+        # (ouverture, clôture, extrêmes, référence de la séance suivante
+        # 620,00) ; p. 7, physionomie des transactions — 6 lignes de prix,
+        # 55 titres, 33 623,00 MAD, 14 contrats.
+        "dernier_cours_cote": {"date": "2026-12-03", "valeur": 620.0, "volume": 55},
+        "dernier_cours_source": ("Bourse de Casablanca, bulletin de la cote n° 224, séance du "
+                                 "03/12/2026, p. 1 (cours du jour) et p. 7 (physionomie des transactions)"),
+        "dernier_cours_url": "https://www.casablanca-bourse.com/sites/default/files/bulletins/2026-12/fr/BCFR_20261203.pdf",
+        "dernier_cours_sha256": "35340709d61e7506f7de47fb7d7559ecc2edc890a0594a9e56631d55aac70ef6",
+        "dernier_cours_citations": [
+            {"page": 1, "texte": "13 279 286 100 BAN C 14,00 2025 17/07/26 620,00 03/12/26 620,00 "
+                                 "MA0000010811 BMCI 605,00 620,00 620,00 605,00"},
         ],
     }],
 }
