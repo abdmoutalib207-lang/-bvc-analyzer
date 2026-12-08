@@ -125,3 +125,17 @@ Trois chiffres faux de ma main, tous le même défaut : une colonne prise pour u
 - AFM FY2024 : le total d'investissement était sur la ligne « Capital » (libellés décalés par l'émetteur) ; j'ai lu la ligne libellée « flux d'investissement » (dividendes reçus).
 Décisions fausses : dividendes MGL pris à l'état C3 (versé pendant N) ; « aucun dividende proposé » écrit d'après le rapport de gestion sans ouvrir l'avis d'AGO (Dari 2019, 2022, 2023) ; nombre d'actions déclaré non imprimé sans ouvrir les dix dépôts MGL ; consolidé audité Dari 2024 manqué (liste des communiqués lue pour les seuls S1) ; date de division AFM non datée sur deux bornes.
 Règles : (1) lancer `tests/test_etats_controles_croises.py` et le pont du report à nouveau avant de livrer ; (2) un indice de colonne se vérifie par document, jamais par analogie ; (3) pour tout dividende vide, lire l'avis d'AGO ; (4) avant « non imprimé », chercher le nombre dans CHAQUE dépôt ; (5) ouvrir toute la liste des communiqués, pas seulement les « Résultats financiers ».
+
+## 08/12/2026 — lot B T3 (indicateurs du 3e trimestre 2026, 24 titres)
+
+24 communiqués relevés (un fichier par titre, `datasets/indicateurs_trimestriels/T3-2026/`). Ce qui a coûté ou piégé :
+- **Colonne cumulée « 31/12/2025 » prise pour le 9M 2025** (DHO, page image) : le tableau range l'exercice complet 2025 (CA 3 050) à droite du cumul 2026 ; le 9M 2025 n'est pas imprimé, cellule vide motivée. → Règle : lire l'en-tête de date de chaque colonne, y compris dans un communiqué d'une page.
+- **Ordre « ancien à gauche »** (SMI : T3-2025 | T3-2026 | fin sept. 2025 | fin sept. 2026), vérifié sur le rendu.
+- **Deux comparatifs, publié et proforma** (RIS, CMGP, LPH) : les % imprimés sont contre le PROFORMA ; les cellules n1 portent le publié, le proforma va en `autre_`, l'écart de base se dit dans la note (le test du lot A exige le mot « écart »).
+- **« Trésorerie nette » / « excédent financier net » / « endettement global hors trésorerie » / dette à long terme seule** (NEJ, SBS, RDS, NRJ, SMI) : `endettement_net` vide, montant imprimé en `autre_`, signe NON inversé ; convention à faire trancher.
+- Le texte d'un communiqué n'imprime parfois que la variation, pas le montant n-1 (ATL, MUT, DHO) : vide, jamais 1 181 − 305.
+- Fichier SNA = Sonasid ; `CP_SNA_T3_26.pdf` est Stokvis (STK).
+- Unités « Mdh », « Mdhs », « Millions de Dhs » absentes du test du lot A (facteurs sensibles à la casse) : écrites avec l'unité acceptée, l'unité imprimée dite en note. Périodes « FY-2026 » refusées : montants annoncés hors période mis dans `reserves`.
+- Le test du lot A lit `*/*.json` donc aussi `tirages/lot-B.json` (échec « schema incorrect ») : signalé, test non modifié.
+- Piège d'outil : mon script de contrôle cherchait « 55,8 » pour « 55,80 » (faux « aucune ligne »). Format des décimales à tolérer.
+- Contre-vérification faite par moi-même (même agent) : indépendance nulle, à refaire par verificateur-finance. Règle à proposer : le tirage doit inclure les cellules vides (fait : graine 32, 72 cellules dont 7 vides).
