@@ -14,7 +14,7 @@ import pytest
 from bvc_config import TICKERS_ALL
 
 RACINE = Path(__file__).resolve().parent.parent / "datasets" / "indicateurs_trimestriels"
-FICHIERS = sorted(RACINE.glob("*/*.json"))
+FICHIERS = sorted(f for f in RACINE.glob("*/*.json") if f.parent.name != "tirages")
 
 ARCHETYPES = {"standard_nonfin", "bank", "insurance", "real_estate"}
 PERIMETRES = {"consolidé", "social", "non précisé"}
@@ -24,7 +24,7 @@ CLES_STANDARD = {"chiffre_affaires_trimestre": "T3-2026", "chiffre_affaires_trim
 # facteur vers MDH ; toute autre unité est non monétaire (valeur_mdh doit alors être null)
 FACTEURS = {"MDH": 1.0, "MMAD": 1.0, "M MAD": 1.0, "MDh": 1.0, "millions de dirhams": 1.0,
             "KMAD": 0.001, "milliers de dirhams": 0.001,
-            "Md MAD": 1000.0, "Mds MAD": 1000.0, "MMDH": 1000.0, "milliards de dirhams": 1000.0,
+            "Md MAD": 1000.0, "Mds MAD": 1000.0, "Mrds de DH": 1000.0, "MMDH": 1000.0, "milliards de dirhams": 1000.0,
             "DH": 1e-6}
 PERIODE_RE = re.compile(r"^(T3-2026|T3-2025|9M-2026|9M-2025|au \d{4}-\d{2}-\d{2})$")
 COMPARATIFS = {"chiffre_affaires_trimestre": "chiffre_affaires_trimestre_n1",
