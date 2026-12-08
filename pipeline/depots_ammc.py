@@ -78,6 +78,12 @@ ALIAS_AMMC = {
     # « DLM (Delattre Levivier Maroc) » (le normaliseur garde la parenthèse).
     "ennakl automobiles": "ENK",
     "dlm delattre levivier maroc": "DLM",
+    # Ajouté le 08/12/2026 : Sanlam Maroc a absorbé Allianz Maroc ; l'AMMC
+    # écrit « SanlamAllianz Maroc » depuis le 20/11/2026 (« CP relatif aux
+    # indicateurs du 3ème trimestre 2026 », CP_SANLAMALLIANZ_MAROC_T3_26.PDF),
+    # même fiche émetteur AMMC (n° 2760) que « Sanlam Maroc ». Notre
+    # référentiel dit « Sanlam Maroc » (SAF).
+    "sanlamallianz maroc": "SAF",
 }
 
 # ⚠️ « indicateurs » N'EN FAIT PAS PARTIE. Relevé le 29/09 sur RDS : « CP
