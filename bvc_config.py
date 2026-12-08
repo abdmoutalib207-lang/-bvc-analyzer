@@ -724,7 +724,9 @@ INTRODUCTIONS: dict = {
     # par cotation directe, en rémunération de l'apport de Label'Vie (fusion-
     # absorption, voir CONVERSIONS). C'est une admission au sens de la décision
     # AMMC du 23/06/2026 (« les 5 premières séances de bourse qui suivent
-    # l'admission d'un titre à la cote ») : plafond de ±20 % du 15 au 19/12.
+    # l'admission d'un titre à la cote ») : plafond de ±20 % pendant les cinq
+    # séances du MARDI 15 au LUNDI 21/12 (15, 16, 17, 18 et 21 ; samedi 19 et
+    # dimanche 20 ne sont pas des séances), ±10 % à partir du mardi 22/12.
     #
     # `prix` : le cours d'admission, « Dernier cours de clôture de Label'Vie
     # précédent sa suspension de cotation x 11/8 » (avis AV-2026-147, p. 1),

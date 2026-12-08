@@ -132,12 +132,110 @@ def test_le_moteur_collecte_l_univers_de_sa_date(jour, attendu):
 # ── l'admission : plafond de ±20 % pendant cinq séances ──────────────────
 
 def test_le_plafond_d_admission_ne_joue_qu_a_partir_du_15_12():
+    """Le 15/12/2026 est un MARDI : les cinq séances à ±20 % sont les 15, 16,
+    17, 18 et le LUNDI 21/12 ; le samedi 19 et le dimanche 20 ne comptent pas.
+    ±10 % à partir du mardi 22/12 (sixième séance)."""
+    from datetime import date
+    assert [date.fromisoformat(d).weekday() for d in ("2026-12-15", "2026-12-19", "2026-12-21")] \
+        == [1, 5, 0], "mardi 15, samedi 19, lundi 21"
     assert C.seances_depuis_introduction("LBG", VEILLE) is None
-    assert [C.plafond_variation_pct("LBG", d) for d in
-            ("2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-19")] == [20.0] * 5
+    assert [(d, C.plafond_variation_pct("LBG", d)) for d in
+            ("2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21")] == [
+        ("2026-12-15", 20.0), ("2026-12-16", 20.0), ("2026-12-17", 20.0),
+        ("2026-12-18", 20.0), ("2026-12-21", 20.0)]
+    # Le samedi 19 n'est pas une séance : il ne fait pas avancer le compte.
+    assert C.seances_depuis_introduction("LBG", "2026-12-18") == 4
+    assert C.seances_depuis_introduction("LBG", "2026-12-19") == 4
+    assert C.seances_depuis_introduction("LBG", "2026-12-20") == 4
+    assert C.seances_depuis_introduction("LBG", "2026-12-21") == 5, "lundi 21/12 : cinquième séance"
+    assert C.seances_depuis_introduction("LBG", "2026-12-22") == 6
     assert C.plafond_variation_pct("LBG", "2026-12-22") == 10.0, "sixième séance : ±10 %"
     # LBV n'est pas une admission : son plafond ne change jamais.
     assert C.plafond_variation_pct("LBV", "2026-12-03") == 10.0
+
+
+# ── R9 : la variation de la séance 1 se lit sur le cours d'admission ─────
+
+def test_la_variation_du_15_12_se_calcule_sur_le_cours_d_admission():
+    """Cas mesuré par la relecture : la source sert 5 100 avec chg=0 et vol=120.
+    Sans bougie avant le 15/12, le `chg` de la source passait tel quel : 0,00 %
+    publié au lieu de +1,61 % sur 5 019 (R9)."""
+    import pandas as pd
+    import update_data as ud
+    assert round((5100 - 5019) / 5019 * 100, 2) == 1.61
+    assert ud.reference_d_admission("LBG", JOUR) == 5019.0
+    for bougies in (None, pd.DataFrame()):
+        assert ud.recalculer_variation("LBG", 5100.0, 0.0, bougies, JOUR, JOUR) == 1.61
+    # la variation de la source, quand elle est juste, n'est pas changée
+    assert ud.recalculer_variation("LBG", 5100.0, 1.61, None, JOUR, JOUR) == 1.61
+    # cours égal au cours d'admission : 0,00 % est alors une mesure, pas un repli
+    assert ud.recalculer_variation("LBG", 5019.0, 0.0, None, JOUR, JOUR) == 0.0
+
+
+def test_le_plafond_de_20_pct_s_applique_sur_le_cours_d_admission_des_la_seance_1():
+    import update_data as ud
+    # +19,98 % et −19,98 % : dans le plafond de la séance 1
+    assert ud.recalculer_variation("LBG", 6021.8, 0.0, None, JOUR, JOUR) == 19.98
+    assert ud.recalculer_variation("LBG", 4016.2, 0.0, None, JOUR, JOUR) == -19.98
+    # +15 % : au-delà de ±10 % (R10 ordinaire), en deçà de ±20 % — conservé
+    assert ud.recalculer_variation("LBG", 5771.85, 0.0, None, JOUR, JOUR) == 15.0
+    # contrôle négatif : +25 % sur 5 019 reste refusé (cours suspect)
+    assert ud.recalculer_variation("LBG", 6273.75, 0.0, None, JOUR, JOUR) == 0.0
+
+
+def test_le_cours_d_admission_ne_sert_que_le_jour_de_l_admission():
+    """La veille, LBG n'existe pas ; le lendemain, la clôture du 15/12 redevient
+    la référence ordinaire (la bougie du jour 1)."""
+    import pandas as pd
+    import update_data as ud
+    assert ud.reference_d_admission("LBG", VEILLE) is None
+    assert ud.reference_d_admission("LBG", "2026-12-16") is None
+    assert ud.reference_d_admission("LBG", "") is None
+    assert ud.reference_d_admission("LBV", JOUR) is None, "LBV n'est pas une admission"
+    j1 = pd.DataFrame([{"d": JOUR, "o": 5019.0, "h": 5150.0, "l": 5000.0, "c": 5100.0, "v": 120}])
+    # 16/12 : +2 % sur la clôture du 15/12 (5 100), et non +3,65 % sur 5 019
+    assert ud.recalculer_variation("LBG", 5202.0, 0.0, j1, "2026-12-16", "2026-12-16") == 2.0
+
+
+def test_nrj_et_lph_ne_changent_pas():
+    """Introductions passées. Hors de leur jour d'admission, la fonction ne
+    rend rien ; le jour même, elle redonne la variation de la source (NRJ
+    171,55 sur 143 : +19,97 % ; LPH 300 sur 341 : −12,02 %), recoupée sur la
+    première bougie relevée chez l'opérateur."""
+    import pandas as pd
+    import update_data as ud
+    for t, jour, lendemain, attendu in (("NRJ", "2026-11-16", "2026-11-17", 19.97),
+                                        ("LPH", "2026-11-25", "2026-11-26", -12.02)):
+        premiere = json.loads((RACINE / "pipeline" / "candles" / f"{t}.json").read_text(encoding="utf-8"))[0]
+        assert premiere["d"] == jour == C.INTRODUCTIONS[t]["date"]
+        assert ud.reference_d_admission(t, jour) == C.INTRODUCTIONS[t]["prix"]
+        assert ud.recalculer_variation(t, premiere["c"], attendu, None, jour, jour) == attendu
+        for autre in (lendemain, "2026-12-08", JOUR):
+            assert ud.reference_d_admission(t, autre) is None
+    # deuxième séance de LPH : le résultat de tests/test_introduction_lph.py est inchangé
+    b = pd.DataFrame([{"d": "2026-11-25", "o": 305.0, "h": 333.0, "l": 300.0, "c": 300.0, "v": 358274}])
+    assert ud.recalculer_variation("LPH", 255.0, 0.0, b, "2026-11-26", "2026-11-26") == -15.0
+
+
+# ── Score BVC au 15/12 : NON_CALCULABLE (R8 : on fige, on ne touche pas) ─
+
+def test_le_score_bvc_de_lbg_sort_non_calculable_le_15_12():
+    """Le 15/12 (mardi), le score publié est celui de la semaine close le
+    vendredi 11/12 : LBG n'a aucune séance jusque-là. Il sort donc
+    NON_CALCULABLE, motif « aucune séance échangée… », et non « historique
+    limité ». Comportement figé ici ; le score n'est pas modifié (R8)."""
+    from pipeline import score_bvc as S
+    seances = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", JOUR]
+    fin = S.fin_de_semaine_close(seances, JOUR)
+    assert fin == "2026-12-11"
+    rec = {"symbol": "LBG", "price": 5100.0, "chg": 1.61, "vol": 120,
+           "_meta": {"prix_asof": JOUR, "stale": False, "suspendu": False}}
+    j1 = [{"d": JOUR, "o": 5019.0, "h": 5150.0, "l": 5000.0, "c": 5100.0, "v": 120}]
+    out = S.score_titre_bvc_semaine(rec, j1, fin)
+    assert out["etat"] == "NON_CALCULABLE" and out["valeur"] is None
+    assert out["motif"] == "aucune séance échangée jusqu'à la clôture de la semaine du 11/12/2026"
+    assert "historique" not in out["motif"]
+    assert out["semaine"] == {"fin": fin, "cours_du": None, "cours": None}
 
 
 def test_le_cours_d_admission_est_celui_de_l_avis_pas_notre_produit():
