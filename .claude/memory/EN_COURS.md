@@ -35,6 +35,19 @@ Avis AV-2026-147, prospectus VI/EM/035/2026 (pièces : `datasets/pieces/LBV/`).
   dans la charge utile CDG (et IDBourse), le nombre de titres retenu par la
   Bourse (2 225 131 au capital, 1 056 736 admis), puis régénérer les figures
   publiées. Historique de LBV NON rattaché à LBG (R11/R8, décision à Abd).
+- ▶ **ACTION DU MARDI 15/12** (relecture de #397, 08/12) — les codes de LBG
+  chez CDG et chez IDBourse ne sont PAS vérifiés (`IDB_TICKER_MAP["LBG"] =
+  "LBG"` est le ticker de l'avis, pas un relevé de charge utile) :
+  1. au premier passage du moteur du 15/12, relever le code de LBG dans la
+     charge utile CDG et dans celle d'IDBourse ; si l'un diffère de « LBG »,
+     corriger `IDB_TICKER_MAP` (PR, R2 non concernée) ;
+  2. régénérer `datasets/figures_publiees.json` (`pipeline/figures_publiees.py`) ;
+  3. ajouter LBG à `pipeline/ticker_aliases.py` (alias d'actualités : « label
+     vie groupe », à côté de ceux de LBV).
+  Rappels : plafond ±20 % du mardi 15 au LUNDI 21/12 (5 séances), ±10 % à
+  partir du 22/12 ; variation du 15/12 calculée sur le cours d'admission
+  5 019 (`reference_d_admission`) ; Score BVC NON_CALCULABLE le 15/12 (semaine
+  close au 11/12, aucune séance de LBG) — comportement attendu, pas une panne.
 
 ## ▶ ÉTAT AU 11/11/2026, 13h45 — LIRE EN PREMIER
 
