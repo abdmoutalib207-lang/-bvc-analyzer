@@ -410,6 +410,25 @@ def a_savoir(ticker: str, meta: dict | None = None, jour: str | None = None) -> 
                 pages=sorted({c["page"] for c in p.get("reprise_citations", [])}) or None,
                 registre="SUSPENSIONS"))
 
+    # Conversion de valeur (Label'Vie → Label Vie Groupe, 15/12/2026) : publiée
+    # sur la NOUVELLE valeur, à partir de sa date seulement — avant, elle n'est
+    # pas dans l'univers et rien ne doit bouger (registre CONVERSIONS).
+    cv = getattr(C, "conversion", lambda _t: None)(ticker)
+    if cv and cv["role"] == "admise" and (not jour or str(jour)[:10] >= cv["date"]):
+        pa = cv["parite"]
+        faits.append(_fait(
+            cv["date"], "conversion", f"Admission en échange des actions {cv['ancien']} (radiée ce jour)",
+            f"{cv['nature'][:1].upper()}{cv['nature'][1:]}. Parité : {pa['nouvelles']} actions {ticker} pour {pa['anciennes']} actions "
+            f"{cv['ancien']} ; cours d'admission = dernière clôture de {cv['ancien']} × "
+            f"{pa['anciennes']}/{pa['nouvelles']}. Ce n'est pas la même société : l'historique de "
+            f"{cv['ancien']} n'est pas rattaché à cette valeur, dont la série commence le "
+            f"{_date_fr(cv['date'])} (R11).",
+            source=cv["source"], url=cv["url"], piece=cv.get("piece"),
+            # Pages de la pièce liée (l'avis), pas celles des autres documents cités.
+            pages=sorted({c["page"] for c in cv.get("citations", [])
+                          if c.get("piece") == str(cv["url"]).rsplit("/", 1)[-1]}) or None,
+            registre="CONVERSIONS"))
+
     o = meta.get("offre_publique") if "offre_publique" in meta else C.offre_publique(ticker, jour)
     if o:
         faits.append(_fait(

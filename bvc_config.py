@@ -76,6 +76,9 @@ COMPANY_NAMES: dict = {
     "JET":  "Jet Contractors",
     "NRJ":  "Jet Energy",        # introduite le 16/11/2026 — ne pas confondre avec JET
     "LPH":  "Laprophan",         # introduite le 25/11/2026 (libellé de l'avis AV-2026-137)
+    # Label Vie Groupe (ex-Retail Holding) — cotée à partir du 15/12/2026 en
+    # remplacement de Label'Vie (CONVERSIONS). Libellé : avis AV-2026-147, p. 2.
+    "LBG":  "Label Vie Groupe",
     "M2M":  "M2M Group",
     "INV":  "Involys",
     "S2M":  "S2M",  # « S.M Monétique » était une troncature de screener ; le relevé de la cote et le marché disent S2M
@@ -190,6 +193,7 @@ COMPANY_SECTORS: dict = {
     "NRJ": "Énergie",            # « Electricité » (note d'opération, p. 17), comme TQA
     "LPH": "Santé",              # « Industrie Pharmaceutique » (note d'opération, p. 24), comme SOT
     "LBV": "Distribution",
+    "LBG": "Distribution",       # « Distributeurs » (avis AV-2026-147, p. 1 ; prospectus p. 17), comme LBV
     "LES": "Agroalimentaire",
     "LHM": "Matériaux",
     "M2M": "Technologie",
@@ -260,6 +264,12 @@ ISIN_MAP: dict = {
     "IBM": "MA0000011132", "IMI": "MA0000012387", "INV": "MA0000011579",
     "NRJ": "MA0000012874",  # Jet Energy — note d'opération AMMC VI/EM/030/2026, p. 17 ; clé de contrôle vérifiée
     "LPH": "MA0000012882",  # Laprophan — note d'opération AMMC VI/EM/033/2026, p. 23 ; clé de contrôle vérifiée
+    # Label Vie Groupe (ex-Retail Holding) — prospectus AMMC VI/EM/035/2026, p. 15 ;
+    # clé de contrôle vérifiée (8). Accord R2 d'Abd Moutalib du 01/12/2026. Cotée
+    # à partir du 15/12/2026 seulement : l'univers collecté bascule PAR LA DATE
+    # (CONVERSIONS, univers_au). L'entrée LBV ci-dessous est gardée, comme celle
+    # de TIM : on archive une valeur radiée, on ne la supprime pas.
+    "LBG": "MA0000012908",
     "JET": "MA0000012080", "LBV": "MA0000011801", "LHM": "MA0000012320",
     "LES": "MA0000012031", "M2M": "MA0000011678", "MOX": "MA0000010985",
     "MGL": "MA0000011215", "MNG": "MA0000012866",
@@ -351,6 +361,10 @@ IDB_TICKER_MAP: dict = {
     # LPH (Laprophan, 25/11/2026) : code de CDG vérifié (« LPH », libellé
     # « LAPROPHAN S.A », relevé hors registre du 25/11) ; code IDBourse NON vérifié.
     "LPH": "LPH",
+    # LBG (Label Vie Groupe, 15/12/2026) : ticker officiel de l'avis AV-2026-147
+    # (p. 2) et du prospectus (p. 17). Code CDG et code IDBourse NON vérifiés —
+    # la valeur ne cote pas avant le 15/12 ; à relire dans la charge utile ce jour-là.
+    "LBG": "LBG",
     # ZLD ajouté le 10/08/2026. La colonne "-" observée le 02/07 venait de la
     # page idbourse.com/masi, qui ne liste que les composantes de l'indice —
     # Zellidja n'en fait pas partie. L'API la renvoie bien :
@@ -705,6 +719,43 @@ INTRODUCTIONS: dict = {
                    "et AV-2026-145 (résultats : 6 517 700 actions attribuées)"),
         "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-10/av-2026-137_fr.pdf",
         "piece": "datasets/pieces/LPH/index.json",
+    },
+    # Label Vie Groupe (ex-Retail Holding) — ADMISSION À LA COTE le 15/12/2026
+    # par cotation directe, en rémunération de l'apport de Label'Vie (fusion-
+    # absorption, voir CONVERSIONS). C'est une admission au sens de la décision
+    # AMMC du 23/06/2026 (« les 5 premières séances de bourse qui suivent
+    # l'admission d'un titre à la cote ») : plafond de ±20 % pendant les cinq
+    # séances du MARDI 15 au LUNDI 21/12 (15, 16, 17, 18 et 21 ; samedi 19 et
+    # dimanche 20 ne sont pas des séances), ±10 % à partir du mardi 22/12.
+    #
+    # `prix` : le cours d'admission, « Dernier cours de clôture de Label'Vie
+    # précédent sa suspension de cotation x 11/8 » (avis AV-2026-147, p. 1),
+    # LU sur l'avis AV-2026-149 du 04/12/2026, p. 1 : « le prix ressort à
+    # 5.019,00 MAD par action ». ⚠️ Ce n'est PAS le produit exact : 3 650 × 11/8
+    # = 5 018,75 (clôture du 03/12, bulletin de la cote n° 224). La Bourse
+    # arrondit ; 5 018,75 aurait faussé de 0,005 % la variation du 15/12 et tout
+    # ce qui se compare au cours d'admission. Inscrit sur la pièce (R11).
+    #
+    # ⚠️ `actions` : 2 225 131 = nombre d'actions COMPOSANT LE CAPITAL après
+    # l'opération (prospectus p. 21 et p. 25 ; prospectus de fusion p. 26). La
+    # Bourse, elle, n'« admet » que les 1 056 736 actions nouvelles (avis p. 1,
+    # prospectus p. 14 et p. 17), « totalement assimilables aux actions
+    # existantes » (p. 21). Le nombre que la Bourse retiendra pour la
+    # capitalisation n'est PAS établi : à relire sur sa fiche le 15/12.
+    "LBG": {
+        "date": "2026-12-15", "prix": 5019.0, "actions": 2_225_131,
+        "prix_formule": "dernière clôture de Label'Vie avant suspension (séance du 03/12/2026) × 11/8",
+        "actions_admises": 1_056_736,
+        "source": ("prospectus visé par l'AMMC le 26/11/2026 (VI/EM/035/2026), p. 14 (8 actions "
+                   "Retail Holding pour 11 Label'Vie, 1 056 736 actions admises, formule du cours "
+                   "d'admission), p. 15 (ISIN), p. 17 (ticker LBG, admission le 15/12/2026, secteur "
+                   "Distributeurs), p. 21 et p. 25 (1 168 395 → 2 225 131 actions) ; avis de la Bourse "
+                   "de Casablanca AV-2026-147 du 27/11/2026, p. 1-2 ; avis AV-2026-149 du 04/12/2026, "
+                   "p. 1 (cours d'admission 5 019,00 MAD)"),
+        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-12/av-2026-149_fr.pdf",
+        "piece": "datasets/pieces/LBV/index.json",
+        "prix_sha256": "5cb94d560592d84d7f2e16a985fae85c1a975e06c27e39c465c2a339c01ce53e",
+        "prix_citation": {"page": 1, "texte": "le prix ressort à 5.019,00 MAD par action."},
     },
 }
 
@@ -1969,6 +2020,128 @@ TICKERS_ALL: list = [
     # Ajout du 26/11/2026, accord d'Abd Moutalib (R2) — introduction du 25/11/2026
     "LPH",
 ]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Conversions de valeurs — registre créé le 01/12/2026 (Label'Vie → LBG)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Une valeur RADIÉE le jour même où une autre est ADMISE en échange de ses
+# actions (fusion-absorption, IPO-fusion). Fait juridique, constaté sur pièce
+# (R11) : il ne se déduit pas de ce qu'une source cesse de servir un code.
+#
+# ⚠️ LE BASCULEMENT SE FAIT PAR LA DATE, JAMAIS AVANT. `TICKERS_ALL` (l'univers
+# collecté et publié) et `VALEURS_RADIEES` sont calculés à l'import pour le
+# jour de référence (`jour_univers`) : avant `date`, l'ancienne valeur est dans
+# l'univers et la nouvelle n'y est pas ; à partir de `date`, la nouvelle prend
+# la place de l'ancienne, qui passe aux radiées. Un rejeu daté
+# (`BVC_DATE_ANALYSE`) voit l'univers de sa date.
+#
+# ⚠️ HISTORIQUE (R11) — décision du 01/12/2026, voir `historique` :
+#   · le NOMBRE D'ACTIONS par porteur change (8 LBG pour 11 LBV, prospectus
+#     p. 14) et le cours d'admission vaut clôture LBV × 11/8 (p. 14 et p. 18,
+#     avis p. 1) : la valeur de la position est inchangée À L'ADMISSION
+#     (8 × 11/8 × P = 11 × P). Une série qui ferait suivre LBV par LBG DOIT donc
+#     multiplier les cours de LBV par 11/8 ; la rattacher telle quelle
+#     inventerait un saut de +37,5 % le 15/12.
+#   · mais LBG n'est PAS le même émetteur : Label'Vie est dissoute (prospectus
+#     de fusion, p. 25), LBG est Retail Holding — 1 168 395 actions existantes
+#     (52,5 % du capital après l'opération, p. 25), d'autres filiales (Modes &
+#     Nuances…, prospectus de fusion p. 39), un nouvel ISIN. Les cours de LBV ne
+#     sont pas des cours de LBG ; les recopier, même ajustés, ferait calculer
+#     MM200, RSI et Score BVC de LBG sur un autre titre — un changement de
+#     méthode du score publié, qui relève de R8 (mesure + accord).
+#   ⇒ `historique: "non_rattache"` : la série de LBV reste ce qu'elle était,
+#     close au 03/12, archivée sous LBV ; LBG commence sa propre série le 15/12
+#     (le 15/12, Score BVC NON_CALCULABLE : la semaine close au 11/12 ne
+#     contient aucune séance de LBG — tests/test_conversion_lbv_lbg.py). `facteur_cours`
+#     est inscrit pour qu'un rattachement, s'il est décidé, ne se fasse qu'ajusté.
+CONVERSIONS: dict = {
+    "LBV": {
+        "vers": "LBG",
+        "date": "2026-12-15",
+        "nature": "fusion-absorption de Label'Vie par Retail Holding (« Label Vie Groupe »), "
+                  "introduite par cotation directe",
+        "parite": {"nouvelles": 8, "anciennes": 11},
+        "facteur_cours": 11 / 8,
+        "historique": "non_rattache",
+        "rompus": "au plus 10 actions Label'Vie non converties, rachetées de gré à gré le 15/12/2026 "
+                  "(prospectus p. 23 et p. 32)",
+        "radiation_maroclear": "2026-12-29",
+        "source": ("Bourse de Casablanca, avis AV-2026-147 du 27/11/2026, p. 1-2 (formule du cours "
+                   "d'admission ; étape 7 du 15/12/2026 : admission de LBG et « Radiation des actions "
+                   "Label'Vie de la cote ») ; prospectus VI/EM/035/2026, p. 14 (parité), p. 18 (parité "
+                   "induite 5 928 / 4 307), p. 30-31 (calendrier, radiation Maroclear le 29/12/2026) ; "
+                   "prospectus de fusion VI/EM/034/2026, p. 25 (dissolution sans liquidation de Label'Vie)"),
+        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-11/av-2026-147_fr.pdf",
+        "piece": "datasets/pieces/LBV/index.json",
+        "citations": [
+            {"piece": "av-2026-147_fr.pdf", "page": 1,
+             "texte": "Dernier cours de clôture de Label'Vie précédent sa suspension d'admission de cotation x 11/8"},
+            {"piece": "av-2026-147_fr.pdf", "page": 2, "texte": "Ticker LBG"},
+            {"piece": "av-2026-147_fr.pdf", "page": 2,
+             "texte": "- Radiation des actions Label'Vie de la cote de la Bourse de Casablanca"},
+            {"piece": "retail-holding_ipo_035_2026.pdf", "page": 14,
+             "texte": "à raison de 8 actions Retail Holding pour 11 actions Label'Vie."},
+            {"piece": "retail-holding_ipo_035_2026.pdf", "page": 15, "texte": "Code ISIN MA0000012908"},
+            {"piece": "Fusion_LBV RH_034_2026.pdf", "page": 25,
+             "texte": "La fusion entrainera la dissolution sans liquidation de Label'Vie."},
+        ],
+    },
+}
+
+
+def jour_univers() -> str:
+    """Le jour (AAAA-MM-JJ) pour lequel l'univers est construit : celui de
+    `BVC_DATE_ANALYSE` quand il est bien formé (rejeu), sinon aujourd'hui à
+    l'heure du Maroc. La validation stricte de cette variable reste celle du
+    moteur (`update_data.date_analyse`)."""
+    import os
+    import re as _re
+    v = (os.environ.get("BVC_DATE_ANALYSE") or "").strip()
+    if _re.fullmatch(r"\d{4}-\d{2}-\d{2}", v):
+        return v
+    return heure_maroc().strftime("%Y-%m-%d")
+
+
+def univers_au(jour: str, base: list | None = None) -> list:
+    """L'univers collecté à `jour` : `base` (par défaut la liste écrite
+    ci-dessus) où chaque valeur convertie à cette date est REMPLACÉE, à la même
+    place, par celle qui lui succède. Avant la date, rien ne change."""
+    out = list(_TICKERS_ALL_ECRITS if base is None else base)
+    for ancien, c in CONVERSIONS.items():
+        if str(jour)[:10] >= c["date"] and ancien in out:
+            out[out.index(ancien)] = c["vers"]
+    return out
+
+
+def radiees_au(jour: str) -> dict:
+    """`VALEURS_RADIEES` augmentées des valeurs radiées par conversion à `jour`."""
+    out = dict(_VALEURS_RADIEES_ECRITES)
+    for ancien, c in CONVERSIONS.items():
+        if str(jour)[:10] >= c["date"]:
+            out[ancien] = {"date": c["date"],
+                           "motif": f"{c['nature']} — remplacée par {c['vers']} "
+                                    f"({c['parite']['nouvelles']} pour {c['parite']['anciennes']})",
+                           "source": c["source"]}
+    return out
+
+
+def conversion(ticker: str) -> dict | None:
+    """L'entrée de CONVERSIONS qui concerne `ticker`, comme ancienne valeur
+    (« radiee ») ou comme nouvelle (« admise »), avec son rôle ; None sinon."""
+    for ancien, c in CONVERSIONS.items():
+        if ticker == ancien:
+            return {**c, "ancien": ancien, "role": "radiee"}
+        if ticker == c["vers"]:
+            return {**c, "ancien": ancien, "role": "admise"}
+    return None
+
+
+_TICKERS_ALL_ECRITS: list = list(TICKERS_ALL)
+_VALEURS_RADIEES_ECRITES: dict = dict(VALEURS_RADIEES)
+TICKERS_ALL = univers_au(jour_univers())
+VALEURS_RADIEES = radiees_au(jour_univers())
 
 
 # ⚠️ SCORE CANONIQUE — 29/09/2026 → 06/11/2026. `SCORE_VERSION` était la

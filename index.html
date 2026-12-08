@@ -15146,10 +15146,11 @@ function App() {
     });
     setTimeout(() => setMajMsg(null), 6000);
   }, []);
-  const mergeLive = useCallback(liveMap => {
+  const mergeLive = useCallback((liveMap, complet = false) => {
     const propres = o => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
     setRows(prev => {
-      const fusion = prev.map(s => {
+      const base = complet ? prev.filter(s => liveMap[s.symbol || s.ticker]) : prev;
+      const fusion = base.map(s => {
         const live = liveMap[s.symbol];
         return live ? {
           ...s,
@@ -15247,7 +15248,7 @@ function App() {
           };
         });
         REGIME_TECH = d.regime_technique || null;
-        mergeLive(m);
+        mergeLive(m, true);
         setEtatDonnees("ok");
         if (d.masi) setMasi(m => ({
           ...(m || {}),
