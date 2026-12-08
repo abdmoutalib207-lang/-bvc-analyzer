@@ -138,3 +138,14 @@ Nouveau chantier, format `indicateurs_trimestriels/1` (un fichier par titre, `da
 - **Six PDF sans couche texte** (IAM, MNG, MSA, TMA, WAF, GAZ en double) : rendu 170-260 dpi puis recadrage ; `pdftotext` renvoie 1 octet. Le dépôt GAZ existe en deux fichiers (`_0` texte et l'autre image), contenu identique.
 - **Le garde-fou de tirage ne voit pas la colonne** : retrouver la valeur sur la page ne prouve pas la bonne colonne ; la parade est la citation en ligne entière avec comparatif et la variation recalculée par le test. À renforcer si une relecture trouve un décalage.
 - Un classificateur a refusé que j'écrive moi-même « valeur retrouvée » sur les cellules relues à l'écran dans le fichier de tirage : ces 15 cellules restent à `null` dans `tirages/lot-A.json`, à valider par la relecture indépendante.
+
+## 08/12/2026 — corrections du lot A après relecture (4 erreurs de décision, 8 cellules)
+
+Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images comprises) ; 0 erreur de relevé. Mes erreurs, toutes des décisions :
+- **Rangé un agrégat sous la clé d'un autre** : TGCC « produit d'exploitation » mis en chiffre d'affaires en notant « équivalence à confirmer ». Le RFS S1 (p.14) l'infirmait : CA 4 266 944, produit d'exploitation 5 476 888, et 9M − T3 ne correspondait à rien. → Règle : un doute d'équivalence se tranche dans l'état comptable de la même société AVANT d'écrire la cellule, pas dans une réserve. Contrôle systématique S1 + T3 = 9M contre `datasets/etats_financiers`.
+- **Note qui cite un autre document sans l'avoir ouvert** (MNG : j'avais attribué au RFA 2025 un « endettement net »). Le RFA dit « endettement financier 12 674,4 » (p.68) ; c'est le communiqué T3 2025 qui dit « endettement net consolidé 15 881 ». → Règle : une note qui cite un autre document se vérifie dans ce document, page et mot compris.
+- **Variations imprimées jamais recalculées hors paire de cellules** (BOA : +5 % imprimé contre +3,55 % et +5,81 %). Mon test ne couvrait que les clés `chiffre_affaires_*`. → Règle devenue test : toute variation a sa base en cellule et se recalcule (28 bases ajoutées ou variations déplacées en note ; CIH : écarts de +15,1/+15,5 % contre +17,9/+18,4 % recalculés, notés).
+- **Comparatif d'un an N-1 jamais confronté à l'origine** (LES 1 378 contre 1 227 imprimé en 2025 ; LBV 4 867/4 866). → Règle : télécharger le communiqué T3 de l'an dernier (`_26` → `_25`) et comparer.
+- Quand le montant exact est imprimé dans les états (BCP, BOA, BMC, CDM RNPG/RN, ATW PNB social), le prendre plutôt que l'arrondi du texte.
+- Règle unique `endettement_net` écrite au README (libellé « net », définition ou même série « net » ailleurs ; jamais d'inversion d'une trésorerie nette ni d'un endettement brut).
+Leçon qui revient deux fois (mon contrôle de tirage ne voit pas la colonne ; mes tests ne couvraient que les paires) : à traiter par des tests de recalcul, pas par des notes.

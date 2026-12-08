@@ -33,6 +33,31 @@ Clés standard : `chiffre_affaires_trimestre`, `chiffre_affaires_trimestre_n1`, 
   endettement net : la cellule `endettement_net` est vide et le chiffre figure sous `autre_…` avec son libellé.
 - La variation imprimée est recalculée ; un écart au-delà de l'arrondi doit être dit dans `note` (mot « écart »).
 
+## Règle unique pour `endettement_net` (décision du 08/12/2026)
+
+1. Un montant n'y entre que s'il s'agit d'un endettement diminué de la trésorerie, établi par l'émetteur : soit le mot
+   « net(te) » figure dans le libellé, soit l'émetteur imprime une définition qui retranche la trésorerie, soit il publie
+   la même série sous le nom « net » dans un autre de ses dépôts (MNG : « endettement consolidé » au T3 2026, « endettement
+   net consolidé » 15 881 au communiqué T3 2025, même série que le « endettement financier » 12 674,4 du RFA 2025 p.68).
+2. Le signe est celui de l'émetteur, positif = dette. Si l'émetteur signe autrement, la note le dit (TMA : négatif = situation
+   créditrice ; IAM : variation signée en favorable/défavorable).
+3. Jamais à partir d'une « trésorerie nette » (pas d'inversion de signe : LES), ni d'un endettement brut ou « financier » non
+   net (CIM) : ces montants vont dans `autre_<libellé>`.
+4. Un recoupement arithmétique seul justifie une note, jamais la cellule.
+5. Pour une société de financement, la cellule est « sans objet ». (Banques et assureurs : « sans objet » également.)
+
+## Comparatifs et variations
+
+- Toute `variation_imprimee_pct` a sa base dans une cellule (`<clé>_n1` ou `<clé>_fy25`, avec ou sans préfixe `autre_`) et le
+  test la recalcule. Si la base n'est pas imprimée, la variation passe dans la `note` (non recalculable), pas en champ.
+- Un montant exact des états (en KMAD) est préféré au chiffre arrondi du texte.
+- Un chiffre d'affaires n'est pas un « produit d'exploitation » (TGCC : le produit d'exploitation inclut autres produits et
+  reprises, RFS S1 2026 p.14) : clé `autre_produit_exploitation_*`, `chiffre_affaires_*` vide.
+- Un comparatif N-1 se vérifie contre le communiqué d'origine de l'an passé (`_26` -> `_25`) et contre S1 + T3 = 9M
+  (`datasets/etats_financiers`) ; un écart se note en réserve (LES 1 378 contre 1 227 ; LBV 4 866 contre 4 867 ; AKD +30).
+- Le test refuse un solde « au … » identique à deux dates relevées dans le même fichier (copie du trimestre précédent). La
+  comparaison avec le T2 relevé ailleurs reste manuelle : pas de jeu T2 dans ce répertoire.
+
 ## Tests
 
 `tests/test_indicateurs_trimestriels.py` parcourt tous les fichiers : schéma, document/page/citation, valeur présente

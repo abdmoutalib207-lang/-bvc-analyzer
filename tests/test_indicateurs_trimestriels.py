@@ -109,19 +109,51 @@ def _fmt(v) -> str:
     return repr(v) if isinstance(v, float) else str(v)
 
 
+def cellule_de_base(ind, cle):
+    """Cellule comparative d'une variation imprimée : `<cle>_n1` ou `<cle>_fy25` (avec ou sans préfixe autre_)."""
+    for cand in (cle + "_n1", cle + "_fy25", "autre_" + cle + "_n1", "autre_" + cle + "_fy25"):
+        if cand in ind and ind[cand].get("statut") == "publie":
+            return ind[cand]
+    return None
+
+
 def erreurs_variations(ind) -> list[str]:
-    """Variation imprimée contre variation recalculée ; un écart doit être dit dans `note`."""
+    """Toute variation imprimée a sa base dans une cellule et se recalcule ; un écart doit être dit dans `note`."""
     e = []
-    for cle, cle_n1 in COMPARATIFS.items():
-        c, n1 = ind.get(cle), ind.get(cle_n1)
-        if not c or not n1 or c.get("statut") != "publie" or n1.get("statut") != "publie":
-            continue
+    for cle, c in ind.items():
         pct = c.get("variation_imprimee_pct")
-        if pct is None:
+        if c.get("statut") != "publie" or pct is None:
             continue
-        a, b = (c["valeur"], n1["valeur"]) if c["unite"] == n1["unite"] else (c["valeur_mdh"], n1["valeur_mdh"])
-        if not variation_compatible(a, b, pct) and "écart" not in (c.get("note") or "").lower():
+        n1 = cellule_de_base(ind, cle)
+        if n1 is None:
+            e.append(f"{cle}: variation imprimée {pct} % sans cellule de base ({cle}_n1 ou {cle}_fy25)")
+            continue
+        if c["unite"] == n1["unite"]:
+            a, b = c["valeur"], n1["valeur"]
+        else:
+            a, b = c["valeur_mdh"], n1["valeur_mdh"]
+        if a is None or b is None:
+            e.append(f"{cle}: unités non comparables avec la base")
+        elif not variation_compatible(a, b, pct) and "écart" not in (c.get("note") or "").lower():
             e.append(f"{cle}: variation imprimée {pct} % incompatible avec {a}/{b}, sans note d'écart")
+    return e
+
+
+def erreurs_soldes_identiques(ind) -> list[str]:
+    """Un solde « au … » ne reste pas identique d'une date à l'autre (copie du trimestre précédent ?)."""
+    e = []
+    groupes = {}
+    for cle, c in ind.items():
+        if c.get("statut") != "publie" or not str(c.get("periode", "")).startswith("au "):
+            continue
+        base = re.sub(r"^autre_", "", re.sub(r"_(n1|t2|fy25)$", "", cle))
+        groupes.setdefault(base, []).append((cle, c))
+    for base, cells in groupes.items():
+        for i in range(len(cells)):
+            for j in range(i + 1, len(cells)):
+                (k1, a), (k2, b) = cells[i], cells[j]
+                if a["periode"] != b["periode"] and a["valeur"] == b["valeur"] and a["unite"] == b["unite"] and a["valeur"] != 0:
+                    e.append(f"{k1}/{k2}: même solde ({a['valeur']}) à deux dates ({a['periode']} / {b['periode']})")
     return e
 
 
@@ -175,7 +207,7 @@ def erreurs_fichier(d, ticker_attendu=None) -> list[str]:
         e.append("indicateurs absents")
     for cle, c in ind.items():
         e += erreurs_cellule(cle, c, docs)
-    return e + erreurs_variations(ind) + erreurs_cumul(ind)
+    return e + erreurs_variations(ind) + erreurs_soldes_identiques(ind) + erreurs_cumul(ind)
 
 
 # ------------------------------------------------------------------ fichiers réels
@@ -300,3 +332,43 @@ def test_tolerance_d_arrondi_de_la_variation():
     # 28 682 / 27 277 = +5,15 % : un émetteur qui imprime 5,1 % reste dans l'arrondi des valeurs en MMAD entiers
     assert variation_compatible(28682, 27277, 5.1)
     assert not variation_compatible(28682, 27277, 6.0)
+
+
+# ------------------------------------------------------------------ leçons revenues deux fois (08/12/2026)
+def _cellule(per, v, unite="MDH", **kw):
+    return dict(libelle_imprime="x", periode=per, valeur=v, unite=unite, valeur_mdh=v, document="d1", page=1,
+                citation=f"{v}", statut="publie", variation_imprimee_pct=kw.get("var"), note=kw.get("note"))
+
+
+def test_negatif_variation_imprimee_sans_cellule_de_base():
+    d = copy.deepcopy(_doc())
+    d["indicateurs"]["autre_carnet"] = _cellule("au 2026-09-30", 379, var=7.9)
+    assert any("sans cellule de base" in x for x in erreurs_fichier(d))
+
+
+def test_variation_imprimee_avec_base_fy25_recalculee_et_acceptee():
+    d = copy.deepcopy(_doc())
+    d["indicateurs"]["autre_carnet"] = _cellule("au 2026-09-30", 379, var=7.9)
+    d["indicateurs"]["autre_carnet_fy25"] = _cellule("au 2025-12-31", 351.2)
+    assert erreurs_fichier(d) == []
+
+
+def test_negatif_variation_avec_base_incompatible_recalculee_sans_note():
+    d = copy.deepcopy(_doc())
+    d["indicateurs"]["autre_depots"] = _cellule("au 2026-09-30", 285084, var=5.0)
+    d["indicateurs"]["autre_depots_fy25"] = _cellule("au 2025-12-31", 275323)
+    assert any("incompatible" in x for x in erreurs_fichier(d))
+
+
+def test_negatif_solde_identique_a_deux_dates():
+    d = copy.deepcopy(_doc())
+    d["indicateurs"]["endettement_net"] = _cellule("au 2026-09-30", 5215)
+    d["indicateurs"]["autre_endettement_net_t2"] = _cellule("au 2026-06-30", 5215)
+    assert any("même solde" in x for x in erreurs_fichier(d))
+
+
+def test_soldes_differents_acceptes():
+    d = copy.deepcopy(_doc())
+    d["indicateurs"]["endettement_net"] = _cellule("au 2026-09-30", 5215)
+    d["indicateurs"]["autre_endettement_net_t2"] = _cellule("au 2026-06-30", 5000)
+    assert erreurs_soldes_identiques(d["indicateurs"]) == []
