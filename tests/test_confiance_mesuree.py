@@ -48,4 +48,8 @@ def test_ib_maroc_sans_comptes_est_plafonne_et_motive():
 
 def test_bpa_json_ne_contient_que_nos_tickers():
     bpa = json.loads((RACINE / "bpa.json").read_text(encoding="utf-8"))
-    assert set(bpa) <= set(TICKERS_ALL), sorted(set(bpa) - set(TICKERS_ALL))
+    # Une valeur radiée garde son BPA, archivé (LBV à partir du 15/12/2026,
+    # bvc_config.CONVERSIONS) : ce n'est pas un ticker inconnu.
+    from bvc_config import VALEURS_RADIEES
+    connus = set(TICKERS_ALL) | set(VALEURS_RADIEES)
+    assert set(bpa) <= connus, sorted(set(bpa) - connus)

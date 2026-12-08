@@ -81,6 +81,7 @@ Règles : faire tourner les quatre contrôles (doublons inter-périodes, identit
 flux, pont du RAN, somme des postes face au total) AVANT le tirage ; relire les avis
 d'AGO pour tout dividende vide ou « non proposé ».
 
+<<<<<<< HEAD
 ## 08/12/2026 — relecture T3 lot C
 
 Mesuré : tirage graine 3301, 71 cellules publiées, 71 conformes en valeur et en colonne. Hors tirage : 1 citation fausse (PPM, deux lignes mêlées), 3 incohérences d'émetteur non mises en réserve (ENK, BAL, ALU 2025), 1 test du dépôt en échec sur la branche.
@@ -95,3 +96,21 @@ Ce qui m'a coûté :
 - Le test du lot A ramassait tirages/lot-C.json : je ne l'ai vu qu'en lançant les tests.
 
 Règles : sur tout lot trimestriel, AVANT le tirage — (1) lancer les tests du dépôt sur la branche relue ; (2) 9M = S1 + T3 avec le communiqué du trimestre précédent ; (3) chercher les soldes identiques d'un trimestre à l'autre.
+=======
+## 08/12/2026 — relecture T3 lot A
+
+Tirage graine 3101, 72 cellules : 72 conformes en valeur ET en colonne ; 15 cellules image relues : 15 conformes. Erreurs : 0 relevé, 4 décisions (8 cellules) — TGCC « produit d'exploitation » rangé en CA (4), MNG note citant le RFA à tort (1), BOA deux variations imprimées non recoupées sans note (2), LES comparatif T3 2025 différent de l'origine sans réserve (1).
+
+Ce qui a payé :
+- Recouper S1 (datasets/etats_financiers) + T3 = 9M : a cassé TGCC et expliqué AKD (périmètre rétroactif).
+- Télécharger les communiqués T3 de l'année précédente (_26 → _25) : LES 1 227 contre 1 378 en comparatif.
+- Recalculer les variations SANS paire de cellules, depuis les comparatifs en note : BOA échappait au test.
+- Une lecture de graphique (CIH) recoupée avec le S1 publié vaut preuve.
+- Un signe inattendu (IAM) se lit en comparant les autres lignes du même tableau.
+
+Ce qui m'a coûté :
+- Un fichier N-1 trouvé par son nom était le T3 2024 : vérifier l'année DANS la pièce.
+- Une note citant un autre document doit être vérifiée dans ce document : elle était fausse (MNG).
+
+Règles : (1) S1 + T3 = 9M contre etats_financiers ; (2) tout comparatif N-1 contre le communiqué d'origine ; (3) toute variation imprimée recalculée, même sans cellule de comparaison ; (4) règle unique endettement_net.
+>>>>>>> origin/donnees/indicateurs-t3-2026-lot-a

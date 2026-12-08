@@ -625,6 +625,30 @@ def recalculer_variation(ticker, price, chg, candles, seance, asof_prix=""):
     if _ref and price and price > 0:
         return round((price - _ref) / _ref * 100, 2)
 
+    # ⚠️ LE JOUR DE L'ADMISSION, IL N'Y A PAS DE CLÔTURE PRÉCÉDENTE — 08/12/2026.
+    #
+    # Label Vie Groupe (LBG) cote pour la première fois le 15/12/2026 : aucune
+    # bougie avant ce jour, donc la suite de cette fonction rendait le `chg` de
+    # la source tel quel. Une source servant 5 100 avec chg=0 et vol=120
+    # faisait publier 0,00 % au lieu de +1,61 % sur le cours d'admission de
+    # 5 019 — le zéro que R9 interdit. La référence de la séance 1 est le cours
+    # d'admission inscrit au registre, avec sa pièce (INTRODUCTIONS).
+    _ref_adm = reference_d_admission(ticker, asof_prix or seance or "")
+    if _ref_adm and price and price > 0:
+        calcule = round((price - _ref_adm) / _ref_adm * 100, 2)
+        # Plafond de la séance 1 : ±20 % (cinq premières séances), sur CETTE base.
+        _plafond = plafond_variation_pct(ticker, asof_prix or seance)
+        if abs(calcule) > _plafond:
+            logger.warning(
+                f"  {ticker}: variation sur le cours d'admission {calcule:+.2f}%"
+                f" > ±{_plafond:.0f}% — cours suspect (prix={price}, admission={_ref_adm})")
+            return 0.0
+        if calcule != chg:
+            _avant = "—" if chg is None else f"{chg:+.2f}%"
+            logger.info(f"  {ticker}: chg corrigé {_avant} → {calcule:+.2f}%"
+                        f" (prix={price}, cours d'admission={_ref_adm})")
+        return calcule
+
     if candles is None or len(candles) < 1 or not price or price <= 0:
         return chg
     try:
@@ -681,6 +705,29 @@ def reference_de_reprise(ticker: str, jour: str) -> float | None:
             if ref and float(ref) > 0:
                 return float(ref)
     return None
+
+
+def reference_d_admission(ticker: str, jour: str) -> float | None:
+    """Le cours d'admission, le jour même de la première cotation ; None sinon.
+
+    ⚠️ CE JOUR-LÀ, IL N'Y A PAS DE CLÔTURE PRÉCÉDENTE. La variation de la
+    séance 1 se lit contre le cours d'admission fixé par la Bourse
+    (`INTRODUCTIONS[t]["prix"]`, inscrit avec sa pièce) : 5 019,00 MAD pour
+    Label Vie Groupe le 15/12/2026 (avis AV-2026-149), 143,00 pour NRJ le
+    16/11, 341,00 pour LPH le 25/11.
+
+    Même nature que `reference_de_reprise` : aucune bougie n'est touchée,
+    seule la variation DU JOUR de l'admission prend cette base. Le lendemain,
+    la clôture de la séance 1 redevient la référence ordinaire.
+    """
+    e = INTRODUCTIONS.get(ticker) or {}
+    if not jour or str(jour)[:10] != e.get("date"):
+        return None
+    try:
+        prix = float(e.get("prix") or 0)
+    except (TypeError, ValueError):
+        return None
+    return prix if prix > 0 else None
 
 
 def _reprise_sur_reference_inscrite(ticker: str) -> bool:
