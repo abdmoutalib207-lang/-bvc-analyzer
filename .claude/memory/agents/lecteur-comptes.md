@@ -152,3 +152,13 @@ Nouveau chantier, format `indicateurs_trimestriels/1` (un fichier par titre, `da
 - **Six PDF sans couche texte** (IAM, MNG, MSA, TMA, WAF, GAZ en double) : rendu 170-260 dpi puis recadrage ; `pdftotext` renvoie 1 octet. Le dépôt GAZ existe en deux fichiers (`_0` texte et l'autre image), contenu identique.
 - **Le garde-fou de tirage ne voit pas la colonne** : retrouver la valeur sur la page ne prouve pas la bonne colonne ; la parade est la citation en ligne entière avec comparatif et la variation recalculée par le test. À renforcer si une relecture trouve un décalage.
 - Un classificateur a refusé que j'écrive moi-même « valeur retrouvée » sur les cellules relues à l'écran dans le fichier de tirage : ces 15 cellules restent à `null` dans `tirages/lot-A.json`, à valider par la relecture indépendante.
+
+## 08/12/2026 — lot B T3, corrections après relecture indépendante
+
+Mesuré par la relecture : 75/75 cellules tirées conformes, 0 erreur de lecture ; mais 10 erreurs de DÉCISION et 8 réserves manquantes, toutes venues de dépôts voisins que je n'avais pas ouverts :
+- **SAF** : le communiqué compare à une base 2025 COMBINÉE Sanlam + Allianz (6 532 / 2 085) non dite ; le publié de Sanlam Maroc au T3 2025 est 4 859 / 1 429. Les % imprimés (−5,8 %, +7,3 %) sont donc calculés sur une autre base que celle que j'avais rangée en `_n1`. Fusion rétroactive au 01/01/2026 (CP du 02/07/2026).
+- **HAL** : T3 2025 réimprimé 1 494 contre 1 477 au dépôt d'origine (social 1 088/3 099 contre 1 089/3 100).
+- **5 vides à tort** (ATL 2, MUT 2, RDS 1) : montants N-1 non imprimés au T3 2026 mais imprimés au T3 2025 ; je les avais motivés « non imprimé » après avoir cherché dans la seule pièce de l'année. Déjà écrit le 02/12 (« avant d'accepter un vide, chercher dans le dépôt de l'exercice précédent ») : leçon revenue deux fois.
+- **SBS** : dette nette vide à tort ; la même série est publiée « endettement financier net 27 » au T2 et « excédent financier net 201 » au T3 → −201.
+- Réserves oubliées : NEJ (cumul S1 91,4 > cumul 9M 44,92), JET (9M ≠ S1 + T3 en 2026, boucle en 2025), HPS (récurrents retraités 287/795 contre 252/730), RIS (% sur pro forma), VCNE, OUL (2 492,0 contre 2 491,0).
+Règles : (1) pour tout communiqué trimestriel, télécharger le T3 de l'année N-1 et le T2 de l'année N, comparer chaque `_n1` au dépôt d'ORIGINE et boucler 9M = S1 + T3 ; (2) après une fusion ou un changement de nom, vérifier la base des comparatifs avant d'écrire un `_n1` ; (3) un vide « non imprimé » ne se motive qu'après lecture du dépôt de la période précédente. À proposer en test : bouclage S1 + T3 = 9M quand le dépôt du T2 existe.

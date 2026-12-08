@@ -21,6 +21,15 @@
       "date_depot": "2026-11-30",
       "fichier": "SBS_CP_SBM_T3_26.pdf",
       "pages": 1
+    },
+    "d2": {
+      "url": "https://www.ammc.ma/sites/default/files/CP_SBM_T2_26.pdf",
+      "sha256": "64bf98e4f75a831a0e1754fdcb5c6523ddcd94b86b495de3940043b3f3311d46",
+      "titre": "SBM - CP relatif aux indicateurs T2 2026",
+      "date_depot": "2026-08-31",
+      "fichier": "CP_SBM_T2_26.pdf",
+      "pages": 1,
+      "note": "date_depot = date de mise en ligne (en-tête Last-Modified du fichier sur ammc.ma), pièce de comparaison hors lot"
     }
   },
   "indicateurs": {
@@ -128,33 +137,6 @@
       "variation_imprimee_pct": null,
       "note": null
     },
-    "endettement_net": {
-      "libelle_imprime": "excédent financier net consolidé",
-      "periode": "au 2026-09-30",
-      "valeur": null,
-      "unite": null,
-      "valeur_mdh": null,
-      "document": "d1",
-      "page": 1,
-      "citation": "la Société des Boissons du Maroc dispose d'un excédent financier net consolidé de 201 MDH",
-      "statut": "vide",
-      "raison": "le communiqué imprime un « excédent financier net consolidé de 201 MDH » (position nette créditrice), pas un endettement net : le montant est relevé en autre_excedent_financier_net sans inverser le signe ; convention à trancher en relecture",
-      "variation_imprimee_pct": null,
-      "note": null
-    },
-    "autre_excedent_financier_net": {
-      "libelle_imprime": "excédent financier net consolidé",
-      "periode": "au 2026-09-30",
-      "valeur": 201,
-      "unite": "MDH",
-      "valeur_mdh": 201,
-      "document": "d1",
-      "page": 1,
-      "citation": "la Société des Boissons du Maroc dispose d'un excédent financier net consolidé de 201 MDH",
-      "statut": "publie",
-      "variation_imprimee_pct": null,
-      "note": "Positif imprimé = excédent (équivaut à un endettement net de −201 par convention de signe, non écrit comme tel)."
-    },
     "investissements_9m": {
       "libelle_imprime": "Investissements",
       "periode": "9M-2026",
@@ -206,6 +188,19 @@
       "statut": "publie",
       "variation_imprimee_pct": null,
       "note": null
+    },
+    "endettement_net": {
+      "libelle_imprime": "excédent financier net consolidé",
+      "periode": "au 2026-09-30",
+      "valeur": -201,
+      "unite": "MDH",
+      "valeur_mdh": -201,
+      "document": "d1",
+      "page": 1,
+      "citation": "la Société des Boissons du Maroc dispose d'un excédent financier net consolidé de 201 MDH",
+      "statut": "publie",
+      "variation_imprimee_pct": null,
+      "note": "Valeur stockée −201 : la même série est publiée sous le nom « endettement financier net consolidé » au T2 2026 (d2, p.1 : « l'endettement financier net consolidé de la Société des Boissons du Maroc s'établit à 27 MDH » au 30/06/2026) et sous « excédent financier net consolidé de 201 MDH » au T3 2026 (d1) ; le signe (excédent = endettement négatif) est le seul changement, le montant imprimé est 201."
     }
   },
   "reserves": [

@@ -21,6 +21,24 @@
       "date_depot": "2026-11-30",
       "fichier": "NEJ_CP_Auto_Nejma_T3_26.pdf",
       "pages": 1
+    },
+    "d2": {
+      "url": "https://www.ammc.ma/sites/default/files/CP_Auto_Nejma_T2_25.pdf",
+      "sha256": "8c05cab0c7a2f57db138061adc7058d38f302e9f89f0f995401a72a9ef5e6e40",
+      "titre": "Auto Nejma - CP relatif aux indicateurs du T2 2025",
+      "date_depot": "2025-09-04",
+      "fichier": "CP_Auto_Nejma_T2_25.pdf",
+      "pages": 1,
+      "note": "date_depot = date de mise en ligne (en-tête Last-Modified du fichier sur ammc.ma), pièce de comparaison hors lot"
+    },
+    "d3": {
+      "url": "https://www.ammc.ma/sites/default/files/CP_Auto_Nejma_T2_26.pdf",
+      "sha256": "0c81c78f696c732efaa473b1442a940df7907b87837e38f6d7bdcb364cb6b4ce",
+      "titre": "Auto Nejma - CP relatif aux indicateurs du T2 2026",
+      "date_depot": "2026-08-31",
+      "fichier": "CP_Auto_Nejma_T2_26.pdf",
+      "pages": 1,
+      "note": "date_depot = date de mise en ligne (en-tête Last-Modified du fichier sur ammc.ma), pièce de comparaison hors lot"
     }
   },
   "indicateurs": {
@@ -86,7 +104,7 @@
       "page": 1,
       "citation": "La trésorerie nette s'établit à −620 MDH à fin septembre 2026, contre −59,6 MDH à fin septembre 2025",
       "statut": "vide",
-      "raison": "le communiqué n'imprime pas d'endettement net mais une « trésorerie nette » (−620 MDH), de périmètre non défini : la définition n'est pas établie comme équivalente (relevée en autre_tresorerie_nette) ; à trancher en relecture",
+      "raison": "le communiqué n'imprime pas d'endettement net mais une « trésorerie nette » (−620 MDH), agrégat qui ne déduit pas l'emprunt obligataire : au T2 2025 (d2, p.1) l'émetteur écrit que l'« emprunt obligataire de 600 MMAD contracté début juin » a fait passer la trésorerie nette de −242 MDH (fin juin 2024) à 8,6 (fin juin 2025, tableau « Trésorerie Nette en MDh 275 33,9 8,6 -242 »). La trésorerie nette n'est donc pas un endettement net ; relevée en autre_tresorerie_nette",
       "variation_imprimee_pct": null,
       "note": null
     },
@@ -127,7 +145,7 @@
       "citation": "Investissements (MDH) 5,64 46,74 44,92 55,80",
       "statut": "publie",
       "variation_imprimee_pct": null,
-      "note": "Variation non imprimée (recalcul −19,5 %)."
+      "note": "Variation non imprimée (recalcul −19,5 %). Écart non expliqué : le communiqué T2 2026 (d3, p.1) imprime « Investissements en (MDh) 52 11,11 91,4 35,6 », soit 91,4 MDH cumulés à fin juin 2026, supérieurs aux 44,92 MDH cumulés à fin septembre 2026 ; un cumul 9M ne peut être inférieur au cumul S1 (relevé tel qu'imprimé, non corrigé)."
     },
     "autre_investissements_9m_n1": {
       "libelle_imprime": "Investissements (MDH)",
@@ -222,6 +240,7 @@
     }
   },
   "reserves": [
-    "Le communiqué est daté du 29/11/2026 (entête) ; déposé à l'AMMC le 30/11. Les variations en % ne sont pas imprimées : recalculs en note."
+    "Le communiqué est daté du 29/11/2026 (entête) ; déposé à l'AMMC le 30/11. Les variations en % ne sont pas imprimées : recalculs en note.",
+    "Investissements : cumul S1 2026 = 91,4 (d3, T2 2026) > cumul 9M 2026 = 44,92 (d1) ; incohérence de l'émetteur, non corrigée."
   ]
 }
