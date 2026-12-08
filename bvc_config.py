@@ -2053,7 +2053,8 @@ TICKERS_ALL: list = [
 #     méthode du score publié, qui relève de R8 (mesure + accord).
 #   ⇒ `historique: "non_rattache"` : la série de LBV reste ce qu'elle était,
 #     close au 03/12, archivée sous LBV ; LBG commence sa propre série le 15/12
-#     (Score BVC « historique limité », comme NRJ et LPH). `facteur_cours`
+#     (le 15/12, Score BVC NON_CALCULABLE : la semaine close au 11/12 ne
+#     contient aucune séance de LBG — tests/test_conversion_lbv_lbg.py). `facteur_cours`
 #     est inscrit pour qu'un rattachement, s'il est décidé, ne se fasse qu'ajusté.
 CONVERSIONS: dict = {
     "LBV": {
