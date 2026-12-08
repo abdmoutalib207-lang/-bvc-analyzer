@@ -40,9 +40,25 @@ def test_une_entree_de_la_liste():
     ("LabelVie", "LBV"),
     ("Eqdom", "EQD"),
     ("Addoha", "ADH"),            # S1 du 30/09 manqué faute d'alias (01/10)
+    ("SanlamAllianz Maroc", "SAF"),  # T3 du 20/11 non rattaché (08/12)
+    ("Sanlam Maroc", "SAF"),         # l'ancien nom continue de passer
 ])
 def test_rattachement(nom, ticker):
     assert resoudre_emetteur(nom) == ticker
+
+
+@pytest.mark.parametrize("nom", ["Allianz Maroc", "SanlamAllianz Assurance", "Sanlam"])
+def test_l_alias_sanlamallianz_ne_rattache_que_le_nom_exact(nom):
+    """Contrôle négatif : l'alias n'attrape pas un nom voisin."""
+    assert resoudre_emetteur(nom) is None
+
+
+def test_t3_sanlamallianz_est_classe_et_rattache():
+    from pipeline.file_attente_comptes import classer_depots
+    e = [{"date": "2026-11-20", "url": "u",
+          "titre": "SanlamAllianz Maroc - CP relatif aux indicateurs du 3ème trimestre 2026"}]
+    c = classer_depots(e)[0]
+    assert (c["ticker"], c["nature"], c["periode"]) == ("SAF", "indicateurs_trimestriels", "T3-2026")
 
 
 @pytest.mark.parametrize("nom", ["OCP", "ADM", "TMPA", "Saham Bank", "Crédit Agricole du Maroc",
