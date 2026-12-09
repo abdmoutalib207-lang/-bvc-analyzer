@@ -6924,10 +6924,12 @@ function App(){
   },[]);
 
   // Merge live quote data into rows (functional update, no dep on rows)
-  const mergeLive=useCallback((liveMap)=>{
+  const mergeLive=useCallback((liveMap,complet=false)=>{
     const propres=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined));
     setRows(prev=>{
-      const fusion=prev.map(s=>{
+      /* 01/12/2026 : data.json fait foi pour la liste (LBV radiée le 15/12). */
+      const base=complet?prev.filter(s=>liveMap[s.symbol||s.ticker]):prev;
+      const fusion=base.map(s=>{
         const live=liveMap[s.symbol];
         return live?{...s,...propres(live)}:s;
       });
@@ -7006,7 +7008,7 @@ function App(){
           score_tech_v2:t.score_tech_v2, technique_neutralise:t.technique_neutralise
         };});
         REGIME_TECH=d.regime_technique||null;
-        mergeLive(m);
+        mergeLive(m,true);
         setEtatDonnees("ok");
         /* data.json nomme la variation `change_pct`, l'en-tête lit `chg` :
            sans cette traduction la variation s'affiche « —% » dès que l'appel

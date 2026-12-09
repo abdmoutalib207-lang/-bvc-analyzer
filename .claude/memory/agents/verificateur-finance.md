@@ -83,3 +83,19 @@ d'AGO pour tout dividende vide ou « non proposé ».
 
 ## 08/12/2026 — relecture T3 lot B (25 titres, indicateurs du 3e trimestre 2026)
 Tirage graine 3201, 75 cellules (3 par titre, hors tirage lot-B.json) : 75/75 conformes au relevé ; toutes les cellules relues (270 conversions MDH justes). Rien de faux n'a été LU ; tout ce qui comptait est venu des dépôts VOISINS : SAF (comparatifs 2025 = base combinée 6 532 / 2 085 contre 4 859 / 1 429 publiés par Sanlam Maroc au T3 2025 ; idem placements et provisions fin 2025 ; fusion rétroactive au 01/01/2026 non dite) ; HAL (T3 2025 réimprimé 1 494 contre 1 477 au dépôt d'origine) ; NEJ et JET (9M ≠ S1 + T3) ; ATL, MUT, RDS (montants N-1 non imprimés au T3 2026 mais imprimés au T3 2025). Convention de dette nette tranchée sur pièce : SBM écrit « endettement financier net 27 » au T2 et « excédent financier net 201 » au T3 (même agrégat) ; la « trésorerie nette » d'Auto Nejma ignore l'emprunt obligataire. Ce qui m'a coûté : un répertoire « neuf » contenait déjà les PDF d'une autre relecture → toujours `ls` avant, et un nom de répertoire propre au lot. Règles : (1) télécharger le T3 N-1 et le T2 N de chaque émetteur : comparer chaque _n1 à l'origine et boucler 9M = S1 + T3 ; (2) une variation imprimée dans les bornes d'arrondi (x±0,5)/(y∓0,5) n'est pas une erreur ; (3) avant d'accepter un vide « non imprimé », chercher le montant dans le dépôt de l'exercice précédent ; (4) une dénomination nouvelle (fusion) = vérifier la base des comparatifs.
+## 08/12/2026 — relecture T3 lot A
+
+Tirage graine 3101, 72 cellules : 72 conformes en valeur ET en colonne ; 15 cellules image relues : 15 conformes. Erreurs : 0 relevé, 4 décisions (8 cellules) — TGCC « produit d'exploitation » rangé en CA (4), MNG note citant le RFA à tort (1), BOA deux variations imprimées non recoupées sans note (2), LES comparatif T3 2025 différent de l'origine sans réserve (1).
+
+Ce qui a payé :
+- Recouper S1 (datasets/etats_financiers) + T3 = 9M : a cassé TGCC et expliqué AKD (périmètre rétroactif).
+- Télécharger les communiqués T3 de l'année précédente (_26 → _25) : LES 1 227 contre 1 378 en comparatif.
+- Recalculer les variations SANS paire de cellules, depuis les comparatifs en note : BOA échappait au test.
+- Une lecture de graphique (CIH) recoupée avec le S1 publié vaut preuve.
+- Un signe inattendu (IAM) se lit en comparant les autres lignes du même tableau.
+
+Ce qui m'a coûté :
+- Un fichier N-1 trouvé par son nom était le T3 2024 : vérifier l'année DANS la pièce.
+- Une note citant un autre document doit être vérifiée dans ce document : elle était fausse (MNG).
+
+Règles : (1) S1 + T3 = 9M contre etats_financiers ; (2) tout comparatif N-1 contre le communiqué d'origine ; (3) toute variation imprimée recalculée, même sans cellule de comparaison ; (4) règle unique endettement_net.

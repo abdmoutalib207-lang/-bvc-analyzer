@@ -57,7 +57,10 @@ PERIODES = (("2023-10_2024-12", DEBUT, COUPURE), ("2025-01_2026-10", COUPURE, "9
 def evenements(racine: Path = RACINE, fin: str = FIN) -> list[dict]:
     out = []
     import bvc_config as cfg
-    for t in cfg.TICKERS_ALL:
+    # L'univers DE LA DATE DE FIN (01/12/2026) : une valeur radiée après `fin`
+    # (Label'Vie, 15/12/2026, CONVERSIONS) reste dans la mesure qu'elle a
+    # traversée — sinon l'artefact arrêté au 02/10 changerait au 15/12.
+    for t in cfg.univers_au(fin):
         s = charger(racine / "pipeline" / "candles" / f"{t}.json", fin)
         if s is None or len(s["c"]) < 80:
             continue

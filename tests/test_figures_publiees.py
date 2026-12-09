@@ -216,7 +216,9 @@ def test_les_ruptures_sont_detectees_et_le_registre_consulte():
 # ── 4. le fichier publié ────────────────────────────────────────────────
 
 def test_format_du_fichier(pub):
-    assert set(pub["titres"]) == set(cfg.TICKERS_ALL)  # 82 depuis LPH (26/11/2026)
+    # 82 depuis LPH (26/11/2026). L'univers est celui de la date de fin du
+    # fichier (CONVERSIONS, 01/12/2026) : Label'Vie jusqu'au 14/12, LBG ensuite.
+    assert set(pub["titres"]) == set(cfg.univers_au(pub["derniere_seance_du_marche"]))
     for cle in ("_quoi", "_r8", "methode", "frequences", "titres", "derniere_seance_du_marche"):
         assert cle in pub
     statuts_fig = {"armee", "declenchee", "invalidee", "expiree"}
@@ -471,4 +473,6 @@ def test_avant_17h45_le_script_n_ecrit_rien(tmp_path, monkeypatch):
 def test_ecart_de_1299_a_1286_vient_du_fichier_tgc():
     """76 titres de TICKERS_ALL avec ≥ 80 séances échangées → 1 286 signaux ;
     le fichier TGC (alias, hors TICKERS_ALL) en ajoute 13, d'où 1 299 sur 77 fichiers."""
-    assert {p.stem for p in CANDLES.glob("*.json")} - set(cfg.TICKERS_ALL) == {"TGC"}
+    # Une valeur radiée par conversion garde sa série, archivée (LBV à partir
+    # du 15/12/2026, CONVERSIONS) : elle n'est pas un fichier « en trop ».
+    assert {p.stem for p in CANDLES.glob("*.json")} - set(cfg.TICKERS_ALL) - set(cfg.VALEURS_RADIEES) == {"TGC"}
