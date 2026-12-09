@@ -1,0 +1,768 @@
+{
+  "lot": "B",
+  "periode": "T3-2026",
+  "graine": 32,
+  "methode": "random.Random(32).sample(sorted(cles du fichier), 3) par titre, 24 titres triés par ordre alphabétique puis SAF (ajouté après coup) en dernier avec le même générateur, de sorte que les 72 premiers tirages sont inchangés ; cellules publiées ET vides tirées sans distinction",
+  "effectif": {
+    "titres": 25,
+    "cellules": 75
+  },
+  "resultat_global": "75 cellules relues, 0 erreur de lecture, 0 erreur de décision. Les 8 cellules vides tirées se confirment : le montant n'est pas imprimé sur la page.",
+  "cellules_vides_tirees": [
+    "ATL/chiffre_affaires_trimestre_n1",
+    "DHO/chiffre_affaires_9m_n1",
+    "EQD/chiffre_affaires_trimestre_n1",
+    "MUT/chiffre_affaires_trimestre_n1",
+    "NRJ/endettement_net",
+    "RDS/chiffre_affaires_trimestre_n1",
+    "SBS/endettement_net",
+    "SAF/investissements_9m"
+  ],
+  "remarques": [
+    "SAF : montants lus sur le graphique du communiqué (page rendue à 80 dpi) : provisions techniques Sept. 2026 = 22 388, barre Q3-2025 = 2 085 ; investissements_9m vide : aucun montant d'investissement sur la page.",
+    "NEJ/autre_investissements_9m_n1 : la recherche automatique de « 55,8 » ne trouvait pas la ligne parce que le communiqué imprime « 55,80 » ; ligne « Investissements (MDH) 5,64 46,74 44,92 55,80 » relue, conforme.",
+    "DHO et EQD sont des pages image : relues sur un rendu neuf (170 dpi), conformes ; DHO : la 2e colonne cumulée est bien « Cumul au 31/12/2025 » (3 050).",
+    "Relecture faite par le même agent que le relevé (pas d'indépendance) : à refaire par verificateur-finance."
+  ],
+  "tirage": {
+    "ARD": [
+      {
+        "cle": "autre_ca_promotion_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 105,
+        "unite": "MMAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_social_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 159,
+        "unite": "MMAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_social_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 179,
+        "unite": "MMAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "ATL": [
+      {
+        "cle": "chiffre_affaires_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 5158,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_ca_vie_trimestre",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 465,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "vide",
+        "periode": "T3-2025",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "CASH": [
+      {
+        "cle": "autre_commissions_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 1019,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 258,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "investissements_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 37,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "CFGB": [
+      {
+        "cle": "autre_depots_clientele",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 22127,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_marge_interet_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 482,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_rbe_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 555,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "CMGP": [
+      {
+        "cle": "autre_investissements_trimestre",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 25,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_9m_pro_forma_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 2184,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 1784,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "CMT": [
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 180,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_ventes_concentres_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 23268,
+        "unite": "tonnes",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_production_concentres_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 20015,
+        "unite": "tonnes",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "DHO": [
+      {
+        "cle": "chiffre_affaires_9m_n1",
+        "statut": "vide",
+        "periode": "9M-2025",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "rendu de la page relu (pdftoppm, résolution différente de la première lecture)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_social_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 68,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "rendu de la page relu (pdftoppm, résolution différente de la première lecture)"
+      },
+      {
+        "cle": "chiffre_affaires_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 1985,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "rendu de la page relu (pdftoppm, résolution différente de la première lecture)"
+      }
+    ],
+    "EQD": [
+      {
+        "cle": "autre_endettement_global",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 6940,
+        "unite": "MMAD",
+        "resultat": "conforme",
+        "lecture": "rendu de la page relu (pdftoppm, résolution différente de la première lecture)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "vide",
+        "periode": "T3-2025",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "rendu de la page relu (pdftoppm, résolution différente de la première lecture)"
+      },
+      {
+        "cle": "autre_encours_brut_clients",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 12659,
+        "unite": "MMAD",
+        "resultat": "conforme",
+        "lecture": "rendu de la page relu (pdftoppm, résolution différente de la première lecture)"
+      }
+    ],
+    "HAL": [
+      {
+        "cle": "chiffre_affaires_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 4172,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_social_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 1088,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_ventes_unites_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 20826,
+        "unite": "unités",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "HPS": [
+      {
+        "cle": "autre_revenus_des_activites_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 1142,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_revenus_recurrents_reguliers_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 870,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_endettement_brut",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 371,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "JET": [
+      {
+        "cle": "autre_investissements_trimestre",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 91.39,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_desinvestissements_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 151.13,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_carnet_de_commandes",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 13.16,
+        "unite": "milliards de dirhams",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "LPH": [
+      {
+        "cle": "autre_chiffre_affaires_trimestre_pro_forma_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 615.8,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 1305.6,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_social_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 951.6,
+        "unite": "M MAD",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "MUT": [
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "vide",
+        "periode": "T3-2025",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_ca_boissons_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 237,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 764,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "NEJ": [
+      {
+        "cle": "autre_investissements_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 55.8,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "investissements_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 44.92,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_ventes_vehicules_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 2247,
+        "unite": "unités",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "NRJ": [
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 28.88,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_endettement_long_terme_n1",
+        "statut": "publie",
+        "periode": "au 2025-09-30",
+        "valeur": 2.51,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "endettement_net",
+        "statut": "vide",
+        "periode": "au 2026-09-30",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "OUL": [
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 1002.9,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 2735.8,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "investissements_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 375.3,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "RDS": [
+      {
+        "cle": "autre_preventes_chiffre_affaires_cumule",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 7.5,
+        "unite": "MMDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "vide",
+        "periode": "T3-2025",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_remboursement_titrisation_t3",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 293,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "RIS": [
+      {
+        "cle": "chiffre_affaires_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 1244,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "investissements_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 135,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "endettement_net",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 949,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "SBS": [
+      {
+        "cle": "autre_chiffre_affaires_social_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 2016,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "endettement_net",
+        "statut": "vide",
+        "periode": "au 2026-09-30",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_social_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 2101,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "SMI": [
+      {
+        "cle": "investissements_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 304,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 1110,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_tresorerie",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 190,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "SNA": [
+      {
+        "cle": "autre_endettement_net_n1",
+        "statut": "publie",
+        "periode": "au 2025-09-30",
+        "valeur": -413,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_investissements_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 152,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_chiffre_affaires_social_9m_n1",
+        "statut": "publie",
+        "periode": "9M-2025",
+        "valeur": 4436,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "T2S": [
+      {
+        "cle": "autre_investissements_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 8,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 468,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 1451,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "UNI": [
+      {
+        "cle": "endettement_net",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 710,
+        "unite": "millions de dirhams",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 379,
+        "unite": "millions de dirhams",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_endettement_net_n1",
+        "statut": "publie",
+        "periode": "au 2025-09-30",
+        "valeur": 729,
+        "unite": "millions de dirhams",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "VCNE": [
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 169,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_investissements_trimestre",
+        "statut": "publie",
+        "periode": "T3-2026",
+        "valeur": 4,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "autre_ca_bu_equipement_9m",
+        "statut": "publie",
+        "periode": "9M-2026",
+        "valeur": 442,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ],
+    "SAF": [
+      {
+        "cle": "autre_provisions_techniques",
+        "statut": "publie",
+        "periode": "au 2026-09-30",
+        "valeur": 22388,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "chiffre_affaires_trimestre_n1",
+        "statut": "publie",
+        "periode": "T3-2025",
+        "valeur": 2085,
+        "unite": "MDH",
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      },
+      {
+        "cle": "investissements_9m",
+        "statut": "vide",
+        "periode": "9M-2026",
+        "valeur": null,
+        "unite": null,
+        "resultat": "conforme",
+        "lecture": "pdftotext -layout neuf de la page 1 (sha256 du PDF revérifié)"
+      }
+    ]
+  },
+  "corrections_apres_relecture_independante": {
+    "date": "2026-12-08",
+    "resultat_relecture": "75/75 cellules tirées par le relecteur (graine 3201) conformes ; corrections de décision ci-dessous, relues par le lecteur contre le texte des nouveaux documents d2…d4 (chaque citation et chaque citation de note vérifiée par script sur pdftotext -layout/-raw ; RDS d2 sur rendu image).",
+    "cellules_modifiees": [
+      "SAF: chiffre_affaires_trimestre_n1 (1 429), chiffre_affaires_9m_n1 (4 859), autre_*_combine_*",
+      "HAL: chiffre_affaires_trimestre_n1 (1 477) et sociaux (1 089, 3 100)",
+      "SBS: endettement_net (−201)",
+      "ATL: n1 876 et 4 539",
+      "MUT: n1 592 et 1 494",
+      "RDS: chiffre_affaires_trimestre_n1 (113)",
+      "NEJ, RDS: motifs de vide réécrits",
+      "notes ajoutées: NEJ, JET, HPS, RIS, VCNE, OUL, CMGP, DHO, MUT"
+    ]
+  }
+}

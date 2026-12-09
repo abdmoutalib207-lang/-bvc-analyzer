@@ -126,6 +126,20 @@ Trois chiffres faux de ma main, tous le même défaut : une colonne prise pour u
 Décisions fausses : dividendes MGL pris à l'état C3 (versé pendant N) ; « aucun dividende proposé » écrit d'après le rapport de gestion sans ouvrir l'avis d'AGO (Dari 2019, 2022, 2023) ; nombre d'actions déclaré non imprimé sans ouvrir les dix dépôts MGL ; consolidé audité Dari 2024 manqué (liste des communiqués lue pour les seuls S1) ; date de division AFM non datée sur deux bornes.
 Règles : (1) lancer `tests/test_etats_controles_croises.py` et le pont du report à nouveau avant de livrer ; (2) un indice de colonne se vérifie par document, jamais par analogie ; (3) pour tout dividende vide, lire l'avis d'AGO ; (4) avant « non imprimé », chercher le nombre dans CHAQUE dépôt ; (5) ouvrir toute la liste des communiqués, pas seulement les « Résultats financiers ».
 
+## 08/12/2026 — lot B T3 (indicateurs du 3e trimestre 2026, 24 titres)
+
+24 communiqués relevés (un fichier par titre, `datasets/indicateurs_trimestriels/T3-2026/`). Ce qui a coûté ou piégé :
+- **Colonne cumulée « 31/12/2025 » prise pour le 9M 2025** (DHO, page image) : le tableau range l'exercice complet 2025 (CA 3 050) à droite du cumul 2026 ; le 9M 2025 n'est pas imprimé, cellule vide motivée. → Règle : lire l'en-tête de date de chaque colonne, y compris dans un communiqué d'une page.
+- **Ordre « ancien à gauche »** (SMI : T3-2025 | T3-2026 | fin sept. 2025 | fin sept. 2026), vérifié sur le rendu.
+- **Deux comparatifs, publié et proforma** (RIS, CMGP, LPH) : les % imprimés sont contre le PROFORMA ; les cellules n1 portent le publié, le proforma va en `autre_`, l'écart de base se dit dans la note (le test du lot A exige le mot « écart »).
+- **« Trésorerie nette » / « excédent financier net » / « endettement global hors trésorerie » / dette à long terme seule** (NEJ, SBS, RDS, NRJ, SMI) : `endettement_net` vide, montant imprimé en `autre_`, signe NON inversé ; convention à faire trancher.
+- Le texte d'un communiqué n'imprime parfois que la variation, pas le montant n-1 (ATL, MUT, DHO) : vide, jamais 1 181 − 305.
+- Fichier SNA = Sonasid ; `CP_SNA_T3_26.pdf` est Stokvis (STK).
+- Unités « Mdh », « Mdhs », « Millions de Dhs » absentes du test du lot A (facteurs sensibles à la casse) : écrites avec l'unité acceptée, l'unité imprimée dite en note. Périodes « FY-2026 » refusées : montants annoncés hors période mis dans `reserves`.
+- Le test du lot A lit `*/*.json` donc aussi `tirages/lot-B.json` (échec « schema incorrect ») : signalé, test non modifié.
+- Piège d'outil : mon script de contrôle cherchait « 55,8 » pour « 55,80 » (faux « aucune ligne »). Format des décimales à tolérer.
+- Contre-vérification faite par moi-même (même agent) : indépendance nulle, à refaire par verificateur-finance. Règle à proposer : le tirage doit inclure les cellules vides (fait : graine 32, 72 cellules dont 7 vides).
+- SAF (SanlamAllianz Maroc) ajouté en fin de lot : 25 titres. Communiqué = graphique + texte, périmètre non dit, libellé « Chiffre d'affaires Global » (« primes émises » non imprimé) ; le T3 2025 (2 085) n'est que sur le graphique, lu au rendu. Tirage : SAF ajouté EN DERNIER avec le même générateur pour ne pas déplacer les 72 premiers tirages.
 ## 08/12/2026 — lot C « indicateurs T3 2026 » (24 titres)
 
 Ce qui a coûté :
@@ -149,6 +163,15 @@ Nouveau chantier, format `indicateurs_trimestriels/1` (un fichier par titre, `da
 - **Le garde-fou de tirage ne voit pas la colonne** : retrouver la valeur sur la page ne prouve pas la bonne colonne ; la parade est la citation en ligne entière avec comparatif et la variation recalculée par le test. À renforcer si une relecture trouve un décalage.
 - Un classificateur a refusé que j'écrive moi-même « valeur retrouvée » sur les cellules relues à l'écran dans le fichier de tirage : ces 15 cellules restent à `null` dans `tirages/lot-A.json`, à valider par la relecture indépendante.
 
+## 08/12/2026 — lot B T3, corrections après relecture indépendante
+
+Mesuré par la relecture : 75/75 cellules tirées conformes, 0 erreur de lecture ; mais 10 erreurs de DÉCISION et 8 réserves manquantes, toutes venues de dépôts voisins que je n'avais pas ouverts :
+- **SAF** : le communiqué compare à une base 2025 COMBINÉE Sanlam + Allianz (6 532 / 2 085) non dite ; le publié de Sanlam Maroc au T3 2025 est 4 859 / 1 429. Les % imprimés (−5,8 %, +7,3 %) sont donc calculés sur une autre base que celle que j'avais rangée en `_n1`. Fusion rétroactive au 01/01/2026 (CP du 02/07/2026).
+- **HAL** : T3 2025 réimprimé 1 494 contre 1 477 au dépôt d'origine (social 1 088/3 099 contre 1 089/3 100).
+- **5 vides à tort** (ATL 2, MUT 2, RDS 1) : montants N-1 non imprimés au T3 2026 mais imprimés au T3 2025 ; je les avais motivés « non imprimé » après avoir cherché dans la seule pièce de l'année. Déjà écrit le 02/12 (« avant d'accepter un vide, chercher dans le dépôt de l'exercice précédent ») : leçon revenue deux fois.
+- **SBS** : dette nette vide à tort ; la même série est publiée « endettement financier net 27 » au T2 et « excédent financier net 201 » au T3 → −201.
+- Réserves oubliées : NEJ (cumul S1 91,4 > cumul 9M 44,92), JET (9M ≠ S1 + T3 en 2026, boucle en 2025), HPS (récurrents retraités 287/795 contre 252/730), RIS (% sur pro forma), VCNE, OUL (2 492,0 contre 2 491,0).
+Règles : (1) pour tout communiqué trimestriel, télécharger le T3 de l'année N-1 et le T2 de l'année N, comparer chaque `_n1` au dépôt d'ORIGINE et boucler 9M = S1 + T3 ; (2) après une fusion ou un changement de nom, vérifier la base des comparatifs avant d'écrire un `_n1` ; (3) un vide « non imprimé » ne se motive qu'après lecture du dépôt de la période précédente. À proposer en test : bouclage S1 + T3 = 9M quand le dépôt du T2 existe.
 ## 08/12/2026 — lot C T3, corrections après relecture
 
 La relecture a validé 71 cellules sur 71 ; les erreurs étaient hors tirage et toutes de décision :
