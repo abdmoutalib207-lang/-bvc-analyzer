@@ -23,4 +23,6 @@ agent (`.claude/memory/agents/`) est en place depuis cette date : c'est sur les
 lots suivants qu'on verra si elle fait baisser la colonne « décision ».
 
 | 13 | MIC, AFM, MGL, DAR | 56 / 40 | 3 (1 dans le tirage : MGL H1-2026 colonne 31/12 ; 2 hors tirage par recalcul : MIC H1-2024 colonne 31/12, AFM FY2024 ligne décalée de l'émetteur) | 9 | dividendes MGL (définition de l'état C3, 7 cellules), 9 dividendes DAR vides ou « non proposés » à tort, 10 nombres d'actions MGL au motif faux, 3 cellules MGL H1-2023, réserve de flux MGL incomplète, motif MGL FY2017, base consolidée DAR, date de la division AFM, réserve dividendes en exploitation AFM |
+| T3-C | 24 titres (DSW … REB) | 72 / 71 | 0 | 5 | citation PPM mêlant deux lignes ; réserves manquantes sur trois incohérences d'émetteur (ENK, BAL, ALU 2025) ; note ZLD 233/234 à motiver |
+| T3-A | 24 titres (MNG … LES) | 72 / 72 (+15 image) | 0 | 4 (8 cellules) | TGCC produit d'exploitation rangé en CA ; MNG note fausse ; BOA 2 variations non recoupées sans note ; LES comparatif ≠ origine sans réserve |
 | T3-A | 24 titres (MNG … LES) | 72 / 72 (+15 image) | 0 | 4 (8 cellules) | TGCC produit d'exploitation rangé en CA ; MNG note fausse ; BOA 2 variations non recoupées sans note ; LES comparatif ≠ origine sans réserve |

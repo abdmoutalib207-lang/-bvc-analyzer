@@ -126,6 +126,16 @@ Trois chiffres faux de ma main, tous le même défaut : une colonne prise pour u
 Décisions fausses : dividendes MGL pris à l'état C3 (versé pendant N) ; « aucun dividende proposé » écrit d'après le rapport de gestion sans ouvrir l'avis d'AGO (Dari 2019, 2022, 2023) ; nombre d'actions déclaré non imprimé sans ouvrir les dix dépôts MGL ; consolidé audité Dari 2024 manqué (liste des communiqués lue pour les seuls S1) ; date de division AFM non datée sur deux bornes.
 Règles : (1) lancer `tests/test_etats_controles_croises.py` et le pont du report à nouveau avant de livrer ; (2) un indice de colonne se vérifie par document, jamais par analogie ; (3) pour tout dividende vide, lire l'avis d'AGO ; (4) avant « non imprimé », chercher le nombre dans CHAQUE dépôt ; (5) ouvrir toute la liste des communiqués, pas seulement les « Résultats financiers ».
 
+## 08/12/2026 — lot C « indicateurs T3 2026 » (24 titres)
+
+Ce qui a coûté :
+- **Le format a changé sous mes pieds** : la branche du lot A n'était pas encore publiée au départ ; je l'ai fusionnée après un `git fetch` tardif et ses tests ont imposé des unités (`kdh`, `KDH`, `Mdhs`, `MAD` refusés : KMAD, MDH, MMAD, DH), un libellé même pour les cellules vides (« (non imprimé) »), `fichier`/`pages`, `lu_sur_image`. Règle : refaire `git fetch` et lire les tests du format AVANT de générer, pas après.
+- **Citation sans la valeur** : le test exige les chiffres de la valeur dans la citation ; mes citations en « MMDH arrondis » ou en commentaire (« 136,472 MD » pour 136 472 978) échouaient. Citer la ligne du tableau.
+- **Un glyphe privé (U+F0E6) dans un pdftotext** casse une citation d'une seule ligne : citer par fragments (« a | b »), chaque fragment vérifié contre le texte.
+- Pièges de contenu : endettement « financier », « global », « total » ou « dettes de financement » n'est pas un net (cellule `endettement_net` vide + `autre_…`) ; comparatif d'investissement qui est l'exercice COMPLET précédent (CTM) ; ligne « Trimestre » dont les colonnes de droite sont des cumuls (ALU) ; montant en dirhams exacts avec point de milliers (PPM) ; « -22.583 » en milliers (REB) ; colonne « T3 » portant une valeur différente du cumul sur une ligne de trésorerie (ENK) ; deux versions du même communiqué (MOX, une image) ; PDF = page web imprimée (SNEP).
+- Le tirage (graine 33, 3 par titre, vides comprises) n'a trouvé aucune erreur, mais lecteur et contrôleur sont le même agent : à faire relire par verificateur-finance.
+- Conflit à signaler au lot A : son test parcourt `*/*.json`, donc `tirages/lot-C.json` (chemin imposé) est lu comme un fichier de titre et échoue ; restreindre le glob.
+
 ## 08/12/2026 — lot A des indicateurs du 3e trimestre 2026 (24 titres)
 
 Nouveau chantier, format `indicateurs_trimestriels/1` (un fichier par titre, `datasets/indicateurs_trimestriels/T3-2026/`). Ce qui a coûté ou qui est à retenir :
@@ -139,6 +149,13 @@ Nouveau chantier, format `indicateurs_trimestriels/1` (un fichier par titre, `da
 - **Le garde-fou de tirage ne voit pas la colonne** : retrouver la valeur sur la page ne prouve pas la bonne colonne ; la parade est la citation en ligne entière avec comparatif et la variation recalculée par le test. À renforcer si une relecture trouve un décalage.
 - Un classificateur a refusé que j'écrive moi-même « valeur retrouvée » sur les cellules relues à l'écran dans le fichier de tirage : ces 15 cellules restent à `null` dans `tirages/lot-A.json`, à valider par la relecture indépendante.
 
+## 08/12/2026 — lot C T3, corrections après relecture
+
+La relecture a validé 71 cellules sur 71 ; les erreurs étaient hors tirage et toutes de décision :
+- **Citation mêlant deux lignes** (PPM investissements : 12.067.096 appartient à « Désinvestissements »). Règle : zoomer à 200 dpi un tableau d'image avant de fixer une citation.
+- **Incohérences d'émetteur non mises en réserve** (ENK colonne trimestrielle de trésorerie = variation, BAL 9M − S1 ≠ T3 de 377 KMAD, ALU 2025 de 0,28) et **hypothèse d'arrondi écrite sans preuve** (ZLD 233/234).
+- Une réserve « à confirmer auprès de l'émetteur » (REB) alors que le RFA 2025 p.5 tranchait.
+Règle à retenir : AVANT un lot trimestriel, ouvrir le communiqué du trimestre précédent (URL `CP_<Emetteur>_T2_26.pdf`, hors liste classée) et contrôler que 9M = S1 + T3 ; chercher aussi les soldes identiques d'un trimestre à l'autre. Une hypothèse se prouve ou ne s'écrit pas ; avant « à confirmer », chercher le bilan le plus proche.
 ## 08/12/2026 — corrections du lot A après relecture (4 erreurs de décision, 8 cellules)
 
 Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images comprises) ; 0 erreur de relevé. Mes erreurs, toutes des décisions :
@@ -149,3 +166,6 @@ Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images 
 - Quand le montant exact est imprimé dans les états (BCP, BOA, BMC, CDM RNPG/RN, ATW PNB social), le prendre plutôt que l'arrondi du texte.
 - Règle unique `endettement_net` écrite au README (libellé « net », définition ou même série « net » ailleurs ; jamais d'inversion d'une trésorerie nette ni d'un endettement brut).
 Leçon qui revient deux fois (mon contrôle de tirage ne voit pas la colonne ; mes tests ne couvraient que les paires) : à traiter par des tests de recalcul, pas par des notes.
+
+### 09/12/2026 — lot C T3, nouveau test du lot A (variations)
+Le test exige une cellule de base pour chaque `variation_imprimee_pct` : j'avais laissé les bases imprimées au 31/12/2025 (ALU, CTM, MRL, PPM, SLM, SNP) dans les notes. Règle : une base imprimée devient une cellule `_fy25` (clé `autre_` pour une clé standard : `autre_endettement_net_fy25`) ; une base non imprimée ou non comparable (CTM investissements vs exercice complet, DSW Maroc, IMI CA T3) fait passer la variation en note « non recalculable ». Relire le README du lot A avant de générer, et refaire `git fetch` à chaque reprise.
