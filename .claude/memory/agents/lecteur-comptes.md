@@ -149,7 +149,6 @@ Nouveau chantier, format `indicateurs_trimestriels/1` (un fichier par titre, `da
 - **Le garde-fou de tirage ne voit pas la colonne** : retrouver la valeur sur la page ne prouve pas la bonne colonne ; la parade est la citation en ligne entière avec comparatif et la variation recalculée par le test. À renforcer si une relecture trouve un décalage.
 - Un classificateur a refusé que j'écrive moi-même « valeur retrouvée » sur les cellules relues à l'écran dans le fichier de tirage : ces 15 cellules restent à `null` dans `tirages/lot-A.json`, à valider par la relecture indépendante.
 
-<<<<<<< HEAD
 ## 08/12/2026 — lot C T3, corrections après relecture
 
 La relecture a validé 71 cellules sur 71 ; les erreurs étaient hors tirage et toutes de décision :
@@ -157,7 +156,6 @@ La relecture a validé 71 cellules sur 71 ; les erreurs étaient hors tirage et 
 - **Incohérences d'émetteur non mises en réserve** (ENK colonne trimestrielle de trésorerie = variation, BAL 9M − S1 ≠ T3 de 377 KMAD, ALU 2025 de 0,28) et **hypothèse d'arrondi écrite sans preuve** (ZLD 233/234).
 - Une réserve « à confirmer auprès de l'émetteur » (REB) alors que le RFA 2025 p.5 tranchait.
 Règle à retenir : AVANT un lot trimestriel, ouvrir le communiqué du trimestre précédent (URL `CP_<Emetteur>_T2_26.pdf`, hors liste classée) et contrôler que 9M = S1 + T3 ; chercher aussi les soldes identiques d'un trimestre à l'autre. Une hypothèse se prouve ou ne s'écrit pas ; avant « à confirmer », chercher le bilan le plus proche.
-=======
 ## 08/12/2026 — corrections du lot A après relecture (4 erreurs de décision, 8 cellules)
 
 Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images comprises) ; 0 erreur de relevé. Mes erreurs, toutes des décisions :
@@ -168,4 +166,3 @@ Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images 
 - Quand le montant exact est imprimé dans les états (BCP, BOA, BMC, CDM RNPG/RN, ATW PNB social), le prendre plutôt que l'arrondi du texte.
 - Règle unique `endettement_net` écrite au README (libellé « net », définition ou même série « net » ailleurs ; jamais d'inversion d'une trésorerie nette ni d'un endettement brut).
 Leçon qui revient deux fois (mon contrôle de tirage ne voit pas la colonne ; mes tests ne couvraient que les paires) : à traiter par des tests de recalcul, pas par des notes.
->>>>>>> origin/donnees/indicateurs-t3-2026-lot-a
