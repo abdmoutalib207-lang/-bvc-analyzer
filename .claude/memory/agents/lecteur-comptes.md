@@ -166,3 +166,6 @@ Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images 
 - Quand le montant exact est imprimé dans les états (BCP, BOA, BMC, CDM RNPG/RN, ATW PNB social), le prendre plutôt que l'arrondi du texte.
 - Règle unique `endettement_net` écrite au README (libellé « net », définition ou même série « net » ailleurs ; jamais d'inversion d'une trésorerie nette ni d'un endettement brut).
 Leçon qui revient deux fois (mon contrôle de tirage ne voit pas la colonne ; mes tests ne couvraient que les paires) : à traiter par des tests de recalcul, pas par des notes.
+
+### 09/12/2026 — lot C T3, nouveau test du lot A (variations)
+Le test exige une cellule de base pour chaque `variation_imprimee_pct` : j'avais laissé les bases imprimées au 31/12/2025 (ALU, CTM, MRL, PPM, SLM, SNP) dans les notes. Règle : une base imprimée devient une cellule `_fy25` (clé `autre_` pour une clé standard : `autre_endettement_net_fy25`) ; une base non imprimée ou non comparable (CTM investissements vs exercice complet, DSW Maroc, IMI CA T3) fait passer la variation en note « non recalculable ». Relire le README du lot A avant de générer, et refaire `git fetch` à chaque reprise.
