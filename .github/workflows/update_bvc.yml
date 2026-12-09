@@ -103,7 +103,13 @@ concurrency:
 jobs:
   update-bvc-data:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # 09/12/2026, accord d'Abd Moutalib : 10 → 20 minutes. Le passage de 03h31
+    # du 09/12 a duré 10 min 05 (garde 4 min 15, commit vers la 6e minute,
+    # seconde suite 4 min 10) et a été coupé, noté « annulé » alors qu'il avait
+    # publié. La suite grandit à chaque chantier : à 10 minutes, la coupure
+    # finirait par tomber AVANT le commit, et le run de 15h45 ne publierait rien.
+    # 20 minutes gardent la protection contre un moteur bloqué.
+    timeout-minutes: 20
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
