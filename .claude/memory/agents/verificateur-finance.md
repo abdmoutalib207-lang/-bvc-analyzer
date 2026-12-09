@@ -83,6 +83,20 @@ d'AGO pour tout dividende vide ou « non proposé ».
 
 ## 08/12/2026 — relecture T3 lot B (25 titres, indicateurs du 3e trimestre 2026)
 Tirage graine 3201, 75 cellules (3 par titre, hors tirage lot-B.json) : 75/75 conformes au relevé ; toutes les cellules relues (270 conversions MDH justes). Rien de faux n'a été LU ; tout ce qui comptait est venu des dépôts VOISINS : SAF (comparatifs 2025 = base combinée 6 532 / 2 085 contre 4 859 / 1 429 publiés par Sanlam Maroc au T3 2025 ; idem placements et provisions fin 2025 ; fusion rétroactive au 01/01/2026 non dite) ; HAL (T3 2025 réimprimé 1 494 contre 1 477 au dépôt d'origine) ; NEJ et JET (9M ≠ S1 + T3) ; ATL, MUT, RDS (montants N-1 non imprimés au T3 2026 mais imprimés au T3 2025). Convention de dette nette tranchée sur pièce : SBM écrit « endettement financier net 27 » au T2 et « excédent financier net 201 » au T3 (même agrégat) ; la « trésorerie nette » d'Auto Nejma ignore l'emprunt obligataire. Ce qui m'a coûté : un répertoire « neuf » contenait déjà les PDF d'une autre relecture → toujours `ls` avant, et un nom de répertoire propre au lot. Règles : (1) télécharger le T3 N-1 et le T2 N de chaque émetteur : comparer chaque _n1 à l'origine et boucler 9M = S1 + T3 ; (2) une variation imprimée dans les bornes d'arrondi (x±0,5)/(y∓0,5) n'est pas une erreur ; (3) avant d'accepter un vide « non imprimé », chercher le montant dans le dépôt de l'exercice précédent ; (4) une dénomination nouvelle (fusion) = vérifier la base des comparatifs.
+## 08/12/2026 — relecture T3 lot C
+
+Mesuré : tirage graine 3301, 71 cellules publiées, 71 conformes en valeur et en colonne. Hors tirage : 1 citation fausse (PPM, deux lignes mêlées), 3 incohérences d'émetteur non mises en réserve (ENK, BAL, ALU 2025), 1 test du dépôt en échec sur la branche.
+
+Ce qui a payé :
+- Les communiqués T2 homonymes : 9M = S1 + T3 a tranché ZLD/FNB (666 − 432 = 234), prouvé que la colonne trimestrielle de trésorerie d'ENK est une variation, et trouvé BAL (377 KMAD) et ENK (726 376 DT).
+- Un séparateur ambigu (REB « -22.583 » en milliers) se tranche par le BILAN le plus proche et par la convention de l'en-tête du même document, pas par la vraisemblance.
+- Un chiffre négatif ou inférieur au net d'une filiale intégrée est net par construction, même sans le mot (REB, ZLD 97 < FNB 106).
+
+Ce qui m'a coûté :
+- Une citation mêlant deux lignes ne se lisait pas à 110 dpi : zoomer les tableaux d'images à 200 dpi avant de valider une citation.
+- Le test du lot A ramassait tirages/lot-C.json : je ne l'ai vu qu'en lançant les tests.
+
+Règles : sur tout lot trimestriel, AVANT le tirage — (1) lancer les tests du dépôt sur la branche relue ; (2) 9M = S1 + T3 avec le communiqué du trimestre précédent ; (3) chercher les soldes identiques d'un trimestre à l'autre.
 ## 08/12/2026 — relecture T3 lot A
 
 Tirage graine 3101, 72 cellules : 72 conformes en valeur ET en colonne ; 15 cellules image relues : 15 conformes. Erreurs : 0 relevé, 4 décisions (8 cellules) — TGCC « produit d'exploitation » rangé en CA (4), MNG note citant le RFA à tort (1), BOA deux variations imprimées non recoupées sans note (2), LES comparatif T3 2025 différent de l'origine sans réserve (1).

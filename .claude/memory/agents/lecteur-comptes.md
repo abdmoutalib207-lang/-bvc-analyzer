@@ -140,6 +140,16 @@ Règles : (1) lancer `tests/test_etats_controles_croises.py` et le pont du repor
 - Piège d'outil : mon script de contrôle cherchait « 55,8 » pour « 55,80 » (faux « aucune ligne »). Format des décimales à tolérer.
 - Contre-vérification faite par moi-même (même agent) : indépendance nulle, à refaire par verificateur-finance. Règle à proposer : le tirage doit inclure les cellules vides (fait : graine 32, 72 cellules dont 7 vides).
 - SAF (SanlamAllianz Maroc) ajouté en fin de lot : 25 titres. Communiqué = graphique + texte, périmètre non dit, libellé « Chiffre d'affaires Global » (« primes émises » non imprimé) ; le T3 2025 (2 085) n'est que sur le graphique, lu au rendu. Tirage : SAF ajouté EN DERNIER avec le même générateur pour ne pas déplacer les 72 premiers tirages.
+## 08/12/2026 — lot C « indicateurs T3 2026 » (24 titres)
+
+Ce qui a coûté :
+- **Le format a changé sous mes pieds** : la branche du lot A n'était pas encore publiée au départ ; je l'ai fusionnée après un `git fetch` tardif et ses tests ont imposé des unités (`kdh`, `KDH`, `Mdhs`, `MAD` refusés : KMAD, MDH, MMAD, DH), un libellé même pour les cellules vides (« (non imprimé) »), `fichier`/`pages`, `lu_sur_image`. Règle : refaire `git fetch` et lire les tests du format AVANT de générer, pas après.
+- **Citation sans la valeur** : le test exige les chiffres de la valeur dans la citation ; mes citations en « MMDH arrondis » ou en commentaire (« 136,472 MD » pour 136 472 978) échouaient. Citer la ligne du tableau.
+- **Un glyphe privé (U+F0E6) dans un pdftotext** casse une citation d'une seule ligne : citer par fragments (« a | b »), chaque fragment vérifié contre le texte.
+- Pièges de contenu : endettement « financier », « global », « total » ou « dettes de financement » n'est pas un net (cellule `endettement_net` vide + `autre_…`) ; comparatif d'investissement qui est l'exercice COMPLET précédent (CTM) ; ligne « Trimestre » dont les colonnes de droite sont des cumuls (ALU) ; montant en dirhams exacts avec point de milliers (PPM) ; « -22.583 » en milliers (REB) ; colonne « T3 » portant une valeur différente du cumul sur une ligne de trésorerie (ENK) ; deux versions du même communiqué (MOX, une image) ; PDF = page web imprimée (SNEP).
+- Le tirage (graine 33, 3 par titre, vides comprises) n'a trouvé aucune erreur, mais lecteur et contrôleur sont le même agent : à faire relire par verificateur-finance.
+- Conflit à signaler au lot A : son test parcourt `*/*.json`, donc `tirages/lot-C.json` (chemin imposé) est lu comme un fichier de titre et échoue ; restreindre le glob.
+
 ## 08/12/2026 — lot A des indicateurs du 3e trimestre 2026 (24 titres)
 
 Nouveau chantier, format `indicateurs_trimestriels/1` (un fichier par titre, `datasets/indicateurs_trimestriels/T3-2026/`). Ce qui a coûté ou qui est à retenir :
@@ -162,6 +172,13 @@ Mesuré par la relecture : 75/75 cellules tirées conformes, 0 erreur de lecture
 - **SBS** : dette nette vide à tort ; la même série est publiée « endettement financier net 27 » au T2 et « excédent financier net 201 » au T3 → −201.
 - Réserves oubliées : NEJ (cumul S1 91,4 > cumul 9M 44,92), JET (9M ≠ S1 + T3 en 2026, boucle en 2025), HPS (récurrents retraités 287/795 contre 252/730), RIS (% sur pro forma), VCNE, OUL (2 492,0 contre 2 491,0).
 Règles : (1) pour tout communiqué trimestriel, télécharger le T3 de l'année N-1 et le T2 de l'année N, comparer chaque `_n1` au dépôt d'ORIGINE et boucler 9M = S1 + T3 ; (2) après une fusion ou un changement de nom, vérifier la base des comparatifs avant d'écrire un `_n1` ; (3) un vide « non imprimé » ne se motive qu'après lecture du dépôt de la période précédente. À proposer en test : bouclage S1 + T3 = 9M quand le dépôt du T2 existe.
+## 08/12/2026 — lot C T3, corrections après relecture
+
+La relecture a validé 71 cellules sur 71 ; les erreurs étaient hors tirage et toutes de décision :
+- **Citation mêlant deux lignes** (PPM investissements : 12.067.096 appartient à « Désinvestissements »). Règle : zoomer à 200 dpi un tableau d'image avant de fixer une citation.
+- **Incohérences d'émetteur non mises en réserve** (ENK colonne trimestrielle de trésorerie = variation, BAL 9M − S1 ≠ T3 de 377 KMAD, ALU 2025 de 0,28) et **hypothèse d'arrondi écrite sans preuve** (ZLD 233/234).
+- Une réserve « à confirmer auprès de l'émetteur » (REB) alors que le RFA 2025 p.5 tranchait.
+Règle à retenir : AVANT un lot trimestriel, ouvrir le communiqué du trimestre précédent (URL `CP_<Emetteur>_T2_26.pdf`, hors liste classée) et contrôler que 9M = S1 + T3 ; chercher aussi les soldes identiques d'un trimestre à l'autre. Une hypothèse se prouve ou ne s'écrit pas ; avant « à confirmer », chercher le bilan le plus proche.
 ## 08/12/2026 — corrections du lot A après relecture (4 erreurs de décision, 8 cellules)
 
 Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images comprises) ; 0 erreur de relevé. Mes erreurs, toutes des décisions :
@@ -172,3 +189,6 @@ Relecture : 72/72 cellules tirées conformes en valeur et en colonne (15 images 
 - Quand le montant exact est imprimé dans les états (BCP, BOA, BMC, CDM RNPG/RN, ATW PNB social), le prendre plutôt que l'arrondi du texte.
 - Règle unique `endettement_net` écrite au README (libellé « net », définition ou même série « net » ailleurs ; jamais d'inversion d'une trésorerie nette ni d'un endettement brut).
 Leçon qui revient deux fois (mon contrôle de tirage ne voit pas la colonne ; mes tests ne couvraient que les paires) : à traiter par des tests de recalcul, pas par des notes.
+
+### 09/12/2026 — lot C T3, nouveau test du lot A (variations)
+Le test exige une cellule de base pour chaque `variation_imprimee_pct` : j'avais laissé les bases imprimées au 31/12/2025 (ALU, CTM, MRL, PPM, SLM, SNP) dans les notes. Règle : une base imprimée devient une cellule `_fy25` (clé `autre_` pour une clé standard : `autre_endettement_net_fy25`) ; une base non imprimée ou non comparable (CTM investissements vs exercice complet, DSW Maroc, IMI CA T3) fait passer la variation en note « non recalculable ». Relire le README du lot A avant de générer, et refaire `git fetch` à chaque reprise.
