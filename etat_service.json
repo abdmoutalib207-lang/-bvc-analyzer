@@ -1,14 +1,14 @@
 {
  "schema": "etat_service/1",
  "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py dans le commit de data.json ; ne pas éditer.",
- "genere_a": "2026-12-10T00:47:26+00:00",
+ "genere_a": "2026-12-10T10:01:31+00:00",
  "derniere_publication": {
-  "ecrit_a": "2026-12-10T00:42:39+0000",
-  "seance": "2026-12-09",
-  "titres_seance": 67,
+  "ecrit_a": "2026-12-10T09:56:07+0000",
+  "seance": "2026-12-10",
+  "titres_seance": 46,
   "titres": 82,
-  "cloture": true,
-  "motif": "conforme"
+  "cloture": false,
+  "motif": "46 titres au prix de la séance (minimum 50); écrit avant la clôture de 15h30"
  },
  "derniere_cloture": {
   "seance": "2026-12-09",
@@ -17,8 +17,10 @@
  },
  "prochaine_echeance": "2026-12-11T08:00:00+00:00",
  "seance_attendue_ensuite": "2026-12-10",
- "statut": "à jour",
- "en_retard": [],
+ "statut": "en retard",
+ "en_retard": [
+  "Chandelles (pipeline/candles)"
+ ],
  "taches": [
   {
    "nom": "Publication de la clôture (update_bvc)",
@@ -29,16 +31,16 @@
   },
   {
    "nom": "Indice MASI",
-   "derniere": "2026-12-09",
+   "derniere": "2026-12-10",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de l'indice dans data.json"
   },
   {
    "nom": "Chandelles (pipeline/candles)",
-   "derniere": "2026-12-09",
-   "en_retard": false,
-   "statut": "à jour",
+   "derniere": null,
+   "en_retard": true,
+   "statut": "état inconnu",
    "detail": "dernière séance portée par au moins 50 titres"
   },
   {
@@ -64,10 +66,10 @@
   },
   {
    "nom": "Sources de prix réelles",
-   "derniere": "2026-12-09",
+   "derniere": "2026-12-10",
    "en_retard": false,
    "statut": "à jour",
-   "detail": "cdg 67 · candles 13 · idbourse 1 · idbourse_perime 1"
+   "detail": "cdg 46 · candles 34 · idbourse_perime 2"
   },
   {
    "nom": "Contrôle du soir (verifier_seance)",
