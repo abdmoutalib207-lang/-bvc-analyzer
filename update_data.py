@@ -1644,8 +1644,27 @@ def fetch_all_bmce(libelles):
     return _bmce_parser(page, libelles)
 
 
-def _bmce_parser(page, libelles):
-    """Extraction pure, sans réseau — pour pouvoir la tester hors ligne."""
+def _bmce_parser(page, libelles, maintenant=None):
+    """Extraction pure, sans réseau — pour pouvoir la tester hors ligne.
+
+    `maintenant` : l'instant du relevé, à l'heure du Maroc (l'heure courante si
+    absent). Il sert à dater la séance ET à écarter les lignes impossibles.
+
+    ⚠️ UNE HEURE DE DERNIER ÉCHANGE POSTÉRIEURE AU RELEVÉ N'EST PAS DU JOUR.
+    11/12/2026 : à 09h04, avant l'ouverture de 09h30, la page servait la séance
+    du 10 avec ses heures de la veille (15h2x). La page ne porte pas de date ;
+    on la datait du jour du relevé, donc du 11. CDG et IDBourse disaient le 10,
+    et BMCE a porté la séance de référence au 11 : 27 bougies « du 11 » écrites
+    avant l'ouverture, faites des extrêmes et des quantités de la veille. Le
+    détecteur de copie ne les a pas vues — le cours BMCE (dernier échange) n'est
+    pas notre clôture (cours de clôture). Quatre passages ont ensuite été
+    refusés par la garde, LPH ne pouvant plus « compléter » sa fausse bougie.
+
+    Le test se déduit de la page elle-même, sans calendrier : un échange daté
+    d'une heure qui n'est pas encore arrivée appartient à une séance
+    antérieure. Avant l'ouverture, cela écarte toute la page ; en séance, les
+    titres qui n'ont pas encore échangé (heure de la veille).
+    """
     import html as _html
     global _ALIAS_LIBELLE
     if not _ALIAS_LIBELLE:
@@ -1657,8 +1676,10 @@ def _bmce_parser(page, libelles):
                        _html.unescape(re.sub(r"<[^>]+>", "", c))).strip()
                 for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S | re.I)]
 
-    seance = datetime.now(_tz_maroc()).strftime("%Y-%m-%d")
-    out, sans_corresp = {}, []
+    maintenant = maintenant or datetime.now(_tz_maroc())
+    seance = maintenant.strftime("%Y-%m-%d")
+    heure_releve = maintenant.strftime("%H:%M:%S")
+    out, sans_corresp, posterieures = {}, [], []
     for c in (_cellules(l) for l in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S | re.I)):
         if len(c) < 9 or not heure_re.match(c[1] or ""):
             continue
@@ -1708,6 +1729,9 @@ def _bmce_parser(page, libelles):
             continue
         if not cours or cours <= 0:
             continue
+        if c[1] > heure_releve:
+            posterieures.append(f"{sym} {c[1]}")
+            continue
         out[sym] = {
             "price": round(cours, 2),
             "chg":   round(_bmce_nombre(c[4]) or 0, 2),
@@ -1721,6 +1745,11 @@ def _bmce_parser(page, libelles):
     if sans_corresp:
         logger.info(f"BMCE : {len(sans_corresp)} libellés sans correspondance "
                     f"— {', '.join(sans_corresp[:5])}")
+    if posterieures:
+        logger.warning(f"BMCE : {len(posterieures)} ligne(s) écartée(s), heure du "
+                       f"dernier échange postérieure au relevé de {heure_releve} "
+                       f"— séance antérieure, pas celle du {seance} : "
+                       f"{', '.join(posterieures[:8])}")
     if out:
         logger.info(f"BMCE Capital Bourse : {len(out)} titres cotés (séance {seance})")
     return out

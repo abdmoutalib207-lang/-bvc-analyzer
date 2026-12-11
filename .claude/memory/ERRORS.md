@@ -1481,3 +1481,36 @@ par `tests/test_garde_publication.py` (aucun test exclu ne lit un fichier de
 cotation). ⚠️ Cela n'aurait évité que le TROISIÈME blocage du 27/11 : les deux
 premiers (rupture CMT, arrondi ADH) portaient sur les données publiées et
 doivent continuer de bloquer — leur parade est d'écrire des tests sans échéance.
+
+## Famille 35 — Une page sans date, lue avant l'ouverture, datée du jour (11/12/2026)
+
+**Ce qui s'est passé.** Le passage programmé de 09h03 (commit `f80d695d4`,
+09h10) a lu le tableau de BMCE Capital Bourse AVANT l'ouverture de 09h30. La
+page servait encore la séance du 10/12, avec ses heures de dernier échange de
+la veille (15h2x). Elle ne porte aucune date : `_bmce_parser` datait chaque
+ligne du jour du relevé, le 11. CDG et IDBourse disaient le 10 ; l'arbitrage
+par la date (R3) a donc donné raison à BMCE — « séance de référence portée au
+2026-12-11 par BMCE » — et **27 bougies datées du 11/12 ont été écrites avant
+toute cotation** : ouverture, extrêmes et quantité du 10/12, clôture = dernier
+cours BMCE. Les passages de 12h55, 13h55 et 14h55 ont ensuite été refusés par
+la garde de publication (`{'LPH': ['candles', 'last_close']}`) : la vraie
+bougie de LPH n'enveloppait pas la fausse.
+
+**Pourquoi rien ne l'a vu.** Le détecteur de copie exacte compare cours ET
+quantité à la dernière bougie : la clôture était le dernier cours BMCE, pas
+notre clôture. Le détecteur de séance fantôme n'examine que la date d'IDBourse.
+Et le moteur ne pouvait pas réparer seul : une bougie du jour n'est rafraîchie
+que si la quantité grandit, et les fausses portaient la quantité de la veille.
+
+**Cause.** Une source sans date propre a été datée par l'horloge du relevé. Une
+heure de dernier échange POSTÉRIEURE à l'heure du relevé ne peut pas être
+d'aujourd'hui : elle est d'une séance antérieure.
+
+**Signal.** Une séance de référence avancée par BMCE seule, avant 09h30 ; des
+bougies du jour dont ouverture, extrêmes et quantité valent ceux de la veille.
+
+**Parade.** `_bmce_parser` écarte toute ligne dont l'heure de dernier échange
+est postérieure au relevé (`tests/test_bmce_avant_ouverture.py`, avec sa
+contre-épreuve). Les 27 bougies ont été retirées le 11/12 après 16h00 — séries
+remises octet pour octet dans leur état d'avant 09h10 — pour que la vraie
+bougie CDG de la clôture soit écrite comme une séance nouvelle.
