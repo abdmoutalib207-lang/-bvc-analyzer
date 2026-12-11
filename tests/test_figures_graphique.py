@@ -584,7 +584,10 @@ const r={};
 for(const [t,v] of Object.entries(FP.titres)){
   const a=figElements(v,'0000',{fig:true,tend:true,gap:false,passees:false});
   const b=figElements(v,'0000',{fig:true,tend:true,gap:false,passees:true});
-  const dates=[];for(let d=new Date('2023-01-02');d<=new Date('2026-10-21');d.setDate(d.getDate()+1))dates.push(d.toISOString().slice(0,10));
+  // ⚠️ 11/12/2026 — la fenêtre s'arrêtait au 21/10 : une figure passée
+  // postérieure n'avait aucun tracé, son opacité valait null et le test
+  // plantait au lieu de juger (GAZ, T2S). Elle va jusqu'au jour du contrôle.
+  const dates=[];for(let d=new Date('2023-01-02');d<=new Date();d.setDate(d.getDate()+1))dates.push(d.toISOString().slice(0,10));
   const f=figFormes(b.pris,dates,v);
   const al=b.pris.filter(p=>figPassee(p[1])).map(p=>Math.max(...f.filter(x=>x.id===p[2]&&x.k==='poly').map(x=>x.al)));
   r[t]={masque:a.pris.map(p=>p[1].statut),passees:a.passees,tout:b.pris.length,al};
@@ -595,6 +598,7 @@ console.log(JSON.stringify(r));
     for t, r in sortie.items():
         assert not ({"invalidee", "expiree"} & set(r["masque"])), t
         assert len(r["masque"]) + r["passees"] == r["tout"], t
+        assert None not in r["al"], (t, "figure passée sans aucun tracé")
         assert all(a <= 0.4 for a in r["al"]), (t, r["al"])          # en pâle
         total += r["passees"]
     assert total > 0
