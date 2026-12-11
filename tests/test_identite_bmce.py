@@ -25,7 +25,15 @@ ticker interdit sont écrits en toutes lettres.
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
+
 import pytest
+
+# ⚠️ 11/12/2026 — le lecteur écarte désormais une ligne dont l'heure de dernier
+# échange est postérieure au relevé. Sans instant fixé, ces tests auraient
+# perdu leurs lignes de 15h28 et 15h29 à chaque passage du matin, et la garde
+# de publication aurait bloqué le moteur sur un test qui dépend de l'heure.
+APRES_CLOTURE = datetime(2026, 9, 15, 16, 0, tzinfo=timezone(timedelta(0)))
 
 
 def _ligne(nom, heure, ouverture, cours, variation, quantite, volume, haut, bas):
@@ -55,7 +63,7 @@ LIBELLES = {"SONASID": "SNA", "STOKVISNORDAFRIQUE": "STK",
 
 @pytest.fixture()
 def lu(ud):
-    return ud._bmce_parser(PAGE, LIBELLES)
+    return ud._bmce_parser(PAGE, LIBELLES, maintenant=APRES_CLOTURE)
 
 
 def test_le_cours_de_stokvis_va_a_stokvis(lu):
@@ -89,7 +97,7 @@ def test_le_controle_sait_echouer(ud):
     sauve = dict(ud._CODES_OFFICIELS_BVC)
     ud._CODES_OFFICIELS_BVC.clear()
     try:
-        sans = ud._bmce_parser(PAGE, LIBELLES)
+        sans = ud._bmce_parser(PAGE, LIBELLES, maintenant=APRES_CLOTURE)
     finally:
         ud._CODES_OFFICIELS_BVC.clear()
         ud._CODES_OFFICIELS_BVC.update(sauve)
