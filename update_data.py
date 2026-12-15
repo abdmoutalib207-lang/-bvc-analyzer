@@ -939,9 +939,21 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
         #     cours de référence est rempli. C'est un fait de la source de
         #     tête, pas une déduction.
         #  2. À défaut (CDG en retard, le cas du 17/09), la ligne BMCE est
-        #     IDENTIQUE — ouverture, extrêmes, cours ET quantité — à notre
-        #     dernière bougie d'une séance antérieure. Une vraie séance ne
-        #     reproduit pas au titre près la quantité échangée de la précédente.
+        #     IDENTIQUE — ouverture, extrêmes ET quantité — à notre dernière
+        #     bougie d'une séance antérieure. Une vraie séance ne reproduit
+        #     pas au titre près la quantité échangée de la précédente.
+        #
+        #     ⚠️ LE COURS N'ENTRE PAS DANS LA COMPARAISON (15/12/2026). Le
+        #     cours BMCE est le DERNIER ÉCHANGE ; notre bougie porte la
+        #     CLÔTURE officielle. Les 27 fausses bougies du 11/12 avaient
+        #     l'ouverture, les extrêmes et la quantité du 10/12 sur 27/27, et
+        #     un cours différent sur 27/27 : comparer le cours les laissait
+        #     toutes passer. Sur tout l'historique des chandelles (15 359
+        #     paires de séances échangées depuis le 01/01/2026), aucune vraie
+        #     séance n'a reproduit ouverture, extrêmes et quantité avec une
+        #     autre clôture. La garde horaire de `_bmce_parser` ne couvre pas
+        #     un relevé de 15h45 ou de 18h00 sur une page restée à la veille ;
+        #     celle-ci, si.
         non_cotes_cdg = {
             IDB_TICKER_INV.get(str(r.get("Symbol") or "").upper())
             for r in source_lignes
@@ -963,8 +975,8 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             if (b and str(b.get("d") or "")[:10] < v["asof"]
                     and (v.get("vol") or 0) > 0
                     and all(v.get(k) is not None for k in ("open", "high", "low", "vol"))
-                    and (v["open"], v["high"], v["low"], v["price"], v["vol"])
-                    == (b.get("o"), b.get("h"), b.get("l"), b.get("c"), b.get("v"))):
+                    and (v["open"], v["high"], v["low"], v["vol"])
+                    == (b.get("o"), b.get("h"), b.get("l"), b.get("v"))):
                 rediffusions.append(f"{sym} (copie exacte du {b.get('d')})")
                 ecartes.add(sym)
                 continue
