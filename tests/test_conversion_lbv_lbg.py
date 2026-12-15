@@ -86,8 +86,17 @@ def test_l_arithmetique_des_pieces_se_recoupe():
 
 def test_l_historique_de_lbv_n_est_pas_rattache():
     assert C.CONVERSIONS["LBV"]["historique"] == "non_rattache"
-    assert not (RACINE / "pipeline" / "candles" / "LBG.json").exists(), (
-        "aucune série LBG ne doit être fabriquée à partir de LBV : elle commence le 15/12")
+    # ⚠️ 15/12/2026 — ce test exigeait qu'AUCUN fichier n'existe : vrai jusqu'à
+    # la première séance de LBG, faux dès qu'elle a coté. Ce qu'il protège, c'est
+    # que la série ne soit pas fabriquée à partir de LBV : aucune séance de LBG
+    # avant sa date d'admission.
+    f = RACINE / "pipeline" / "candles" / "LBG.json"
+    if f.exists():
+        serie = json.loads(f.read_text(encoding="utf-8"))
+        avant = [b["d"] for b in serie if str(b["d"])[:10] < C.CONVERSIONS["LBV"]["date"]]
+        assert not avant, (
+            f"aucune série LBG ne doit être fabriquée à partir de LBV : séances "
+            f"antérieures au 15/12 {avant[:5]}")
     assert "LBG" not in C.SPLITS and "LBV" not in C.SPLITS, (
         "la conversion n'est pas un split : rien à rétro-ajuster dans la série de LBV")
 

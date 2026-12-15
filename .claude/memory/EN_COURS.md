@@ -44,6 +44,18 @@ Avis AV-2026-147, prospectus VI/EM/035/2026 (pièces : `datasets/pieces/LBV/`).
   2. régénérer `datasets/figures_publiees.json` (`pipeline/figures_publiees.py`) ;
   3. ajouter LBG à `pipeline/ticker_aliases.py` (alias d'actualités : « label
      vie groupe », à côté de ceux de LBV).
+  ✅ **15/12, bilan** : les passages du jour ont TOUS été refusés par la garde
+  (12h11 → 18h55) — six tests relisaient l'univers d'avant la bascule (table
+  STATIC du front, archives T3 et prévisions de LBV, pilote du test de bascule
+  servant LBG depuis data.json, test interdisant toute série LBG). Corrigé
+  (branche `fix/bascule-lbg-15-12`) : un titre RADIÉ garde ses archives
+  (`VALEURS_RADIEES`) ; la série LBG est admise si elle commence le 15/12 ;
+  LBG a son entrée de prévisions, relevée sur le prospectus de fusion
+  (p. 611-613, business plan 2030BP) — celles de Label'Vie restent sous LBV.
+  CDG sert LBG sous le code « LBG » — établi indirectement : une bougie LBG a
+  été écrite le 15/12, ce que seule une ligne CDG (ou BMCE appariée sur la
+  table CDG) permet ; charge utile non relue. Restent : le code
+  IDBourse (non observé), les alias d'actualités (générateur à relancer).
   Rappels : plafond ±20 % du mardi 15 au LUNDI 21/12 (5 séances), ±10 % à
   partir du 22/12 ; variation du 15/12 calculée sur le cours d'admission
   5 019 (`reference_d_admission`) ; Score BVC NON_CALCULABLE le 15/12 (semaine

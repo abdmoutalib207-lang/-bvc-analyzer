@@ -47,7 +47,10 @@ lignes = [{"name": t["symbol"], "url": "https://idbourse.invalid/instruments/" +
            "dernier_cours": round(t["price"] * 1.005, 2), "variation": 0.5, "volume_en_titres": str(t.get("vol") or 0),
            "ouverture": "", "capitalisation_boursiere": str((t.get("cap") or 0) * 1e6),
            "updated_at": JOUR + "T00:00:00"}
-          for t in data["tickers"] if t["symbol"] != "LBV" and t.get("price")]
+          # ⚠️ 15/12/2026 — LBG est exclue AUSSI : depuis la bascule, le data.json
+          # généré la contient, et la servir ici faisait « coter » LBG dans le cas
+          # où la source est censée ne pas la servir (5 019 × 1,005 = 5 044,09).
+          for t in data["tickers"] if t["symbol"] not in ("LBV", "LBG") and t.get("price")]
 if sys.argv[1] == "lbg_servie":
     lignes.append({"name": "LABEL VIE GROUPE", "url": "https://idbourse.invalid/instruments/LBG",
                    "dernier_cours": 5100.0, "variation": 0.0, "volume_en_titres": "120",
@@ -71,10 +74,31 @@ def _lancer(dossier: Path, mode: str) -> subprocess.CompletedProcess:
                           text=True, timeout=900, env=env)
 
 
+def _avant_la_premiere_seance_de_lbg(dossier: Path) -> Path:
+    """Remet la copie dans l'état du 15/12 AVANT toute cotation de LBG.
+
+    ⚠️ 15/12/2026 — ce test a été écrit quand le dépôt ne contenait encore
+    aucune trace de LBG. Depuis sa première séance, la copie en porte trois :
+    une ligne dans data.json, une entrée du cache et une série de chandelles.
+    Le moteur les reprenait légitimement (`data_json_precedent`, `candles`), et
+    le cas « source muette » ne décrivait plus le premier jour. On les retire
+    de la COPIE — le dépôt n'est jamais touché."""
+    d = json.loads((dossier / "data.json").read_text(encoding="utf-8"))
+    d["tickers"] = [t for t in d["tickers"] if t.get("symbol") != "LBG"]
+    (dossier / "data.json").write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    cache = dossier / "pipeline" / "historical_data.json"
+    h = json.loads(cache.read_text(encoding="utf-8"))
+    if h.pop("LBG", None) is not None:
+        cache.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
+    (dossier / "pipeline" / "candles" / "LBG.json").unlink(missing_ok=True)
+    return dossier
+
+
 @pytest.fixture(scope="module")
 def deux_runs(tmp_path_factory):
     base = tmp_path_factory.mktemp("bascule_lbg")
-    servie, muette = _copier(base / "servie"), _copier(base / "muette")
+    servie = _avant_la_premiere_seance_de_lbg(_copier(base / "servie"))
+    muette = _avant_la_premiere_seance_de_lbg(_copier(base / "muette"))
     return servie, muette, _lancer(servie, "lbg_servie"), _lancer(muette, "lbg_muette")
 
 

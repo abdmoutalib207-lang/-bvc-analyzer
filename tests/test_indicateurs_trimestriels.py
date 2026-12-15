@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from bvc_config import TICKERS_ALL
+from bvc_config import TICKERS_ALL, VALEURS_RADIEES
 
 RACINE = Path(__file__).resolve().parent.parent / "datasets" / "indicateurs_trimestriels"
 FICHIERS = sorted(f for f in RACINE.glob("*/*.json") if f.parent.name != "tirages")
@@ -178,8 +178,10 @@ def erreurs_fichier(d, ticker_attendu=None) -> list[str]:
     if d.get("schema") != "indicateurs_trimestriels/1":
         e.append("schema incorrect")
     t = d.get("ticker")
-    if t not in TICKERS_ALL:
-        e.append(f"ticker {t!r} hors bvc_config.TICKERS_ALL")
+    # Un titre radié (LBV, 15/12/2026) garde ses indicateurs publiés avant sa
+    # radiation : ce sont des archives, pas un titre fantôme.
+    if t not in TICKERS_ALL and t not in VALEURS_RADIEES:
+        e.append(f"ticker {t!r} hors bvc_config.TICKERS_ALL et non radié")
     if ticker_attendu and t != ticker_attendu:
         e.append(f"ticker {t!r} != nom de fichier {ticker_attendu!r}")
     if d.get("periode") != "T3-2026":
