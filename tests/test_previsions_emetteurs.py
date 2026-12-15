@@ -11,9 +11,13 @@ import math
 import re
 from pathlib import Path
 
+import sys
+
 import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from bvc_config import VALEURS_RADIEES  # noqa: E402
 FICHIER = RACINE / "datasets" / "previsions_emetteurs.json"
 REGLE = "estimation future publiée par la société — jamais fondue dans les chiffres réalisés, hors note"
 META = {"releve_le", "agent"}
@@ -50,8 +54,10 @@ def test_titres_connus_et_couverture_complete():
     d = _charger()
     connus = {r["symbol"] for r in json.loads((RACINE / "data.json").read_text(encoding="utf-8"))["tickers"]}
     titres = _titres(d)
-    assert set(titres) <= connus, set(titres) - connus
-    assert set(titres) == connus, f"titres absents : {sorted(connus - set(titres))}"
+    # Un émetteur radié (LBV, 15/12/2026) garde ses prévisions publiées : ce
+    # sont des archives. Tout autre titre absent de data.json est refusé.
+    assert set(titres) <= connus | set(VALEURS_RADIEES), set(titres) - connus
+    assert connus <= set(titres), f"titres absents : {sorted(connus - set(titres))}"
 
 
 def test_chaque_titre_a_des_projections_ou_aucune():
