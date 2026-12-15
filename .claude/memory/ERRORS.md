@@ -1482,6 +1482,14 @@ cotation). ⚠️ Cela n'aurait évité que le TROISIÈME blocage du 27/11 : les
 premiers (rupture CMT, arrondi ADH) portaient sur les données publiées et
 doivent continuer de bloquer — leur parade est d'écrire des tests sans échéance.
 
+**Récidive évitée la veille (15/12/2026).** `tests/test_bascule_lbg_run_complet.py`
+rejoue la journée FIXE du 15/12 sur une copie du dépôt vivant. Reproduit sur une
+copie avancée d'une séance : dès qu'une bougie du 16/12 existe, le cliquet de
+séance écarte les 82 lignes datées du 15, rien n'est écrit, et la garde de
+publication aurait refusé les passages du 16/12. Parade : la copie est ramenée
+au 15/12 (chandelles, cache, historique du MASI). **Règle : un test qui rejoue
+une date fixe sur le dépôt vivant retire de sa copie toute séance postérieure.**
+
 ## Famille 35 — Une page sans date, lue avant l'ouverture, datée du jour (11/12/2026)
 
 **Ce qui s'est passé.** Le passage programmé de 09h03 (commit `f80d695d4`,

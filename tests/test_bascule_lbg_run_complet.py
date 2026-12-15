@@ -91,6 +91,39 @@ def _avant_la_premiere_seance_de_lbg(dossier: Path) -> Path:
     if h.pop("LBG", None) is not None:
         cache.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
     (dossier / "pipeline" / "candles" / "LBG.json").unlink(missing_ok=True)
+    return _sans_seance_posterieure(dossier)
+
+
+def _sans_seance_posterieure(dossier: Path) -> Path:
+    """Retire de la COPIE toute séance postérieure au 15/12.
+
+    ⚠️ 15/12/2026 — ce test rejoue une journée FIXE sur un dépôt qui, lui,
+    avance. Dès qu'une bougie du 16/12 existe, le cliquet de séance
+    (`_cliquet_seance`) écarte, à juste titre, toutes les lignes datées du 15 :
+    reproduit sur une copie avancée d'une séance, « 82 ligne(s) écartée(s) »,
+    circuit breaker, rien d'écrit, et la garde de publication refusait le
+    passage. Le moteur avait raison ; c'est la copie qui doit rester au 15/12
+    (chandelles, cache, historique du MASI). Le dépôt n'est jamais touché."""
+    for f in (dossier / "pipeline" / "candles").glob("*.json"):
+        serie = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(serie, list) and any(str(b.get("d") or "")[:10] > JOUR for b in serie):
+            f.write_text(json.dumps([b for b in serie if str(b.get("d") or "")[:10] <= JOUR]),
+                         encoding="utf-8")
+    cache = dossier / "pipeline" / "historical_data.json"
+    h = json.loads(cache.read_text(encoding="utf-8"))
+    touche = False
+    for v in h.values():
+        if isinstance(v, dict) and isinstance(v.get("candles"), list):
+            garde = [b for b in v["candles"] if str(b.get("d") or "")[:10] <= JOUR]
+            if len(garde) != len(v["candles"]):
+                v["candles"], touche = garde, True
+    if touche:
+        cache.write_text(json.dumps(h, ensure_ascii=False, indent=2), encoding="utf-8")
+    masi = dossier / "pipeline" / "masi_history.json"
+    m = json.loads(masi.read_text(encoding="utf-8"))
+    if any(j > JOUR for j in m.get("seances", {})):
+        m["seances"] = {j: v for j, v in m["seances"].items() if j <= JOUR}
+        masi.write_text(json.dumps(m, ensure_ascii=False, indent=2), encoding="utf-8")
     return dossier
 
 
