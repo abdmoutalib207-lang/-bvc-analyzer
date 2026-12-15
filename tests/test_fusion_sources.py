@@ -354,3 +354,40 @@ def test_run_corrige_la_seance_fantome_avant_de_fusionner(ud):
     src = inspect.getsource(ud.run)
     assert "arbitrer_cotations(live_prices)" in src
     assert "fusionner_cotations(live_prices" not in src, "run() doit passer par arbitrer_cotations"
+
+
+# ── Le cours BMCE est le dernier échange, pas la clôture (15/12/2026) ──
+#
+# Les 27 fausses bougies du 11/12 reproduisaient ouverture, extrêmes et
+# quantité du 10/12 sur 27/27, avec un cours différent sur 27/27 (ATW : 670,40
+# servi par BMCE, 674,90 de clôture). La comparaison qui incluait le cours ne
+# les voyait pas. Le cas couvert ici est celui que la garde horaire laisse
+# passer : relevé de 15h45 ou 18h00, CDG restée sur la veille, page BMCE
+# restée sur la veille avec des heures antérieures au relevé.
+
+BOUGIE_ATW_10 = {"d": HIER, "o": 670.0, "h": 676.0, "l": 668.0, "c": 674.9, "v": 41210}
+
+
+def _bmce_atw_veille(asof):
+    return {"price": 670.4, "open": 670.0, "high": 676.0, "low": 668.0,
+            "vol": 41210, "asof": asof}
+
+
+def test_bmce_ecartee_quand_seul_le_dernier_echange_differe_de_la_cloture(ud):
+    lp = {"ATW": _idb(674.9, HIER)}
+    r = ud.fusionner_cotations(lp, HIER, cdg={"IAM": _ext(102.75, HIER)},
+                               bmce={"ATW": _bmce_atw_veille(JOUR)}, lignes_cdg=[],
+                               derniere_bougie=lambda s: BOUGIE_ATW_10)
+    assert lp["ATW"]["src"] == "idbourse" and lp["ATW"]["asof"] == HIER
+    assert r == HIER, "la page de la veille ne fait pas avancer la séance"
+
+
+def test_une_vraie_seance_avec_le_meme_dernier_cours_passe(ud):
+    """Contre-épreuve : la quantité diffère, c'est une autre séance."""
+    lp = {"ATW": _idb(674.9, HIER)}
+    vraie = {**_bmce_atw_veille(JOUR), "vol": 38004}
+    r = ud.fusionner_cotations(lp, HIER, cdg={"IAM": _ext(102.75, HIER)},
+                               bmce={"ATW": vraie}, lignes_cdg=[],
+                               derniere_bougie=lambda s: BOUGIE_ATW_10)
+    assert lp["ATW"]["src"] == "bmce" and lp["ATW"]["asof"] == JOUR
+    assert r == JOUR

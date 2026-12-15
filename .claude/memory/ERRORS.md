@@ -1514,3 +1514,13 @@ est postérieure au relevé (`tests/test_bmce_avant_ouverture.py`, avec sa
 contre-épreuve). Les 27 bougies ont été retirées le 11/12 après 16h00 — séries
 remises octet pour octet dans leur état d'avant 09h10 — pour que la vraie
 bougie CDG de la clôture soit écrite comme une séance nouvelle.
+
+**Seconde parade (15/12/2026), après relecture.** La garde horaire ne couvre
+pas un relevé de 15h45 ou de 18h00 sur une page restée à la veille : toutes
+les heures d'hier y sont antérieures au relevé. Le détecteur de copie compare
+désormais ouverture, extrêmes et quantité, **sans le cours** — le dernier
+échange BMCE n'est pas notre clôture. Mesuré : 27/27 des fausses bougies du
+11/12 reproduisaient ces quatre valeurs avec un cours différent ; sur 15 359
+paires de séances échangées depuis le 01/01/2026, aucune vraie séance ne le
+fait (`tests/test_fusion_sources.py`, avec sa contre-épreuve). **Leçon : un
+contrôle « copie exacte » ne compare que des grandeurs de même nature.**
