@@ -1301,6 +1301,22 @@ période, recalcul possible) et sur leur pouvoir de distinguer des situations,
 jamais sur une promesse de prévision. Inscrit en tête de la Vision Produit du
 CLAUDE.md.
 
+**Parade (16/12/2026), à la demande d'Abd Moutalib : la règle devient un test.**
+`tests/test_famille_27_frequences.py` vérifie sur la mesure publiée que chaque
+tranche porte son effectif, ses dates, sa fourchette et son drapeau
+`effectif_suffisant`, que la période est dite, que les effectifs se recomptent,
+et qu'aucun texte publié ne parle de prévision sauf pour la nier. En l'écrivant,
+un vrai trou est apparu : `pipeline/mesure_courante.py` déclarait « distincte »
+toute tranche sous 5 %, **même à effectif insuffisant** — une tranche fictive de
+9 cas à 80 % était publiée « se distingue à 5 % ». Corrigé : une telle tranche
+n'est jamais dite distincte et la conclusion la nomme (« Effectif insuffisant
+pour conclure sur : … »). Mesure publiée inchangée au bit près (toutes les
+tranches actuelles sont suffisantes). Témoin : une tranche suffisante et
+significative reste distincte.
+
+**Signal.** Une conclusion qui cite une p-valeur sans regarder l'effectif ; une
+réponse qui juge le score sur une corrélation à l'alpha.
+
 ## Famille 28 — Un test de données qui apparie au premier venu (09/11/2026)
 
 **Symptôme.** Passages du soir du 09/11 (18h55, 23h51) refusés : la suite
@@ -1418,7 +1434,8 @@ pièce publie ses composantes.
 
 **Parade.** `tests/test_etats_financiers_schema.py::test_non_isole_exige_la_note_des_dettes_citee`
 refuse la mention sans note citée. CMT, CSR et TGCC la portent encore (xfail strict,
-à relire). Écrire la réserve exercice par exercice : note lue (montant retiré, cité en
+à relire ; vérifié le 16/12/2026 : le test passe sur tous les autres relevés, les trois
+xfail tiennent). Écrire la réserve exercice par exercice : note lue (montant retiré, cité en
 composante), note absente du dépôt (dit tel quel), ou exercice antérieur à la norme.
 
 
