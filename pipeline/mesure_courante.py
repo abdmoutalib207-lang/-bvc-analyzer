@@ -57,13 +57,19 @@ def construire(chemin: Path, racine: Path = RACINE) -> dict:
     fs = art["entrees"]["fins_de_semaine"]
     tr = []
     distinctes = []
+    insuffisantes = []
     for nom, t in r["tranches"].items():
         tr.append({"plage": _plage(nom), "n": t["n"], "dates": t["dates"],
                    "part_battu_masi_pct": round(t["frequence_surperformance"] * 100, 1),
                    "ic95_blocs_pct": [round(x * 100, 1) for x in t["frequence_ic95_blocs"]],
                    "p_newey_west": t["p_newey_west"], "p_bootstrap_blocs": t["p_bootstrap_blocs"],
                    "effectif_suffisant": bool(t["effectif_suffisant"])})
-        if t["p_newey_west"] < SEUIL and t["p_bootstrap_blocs"] < SEUIL:
+        # Famille 27 d'ERRORS.md : « un 80 % sur 9 cas n'est pas un bon
+        # résultat ». Une tranche à effectif insuffisant n'est jamais dite
+        # distincte, quelle que soit sa p-valeur ; elle est nommée comme telle.
+        if not t["effectif_suffisant"]:
+            insuffisantes.append(_plage(nom))
+        elif t["p_newey_west"] < SEUIL and t["p_bootstrap_blocs"] < SEUIL:
             distinctes.append(_plage(nom))
     if distinctes:
         concl = ("Au moins une tranche se distingue à 5 % selon les deux méthodes : "
@@ -72,6 +78,8 @@ def construire(chemin: Path, racine: Path = RACINE) -> dict:
         concl = ("Aucune tranche ne se distingue de façon robuste du taux moyen "
                  "(aucune sous 5 % selon les deux méthodes) : le Score BVC décrit "
                  "la situation, il ne distingue pas les gagnants.")
+    if insuffisantes:
+        concl += (" Effectif insuffisant pour conclure sur : " + ", ".join(insuffisantes) + ".")
     ut = r["utilite"]["correlation_rang_score_ecart"]
     try:
         rel = chemin.resolve().relative_to(Path(racine).resolve()).as_posix()
