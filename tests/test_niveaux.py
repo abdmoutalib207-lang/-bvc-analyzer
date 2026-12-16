@@ -296,12 +296,45 @@ def test_les_pieces_conservees_ont_leur_empreinte():
             assert hashlib.sha256((d / p["fichier"]).read_bytes()).hexdigest() == p["sha256"], p["fichier"]
 
 
-def test_le_releve_des_groupes_a_moins_de_six_mois():
+RELEVE_GROUPES_MAX_JOURS = 183
+
+
+def _avertir_si_releve_ancien(releve: str, aujourd_hui) -> int:
     """« Révisée au moins une fois par semestre » (Règlement général, art.
     4.3.49). Passé six mois, le registre peut donner une borne fausse sans le
-    dire : il faut relever les 81 fiches de nouveau (même méthode, ISIN)."""
+    dire : il faut relever les 81 fiches de nouveau (même méthode, ISIN).
+
+    ⚠️ AVERTISSEMENT, PAS ÉCHEC — décision d'Abd Moutalib, 16/12/2026. Ce
+    test tourne à l'étape bloquante du moteur : en échec, il arrêtait toute
+    publication à partir du 17/05/2027 pour une pièce à relire à la main. Un
+    relevé ancien reste signalé (UserWarning, R5), il n'arrête plus le
+    bulletin."""
+    import warnings
+    from datetime import date
+    age = (aujourd_hui - date.fromisoformat(releve)).days
+    assert age >= 0, f"relevé des groupes daté dans le futur : {releve}"
+    if age > RELEVE_GROUPES_MAX_JOURS:
+        warnings.warn(f"relevé des groupes de cotation vieux de {age} jours (> "
+                      f"{RELEVE_GROUPES_MAX_JOURS}) : à refaire sur les fiches "
+                      "instrument de la Bourse", UserWarning, stacklevel=2)
+    return age
+
+
+def test_le_releve_des_groupes_a_moins_de_six_mois():
     from datetime import date
     import bvc_config as C
-    age = (date.today() - date.fromisoformat(C.GROUPES_COTATION_RELEVE)).days
-    assert age <= 183, (f"relevé des groupes de cotation vieux de {age} jours : à refaire "
-                        "sur les fiches instrument de la Bourse")
+    _avertir_si_releve_ancien(C.GROUPES_COTATION_RELEVE, date.today())
+
+
+def test_un_releve_trop_ancien_avertit_sans_bloquer():
+    from datetime import date
+    with pytest.warns(UserWarning, match="vieux de 184 jours"):
+        assert _avertir_si_releve_ancien("2026-11-12", date(2027, 5, 15)) == 184
+
+
+def test_un_releve_recent_ne_dit_rien():
+    import warnings
+    from datetime import date
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        assert _avertir_si_releve_ancien("2026-11-12", date(2027, 5, 14)) == 183
