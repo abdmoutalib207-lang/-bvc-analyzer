@@ -1844,6 +1844,61 @@ def _ligne_indice_cdg(code: str):
     return ligne
 
 
+def _dater_synthese_par_son_contenu(ligne, asof, seances=None, aujourd_hui=None):
+    """La date d'une ligne `INDICE-SYNTHESE`, vérifiée sur son CONTENU. Pure
+    si `seances` et `aujourd_hui` sont fournis.
+
+    ⚠️ 16/12/2026 — UNE LIGNE DU JOUR DATÉE DE LA VEILLE. En pleine séance du
+    16/12, CDG servait `DateCotation` « 15/12/2026 08:03:01 » avec les
+    chiffres du 16 : `CoursVeille` valait 16 224,9939, la clôture du 15/12 que
+    nous avions gravée, au dix-millième. L'état du marché s'enregistrait donc
+    sous le 15/12 — refusé, à raison, puisque la séance échue ne se réécrit
+    pas — et le 16/12 n'existait pas : `_etat_marche()` publiait le volume du
+    15 (246,3 M DH) à côté d'un indice du 16, et la garde de publication a
+    refusé quatre passages (09h55 → 12h55), le briefing totalisant 32,7 M DH.
+
+    La preuve est arithmétique, pas une préférence : si la veille annoncée
+    par la ligne EST la clôture enregistrée du jour qu'elle porte, la ligne
+    décrit une séance postérieure. On la date alors du jour du relevé, s'il
+    est postérieur et que la ligne compte des transactions ; sinon on ne sait
+    pas, et on rend None plutôt qu'une date fausse.
+    """
+    try:
+        veille = float(ligne.get("CoursVeille") or 0)
+    except (TypeError, ValueError):
+        return asof
+    if not asof or not veille:
+        return asof
+    if seances is None:
+        try:
+            from pipeline.masi_history import _charger as _seances_masi
+            seances = _seances_masi()
+        except Exception:
+            return asof
+    cloture = seances.get(str(asof)[:10])
+    if cloture is None or abs(float(cloture) - veille) > 1e-4:
+        return asof
+    jour = aujourd_hui or datetime.now(_tz_maroc()).strftime("%Y-%m-%d")
+    try:
+        transactions = int(float(ligne.get("NbrTransaction") or 0))
+    except (TypeError, ValueError):
+        transactions = 0
+    # Seule la PREMIÈRE séance possible après `asof` peut être celle de la
+    # ligne : un passage de nuit (le 17 à 04h, ligne toujours datée du 15)
+    # ne doit pas la dater du 17. Un férié mobile entre les deux laisse la
+    # date inconnue, ce qui est le côté sûr.
+    suivante = datetime.strptime(str(asof)[:10], "%Y-%m-%d").date() + timedelta(days=1)
+    while suivante.weekday() >= 5 or est_ferie_fixe(suivante.isoformat()):
+        suivante += timedelta(days=1)
+    if jour == suivante.isoformat() and transactions > 0:
+        logger.warning(f"indice CDG : DateCotation au {asof}, mais son cours de veille "
+                       f"({veille}) est la clôture du {asof} — ligne datée du {jour}")
+        return jour
+    logger.warning(f"indice CDG : DateCotation au {asof} contredite par son cours de "
+                   f"veille ({veille}) — date inconnue, ligne non datée")
+    return None
+
+
 def fetch_masi_cdg():
     """Indice MASI depuis CDG Capital Bourse. Renvoie None si indisponible.
 
@@ -1871,6 +1926,7 @@ def fetch_masi_cdg():
         if re.match(r"\d{2}/\d{2}/\d{4}", brut):
             j, mo, a = brut[:10].split("/")
             asof = f"{a}-{mo}-{j}"
+        asof = _dater_synthese_par_son_contenu(ligne, asof)
         # ⚠️ TRENTE CHAMPS SERVIS, TROIS LUS — corrigé le 24/09/2026.
         #
         # Le CLAUDE.md le signalait depuis le 28/08 : « l'endpoint livre en

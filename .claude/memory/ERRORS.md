@@ -1532,3 +1532,23 @@ désormais ouverture, extrêmes et quantité, **sans le cours** — le dernier
 paires de séances échangées depuis le 01/01/2026, aucune vraie séance ne le
 fait (`tests/test_fusion_sources.py`, avec sa contre-épreuve). **Leçon : un
 contrôle « copie exacte » ne compare que des grandeurs de même nature.**
+
+## Famille 36 — Une synthèse d'indice datée de la veille, en pleine séance (16/12/2026)
+
+**Ce qui s'est passé.** Quatre passages refusés (09h55 → 12h55) : « le briefing
+totalise 32,7 M DH quand l'indice en publie 246,3 M ». CDG servait
+`INDICE-SYNTHESE` avec `DateCotation` au 15/12 et les chiffres du 16. L'état du
+marché s'enregistrait sous le 15 — refusé, la séance échue ne se réécrit pas —
+et `_etat_marche()`, qui rend la DERNIÈRE séance enregistrée sans vérifier sa
+date (sa docstring promettait l'inverse), publiait le volume du 15 à côté d'un
+indice du 16 (servi par IDBourse). Le test de cohérence a eu raison.
+
+**Signal.** `CoursVeille` égal, au dix-millième, à la clôture enregistrée du
+jour que la ligne prétend décrire.
+
+**Parade.** `_dater_synthese_par_son_contenu()` : la ligne est datée de la
+première séance possible après sa `DateCotation` quand son contenu le prouve,
+sinon laissée sans date (passage de nuit, férié mobile). Tests :
+`tests/test_synthese_cdg_datee.py`. **Leçon : une date de source se vérifie
+contre ce qu'on a déjà gravé, pas seulement contre l'heure.**
+
