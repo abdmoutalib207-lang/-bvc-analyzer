@@ -1,7 +1,12 @@
 {
-  "timestamp": "2026-12-17T19:09:27Z",
+  "timestamp": "2026-12-17T19:18:20Z",
   "version": "v9.0_unified",
   "sources_used": {
+    "ADI": {
+      "price": "IDBourse",
+      "rsi": "data.json publié (update_data.py), séance 2026-12-17",
+      "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
+    },
     "ADH": {
       "price": "IDBourse",
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
@@ -12,7 +17,7 @@
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
     },
-    "ADI": {
+    "CASH": {
       "price": "IDBourse",
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
@@ -27,12 +32,7 @@
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
     },
-    "CASH": {
-      "price": "IDBourse",
-      "rsi": "data.json publié (update_data.py), séance 2026-12-17",
-      "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
-    },
-    "MNG": {
+    "CSR": {
       "price": "IDBourse",
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
@@ -42,7 +42,7 @@
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
     },
-    "CSR": {
+    "MNG": {
       "price": "IDBourse",
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
@@ -52,12 +52,12 @@
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
     },
-    "RIS": {
+    "RDS": {
       "price": "IDBourse",
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
     },
-    "RDS": {
+    "RIS": {
       "price": "IDBourse",
       "rsi": "data.json publié (update_data.py), séance 2026-12-17",
       "fundamentals": "data.json publié (update_data.py), séance 2026-12-17"
@@ -99,6 +99,39 @@
     }
   },
   "data": {
+    "ADI": {
+      "market": {
+        "price": 325.0,
+        "open": 320.0,
+        "high": 325.0,
+        "low": 316.5,
+        "volume": 3581.0,
+        "variation_pct": 1.7214,
+        "market_cap_mdh": 7175.5411
+      },
+      "technical": {
+        "rsi_14": 37.4,
+        "ma20": 333.62,
+        "ma50": 348.23,
+        "high_90d": 410.0,
+        "low_90d": 316.0
+      },
+      "fundamentals": {
+        "pe_ratio_ttm": 16.8,
+        "pe_ratio_2026e": null,
+        "pb_ratio": 1.74,
+        "eps_ttm": 19.34,
+        "dividend_per_share": 4.0,
+        "dividend_yield": 1.23,
+        "market_cap_mdh": 7176
+      },
+      "financials_performance": {},
+      "flags": {
+        "stale": true,
+        "partial_data": false,
+        "ipo_recent": false
+      }
+    },
     "ADH": {
       "market": {
         "price": 37.0,
@@ -165,37 +198,37 @@
         "ipo_recent": false
       }
     },
-    "ADI": {
+    "CASH": {
       "market": {
-        "price": 325.0,
-        "open": 320.0,
-        "high": 325.0,
-        "low": 316.5,
-        "volume": 3581.0,
-        "variation_pct": 1.7214,
-        "market_cap_mdh": 7175.5411
+        "price": 205.0,
+        "open": 204.55,
+        "high": 209.0,
+        "low": 204.35,
+        "volume": 480.0,
+        "variation_pct": 0.0,
+        "market_cap_mdh": 5033.38345
       },
       "technical": {
-        "rsi_14": 37.4,
-        "ma20": 333.62,
-        "ma50": 348.23,
-        "high_90d": 410.0,
-        "low_90d": 316.0
+        "rsi_14": 39.3,
+        "ma20": 208.46,
+        "ma50": 211.41,
+        "high_90d": 240.0,
+        "low_90d": 203.5
       },
       "fundamentals": {
-        "pe_ratio_ttm": 16.8,
+        "pe_ratio_ttm": 18.9,
         "pe_ratio_2026e": null,
-        "pb_ratio": 1.74,
-        "eps_ttm": 19.34,
-        "dividend_per_share": 4.0,
-        "dividend_yield": 1.23,
-        "market_cap_mdh": 7176
+        "pb_ratio": 6.37,
+        "eps_ttm": 10.83,
+        "dividend_per_share": 9.73,
+        "dividend_yield": 4.75,
+        "market_cap_mdh": 5033
       },
       "financials_performance": {},
       "flags": {
         "stale": true,
-        "partial_data": false,
-        "ipo_recent": false
+        "partial_data": true,
+        "ipo_recent": true
       }
     },
     "CMGP": {
@@ -264,64 +297,31 @@
         "ipo_recent": false
       }
     },
-    "CASH": {
+    "CSR": {
       "market": {
-        "price": 205.0,
-        "open": 204.55,
-        "high": 209.0,
-        "low": 204.35,
-        "volume": 480.0,
-        "variation_pct": 0.0,
-        "market_cap_mdh": 5033.38345
+        "price": 168.6,
+        "open": 169.0,
+        "high": 170.0,
+        "low": 167.1,
+        "volume": 16957.0,
+        "variation_pct": 0.3571,
+        "market_cap_mdh": 15930.532309799999
       },
       "technical": {
-        "rsi_14": 39.3,
-        "ma20": 208.46,
-        "ma50": 211.41,
-        "high_90d": 240.0,
-        "low_90d": 203.5
+        "rsi_14": 40.9,
+        "ma20": 174.28,
+        "ma50": 175.14,
+        "high_90d": 188.85,
+        "low_90d": 166.0
       },
       "fundamentals": {
-        "pe_ratio_ttm": 18.9,
+        "pe_ratio_ttm": 24.5,
         "pe_ratio_2026e": null,
-        "pb_ratio": 6.37,
-        "eps_ttm": 10.83,
-        "dividend_per_share": 9.73,
-        "dividend_yield": 4.75,
-        "market_cap_mdh": 5033
-      },
-      "financials_performance": {},
-      "flags": {
-        "stale": true,
-        "partial_data": true,
-        "ipo_recent": true
-      }
-    },
-    "MNG": {
-      "market": {
-        "price": 1150.0,
-        "open": 1162.0,
-        "high": 1200.0,
-        "low": 1150.0,
-        "volume": 7139.0,
-        "variation_pct": 0.0,
-        "market_cap_mdh": 136443.774
-      },
-      "technical": {
-        "rsi_14": 33.4,
-        "ma20": 1201.45,
-        "ma50": 1362.66,
-        "high_90d": 1716.0,
-        "low_90d": 1130.0
-      },
-      "fundamentals": {
-        "pe_ratio_ttm": 21.3,
-        "pe_ratio_2026e": null,
-        "pb_ratio": 8.84,
-        "eps_ttm": 53.94,
-        "dividend_per_share": 5.5,
-        "dividend_yield": 0.48,
-        "market_cap_mdh": 136444
+        "pb_ratio": 2.83,
+        "eps_ttm": 6.88,
+        "dividend_per_share": 10.0,
+        "dividend_yield": 5.93,
+        "market_cap_mdh": 15931
       },
       "financials_performance": {},
       "flags": {
@@ -363,31 +363,31 @@
         "ipo_recent": false
       }
     },
-    "CSR": {
+    "MNG": {
       "market": {
-        "price": 168.6,
-        "open": 169.0,
-        "high": 170.0,
-        "low": 167.1,
-        "volume": 16957.0,
-        "variation_pct": 0.3571,
-        "market_cap_mdh": 15930.532309799999
+        "price": 1150.0,
+        "open": 1162.0,
+        "high": 1200.0,
+        "low": 1150.0,
+        "volume": 7139.0,
+        "variation_pct": 0.0,
+        "market_cap_mdh": 136443.774
       },
       "technical": {
-        "rsi_14": 40.9,
-        "ma20": 174.28,
-        "ma50": 175.14,
-        "high_90d": 188.85,
-        "low_90d": 166.0
+        "rsi_14": 33.4,
+        "ma20": 1201.45,
+        "ma50": 1362.66,
+        "high_90d": 1716.0,
+        "low_90d": 1130.0
       },
       "fundamentals": {
-        "pe_ratio_ttm": 24.5,
+        "pe_ratio_ttm": 21.3,
         "pe_ratio_2026e": null,
-        "pb_ratio": 2.83,
-        "eps_ttm": 6.88,
-        "dividend_per_share": 10.0,
-        "dividend_yield": 5.93,
-        "market_cap_mdh": 15931
+        "pb_ratio": 8.84,
+        "eps_ttm": 53.94,
+        "dividend_per_share": 5.5,
+        "dividend_yield": 0.48,
+        "market_cap_mdh": 136444
       },
       "financials_performance": {},
       "flags": {
@@ -429,39 +429,6 @@
         "ipo_recent": false
       }
     },
-    "RIS": {
-      "market": {
-        "price": 292.05,
-        "open": 292.0,
-        "high": 294.0,
-        "low": 292.0,
-        "volume": 657.0,
-        "variation_pct": 0.0,
-        "market_cap_mdh": 4676.343150600001
-      },
-      "technical": {
-        "rsi_14": 38.9,
-        "ma20": 299.25,
-        "ma50": 301.26,
-        "high_90d": 337.0,
-        "low_90d": 286.0
-      },
-      "fundamentals": {
-        "pe_ratio_ttm": 15.6,
-        "pe_ratio_2026e": null,
-        "pb_ratio": 2.77,
-        "eps_ttm": 18.68,
-        "dividend_per_share": 9.0,
-        "dividend_yield": 3.08,
-        "market_cap_mdh": 4676
-      },
-      "financials_performance": {},
-      "flags": {
-        "stale": true,
-        "partial_data": false,
-        "ipo_recent": false
-      }
-    },
     "RDS": {
       "market": {
         "price": 160.0,
@@ -487,6 +454,39 @@
         "dividend_per_share": 0.0,
         "dividend_yield": 0.0,
         "market_cap_mdh": 4193
+      },
+      "financials_performance": {},
+      "flags": {
+        "stale": true,
+        "partial_data": false,
+        "ipo_recent": false
+      }
+    },
+    "RIS": {
+      "market": {
+        "price": 292.05,
+        "open": 292.0,
+        "high": 294.0,
+        "low": 292.0,
+        "volume": 657.0,
+        "variation_pct": 0.0,
+        "market_cap_mdh": 4676.343150600001
+      },
+      "technical": {
+        "rsi_14": 38.9,
+        "ma20": 299.25,
+        "ma50": 301.26,
+        "high_90d": 337.0,
+        "low_90d": 286.0
+      },
+      "fundamentals": {
+        "pe_ratio_ttm": 15.6,
+        "pe_ratio_2026e": null,
+        "pb_ratio": 2.77,
+        "eps_ttm": 18.68,
+        "dividend_per_share": 9.0,
+        "dividend_yield": 3.08,
+        "market_cap_mdh": 4676
       },
       "financials_performance": {},
       "flags": {
