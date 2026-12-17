@@ -13,3 +13,10 @@ Règles :
 3. Ne pas toucher l'environnement d'une suite en cours.
 4. Pour une bascule par la date : rejouer un run complet hors réseau à la date de bascule, source servant puis ne servant pas. C'est ce qui a montré que le cours d'admission n'entrait dans aucun calcul de variation (R9), que le plafond ±20 % court jusqu'au lundi 21/12 et que le Score sort NON_CALCULABLE.
 5. Recalculer le jour de la semaine de toute date citée dans une PR.
+
+## 17/12/2026 — T2S ajoutée au registre INTRODUCTIONS (diff non commité)
+Ce qui a coûté : rien d'important ; `data.json` est `{"tickers": [liste de dicts à clé "symbol"]}`, pas un dict par ticker — une requête a échoué avant que je le voie.
+Règles :
+1. Pour une entrée de registre rétroactive : lister TOUS les consommateurs (grep des fonctions dérivées, pas seulement du dict), puis comparer la sortie avant/après (git stash) à des dates dans et hors fenêtre. Ici : plafond 10 → 20 % seulement du 27/07 au 03/08, inchangé après.
+2. Vérifier la branche « titre déjà au relevé » : `_actions_introduction` rend None si le ticker est dans ACTIONS_OPERATEUR, donc la capitalisation ne bouge pas.
+3. Le PDF de la pièce n'est pas dans le dépôt (seul index.json l'est) : le sha256 ne se recontrôle que contre l'index, pas contre le fichier.
