@@ -113,3 +113,9 @@ Ce qui m'a coûté :
 - Une note citant un autre document doit être vérifiée dans ce document : elle était fausse (MNG).
 
 Règles : (1) S1 + T3 = 9M contre etats_financiers ; (2) tout comparatif N-1 contre le communiqué d'origine ; (3) toute variation imprimée recalculée, même sans cellule de comparaison ; (4) règle unique endettement_net.
+
+## 17/12/2026 — contre-vérification de l'étude « 8 introductions en bourse »
+Mesuré : 8 titres, tous les champs de performance (j1…j20, j1_j20, masi_j20, haut20, acheteur20, masi_acheteur20, cours/perf/masi au 16/12) recalculés depuis candles + masi_history : 0 écart. Six notes d'opération : prix, nombres d'actions et règle de collatéral (100/100/80 % maximum) conformes, sauf Cash Plus.
+Ce qui a payé : lire le TABLEAU DES TRANCHES, pas seulement le montant d'en-tête. Cash Plus : cession 1 800 000 actions = 350 MDH (250 000 salariés à 160 DH), l'étude avait 360 (= 1,8 M × 200). SGTM : en-tête 5 040 MDH « maximal » mais tranches à 340/380/420 = 4 820,2 MDH ; les particuliers (type II) ont payé 380, pas 420.
+Règle : pour toute IPO, montant = Σ(actions × prix) PAR TYPE D'ORDRE ; noter le prix payé par chaque catégorie avant de calculer un « gain du souscripteur ». Le prix de référence de cotation se recoupe par J1 ÷ (1 + plafond).
+Phrases : relire chaque adjectif quantifié contre le tableau (« pas d'avantage net » contredit 4/7 et +5,8 pts d'écart moyen ; « 1,5 à 3 % » contre 1,56–3,19).
