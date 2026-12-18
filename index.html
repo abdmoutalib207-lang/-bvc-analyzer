@@ -21,6 +21,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="graphique_masi.js"></script>
   <style>
     :root{--bg:#080d1a;--bg2:#0d1829;--bg3:#0a1220;--bd:#1a2540;--text:#c8d3e8;--dim:#8892a4;--green:#00e5a0;--blue:#4db8ff;--yel:#ffd740;--red:#ff4f5a;--pur:#b388ff;--org:#ff8f00;--font:'IBM Plex Mono','Courier New',monospace;}
     *{margin:0;padding:0;box-sizing:border-box;}
@@ -3158,11 +3159,12 @@ const CarteIndices = ({
     }
   }, volume))), graphe && !gabarit && React.createElement("div", {
     style: {
-      ...carte,
       gridColumn: "1/-1",
-      padding: "8px 10px"
+      minWidth: 0
     }
-  }, React.createElement(GraphiqueMASI, null)));
+  }, React.createElement(GraphiqueMASI, {
+    masi: masi
+  })));
 };
 const montantEntier = dh => dh == null || !isFinite(dh) ? "—" : `${Math.round(dh).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ")} DH`;
 const montantCompact = dh => dh >= 1e9 ? `${(dh / 1e9).toFixed(2).replace(".", ",")} Md DH` : dh >= 1e6 ? `${(dh / 1e6).toFixed(1).replace(".", ",")} M DH` : dh >= 1e3 ? `${Math.round(dh / 1e3)} k DH` : `${Math.round(dh)} DH`;
@@ -3564,173 +3566,6 @@ const PleinEcran = ({
       flex: "0 0 auto"
     }
   }, "\u2715 Fermer")), children), document.body);
-};
-const GraphiqueMASI = () => {
-  const ref = useRef(null),
-    refLeg = useRef(null),
-    chart = useRef(null);
-  const [serie, setSerie] = useState(null);
-  const [fenetre, setFenetre] = useState("3M");
-  const [plein, setPlein] = useState(false);
-  const N = {
-    "1M": 22,
-    "3M": 66,
-    "6M": 130,
-    "1A": 250,
-    "3A": 750,
-    "TOUT": Infinity
-  };
-  useEffect(() => {
-    let vivant = true;
-    fetch("pipeline/masi_history.json", {
-      cache: "no-cache"
-    }).then(x => x.json()).then(j => {
-      if (vivant) setSerie(Object.entries(j.seances || {}).filter(([, v]) => v > 0).sort(([a], [b]) => a < b ? -1 : 1).map(([d, v]) => ({
-        time: d,
-        value: +v
-      })));
-    }).catch(() => {
-      if (vivant) setSerie([]);
-    });
-    return () => {
-      vivant = false;
-    };
-  }, []);
-  useEffect(() => {
-    if (chart.current) {
-      chart.current.remove();
-      chart.current = null;
-    }
-    if (!ref.current || !serie || serie.length < 2) return;
-    ref.current.innerHTML = "";
-    const LW = window.LightweightCharts;
-    const h = plein ? Math.max(360, (window.innerHeight || 800) - 170) : (window.innerWidth || 1000) < 640 ? 300 : 280;
-    const ch = LW.createChart(ref.current, {
-      ...optionsTV(LW, ref.current.offsetWidth || 600, h),
-      rightPriceScale: {
-        borderColor: "#1a2540",
-        scaleMargins: {
-          top: 0.22,
-          bottom: 0.08
-        }
-      }
-    });
-    chart.current = ch;
-    const s = ch.addAreaSeries({
-      lineColor: "#4db8ff",
-      topColor: "rgba(77,184,255,.28)",
-      bottomColor: "rgba(77,184,255,.02)",
-      lineWidth: 2,
-      priceLineVisible: true,
-      priceLineStyle: LW.LineStyle.Dotted,
-      lastValueVisible: true
-    });
-    s.setData(serie);
-    const n = serie.length;
-    const legende = i => {
-      if (!refLeg.current) return;
-      const k = Math.max(0, Math.min(n - 1, i));
-      const d = serie[k],
-        p = k > 0 ? serie[k - 1].value : null;
-      const dv = p != null ? d.value - p : null,
-        dp = p ? dv / p * 100 : null;
-      const c = dv == null ? "#8892a4" : dv >= 0 ? "#00e5a0" : "#ff4f5a";
-      refLeg.current.innerHTML = `<div><b style="color:#fff;font-size:13px">MASI</b> <span style="color:#8892a4">· J · ${dateFR(d.time)}</span></div>` + `<div><span style="color:#fff;font-weight:700">${fmtPrixFR(d.value)}</span>` + (dv != null ? ` <span style="color:${c}">${dv >= 0 ? "+" : ""}${fmtPrixFR(dv)} (${dp >= 0 ? "+" : ""}${dp.toLocaleString("fr-FR", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      })} %)</span>` : "") + `</div>`;
-    };
-    legende(n - 1);
-    ch.subscribeCrosshairMove(prm => legende(prm && prm.logical != null && prm.point ? Math.round(prm.logical) : n - 1));
-    vueEntiere(ch, n, n - Math.min(n, N[fenetre]));
-    const retour = () => vueEntiere(ch, n, n - Math.min(n, N[fenetre]));
-    const el = ref.current;
-    el.addEventListener("dblclick", retour);
-    const ro = new ResizeObserver(([e]) => {
-      const w = Math.floor(e.contentRect.width);
-      if (w > 50) ch.applyOptions({
-        width: w
-      });
-    });
-    ro.observe(el);
-    return () => {
-      ro.disconnect();
-      el.removeEventListener("dblclick", retour);
-      if (chart.current) {
-        chart.current.remove();
-        chart.current = null;
-      }
-    };
-  }, [serie, fenetre, plein]);
-  const b = on => ({
-    background: on ? "rgba(77,184,255,.15)" : "transparent",
-    border: on ? "1px solid rgba(77,184,255,.4)" : "1px solid #1a2540",
-    color: on ? "#4db8ff" : "#8892a4",
-    padding: "2px 8px",
-    borderRadius: 3,
-    fontSize: 10,
-    cursor: "pointer",
-    fontFamily: "var(--font)"
-  });
-  const n = serie ? serie.length : 0;
-  const corps = React.createElement("div", null, React.createElement("div", {
-    className: "barre-graphe",
-    style: {
-      display: "flex",
-      gap: 6,
-      alignItems: "center",
-      flexWrap: "wrap",
-      marginBottom: 6
-    }
-  }, Object.keys(N).map(k => React.createElement("button", {
-    key: k,
-    className: "btn-graphe",
-    onClick: () => setFenetre(k),
-    style: b(fenetre === k)
-  }, k)), React.createElement("button", {
-    className: "btn-graphe",
-    onClick: () => chart.current && vueEntiere(chart.current, n, n - Math.min(n, N[fenetre])),
-    title: "Revenir \xE0 la vue de d\xE9part (ou double-clic)",
-    style: b(false)
-  }, "\u27F3"), React.createElement("button", {
-    className: "btn-graphe",
-    onClick: () => setPlein(v => !v),
-    style: b(plein)
-  }, plein ? "⤡ RÉDUIRE" : "⤢ AGRANDIR")), React.createElement("div", {
-    style: {
-      position: "relative"
-    }
-  }, React.createElement("div", {
-    ref: ref
-  }), React.createElement("div", {
-    ref: refLeg,
-    style: {
-      position: "absolute",
-      top: 6,
-      left: 8,
-      zIndex: 3,
-      pointerEvents: "none",
-      fontSize: 12,
-      lineHeight: 1.45,
-      textShadow: "0 0 4px #0d1829"
-    }
-  })), serie && serie.length < 2 && React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      padding: 8
-    }
-  }, "Historique du MASI indisponible."), n > 1 && React.createElement("div", {
-    style: {
-      fontSize: 9,
-      color: "#8892a4",
-      marginTop: 4
-    }
-  }, "Cl\xF4tures quotidiennes \xB7 ", n, " s\xE9ances depuis le ", dateFR(serie[0].time), " \xB7 pincer ou molette : zoom \xB7 glisser : d\xE9placer \xB7 double-clic : vue de d\xE9part"));
-  return plein ? React.createElement(PleinEcran, {
-    titre: "MASI \u2014 cl\xF4tures quotidiennes",
-    fermer: () => setPlein(false)
-  }, corps) : corps;
 };
 let REGIME_TECH = null;
 let FREQ_PUB = null,

@@ -106,7 +106,11 @@ def test_les_boutons_du_graphique_ont_une_zone_tactile_de_44_px():
     assert ".btn-graphe{min-width:38px;}" in bloc
     assert ".btn-graphe::after{inset:-6px -3px!important;}" in bloc
     assert ".barre-graphe{row-gap:12px!important;}" in bloc
-    assert SRC.count('className="btn-graphe"') >= 5 and SRC.count('className="barre-graphe"') == 2
+    assert SRC.count('className="btn-graphe"') >= 2 and SRC.count('className="barre-graphe"') == 1
+    # 18/12/2026 : le graphique du MASI est sorti dans graphique_masi.js ; ses
+    # boutons portent les mêmes classes, donc la même zone tactile.
+    masi = (Path(__file__).resolve().parent.parent / "graphique_masi.js").read_text(encoding="utf-8")
+    assert masi.count('className: "btn-graphe"') == 2 and masi.count('className: "barre-graphe"') == 1
 
 
 def test_l_etoile_des_favoris_se_voit_et_se_touche():

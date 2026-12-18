@@ -394,12 +394,37 @@ def test_la_derniere_bougie_ne_colle_pas_a_l_echelle_des_prix():
     assert "vueEntiere(" in chart
 
 
+def _graphique_masi():
+    """18/12/2026 : le graphique du MASI est sorti du bloc JSX (seuil de Babel)."""
+    return (Path(__file__).resolve().parent.parent / "graphique_masi.js").read_text(encoding="utf-8")
+
+
 def test_le_masi_a_son_graphique():
     src = _source()
-    g = _bloc(src, "const GraphiqueMASI=()=>{")
+    g = _graphique_masi()
+    assert "function GraphiqueMASI({ masi })" in g
     assert "pipeline/masi_history.json" in g
     assert "addAreaSeries" in g, "des clôtures seules ne font pas des bougies"
-    assert "<GraphiqueMASI/>" in _bloc(src, "const CarteIndices=(")
+    assert "addCandlestickSeries" not in g
+    assert "<GraphiqueMASI masi={masi}/>" in _bloc(src, "const CarteIndices=(")
+    # chargé AVANT le bloc compilé, qui l'utilise
+    assert src.index('<script src="graphique_masi.js"></script>') < src.index('<script type="text/babel">')
+
+
+def test_la_courbe_du_masi_suit_l_en_tete():
+    """18/12/2026 : la courbe montrait 16 087,06 (passage de 15h01) quand
+    l'en-tête montrait la clôture de 16h01, 16 153,36. L'historique n'était
+    lu qu'à l'ouverture de la page."""
+    g = _graphique_masi()
+    assert "}, [cle]);" in g and "masi.asof" in g and "masi.value" in g
+    assert "alignerSurEnTete(brute, masi)" in g
+
+
+def test_changer_de_periode_ne_reconstruit_pas_le_graphique():
+    """Fluidité : la création dépend de la série et de la taille seulement."""
+    g = _graphique_masi()
+    assert "}, [serie, plein]);" in g
+    assert "vueEntiere(chart.current, n, i0)" in g
 
 
 def test_le_zoom_se_reinitialise():
@@ -409,3 +434,14 @@ def test_le_zoom_se_reinitialise():
     assert "reinitialiser" in chart, "pas de bouton de réinitialisation"
     assert "molette : zoom" in chart, (
         "rien n'indique à l'écran que le graphique se manipule")
+
+
+def test_les_onglets_apercu_et_actualites_du_masi():
+    """18/12/2026, demande d'Abd Moutalib : deux onglets sous le graphique."""
+    g = _graphique_masi()
+    assert 'ongletBtn("apercu", "Aperçu")' in g and 'ongletBtn("actus", "Actualités")' in g
+    assert "function ApercuMASI(" in g and "function ActualitesMASI(" in g
+    # la catégorie « bvc » porte aussi la bourse de Tunis : écartée
+    assert 'x.scope !== "INTL"' in g and 'x.source !== "Ilboursa"' in g
+    # des liens externes qui n'ouvrent pas de porte sur la page
+    assert 'rel: "noopener noreferrer"' in g
