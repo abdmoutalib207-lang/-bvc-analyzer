@@ -20,6 +20,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="graphique_masi.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.23.10/babel.min.js"></script>
   <style>
     :root{--bg:#080d1a;--bg2:#0d1829;--bg3:#0a1220;--bd:#1a2540;--text:#c8d3e8;--dim:#8892a4;--green:#00e5a0;--blue:#4db8ff;--yel:#ffd740;--red:#ff4f5a;--pur:#b388ff;--org:#ff8f00;--font:'IBM Plex Mono','Courier New',monospace;}
@@ -1952,7 +1953,7 @@ const CarteIndices=({masi,gabarit=false,avant=null,apres=null})=>{
             <b style={{color:"#e8eef8",fontSize:14}}>{volume}</b>
           </div>}
       </div>
-      {graphe&&!gabarit&&<div style={{...carte,gridColumn:"1/-1",padding:"8px 10px"}}><GraphiqueMASI/></div>}
+      {graphe&&!gabarit&&<div style={{...carte,gridColumn:"1/-1",padding:"8px 10px"}}><GraphiqueMASI masi={masi}/></div>}
     </div>
   );
 };
@@ -2168,73 +2169,7 @@ const PleinEcran=({titre,fermer,children})=>{
     </div>,document.body);
 };
 
-/* ── GRAPHIQUE DU MASI — 03/10/2026 ──
-   Des CLÔTURES quotidiennes seulement (`pipeline/masi_history.json`) : pas
-   d'ouverture, pas d'extrêmes, pas de volume. On trace donc une aire, comme
-   TradingView le fait pour un indice — dessiner des bougies inventerait trois
-   prix sur quatre. L'étendue réelle de la série est écrite sous le graphique. */
-const GraphiqueMASI=()=>{
-  const ref=useRef(null),refLeg=useRef(null),chart=useRef(null);
-  const [serie,setSerie]=useState(null);
-  const [fenetre,setFenetre]=useState("3M");
-  const [plein,setPlein]=useState(false);
-  const N={"1M":22,"3M":66,"6M":130,"1A":250,"3A":750,"TOUT":Infinity};
-  useEffect(()=>{
-    let vivant=true;
-    fetch("pipeline/masi_history.json",{cache:"no-cache"}).then(x=>x.json())
-      .then(j=>{if(vivant)setSerie(Object.entries(j.seances||{}).filter(([,v])=>v>0).sort(([a],[b])=>a<b?-1:1).map(([d,v])=>({time:d,value:+v})));})
-      .catch(()=>{if(vivant)setSerie([]);});
-    return()=>{vivant=false;};
-  },[]);
-  useEffect(()=>{
-    if(chart.current){chart.current.remove();chart.current=null;}
-    if(!ref.current||!serie||serie.length<2)return;
-    ref.current.innerHTML="";
-    const LW=window.LightweightCharts;
-    const h=plein?Math.max(360,(window.innerHeight||800)-170):((window.innerWidth||1000)<640?300:280);
-    const ch=LW.createChart(ref.current,{...optionsTV(LW,ref.current.offsetWidth||600,h),rightPriceScale:{borderColor:"#1a2540",scaleMargins:{top:0.22,bottom:0.08}}});
-    chart.current=ch;
-    const s=ch.addAreaSeries({lineColor:"#4db8ff",topColor:"rgba(77,184,255,.28)",bottomColor:"rgba(77,184,255,.02)",lineWidth:2,priceLineVisible:true,priceLineStyle:LW.LineStyle.Dotted,lastValueVisible:true});
-    s.setData(serie);
-    const n=serie.length;
-    const legende=i=>{
-      if(!refLeg.current)return;
-      const k=Math.max(0,Math.min(n-1,i));
-      const d=serie[k],p=k>0?serie[k-1].value:null;
-      const dv=p!=null?d.value-p:null,dp=p?dv/p*100:null;
-      const c=dv==null?"#8892a4":dv>=0?"#00e5a0":"#ff4f5a";
-      refLeg.current.innerHTML=`<div><b style="color:#fff;font-size:13px">MASI</b> <span style="color:#8892a4">· J · ${dateFR(d.time)}</span></div>`+
-        `<div><span style="color:#fff;font-weight:700">${fmtPrixFR(d.value)}</span>`+
-        (dv!=null?` <span style="color:${c}">${dv>=0?"+":""}${fmtPrixFR(dv)} (${dp>=0?"+":""}${dp.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})} %)</span>`:"")+`</div>`;
-    };
-    legende(n-1);
-    ch.subscribeCrosshairMove(prm=>legende(prm&&prm.logical!=null&&prm.point?Math.round(prm.logical):n-1));
-    vueEntiere(ch,n,n-Math.min(n,N[fenetre]));
-    const retour=()=>vueEntiere(ch,n,n-Math.min(n,N[fenetre]));
-    const el=ref.current;el.addEventListener("dblclick",retour);
-    const ro=new ResizeObserver(([e])=>{const w=Math.floor(e.contentRect.width);if(w>50)ch.applyOptions({width:w});});
-    ro.observe(el);
-    return()=>{ro.disconnect();el.removeEventListener("dblclick",retour);if(chart.current){chart.current.remove();chart.current=null;}};
-  },[serie,fenetre,plein]);
-  const b=(on)=>({background:on?"rgba(77,184,255,.15)":"transparent",border:on?"1px solid rgba(77,184,255,.4)":"1px solid #1a2540",color:on?"#4db8ff":"#8892a4",padding:"2px 8px",borderRadius:3,fontSize:10,cursor:"pointer",fontFamily:"var(--font)"});
-  const n=serie?serie.length:0;
-  const corps=(
-    <div>
-      <div className="barre-graphe" style={{display:"flex",gap:6,alignItems:"center",flexWrap:"wrap",marginBottom:6}}>
-        {Object.keys(N).map(k=><button key={k} className="btn-graphe" onClick={()=>setFenetre(k)} style={b(fenetre===k)}>{k}</button>)}
-        <button className="btn-graphe" onClick={()=>chart.current&&vueEntiere(chart.current,n,n-Math.min(n,N[fenetre]))} title="Revenir à la vue de départ (ou double-clic)" style={b(false)}>⟳</button>
-        <button className="btn-graphe" onClick={()=>setPlein(v=>!v)} style={b(plein)}>{plein?"⤡ RÉDUIRE":"⤢ AGRANDIR"}</button>
-      </div>
-      <div style={{position:"relative"}}>
-        <div ref={ref}/>
-        <div ref={refLeg} style={{position:"absolute",top:6,left:8,zIndex:3,pointerEvents:"none",fontSize:12,lineHeight:1.45,textShadow:"0 0 4px #0d1829"}}/>
-      </div>
-      {serie&&serie.length<2&&<div style={{fontSize:11,color:"#8892a4",padding:8}}>Historique du MASI indisponible.</div>}
-      {n>1&&<div style={{fontSize:9,color:"#8892a4",marginTop:4}}>Clôtures quotidiennes · {n} séances depuis le {dateFR(serie[0].time)} · pincer ou molette : zoom · glisser : déplacer · double-clic : vue de départ</div>}
-    </div>
-  );
-  return plein?<PleinEcran titre="MASI — clôtures quotidiennes" fermer={()=>setPlein(false)}>{corps}</PleinEcran>:corps;
-};
+/* GRAPHIQUE DU MASI : sorti dans graphique_masi.js le 18/12/2026 (seuil de Babel). */
 
 /* ── SIGNAUX TECHNIQUES EN ESSAI — 04/10/2026 ──────────────────────────────
    Le nouveau pilier technique tourne en MODE OMBRE : publié à côté de

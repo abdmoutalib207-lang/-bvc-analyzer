@@ -244,7 +244,8 @@ console.log(JSON.stringify(out));""")
 
 
 def test_aucune_bibliotheque_ajoutee():
-    scripts = re.findall(r'<script src="([^"]+)"', ECRAN)
+    # 18/12/2026 : graphique_masi.js est un fichier du dépôt, pas une bibliothèque.
+    scripts = re.findall(r'<script src="(https?://[^"]+)"', ECRAN)
     assert len(scripts) == 4 and not any("chart.js" in s or "d3" in s or "recharts" in s for s in scripts), scripts
 
 

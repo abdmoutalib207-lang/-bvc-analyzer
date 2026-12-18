@@ -219,4 +219,5 @@ def test_chaque_panneau_porte_sa_source():
 
 
 def test_aucune_bibliotheque_ajoutee():
-    assert len(re.findall(r"<script src=", SRC)) == 4
+    # 18/12/2026 : graphique_masi.js est un fichier du dépôt, pas une bibliothèque.
+    assert len(re.findall(r'<script src="https?://', SRC)) == 4
