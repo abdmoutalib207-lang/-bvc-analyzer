@@ -434,3 +434,14 @@ def test_le_zoom_se_reinitialise():
     assert "reinitialiser" in chart, "pas de bouton de réinitialisation"
     assert "molette : zoom" in chart, (
         "rien n'indique à l'écran que le graphique se manipule")
+
+
+def test_les_onglets_apercu_et_actualites_du_masi():
+    """18/12/2026, demande d'Abd Moutalib : deux onglets sous le graphique."""
+    g = _graphique_masi()
+    assert 'ongletBtn("apercu", "Aperçu")' in g and 'ongletBtn("actus", "Actualités")' in g
+    assert "function ApercuMASI(" in g and "function ActualitesMASI(" in g
+    # la catégorie « bvc » porte aussi la bourse de Tunis : écartée
+    assert 'x.scope !== "INTL"' in g and 'x.source !== "Ilboursa"' in g
+    # des liens externes qui n'ouvrent pas de porte sur la page
+    assert 'rel: "noopener noreferrer"' in g

@@ -56,6 +56,85 @@ const MASI_POLICE = "-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Segoe UI
 const signeMASI = v => v > 0 ? "+" : v < 0 ? "−" : "";
 const nb2MASI = v => Math.abs(v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+
+/* ── Onglets sous le graphique — 18/12/2026, demande d'Abd Moutalib ──
+   « Aperçu » : la séance telle que le moteur l'a publiée (data.json → masi)
+   et les extrêmes de CLÔTURE de la période affichée, calculés sur la série.
+   « Actualités » : les derniers articles de la catégorie « bvc » de
+   news.json, avec leur source et leur heure — des titres de presse, pas
+   une lecture du terminal. ⚠️ « bvc » porte aussi des articles de la
+   bourse de Tunis (Ilboursa, relevé le 18/12/2026) : ils sont écartés. */
+const montantMASI = dh => dh == null || !isFinite(dh) ? "—"
+  : dh >= 1e6 ? `${(dh / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} M DH` : `${Math.round(dh).toLocaleString("fr-FR")} DH`;
+const heureMASI = iso => { try { return maroc(iso).toLocaleString("fr-FR", { timeZone: "UTC", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
+
+function ApercuMASI({ masi, serie, i0 }) {
+  const h = React.createElement;
+  const ligne = (lib, val, coul, note, coulNote) => h("div", { key: lib, style: { display: "flex", justifyContent: "space-between", gap: 12,
+      padding: "10px 0", borderBottom: "1px solid #1c2230", fontSize: 14 } },
+    h("span", { style: { color: "#8892a4" } }, lib),
+    h("span", { style: { color: coul || "#e8eef8", fontWeight: 600, fontVariantNumeric: "tabular-nums", textAlign: "right" } }, val,
+      note ? h("span", { style: { color: coulNote || "#8892a4", fontWeight: coulNote ? 600 : 400, fontSize: 12 } }, ` ${note}`) : null));
+  const lignes = [];
+  const m = masi || {};
+  if (m.veille != null) lignes.push(ligne("Clôture précédente", fmtPrixFR(m.veille), null, m.veille_asof ? `(${dateFR(m.veille_asof)})` : ""));
+  const tot = (m.hausses || 0) + (m.baisses || 0) + (m.inchanges || 0);
+  const barre = tot > 0 && h("div", { key: "barre", style: { padding: "10px 0", borderBottom: "1px solid #1c2230" } },
+    h("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: 6 } },
+      h("span", { style: { color: "#8892a4" } }, "Largeur du marché"),
+      h("span", { style: { fontSize: 13 } },
+        h("span", { style: { color: MASI_HAUSSE } }, `${m.hausses} ▲`), "  ",
+        h("span", { style: { color: MASI_BAISSE } }, `${m.baisses} ▼`), "  ",
+        h("span", { style: { color: "#8892a4" } }, `${m.inchanges || 0} =`))),
+    h("div", { style: { display: "flex", height: 6, borderRadius: 3, overflow: "hidden", background: "#1c2230" } },
+      h("div", { style: { width: `${100 * m.hausses / tot}%`, background: MASI_HAUSSE } }),
+      h("div", { style: { width: `${100 * (m.inchanges || 0) / tot}%`, background: "#5a6478" } }),
+      h("div", { style: { width: `${100 * m.baisses / tot}%`, background: MASI_BAISSE } })));
+  if (barre) lignes.push(barre);
+  if (m.volume_mad != null) lignes.push(ligne("Volume (marché central)", montantMASI(m.volume_mad)));
+  if (m.transactions != null) lignes.push(ligne("Transactions", m.transactions.toLocaleString("fr-FR")));
+  const m20 = m.masi20;
+  if (m20 && m20.value != null) {
+    const c = m20.change_pct;
+    lignes.push(ligne("MASI 20", fmtPrixFR(m20.value), null,
+      `${c == null ? "" : `${signeMASI(c)}${nb2MASI(c)} %`}${m20.asof && m.asof && m20.asof !== m.asof ? ` ⚠ ${dateFR(m20.asof)}` : ""}`,
+      c == null ? null : c >= 0 ? MASI_HAUSSE : MASI_BAISSE));
+  }
+  if (serie && serie.length > 1) {
+    const vue = serie.slice(i0);
+    let hi = vue[0], lo = vue[0];
+    for (const p of vue) { if (p.value > hi.value) hi = p; if (p.value < lo.value) lo = p; }
+    lignes.push(ligne("Plus haute clôture de la période", fmtPrixFR(hi.value), null, `(${dateFR(hi.time)})`));
+    lignes.push(ligne("Plus basse clôture de la période", fmtPrixFR(lo.value), null, `(${dateFR(lo.time)})`));
+  }
+  if (m.synthese_partielle) lignes.push(h("div", { key: "partiel", style: { fontSize: 12, color: "#ffd740", paddingTop: 8 } },
+    "Synthèse de séance pas encore consolidée — volume et largeur à venir."));
+  return h("div", null, ...lignes);
+}
+
+function ActualitesMASI() {
+  const { useState, useEffect } = React, h = React.createElement;
+  const [arts, setArts] = useState(null);
+  useEffect(() => {
+    let vivant = true;
+    fetch("news.json?t=" + vpub()).then(r => r.ok ? r.json() : null)
+      .then(d => { if (!vivant) return;
+        const a = (d && d.articles || []).filter(x => x.category === "bvc" && x.scope !== "INTL" && x.source !== "Ilboursa" && x.title && x.url)
+          .sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 8);
+        setArts(a); })
+      .catch(() => { if (vivant) setArts([]); });
+    return () => { vivant = false; };
+  }, []);
+  if (arts == null) return h("div", { style: { color: "#8892a4", fontSize: 13, padding: "12px 0" } }, "Chargement…");
+  if (!arts.length) return h("div", { style: { color: "#8892a4", fontSize: 13, padding: "12px 0" } }, "Aucune actualité de la Bourse pour l'instant.");
+  return h("div", null,
+    ...arts.map(a => h("a", { key: a.id || a.url, href: a.url, target: "_blank", rel: "noopener noreferrer",
+        style: { display: "block", padding: "12px 0", borderBottom: "1px solid #1c2230", textDecoration: "none" } },
+      h("div", { style: { fontSize: 12, color: "#8892a4", marginBottom: 4 } }, `${a.source || ""} · ${heureMASI(a.date)}`),
+      h("div", { style: { fontSize: 15, color: "#e8eef8", lineHeight: 1.35, fontWeight: 500 } }, a.title))),
+    h("div", { style: { fontSize: 12, color: "#8892a4", paddingTop: 10 } }, "Titres de presse et communiqués, tels que publiés par leur source. Toutes les actualités : onglet « Actualités » du terminal."));
+}
+
 function GraphiqueMASI({ masi }) {
   const { useState, useEffect, useMemo, useRef } = React, h = React.createElement;
   const ref = useRef(null), refBulle = useRef(null), chart = useRef(null), aire = useRef(null);
@@ -64,6 +143,8 @@ function GraphiqueMASI({ masi }) {
   useEffect(() => { try { localStorage.setItem("bvc_masi_periode", fenetre); } catch {} }, [fenetre]);
   const fenetreRef = useRef(fenetre); fenetreRef.current = fenetre;
   const [plein, setPlein] = useState(false);
+  const [onglet, setOnglet] = useState(() => { try { return localStorage.getItem("bvc_masi_onglet") || "apercu"; } catch { return "apercu"; } });
+  useEffect(() => { try { localStorage.setItem("bvc_masi_onglet", onglet); } catch {} }, [onglet]);
 
   // Relue à chaque nouvelle valeur de l'en-tête, pas seulement au montage.
   const cle = masi ? `${masi.asof || ""}|${masi.value || ""}` : "";
@@ -181,6 +262,15 @@ function GraphiqueMASI({ masi }) {
       title: plein ? "Réduire" : "Plein écran", "aria-label": plein ? "Réduire" : "Plein écran",
       style: { ...pilule(false), fontSize: 17 } }, plein ? "⤡" : "⤢"));
 
+  const ongletBtn = (k, lib) => h("button", { key: k, role: "tab", "aria-selected": onglet === k, onClick: () => setOnglet(k),
+    style: { minHeight: 40, padding: "0 18px", borderRadius: 20, cursor: "pointer", fontFamily: MASI_POLICE, fontSize: 15,
+      fontWeight: onglet === k ? 700 : 500, border: "none", background: onglet === k ? "#fff" : "transparent",
+      color: onglet === k ? "#000" : "#8892a4", transition: "background .15s,color .15s" } }, lib);
+  const onglets = !plein && n > 1 && h("div", { style: { marginTop: 16 } },
+    h("div", { role: "tablist", "aria-label": "Sous le graphique", style: { display: "flex", gap: 8, marginBottom: 4 } },
+      ongletBtn("apercu", "Aperçu"), ongletBtn("actus", "Actualités")),
+    onglet === "actus" ? h(ActualitesMASI) : h(ApercuMASI, { masi, serie, i0 }));
+
   const corps = h("div", { className: "graphique-masi", style: { background: MASI_FOND, borderRadius: 12, padding: "12px 10px", fontFamily: MASI_POLICE } },
     identite, tete,
     h("div", { style: { position: "relative" } },
@@ -191,7 +281,8 @@ function GraphiqueMASI({ masi }) {
     serie && serie.length < 2 && h("div", { style: { fontSize: 11, color: "#8892a4", padding: 8 } }, "Historique du MASI indisponible."),
     boutons,
     n > 1 && h("div", { title: "Toucher ou survoler : valeur du jour · pincer ou molette : zoom · double-clic : vue de départ", style: { fontSize: 11, color: "#8892a4", marginTop: 8 } },
-      `Clôtures quotidiennes · ${n} séances depuis le ${dateFR(serie[0].time)}`));
+      `Clôtures quotidiennes · ${n} séances depuis le ${dateFR(serie[0].time)}`),
+    onglets);
 
   return plein ? h(PleinEcran, { titre: "MASI — clôtures quotidiennes", fermer: () => setPlein(false) }, corps) : corps;
 }
