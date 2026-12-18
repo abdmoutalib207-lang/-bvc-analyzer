@@ -50,7 +50,9 @@ function alignerSurEnTete(serie, masi) {
   return serie;
 }
 
-const MASI_HAUSSE = "#00e5a0", MASI_BAISSE = "#ff4f5a";
+const MASI_HAUSSE = "#00e5a0", MASI_BAISSE = "#ff4f5a", MASI_FOND = "#000";
+// Police sans empattement du système, comme les applications de cotation.
+const MASI_POLICE = "-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Segoe UI\",Roboto,system-ui,sans-serif";
 const signeMASI = v => v > 0 ? "+" : v < 0 ? "−" : "";
 const nb2MASI = v => Math.abs(v).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -93,16 +95,20 @@ function GraphiqueMASI({ masi }) {
     const LW = window.LightweightCharts;
     const haut = plein ? Math.max(360, (window.innerHeight || 800) - 230) : ((window.innerWidth || 1000) < 640 ? 260 : 300);
     const base = optionsTV(LW, ref.current.offsetWidth || 600, haut);
+    // 18/12/2026, deuxième passe : fond noir, échelle des prix à GAUCHE en
+    // gris discret, sans cadre — comme la capture TradingView d'Abd Moutalib.
     const ch = LW.createChart(ref.current, { ...base,
-      grid: { vertLines: { visible: false }, horzLines: { color: "#1a254055" } },
+      layout: { ...base.layout, background: { color: MASI_FOND }, textColor: "#6b7385", fontFamily: MASI_POLICE },
+      grid: { vertLines: { visible: false }, horzLines: { visible: false } },
       crosshair: { ...base.crosshair,
         horzLine: { ...base.crosshair.horzLine, visible: false, labelVisible: false },
         vertLine: { ...base.crosshair.vertLine, style: LW.LineStyle.Solid, color: "#8892a4aa" } },
-      rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.06 } },
+      leftPriceScale: { visible: true, borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.06 } },
+      rightPriceScale: { visible: false },
       timeScale: { ...base.timeScale, borderVisible: false } });
     chart.current = ch;
-    const s = ch.addAreaSeries({ lineWidth: 2, priceLineVisible: true, priceLineStyle: LW.LineStyle.Dotted,
-      lastValueVisible: true, crosshairMarkerRadius: 5, crosshairMarkerBorderColor: "#0d1829" });
+    const s = ch.addAreaSeries({ priceScaleId: "left", lineWidth: 2, priceLineVisible: true, priceLineStyle: LW.LineStyle.Dotted,
+      lastValueVisible: true, crosshairMarkerRadius: 5, crosshairMarkerBorderColor: MASI_FOND });
     s.setData(serie); aire.current = s;
     const nn = serie.length;
     const bulle = prm => {
@@ -133,7 +139,7 @@ function GraphiqueMASI({ masi }) {
   // Période : la vue et la couleur suivent, sans reconstruire.
   useEffect(() => {
     if (!chart.current || !aire.current || n < 2) return;
-    aire.current.applyOptions({ lineColor: sens, bottomColor: "rgba(13,24,41,0)",
+    aire.current.applyOptions({ lineColor: sens, bottomColor: "rgba(0,0,0,0)",
       topColor: sens === MASI_HAUSSE ? "rgba(0,229,160,.28)" : "rgba(255,79,90,.28)" });
     vueEntiere(chart.current, n, i0);
   }, [serie, fenetre, plein, i0, n, sens]);
@@ -141,11 +147,19 @@ function GraphiqueMASI({ masi }) {
   const depuis = !ref0 ? "" : fenetre === "YTD" ? `depuis le 1er janvier (clôture du ${dateFR(ref0.time)})`
     : fenetre === "5J" ? `sur 5 séances, depuis le ${dateFR(ref0.time)}` : `depuis le ${dateFR(ref0.time)}`;
   const pilule = on => ({ flex: "1 1 0", minWidth: 0, maxWidth: 64, minHeight: 36, padding: "0 4px", borderRadius: 18,
-    whiteSpace: "nowrap", border: "none", cursor: "pointer", fontFamily: "var(--font)", fontSize: 13,
+    whiteSpace: "nowrap", border: "none", cursor: "pointer", fontFamily: MASI_POLICE, fontSize: 14,
     fontWeight: on ? 700 : 500, background: on ? "#2a3550" : "transparent", color: on ? "#fff" : "#8892a4",
     transition: "background .15s,color .15s" });
   const chiffres = { fontVariantNumeric: "tabular-nums" };
 
+  // En-tête : pastille, nom de l'indice et sa place, puis le chiffre.
+  const identite = h("div", { style: { display: "flex", alignItems: "center", gap: 12, marginBottom: 10 } },
+    h("span", { "aria-hidden": true, style: { width: 40, height: 40, borderRadius: "50%", flex: "0 0 auto",
+      display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 13,
+      color: "#fff", background: "linear-gradient(135deg,#1e6fd9,#4db8ff)" } }, "MASI"),
+    h("div", { style: { minWidth: 0 } },
+      h("div", { style: { fontSize: 20, fontWeight: 700, color: "#fff", lineHeight: 1.2 } }, "MASI"),
+      h("div", { style: { fontSize: 12, color: "#8892a4" } }, "Indice · Bourse de Casablanca")));
   const tete = der && h("div", { style: { padding: "2px 2px 6px" } },
     h("div", { style: { display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" } },
       h("span", { style: { ...chiffres, fontSize: "clamp(26px,7vw,34px)", fontWeight: 800, color: "#fff", letterSpacing: -.5 } }, fmtPrixFR(der.value)),
@@ -167,17 +181,17 @@ function GraphiqueMASI({ masi }) {
       title: plein ? "Réduire" : "Plein écran", "aria-label": plein ? "Réduire" : "Plein écran",
       style: { ...pilule(false), fontSize: 17 } }, plein ? "⤡" : "⤢"));
 
-  const corps = h("div", { className: "graphique-masi" },
-    tete,
+  const corps = h("div", { className: "graphique-masi", style: { background: MASI_FOND, borderRadius: 12, padding: "12px 10px", fontFamily: MASI_POLICE } },
+    identite, tete,
     h("div", { style: { position: "relative" } },
       h("div", { ref }),
       h("div", { ref: refBulle, style: { ...chiffres, position: "absolute", top: 4, left: 8, zIndex: 3, pointerEvents: "none",
-        opacity: 0, transition: "opacity .12s", background: "rgba(6,11,22,.92)", border: "1px solid #2a3550",
+        opacity: 0, transition: "opacity .12s", background: "rgba(0,0,0,.92)", border: "1px solid #3a4256",
         borderRadius: 8, padding: "6px 10px", lineHeight: 1.4, whiteSpace: "nowrap" } })),
     serie && serie.length < 2 && h("div", { style: { fontSize: 11, color: "#8892a4", padding: 8 } }, "Historique du MASI indisponible."),
     boutons,
-    n > 1 && h("div", { style: { fontSize: 10, color: "#8892a4", marginTop: 6 } },
-      `Clôtures quotidiennes · ${n} séances depuis le ${dateFR(serie[0].time)} · toucher ou survoler : valeur du jour · pincer ou molette : zoom · double-clic : vue de départ`));
+    n > 1 && h("div", { title: "Toucher ou survoler : valeur du jour · pincer ou molette : zoom · double-clic : vue de départ", style: { fontSize: 11, color: "#8892a4", marginTop: 8 } },
+      `Clôtures quotidiennes · ${n} séances depuis le ${dateFR(serie[0].time)}`));
 
   return plein ? h(PleinEcran, { titre: "MASI — clôtures quotidiennes", fermer: () => setPlein(false) }, corps) : corps;
 }

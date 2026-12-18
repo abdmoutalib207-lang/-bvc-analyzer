@@ -1953,7 +1953,7 @@ const CarteIndices=({masi,gabarit=false,avant=null,apres=null})=>{
             <b style={{color:"#e8eef8",fontSize:14}}>{volume}</b>
           </div>}
       </div>
-      {graphe&&!gabarit&&<div style={{...carte,gridColumn:"1/-1",padding:"8px 10px"}}><GraphiqueMASI masi={masi}/></div>}
+      {graphe&&!gabarit&&<div style={{gridColumn:"1/-1",minWidth:0}}><GraphiqueMASI masi={masi}/></div>}
     </div>
   );
 };
