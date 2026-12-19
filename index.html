@@ -11193,7 +11193,17 @@ const variationFr = l => {
 };
 const valeurS1 = (l, x) => x == null ? "—" : l.unite === "%" ? `${nfr(x, 1)} %` : nfr(x, 1);
 const DernierSemestre = ({
-  c
+  c,
+  q = {
+    t: "Dernier semestre",
+    p: "S1 2026",
+    a: "S1 2025",
+    ka: "s1_2025",
+    kn: "s1_2026",
+    u: "millions de DH",
+    pied: "Chiffres recopiés des comptes déposés ; variations et marges calculées ici, rien n'entre dans le Score BVC.",
+    vide: "aucun relevé du premier semestre 2026 n'est inscrit pour ce titre."
+  }
 }) => {
   if (!c) return null;
   const releve = c.etat === "releve";
@@ -11223,16 +11233,16 @@ const DernierSemestre = ({
       letterSpacing: 1,
       textTransform: "uppercase"
     }
-  }, "Dernier semestre ", React.createElement("span", {
+  }, q.t, " ", React.createElement("span", {
     style: {
       color: "#4db8ff"
     }
-  }, "S1 2026")), React.createElement("div", {
+  }, q.pt || q.p)), React.createElement("div", {
     style: {
       fontSize: 10,
       color: "#8892a4"
     }
-  }, releve ? "millions de DH · contre S1 2025" : "contre S1 2025")), !releve ? React.createElement("div", {
+  }, releve ? `${q.u} · contre ${q.a}` : `contre ${q.a}`)), !releve ? React.createElement("div", {
     style: {
       fontSize: 11.5,
       color: "#c8d3e8",
@@ -11244,7 +11254,7 @@ const DernierSemestre = ({
     }
   }, "Non relev\xE9"), c.motif ? React.createElement(React.Fragment, null, " \u2014 ", React.createElement(TexteLong, {
     t: c.motif
-  })) : React.createElement(React.Fragment, null, " \u2014 aucun relev\xE9 du premier semestre 2026 n'est inscrit pour ce titre."), c.motif_source && React.createElement("div", {
+  })) : React.createElement(React.Fragment, null, " \u2014 ", q.vide), c.motif_source && React.createElement("div", {
     style: {
       fontSize: 10,
       color: "#8892a4",
@@ -11276,14 +11286,14 @@ const DernierSemestre = ({
       padding: "0 4px 5px",
       whiteSpace: "nowrap"
     }
-  }, "S1 2025"), React.createElement("th", {
+  }, q.a), React.createElement("th", {
     style: {
       textAlign: "right",
       fontWeight: 400,
       padding: "0 4px 5px",
       whiteSpace: "nowrap"
     }
-  }, "S1 2026"), React.createElement("th", {
+  }, q.p), React.createElement("th", {
     style: {
       textAlign: "right",
       fontWeight: 400,
@@ -11316,7 +11326,7 @@ const DernierSemestre = ({
         color: "#8892a4",
         whiteSpace: "nowrap"
       }
-    }, valeurS1(l, l.s1_2025)), React.createElement("td", {
+    }, valeurS1(l, l[q.ka])), React.createElement("td", {
       style: {
         padding: "6px 4px",
         textAlign: "right",
@@ -11324,7 +11334,7 @@ const DernierSemestre = ({
         fontWeight: 700,
         whiteSpace: "nowrap"
       }
-    }, valeurS1(l, l.s1_2026)), React.createElement("td", {
+    }, valeurS1(l, l[q.kn])), React.createElement("td", {
       style: {
         padding: "6px 0 6px 4px",
         textAlign: "right",
@@ -11333,7 +11343,18 @@ const DernierSemestre = ({
       },
       title: v == null ? l.variation_motif || "non calculable" : ""
     }, v == null ? "n.s." : v));
-  }))), (c.lignes || []).some(l => l.variation_pct == null && l.variation_motif && l.unite !== "%") && React.createElement("div", {
+  }))), (c.soldes || []).map(x => React.createElement("div", {
+    key: x.cle,
+    style: {
+      fontSize: 11.5,
+      color: "#c8d3e8",
+      marginTop: 6
+    }
+  }, x.libelle, " : ", React.createElement("b", {
+    style: {
+      color: "#e8eef8"
+    }
+  }, nfr(x.valeur, 1)), " ", x.unite === "MDH" ? "millions de DH" : x.unite)), (c.lignes || []).some(l => l.variation_pct == null && l.variation_motif && l.unite !== "%") && React.createElement("div", {
     style: {
       fontSize: 10,
       color: "#8892a4",
@@ -11418,12 +11439,19 @@ const DernierSemestre = ({
     doc: s.document,
     pages: s.pages,
     extra: s.formule
-  }))), React.createElement("div", {
+  }))), (c.non_publies || []).length > 0 && React.createElement("div", {
+    style: {
+      marginTop: 4
+    }
+  }, "Non publi\xE9 par la soci\xE9t\xE9 : ", c.non_publies.map((x, i) => React.createElement("span", {
+    key: i,
+    title: x.raison || ""
+  }, i ? ", " : "", x.libelle)), "."), React.createElement("div", {
     style: {
       color: "#8892a4",
       marginTop: 4
     }
-  }, "Chiffres recopi\xE9s des comptes d\xE9pos\xE9s ; variations et marges calcul\xE9es ici, rien n'entre dans le Score BVC."))));
+  }, q.pied))));
 };
 const ASavoir = ({
   items
@@ -13678,6 +13706,22 @@ const Detail = ({
     resume: resumeSemestre(r.comptes_s1)
   }, React.createElement(DernierSemestre, {
     c: r.comptes_s1
+  })), r.trimestre && React.createElement(Pli, {
+    titre: `Dernier trimestre (${r.trimestre.periode})`,
+    resume: resumeSemestre(r.trimestre)
+  }, React.createElement(DernierSemestre, {
+    c: r.trimestre,
+    q: {
+      t: "Dernier trimestre",
+      pt: r.trimestre.periode,
+      p: "2026",
+      a: "2025",
+      ka: "n1",
+      kn: "n",
+      u: "millions de DH sauf mention",
+      vide: r.trimestre.motif || "aucun indicateur relevé.",
+      pied: "Chiffres recopiés du communiqué trimestriel, non audités ; variations calculées ici, rien n'entre dans le Score BVC."
+    }
   })), efCouvert(ixEtats, sym) && React.createElement(Pli, {
     titre: "\xC9tats financiers"
   }, React.createElement(EtatsFinanciers, {
@@ -15063,6 +15107,7 @@ function App() {
             risque: t.risque,
             score_bvc: t.score_bvc,
             comptes_s1: t.comptes_s1,
+            trimestre: t.trimestre,
             a_savoir: t.a_savoir,
             obv: t.obv,
             adx: t.adx,

@@ -1,7 +1,8 @@
 # Indicateurs trimestriels publiés (lot A ouvert le 08/12/2026)
 
 Les communiqués « indicateurs du 3ᵉ trimestre » déposés à l'AMMC, relevés chiffre par chiffre. Un fichier par
-titre : `T3-2026/<TICKER>.json`. Rien n'est affiché dans le terminal et rien n'entre dans le Score BVC (R8).
+titre : `T3-2026/<TICKER>.json`. Depuis le 19/12/2026, la fiche titre en montre les indicateurs standard
+(pli « Dernier trimestre », `pipeline/fiche_trimestre.py`) ; rien n'entre dans le Score BVC (R8).
 Les chiffres sont **non audités**, tels que la société les imprime.
 
 ## Format `indicateurs_trimestriels/1`

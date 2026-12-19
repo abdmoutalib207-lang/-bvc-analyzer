@@ -5880,6 +5880,17 @@ def run(dry_run=False, push=False, token=""):
     except Exception as _e:                               # noqa: BLE001
         logger.exception(f"fiche : dernier semestre et « à savoir » non publiés ({_e})")
 
+    # Lot 2, 19/12/2026 : « Dernier trimestre » sur la fiche, depuis les
+    # communiqués T3-2026 relevés (datasets/indicateurs_trimestriels/). Rangé,
+    # jamais estimé ; hors Score BVC (R8). Non bloquant, signalé avec sa pile.
+    try:
+        from pipeline.fiche_trimestre import annexer_trimestre as _trim
+        _ct = _trim(tickers_out)
+        logger.info(f"fiche : dernier trimestre relevé pour "
+                    f"{sum(1 for v in _ct.values() if v and v['etat'] == 'releve')}/{len(_ct)} titres")
+    except Exception as _e:                               # noqa: BLE001
+        logger.exception(f"fiche : dernier trimestre non publié ({_e})")
+
     # ⚠️ QUATRE INDICATEURS CORRÉLÉS NE VALENT PAS QUATRE VOTES — 24/09/2026.
     #
     # La critique est juste en général : agréger des mesures corrélées
