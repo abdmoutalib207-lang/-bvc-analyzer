@@ -2144,6 +2144,57 @@ TICKERS_ALL = univers_au(jour_univers())
 VALEURS_RADIEES = radiees_au(jour_univers())
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Événements de cote — VUE UNIQUE, lot 1c (19/12/2026)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Un changement de code (introduction, conversion LBV → LBG, radiation,
+# suspension et reprise, split) est inscrit dans SON registre, sur pièce (R11) :
+# INTRODUCTIONS, CONVERSIONS, VALEURS_RADIEES, SUSPENSIONS, SPLITS. Ces
+# registres ne changent pas. Ce qui manquait, c'est un endroit unique qui dise
+# « que se passe-t-il à la cote, et quand » : le 15/12 (LBG) et le 16/11 (NRJ),
+# la publication s'est arrêtée 27 et 16 heures parce que le jour J n'avait été
+# répété nulle part. `evenements_cote()` est la seule lecture chronologique des
+# cinq registres ; `tools/repetition_evenement.py` la lit pour rejouer la garde
+# de publication au jour J. Procédure : docs/PROCEDURE_CHANGEMENT_DE_CODE.md.
+
+def evenements_cote(depuis: str | None = None, jusqu_au: str | None = None) -> list[dict]:
+    """Tous les événements datés des registres de cote, triés par date.
+
+    Chaque entrée : {"date", "ticker", "nature", "registre"} et, selon la
+    nature, "vers" / "depuis_ticker" (conversion), "prix" (introduction),
+    "ratio" (split). Natures : introduction, conversion_radiation,
+    conversion_admission, radiation, suspension, reprise, split.
+    """
+    ev: list[dict] = []
+    for tk, e in INTRODUCTIONS.items():
+        ev.append({"date": e["date"], "ticker": tk, "nature": "introduction",
+                   "prix": e.get("prix"), "registre": "INTRODUCTIONS"})
+    for ancien, c in CONVERSIONS.items():
+        ev.append({"date": c["date"], "ticker": ancien, "nature": "conversion_radiation",
+                   "vers": c["vers"], "registre": "CONVERSIONS"})
+        ev.append({"date": c["date"], "ticker": c["vers"], "nature": "conversion_admission",
+                   "depuis_ticker": ancien, "registre": "CONVERSIONS"})
+    for tk, e in _VALEURS_RADIEES_ECRITES.items():
+        ev.append({"date": e["date"], "ticker": tk, "nature": "radiation",
+                   "registre": "VALEURS_RADIEES"})
+    for tk, lst in SUSPENSIONS.items():
+        for e in lst:
+            if e.get("depuis"):
+                ev.append({"date": e["depuis"], "ticker": tk, "nature": "suspension",
+                           "registre": "SUSPENSIONS"})
+            if e.get("reprise"):
+                ev.append({"date": e["reprise"], "ticker": tk, "nature": "reprise",
+                           "registre": "SUSPENSIONS"})
+    for tk, lst in SPLITS.items():
+        for e in lst:
+            ev.append({"date": e["date"], "ticker": tk, "nature": "split",
+                       "ratio": e.get("ratio"), "registre": "SPLITS"})
+    ev = [e for e in ev if (depuis is None or e["date"] >= depuis)
+          and (jusqu_au is None or e["date"] <= jusqu_au)]
+    return sorted(ev, key=lambda e: (e["date"], e["ticker"], e["nature"]))
+
+
 # ⚠️ SCORE CANONIQUE — 29/09/2026 → 06/11/2026. `SCORE_VERSION` était la
 # version de la formule qui produisait la note publiée (`v53`) et son signal
 # (`sig`), émise sur chaque titre et sur chaque séance de
