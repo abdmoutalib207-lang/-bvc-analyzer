@@ -27,7 +27,9 @@ RACINE = Path(__file__).resolve().parent.parent
 
 SEUIL_BABEL = 500_000      # babel.js : format.compact = code.length > 500000
 MARGE = 495_000
-RELEVE_08_12 = 499_580     # unités UTF-16 du bloc JSX, mesurées le 08/12/2026
+RELEVE_08_12 = 495_000     # 499 580 mesurées le 08/12/2026 ; abaissé le 19/12/2026 :
+                           # bloc à 487 276 après déplacement de quatre commentaires
+                           # dans docs/NOTES_TERMINAL.md
 
 
 def _taille_bloc_jsx() -> int:
