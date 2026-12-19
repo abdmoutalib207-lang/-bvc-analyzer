@@ -161,7 +161,14 @@ def test_la_garde_repetee_est_celle_du_workflow():
     wf = yaml.safe_load((RACINE / ".github" / "workflows" / "update_bvc.yml").read_text(encoding="utf-8"))
     garde = next(e for e in wf["jobs"]["update-bvc-data"]["steps"]
                  if e["name"] == "Contrôles bloquants sur le fichier généré")
-    assert '-m "not registre_exterieur"' in garde["run"]
+    # Depuis le lot 1b-2, le workflow lance la suite par l'orchestrateur de
+    # quarantaine : c'est lui qui porte l'exclusion. La répétition rejoue son
+    # PREMIER passage — ce qui serait refusé avant toute quarantaine.
+    if "python pipeline/quarantaine_titres.py" in garde["run"]:
+        from pipeline.quarantaine_titres import GARDE
+        assert GARDE[-2:] == ["-m", "not registre_exterieur"]
+    else:
+        assert '-m "not registre_exterieur"' in garde["run"]
     src = (RACINE / "tools" / "repetition_evenement.py").read_text(encoding="utf-8")
     assert '"-m", "not registre_exterieur"' in src
 

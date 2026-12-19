@@ -162,7 +162,7 @@ def test_l_ajout_est_conditionne_a_l_existence_du_fichier():
     doit pas empêcher la publication des cours."""
     i = WORKFLOW.find("for f in briefing.json")
     assert i > 0, "les nouveaux fichiers ne sont pas ajoutés"
-    bloc = WORKFLOW[i:i + 400]
+    bloc = WORKFLOW[i:WORKFLOW.index("\n", WORKFLOW.index("; do", i)) + 80]
     assert '[ -f "$f" ]' in bloc, (
         "un fichier manquant ferait échouer le commit et donc la publication")
 

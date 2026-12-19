@@ -3430,6 +3430,21 @@ def _comptes_deposes(entree_bpa: dict | None) -> bool:
     return officielle and (entree_bpa or {}).get("bpa") is not None
 
 
+def titres_en_quarantaine(environ=None) -> dict:
+    """Titres mis en quarantaine pour ce passage, lus dans `BVC_QUARANTAINE`
+    (objet JSON {symbole: {motif, tests, seance}}) posé par
+    `pipeline/quarantaine_titres.py`. Vide hors quarantaine ; une valeur
+    illisible est refusée, jamais devinée."""
+    brut = (os.environ if environ is None else environ).get("BVC_QUARANTAINE", "").strip()
+    if not brut:
+        return {}
+    v = json.loads(brut)
+    if not isinstance(v, dict) or not all(isinstance(k, str) and isinstance(x, dict)
+                                          for k, x in v.items()):
+        raise ValueError(f"BVC_QUARANTAINE illisible : {brut[:200]}")
+    return v
+
+
 def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
                  isin_suspect=False, ratios_calcules=False,
                  chg=None, vol=None, prix_diffuse=None, cap_source=None,
@@ -4518,6 +4533,17 @@ def run(dry_run=False, push=False, token=""):
     IDB_ASOF = _cliquet_seance(live_prices, IDB_ASOF)
     # ⚠️ 09/10/2026 — même séance, instantané plus ancien : voir `_cliquet_volume`.
     _cliquet_volume(live_prices)
+    # ── Quarantaine par titre (lot 1b-2, 19/12/2026) ─────────────────────
+    # Posée par `pipeline/quarantaine_titres.py` quand la garde a refusé le
+    # passage sur un contrôle qui ne nomme que ce(s) titre(s). Leurs cotations
+    # du jour sont écartées et la chaîne de repli (R3) reprend la main : le
+    # dernier cours connu, daté, donc marqué périmé avec sa date. Rien n'est
+    # inventé ; on refuse seulement de publier ce que la garde a contesté.
+    _quarantaine = titres_en_quarantaine()
+    for _s in _quarantaine:
+        if live_prices.pop(_s, None) is not None:
+            logger.warning(f"quarantaine : {_s} — cotation du jour écartée "
+                           f"({_quarantaine[_s].get('tests')})")
 
     # Circuit breaker : ne pas écraser data.json avec des zéros si toutes les sources sont down
     idb_ok = len(live_prices) > 0
@@ -5921,6 +5947,12 @@ def run(dry_run=False, push=False, token=""):
         logger.info("[DRY RUN] Aperçu data.json :")
         print(json.dumps(output, ensure_ascii=False, indent=2)[:3000] + "\n...")
         return output
+
+    # La quarantaine se lit sur la fiche : `_meta.quarantaine` (motif, tests,
+    # séance refusée) à côté de `stale` et de la date réelle du cours.
+    for _t in tickers_out:
+        if _t.get("symbol") in _quarantaine:
+            _t.setdefault("_meta", {})["quarantaine"] = _quarantaine[_t["symbol"]]
 
     # 6. Écriture data.json
     OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")

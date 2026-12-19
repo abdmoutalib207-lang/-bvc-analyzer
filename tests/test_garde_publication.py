@@ -61,11 +61,16 @@ def test_la_garde_bloque_tout_le_reste_et_n_avertit_que_pour_l_exclu():
     debut = wf.index("- name: Contrôles bloquants sur le fichier généré")
     fin = wf.index("- name:", debut + 10)
     etape = wf[debut:fin]
-    assert 'python -m pytest --tb=short -q -m "not registre_exterieur"\n' in etape
+    # Depuis le lot 1b-2 (19/12/2026), la suite bloquante est lancée par
+    # l'orchestrateur de quarantaine, qui l'exécute avec la même exclusion.
+    assert "\n          python pipeline/quarantaine_titres.py\n" in etape
+    from pipeline.quarantaine_titres import GARDE
+    assert GARDE[-2:] == ["-m", "not registre_exterieur"]
+    assert "--tb=short" in GARDE and "pytest" in GARDE
     # la seule commande tolérante est celle des registres extérieurs
     lignes = [ln.strip() for ln in etape.splitlines() if "python -m pytest" in ln]
-    assert len(lignes) == 2
-    tolerante = next(ln for ln in lignes if "not registre_exterieur" not in ln)
+    assert len(lignes) == 1
+    tolerante = lignes[0]
     assert tolerante.startswith("python -m pytest --tb=short -q -m registre_exterieur")
     assert "|| echo" in etape.split(tolerante, 1)[1].splitlines()[1]
     assert "continue-on-error" not in etape
