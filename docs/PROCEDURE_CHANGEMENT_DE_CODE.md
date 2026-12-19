@@ -118,3 +118,8 @@ Trois réglages ont été nécessaires pour arriver à zéro faux refus, chacun
   cache (`recalculer_cache.extremes_glissants`) — un écart de quelques jours
   sur une fenêtre d'un an.
 - Les passages de séance (voir plus haut).
+- La quarantaine par titre (lot 1b-2, `pipeline/quarantaine_titres.py`) :
+  la répétition rejoue le PREMIER passage de la garde. Un refus qui ne nomme
+  qu'au plus 3 titres serait, le jour J, mis en quarantaine plutôt que
+  bloquant — mais le titre partirait au cours de la veille, avec une alerte.
+  Le but reste zéro refus à la répétition.
