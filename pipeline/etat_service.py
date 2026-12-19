@@ -423,6 +423,10 @@ def construire(data: dict, precedent: dict | None, maintenant: datetime,
         jb = jours_bl.get(v["seance"])
         if jb is not None:
             v["passages_bloques"] = len(jb["bloques"])
+    qr = quarantaines(racine, vs)
+    for v in vs:
+        if v["seance"] in qr["par_seance"]:
+            v["titres_en_quarantaine"] = qr["par_seance"][v["seance"]]
     return {
         "schema": SCHEMA,
         "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py "
@@ -456,9 +460,41 @@ def construire(data: dict, precedent: dict | None, maintenant: datetime,
             "sur_30_seances": resume_blocages(jours_bl, vs),
             "jours": jours_bl,
         },
+        "quarantaines": {
+            "definition": DEFINITION_QUARANTAINES,
+            "sur_30_seances": qr["resume"],
+        },
         "journal_depuis": depuis,
         "journal": journal,
     }
+
+
+# ── Quarantaines par titre (lot 1b-2, 19/12/2026) ──────────────────────────
+DEFINITION_QUARANTAINES = (
+    "Passages publiés alors que la garde avait refusé un ou plusieurs titres "
+    "(au plus 3) : ces titres sont revenus à leur dernier état publié, marqués "
+    "périmés. Source : pipeline/quarantaines.json (pipeline/quarantaine_titres.py).")
+
+
+def quarantaines(racine: Path, vs: list[dict]) -> dict:
+    """Les quarantaines des séances de `vs`, lues dans le journal. Un journal
+    absent ou illisible vaut « aucune » : il n'existe qu'après la première."""
+    j = _lire_json(racine / "pipeline" / "quarantaines.json") or {}
+    seances = {v["seance"] for v in vs}
+    par_seance: dict[str, list[str]] = {}
+    par_titre: dict[str, int] = {}
+    n = 0
+    for p in j.get("passages") or []:
+        if p.get("seance") not in seances:
+            continue
+        n += 1
+        titres = sorted(p.get("titres") or {})
+        par_seance[p["seance"]] = sorted(set(par_seance.get(p["seance"], [])) | set(titres))
+        for t in titres:
+            par_titre[t] = par_titre.get(t, 0) + 1
+    return {"par_seance": par_seance,
+            "resume": {"passages": n, "seances": len(par_seance),
+                       "titres": dict(sorted(par_titre.items()))}}
 
 
 # ── Blocages du moteur (lot 1, 19/12/2026) ─────────────────────────────────

@@ -362,7 +362,15 @@ jobs:
           # CHAQUE workflow qui lance la suite l'installe.
           npm install --no-save --no-package-lock @babel/standalone@7.29.9
           echo "Suite complète sur le data.json généré, AVANT publication (registres extérieurs à part)."
-          python -m pytest --tb=short -q -m "not registre_exterieur"
+          # ⚠️ LOT 1b-2, 19/12/2026 — QUARANTAINE PAR TITRE (accord de
+          # Noureddine du 19/12). La suite tourne comme avant ; si elle refuse
+          # sur des contrôles qui ne nomment qu'au plus 3 titres, ces titres
+          # reviennent à leur dernier état publié (badge « ⚠ JJ/MM »), le
+          # moteur est relancé sans leurs cotations du jour, et la suite
+          # ENTIÈRE repasse. Contrôle de marché, échec sans titre nommé, plus
+          # de 3 titres, ou second refus : on bloque, exactement comme avant.
+          # Détail et mesure du plafond : pipeline/quarantaine_titres.py.
+          python pipeline/quarantaine_titres.py
           python -m pytest --tb=short -q -m registre_exterieur \
             || echo "::warning::Registre extérieur (dépôts AMMC, actualités) : un test échoue — publication des cours maintenue, à corriger."
 
@@ -434,7 +442,8 @@ jobs:
                      briefing_mijournee.json briefing_cloture.json news.json \
                      pipeline/depots_ammc.json pipeline/seance_marche.json \
                      pipeline/marche_history.json pipeline/score_history.json \
-                     marches_mondiaux.json datasets/change_mad_tnd.json; do
+                     marches_mondiaux.json datasets/change_mad_tnd.json \
+                     pipeline/quarantaines.json; do
               [ -f "$f" ] && git add "$f"
             done
             if [ -f pipeline/historical_data.json ]; then
@@ -525,7 +534,11 @@ jobs:
       # Elle est `continue-on-error`, donc elle ne faisait « que » du bruit.
       # L'étape suivante, elle, ne l'est pas : voir son propre encadré.
       - name: Suite de tests (trace, après écriture)
-        if: always() && steps.gate.outputs.run == 'true'
+        # Sautée après une quarantaine (lot 1b-2) : la garde vient de passer la
+        # suite deux fois sur ce même fichier, et ces ~4 minutes feraient
+        # dépasser le plafond de 20 minutes du job (passage le plus long
+        # mesuré : 13 min, + ~5,5 min pour le moteur et la garde relancés).
+        if: always() && steps.gate.outputs.run == 'true' && steps.garde.outputs.quarantaine == ''
         continue-on-error: true
         run: |
           # ⚠️ LA SUITE ENTIÈRE, DONC SES DÉPENDANCES ENTIÈRES.
@@ -608,3 +621,19 @@ jobs:
           print(f"- **vol ≠ 0** : {vol_ok}/{len(tickers)}")
           PYEOF
           fi
+
+      # ── 6. ALERTE QUARANTAINE (lot 1b-2, 19/12/2026) ──────────
+      #
+      # Garde-fou « alerte » : une quarantaine ne doit jamais rester cachée.
+      # Le canal est celui du projet depuis le 25/08 — l'échec du workflow,
+      # qui envoie un courriel au propriétaire. Ce pas est le DERNIER : la
+      # publication est déjà faite quand il échoue, et les passages_moteur le
+      # comptent comme publié (pas de commit en échec).
+      - name: Alerte quarantaine
+        if: always() && steps.gate.outputs.run == 'true' && steps.garde.outputs.quarantaine != ''
+        run: |
+          echo "## ⚠️ Publication avec quarantaine" >> $GITHUB_STEP_SUMMARY
+          echo "Titres revenus à leur dernier état publié : ${{ steps.garde.outputs.quarantaine }}" >> $GITHUB_STEP_SUMMARY
+          echo "Journal : pipeline/quarantaines.json" >> $GITHUB_STEP_SUMMARY
+          echo "::error::Quarantaine posée sur ${{ steps.garde.outputs.quarantaine }} — données publiées, titre(s) à examiner"
+          exit 1
