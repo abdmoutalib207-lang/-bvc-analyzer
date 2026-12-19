@@ -339,6 +339,7 @@ jobs:
       # qu'il ne lise aucun fichier de cotation (data.json, chandelles,
       # historique, figures) — test_garde_publication.py le vérifie.
       - name: Contrôles bloquants sur le fichier généré
+        id: garde
         if: steps.gate.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         run: |
           # ⚠️ LA SUITE ENTIÈRE, DONC SES DÉPENDANCES ENTIÈRES.
@@ -364,6 +365,29 @@ jobs:
           python -m pytest --tb=short -q -m "not registre_exterieur"
           python -m pytest --tb=short -q -m registre_exterieur \
             || echo "::warning::Registre extérieur (dépôts AMMC, actualités) : un test échoue — publication des cours maintenue, à corriger."
+
+      # ── 3c. LE FICHIER REFUSÉ EST CONSERVÉ (lot 1, 19/12/2026) ──
+      #
+      # Un passage refusé ne commite rien : jusqu'ici le data.json jugé était
+      # perdu avec la machine. Les post-mortems du 19/12 n'ont pu rejouer
+      # aucun des 53 refus des 30 dernières séances sur le fichier exact.
+      # Désormais il voyage avec le résultat du passage, 30 jours, et un test
+      # de non-régression peut partir des vraies données du jour.
+      # N'écrit rien dans le dépôt, ne publie rien.
+      - name: Conserver le fichier refusé par la garde
+        if: failure() && steps.gate.outputs.run == 'true' && steps.garde.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: refus-garde-${{ github.run_number }}
+          path: |
+            data.json
+            briefing*.json
+            pipeline/seance_marche.json
+            pipeline/masi_history.json
+            pipeline/historical_data.json
+            datasets/figures_publiees.json
+          if-no-files-found: ignore
+          retention-days: 30
 
       # ── 4. Commit et push ─────────────────────────────────
       # N'est atteint que si les contrôles bloquants ci-dessus ont réussi :
@@ -458,7 +482,9 @@ jobs:
             # Sans séance, il ne part pas : il dérive de data.json (lot 3.3).
             if [ "$MESSAGE" != "data: BVC update" ]; then
               echo "Sans séance — état du service non réécrit"
-            elif python3 pipeline/etat_service.py; then
+            # --passages-api : les passages refusés lus dans l'API GitHub
+            # (lot 1, 19/12/2026). Une API muette n'empêche pas l'état.
+            elif GH_TOKEN="$GITHUB_TOKEN" python3 pipeline/etat_service.py --passages-api; then
               git add etat_service.json
             else
               echo "::warning::État du service non produit — data.json publié sans lui"

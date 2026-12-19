@@ -347,8 +347,8 @@ def test_workflow_etat_dans_le_commit_existant_jamais_seul():
     # Écrit APRÈS le constat qu'autre chose part : jamais un commit à lui seul.
     assert vide < appel < ajout < commit
     # Un échec de l'état n'empêche pas data.json.
-    assert re.search(r"if python3 pipeline/etat_service\.py; then\s+git add etat_service\.json\s+else",
-                     run)
+    assert re.search(r"if GH_TOKEN=\"\$GITHUB_TOKEN\" python3 pipeline/etat_service\.py --passages-api; "
+                     r"then\s+git add etat_service\.json\s+else", run)
 
 
 def test_module_bibliotheque_standard_seulement():
