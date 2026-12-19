@@ -30,6 +30,10 @@ from pathlib import Path
 
 import pytest
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from pipeline import quarantaine_releve as qr  # noqa: E402
+
 RACINE = Path(__file__).resolve().parent.parent
 SRC = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
 
@@ -134,8 +138,17 @@ def test_le_releve_publie_se_recoupe_reellement():
         pytest.skip("des cours portent une séance postérieure au relevé : le relevé "
                     "CDG n'a pas été rafraîchi (indisponible) — le terminal retire "
                     "alors les visuels par titre, c'est le comportement voulu")
-    r = _releve(d["tickers"], b)
-    assert r["ok"], "même relevé annoncé, mais les montants par titre ne recoupent pas le volume CDG"
+    r = _node(f"const r=titresDuReleve({json.dumps(b)},{json.dumps(d['tickers'])});"
+              "console.log(JSON.stringify({ok:r.ok,somme:r.somme??null}));")
+    if r["ok"]:
+        return
+    # ⚠️ 19/12/2026 — lot 1b-1 : un écart DÉCLARÉ par le moteur (quarantaine
+    # de la synthèse) ne bloque plus ; l'écran retire déjà les visuels par
+    # titre et le constat dit l'écart. Il doit être déclaré avec CES chiffres.
+    vol = ((b.get("veille") or {}).get("jour") or {}).get("volume_mad")
+    assert r["somme"] is not None and qr.declaration_conforme(
+        d, b, "titres_du_releve", r["somme"], vol), \
+        "même relevé annoncé, mais les montants par titre ne recoupent pas le volume CDG"
 
 
 # ── 2. Les titres échangés ─────────────────────────────────────────────────
