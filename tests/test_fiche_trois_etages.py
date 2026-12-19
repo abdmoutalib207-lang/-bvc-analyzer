@@ -106,7 +106,7 @@ def test_trois_chiffres_cles_au_plus_avec_leur_motif():
     cles = re.findall(r'\["(pe|div|cap|pb)",', corps)
     assert cles == ["pe", "div", "cap"]                     # PER, rendement, capitalisation
     # Mêmes valeurs et mêmes absences que la grille « Fondamentaux ».
-    for x in ("perTxt(r.pe,bpa)", "divFiche(r.div)", 'r.cap?fmtM(r.cap):"—"', "perNS(r.pe,bpa)"):
+    for x in ("perTxtR(r)", "divFiche(r.div)", 'r.cap?fmtM(r.cap):"—"', "perNSr(r)"):
         assert x in corps, x
     # Le motif d'un « — » ou d'un « n.s. » au toucher : l'explication des ratios.
     assert "explRatio(cle,r,price)" in corps and "aria-expanded={ex===cle}" in corps

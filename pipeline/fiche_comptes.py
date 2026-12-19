@@ -63,6 +63,8 @@ SOURCE_EBITDA = "datasets/bilan_ebitda_s1_2026.json"
 # Les champs absents d'ici (actions, capitaux propres, exercice 2025, anciennes
 # valeurs `avant_*`) ne décrivent pas la comparaison des deux semestres.
 _PRECISIONS = (
+    # En tête : un semestre publié AVANT une fusion (`_avant_fusion`, 19/12/2026).
+    ("perimetre_avant_fusion", "Périmètre des comptes"),
     ("base", "Base retenue"),
     ("ca_libelle", "Ligne de chiffre d'affaires"),
     ("note", "Note du relevé"),
@@ -70,7 +72,7 @@ _PRECISIONS = (
     ("production_lue", "Lecture de la ligne de chiffre d'affaires"),
 )
 # Toujours des réserves, quel que soit leur texte.
-_TOUJOURS_RESERVE = {"note", "perimetre_elargi", "reserve_cac", "proforma_s1_2025",
+_TOUJOURS_RESERVE = {"note", "perimetre_elargi", "perimetre_avant_fusion", "reserve_cac", "proforma_s1_2025",
                      "retraitement_exceptionnel", "rnpg_publie_s1_2026"}
 # Mots qui font d'une précision une réserve (texte du relevé, insensible à la casse).
 _MOTS_RESERVE = ("⚠", "réserve", "exceptionnel", "non récurrent", "reprise", "plus-value",
@@ -222,7 +224,7 @@ def _motif_non_releve(ticker: str, ecartes: dict, exercice: dict) -> tuple[str |
 
 def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
                ebitda: dict | None = None, exercice: dict | None = None,
-               fin_periode: str = "2026-06-30") -> dict:
+               fin_periode: str = "2026-06-30", cle_releve: str = "titres") -> dict:
     """Le bloc « Dernier semestre » d'un titre.
 
     `releve` est l'entrée de `resultats_s1_2026.json › titres › ticker` (ou None),
@@ -236,7 +238,7 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
 
     url = releve.get("url")
     src_principale = {"document": document_de(url), "url": url, "pages": releve.get("pages"),
-                      "releve": f"{SOURCE_S1} › titres › {ticker}"}
+                      "releve": f"{SOURCE_S1} › {cle_releve} › {ticker}"}
     sources = [src_principale]
     lignes = []
 
@@ -328,9 +330,15 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
         reserves.append({"champ": "pages", "libelle": "Avertissement porté par le relevé",
                          "texte": pages[pages.index("⚠"):]})
 
-    return {"etat": "releve", "periode": PERIODE, "fin_periode": fin_periode, "unite": "MDH",
+    bloc = {"etat": "releve", "periode": PERIODE, "fin_periode": fin_periode, "unite": "MDH",
             "lignes": lignes, "sources": sources, "reserves": reserves, "precisions": precisions,
             "motif": None, "motif_source": None}
+    # PER et P/B « n.s. » avec leur motif, quand le relevé le déclare (comptes
+    # d'avant une fusion : 19/12/2026). La fiche l'affiche ; aucun ratio publié
+    # n'est recalculé ni effacé ici.
+    if isinstance(releve.get("ratios_ns"), dict):
+        bloc["ratios_ns"] = {k: str(v) for k, v in releve["ratios_ns"].items() if k in ("pe", "pb") and v}
+    return bloc
 
 
 # ─────────────────────────── « À savoir » ───────────────────────────
@@ -536,13 +544,18 @@ def annexer_fiche(tickers: list, racine: Path | None = None, jour: str | None = 
     jeux = charger(racine)
     s1 = jeux["s1"]
     titres_s1 = s1.get("titres", {})
+    # ⚠️ 19/12/2026 : un semestre publié AVANT une fusion (Sanlam) se lit ici et
+    # NULLE PART ailleurs — il n'est pas dans `titres`, donc n'entre ni dans le
+    # résultat sur douze mois, ni dans le BPA, ni dans la note.
+    avant_fusion = {k: v for k, v in (s1.get("_avant_fusion") or {}).items() if not k.startswith("_")}
     calcul = {}
     for x in tickers:
         sym = x["symbol"]
         calcul[sym] = _lisible_partout({
-            "comptes_s1": comptes_s1(sym, titres_s1.get(sym), ecartes=s1.get("_ecartes", {}),
+            "comptes_s1": comptes_s1(sym, titres_s1.get(sym) or avant_fusion.get(sym), ecartes=s1.get("_ecartes", {}),
                                      ebitda=jeux["ebitda"].get(sym), exercice=jeux["exercice"],
-                                     fin_periode=s1.get("fin_periode", "2026-06-30")),
+                                     fin_periode=s1.get("fin_periode", "2026-06-30"),
+                                     cle_releve="titres" if sym in titres_s1 else "_avant_fusion"),
             "a_savoir": a_savoir(sym, x.get("_meta") or {}, jour),
         })
     for x in tickers:

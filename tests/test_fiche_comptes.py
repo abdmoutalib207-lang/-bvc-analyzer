@@ -290,12 +290,14 @@ def test_regenere_compte_les_blocs(jumeaux):
     # et Label Vie Groupe (non relevée, motif) y entre (CONVERSIONS).
     apres_lbg = "LBG" in C.TICKERS_ALL
     assert len(S1["titres"]) == 73
-    assert len(releves) == 73 - apres_lbg
+    # + Sanlam (SAF) : semestre d'AVANT la fusion du 02/07, lu depuis
+    # `_avant_fusion` pour la fiche seulement (décision du 19/12/2026).
+    assert len(releves) == 73 - apres_lbg + 1
     sans = [x for x in t if x["comptes_s1"]["etat"] == "non_releve"]
     # NRJ (Jet Energy) : introduite le 16/11/2026, aucun compte semestriel déposé
     # comme société cotée — son absence est légitime et dite (motif).
     # LPH (Laprophan) : introduite le 25/11/2026, même cas que NRJ.
-    attendus = {"SAF", "CAR", "ENK", "STK", "IBM", "DLM", "DIS", "NRJ", "LPH"} | ({"LBG"} if apres_lbg else set())
+    attendus = {"CAR", "ENK", "STK", "IBM", "DLM", "DIS", "NRJ", "LPH"} | ({"LBG"} if apres_lbg else set())
     assert {x["symbol"] for x in sans} == attendus
     assert all(x["comptes_s1"]["motif"] for x in sans)          # chacun dit pourquoi
 

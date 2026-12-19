@@ -19,7 +19,11 @@ def test_une_seule_regle_pour_tous_les_ecrans():
     assert "const PER_MAX_NS=100;" in ECRAN
     # l'onglet PER garde son littéral (extrait seul par test_classement_per) : même valeur
     assert "const SEUIL_NS=100," in ECRAN
-    assert ECRAN.count("perTxt(r.pe,r.bpa_12m??r.bpa)") >= 2      # classement + fiche
+    # 19/12/2026 : classement et fiche passent par perTxtR, qui reste perNS
+    # sauf « n.s. » déclaré par le relevé des comptes (Sanlam, avant fusion).
+    assert ECRAN.count("perTxtR(r)") >= 2                          # classement + fiche
+    assert "const perNSr=r=>r.comptes_s1?.ratios_ns?.pe||perNS(r.pe,r.bpa_12m??r.bpa);" in ECRAN
+    assert 'const perTxtR=r=>perNSr(r)?"n.s.":fmt(r.pe,1);' in ECRAN
     assert 'r.pe?.toFixed(1)||"—"' not in ECRAN                    # plus d'affichage brut
 
 
