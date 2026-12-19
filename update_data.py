@@ -2521,6 +2521,7 @@ def _est_rediffusion(chg, vol, df_candles, seance=None):
 
 FAITS_DATA: dict = {}
 _TAUX_MAD_TND: dict = {}   # règle g, 20/10/2026 — rempli au démarrage de run()
+JOURS_RATTRAPAGE_BCT = 10  # jours calendaires redemandés à la BCT (19/12/2026)
 
 
 def _completer_taux_bct(live_prices: dict) -> list:
@@ -2531,6 +2532,24 @@ def _completer_taux_bct(live_prices: dict) -> list:
     dates = sorted({str((live_prices.get(t) or {}).get("asof") or "")[:10]
                     for t, e in FAITS_DATA.items()
                     if isinstance(e, dict) and e.get("devise") == "TND"} - {""})
+    # ⚠️ 19/12/2026 — LA BCT PUBLIE EN RETARD. Relevé le 19/12 à 22h : dernière
+    # journée publiée le 16/12 (17/12 absent, 2 jours ouvrés de retard). Le
+    # passage du soir ne demandait QUE la journée du cours, pas encore publiée,
+    # et ne revenait jamais sur les jours passés : rien rangé du 18/11 au 19/12.
+    # Désormais chaque passage redemande aussi les jours ouvrés manquants des
+    # JOURS_RATTRAPAGE_BCT derniers jours. Chaque taux reste rangé sous SA
+    # journée publiée (relever() refuse toute autre date).
+    if dates:
+        from datetime import date as _date, timedelta as _td
+        try:
+            fin = _date.fromisoformat(dates[-1])
+            for k in range(1, JOURS_RATTRAPAGE_BCT + 1):
+                j = fin - _td(days=k)
+                if j.weekday() < 5:
+                    dates.append(j.isoformat())
+        except ValueError:
+            pass
+        dates = sorted(set(dates))
     manquantes = [d for d in dates if d not in _TAUX_MAD_TND]
     if not manquantes:
         return []
