@@ -5910,6 +5910,20 @@ def run(dry_run=False, push=False, token=""):
     except Exception as _e:                               # noqa: BLE001
         logger.exception(f"fiche : dernier trimestre non publié ({_e})")
 
+    # Lot 2, 19/12/2026 (Ennakl) : PER, P/B et ROE dans la monnaie des comptes
+    # (TND), au taux BCT daté (règle g, option 2). Champ `ratios_devise`, que
+    # le Score BVC ne lit pas (R8). Non bloquant, signalé avec sa pile.
+    try:
+        from pipeline.ratios_devise import ratios_en_devise as _rdev
+        _n_dev = 0
+        for _x in tickers_out:
+            if isinstance(_x.get("cap_devise_comptes"), dict):
+                _x["ratios_devise"] = _rdev(_x["symbol"], _x["cap_devise_comptes"])
+                _n_dev += bool((_x["ratios_devise"] or {}).get("ratios"))
+        logger.info(f"fiche : ratios en devise des comptes calculés pour {_n_dev} titre(s)")
+    except Exception as _e:                               # noqa: BLE001
+        logger.exception(f"fiche : ratios en devise non publiés ({_e})")
+
     # ⚠️ QUATRE INDICATEURS CORRÉLÉS NE VALENT PAS QUATRE VOTES — 24/09/2026.
     #
     # La critique est juste en général : agréger des mesures corrélées
