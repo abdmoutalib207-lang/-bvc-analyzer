@@ -195,7 +195,7 @@ def test_les_reserves_et_les_mentions_restent():
     for m in ("score descriptif, pas une prévision", "couv. ${s.couverture_pct} %", '"⚠ rupture"',
               ">~hist</span>", "OPA {px(meta(r).offre_publique.prix)} DH", "<Perime r={r}/>",
               "NON_COTE", "r.chg_alert", 'label="SUSPENDU"', 'label="REPRISE DE COTATION"',
-              "perTxt(r.pe,r.bpa_12m??r.bpa)", "divClassement(r.div)"):
+              "perTxtR(r)", "divClassement(r.div)"):
         assert m in r, m
     # Aucun mot d'action dans la vue.
     for mot in ("ACHETER", "VENDRE", "ÉVITER", "SURVEILLER", "prudence"):

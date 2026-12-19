@@ -251,7 +251,8 @@ def test_le_per_eleve_n_est_plus_orange_et_le_dividende_eleve_plus_vert():
         assert not re.search(motif, SRC), motif
     # Les valeurs restent affichées.
     # 20/11/2026 (lot 1.6) : « — » et « n.s. » rendus en termes du glossaire (lex).
-    assert "{lex(perTxt(r.pe,r.bpa_12m??r.bpa),perNS(r.pe,r.bpa_12m??r.bpa)||undefined)}</td>" in SRC
+    # 19/12/2026 : perTxtR/perNSr = perTxt/perNS + le « n.s. » déclaré par le relevé (Sanlam).
+    assert "{lex(perTxtR(r),perNSr(r)||undefined)}</td>" in SRC
     assert "{lex(divClassement(r.div))}</td>" in SRC
     assert '["Dividende",divFiche(r.div),' in SRC
     assert '["Rendement 2026e",r.fwd.dy_26e!=null?' in SRC

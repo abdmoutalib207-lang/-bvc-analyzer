@@ -1205,6 +1205,11 @@ const PER_MAX_NS=100;
 const perNS=(pe,bpa)=>pe!=null&&isFinite(pe)?(pe>PER_MAX_NS?`PER de ${Math.round(pe)}x : non significatif (au-delà de ${PER_MAX_NS}x, bénéfice quasi nul face au cours)`:pe<=0?"Résultat négatif ou nul : PER non significatif":null)
   :(bpa!=null&&isFinite(bpa)&&bpa<=0?"Perte : un résultat négatif n'a pas de PER (non significatif)":null);
 const perTxt=(pe,bpa)=>perNS(pe,bpa)?"n.s.":fmt(pe,1);
+// 19/12/2026 (Sanlam) : un PER ou un P/B « n.s. » DÉCLARÉ par le relevé des
+// comptes (`comptes_s1.ratios_ns`, comptes d'avant une fusion), avec son motif.
+const perNSr=r=>r.comptes_s1?.ratios_ns?.pe||perNS(r.pe,r.bpa_12m??r.bpa);
+const perTxtR=r=>perNSr(r)?"n.s.":fmt(r.pe,1);
+const pbNSr=r=>r.comptes_s1?.ratios_ns?.pb||null;
 // ⚠️ UNE SEULE VERSION POUR TOUTES LES FENÊTRES — 09/11/2026. data.json
 // était relu à chaque ouverture (?t=Date.now()), mais le briefing, les
 // actualités, les figures et les fréquences portaient une clé à l'HEURE : le
@@ -1503,6 +1508,7 @@ const SOURCES_FOND={faits_ammc:"faits financiers relevés page par page dans les
   calculee_actions_introduction:"cours du jour × nombre d'actions après l'introduction en bourse (note d'opération visée par l'AMMC)",
   servie:"capitalisation servie par la source de cotation (dernier recours)"};
 const explRatio=(cle,r,price)=>{const src=x=>SOURCES_FOND[x]||x||"source non précisée";const m=r._meta||{};
+  if((cle==="pe"||cle==="pb")&&r.comptes_s1?.ratios_ns?.[cle])return r.comptes_s1.ratios_ns[cle];
   if(cle==="pe"&&perNS(r.pe,r.bpa_12m??r.bpa))return `${perNS(r.pe,r.bpa_12m??r.bpa)}.${r.pe!=null?`\nCalcul : ${px(price)} DH ÷ BPA ${fmt(r.bpa_12m??r.bpa)} DH${r.pe_base?` (${r.pe_base})`:""} = ${fmt(r.pe,1)}.`:""}`;
   if(cle==="pe")return r.pe==null?"Pas de PER : pas de bénéfice par action positif tiré des comptes.":
     `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(r.bpa_12m??r.bpa)} DH${r.pe_base?` (${r.pe_base})`:""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.pe_annuel!=null?` Exercice 2025 seul : ${fmt(r.pe_annuel,1)}.`:""}${r.pe_capitalisation!=null&&r.pe_capitalisation!==r.pe?`\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation,1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).`:""}${r.bpa_reserve?`\n⚠ ${r.bpa_reserve}`:""}`;
@@ -3915,7 +3921,7 @@ const Ranking=({rows,sort,setSort,setSel,setTab,fav=[],toggleFav=()=>{},isWatchl
                     <div className="mobile-seul" style={{marginTop:2}}><Confiance r={r}/></div>
                   </td>
                   <td className="c-conf" style={{padding:"7px 8px",whiteSpace:"nowrap"}}><Confiance r={r}/></td>
-                  <td className="c-per" style={{padding:"7px 8px",fontSize:12,textAlign:"right",color:perNS(r.pe,r.bpa_12m??r.bpa)?"#8892a4":"#c8d3e8"}}>{lex(perTxt(r.pe,r.bpa_12m??r.bpa),perNS(r.pe,r.bpa_12m??r.bpa)||undefined)}</td>
+                  <td className="c-per" style={{padding:"7px 8px",fontSize:12,textAlign:"right",color:perNSr(r)?"#8892a4":"#c8d3e8"}}>{lex(perTxtR(r),perNSr(r)||undefined)}</td>
                   <td className="c-div" style={{padding:"7px 8px",fontSize:12,textAlign:"right",color:"#c8d3e8"}}>{lex(divClassement(r.div))}</td>
                   {/* RSI (« Plus de colonnes », ou dès qu'on trie ou filtre sur
                       lui). Chiffre neutre depuis le 20/11/2026 : le vert et le
@@ -5579,7 +5585,7 @@ const DatePER=({r})=>{if(r.pe==null&&!perNS(r.pe,r.bpa_12m??r.bpa))return null;c
    d'arrêté de ses comptes ; rendement et capitalisation sont au cours de la
    séance, daté juste au-dessus. */
 const TroisChiffres=({r,price})=>{const [ex,setEx]=useState(null);const bpa=r.bpa_12m??r.bpa;
-  const cases=[["pe",r.pe_base&&r.pe_base.startsWith("12")?"PER 12 mois":"PER",perTxt(r.pe,bpa),!!perNS(r.pe,bpa)],
+  const cases=[["pe",r.pe_base&&r.pe_base.startsWith("12")?"PER 12 mois":"PER",perTxtR(r),!!perNSr(r)],
     ["div","Rendement du dividende",divFiche(r.div),false],["cap","Capitalisation",r.cap?fmtM(r.cap):"—",false]];
   const texte=ex?explRatio(ex,r,price):null;
   return <div className="trois-chiffres" style={{marginTop:8}}>
@@ -5589,7 +5595,7 @@ const TroisChiffres=({r,price})=>{const [ex,setEx]=useState(null);const bpa=r.bp
           <div style={{fontSize:10,color:"#8892a4",lineHeight:1.3}}><Terme id={terme}>{lib}</Terme>{t&&<button type="button" aria-label={`Explication : ${lib}`} aria-expanded={ex===cle}
             onClick={()=>setEx(x=>x===cle?null:cle)}
             style={{marginLeft:2,border:"none",background:"none",color:ex===cle?"#4db8ff":"#8892a4",fontSize:12,padding:"0 4px",minWidth:24,minHeight:24,cursor:"pointer",verticalAlign:"middle"}}>ⓘ</button>}</div>
-          <div style={{fontSize:15,fontWeight:700,color:ns||val==="—"?"#8892a4":"#e8eef8",fontVariantNumeric:"tabular-nums",lineHeight:1.3}}>{lex(val,cle==="pe"&&ns?perNS(r.pe,bpa):undefined)}</div>
+          <div style={{fontSize:15,fontWeight:700,color:ns||val==="—"?"#8892a4":"#e8eef8",fontVariantNumeric:"tabular-nums",lineHeight:1.3}}>{lex(val,cle==="pe"&&ns?perNSr(r):undefined)}</div>
           {cle==="pe"&&<DatePER r={r}/>}
           {cle==="pe"&&r.pe_exception&&<div title={`Motif : ${r.pe_exception.motif||"—"} Réserve : ${r.pe_exception.reserve||"—"}`} style={{fontSize:10,color:"#ff8f00",lineHeight:1.3}}>exception : {r.pe_exception.base}</div>}
         </div>);})}
@@ -5877,10 +5883,10 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                 </div>
               </a>;})()}
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
-              {[[r.pe_base&&r.pe_base.startsWith("12")?"PER 12 mois":"PE Ratio",perTxt(r.pe,r.bpa_12m??r.bpa),perNS(r.pe,r.bpa_12m??r.bpa)?"#8892a4":"#c8d3e8","pe"],["P/Book",r.pb?.toFixed(2)||"—","#c8d3e8","pb"],["Dividende",divFiche(r.div),"#c8d3e8","div"],["Cap. Boursière",r.cap?fmtM(r.cap):"—","#4db8ff","cap"]].map(([k,v,c,ratio])=>(
+              {[[r.pe_base&&r.pe_base.startsWith("12")?"PER 12 mois":"PE Ratio",perTxtR(r),perNSr(r)?"#8892a4":"#c8d3e8","pe"],["P/Book",pbNSr(r)?"n.s.":(r.pb?.toFixed(2)||"—"),pbNSr(r)?"#8892a4":"#c8d3e8","pb"],["Dividende",divFiche(r.div),"#c8d3e8","div"],["Cap. Boursière",r.cap?fmtM(r.cap):"—","#4db8ff","cap"]].map(([k,v,c,ratio])=>(
                 <div key={k} style={{background:"#0a1220",borderRadius:4,padding:"6px 8px"}}>
                   <div style={{fontSize:8,color:"#8892a4",marginBottom:2,textTransform:"uppercase"}}><Terme id={{pe:"per",pb:"pb",div:"rendement",cap:"capitalisation"}[ratio]}>{k}</Terme><InfoCellule texte={explRatio(ratio,r,price)}/></div>
-                  <div style={{fontSize:13,color:c,fontWeight:700}}>{lex(v,ratio==="pe"?perNS(r.pe,r.bpa_12m??r.bpa)||undefined:undefined)}</div>
+                  <div style={{fontSize:13,color:c,fontWeight:700}}>{lex(v,ratio==="pe"?perNSr(r)||undefined:ratio==="pb"?pbNSr(r)||undefined:undefined)}</div>
                   {/* Une date par chiffre (19/11/2026, lot 1.3) : le PER porte la
                       date d'arrêté de ses comptes, le P/B celle de ses fonds propres. */}
                   {ratio==="pe"&&<DatePER r={r}/>}

@@ -1313,5 +1313,26 @@
     "NRJ": "Introduite en bourse le 16/11/2026 : ses comptes du premier semestre 2026 figurent dans le document de référence relatif à l'exercice 2025 et au premier semestre 2026, enregistré par l'AMMC le 21/10/2026 (cité p. 1 de la note d'opération VI/EM/030/2026). Ce document n'est pas encore relevé.",
     "LPH": "Introduite en bourse le 25/11/2026 : ses comptes du premier semestre 2026 figurent dans le document de référence relatif à l'exercice 2025 et au premier semestre 2026, enregistré par l'AMMC le 28/10/2026 sous la référence EN/EM/037/2026 (cité p. 1 de la note d'opération VI/EM/033/2026). Ce document n'est pas encore relevé.",
     "LBG": "Label Vie Groupe (ex-Retail Holding), admise à la cote le 15/12/2026 en échange des actions Label'Vie : ses états de synthèse semestriels au 30/06/2026, sociaux et consolidés (examen limité), sont cités par le prospectus VI/EM/035/2026, p. 10 ; ils ne sont pas encore relevés. Le premier semestre 2026 de Label'Vie (LBV) est celui d'une autre société et ne lui est pas attribué."
+  },
+  "_avant_fusion": {
+    "_note": "Comptes semestriels publiés AVANT une fusion qui a changé le nombre d'actions coté. Lus par la fiche du titre SEULEMENT (pipeline/fiche_comptes.py) : ils ne sont PAS dans `titres`, donc n'alimentent ni le résultat sur douze mois, ni le BPA, ni le PER, ni la note. Le motif d'exclusion reste dans `_ecartes`. Décision d'Abd Moutalib du 19/12/2026 (Sanlam, option A).",
+    "SAF": {
+      "url": "https://www.ammc.ma/sites/default/files/Sanlam_Maroc_RFS_S1_26.pdf",
+      "base": "résultat net part du groupe, consolidé (IFRS 17)",
+      "rnpg_s1_2026": -88.608,
+      "rnpg_s1_2025": 1177.155,
+      "ca_s1_2026": 4181.242,
+      "ca_s1_2025": 3378.468,
+      "ca_libelle": "chiffre d'affaires consolidé, total de l'information sectorielle (comptes IFRS 17) ; le produit des activités d'assurance du compte de résultat vaut 3 687,110 au S1 2026 et 3 019,420 au S1 2025",
+      "pages": "Sanlam_Maroc_RFS_S1_26.pdf p.5 (compte de résultat consolidé, colonnes 30/06/2026 et 30/06/2025 : « RÉSULTAT NET (PART DU GROUPE) -88.608 1.177.155 ») et p.12 (information sectorielle au 30.06.2026, colonne TOTAL : « Chiffre d'affaires 4.144.242 37.827 -827 4.181.242 ») ; chiffre d'affaires du S1 2025 : Sanlam_Maroc_RFS_S1_25.pdf p.11 (« Chiffre d'affaires 3.332.860 46.551 -943 3.378.468 »). Montants en KMAD dans les documents, convertis en MDH.",
+      "perimetre_avant_fusion": "Sanlam seul, avant fusion du 02/07/2026 : ces comptes ne contiennent aucun chiffre d'Allianz Maroc. Le dépôt le dit : « ceux-ci concernent uniquement l'entité Sanlam Maroc, avant la fusion actée le 2 juillet 2026 » (Sanlam_Maroc_S1_26.pdf p.1). Le cours, lui, porte sur la société fusionnée (5 341 874 actions).",
+      "note": "Deux bases, deux signes : le résultat net SOCIAL du S1 2026 est positif (172,2 MDH, Sanlam_Maroc_S1_26.pdf p.2) ; le tableau retient le consolidé, comme pour les autres titres.",
+      "ratios_ns": {
+        "pe": "PER non significatif : les seuls comptes publiés (exercice 2025 et S1 2026) portent sur Sanlam seul, avant la fusion du 02/07/2026, alors que le nombre d'actions coté est déjà celui d'après (5 341 874 contre 4 116 874). Diviser l'un par l'autre sous-estimerait le bénéfice par action de 23 %. Le PER sera calculé sur les premiers comptes fusionnés.",
+        "pb": "P/B non significatif : les derniers fonds propres publiés (5 514,3 MDH au 30/06/2026, Sanlam_Maroc_RFS_S1_26.pdf p.5) sont ceux de Sanlam seul, avant la fusion du 02/07/2026, alors que le cours porte sur la société fusionnée (5 341 874 actions). Le P/B sera calculé sur les premiers comptes fusionnés."
+      },
+      "releve_le": "2026-12-19",
+      "releve_depuis": "datasets/etats_financiers/SAF.json › periodes › H1-2025 et H1-2026"
+    }
   }
 }
