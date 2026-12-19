@@ -5303,6 +5303,9 @@ const ASavoir=({items})=>{
             <div style={{minWidth:0}}>
               <div style={{fontSize:11.5,color:"#e8eef8",fontWeight:600,marginBottom:2}}>{f.titre}</div>
               <div style={{fontSize:10.5,color:"#aab4c8",lineHeight:1.45}}><TexteLong t={f.texte} n={280}/></div>
+              {/* 19/12/2026 (LBG) : ce que le terminal garde de la valeur radiée, décrit, non rattaché. */}
+              {f.historique&&<div className="historique-predecesseur" style={{fontSize:10.5,color:"#aab4c8",lineHeight:1.45,marginTop:3}}>
+                Historique de {f.historique.nom} ({f.historique.ticker}), non rattaché à cette valeur : {f.historique.seances?`${f.historique.seances} séances du ${dateFait(f.historique.du)} au ${dateFait(f.historique.au)}, dernière clôture ${px(f.historique.derniere_cloture)} DH`:"cours non conservés"}{f.historique.etats_financiers?` ; ses comptes sont dans le pli « États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion »`:""}.</div>}
               <div style={{fontSize:9.5,color:"#6b7a99",marginTop:3,lineHeight:1.4}}>
                 Source : <SourceLigne u={f.url} doc={httpLien(f.url)?(f.source||null):f.source} pages={f.pages}/>
                 {f.piece&&<span style={{overflowWrap:"anywhere"}}> · pièce {f.piece}</span>}
@@ -6146,6 +6149,10 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               lu à la demande (datasets/etats_publies/), hors score. Le pli
               n'existe que pour un titre couvert par l'index. */}
           {efCouvert(ixEtats,sym)&&<Pli titre="États financiers"><EtatsFinanciers sym={sym}/></Pli>}
+          {/* 19/12/2026 (LBG) : les comptes de la valeur radiée qu'elle remplace,
+              sous leur propre nom — jamais attribués à la nouvelle valeur. */}
+          {Array.isArray(r.a_savoir)&&r.a_savoir.filter(f=>f.historique?.etats_financiers&&efCouvert(ixEtats,f.historique.ticker)).map(f=>
+            <Pli key={"ef-"+f.historique.ticker} titre={`États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion`}><EtatsFinanciers sym={f.historique.ticker}/></Pli>)}
           {Array.isArray(r.a_savoir)&&<Pli titre="À savoir" resume={r.a_savoir.length?`${r.a_savoir.length} fait${r.a_savoir.length>1?"s":""}`:"rien de particulier"}><ASavoir items={r.a_savoir}/></Pli>}
 
           {r.fwd&&<Pli titre="Prévisionnel IDBourse DATA+" resume={<span style={{color:"#ff8f00"}}>non vérifié</span>}>

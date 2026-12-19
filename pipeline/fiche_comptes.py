@@ -341,6 +341,46 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
     return bloc
 
 
+def historique_predecesseur(ancien: str, racine: Path | None = None) -> dict | None:
+    """Ce que le terminal garde de la valeur radiée `ancien` : sa série de cours
+    (pipeline/candles/) et, si l'index les couvre, ses états financiers
+    (datasets/etats_publies/). Décrit, jamais rattaché à la nouvelle valeur (R11).
+    Décision d'Abd Moutalib du 19/12/2026 (LBG : « un lien vers l'historique de LBV »)."""
+    r = racine or RACINE
+    out = {"ticker": ancien, "nom": C.COMPANY_NAMES.get(ancien) or ancien}
+    try:
+        serie = json.loads((r / "pipeline" / "candles" / f"{ancien}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        serie = []
+    if isinstance(serie, list) and serie:
+        out.update({"seances": len(serie), "du": serie[0].get("d"), "au": serie[-1].get("d"),
+                    "derniere_cloture": serie[-1].get("c"),
+                    "source_cours": f"pipeline/candles/{ancien}.json"})
+    try:
+        ix = json.loads((r / "datasets" / "etats_publies" / "index.json").read_text(encoding="utf-8"))
+        out["etats_financiers"] = ancien in (ix.get("titres") or [])
+    except (OSError, ValueError):
+        out["etats_financiers"] = False
+    return out if ("seances" in out or out["etats_financiers"]) else None
+
+
+def ratios_ns_conversion(ticker: str, jour: str | None = None) -> dict | None:
+    """PER et P/B « n.s. » d'une valeur ADMISE en échange d'une autre (registre
+    CONVERSIONS), tant que ses propres comptes ne sont pas relevés : le texte
+    vient du registre, rien n'est écrit à la main ici (LBG, 19/12/2026)."""
+    cv = getattr(C, "conversion", lambda _t: None)(ticker)
+    if not cv or cv.get("role") != "admise" or (jour and str(jour)[:10] < cv["date"]):
+        return None
+    pa = cv["parite"]
+    ancien, nom = cv["ancien"], C.COMPANY_NAMES.get(cv["ancien"]) or cv["ancien"]
+    nouveau = C.COMPANY_NAMES.get(ticker) or ticker
+    contexte = (f"{nouveau} ({ticker}) est cotée depuis le {_date_fr(cv['date'])} en échange des actions "
+                f"{nom} ({pa['nouvelles']} {ticker} pour {pa['anciennes']} {ancien}). Ses propres comptes ne "
+                f"sont pas encore relevés ; ceux de {nom}, autre société, ne lui sont pas attribués. "
+                f"Voir « États financiers de {nom} ({ancien}), avant la fusion ».")
+    return {"pe": f"PER non significatif : {contexte}", "pb": f"P/B non significatif : {contexte}"}
+
+
 # ─────────────────────────── « À savoir » ───────────────────────────
 
 def _fait(date, nature, titre, texte, source=None, url=None, pages=None, piece=None, sha256=None,
@@ -436,6 +476,9 @@ def a_savoir(ticker: str, meta: dict | None = None, jour: str | None = None) -> 
             pages=sorted({c["page"] for c in cv.get("citations", [])
                           if c.get("piece") == str(cv["url"]).rsplit("/", 1)[-1]}) or None,
             registre="CONVERSIONS"))
+        h = historique_predecesseur(cv["ancien"])
+        if h:
+            faits[-1]["historique"] = h
 
     o = meta.get("offre_publique") if "offre_publique" in meta else C.offre_publique(ticker, jour)
     if o:
@@ -558,6 +601,11 @@ def annexer_fiche(tickers: list, racine: Path | None = None, jour: str | None = 
                                      cle_releve="titres" if sym in titres_s1 else "_avant_fusion"),
             "a_savoir": a_savoir(sym, x.get("_meta") or {}, jour),
         })
+        cs = calcul[sym]["comptes_s1"]
+        if cs["etat"] == "non_releve" and "ratios_ns" not in cs:
+            ns = ratios_ns_conversion(sym, jour)
+            if ns:
+                cs["ratios_ns"] = ns
     for x in tickers:
         x["comptes_s1"] = calcul[x["symbol"]]["comptes_s1"]
         x["a_savoir"] = calcul[x["symbol"]]["a_savoir"]

@@ -11535,7 +11535,15 @@ const ASavoir = ({
   }, React.createElement(TexteLong, {
     t: f.texte,
     n: 280
-  })), React.createElement("div", {
+  })), f.historique && React.createElement("div", {
+    className: "historique-predecesseur",
+    style: {
+      fontSize: 10.5,
+      color: "#aab4c8",
+      lineHeight: 1.45,
+      marginTop: 3
+    }
+  }, "Historique de ", f.historique.nom, " (", f.historique.ticker, "), non rattach\xE9 \xE0 cette valeur : ", f.historique.seances ? `${f.historique.seances} séances du ${dateFait(f.historique.du)} au ${dateFait(f.historique.au)}, dernière clôture ${px(f.historique.derniere_cloture)} DH` : "cours non conservés", f.historique.etats_financiers ? ` ; ses comptes sont dans le pli « États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion »` : "", "."), React.createElement("div", {
     style: {
       fontSize: 9.5,
       color: "#6b7a99",
@@ -13730,7 +13738,12 @@ const Detail = ({
     titre: "\xC9tats financiers"
   }, React.createElement(EtatsFinanciers, {
     sym: sym
-  })), Array.isArray(r.a_savoir) && React.createElement(Pli, {
+  })), Array.isArray(r.a_savoir) && r.a_savoir.filter(f => f.historique?.etats_financiers && efCouvert(ixEtats, f.historique.ticker)).map(f => React.createElement(Pli, {
+    key: "ef-" + f.historique.ticker,
+    titre: `États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion`
+  }, React.createElement(EtatsFinanciers, {
+    sym: f.historique.ticker
+  }))), Array.isArray(r.a_savoir) && React.createElement(Pli, {
     titre: "\xC0 savoir",
     resume: r.a_savoir.length ? `${r.a_savoir.length} fait${r.a_savoir.length > 1 ? "s" : ""}` : "rien de particulier"
   }, React.createElement(ASavoir, {
