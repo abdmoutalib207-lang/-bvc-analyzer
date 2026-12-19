@@ -44,6 +44,7 @@ commits `data:` ; c'est la seule commande qui lise git.
     python3 pipeline/etat_service.py                 # écrit etat_service.json
     python3 pipeline/etat_service.py --stdout        # affiche sans écrire
     python3 pipeline/etat_service.py --reconstruire-git 2026-10-08   # amorçage local
+    python3 pipeline/etat_service.py --passages-api  # + blocages lus dans l'API GitHub
 
 Bibliothèque standard seulement (R4). Une erreur sort sur stderr (R5) et le
 code de sortie est non nul : le workflow l'écrit en avertissement sans
@@ -66,6 +67,7 @@ sys.path.insert(0, str(RACINE))
 from bvc_config import (decalage_maroc, est_ferie_fixe, heure_maroc,  # noqa: E402
                         seance_annulee, seance_sans_cotation)
 from pipeline.porte_rattrapage import seance_portee  # noqa: E402
+from pipeline import passages_moteur  # noqa: E402
 
 SCHEMA = "etat_service/1"
 SORTIE = RACINE / "etat_service.json"
@@ -391,7 +393,8 @@ def file_comptes(aujourd_hui: date) -> dict:
 # ── Assemblage ─────────────────────────────────────────────────────────────
 
 def construire(data: dict, precedent: dict | None, maintenant: datetime,
-               racine: Path = RACINE, comptes: dict | None = None) -> dict:
+               racine: Path = RACINE, comptes: dict | None = None,
+               passages: dict | None = None, passages_depuis: date | None = None) -> dict:
     """L'état complet. `precedent` : le fichier publié au passage d'avant."""
     precedent = precedent if isinstance(precedent, dict) and precedent.get("schema") == SCHEMA else {}
     pub = publication(data)
@@ -414,6 +417,12 @@ def construire(data: dict, precedent: dict | None, maintenant: datetime,
     fc = comptes if comptes is not None else file_comptes(echue)
     if fc.get("en_retard"):
         retards.append("File des comptes")
+    anciens = (precedent.get("blocages") or {}).get("jours") or {}
+    jours_bl = fusionner_blocages(anciens, passages, passages_depuis, depuis)
+    for v in vs:
+        jb = jours_bl.get(v["seance"])
+        if jb is not None:
+            v["passages_bloques"] = len(jb["bloques"])
     return {
         "schema": SCHEMA,
         "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py "
@@ -442,9 +451,66 @@ def construire(data: dict, precedent: dict | None, maintenant: datetime,
                                 "par l'API GitHub",
         },
         "seances": vs[-30:],
+        "blocages": {
+            "definition": DEFINITION_BLOCAGES,
+            "sur_30_seances": resume_blocages(jours_bl, vs),
+            "jours": jours_bl,
+        },
         "journal_depuis": depuis,
         "journal": journal,
     }
+
+
+# ── Blocages du moteur (lot 1, 19/12/2026) ─────────────────────────────────
+#
+# Le journal ci-dessus dit à quelle heure chaque clôture est partie ; il ne dit
+# pas combien de passages ont été refusés avant. Le 16/12, la clôture est partie
+# à 15h56 après quatre passages refusés de 09h55 à 12h55 : invisible ici.
+# Les blocages viennent de l'API GitHub (pipeline/passages_moteur.py) et sont
+# reportés d'un passage à l'autre, comme le journal.
+
+DEFINITION_BLOCAGES = (
+    "Passages d'update_bvc qui n'ont pas publié : refusés par les contrôles "
+    "bloquants (refus_garde), coupés avant la publication (coupure), en échec au "
+    "commit (echec_publication) ou à une autre étape (echec_moteur). Un passage "
+    "coupé APRÈS avoir publié n'en est pas un. Jour : date du passage à l'heure "
+    "de Casablanca. Source : API GitHub Actions.")
+BLOCAGES_RELECTURE_JOURS = 2     # l'API fait foi sur les derniers jours relus
+BLOCAGES_FENETRE_MAX = 45        # amorçage : au plus 45 jours d'API
+
+
+def depuis_pour_blocages(precedent_jours: dict, aujourd_hui: date) -> date:
+    """Premier jour à relire dans l'API : la fin de ce qu'on sait, moins une marge."""
+    borne = aujourd_hui - timedelta(days=BLOCAGES_FENETRE_MAX)
+    if not precedent_jours:
+        return borne
+    dernier = _jour(max(precedent_jours)) - timedelta(days=BLOCAGES_RELECTURE_JOURS)
+    return max(dernier, borne)
+
+
+def fusionner_blocages(precedent_jours: dict, lus: dict | None, depuis: date | None,
+                       debut_fenetre: str | None) -> dict:
+    """Jours connus ∪ jours relus. Pour les jours ≥ `depuis`, l'API fait foi."""
+    jours = {k: v for k, v in (precedent_jours or {}).items()
+             if not (lus is not None and depuis and k >= depuis.isoformat())}
+    for k, v in (lus or {}).items():
+        jours[k] = {"passages": v["passages"], "bloques": dict(v["bloques"])}
+    if debut_fenetre:
+        jours = {k: v for k, v in jours.items() if k >= debut_fenetre}
+    return dict(sorted(jours.items()))
+
+
+def resume_blocages(jours: dict, vs: list[dict]) -> dict | None:
+    """Totaux sur la fenêtre des 30 dernières séances (`vs[-30:]`)."""
+    if not vs or not jours:
+        return None
+    de, a = vs[-30:][0]["seance"], vs[-1]["seance"]
+    dedans = {k: v for k, v in jours.items() if de <= k}
+    if not dedans or min(jours) > de:
+        mesure = "partielle"      # l'historique connu commence après le début de la fenêtre
+    else:
+        mesure = "complete"
+    return {"de": de, "a": a, "mesure": mesure, **passages_moteur.resume(dedans)}
 
 
 # ── Amorçage depuis git (local seulement) ──────────────────────────────────
@@ -482,7 +548,18 @@ def main(argv: list[str] | None = None) -> int:
         depuis = args[args.index("--reconstruire-git") + 1]
         precedent = {"schema": SCHEMA, "journal_depuis": depuis,
                      "journal": reconstruire_git(depuis)}
-    etat = construire(data, precedent, maintenant)
+    passages, passages_depuis = None, None
+    if "--passages-api" in args:
+        anciens = (precedent.get("blocages") or {}).get("jours") or {}
+        passages_depuis = depuis_pour_blocages(anciens, heure_maroc(maintenant).date())
+        try:
+            passages = passages_moteur.lire_passages(passages_depuis)
+        except passages_moteur.ErreurPassages as ex:
+            # Jamais bloquant : l'état part avec les blocages déjà connus.
+            print(f"etat_service : blocages non relus ({ex})", file=sys.stderr)
+            passages, passages_depuis = None, None
+    etat = construire(data, precedent, maintenant,
+                      passages=passages, passages_depuis=passages_depuis)
     texte = json.dumps(etat, ensure_ascii=False, indent=1) + "\n"
     if "--stdout" in args:
         print(texte, end="")
