@@ -5219,38 +5219,41 @@ const variationFr=l=>{
   const v=l.variation_pct;return v==null?null:`${v>0?"+":v<0?"−":""}${nfr(Math.abs(v),1)} %`;};
 const valeurS1=(l,x)=>x==null?"—":l.unite==="%"?`${nfr(x,1)} %`:nfr(x,1);
 
-const DernierSemestre=({c})=>{
+/* Sert aussi au « Dernier trimestre » (lot 2, 19/12/2026) : `q` donne titre,
+   colonnes, clés des valeurs et pied ; les lignes ne changent pas de forme. */
+const DernierSemestre=({c,q={t:"Dernier semestre",p:"S1 2026",a:"S1 2025",ka:"s1_2025",kn:"s1_2026",u:"millions de DH",pied:"Chiffres recopiés des comptes déposés ; variations et marges calculées ici, rien n'entre dans le Score BVC.",vide:"aucun relevé du premier semestre 2026 n'est inscrit pour ce titre."}})=>{
   if(!c) return null;
   const releve=c.etat==="releve";
   const plusieurs=(c.sources||[]).length>1;
   return(
     <div className="carte fiche-semestre" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,marginBottom:10}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:10,gap:8,flexWrap:"wrap"}}>
-        <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>Dernier semestre <span style={{color:"#4db8ff"}}>S1 2026</span></div>
-        <div style={{fontSize:10,color:"#8892a4"}}>{releve?"millions de DH · contre S1 2025":"contre S1 2025"}</div>
+        <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>{q.t} <span style={{color:"#4db8ff"}}>{q.pt||q.p}</span></div>
+        <div style={{fontSize:10,color:"#8892a4"}}>{releve?`${q.u} · contre ${q.a}`:`contre ${q.a}`}</div>
       </div>
       {!releve?<div style={{fontSize:11.5,color:"#c8d3e8",lineHeight:1.5}}>
-          <b style={{color:"#ff8f00"}}>Non relevé</b>{c.motif?<> — <TexteLong t={c.motif}/></>:<> — aucun relevé du premier semestre 2026 n'est inscrit pour ce titre.</>}
+          <b style={{color:"#ff8f00"}}>Non relevé</b>{c.motif?<> — <TexteLong t={c.motif}/></>:<> — {q.vide}</>}
           {c.motif_source&&<div style={{fontSize:10,color:"#8892a4",marginTop:4,overflowWrap:"anywhere"}}>Raison lue dans : {c.motif_source}</div>}
         </div>
       :<>
         <table style={{width:"100%",borderCollapse:"collapse",fontSize:11.5,fontVariantNumeric:"tabular-nums"}}>
           <thead><tr style={{color:"#8892a4",fontSize:10}}>
             <th style={{textAlign:"left",fontWeight:400,padding:"0 4px 5px 0"}}></th>
-            <th style={{textAlign:"right",fontWeight:400,padding:"0 4px 5px",whiteSpace:"nowrap"}}>S1 2025</th>
-            <th style={{textAlign:"right",fontWeight:400,padding:"0 4px 5px",whiteSpace:"nowrap"}}>S1 2026</th>
+            <th style={{textAlign:"right",fontWeight:400,padding:"0 4px 5px",whiteSpace:"nowrap"}}>{q.a}</th>
+            <th style={{textAlign:"right",fontWeight:400,padding:"0 4px 5px",whiteSpace:"nowrap"}}>{q.p}</th>
             <th style={{textAlign:"right",fontWeight:400,padding:"0 0 5px 4px"}}>Variation</th>
           </tr></thead>
           <tbody>{(c.lignes||[]).map(l=>{const v=variationFr(l);const num=l.unite==="%"?l.variation_pts:l.variation_pct;
             return(
             <tr key={l.cle} style={{borderTop:"1px solid #1a2540"}} title={l.calcul||""}>
               <td style={{padding:"6px 4px 6px 0",color:l.unite==="%"?"#8892a4":"#c8d3e8",lineHeight:1.3}}>{l.libelle}{plusieurs&&<sup style={{color:"#8892a4",marginLeft:2}}>{(l.source||0)+1}</sup>}</td>
-              <td style={{padding:"6px 4px",textAlign:"right",color:"#8892a4",whiteSpace:"nowrap"}}>{valeurS1(l,l.s1_2025)}</td>
-              <td style={{padding:"6px 4px",textAlign:"right",color:"#e8eef8",fontWeight:700,whiteSpace:"nowrap"}}>{valeurS1(l,l.s1_2026)}</td>
+              <td style={{padding:"6px 4px",textAlign:"right",color:"#8892a4",whiteSpace:"nowrap"}}>{valeurS1(l,l[q.ka])}</td>
+              <td style={{padding:"6px 4px",textAlign:"right",color:"#e8eef8",fontWeight:700,whiteSpace:"nowrap"}}>{valeurS1(l,l[q.kn])}</td>
               <td style={{padding:"6px 0 6px 4px",textAlign:"right",whiteSpace:"nowrap",color:v==null?"#8892a4":VC(num)}}
                 title={v==null?(l.variation_motif||"non calculable"):""}>{v==null?"n.s.":v}</td>
             </tr>);})}</tbody>
         </table>
+        {(c.soldes||[]).map(x=><div key={x.cle} style={{fontSize:11.5,color:"#c8d3e8",marginTop:6}}>{x.libelle} : <b style={{color:"#e8eef8"}}>{nfr(x.valeur,1)}</b> {x.unite==="MDH"?"millions de DH":x.unite}</div>)}
         {(c.lignes||[]).some(l=>l.variation_pct==null&&l.variation_motif&&l.unite!=="%")&&
           <div style={{fontSize:10,color:"#8892a4",marginTop:4}}>n.s. : {[...new Set((c.lignes||[]).filter(l=>l.variation_pct==null&&l.variation_motif&&l.unite!=="%").map(l=>l.variation_motif))].join(" ; ")}.</div>}
         {(c.reserves||[]).length>0&&<div style={{marginTop:9,display:"flex",flexDirection:"column",gap:6}}>
@@ -5268,7 +5271,8 @@ const DernierSemestre=({c})=>{
           {(c.sources||[]).map((s,i)=>(
             <div key={"s"+i} style={{marginTop:i?3:0}}>{plusieurs?<sup style={{marginRight:3}}>{i+1}</sup>:"Source : "}
               <SourceLigne u={s.url} doc={s.document} pages={s.pages} extra={s.formule}/></div>))}
-          <div style={{color:"#8892a4",marginTop:4}}>Chiffres recopiés des comptes déposés ; variations et marges calculées ici, rien n'entre dans le Score BVC.</div>
+          {(c.non_publies||[]).length>0&&<div style={{marginTop:4}}>Non publié par la société : {c.non_publies.map((x,i)=><span key={i} title={x.raison||""}>{i?", ":""}{x.libelle}</span>)}.</div>}
+          <div style={{color:"#8892a4",marginTop:4}}>{q.pied}</div>
         </div>
       </>}
     </div>);
@@ -6131,6 +6135,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               pièce, publiés par pipeline/fiche_comptes.py, hors score. Replié,
               le titre du pli dit s'il porte des réserves. */}
           {r.comptes_s1&&<Pli titre="Dernier semestre (S1 2026)" resume={resumeSemestre(r.comptes_s1)}><DernierSemestre c={r.comptes_s1}/></Pli>}
+          {r.trimestre&&<Pli titre={`Dernier trimestre (${r.trimestre.periode})`} resume={resumeSemestre(r.trimestre)}><DernierSemestre c={r.trimestre} q={{t:"Dernier trimestre",pt:r.trimestre.periode,p:"2026",a:"2025",ka:"n1",kn:"n",u:"millions de DH sauf mention",vide:r.trimestre.motif||"aucun indicateur relevé.",pied:"Chiffres recopiés du communiqué trimestriel, non audités ; variations calculées ici, rien n'entre dans le Score BVC."}}/></Pli>}
           {/* « États financiers » (11/11/2026) : historique relevé sur pièce,
               lu à la demande (datasets/etats_publies/), hors score. Le pli
               n'existe que pour un titre couvert par l'index. */}
@@ -6793,7 +6798,7 @@ function App(){
           note_fond:t.note_fond,
           bear:t.bear,base:t.base,bull:t.bull,upside:t.upside,flags:t.flags,alertes:t.alertes,ratios_publies:t.ratios_publies,risque:t.risque,score_bvc:t.score_bvc,
           /* 09/11/2026 : « Dernier semestre » et « À savoir » de la fiche. */
-          comptes_s1:t.comptes_s1,a_savoir:t.a_savoir,
+          comptes_s1:t.comptes_s1,trimestre:t.trimestre,a_savoir:t.a_savoir,
           obv:t.obv,adx:t.adx,adx_pdi:t.adx_pdi,adx_mdi:t.adx_mdi,
           /* ⚠️ DEUX CHAMPS CALCULÉS QUI N'ARRIVAIENT PAS JUSQU'ICI — 25/09.
              `rang_secteur`, publié le 24/09, et `niveaux`, le 25/09 : les
