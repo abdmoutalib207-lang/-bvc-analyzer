@@ -30,6 +30,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
 from pipeline import briefing as bf  # noqa: E402
+from pipeline import quarantaine_releve as qr  # noqa: E402
 
 
 def _flux(masi=None, tickers=None):
@@ -501,6 +502,20 @@ def test_le_total_du_briefing_egale_le_volume_de_l_operateur():
     b = json.loads(fb.read_text(encoding="utf-8"))
     d = json.loads(fd.read_text(encoding="utf-8"))
     c, vol = b.get("concentration"), (d.get("masi") or {}).get("volume_mad")
+    # ⚠️ 19/12/2026 — lot 1b-1 : un écart DÉCLARÉ par le moteur (quarantaine de
+    # la synthèse) ne bloque plus. La concentration est alors retirée : on la
+    # recalcule sur data.json pour vérifier que les chiffres déclarés sont
+    # bien ceux d'aujourd'hui. Une déclaration fausse ou absente bloque.
+    if ((d.get("masi") or {}).get("recoupement") or {}).get("statut") == qr.STATUT:
+        c2 = bf.concentration(d.get("tickers") or [], str(b.get("seance") or "")[:10])
+        hors = float((d.get("masi") or {}).get("volume_hors_registre_dh") or 0)
+        declare = [x for x in d["masi"]["recoupement"]["controles"]
+                   if x["controle"] == "total_briefing"]
+        if declare:
+            assert c2 and qr.declaration_conforme(d, b, "total_briefing",
+                                                  c2["total_dh"] + hors, vol), \
+                "écart de synthèse déclaré, mais les chiffres déclarés ne sont pas ceux de data.json"
+            return
     if not c or vol is None:
         pytest.skip("concentration ou volume global absent")
     if c.get("lignes_approchees"):

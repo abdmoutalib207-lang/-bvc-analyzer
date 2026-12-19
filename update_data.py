@@ -5997,6 +5997,25 @@ def run(dry_run=False, push=False, token=""):
             logger.warning(f"  🌍 marchés mondiaux non relevés ({_e})")
         _b = _brief_dater(_brief(output), _maintenant.date().isoformat(),
                           _maintenant.hour * 100 + _maintenant.minute)
+        # ⚠️ 19/12/2026 — LOT 1b-1, QUARANTAINE DE LA SYNTHÈSE DE SÉANCE.
+        # Du 05/11 au 18/12, la synthèse de l'opérateur (volume du marché
+        # central) qui ne recoupait pas nos montants par titre a refusé toute
+        # publication cinq jours, cours justes à chaque fois. Désormais l'écart
+        # est DÉCLARÉ (masi.recoupement, constat du briefing), la concentration
+        # retirée, et les cours partent. Un écart non déclaré bloque toujours :
+        # une erreur ici laisse data.json sans déclaration, la garde refuse.
+        try:
+            from pipeline.quarantaine_releve import appliquer as _quarantaine
+            _q = _quarantaine(output, _b)
+            if _q:
+                OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=2),
+                                  encoding="utf-8")
+                for _c in _q["controles"]:
+                    logger.warning(f"  🧪 synthèse de séance en quarantaine ({_c['controle']}) : "
+                                   f"titres {_c['total_titres_dh']:,} DH, opérateur "
+                                   f"{_c['volume_operateur_dh']:,} DH, écart {_c['ecart_dh']:,}")
+        except Exception as _e:                           # noqa: BLE001
+            logger.warning(f"  🧪 quarantaine de la synthèse non évaluée ({_e})")
         # ⚠️ La lecture rédigée (01/10/2026) : version sèche par défaut ; une
         # rédaction de la routine Claude, pour la même séance et le même
         # moment, est gardée tant qu'elle passe le contrôle des chiffres.
