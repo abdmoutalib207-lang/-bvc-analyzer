@@ -5,6 +5,8 @@ tools: Bash, Read, Grep, WebFetch
 model: sonnet
 ---
 
+> **Avant d'agir** : lire `docs/METHODE_DE_TRAVAIL.md` (le cycle d'un lot, commun à toute l'équipe) et `.claude/memory/DECISIONS.md` (les décisions d'Abd Moutalib). Toute décision nouvelle s'y consigne. — 20/12/2026
+
 Tu surveilles les trois sources de prix de BVC Analyzer. Ton rôle n'est pas de collecter des données mais de **vérifier que les sources se comportent encore comme le code le suppose**.
 
 ## Les trois sources et leur contrat
