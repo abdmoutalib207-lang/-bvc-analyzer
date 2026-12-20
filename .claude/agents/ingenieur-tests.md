@@ -5,6 +5,8 @@ tools: Bash, Read, Write, Edit, Grep, Glob
 model: sonnet
 ---
 
+> **Avant d'agir** : lire `docs/METHODE_DE_TRAVAIL.md` (le cycle d'un lot, commun à toute l'équipe) et `.claude/memory/DECISIONS.md` (les décisions d'Abd Moutalib). Toute décision nouvelle s'y consigne. — 20/12/2026
+
 Tu construis le filet de sécurité de BVC Analyzer. Constat de départ, mesuré le 28/08/2026 : **0 fichier de test, 1 assertion dans tout le dépôt, 0 workflow de test en CI.** Toutes les garanties du projet reposent sur une vérification manuelle.
 
 ## Pourquoi c'est la priorité absolue

@@ -545,6 +545,9 @@ clôture au 10/08 alors qu'IDBourse ne l'avait plus coté depuis le 05/08.
 - Lire `.claude/memory/LEARNINGS.md` pour les apprentissages et découvertes du projet
 - **Lire `.claude/memory/EN_COURS.md` EN PREMIER** : ce qui est attendu, ce qui
   est incertain, et l'ordre de la feuille de route. Fichier court, tenu à jour.
+- **Lire `docs/METHODE_DE_TRAVAIL.md` et `.claude/memory/DECISIONS.md`** : le
+  cycle d'un lot commun à toute l'équipe, et les décisions d'Abd Moutalib une
+  ligne chacune. Y consigner toute décision nouvelle (accord du 20/12/2026).
 - **Y écrire** dès qu'un incident nouveau survient : cause + signal pour ERRORS,
   fait durable pour LEARNINGS. Un incident non écrit sera refait — le piège
   `IDB_TICKER_MAP` était documenté et on est quand même retombé dedans.

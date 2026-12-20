@@ -65,6 +65,10 @@ une boucle, et elle a trois sorties obligatoires :
 3. **Un piège propre au métier d'un agent** → une ligne dans SA définition
    (section « Pièges déjà rencontrés »). Une correction d'Abd Moutalib sur une
    PR en est un, par définition.
+4. **Une décision d'Abd Moutalib** → une ligne dans `.claude/memory/DECISIONS.md`
+   (date, ses mots, PR). Et la façon de travailler elle-même — du relevé sur
+   pièce au compte rendu — est écrite une fois pour tous dans
+   `docs/METHODE_DE_TRAVAIL.md`, que chaque agent lit avant d'agir (20/12/2026).
 
 Et une chose que la boucle n'automatise pas : **fusionner et publier**. La
 détection, la lecture et la préparation s'automatisent ; la décision reste
