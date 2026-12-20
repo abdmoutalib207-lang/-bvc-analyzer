@@ -285,5 +285,5 @@ def test_controle_positif_une_chute_reelle_de_30_pour_cent_passe():
 def test_le_frontend_supporte_un_pb_absent():
     """Nullifier 76 valeurs ne doit pas produire « null » à l'écran."""
     s = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
-    assert 'r.pb?.toFixed(2)||"—"' in s, (
+    assert '(r.pb!=null?fmt(r.pb):"—")' in s, (
         "la fiche n'a pas de repli pour un price-to-book absent")
