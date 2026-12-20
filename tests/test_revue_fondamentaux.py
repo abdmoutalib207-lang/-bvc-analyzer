@@ -60,3 +60,10 @@ def test_l_outil_ne_modifie_aucune_donnee(tmp_path):
     apres = subprocess.run(["git", "status", "--porcelain", "datasets", "data.json"], cwd=RACINE,
                            capture_output=True, text=True).stdout
     assert avant == apres
+
+
+def test_arbitrage_lu_aux_deux_endroits():
+    ecart = {"resultat": "ecart", "ms_valeur": 1.0}
+    assert R.a_un_arbitrage({"controle_ms": {**ecart, "arbitrage": "la pièce prime"}})
+    assert R.a_un_arbitrage({"controle_ms": ecart, "arbitrage": "comptes sociaux retenus"})
+    assert not R.a_un_arbitrage({"controle_ms": ecart})

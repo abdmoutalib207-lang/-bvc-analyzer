@@ -55,6 +55,15 @@ def cause_vide(raison: str | None) -> str:
 CAUSES = ("sans objet", "image ou texte illisible", "document absent ou chiffre non imprimé", "non relevé", "autre")
 
 
+def a_un_arbitrage(v: dict) -> bool:
+    """L'arbitrage d'un écart avec MS Screener s'écrit à deux endroits selon les
+    dossiers : dans `controle_ms` (`arbitrage` ou `note`) ou au niveau de la
+    valeur (`arbitrage`). ⚠️ 20/12/2026 : la première version ne lisait que le
+    premier et annonçait à tort 97 écarts sans arbitrage — ils en avaient tous un."""
+    cm = v.get("controle_ms") or {}
+    return bool(cm.get("arbitrage") or cm.get("note") or v.get("arbitrage"))
+
+
 def signes_formule(formule: str) -> dict[str, int]:
     """{composante: +1 ou -1} lu dans la partie de la formule avant « — »."""
     tete = (formule or "").split("—")[0]
@@ -113,8 +122,7 @@ def mesurer() -> dict:
                     if r:
                         ms[r] += 1
                         ms_total[r] += 1
-                    if r == "ecart" and not ((v.get("controle_ms") or {}).get("arbitrage")
-                                             or (v.get("controle_ms") or {}).get("note")):
+                    if r == "ecart" and not a_un_arbitrage(v):
                         sans_arbitrage.append(f"{k} {p}")
                 calc, pub = donnees.get("dette_nette") or {}, donnees.get("dette_nette_publiee") or {}
                 if calc.get("valeur_mdh") is not None and pub.get("valeur_mdh") is not None:
@@ -147,6 +155,8 @@ def rapport(m: dict, jour: str) -> str:
          f"- PER vide : **{sum(1 for s in cotees if s['pe'] is None)}** · P/B vide : "
          f"**{sum(1 for s in cotees if s['pb'] is None)}** · RSI vide : **{sum(1 for s in cotees if s['rsi'] is None)}**.",
          "- Comparaison MS Screener, chiffre par chiffre : " + " · ".join(f"{k} **{v}**" for k, v in sorted(m["ms"].items())) + ".",
+         f"- Écarts avec MS Screener sans arbitrage écrit : **{sum(len(s['ecarts_ms_sans_arbitrage']) for s in S)}** "
+         f"sur {m['ms'].get('ecart', 0)}.",
          f"- Dette nette, notre calcul face au chiffre de la société : **{len(m['dettes'])}** paires, dont "
          f"**{sum(1 for d in m['dettes'] if d['cause'] == 'concordant')}** concordantes, "
          f"**{sum(1 for d in m['dettes'] if d['cause'].startswith('crédit-bail'))}** expliquées par le seul crédit-bail / location, "

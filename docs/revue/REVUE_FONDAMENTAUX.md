@@ -8,6 +8,7 @@
 - Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **56** ; sans : **26** (AFI, ALU, BAL, CAR, COL, CTM, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, MRL, NRJ, REB, S2M, SNP, STK, STR, ZLD).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **4**.
 - Comparaison MS Screener, chiffre par chiffre : absent_ms **1841** · concordant **4171** · ecart **255** · ms_indique_non_publie **1451** · non_verifie **3353**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 255.
 - Dette nette, notre calcul face au chiffre de la société : **87** paires, dont **40** concordantes, **12** expliquées par le seul crédit-bail / location, **35** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -108,8 +109,8 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 |---|---|---|---|---|---|---|
 | ADH | 0 | 0 | 0 | 0 | 0 | 270 |
 | ADI | 138 | 1 | 0 | 46 | 13 | 38 |
-| AFM | 107 | 15 | 15 | 28 | 40 | 43 |
-| AGM | 36 | 4 | 4 | 18 | 107 | 64 |
+| AFM | 107 | 15 | 0 | 28 | 40 | 43 |
+| AGM | 36 | 4 | 0 | 18 | 107 | 64 |
 | AKD | 0 | 0 | 0 | 0 | 0 | 93 |
 | ARD | 134 | 12 | 0 | 105 | 16 | 3 |
 | ATL | 109 | 0 | 0 | 25 | 33 | 13 |
@@ -125,10 +126,10 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | CMGP | 0 | 0 | 0 | 0 | 0 | 52 |
 | CMT | 0 | 0 | 0 | 0 | 0 | 165 |
 | CSR | 0 | 0 | 0 | 0 | 0 | 270 |
-| DAR | 23 | 15 | 15 | 72 | 91 | 15 |
+| DAR | 23 | 15 | 0 | 72 | 91 | 15 |
 | DHO | 120 | 12 | 0 | 75 | 33 | 30 |
 | DSW | 111 | 0 | 0 | 60 | 28 | 17 |
-| ENK | 24 | 39 | 39 | 38 | 79 | 36 |
+| ENK | 24 | 39 | 0 | 38 | 79 | 36 |
 | EQD | 86 | 1 | 0 | 80 | 30 | 19 |
 | GAZ | 130 | 4 | 0 | 22 | 8 | 3 |
 | HAL | 92 | 2 | 0 | 26 | 47 | 56 |
@@ -142,7 +143,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | MIC | 83 | 0 | 0 | 32 | 98 | 3 |
 | MNG | 143 | 21 | 0 | 33 | 14 | 42 |
 | MSA | 0 | 0 | 0 | 0 | 0 | 270 |
-| MUT | 87 | 19 | 19 | 62 | 44 | 30 |
+| MUT | 87 | 19 | 0 | 62 | 44 | 30 |
 | NEJ | 44 | 0 | 0 | 113 | 8 | 51 |
 | OUL | 116 | 0 | 0 | 49 | 34 | 17 |
 | PPM | 48 | 0 | 0 | 2 | 124 | 42 |
@@ -160,11 +161,9 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | TGCC | 0 | 0 | 0 | 0 | 0 | 270 |
 | TMA | 116 | 7 | 0 | 26 | 8 | 0 |
 | TQA | 137 | 14 | 0 | 10 | 12 | 6 |
-| UNI | 25 | 5 | 5 | 81 | 81 | 24 |
+| UNI | 25 | 5 | 0 | 81 | 81 | 24 |
 | VCNE | 0 | 0 | 0 | 0 | 0 | 50 |
 | WAF | 91 | 0 | 0 | 14 | 63 | 12 |
-
-Écarts sans arbitrage écrit (97) : AFM dette_nette FY2018 ; AFM dette_nette FY2019 ; AFM dette_nette FY2020 ; AFM dette_nette FY2021 ; AFM dette_nette FY2022 ; AFM dette_nette FY2023 ; AFM dette_nette FY2024 ; AFM dette_nette FY2025 ; AFM resultat_exploitation H1-2020 ; AFM resultat_exploitation H1-2023 ; AFM dette_nette H1-2023 ; AFM resultat_exploitation H1-2024 ; AFM dette_nette H1-2024 ; AFM dette_nette H1-2025 ; AFM dette_nette H1-2026 ; AGM dette_nette FY2019 ; AGM dette_nette FY2020 ; AGM dette_nette FY2021 ; AGM dette_nette FY2022 ; DAR dette_nette FY2016 ; DAR dette_nette FY2017 ; DAR resultat_exploitation FY2020 ; DAR capitaux_propres_part_groupe FY2022 ; DAR resultat_exploitation FY2023 ; DAR resultat_net_ensemble FY2023 ; DAR capitaux_propres_part_groupe FY2023 ; DAR chiffre_affaires FY2024 ; DAR resultat_exploitation FY2024 ; DAR resultat_net_ensemble FY2024 ; DAR capitaux_propres_part_groupe FY2024 ; DAR chiffre_affaires FY2025 ; DAR resultat_exploitation FY2025 ; DAR resultat_net_ensemble FY2025 ; DAR capitaux_propres_part_groupe FY2025 ; ENK resultat_exploitation FY2019 ; ENK resultat_net_ensemble FY2019 ; ENK resultat_net_part_groupe FY2019 ; ENK capitaux_propres_part_groupe FY2019 ; ENK flux_exploitation FY2019 ; ENK dette_nette FY2019 ; ENK resultat_exploitation FY2020 ; ENK resultat_net_ensemble FY2020 ; ENK resultat_net_part_groupe FY2020 ; ENK capitaux_propres_part_groupe FY2020 ; ENK flux_exploitation FY2020 ; ENK dette_nette FY2020 ; ENK resultat_exploitation FY2021 ; ENK resultat_net_ensemble FY2021 ; ENK resultat_net_part_groupe FY2021 ; ENK flux_exploitation FY2021 ; ENK flux_investissement FY2021 ; ENK dette_nette FY2021 ; ENK resultat_exploitation FY2022 ; ENK resultat_net_ensemble FY2022 ; ENK resultat_net_part_groupe FY2022 ; ENK capitaux_propres_part_groupe FY2022 ; ENK flux_exploitation FY2022 ; ENK dette_nette FY2022 ; ENK resultat_exploitation FY2023 ; ENK resultat_net_ensemble FY2023 ; ENK resultat_net_part_groupe FY2023 ; ENK capitaux_propres_part_groupe FY2023 ; ENK flux_exploitation FY2023 ; ENK flux_investissement FY2023 ; ENK dette_nette FY2023 ; ENK resultat_exploitation FY2024 ; ENK resultat_net_ensemble FY2024 ; ENK resultat_net_part_groupe FY2024 ; ENK capitaux_propres_part_groupe FY2024 ; ENK flux_exploitation FY2024 ; ENK flux_investissement FY2024 ; ENK dette_nette FY2024 ; ENK resultat_exploitation FY2025 ; MUT ebe FY2018 ; MUT resultat_exploitation FY2018 ; MUT resultat_net_ensemble FY2018 ; MUT resultat_net_part_groupe FY2018 ; MUT dette_nette FY2018 ; MUT ebe FY2019 ; MUT dette_nette FY2019 ; MUT ebe FY2020 ; MUT dette_nette FY2020 ; MUT ebe FY2021 ; MUT dette_nette FY2021 ; MUT ebe FY2022 ; MUT dette_nette FY2022 ; MUT ebe FY2023 ; MUT ebe FY2024 ; MUT ebe FY2025 ; MUT resultat_exploitation H1-2020 ; MUT resultat_exploitation H1-2021 ; MUT resultat_exploitation H1-2024 ; UNI resultat_exploitation FY2019 ; UNI resultat_exploitation FY2022 ; UNI resultat_exploitation FY2023 ; UNI resultat_exploitation FY2024 ; UNI resultat_exploitation FY2025.
 
 ## 3. Dette nette — notre calcul face à la société
 
