@@ -110,11 +110,11 @@ def _zones_fiche(src: str = SRC) -> dict[str, str]:
     i = src.index("const Detail=")
     return {
         "jauge RSI": _bloc("const RSIGauge=", "/* ── RED FLAGS", src),
-        "tuiles Haut/Bas, MACD, STOCH, OBV, ADX": _bloc('["Haut 90j",', "<RSIGauge value={rsiVal}/>", src[i:]),
+        "tuiles Haut/Bas, MACD, STOCH, OBV, ADX": _bloc('["Haut 90j",', "<RSIGauge value={rsiVal}", src[i:]),
         # La ligne « RSI:49 · MA20:… » au-dessus du graphique : son style et
         # son texte. La pastille ● de la source directe, un état, en est exclue.
         "ligne RSI · MA du graphique": _bloc('<span style={{marginLeft:"auto",fontSize:9,color:', ">", src)
-        + _bloc('RSI:{(r.rsi??r.rsi14)!=null', "</span>", src),
+        + _bloc('RSI{meta(r).asof?', "</span>", src),
     }
 
 
