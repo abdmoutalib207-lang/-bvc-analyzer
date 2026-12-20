@@ -5,11 +5,11 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **56** ; sans : **26** (AFI, ALU, BAL, CAR, COL, CTM, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, MRL, NRJ, REB, S2M, SNP, STK, STR, ZLD).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **57** ; sans : **25** (AFI, ALU, BAL, CAR, CTM, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, MRL, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **4**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **1841** · concordant **4171** · ecart **255** · ms_indique_non_publie **1451** · non_verifie **3353**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 255.
-- Dette nette, notre calcul face au chiffre de la société : **87** paires, dont **40** concordantes, **12** expliquées par le seul crédit-bail / location, **35** à expliquer à la main.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **1931** · concordant **4309** · ecart **194** · ms_indique_non_publie **1457** · non_verifie **3388**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 194.
+- Dette nette, notre calcul face au chiffre de la société : **87** paires, dont **52** concordantes, **0** expliquées par le seul crédit-bail / location, **35** à expliquer à la main.
 
 ## 1. Couverture, société par société
 
@@ -39,7 +39,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | CIM | oui | 2016–2025 (10) | 3 | 14.2 | 5.55 | 30.9 | 5 | 8 | 73 | 3 | 27 | 30 |
 | CMGP | oui | 2023–2025 (3) | 2 | 14.9 | 1.48 | 28.6 | 4 | 8 |  | 167 | 9 | 34 |
 | CMT | oui | 2016–2025 (10) | 7 | 21.4 | 6.06 | 60.2 | 5 | 8 | 14 | 2 | 45 | 36 |
-| COL | **non** | — | — | 16.6 | 3.10 | 38.2 | 2 |  |  |  |  |  |
+| COL | oui | 2016–2025 (10) | 8 | 16.6 | 3.10 | 38.2 | 2 | 44 |  | 24 | 54 | 10 |
 | CSR | oui | 2016–2025 (10) | 8 | 24.3 | 2.80 | 38.7 | 5 | 8 |  | 18 | 19 | 36 |
 | CTM | **non** | — | — | 30.7 | 2.88 | 42.6 | 2 |  |  |  |  |  |
 | DAR | oui | 2016–2025 (10) | 8 | 20.5 | 3.22 | 32.3 | 2 | 70 |  | 22 | 54 | 14 |
@@ -59,11 +59,11 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | IMI | **non** | — | — | 19.3 | 1.02 | 52.0 | 2 |  |  |  |  |  |
 | INV | **non** | — | — | — | 0.42 | 39.2 | 2 |  |  |  |  |  |
 | JET | oui | 2017–2025 (9) | 8 | 21.8 | 3.10 | 34.0 | 5 | 6 | 29 | 17 | 27 |  |
-| LBG | **non** | — | — | — | — | — | 1 |  |  |  |  |  |
+| LBG | **non** — comptes de Retail Holding à relever, ceux de Label'Vie gardés à part sous leur nom | — | — | — | — | — | 1 |  |  |  |  |  |
 | LBV (non coté) | oui | 2016–2025 (10) | 8 | — | — | — | — | 8 | 3 |  | 33 | 22 |
 | LES | oui | 2016–2025 (10) | 8 | — | 4.13 | 32.7 | 2 | 8 |  | 18 | 9 | 21 |
 | LHM | oui | 2016–2025 (10) | 7 | 17.6 | 3.02 | 43.7 | 5 |  |  | 89 | 16 | 18 |
-| LPH | **non** | — | — | — | — | — | 1 |  |  |  |  |  |
+| LPH | pas encore de comptes publiés (cotée le 25/11/2026) | — | — | — | — | — | 1 |  |  |  |  |  |
 | M2M | **non** | — | — | 18.9 | 1.52 | 42.5 | 2 |  |  |  |  |  |
 | MDP | **non** | — | — | 17.1 | — | 53.1 | 2 |  |  |  |  |  |
 | MGL | oui | 2016–2025 (10) | 8 | 7.7 | — | 48.2 | 2 | 62 |  | 6 | 54 | 21 |
@@ -74,7 +74,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | MSA | oui | 2018–2025 (8) | 8 | 33.1 | 13.55 | 42.7 | 5 | 8 | 22 |  | 53 | 32 |
 | MUT | oui | 2017–2025 (9) | 8 | 38.6 | 1.42 | 45.2 | 4 | 8 | 12 | 11 | 29 | 16 |
 | NEJ | oui | 2016–2025 (10) | 7 | 21.2 | 4.44 | 76.0 | 2 | 52 | 11 |  | 35 | 18 |
-| NRJ | **non** | — | — | — | — | 60.4 | 1 |  |  |  |  |  |
+| NRJ | pas encore de comptes publiés (cotée le 16/11/2026) | — | — | — | — | 60.4 | 1 |  |  |  |  |  |
 | OUL | oui | 2016–2025 (10) | 8 | 25.0 | 3.20 | 61.9 | 2 | 8 |  | 19 | 58 | 20 |
 | PPM | oui | 2016–2025 (7) | 8 | 36.2 | 2.48 | 61.2 | 2 | 80 |  | 28 | 72 | 40 |
 | RDS | oui | 2019–2025 (7) | 5 | 235.3 | 1.12 | 38.2 | 5 | 8 | 39 |  | 47 | 48 |
@@ -109,10 +109,10 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 |---|---|---|---|---|---|---|
 | ADH | 0 | 0 | 0 | 0 | 0 | 270 |
 | ADI | 138 | 1 | 0 | 46 | 13 | 38 |
-| AFM | 107 | 15 | 0 | 28 | 40 | 43 |
-| AGM | 36 | 4 | 0 | 18 | 107 | 64 |
+| AFM | 108 | 14 | 0 | 28 | 40 | 43 |
+| AGM | 40 | 0 | 0 | 18 | 107 | 64 |
 | AKD | 0 | 0 | 0 | 0 | 0 | 93 |
-| ARD | 134 | 12 | 0 | 105 | 16 | 3 |
+| ARD | 146 | 0 | 0 | 105 | 16 | 3 |
 | ATL | 109 | 0 | 0 | 25 | 33 | 13 |
 | ATW | 156 | 0 | 0 | 16 | 8 | 18 |
 | BCP | 175 | 0 | 0 | 7 | 7 | 1 |
@@ -125,25 +125,26 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | CIM | 97 | 13 | 0 | 19 | 0 | 0 |
 | CMGP | 0 | 0 | 0 | 0 | 0 | 52 |
 | CMT | 0 | 0 | 0 | 0 | 0 | 165 |
+| COL | 97 | 0 | 0 | 90 | 6 | 15 |
 | CSR | 0 | 0 | 0 | 0 | 0 | 270 |
 | DAR | 23 | 15 | 0 | 72 | 91 | 15 |
-| DHO | 120 | 12 | 0 | 75 | 33 | 30 |
+| DHO | 132 | 0 | 0 | 75 | 33 | 30 |
 | DSW | 111 | 0 | 0 | 60 | 28 | 17 |
 | ENK | 24 | 39 | 0 | 38 | 79 | 36 |
 | EQD | 86 | 1 | 0 | 80 | 30 | 19 |
-| GAZ | 130 | 4 | 0 | 22 | 8 | 3 |
+| GAZ | 134 | 0 | 0 | 22 | 8 | 3 |
 | HAL | 92 | 2 | 0 | 26 | 47 | 56 |
-| HPS | 117 | 1 | 0 | 88 | 34 | 30 |
+| HPS | 118 | 0 | 0 | 88 | 34 | 30 |
 | IAM | 148 | 15 | 0 | 62 | 0 | 26 |
 | JET | 114 | 0 | 0 | 13 | 50 | 39 |
 | LBV | 128 | 1 | 0 | 10 | 52 | 32 |
-| LES | 138 | 16 | 0 | 28 | 16 | 36 |
+| LES | 138 | 6 | 0 | 28 | 16 | 46 |
 | LHM | 109 | 17 | 0 | 73 | 19 | 33 |
 | MGL | 15 | 0 | 0 | 112 | 80 | 9 |
 | MIC | 83 | 0 | 0 | 32 | 98 | 3 |
 | MNG | 143 | 21 | 0 | 33 | 14 | 42 |
 | MSA | 0 | 0 | 0 | 0 | 0 | 270 |
-| MUT | 87 | 19 | 0 | 62 | 44 | 30 |
+| MUT | 87 | 15 | 0 | 62 | 44 | 34 |
 | NEJ | 44 | 0 | 0 | 113 | 8 | 51 |
 | OUL | 116 | 0 | 0 | 49 | 34 | 17 |
 | PPM | 48 | 0 | 0 | 2 | 124 | 42 |
@@ -159,8 +160,8 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | SRM | 0 | 0 | 0 | 0 | 0 | 45 |
 | T2S | 45 | 7 | 0 | 208 | 4 | 6 |
 | TGCC | 0 | 0 | 0 | 0 | 0 | 270 |
-| TMA | 116 | 7 | 0 | 26 | 8 | 0 |
-| TQA | 137 | 14 | 0 | 10 | 12 | 6 |
+| TMA | 123 | 0 | 0 | 26 | 8 | 0 |
+| TQA | 137 | 8 | 0 | 10 | 12 | 12 |
 | UNI | 25 | 5 | 0 | 81 | 81 | 24 |
 | VCNE | 0 | 0 | 0 | 0 | 0 | 50 |
 | WAF | 91 | 0 | 0 | 14 | 63 | 12 |
@@ -173,49 +174,37 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 |---|---|---|---|---|---|---|---|
 | ADH | FY2021 | 4 448.2 | 4 400.0 | -48.2 | — | non expliqué automatiquement | Addoha_RFA_2021.pdf, p. 8 |
 | ADI | H1-2026 | 1 628.1 | 1 179.0 | -449.1 | — | non expliqué automatiquement | ADI_RFS_S1_2026.pdf, p. 9 |
-| AKD | FY2022 | 53.9 | 330.0 | 276.1 | 130.9 | non expliqué automatiquement | Akdital RFA 2022.pdf, p. 18 |
-| AKD | FY2023 | 787.6 | 979.0 | 191.4 | 191.7 | crédit-bail / location : retirés par notre formule, comptés par la société | Akdital_RFA_2023_0.pdf, p. 19 |
-| AKD | FY2024 | 827.5 | 1 753.0 | 925.5 | 268.0 | non expliqué automatiquement | Akdital_RFA_2024.pdf, p. 21 |
-| AKD | H1-2025 | 1 585.1 | 2 886.0 | 1 300.9 | 306.3 | non expliqué automatiquement | Akdital_RFS_S1_25.pdf, p. 4 |
-| AKD | H1-2026 | 4 121.6 | 4 858.0 | 736.4 | 289.6 | non expliqué automatiquement | Akdital_RFS_S1_26.pdf, p. 5 |
-| ARD | FY2022 | 2 256.9 | 2 438.0 | 181.1 | 181.0 | crédit-bail / location : retirés par notre formule, comptés par la société | Aradei Capital RFA 2022.pdf, p. 5 |
-| ARD | FY2023 | 2 506.9 | 2 670.0 | 163.1 | 162.9 | crédit-bail / location : retirés par notre formule, comptés par la société | Aradei_Capital_RFA_2023_0.pdf, p. 5 |
-| ARD | FY2024 | 2 384.6 | 2 529.0 | 144.4 | 144.4 | crédit-bail / location : retirés par notre formule, comptés par la société | Aradei_Capital_RFA_2024_0.pdf, p. 5 |
-| ARD | FY2025 | 2 682.1 | 2 805.0 | 122.9 | 123.1 | crédit-bail / location : retirés par notre formule, comptés par la société | Aradei_Capital_RFA_2025.pdf, p. 5 |
-| ARD | H1-2025 | 2 710.9 | 2 845.0 | 134.1 | 134.1 | crédit-bail / location : retirés par notre formule, comptés par la société | Aradei_Capital_RFS_S1_25.pdf, p. 3 |
-| CMGP | FY2023 | 544.6 | 568.0 | 23.4 | 56.7 | non expliqué automatiquement | CMGP_RFA_2024.pdf, p. 24 |
-| CMGP | FY2024 | 110.9 | 150.0 | 39.1 | 43.3 | non expliqué automatiquement | CMGP_RFA_2024.pdf, p. 24 |
-| GAZ | FY2023 | -61.4 | 347.5 | 408.9 | 408.9 | crédit-bail / location : retirés par notre formule, comptés par la société | AFG_RFA_2024.pdf, p. 132 |
-| GAZ | FY2024 | -357.3 | 215.5 | 572.9 | 572.9 | crédit-bail / location : retirés par notre formule, comptés par la société | AFG_RFA_2024.pdf, p. 132 |
-| GAZ | FY2025 | -127.6 | 473.5 | 601.2 | 601.2 | crédit-bail / location : retirés par notre formule, comptés par la société | AFG_RFA_2025.pdf, p. 133 |
+| AKD | FY2022 | 184.8 | 330.0 | 145.2 | — | non expliqué automatiquement | Akdital RFA 2022.pdf, p. 18 |
+| AKD | FY2024 | 1 095.5 | 1 753.0 | 657.5 | — | non expliqué automatiquement | Akdital_RFA_2024.pdf, p. 21 |
+| AKD | H1-2025 | 1 891.4 | 2 886.0 | 994.6 | — | non expliqué automatiquement | Akdital_RFS_S1_25.pdf, p. 4 |
+| AKD | H1-2026 | 4 411.2 | 4 858.0 | 446.8 | — | non expliqué automatiquement | Akdital_RFS_S1_26.pdf, p. 5 |
+| CMGP | FY2023 | 601.2 | 568.0 | -33.2 | — | non expliqué automatiquement | CMGP_RFA_2024.pdf, p. 24 |
+| CMGP | FY2024 | 154.2 | 150.0 | -4.2 | — | non expliqué automatiquement | CMGP_RFA_2024.pdf, p. 24 |
 | MNG | FY2018 | 2 683.2 | 2 792.0 | 108.8 | — | non expliqué automatiquement | Managem_RFA_2019.pdf, p. 16 |
 | MNG | FY2019 | 4 454.9 | 4 164.0 | -290.9 | — | non expliqué automatiquement | Managem_RFA_2019.pdf, p. 16 |
 | MNG | FY2020 | 5 739.4 | 5 503.0 | -236.4 | — | non expliqué automatiquement | Managem_RFA_2020.pdf, p. 32 |
 | MUT | FY2018 | 268.4 | 263.6 | -4.8 | — | non expliqué automatiquement | Mutandis_2018_0.pdf, p. 1 |
-| MUT | FY2019 | 252.4 | 311.4 | 58.9 | 62.0 | crédit-bail / location : retirés par notre formule, comptés par la société | Mutandis_RFA_2019.pdf, p. 17 |
-| MUT | FY2020 | 366.0 | 422.8 | 56.9 | 63.3 | non expliqué automatiquement | Mutandis_RFA_2021_.pdf, p. 31 |
-| MUT | FY2021 | 715.8 | 759.1 | 43.3 | 56.9 | non expliqué automatiquement | Mutandis_RFA_2021_.pdf, p. 31 |
-| MUT | FY2022 | 739.5 | 802.2 | 62.7 | 74.8 | non expliqué automatiquement | Mutandis_RFA_2022.pdf, p. 32 |
+| MUT | FY2020 | 429.3 | 422.8 | -6.5 | — | non expliqué automatiquement | Mutandis_RFA_2021_.pdf, p. 31 |
+| MUT | FY2021 | 772.7 | 759.1 | -13.7 | — | non expliqué automatiquement | Mutandis_RFA_2021_.pdf, p. 31 |
+| MUT | FY2022 | 814.3 | 802.2 | -12.1 | — | non expliqué automatiquement | Mutandis_RFA_2022.pdf, p. 32 |
 | MUT | FY2023 | 1 224.5 | 1 201.5 | -22.9 | — | non expliqué automatiquement | Mutandis_RFA_2023.pdf, p. 39 |
 | MUT | FY2024 | 995.7 | 851.0 | -144.8 | — | non expliqué automatiquement | Mutandis_RFA_2024.pdf, p. 43 |
 | MUT | FY2025 | 989.2 | 828.0 | -161.2 | — | non expliqué automatiquement | Mutandis_RFA_2025.pdf, p. 17 |
 | SGTM | FY2025 | -1 179.2 | 156.0 | 1 335.2 | — | non expliqué automatiquement | SGTM_RFS_S1_26.pdf, p. 5 |
 | SGTM | H1-2026 | 326.9 | 2 400.0 | 2 073.1 | — | non expliqué automatiquement | SGTM_RFS_S1_26.pdf, p. 5 |
-| SOT | FY2020 | 278.0 | 235.0 | -43.0 | 10.7 | non expliqué automatiquement | Sothema_RFA_2021.pdf, p. 159 |
-| SOT | FY2021 | 120.6 | 126.9 | 6.4 | 15.0 | non expliqué automatiquement | Sothema_RFA_2021.pdf, p. 159 |
-| SOT | FY2022 | 294.3 | 194.0 | -100.3 | 12.7 | non expliqué automatiquement | SOTHEMA_RFA_2022.pdf, p. 156 |
-| SOT | FY2023 | 441.0 | 448.0 | 7.0 | 13.0 | non expliqué automatiquement | Sothema_RFA_2023.pdf, p. 156 |
-| SOT | FY2024 | 442.0 | 511.0 | 69.0 | 69.4 | crédit-bail / location : retirés par notre formule, comptés par la société | Sothema_RFA_2024.pdf, p. 90 |
-| SOT | FY2025 | 760.6 | 833.0 | 72.4 | 67.3 | crédit-bail / location : retirés par notre formule, comptés par la société | Sothema_RFA_2025.pdf, p. 81 |
+| SOT | FY2020 | 288.7 | 235.0 | -53.8 | — | non expliqué automatiquement | Sothema_RFA_2021.pdf, p. 159 |
+| SOT | FY2021 | 135.5 | 126.9 | -8.6 | — | non expliqué automatiquement | Sothema_RFA_2021.pdf, p. 159 |
+| SOT | FY2022 | 307.0 | 194.0 | -113.0 | — | non expliqué automatiquement | SOTHEMA_RFA_2022.pdf, p. 156 |
+| SOT | FY2023 | 454.0 | 448.0 | -6.0 | — | non expliqué automatiquement | Sothema_RFA_2023.pdf, p. 156 |
 | SOT | H1-2022 | 191.3 | 118.0 | -73.3 | — | non expliqué automatiquement | Sothema_S1_22_0.pdf, p. 2 |
 | T2S | FY2023 | 496.0 | 546.9 | 50.8 | — | non expliqué automatiquement | T2S_IPO_DR_010_2026.pdf, p. 239 |
 | T2S | FY2024 | 504.7 | 553.2 | 48.5 | — | non expliqué automatiquement | T2S_IPO_DR_010_2026.pdf, p. 239 |
 | T2S | FY2025 | 164.8 | 222.3 | 57.5 | — | non expliqué automatiquement | T2S_IPO_DR_010_2026.pdf, p. 239 |
 | T2S | H1-2026 | 794.3 | 781.3 | -13.0 | — | non expliqué automatiquement | T2S_Group_RFS_S1_26.pdf, p. 16 |
-| TGCC | FY2024 | 485.9 | 673.0 | 187.1 | 308.2 | non expliqué automatiquement | TGCC_RFA_2024.pdf, p. 25 |
-| TGCC | FY2025 | 11.5 | 554.0 | 542.5 | 771.2 | non expliqué automatiquement | TGCC_RFA_2025.pdf, p. 33 |
+| TGCC | FY2024 | 794.0 | 673.0 | -121.0 | — | non expliqué automatiquement | TGCC_RFA_2024.pdf, p. 25 |
+| TGCC | FY2025 | 782.8 | 554.0 | -228.8 | — | non expliqué automatiquement | TGCC_RFA_2025.pdf, p. 33 |
 | TQA | FY2019 | 8 053.2 | 8 345.0 | 291.8 | — | non expliqué automatiquement | Taqa_RFA_2019_0.pdf, p. 30 |
-| TQA | FY2023 | 6 758.3 | 5 522.0 | -1 236.3 | 28.4 | non expliqué automatiquement | Taqa_Morocco_RFA_2023.pdf, p. 15 |
+| TQA | FY2023 | 6 786.7 | 5 522.0 | -1 264.7 | — | non expliqué automatiquement | Taqa_Morocco_RFA_2023.pdf, p. 15 |
 | VCNE | H1-2025 | 225.9 | 157.0 | -68.9 | — | non expliqué automatiquement | Vicenne_RFS_S1_25.pdf, p. 4 |
 | VCNE | H1-2026 | 227.5 | -211.0 | -438.5 | — | non expliqué automatiquement | Vicenne_RFS_S1_26_0.pdf, p. 4 |
 | ADH | FY2019 | 5 208.3 | 5 200.0 | -8.3 | — | concordant | DPGA_RFA_2020.pdf, p. 9 |
@@ -224,7 +213,16 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | ADH | FY2023 | 4 322.9 | 4 300.0 | -22.9 | — | concordant | Addoha_RFA_2023.pdf, p. 8 |
 | ADH | FY2024 | 4 119.3 | 4 100.0 | -19.3 | — | concordant | Addoha_RFA_2024.pdf, p. 9 |
 | ADH | FY2025 | 4 385.5 | 4 385.0 | -0.5 | — | concordant | Addoha_RFA_2025.pdf, p. 9 |
+| AKD | FY2023 | 979.3 | 979.0 | -0.3 | — | concordant | Akdital_RFA_2023_0.pdf, p. 19 |
+| ARD | FY2022 | 2 437.9 | 2 438.0 | 0.1 | — | concordant | Aradei Capital RFA 2022.pdf, p. 5 |
+| ARD | FY2023 | 2 669.7 | 2 670.0 | 0.3 | — | concordant | Aradei_Capital_RFA_2023_0.pdf, p. 5 |
+| ARD | FY2024 | 2 529.0 | 2 529.0 | 0.0 | — | concordant | Aradei_Capital_RFA_2024_0.pdf, p. 5 |
+| ARD | FY2025 | 2 805.2 | 2 805.0 | -0.2 | — | concordant | Aradei_Capital_RFA_2025.pdf, p. 5 |
+| ARD | H1-2025 | 2 844.9 | 2 845.0 | 0.1 | — | concordant | Aradei_Capital_RFS_S1_25.pdf, p. 3 |
 | ARD | H1-2026 | 3 142.3 | 3 142.0 | -0.3 | — | concordant | CP_Aradei_Capital_RFS_S1_26.pdf, p. 2 |
+| GAZ | FY2023 | 347.5 | 347.5 | 0.0 | — | concordant | AFG_RFA_2024.pdf, p. 132 |
+| GAZ | FY2024 | 215.5 | 215.5 | 0.0 | — | concordant | AFG_RFA_2024.pdf, p. 132 |
+| GAZ | FY2025 | 473.5 | 473.5 | 0.0 | — | concordant | AFG_RFA_2025.pdf, p. 133 |
 | HAL | FY2023 | 3 136.4 | 3 136.4 | -0.0 | — | concordant | AutoHall_RFA_2024.pdf, p. 40 |
 | HAL | FY2024 | 2 927.1 | 2 927.1 | -0.0 | — | concordant | AutoHall_RFA_2024.pdf, p. 40 |
 | HAL | FY2025 | 3 122.4 | 3 122.4 | 0.0 | — | concordant | Auto_Hall_RFA_2025_1.pdf, p. 42 |
@@ -243,6 +241,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | MSA | FY2024 | -791.6 | -791.6 | 0.0 | — | concordant | Marsa_Maroc_RFA_2024.pdf, p. 118 |
 | MSA | FY2025 | -752.6 | -752.6 | 0.0 | — | concordant | Marsa_RFA_2025.pdf, p. 129 |
 | MUT | FY2017 | 495.6 | 491.7 | -4.0 | — | concordant | Mutandis_2018_0.pdf, p. 1 |
+| MUT | FY2019 | 314.5 | 311.4 | -3.1 | — | concordant | Mutandis_RFA_2019.pdf, p. 17 |
 | RIS | FY2019 | 1 459.5 | 1 459.5 | 0.0 | — | concordant | RISMA_RFA_2020.pdf, p. 44 |
 | RIS | FY2020 | 1 532.8 | 1 532.8 | 0.0 | — | concordant | RISMA_RFA_2020.pdf, p. 44 |
 | RIS | FY2021 | 1 790.1 | 1 790.1 | 0.0 | — | concordant | RISMA - RFA 2021.pdf, p. 39 |
@@ -255,6 +254,8 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | RIS | H1-2024 | 1 178.0 | 1 178.0 | 0.0 | — | concordant | Risma_RFS_juin_2024.pdf, p. 9 |
 | RIS | H1-2025 | 1 184.0 | 1 184.0 | 0.0 | — | concordant | Risma_RFS_S1_25.pdf, p. 9 |
 | RIS | H1-2026 | 1 030.0 | 1 029.0 | -1.0 | — | concordant | Risma_RFS_S1_2026_0.pdf, p. 10 |
+| SOT | FY2024 | 511.4 | 511.0 | -0.4 | — | concordant | Sothema_RFA_2024.pdf, p. 90 |
+| SOT | FY2025 | 827.9 | 833.0 | 5.1 | — | concordant | Sothema_RFA_2025.pdf, p. 81 |
 | SOT | H1-2024 | 487.4 | 487.0 | -0.4 | — | concordant | Sothema_RFS_juin_24.pdf, p. 29 |
 | SOT | H1-2025 | 313.0 | 312.0 | -1.0 | — | concordant | Sothema_RFS_S1_25.pdf, p. 27 |
 | SOT | H1-2026 | 684.7 | 685.0 | 0.3 | — | concordant | Sothema_RFS_S1_26.pdf, p. 31 |
@@ -266,21 +267,11 @@ La fiche « États financiers » et les ratios publiés (dette nette / EBITDA) c
 | Titre | Ratios publiés | Fiche états financiers | Société |
 |---|---|---|---|
 | ADI | 1 361.5 | 1 785.9 | — |
-| AKD | 3 370.9 | 3 676.4 | — |
-| ARD | 2 805.2 | 2 682.1 | 2 805.0 |
-| CMGP | 54.1 | 15.8 | — |
+| AKD | 3 370.9 | 3 972.6 | — |
 | DAR | -365.7 | -38.4 | — |
-| DHO | -341.1 | -388.6 | — |
 | DSW | 208.6 | 237.3 | — |
-| GAZ | 473.5 | -127.6 | 473.5 |
-| HPS | 196.0 | 166.2 | — |
-| LES | 4.0 | -290.0 | — |
 | MNG | 10 933.2 | 12 641.1 | — |
 | NEJ | 181.2 | 544.4 | — |
 | SGTM | -84.5 | -1 179.2 | 156.0 |
-| SNA | -397.4 | -491.6 | — |
-| SOT | 827.9 | 760.6 | 833.0 |
 | T2S | 222.3 | 164.8 | 222.3 |
-| TGCC | 782.8 | 11.5 | 554.0 |
-| TMA | -288.6 | -904.9 | — |
 | VCNE | -368.7 | 155.0 | — |

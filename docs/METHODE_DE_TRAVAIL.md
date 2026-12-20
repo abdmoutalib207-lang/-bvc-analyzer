@@ -68,7 +68,10 @@ avis de la Bourse) ; elle est ensuite traitée en six étapes, dans cet ordre :
    dettes financières, crédit-bail et location compris, + trésorerie passif
    − trésorerie actif − titres de placement ; `definition_unique.etat` =
    « conforme ». Le chiffre de la société, quand elle l'imprime, va à côté
-   dans `dette_nette_publiee`.
+   dans `dette_nette_publiee`. **En comptes sociaux**, le crédit-bail est hors
+   bilan : ses redevances restant à payer (état B10, non actualisées, intérêts
+   compris) sont **citées à côté de la dette nette, sans y être ajoutées**
+   (décision du 20/12/2026).
 4. **Expliquer tout écart de plus de 1 %**, avec MS Screener comme avec le
    chiffre de la société, dans la cellule.
 5. **Régénérer et relire** : `python3 tools/dette_definition_unique.py
