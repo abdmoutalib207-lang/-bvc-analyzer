@@ -3239,7 +3239,8 @@ function CompanyLogo({
   }, initials));
 }
 const RSIGauge = ({
-  value
+  value,
+  asof
 }) => {
   if (value == null || !isFinite(value)) return React.createElement("div", {
     style: {
@@ -3326,7 +3327,7 @@ const RSIGauge = ({
     }
   }, React.createElement(Terme, {
     id: "rsi"
-  }, "RSI (14)")));
+  }, "RSI (14)"), asof ? ` · au ${jjmm(asof)}` : ""));
 };
 const RedFlags = ({
   alertes
@@ -5313,7 +5314,7 @@ const StockChart = ({
     style: {
       color: "#00e5a0"
     }
-  }, "\u25CF "), "RSI:", (r.rsi ?? r.rsi14) != null ? (r.rsi ?? r.rsi14).toFixed(0) : "—", " \xB7 MA20:", r.ma20 ? px(r.ma20) : "—", " \xB7 MA50:", r.ma50 ? px(r.ma50) : "—", " \xB7 MA200:", r.ma200 ? px(r.ma200) : "—")), showFib && React.createElement("div", {
+  }, "\u25CF "), "RSI", meta(r).asof ? ` au ${jjmm(meta(r).asof)}` : "", ":", (r.rsi ?? r.rsi14) != null ? (r.rsi ?? r.rsi14).toFixed(0) : "—", " \xB7 MA20:", r.ma20 ? px(r.ma20) : "—", " \xB7 MA50:", r.ma50 ? px(r.ma50) : "—", " \xB7 MA200:", r.ma200 ? px(r.ma200) : "—")), showFib && React.createElement("div", {
     style: {
       display: "flex",
       gap: 8,
@@ -6888,6 +6889,10 @@ const Ranking = ({
     return !v;
   });
   const lcMarche = libelleMarche(rows, null, new Date());
+  const seanceRSI = rows.reduce((a, x) => {
+    const d = meta(x).asof;
+    return d && d > a ? d : a;
+  }, "");
   const semaineCommune = useMemo(() => {
     const n = {};
     rows.forEach(r => {
@@ -7102,11 +7107,11 @@ const Ranking = ({
   }, sorted.length, "/", group === "MASI1" ? 19 : rows.length, " titres"), React.createElement("button", {
     className: "reglage-tel",
     onClick: () => {
-      const cols = ["TICKER BVC", "CODE INTERNE", "NOM", "SECTEUR", "PRIX", "VAR%", "PE", "DIV%", "RSI", "SCORE_BVC", "ETAT_SCORE_BVC", "COUVERTURE_PCT", "TRANCHE", "VERSION_SCORE_BVC"];
+      const cols = ["TICKER BVC", "CODE INTERNE", "NOM", "SECTEUR", "PRIX", "VAR%", "PE", "DIV%", "RSI_JOUR", "DATE_RSI", "SCORE_BVC", "SEMAINE_SCORE_BVC", "ETAT_SCORE_BVC", "COUVERTURE_PCT", "TRANCHE", "VERSION_SCORE_BVC"];
       const rows_csv = sorted.map(r => {
         const s = r.score_bvc || {};
         const v = valeurBVC(r);
-        return [tk(r), r.symbol, r.name || "", r.sector || "", r.price || "", r.chg || "", perNS(r.pe, r.bpa_12m ?? r.bpa) ? "n.s." : r.pe?.toFixed(1) || "", r.div?.toFixed(2) || "", r.rsi?.toFixed(1) || "", v == null ? "" : String(v), s.etat || "non publié", s.couverture_pct ?? "", trancheTexte(r), s.version || ""];
+        return [tk(r), r.symbol, r.name || "", r.sector || "", r.price || "", r.chg || "", perNS(r.pe, r.bpa_12m ?? r.bpa) ? "n.s." : r.pe?.toFixed(1) || "", r.div?.toFixed(2) || "", r.rsi?.toFixed(1) || "", meta(r).asof || "", v == null ? "" : String(v), (s.semaine || {}).fin || "", s.etat || "non publié", s.couverture_pct ?? "", trancheTexte(r), s.version || ""];
       });
       const csv = "﻿" + [cols, ...rows_csv].map(r => r.join(";")).join("\n");
       const blob = new Blob([csv], {
@@ -7314,7 +7319,14 @@ const Ranking = ({
       }
     }, React.createElement(Terme, {
       id: "cours_seance"
-    }, lcMarche.court)), h === "SCORE BVC" && semaineCommune && React.createElement("div", {
+    }, lcMarche.court)), h === "RSI" && seanceRSI && React.createElement("div", {
+      style: {
+        fontSize: 9.5,
+        color: "#8892a4",
+        letterSpacing: 0,
+        fontWeight: 400
+      }
+    }, "au ", jjmm(seanceRSI)), h === "SCORE BVC" && semaineCommune && React.createElement("div", {
       className: "semaine-score",
       style: {
         fontSize: 9.5,
@@ -10971,7 +10983,7 @@ const ScoreBVC = ({
         marginTop: 2,
         overflowWrap: "anywhere"
       }
-    }, f.mesure));
+    }, f.mesure, k === "momentum" && f.mesure && s.semaine && s.semaine.fin ? ` — RSI de la semaine close (${jjmm(s.semaine.fin)}), utilisé par le score` : ""));
   }), React.createElement("div", {
     style: {
       fontSize: 10.5,
@@ -13700,7 +13712,8 @@ const Detail = ({
       color: "#8892a4"
     }
   }, r.adx > 40 ? "tendance forte" : r.adx > 25 ? "tendance" : r.adx > 20 ? "émergente" : "range", r.adx_pdi > r.adx_mdi ? " ▲" : " ▼")))), React.createElement(RSIGauge, {
-    value: rsiVal
+    value: rsiVal,
+    asof: meta(r).asof
   }))), r.niveaux && React.createElement("div", {
     className: "carte",
     style: {
