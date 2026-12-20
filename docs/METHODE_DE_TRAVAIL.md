@@ -47,6 +47,41 @@
     une erreur dans `ERRORS.md` ; une erreur qui peut revenir devient un test ;
     un piège propre à un agent va dans sa définition.
 
+## À chaque nouvelle publication de comptes
+
+> Demande de Noureddine le 20/12/2026 : « adopter cette méthode de collecte et
+> de contrôle pour les prochaines publications et résultats financiers
+> officiels des sociétés, à chaque nouvelle publication ». Accord le même jour.
+> Garde-fou : `tests/test_publications_a_venir.py` (périodes clôturant après
+> le 30/06/2026).
+
+Le collecteur repère la publication (dépôt AMMC, communiqué de l'émetteur,
+avis de la Bourse) ; elle est ensuite traitée en six étapes, dans cet ordre :
+
+1. **Relever** chaque chiffre dans `datasets/etats_financiers/<TICKER>.json` :
+   document, page, citation, unité de la pièce, périmètre, statut (skill
+   `releve-etats-financiers`). Un chiffre introuvable reste vide avec sa raison.
+2. **Comparer à MS Screener APRÈS la lecture**, jamais avant : chaque cellule
+   porte son `controle_ms`, et chaque écart son arbitrage pièce en main (quel
+   chiffre est juste, et pourquoi).
+3. **Dette nette selon la définition unique** (décision du 20/12/2026) :
+   dettes financières, crédit-bail et location compris, + trésorerie passif
+   − trésorerie actif − titres de placement ; `definition_unique.etat` =
+   « conforme ». Le chiffre de la société, quand elle l'imprime, va à côté
+   dans `dette_nette_publiee`.
+4. **Expliquer tout écart de plus de 1 %**, avec MS Screener comme avec le
+   chiffre de la société, dans la cellule.
+5. **Régénérer et relire** : `python3 tools/dette_definition_unique.py
+   --ecrire`, `python3 pipeline/etats_publies.py`, puis
+   `python3 tools/revue_fondamentaux.py` ; tests ciblés puis suite complète ;
+   contre-vérification à l'aveugle par `verificateur-finance` (au moins 12
+   cellules, graine écrite).
+6. **Livrer une petite PR** par société avec le compte rendu fait / non
+   trouvé / questions. La fusion attend l'accord écrit (étape 9 du cycle).
+
+Les tâches programmées qui collectent ou lisent les comptes suivent cette
+section ; elles ouvrent une PR et **ne fusionnent jamais**.
+
 ## Les interdits permanents (rappel)
 
 Jamais de clé ni de jeton demandé ; jamais de TLS désactivé ; pas de rétro-
