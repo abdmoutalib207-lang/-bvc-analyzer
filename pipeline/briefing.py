@@ -1287,6 +1287,13 @@ def composer(data: dict, series=None, contexte=None) -> dict:
         b["non_mesurable"].append(
             f"la lecture détaillée de la séance — erreur à la composition ({e})")
 
+    try:
+        b["parties"] = parties(b, data, contexte if contexte is not None
+                               else charger_contexte())
+    except Exception as e:                                # noqa: BLE001
+        b["non_mesurable"].append(
+            f"la présentation en six parties — erreur à la composition ({e})")
+
     # ⚠️ CE QUE CE BRIEFING NE SAIT PAS, ÉNONCÉ DANS LE BRIEFING LUI-MÊME.
     # Une limite écrite dans la documentation n'est pas lue ; écrite dans le
     # produit, elle l'est.
@@ -1295,6 +1302,119 @@ def composer(data: dict, series=None, contexte=None) -> dict:
         "cours et des volumes, il ne mesure pas de causes")
 
     return b
+
+
+# ── Les six parties — 20/12/2026, demande de Noureddine ─────────────────────
+#
+# Format repris d'un exemple de « briefing de préouverture » : synthèse,
+# activité, valeurs suivies, scénarios, macro, tableau des niveaux, lecture.
+# Trois écarts voulus, décidés le 20/12 :
+#   - les scénarios ne portent JAMAIS de probabilité subjective : le produit
+#     publie des fréquences observées, avec effectif et période (PR à venir) ;
+#   - les niveaux sont des extrêmes datés, pas des « supports » ;
+#   - « Lecture de la séance » remplace « verdict », sans mot d'action.
+# Chaque partie dit sa source ; un chiffre absent porte sa raison.
+
+SOURCE_INDICE = "synthèse d'indice d'une société de bourse agréée (MASI, MASI 20, largeur, montant)"
+SOURCE_TITRES = "cours, montants et chandelles publiés par le moteur"
+
+
+def _absent(raison: str) -> dict:
+    return {"valeur": None, "raison": raison}
+
+
+def parties(b: dict, data: dict, contexte: dict, bougies=None) -> dict:
+    """Les six parties du briefing, construites sur ce qui est déjà mesuré.
+    Fonction pure si `bougies` est fourni."""
+    seance = b.get("seance") or ""
+    masi = data.get("masi") or {}
+    m20 = data.get("masi20") or {}
+    titres = {x.get("symbol"): x for x in data.get("tickers") or []}
+    jour = ((contexte or {}).get("marche") or {}).get(seance) or {}
+
+    def chiffre(v, raison):
+        v = _n(v)
+        return v if v is not None else _absent(raison)
+
+    m20_ok = str(m20.get("asof") or "")[:10] == seance
+    synthese = {
+        "source": SOURCE_INDICE, "seance": seance,
+        "masi": {"cours": _n(masi.get("value")),
+                 "variation_pct": _n(masi.get("change_pct")),
+                 "asof": masi.get("asof")},
+        "masi20": ({"cours": _n(m20.get("value")),
+                    "variation_pct": _n(m20.get("change_pct")),
+                    "ytd_pct": _n(m20.get("ytd_pct")), "asof": m20.get("asof")}
+                   if m20_ok else _absent("MASI 20 non relevé pour cette séance")),
+        "ytd_pct": chiffre(masi.get("ytd_pct"), "la source ne l'a pas servi"),
+        "capitalisation_dh": chiffre(jour.get("capitalisation"),
+                                     "absente de l'état du marché de la séance"),
+        "montant_dh": chiffre(masi.get("volume_mad"), "montant non servi par l'indice"),
+        "fait_marquant": (b.get("constats") or [None])[0],
+    }
+
+    v = b.get("veille") or {}
+    activite = {
+        "source": SOURCE_INDICE,
+        "montant_dh": synthese["montant_dh"],
+        "titres_echanges": _n(masi.get("titres_echanges")),
+        "transactions": _n(masi.get("transactions")),
+        "valeurs_traitees": _n(masi.get("valeurs_traitees")),
+        "ecart_veille_pct": _n(v.get("ecart_volume_pct")),
+        "concentration": b.get("concentration"),
+        "volumes_inhabituels": b.get("volumes") or [],
+        # ⚠️ Le marché de blocs n'est PAS séparé par nos sources : on ne
+        # l'invente pas en retranchant un montant supposé.
+        "blocs": _absent("la source ne sépare pas le marché de blocs du "
+                         "marché central : montant total seulement"),
+    }
+
+    a = b.get("a_surveiller") or {}
+    suivis = list(a.get("a_bouge") or []) + list(a.get("a_publie") or [])
+    if bougies is None:
+        bougies = lire_bougies([x.get("symbol") for x in suivis],
+                               (contexte or {}).get("dossier_bougies"))
+    valeurs = []
+    for x in suivis:
+        sym = x.get("symbol")
+        t = titres.get(sym) or {}
+        f = _extremes_fenetre((bougies or {}).get(sym) or [], seance,
+                              N_SEANCES_NIVEAUX)
+        valeurs.append({
+            "symbol": sym, "name": x.get("name") or t.get("name"),
+            "cloture": _n(t.get("price")), "variation_pct": _n(t.get("chg")),
+            "montant_dh": _n(x.get("echange_dh") or t.get("echange_dh")),
+            "zone_basse": f["plus_bas"] if f else None,
+            "zone_haute": f["plus_haut"] if f else None,
+            "fenetre": f,
+            "diagnostic": " ; ".join(c.get("texte", "") for c in
+                                     x.get("criteres") or []) or None})
+
+    nm = (b.get("niveaux") or {}).get("masi")
+    tableau = ([{"libelle": "MASI", **nm}] if nm else []) + [
+        {"libelle": code_affiche(x["symbol"]), "cloture": x["cloture"],
+         "zone_basse": x["zone_basse"], "zone_haute": x["zone_haute"],
+         "fenetre": x["fenetre"]} for x in valeurs]
+
+    return {
+        "synthese": synthese,
+        "activite": activite,
+        "valeurs_suivies": {"source": SOURCE_TITRES,
+                            "regle": a.get("_regle"),
+                            "n_seances": N_SEANCES_NIVEAUX,
+                            "titres": valeurs},
+        "scenarios": _absent("fréquences observées en préparation : aucune "
+                             "probabilité subjective n'est publiée"),
+        "macro": {"source": "TradingView — contrats les plus proches",
+                  "matieres": b.get("matieres") or []}
+                 if b.get("matieres") else
+                 _absent("matières premières non relevées le jour de la séance"),
+        "niveaux": {"n_seances": N_SEANCES_NIVEAUX,
+                    "avertissement": "extrêmes datés, pas des supports ni des "
+                                     "objectifs", "lignes": tableau},
+        "lecture": {"titre": "Lecture de la séance",
+                    "constats": list(b.get("constats") or [])},
+    }
 
 
 # ── Les trois moments de la journée — ajouté le 29/09/2026 ─────────────────
