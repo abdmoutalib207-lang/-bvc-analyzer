@@ -962,6 +962,7 @@ def charger_contexte(racine=None) -> dict:
             "masi": lire("pipeline/masi_history.json", "seances"),
             "depots": lire("pipeline/depots_ammc.json", "entrees") or [],
             "seance_marche": lire("pipeline/seance_marche.json", "seances"),
+            "physionomie": lire("pipeline/physionomie_history.json", "seances"),
             "resultats_s1": lire("datasets/resultats_s1_2026.json", "titres"),
             "dossier_bougies": str(r / "pipeline" / "candles")}
 
@@ -1363,11 +1364,36 @@ def parties(b: dict, data: dict, contexte: dict, bougies=None) -> dict:
         "ecart_veille_pct": _n(v.get("ecart_volume_pct")),
         "concentration": b.get("concentration"),
         "volumes_inhabituels": b.get("volumes") or [],
-        # ⚠️ Le marché de blocs n'est PAS séparé par nos sources : on ne
-        # l'invente pas en retranchant un montant supposé.
-        "blocs": _absent("la source ne sépare pas le marché de blocs du "
-                         "marché central : montant total seulement"),
+        # ⚠️ Le marché de blocs n'est PAS séparé par nos sources de séance :
+        # il vient du bulletin de la cote (`pipeline/bulletin_cote.py`), et
+        # seulement s'il a été relevé pour CETTE séance. On ne l'invente pas.
+        "blocs": _absent("bulletin de la cote de la séance non relevé : "
+                         "marché de blocs, transferts et apports inconnus"),
     }
+    phys = ((contexte or {}).get("physionomie") or {}).get(seance)
+    if phys:
+        mk = phys.get("marches") or {}
+        central = (mk.get("marche_central") or {}).get("montant_dh")
+        hors = {k: {"libelle": x.get("libelle"), "montant_dh": x.get("montant_dh"),
+                    "quantite": x.get("quantite"), "contrats": x.get("contrats"),
+                    "instruments": [{c: i.get(c) for c in
+                                     ("nom", "cours", "quantite", "montant_dh")}
+                                    for i in x.get("instruments") or []]}
+                for k, x in mk.items() if k != "marche_central"}
+        blocs = mk.get("marche_de_blocs")
+        activite.update({
+            "source_bulletin": phys.get("source"),
+            "marche_central_bulletin_dh": central,
+            "ecart_central_indice_dh": (round(central - masi["volume_mad"], 2)
+                                        if central is not None
+                                        and _n(masi.get("volume_mad")) is not None
+                                        else None),
+            "hors_marche_central": hors,
+            "total_general_dh": (phys.get("total_general") or {}).get("montant_dh"),
+            # Aucun bloc ce jour-là : zéro, constaté sur le bulletin.
+            "blocs": {"valeur": blocs["montant_dh"] if blocs else 0.0,
+                      "instruments": hors.get("marche_de_blocs", {}).get("instruments", [])},
+        })
 
     a = b.get("a_surveiller") or {}
     suivis = list(a.get("a_bouge") or []) + list(a.get("a_publie") or [])
