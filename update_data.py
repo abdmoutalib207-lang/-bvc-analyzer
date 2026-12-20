@@ -1899,6 +1899,16 @@ def _dater_synthese_par_son_contenu(ligne, asof, seances=None, aujourd_hui=None)
     return None
 
 
+def _jour_sans_seance(date_iso):
+    """Vrai si la Bourse ne cote pas ce jour-là : samedi, dimanche ou férié
+    à date fixe. Un férié mobile n'est pas connu ici : faux par défaut."""
+    try:
+        jour = datetime.strptime(str(date_iso)[:10], "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return False
+    return jour.weekday() >= 5 or bool(est_ferie_fixe(jour.isoformat()))
+
+
 def fetch_masi_cdg():
     """Indice MASI depuis CDG Capital Bourse. Renvoie None si indisponible.
 
@@ -1927,6 +1937,18 @@ def fetch_masi_cdg():
             j, mo, a = brut[:10].split("/")
             asof = f"{a}-{mo}-{j}"
         asof = _dater_synthese_par_son_contenu(ligne, asof)
+        # ⚠️ 20/12/2026 — UNE LIGNE DATÉE D'UN SAMEDI. Au passage manuel du
+        # dimanche 20/12, CDG servait `DateCotation` au 19/12, un samedi :
+        # cours 16 186,88 (+0,21 %), mais largeur et montant échangé copiés
+        # au centime de la séance du 18. La date a gagné l'arbitrage contre
+        # IDBourse (18/12), la ligne s'est inscrite dans les deux historiques
+        # et le faux MASI a été publié ; le contrôle de séance n'a échoué
+        # qu'après. Même famille que le 06/11 : une date fictive ne doit
+        # jamais participer à un arbitrage. Un jour où la Bourse ne cote
+        # pas, la ligne est écartée avant toute écriture.
+        if asof and _jour_sans_seance(asof):
+            logger.warning(f"MASI CDG daté du {asof}, jour sans séance — ligne écartée")
+            return None
         # ⚠️ TRENTE CHAMPS SERVIS, TROIS LUS — corrigé le 24/09/2026.
         #
         # Le CLAUDE.md le signalait depuis le 28/08 : « l'endpoint livre en
@@ -1997,9 +2019,9 @@ def fetch_masi():
             reference = IDB_ASOF or derniere_seance_connue()
         except Exception:
             reference = IDB_ASOF
-        # Un férié à date fixe tranche à lui seul : la Bourse n'a pas coté,
+        # Un week-end ou un férié à date fixe tranche à lui seul : la Bourse n'a pas coté,
         # donc l'indice ne peut pas être celui du jour.
-        impossible = est_ferie_fixe(asof)
+        impossible = _jour_sans_seance(asof)
         perime = (bool(reference) and bool(asof) and asof < reference) or impossible
         # Quand la source se date d'un jour sans cotation, sa date est fausse
         # et l'afficher telle quelle ferait mentir le badge (« ⚠ 21/08 » pour
@@ -2034,7 +2056,7 @@ def _arbitrer_masi(cdg, idb, reference):
         asof = cdg.get("asof")
         # Périmé si la séance de l'indice est antérieure à celle des cours,
         # ou si la source le date d'un jour où la Bourse n'a pas coté.
-        perime = bool(est_ferie_fixe(asof)) or (
+        perime = bool(_jour_sans_seance(asof)) or (
             bool(reference) and bool(asof) and asof < reference)
         if idb and idb.get("asof") and (cdg.get("asof") or "") > idb["asof"]:
             logger.info(f"MASI : CDG au {asof} devance IDBourse au "
