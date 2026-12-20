@@ -191,6 +191,11 @@
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -445,6 +450,11 @@
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -699,6 +709,11 @@
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -895,9 +910,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 999.0,
+     "valeur_mdh": 1085.7,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees - derives_de_couverture_retires — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_de_couverture_retires — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 138.6,
@@ -947,22 +962,6 @@
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
       },
-      "dettes_de_location_retirees": {
-       "valeur_mdh": 86.7,
-       "unite_source": "MMAD",
-       "valeur_source": "86,7",
-       "document": "Cosumar_RFA_2019.pdf",
-       "page": 50,
-       "citation": "- Dettes liées aux contrats à droit d'usage 86,7",
-       "entete_colonnes": "PASSIF (En millions de dirhams) 31-déc-19 31-déc-18",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
       "derives_de_couverture_retires": {
        "valeur_mdh": 13.0,
        "unite_source": "MMAD",
@@ -986,7 +985,6 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "dettes de location (86,7 MMAD, retirées ; bilan p.50)",
       "dérivés de couverture (13,0 MMAD, retirés ; bilan p.50)"
      ],
      "composantes_incluses": {
@@ -995,7 +993,32 @@
       "tresorerie": "tresorerie",
       "dettes_de_location_retirees": "dettes de location retirees",
       "derives_de_couverture_retires": "derives de couverture retires"
-     }
+     },
+     "composantes_reintegrees": {
+      "dettes_de_location_retirees": {
+       "valeur_mdh": 86.7,
+       "unite_source": "MMAD",
+       "valeur_source": "86,7",
+       "document": "Cosumar_RFA_2019.pdf",
+       "page": 50,
+       "citation": "- Dettes liées aux contrats à droit d'usage 86,7",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 31-déc-19 31-déc-18",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "valeur_avant_definition_unique": 999.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 86.7
+     },
+     "note": "crédit-bail et location compris (86,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 1655.1,
@@ -1189,9 +1212,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1529.4,
+     "valeur_mdh": 1614.2,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees - derives_de_couverture_retires — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_de_couverture_retires — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 86.4,
@@ -1241,22 +1264,6 @@
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
       },
-      "dettes_de_location_retirees": {
-       "valeur_mdh": 84.8,
-       "unite_source": "MMAD",
-       "valeur_source": "84,8",
-       "document": "Cosumar_RFA 2020.pdf",
-       "page": 49,
-       "citation": "- Dettes liées aux contrats à droit d'usage 84,8 86,7",
-       "entete_colonnes": "PASSIF (En millions de dirhams) 31-déc-20 31-déc-19",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
       "derives_de_couverture_retires": {
        "valeur_mdh": 44.0,
        "unite_source": "MMAD",
@@ -1280,7 +1287,6 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "dettes de location (84,8 MMAD, retirées ; bilan p.49)",
       "dérivés de couverture (44,0 MMAD, retirés ; bilan p.49)"
      ],
      "composantes_incluses": {
@@ -1289,7 +1295,32 @@
       "tresorerie": "tresorerie",
       "dettes_de_location_retirees": "dettes de location retirees",
       "derives_de_couverture_retires": "derives de couverture retires"
-     }
+     },
+     "composantes_reintegrees": {
+      "dettes_de_location_retirees": {
+       "valeur_mdh": 84.8,
+       "unite_source": "MMAD",
+       "valeur_source": "84,8",
+       "document": "Cosumar_RFA 2020.pdf",
+       "page": 49,
+       "citation": "- Dettes liées aux contrats à droit d'usage 84,8 86,7",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 31-déc-20 31-déc-19",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "valeur_avant_definition_unique": 1529.4,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 84.8
+     },
+     "note": "crédit-bail et location compris (84,8 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 679.6,
@@ -1492,9 +1523,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 377.3,
+     "valeur_mdh": 452.6,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 76.9,
@@ -1543,7 +1574,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
+     ],
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financieres nc",
+      "dettes_financieres_c": "dettes financieres c",
+      "tresorerie": "tresorerie",
+      "dettes_de_location_retirees": "dettes de location retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_de_location_retirees": {
        "valeur_mdh": 75.3,
        "unite_source": "MMAD",
@@ -1561,21 +1608,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 377.3,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 75.3
      },
-     "composantes_exclues": [
-      "dettes de location (75,3 MMAD, retirées ; bilan p.84)",
-      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
-     ],
-     "composantes_incluses": {
-      "dettes_financieres_nc": "dettes financieres nc",
-      "dettes_financieres_c": "dettes financieres c",
-      "tresorerie": "tresorerie",
-      "dettes_de_location_retirees": "dettes de location retirees"
-     }
+     "note": "crédit-bail et location compris (75,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 2073.2,
@@ -1839,11 +1878,15 @@
      "composantes_exclues": [
       "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
      ],
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce",
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financieres nc",
       "dettes_financieres_c": "dettes financieres c",
       "tresorerie": "tresorerie"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2108,11 +2151,15 @@
      "composantes_exclues": [
       "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
      ],
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce",
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financieres nc",
       "dettes_financieres_c": "dettes financieres c",
       "tresorerie": "tresorerie"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2386,11 +2433,15 @@
      "composantes_exclues": [
       "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
      ],
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce",
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financieres nc",
       "dettes_financieres_c": "dettes financieres c",
       "tresorerie": "tresorerie"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2665,11 +2716,15 @@
      "composantes_exclues": [
       "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
      ],
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce",
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financieres nc",
       "dettes_financieres_c": "dettes financieres c",
       "tresorerie": "tresorerie"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2941,7 +2996,11 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce ; les dettes financières courantes peuvent comprendre des dérivés de couverture non isolés"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce ; les dettes financières courantes peuvent comprendre des dérivés de couverture non isolés. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": 1155.0,
@@ -3135,9 +3194,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1516.9,
+     "valeur_mdh": 1606.7,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees - derives_de_couverture_retires — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_de_couverture_retires — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 141.5,
@@ -3187,22 +3246,6 @@
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
       },
-      "dettes_de_location_retirees": {
-       "valeur_mdh": 89.8,
-       "unite_source": "MMAD",
-       "valeur_source": "89,8",
-       "document": "Cosumar_RFS_juin_2020.pdf",
-       "page": 12,
-       "citation": "- Dettes liées aux contrats à droit d'usage 89,8 86,7",
-       "entete_colonnes": "PASSIF (En millions de dirhams) 30-juin-20 31-déc-19",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
       "derives_de_couverture_retires": {
        "valeur_mdh": 23.0,
        "unite_source": "MMAD",
@@ -3226,7 +3269,6 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "dettes de location (89,8 MMAD, retirées ; bilan p.12)",
       "dérivés de couverture (23,0 MMAD, retirés ; bilan p.12)"
      ],
      "composantes_incluses": {
@@ -3235,7 +3277,32 @@
       "tresorerie": "tresorerie",
       "dettes_de_location_retirees": "dettes de location retirees",
       "derives_de_couverture_retires": "derives de couverture retires"
-     }
+     },
+     "composantes_reintegrees": {
+      "dettes_de_location_retirees": {
+       "valeur_mdh": 89.8,
+       "unite_source": "MMAD",
+       "valeur_source": "89,8",
+       "document": "Cosumar_RFS_juin_2020.pdf",
+       "page": 12,
+       "citation": "- Dettes liées aux contrats à droit d'usage 89,8 86,7",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30-juin-20 31-déc-19",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "valeur_avant_definition_unique": 1516.9,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 89.8
+     },
+     "note": "crédit-bail et location compris (89,8 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": -289.7,
@@ -3429,9 +3496,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 836.9,
+     "valeur_mdh": 920.2,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees - derives_de_couverture_retires — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_de_couverture_retires — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 84.9,
@@ -3481,22 +3548,6 @@
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
       },
-      "dettes_de_location_retirees": {
-       "valeur_mdh": 83.3,
-       "unite_source": "MMAD",
-       "valeur_source": "83,3",
-       "document": "RFS-Cosumar-2021.pdf",
-       "page": 12,
-       "citation": "- Dettes liées aux contrats à droit d'usage 83,3 84,8",
-       "entete_colonnes": "PASSIF (En millions de dirhams) 30-juin-21 31-déc-20",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
       "derives_de_couverture_retires": {
        "valeur_mdh": 4.3,
        "unite_source": "MMAD",
@@ -3520,7 +3571,6 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "dettes de location (83,3 MMAD, retirées ; bilan p.12)",
       "dérivés de couverture (4,3 MMAD, retirés ; bilan p.12)"
      ],
      "composantes_incluses": {
@@ -3529,7 +3579,32 @@
       "tresorerie": "tresorerie",
       "dettes_de_location_retirees": "dettes de location retirees",
       "derives_de_couverture_retires": "derives de couverture retires"
-     }
+     },
+     "composantes_reintegrees": {
+      "dettes_de_location_retirees": {
+       "valeur_mdh": 83.3,
+       "unite_source": "MMAD",
+       "valeur_source": "83,3",
+       "document": "RFS-Cosumar-2021.pdf",
+       "page": 12,
+       "citation": "- Dettes liées aux contrats à droit d'usage 83,3 84,8",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30-juin-21 31-déc-20",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "valeur_avant_definition_unique": 836.9,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 83.3
+     },
+     "note": "crédit-bail et location compris (83,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 905.0,
@@ -3723,9 +3798,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 434.9,
+     "valeur_mdh": 507.3,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 74.0,
@@ -3774,7 +3849,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
+     ],
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financieres nc",
+      "dettes_financieres_c": "dettes financieres c",
+      "tresorerie": "tresorerie",
+      "dettes_de_location_retirees": "dettes de location retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_de_location_retirees": {
        "valeur_mdh": 72.4,
        "unite_source": "MMAD",
@@ -3792,21 +3883,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 434.9,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 72.4
      },
-     "composantes_exclues": [
-      "dettes de location (72,4 MMAD, retirées ; bilan p.11)",
-      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
-     ],
-     "composantes_incluses": {
-      "dettes_financieres_nc": "dettes financieres nc",
-      "dettes_financieres_c": "dettes financieres c",
-      "tresorerie": "tresorerie",
-      "dettes_de_location_retirees": "dettes de location retirees"
-     }
+     "note": "crédit-bail et location compris (72,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 80.8,
@@ -4000,9 +4083,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 287.3,
+     "valeur_mdh": 357.2,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 71.4,
@@ -4051,7 +4134,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
+     ],
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financieres nc",
+      "dettes_financieres_c": "dettes financieres c",
+      "tresorerie": "tresorerie",
+      "dettes_de_location_retirees": "dettes de location retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_de_location_retirees": {
        "valeur_mdh": 69.9,
        "unite_source": "MMAD",
@@ -4069,21 +4168,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 287.3,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 69.9
      },
-     "composantes_exclues": [
-      "dettes de location (69,9 MMAD, retirées ; bilan p.13)",
-      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
-     ],
-     "composantes_incluses": {
-      "dettes_financieres_nc": "dettes financieres nc",
-      "dettes_financieres_c": "dettes financieres c",
-      "tresorerie": "tresorerie",
-      "dettes_de_location_retirees": "dettes de location retirees"
-     }
+     "note": "crédit-bail et location compris (69,9 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 816.5,
@@ -4277,9 +4368,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 104.9,
+     "valeur_mdh": 185.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 81.6,
@@ -4328,7 +4419,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
+     ],
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financieres nc",
+      "dettes_financieres_c": "dettes financieres c",
+      "tresorerie": "tresorerie",
+      "dettes_de_location_retirees": "dettes de location retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_de_location_retirees": {
        "valeur_mdh": 80.1,
        "unite_source": "MMAD",
@@ -4346,21 +4453,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 104.9,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 80.1
      },
-     "composantes_exclues": [
-      "dettes de location (80,1 MMAD, retirées ; bilan p.14)",
-      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
-     ],
-     "composantes_incluses": {
-      "dettes_financieres_nc": "dettes financieres nc",
-      "dettes_financieres_c": "dettes financieres c",
-      "tresorerie": "tresorerie",
-      "dettes_de_location_retirees": "dettes de location retirees"
-     }
+     "note": "crédit-bail et location compris (80,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 1421.7,
@@ -4554,9 +4653,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 664.4,
+     "valeur_mdh": 739.1,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees - derives_de_couverture_retires — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_de_couverture_retires — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 76.2,
@@ -4606,22 +4705,6 @@
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
       },
-      "dettes_de_location_retirees": {
-       "valeur_mdh": 74.7,
-       "unite_source": "MMAD",
-       "valeur_source": "74,7",
-       "document": "Cosumar_RFS_S1_25.pdf",
-       "page": 13,
-       "citation": "- Dettes liées aux contrats à droit d'usage 74,7 75,3",
-       "entete_colonnes": null,
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
       "derives_de_couverture_retires": {
        "valeur_mdh": 118.3,
        "unite_source": "MMAD",
@@ -4645,7 +4728,6 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "dettes de location (74,7 MMAD, retirées ; bilan p.13)",
       "dérivés de couverture (118,3 MMAD, retirés ; bilan p.13)"
      ],
      "composantes_incluses": {
@@ -4654,7 +4736,32 @@
       "tresorerie": "tresorerie",
       "dettes_de_location_retirees": "dettes de location retirees",
       "derives_de_couverture_retires": "derives de couverture retires"
-     }
+     },
+     "composantes_reintegrees": {
+      "dettes_de_location_retirees": {
+       "valeur_mdh": 74.7,
+       "unite_source": "MMAD",
+       "valeur_source": "74,7",
+       "document": "Cosumar_RFS_S1_25.pdf",
+       "page": 13,
+       "citation": "- Dettes liées aux contrats à droit d'usage 74,7 75,3",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "valeur_avant_definition_unique": 664.4,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 74.7
+     },
+     "note": "crédit-bail et location compris (74,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": -38.9,
@@ -4848,9 +4955,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1444.9,
+     "valeur_mdh": 1465.7,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - dettes_de_location_retirees — INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes, dettes financières courantes (établissements de crédit), trésorerie et équivalents ; NON INCLUS : dettes de location et dérivés de couverture quand la pièce les isole (montants cités), provisions, autres créditeurs. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 22.4,
@@ -4899,7 +5006,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
+     ],
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financieres nc",
+      "dettes_financieres_c": "dettes financieres c",
+      "tresorerie": "tresorerie",
+      "dettes_de_location_retirees": "dettes de location retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_de_location_retirees": {
        "valeur_mdh": 20.8,
        "unite_source": "MMAD",
@@ -4917,21 +5040,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 1444.9,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 20.8
      },
-     "composantes_exclues": [
-      "dettes de location (20,8 MMAD, retirées ; bilan p.15)",
-      "dérivés de couverture : néant, sous-ligne crédits = total des courantes"
-     ],
-     "composantes_incluses": {
-      "dettes_financieres_nc": "dettes financieres nc",
-      "dettes_financieres_c": "dettes financieres c",
-      "tresorerie": "tresorerie",
-      "dettes_de_location_retirees": "dettes de location retirees"
-     }
+     "note": "crédit-bail et location compris (20,8 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": -1104.7,

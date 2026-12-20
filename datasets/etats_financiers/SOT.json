@@ -298,17 +298,14 @@
      "reserve": "Le dépôt imprime ce montant avec le signe inverse (88) : seul le signe qui boucle résultat net total − part du groupe (181 761 − 181 853 KMAD) est retenu."
     },
     "dette_nette": {
-     "valeur_mdh": 217.366,
+     "valeur_mdh": 221.521,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré"
-     ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres_lt": "emprunts non courants",
       "emprunts_et_concours_bancaires_ct": "emprunts et concours à moins d'un an",
@@ -364,7 +361,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 4.155,
        "unite_source": "KMAD",
@@ -383,7 +383,13 @@
        "note": "colonne d'ouverture ou comparative d'un document ultérieur : valeur peut-être retraitée"
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 217.366,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 4.155
+     },
+     "note": "crédit-bail et location compris (4,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 1800000.0,
@@ -580,17 +586,14 @@
      "reserve": "Le dépôt imprime ce montant avec le signe inverse (-68) : seul le signe qui boucle résultat net total − part du groupe (219 689 − 219 621 KMAD) est retenu."
     },
     "dette_nette": {
-     "valeur_mdh": 193.353,
+     "valeur_mdh": 204.869,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré"
-     ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres_lt": "emprunts non courants",
       "emprunts_et_concours_bancaires_ct": "emprunts et concours à moins d'un an",
@@ -646,7 +649,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 11.516,
        "unite_source": "KMAD",
@@ -665,7 +671,13 @@
        "note": "colonne d'ouverture ou comparative d'un document ultérieur : valeur peut-être retraitée"
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 193.353,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 11.516
+     },
+     "note": "crédit-bail et location compris (11,5 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 1800000.0,
@@ -853,17 +865,14 @@
      "reserve": "Le dépôt imprime ce montant avec le signe inverse (-70) : seul le signe qui boucle résultat net total − part du groupe (230 268 − 230 198 KMAD) est retenu."
     },
     "dette_nette": {
-     "valeur_mdh": 277.987,
+     "valeur_mdh": 288.73,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré"
-     ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres_lt": "emprunts non courants",
       "emprunts_et_concours_bancaires_ct": "emprunts et concours à moins d'un an",
@@ -919,7 +928,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 10.743,
        "unite_source": "KMAD",
@@ -937,7 +949,13 @@
        }
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 277.987,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 10.743
+     },
+     "note": "crédit-bail et location compris (10,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebitda_ajuste": {
      "valeur_mdh": 429.0,
@@ -1189,17 +1207,14 @@
      "reserve": "Le dépôt imprime ce montant avec le signe inverse (3 903) : seul le signe qui boucle résultat net total − part du groupe (274 946 − 278 849 KMAD) est retenu."
     },
     "dette_nette": {
-     "valeur_mdh": 120.56,
+     "valeur_mdh": 135.52,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré"
-     ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres_lt": "emprunts non courants",
       "emprunts_et_concours_bancaires_ct": "emprunts et concours à moins d'un an",
@@ -1254,7 +1269,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 14.96,
        "unite_source": "KMAD",
@@ -1274,7 +1292,13 @@
        "note": "colonne d'ouverture ou comparative d'un document ultérieur : valeur peut-être retraitée"
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 120.56,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 14.96
+     },
+     "note": "crédit-bail et location compris (15,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebitda_ajuste": {
      "valeur_mdh": 480.0,
@@ -1524,16 +1548,15 @@
      "reserve": "Le dépôt imprime ce montant avec le signe inverse (-518) : seul le signe qui boucle résultat net total − part du groupe (267 134 − 266 616 KMAD) est retenu."
     },
     "dette_nette": {
-     "valeur_mdh": 294.314,
+     "valeur_mdh": 306.996,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
      "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré",
       "VMP et autres placements"
      ],
      "composantes_incluses": {
@@ -1590,7 +1613,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 12.682,
        "unite_source": "KMAD",
@@ -1608,7 +1634,13 @@
        }
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 294.314,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 12.682
+     },
+     "note": "crédit-bail et location compris (12,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebitda_ajuste": {
      "valeur_mdh": 498.0,
@@ -1858,16 +1890,15 @@
      "reserve": "Le dépôt imprime ce montant avec le signe inverse (-994) : seul le signe qui boucle résultat net total − part du groupe (263 752 − 262 758 KMAD) est retenu."
     },
     "dette_nette": {
-     "valeur_mdh": 441.008,
+     "valeur_mdh": 454.023,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
      "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré",
       "VMP et autres placements"
      ],
      "composantes_incluses": {
@@ -1924,7 +1955,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 13.015,
        "unite_source": "KMAD",
@@ -1942,7 +1976,13 @@
        }
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 441.008,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 13.015
+     },
+     "note": "crédit-bail et location compris (13,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebitda_ajuste": {
      "valeur_mdh": 490.0,
@@ -2155,16 +2195,15 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 442.034,
+     "valeur_mdh": 511.43,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
      "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré",
       "VMP et autres placements"
      ],
      "composantes_incluses": {
@@ -2221,7 +2260,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 69.396,
        "unite_source": "KMAD",
@@ -2239,7 +2281,13 @@
        }
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 442.034,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 69.396
+     },
+     "note": "crédit-bail et location compris (69,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebitda_ajuste": {
      "valeur_mdh": 600.0,
@@ -2466,17 +2514,14 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 760.576,
+     "valeur_mdh": 827.87,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites - credit_bail_retire — INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
+     "formule": "+ emprunts_et_dettes_financieres_lt + emprunts_et_concours_bancaires_ct - disponibilites — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_retire), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières, concours bancaires, moins disponibilités, moins crédit-bail chiffré en note ; NON INCLUS : VMP. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "crédit-bail chiffré en note (page à la composante), retiré"
-     ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres_lt": "emprunts non courants",
       "emprunts_et_concours_bancaires_ct": "emprunts et concours à moins d'un an",
@@ -2531,7 +2576,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont).",
+     "composantes_reintegrees": {
       "credit_bail_retire": {
        "valeur_mdh": 67.294,
        "unite_source": "KMAD",
@@ -2549,7 +2597,13 @@
        }
       }
      },
-     "reserve": "La part location simple d'IFRS 16 n'est pas chiffrée dans la pièce (seuls les droits d'utilisation le sont)."
+     "valeur_avant_definition_unique": 760.576,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 67.294
+     },
+     "note": "crédit-bail et location compris (67,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebitda_ajuste": {
      "valeur_mdh": 763.0,
@@ -3151,7 +3205,11 @@
        }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3427,7 +3485,11 @@
        }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "ebitda_ajuste": {
      "valeur_mdh": 282.0,
@@ -3745,7 +3807,11 @@
        }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "ebitda_ajuste": {
      "valeur_mdh": 254.0,
@@ -4047,7 +4113,11 @@
        }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "ebitda_ajuste": {
      "valeur_mdh": 291.0,
@@ -4326,7 +4396,11 @@
        }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "ebitda_ajuste": {
      "valeur_mdh": 353.0,
@@ -4605,7 +4679,11 @@
        }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "ebitda_ajuste": {
      "valeur_mdh": 394.0,

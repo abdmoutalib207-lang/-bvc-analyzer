@@ -1569,3 +1569,19 @@ sinon laissée sans date (passage de nuit, férié mobile). Tests :
 `tests/test_synthese_cdg_datee.py`. **Leçon : une date de source se vérifie
 contre ce qu'on a déjà gravé, pas seulement contre l'heure.**
 
+
+## Famille 37 — Un compteur qui ne lit qu'un des deux endroits où l'information s'écrit (20/12/2026)
+
+**Ce qui s'est passé.** Le premier outil de revue (`tools/revue_fondamentaux.py`,
+PR #433) cherchait l'arbitrage d'un écart avec MS Screener dans `controle_ms`
+seulement. Il a annoncé « 97 écarts sans arbitrage », et ce chiffre a été
+transmis à Abd Moutalib. Les 97 avaient leur arbitrage, écrit au niveau de la
+valeur (`arbitrage`) par les lots plus anciens. Découvert en ouvrant les
+dossiers un par un avant d'écrire quoi que ce soit ; aucune donnée touchée.
+
+**Signal.** Un compteur de « manquants » qui tombe sur des titres que l'on sait
+traités (DAR, Ennakl, MUT 2018 avaient été arbitrés en relecture).
+
+**Parade.** `a_un_arbitrage()` lit les deux endroits ; test
+`test_arbitrage_lu_aux_deux_endroits`. **Leçon : avant d'annoncer qu'une
+information manque, ouvrir trois des cas comptés comme manquants.**

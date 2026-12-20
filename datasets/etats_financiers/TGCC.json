@@ -629,9 +629,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 796.162,
+     "valeur_mdh": 890.793,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - dettes_credit_bail_retirees — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 320.29,
@@ -680,7 +680,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "titres de placement"
+     ],
+     "composantes_incluses": {
+      "dettes_et_emprunts": "dettes et emprunts",
+      "tresorerie_passif": "tresorerie passif",
+      "tresorerie_actif": "tresorerie actif",
+      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
        "valeur_mdh": 94.631,
        "unite_source": "KMAD",
@@ -698,21 +714,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 796.162,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 94.631
      },
-     "composantes_exclues": [
-      "titres de placement",
-      "dettes liées aux contrats de crédit-bail (94 631 KMAD, retirées de « Dettes et emprunts » ; note « Emprunts et dettes financières » p.67, total de la note = ligne du bilan)"
-     ],
-     "composantes_incluses": {
-      "dettes_et_emprunts": "dettes et emprunts",
-      "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
-     }
+     "note": "crédit-bail et location compris (94,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 60.917,
@@ -916,9 +924,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 321.265,
+     "valeur_mdh": 449.666,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - dettes_credit_bail_retirees — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 223.344,
@@ -967,7 +975,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "titres de placement"
+     ],
+     "composantes_incluses": {
+      "dettes_et_emprunts": "dettes et emprunts",
+      "tresorerie_passif": "tresorerie passif",
+      "tresorerie_actif": "tresorerie actif",
+      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
        "valeur_mdh": 128.401,
        "unite_source": "KMAD",
@@ -985,21 +1009,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 321.265,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 128.401
      },
-     "composantes_exclues": [
-      "titres de placement",
-      "dettes liées aux contrats de crédit-bail (128 401 KMAD, retirées de « Dettes et emprunts » ; note « Emprunts et dettes financières » p.67, total de la note = ligne du bilan)"
-     ],
-     "composantes_incluses": {
-      "dettes_et_emprunts": "dettes et emprunts",
-      "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
-     }
+     "note": "crédit-bail et location compris (128,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 379.179,
@@ -1203,9 +1219,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 544.205,
+     "valeur_mdh": 680.855,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - dettes_credit_bail_retirees — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 216.84,
@@ -1254,7 +1270,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "titres de placement"
+     ],
+     "composantes_incluses": {
+      "dettes_et_emprunts": "dettes et emprunts",
+      "tresorerie_passif": "tresorerie passif",
+      "tresorerie_actif": "tresorerie actif",
+      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
        "valeur_mdh": 136.65,
        "unite_source": "KMAD",
@@ -1272,21 +1304,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 544.205,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 136.65
      },
-     "composantes_exclues": [
-      "titres de placement",
-      "dettes liées aux contrats de crédit-bail (136 650 KMAD, retirées de « Dettes et emprunts » ; note « Emprunts et dettes financières » p.64, total de la note = ligne du bilan)"
-     ],
-     "composantes_incluses": {
-      "dettes_et_emprunts": "dettes et emprunts",
-      "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
-     }
+     "note": "crédit-bail et location compris (136,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 35.295,
@@ -1490,9 +1514,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 872.504,
+     "valeur_mdh": 1012.802,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - dettes_credit_bail_retirees — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 347.842,
@@ -1541,7 +1565,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "titres de placement"
+     ],
+     "composantes_incluses": {
+      "dettes_et_emprunts": "dettes et emprunts",
+      "tresorerie_passif": "tresorerie passif",
+      "tresorerie_actif": "tresorerie actif",
+      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
        "valeur_mdh": 140.298,
        "unite_source": "KMAD",
@@ -1559,21 +1599,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 872.504,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 140.298
      },
-     "composantes_exclues": [
-      "titres de placement",
-      "dettes liées aux contrats de crédit-bail (140 298 KMAD, retirées de « Dettes et emprunts » ; note « Emprunts et dettes financières » p.71, total de la note = ligne du bilan)"
-     ],
-     "composantes_incluses": {
-      "dettes_et_emprunts": "dettes et emprunts",
-      "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
-     }
+     "note": "crédit-bail et location compris (140,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 248.492,
@@ -1777,9 +1809,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 485.882,
+     "valeur_mdh": 794.042,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - dettes_credit_bail_retirees — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 807.838,
@@ -1828,7 +1860,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "titres de placement"
+     ],
+     "composantes_incluses": {
+      "dettes_et_emprunts": "dettes et emprunts",
+      "tresorerie_passif": "tresorerie passif",
+      "tresorerie_actif": "tresorerie actif",
+      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
        "valeur_mdh": 308.16,
        "unite_source": "KMAD",
@@ -1846,21 +1894,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 485.882,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 308.16
      },
-     "composantes_exclues": [
-      "titres de placement",
-      "dettes liées aux contrats de crédit-bail (308 160 KMAD, retirées de « Dettes et emprunts » ; note « Emprunts et dettes financières » p.84, total de la note = ligne du bilan)"
-     ],
-     "composantes_incluses": {
-      "dettes_et_emprunts": "dettes et emprunts",
-      "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
-     }
+     "note": "crédit-bail et location compris (308,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 764.063,
@@ -2081,9 +2121,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 11.523,
+     "valeur_mdh": 782.753,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - dettes_credit_bail_retirees — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 1200.954,
@@ -2132,7 +2172,23 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
-      },
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "composantes_exclues": [
+      "titres de placement"
+     ],
+     "composantes_incluses": {
+      "dettes_et_emprunts": "dettes et emprunts",
+      "tresorerie_passif": "tresorerie passif",
+      "tresorerie_actif": "tresorerie actif",
+      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+     },
+     "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
        "valeur_mdh": 771.23,
        "unite_source": "KMAD",
@@ -2150,21 +2206,13 @@
        }
       }
      },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
+     "valeur_avant_definition_unique": 11.523,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 771.23
      },
-     "composantes_exclues": [
-      "titres de placement",
-      "dettes liées aux contrats de crédit-bail (771 230 KMAD, retirées de « Dettes et emprunts » ; note « Emprunts et dettes financières » p.103, total de la note = ligne du bilan)"
-     ],
-     "composantes_incluses": {
-      "dettes_et_emprunts": "dettes et emprunts",
-      "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
-     }
+     "note": "crédit-bail et location compris (771,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 1737.231,
@@ -2874,11 +2922,15 @@
       "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -3126,11 +3178,15 @@
       "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -3378,11 +3434,15 @@
       "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -3639,11 +3699,15 @@
       "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -3900,11 +3964,15 @@
       "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif"
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {

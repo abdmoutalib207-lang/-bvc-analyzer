@@ -628,18 +628,14 @@
      "note": "comparatif d'un document ultérieur (CMGP_RFA_2024.pdf), peut-être retraité"
     },
     "dette_nette": {
-     "valeur_mdh": 544.55172,
+     "valeur_mdh": 601.221242,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents - dettes_de_location_non_courantes - dettes_de_location_financement_non_courantes — INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_financement_non_courantes, dettes_de_location_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "dettes de location à plus d'un an : 6.429 MDH (note 34, page 77)",
-      "dettes de location-financement à plus d'un an : 50.240 MDH (note 34, page 77)"
-     ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dettes_financieres_courantes": "dettes financières courantes hors concours bancaires",
@@ -710,6 +706,26 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "reserve": "Dette nette comprend la part à moins d'un an des dettes de location, non isolée dans la pièce",
+     "note": "comparatif d'un document ultérieur (CMGP_RFA_2024.pdf), peut-être retraité. crédit-bail et location compris (56,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "composantes_reintegrees": {
+      "dettes_de_location_financement_non_courantes": {
+       "valeur_mdh": 50.240242,
+       "unite_source": "DH",
+       "valeur_source": "50 240 242",
+       "document": "CMGP_RFA_2024.pdf",
+       "page": 77,
+       "citation": "Dettes de location-financement (leasing) 20 068 178 20 068 178 50 240 242",
+       "entete_colonnes": "Note 34 endettement financier (en MAD)",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "dettes_de_location_non_courantes": {
        "valeur_mdh": 6.42928,
@@ -726,26 +742,14 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "dettes_de_location_financement_non_courantes": {
-       "valeur_mdh": 50.240242,
-       "unite_source": "DH",
-       "valeur_source": "50 240 242",
-       "document": "CMGP_RFA_2024.pdf",
-       "page": 77,
-       "citation": "Dettes de location-financement (leasing) 20 068 178 20 068 178 50 240 242",
-       "entete_colonnes": "Note 34 endettement financier (en MAD)",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
      },
-     "reserve": "Dette nette comprend la part à moins d'un an des dettes de location, non isolée dans la pièce",
-     "note": "comparatif d'un document ultérieur (CMGP_RFA_2024.pdf), peut-être retraité"
+     "valeur_avant_definition_unique": 544.55172,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 56.669522
+     }
     },
     "dette_nette_publiee": {
      "valeur_mdh": 568.0,
@@ -947,17 +951,14 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 110.908593,
+     "valeur_mdh": 154.210633,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents - dettes_de_location — INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "dettes de location (location simple et location-financement) : 43.302 MDH (note 34, page 77)"
-     ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dettes_financieres_courantes": "dettes financières courantes hors concours bancaires",
@@ -1028,7 +1029,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_de_location": {
        "valeur_mdh": 43.30204,
        "unite_source": "DH",
@@ -1045,7 +1048,14 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 110.908593,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 43.30204
+     },
+     "note": "crédit-bail et location compris (43,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dette_nette_publiee": {
      "valeur_mdh": 150.0,
@@ -1261,17 +1271,14 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 15.792402,
+     "valeur_mdh": 54.087304,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents - dettes_de_location — INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "dettes de location (location simple et location-financement) : 38.295 MDH (note 34, page 80)"
-     ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dettes_financieres_courantes": "dettes financières courantes hors concours bancaires",
@@ -1342,7 +1349,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_de_location": {
        "valeur_mdh": 38.294902,
        "unite_source": "DH",
@@ -1359,7 +1368,14 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 15.792402,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 38.294902
+     },
+     "note": "crédit-bail et location compris (38,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 17000900.0,
@@ -2097,7 +2113,11 @@
        }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce"
+     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "ebe": {
      "valeur_mdh": null,

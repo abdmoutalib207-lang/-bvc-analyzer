@@ -252,6 +252,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "dividende_par_action_propose": {
@@ -508,6 +513,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "dividende_par_action_propose": {
@@ -680,20 +690,22 @@
      "note": "la fiche AMMC de l'exercice 2018 n'a aucune pièce jointe : colonne 31/12/2018 du dépôt de l'exercice 2019"
     },
     "dette_nette": {
-     "valeur_mdh": 49.37624,
+     "valeur_mdh": 50.428069,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif - dettes_credit_bail_IAS17_comprises_dans_les_lignes_precedentes — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises, ni dettes de location-financement (IAS 17, 1 051 829 DH à la note 6 du RFA 2019, comprises dans les lignes de dettes du bilan 2018 et retirées ici) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_IAS17_comprises_dans_les_lignes_precedentes), comme dans les ratios publiés. Formule d'origine : dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises, ni dettes de location-financement (IAS 17, 1 051 829 DH à la note 6 du RFA 2019, comprises dans les lignes de dettes du bilan 2018 et retirées ici) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 50.4,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 18"
+      "ms_colonne": "Déc. 18",
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 50.4,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 18"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16",
-      "dettes de location-financement (IAS 17)"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
@@ -745,7 +757,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_credit_bail_IAS17_comprises_dans_les_lignes_precedentes": {
        "valeur_mdh": 1.051829,
        "unite_source": "DH",
@@ -763,7 +777,14 @@
        "note": "note 6, ligne « Dettes sur immobilisations en location-financement – IAS 17 » (libellé sur deux lignes, montant seul sur la sienne), colonne 2018 ; la somme 10 884 830 + 1 051 829 + 46 239 599 redonne le total 58 176 257 de la colonne"
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "valeur_avant_definition_unique": 49.37624,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 1.051829
+     },
+     "note": "crédit-bail et location compris (1,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "arbitrage_avant_definition_unique": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
     },
     "flux_exploitation": {
      "valeur_mdh": -13.746783,
@@ -1029,7 +1050,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": 45.254289,
@@ -1333,7 +1359,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 47.0,
@@ -1600,7 +1631,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 54.0,
@@ -1867,7 +1903,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 55.0,
@@ -2134,7 +2175,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 55.0,
@@ -2410,7 +2456,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 60.0,
@@ -2685,7 +2736,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 62.0,
@@ -3225,6 +3281,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     }
    }
@@ -3636,7 +3697,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     }
    }
   },
@@ -3874,7 +3940,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     }
    }
   },
@@ -4111,7 +4182,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     }
    }
   },
@@ -4347,7 +4423,12 @@
        }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
+     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     }
    }
   }

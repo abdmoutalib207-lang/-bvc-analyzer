@@ -19,3 +19,7 @@
 | 19/12/2026 | « fusionne #428, #429 puis #430 » | fusionnées dans cet ordre | — |
 | 20/12/2026 | « fusionne la #431, oui pour les 5 points » | méthode consignée (`docs/METHODE_DE_TRAVAIL.md`, ce journal, renvoi dans les 13 agents, test, ligne dans CLAUDE.md) | — |
 | 20/12/2026 | revue demandée : couverture des états financiers, rapprochement MS Screener, dette | lots à venir, MS Screener en comparaison seulement | — |
+| 20/12/2026 | « fusionne la #432 » | méthode partagée fusionnée | #432 |
+| 20/12/2026 | « Oui pour une seule dette nette partout, celle des ratios (crédit-bail et location compris, moins trésorerie et titres de placement), avec le chiffre de la société affiché à côté » | fiche « États financiers » : 105 périodes recalculées en réintégrant le crédit-bail et la location déjà relevés ; les 424 autres portent une réserve jusqu'à relecture de leur pièce ; `tools/dette_definition_unique.py` | PR à suivre |
+| 20/12/2026 | « Oui pour l'ordre de la suite » : écarts MS Screener, puis 26 titres sans états financiers, puis pièces de dette manquantes | l'étape des écarts MS était déjà faite (255 sur 255 arbitrés, voir ERRORS famille 37) | — |
+| 20/12/2026 | « adopter cette méthode de collecte et de contrôle pour les prochaines publications » | proposition envoyée (section de méthode, 4 agents, test sur les périodes à venir, tâche du matin) ; en attente d'accord | — |

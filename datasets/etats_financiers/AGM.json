@@ -503,19 +503,22 @@
      "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace); colonnes du tableau des flux du rapport 2020 en ordre inverse de leur en-tête (« 31/12/2019 | 31/12/2020 ») : la colonne de gauche porte l'exercice 2020 (trésorerie d'ouverture 19 736, de clôture 41 806, résultat net 50 156) et celle de droite l'exercice 2019 (ouverture 41 530, clôture 19 736, résultat net 48 096), chaîne 19 736 → 41 806 → 72 118 confirmée par le rapport 2022 (ouverture 2021 : 41 807)"
     },
     "dette_nette": {
-     "valeur_mdh": -19.736,
+     "valeur_mdh": -17.122,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes - dont_dettes_contrats_droit_usage - tresorerie_et_equivalents — dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dont_dettes_contrats_droit_usage), comme dans les ratios publiés. Formule d'origine : dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -17.1,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 19"
+      "ms_colonne": "Déc. 19",
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -17.1,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 19"
+      }
      },
-     "composantes_exclues": [
-      "dettes de location (contrats à droit d'usage), isolées par la ligne « Dont » du bilan"
-     ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dont_dettes_contrats_droit_usage": "dont dettes liées aux contrats à droit d'usage (en déduction)",
@@ -529,22 +532,6 @@
        "document": "Agma_RFA_2020_0.pdf",
        "page": 55,
        "citation": "Dettes financières non courantes 2 614 2 005",
-       "entete_colonnes": "En KDH 31/12/2019 31/12/2020",
-       "perimetre": "consolide",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       },
-       "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace)"
-      },
-      "dont_dettes_contrats_droit_usage": {
-       "valeur_mdh": 2.614,
-       "unite_source": "KMAD",
-       "valeur_source": "2 614",
-       "document": "Agma_RFA_2020_0.pdf",
-       "page": 55,
-       "citation": "Dont dettes liées aux contrats à droit d'usage 2 614 2 005",
        "entete_colonnes": "En KDH 31/12/2019 31/12/2020",
        "perimetre": "consolide",
        "statut": "lu_dans_document_ulterieur_comparatif",
@@ -571,9 +558,33 @@
        "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace)"
       }
      },
-     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante",
+     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante. crédit-bail et location compris (2,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
      "reserve": "trésorerie nette négative de dette, mais courtier : elle finance un besoin en fonds de roulement négatif (primes encaissées à reverser aux compagnies, rapport 2025 p.11 : « décalage entre les encaissements des primes et les reversements aux compagnies ») ; ce n'est pas un excédent de liquidités libres",
-     "arbitrage": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
+     "composantes_reintegrees": {
+      "dont_dettes_contrats_droit_usage": {
+       "valeur_mdh": 2.614,
+       "unite_source": "KMAD",
+       "valeur_source": "2 614",
+       "document": "Agma_RFA_2020_0.pdf",
+       "page": 55,
+       "citation": "Dont dettes liées aux contrats à droit d'usage 2 614 2 005",
+       "entete_colonnes": "En KDH 31/12/2019 31/12/2020",
+       "perimetre": "consolide",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace)"
+      }
+     },
+     "valeur_avant_definition_unique": -19.736,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 2.614
+     },
+     "arbitrage_avant_definition_unique": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 225.0,
@@ -798,19 +809,22 @@
      "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace); colonnes du tableau des flux du rapport 2020 en ordre inverse de leur en-tête (« 31/12/2019 | 31/12/2020 ») : la colonne de gauche porte l'exercice 2020 (trésorerie d'ouverture 19 736, de clôture 41 806, résultat net 50 156) et celle de droite l'exercice 2019 (ouverture 41 530, clôture 19 736, résultat net 48 096), chaîne 19 736 → 41 806 → 72 118 confirmée par le rapport 2022 (ouverture 2021 : 41 807)"
     },
     "dette_nette": {
-     "valeur_mdh": -41.807,
+     "valeur_mdh": -39.802,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes - dont_dettes_contrats_droit_usage - tresorerie_et_equivalents — dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dont_dettes_contrats_droit_usage), comme dans les ratios publiés. Formule d'origine : dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -39.8,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 20"
+      "ms_colonne": "Déc. 20",
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -39.8,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 20"
+      }
      },
-     "composantes_exclues": [
-      "dettes de location (contrats à droit d'usage), isolées par la ligne « Dont » du bilan"
-     ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dont_dettes_contrats_droit_usage": "dont dettes liées aux contrats à droit d'usage (en déduction)",
@@ -824,22 +838,6 @@
        "document": "Agma_RFA_2020_0.pdf",
        "page": 55,
        "citation": "Dettes financières non courantes 2 614 2 005",
-       "entete_colonnes": "En KDH 31/12/2019 31/12/2020",
-       "perimetre": "consolide",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       },
-       "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace)"
-      },
-      "dont_dettes_contrats_droit_usage": {
-       "valeur_mdh": 2.005,
-       "unite_source": "KMAD",
-       "valeur_source": "2 005",
-       "document": "Agma_RFA_2020_0.pdf",
-       "page": 55,
-       "citation": "Dont dettes liées aux contrats à droit d'usage 2 614 2 005",
        "entete_colonnes": "En KDH 31/12/2019 31/12/2020",
        "perimetre": "consolide",
        "statut": "publie",
@@ -866,9 +864,33 @@
        "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace)"
       }
      },
-     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante",
+     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante. crédit-bail et location compris (2,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
      "reserve": "trésorerie nette négative de dette, mais courtier : elle finance un besoin en fonds de roulement négatif (primes encaissées à reverser aux compagnies, rapport 2025 p.11 : « décalage entre les encaissements des primes et les reversements aux compagnies ») ; ce n'est pas un excédent de liquidités libres",
-     "arbitrage": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
+     "composantes_reintegrees": {
+      "dont_dettes_contrats_droit_usage": {
+       "valeur_mdh": 2.005,
+       "unite_source": "KMAD",
+       "valeur_source": "2 005",
+       "document": "Agma_RFA_2020_0.pdf",
+       "page": 55,
+       "citation": "Dont dettes liées aux contrats à droit d'usage 2 614 2 005",
+       "entete_colonnes": "En KDH 31/12/2019 31/12/2020",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu dans la couche texte de la page (tableaux en KDH, milliers séparés par une espace)"
+      }
+     },
+     "valeur_avant_definition_unique": -41.807,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 2.005
+     },
+     "arbitrage_avant_definition_unique": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 235.0,
@@ -1093,19 +1115,22 @@
      "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers; colonne 31/12/2021 du rapport 2022 : le rapport 2021 reprend pour son bilan et son compte de résultat consolidés les tableaux 2019 | 2020 du rapport 2020 (mêmes chiffres), seul son tableau des flux (p.49) porte 2021 sous un en-tête faux : colonne de droite 85 716 / 2 007 / clôture 72 118, en-tête imprimé « 31/12/2020 », confirmée par le rapport 2022)"
     },
     "dette_nette": {
-     "valeur_mdh": -72.118,
+     "valeur_mdh": -70.751,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes - dont_dettes_contrats_droit_usage - tresorerie_et_equivalents — dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dont_dettes_contrats_droit_usage), comme dans les ratios publiés. Formule d'origine : dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -70.8,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 21"
+      "ms_colonne": "Déc. 21",
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -70.8,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 21"
+      }
      },
-     "composantes_exclues": [
-      "dettes de location (contrats à droit d'usage), isolées par la ligne « Dont » du bilan"
-     ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dont_dettes_contrats_droit_usage": "dont dettes liées aux contrats à droit d'usage (en déduction)",
@@ -1119,22 +1144,6 @@
        "document": "Agma_RFA_2022.pdf",
        "page": 42,
        "citation": "Dettes financières non courantes 1.367 700",
-       "entete_colonnes": "En KDH 31/12/2021 31/12/2022 (ancien exercice à gauche)",
-       "perimetre": "consolide",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       },
-       "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers"
-      },
-      "dont_dettes_contrats_droit_usage": {
-       "valeur_mdh": 1.367,
-       "unite_source": "KMAD",
-       "valeur_source": "1.367",
-       "document": "Agma_RFA_2022.pdf",
-       "page": 42,
-       "citation": "Dont Dettes liées aux contrats à droit d'usage 1.367 700",
        "entete_colonnes": "En KDH 31/12/2021 31/12/2022 (ancien exercice à gauche)",
        "perimetre": "consolide",
        "statut": "lu_dans_document_ulterieur_comparatif",
@@ -1161,9 +1170,33 @@
        "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers"
       }
      },
-     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante",
+     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante. crédit-bail et location compris (1,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
      "reserve": "trésorerie nette négative de dette, mais courtier : elle finance un besoin en fonds de roulement négatif (primes encaissées à reverser aux compagnies, rapport 2025 p.11 : « décalage entre les encaissements des primes et les reversements aux compagnies ») ; ce n'est pas un excédent de liquidités libres",
-     "arbitrage": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
+     "composantes_reintegrees": {
+      "dont_dettes_contrats_droit_usage": {
+       "valeur_mdh": 1.367,
+       "unite_source": "KMAD",
+       "valeur_source": "1.367",
+       "document": "Agma_RFA_2022.pdf",
+       "page": 42,
+       "citation": "Dont Dettes liées aux contrats à droit d'usage 1.367 700",
+       "entete_colonnes": "En KDH 31/12/2021 31/12/2022 (ancien exercice à gauche)",
+       "perimetre": "consolide",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers"
+      }
+     },
+     "valeur_avant_definition_unique": -72.118,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 1.367
+     },
+     "arbitrage_avant_definition_unique": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 250.0,
@@ -1388,19 +1421,22 @@
      "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers"
     },
     "dette_nette": {
-     "valeur_mdh": -101.887,
+     "valeur_mdh": -101.187,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes - dont_dettes_contrats_droit_usage - tresorerie_et_equivalents — dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dont_dettes_contrats_droit_usage), comme dans les ratios publiés. Formule d'origine : dettes financières non courantes (aucune dette financière courante imprimée) − dont dettes liées aux contrats à droit d'usage (IFRS 16, chiffrées au bilan) − trésorerie et équivalents. Aucun titre de placement. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -101.2,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 22"
+      "ms_colonne": "Déc. 22",
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -101.2,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 22"
+      }
      },
-     "composantes_exclues": [
-      "dettes de location (contrats à droit d'usage), isolées par la ligne « Dont » du bilan"
-     ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dont_dettes_contrats_droit_usage": "dont dettes liées aux contrats à droit d'usage (en déduction)",
@@ -1414,22 +1450,6 @@
        "document": "Agma_RFA_2022.pdf",
        "page": 42,
        "citation": "Dettes financières non courantes 1.367 700",
-       "entete_colonnes": "En KDH 31/12/2021 31/12/2022 (ancien exercice à gauche)",
-       "perimetre": "consolide",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       },
-       "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers"
-      },
-      "dont_dettes_contrats_droit_usage": {
-       "valeur_mdh": 0.7,
-       "unite_source": "KMAD",
-       "valeur_source": "700",
-       "document": "Agma_RFA_2022.pdf",
-       "page": 42,
-       "citation": "Dont Dettes liées aux contrats à droit d'usage 1.367 700",
        "entete_colonnes": "En KDH 31/12/2021 31/12/2022 (ancien exercice à gauche)",
        "perimetre": "consolide",
        "statut": "publie",
@@ -1456,9 +1476,33 @@
        "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers"
       }
      },
-     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante",
+     "note": "dettes de location chiffrées par la ligne « Dont dettes liées aux contrats à droit d'usage » du bilan (toute la dette financière non courante est de la location) ; pas de ligne de dette financière courante. crédit-bail et location compris (0,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
      "reserve": "trésorerie nette négative de dette, mais courtier : elle finance un besoin en fonds de roulement négatif (primes encaissées à reverser aux compagnies, rapport 2025 p.11 : « décalage entre les encaissements des primes et les reversements aux compagnies ») ; ce n'est pas un excédent de liquidités libres",
-     "arbitrage": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
+     "composantes_reintegrees": {
+      "dont_dettes_contrats_droit_usage": {
+       "valeur_mdh": 0.7,
+       "unite_source": "KMAD",
+       "valeur_source": "700",
+       "document": "Agma_RFA_2022.pdf",
+       "page": 42,
+       "citation": "Dont Dettes liées aux contrats à droit d'usage 1.367 700",
+       "entete_colonnes": "En KDH 31/12/2021 31/12/2022 (ancien exercice à gauche)",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "lu sur le rendu de la page (états en pages image sans couche texte), chiffre relu à l'écran ; montants imprimés en KDH avec point de milliers"
+      }
+     },
+     "valeur_avant_definition_unique": -101.887,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 0.7
+     },
+     "arbitrage_avant_definition_unique": "dette nette du projet = dettes financières non courantes − dettes de location (IFRS 16, ligne « Dont dettes liées aux contrats à droit d'usage » du bilan) − trésorerie ; MASI Screener ne retire pas les dettes de location : écart = ces dettes (FY2019 2,614 ; FY2020 2,005 ; FY2021 1,367 ; FY2022 0,700), vérifié à 0,1 près"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 255.0,
