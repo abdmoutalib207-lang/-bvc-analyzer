@@ -303,6 +303,11 @@
      ],
      "controle_ms": {
       "resultat": "absent_ms"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -505,9 +510,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 940.126,
+     "valeur_mdh": 1079.085,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières » du rapport 2019, colonne 31/12/2018) ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières » du rapport 2019, colonne 31/12/2018) ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -560,7 +565,21 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » du rapport 2019, ouverture 31/12/2018 : RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 138.959,
        "unite_source": "KMAD",
@@ -579,19 +598,13 @@
        "note": "première colonne (31/12/2018) du tableau de variation de la note 25 du rapport 2019 ; le total de cette colonne (1 659 784) boucle avec les dettes financières du bilan 2018 (1 349 099 + 310 686)"
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » du rapport 2019, ouverture 31/12/2018 : RETIRÉ"
+     "valeur_avant_definition_unique": 940.126,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 138.959
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail) isolées par la note « Dettes financières » (colonne 31/12/2018) : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     "note": "crédit-bail et location compris (139,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": null,
@@ -796,9 +809,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1314.882,
+     "valeur_mdh": 1547.507,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -848,7 +861,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 1547.5,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 1547.5,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 232.625,
        "unite_source": "KMAD",
@@ -866,21 +899,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 1314.882,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 232.625
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 1547.5,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (232,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1078,9 +1103,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 922.653,
+     "valeur_mdh": 1138.218,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -1130,7 +1155,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 1138.2,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 1138.2,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 215.565,
        "unite_source": "KMAD",
@@ -1148,21 +1193,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 922.653,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 215.565
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 1138.2,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (215,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1377,9 +1414,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1675.095,
+     "valeur_mdh": 1873.184,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -1429,7 +1466,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 1873.2,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 1873.2,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 198.089,
        "unite_source": "KMAD",
@@ -1447,21 +1504,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 1675.095,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 198.089
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 1873.2,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (198,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -1669,9 +1718,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2256.917,
+     "valeur_mdh": 2437.901,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -1721,7 +1770,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 2437.9,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 2437.9,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 180.984,
        "unite_source": "KMAD",
@@ -1739,21 +1808,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2256.917,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 180.984
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 2437.9,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (181,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dette_nette_publiee": {
      "valeur_mdh": 2438.0,
@@ -1971,9 +2032,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2506.868,
+     "valeur_mdh": 2669.719,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -2023,7 +2084,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 2669.7,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 2669.7,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 162.851,
        "unite_source": "KMAD",
@@ -2041,21 +2122,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2506.868,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 162.851
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 2669.7,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (162,9 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dette_nette_publiee": {
      "valeur_mdh": 2670.0,
@@ -2273,9 +2346,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2384.571,
+     "valeur_mdh": 2528.972,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -2325,7 +2398,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 2529.0,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 2529.0,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 144.401,
        "unite_source": "KMAD",
@@ -2343,21 +2436,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2384.571,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 144.401
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 2529.0,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (144,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dette_nette_publiee": {
      "valeur_mdh": 2529.0,
@@ -2575,9 +2660,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2682.081,
+     "valeur_mdh": 2805.215,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -2627,7 +2712,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 2805.2,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 2805.2,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 123.134,
        "unite_source": "KMAD",
@@ -2645,21 +2750,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2682.081,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 123.134
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 2805.2,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (123,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dette_nette_publiee": {
      "valeur_mdh": 2805.0,
@@ -2983,9 +3080,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1167.323,
+     "valeur_mdh": 1391.548,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -3035,7 +3132,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 1391.5,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 1391.5,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 224.225,
        "unite_source": "KMAD",
@@ -3053,21 +3170,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 1167.323,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 224.225
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 1391.5,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (224,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -3278,9 +3387,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1705.664,
+     "valeur_mdh": 1912.358,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -3330,7 +3439,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 1912.4,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 1912.4,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 206.694,
        "unite_source": "KMAD",
@@ -3348,21 +3477,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 1705.664,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 206.694
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 1912.4,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (206,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -3558,9 +3679,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2277.493,
+     "valeur_mdh": 2467.154,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -3610,7 +3731,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 2467.2,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 2467.2,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 189.661,
        "unite_source": "KMAD",
@@ -3628,21 +3769,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2277.493,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 189.661
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 2467.2,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (189,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -3838,9 +3971,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2431.883,
+     "valeur_mdh": 2603.934,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -3890,7 +4023,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 2603.9,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 2603.9,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 172.051,
        "unite_source": "KMAD",
@@ -3908,21 +4061,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2431.883,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 172.051
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 2603.9,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (172,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -4118,9 +4263,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2395.078,
+     "valeur_mdh": 2550.645,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -4170,7 +4315,27 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "ms_valeur": 2550.6,
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 2550.6,
+       "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
+      }
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 155.567,
        "unite_source": "KMAD",
@@ -4188,21 +4353,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2395.078,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 155.567
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 2550.6,
-      "arbitrage": "le tiers = dettes financières totales − trésorerie et équivalents, sans retirer les dettes de location-financement isolées par la note ; écart = ces dettes"
-     }
+     "note": "crédit-bail et location compris (155,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -4398,9 +4555,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2710.869,
+     "valeur_mdh": 2844.925,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement — dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement), comme dans les ratios publiés. Formule d'origine : dettes de location-financement RETIRÉES (isolées par la note « Dettes financières ») ; définition retenue pour la foncière : dettes financières consolidées hors crédit-bail moins trésorerie et équivalents (valeurs mobilières de placement comprises) ; calcul propre au projet, l'endettement net publié par l'émetteur, quand il existe, est à la ligne dette_nette_publiee",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -4450,7 +4607,22 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
-      },
+      }
+     },
+     "composantes_incluses": {
+      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
+      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
+      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
+      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     },
+     "composantes_exclues": [
+      "autres passifs courants et non courants, provisions, fournisseurs"
+     ],
+     "controle_ms": {
+      "resultat": "absent_ms",
+      "ms_brut": "—"
+     },
+     "composantes_reintegrees": {
       "dettes_location_financement": {
        "valeur_mdh": 134.056,
        "unite_source": "KMAD",
@@ -4468,20 +4640,13 @@
        }
       }
      },
-     "composantes_incluses": {
-      "dettes_financieres_non_courantes": "dettes financières part non courante (bilan consolidé IFRS)",
-      "dettes_financieres_courantes": "dettes financières part courante (comprend découverts et intérêts courus)",
-      "tresorerie_et_equivalents": "trésorerie et équivalents (valeurs mobilières de placement comprises, comptées dans la trésorerie de clôture du tableau des flux), en déduction",
-      "dettes_location_financement": "dettes de location-financement (crédit-bail) de la note « Dettes financières » : total à la clôture, RETIRÉ"
+     "valeur_avant_definition_unique": 2710.869,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 134.056
      },
-     "composantes_exclues": [
-      "autres passifs courants et non courants, provisions, fournisseurs",
-      "dettes de location-financement (crédit-bail), isolées par la note « Dettes financières » : retirées (composante citée)"
-     ],
-     "controle_ms": {
-      "resultat": "absent_ms",
-      "ms_brut": "—"
-     }
+     "note": "crédit-bail et location compris (134,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -4706,6 +4871,11 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 3142.3
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {

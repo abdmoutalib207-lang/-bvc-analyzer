@@ -224,6 +224,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -469,6 +474,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -714,6 +724,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -927,6 +942,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "dividende_par_action_propose": {
@@ -1160,6 +1180,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -1405,6 +1430,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -1566,19 +1596,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 462.527,
+     "valeur_mdh": 732.332,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif - credit_bail_plus_d_un_an - credit_bail_moins_d_un_an - location_ifrs16_plus_d_un_an - location_ifrs16_moins_d_un_an — INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
+     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_moins_d_un_an, credit_bail_plus_d_un_an, location_ifrs16_moins_d_un_an, location_ifrs16_plus_d_un_an), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 732.3,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 732.3,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      }
      },
      "composantes_exclues": [
       "autres passifs non courants (dont consignations)",
-      "autres dettes et comptes de régularisation",
-      "dette crédit bail et dettes de location IFRS 16 (note 14.2) : retirées, montants cités en composantes"
+      "autres dettes et comptes de régularisation"
      ],
      "composantes_incluses": {
       "dettes_financement_plus_d_un_an": "dettes de financement à plus d'un an",
@@ -1650,24 +1683,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "credit_bail_plus_d_un_an": {
-       "valeur_mdh": 112.997,
-       "unite_source": "KMAD",
-       "valeur_source": "112 997",
-       "document": "AFG_RFA_2024.pdf",
-       "page": 134,
-       "citation": "Dette crédit bail 112 997",
-       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       },
-       "note": "colonne d'ouverture 31/12/2022 des tableaux « Exercice 2023 » de la note 14.2 du rapport 2024 (le rapport annuel 2022 est un PDF image non lu)"
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "credit_bail_moins_d_un_an": {
        "valeur_mdh": 62.195,
        "unite_source": "KMAD",
@@ -1685,13 +1703,13 @@
        },
        "note": "colonne d'ouverture 31/12/2022 des tableaux « Exercice 2023 » de la note 14.2 du rapport 2024 (le rapport annuel 2022 est un PDF image non lu)"
       },
-      "location_ifrs16_plus_d_un_an": {
-       "valeur_mdh": 76.011,
+      "credit_bail_plus_d_un_an": {
+       "valeur_mdh": 112.997,
        "unite_source": "KMAD",
-       "valeur_source": "76 011",
+       "valeur_source": "112 997",
        "document": "AFG_RFA_2024.pdf",
        "page": 134,
-       "citation": "Autres dettes de location (IFRS 16) 76 011",
+       "citation": "Dette crédit bail 112 997",
        "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
        "perimetre": "consolide",
        "referentiel": "IFRS",
@@ -1718,8 +1736,32 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "colonne d'ouverture 31/12/2022 des tableaux « Exercice 2023 » de la note 14.2 du rapport 2024 (le rapport annuel 2022 est un PDF image non lu)"
+      },
+      "location_ifrs16_plus_d_un_an": {
+       "valeur_mdh": 76.011,
+       "unite_source": "KMAD",
+       "valeur_source": "76 011",
+       "document": "AFG_RFA_2024.pdf",
+       "page": 134,
+       "citation": "Autres dettes de location (IFRS 16) 76 011",
+       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "colonne d'ouverture 31/12/2022 des tableaux « Exercice 2023 » de la note 14.2 du rapport 2024 (le rapport annuel 2022 est un PDF image non lu)"
       }
-     }
+     },
+     "valeur_avant_definition_unique": 462.527,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 269.805
+     },
+     "note": "crédit-bail et location compris (269,8 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 612.757,
@@ -1882,19 +1924,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -61.351,
+     "valeur_mdh": 347.531,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif - credit_bail_plus_d_un_an - credit_bail_moins_d_un_an - location_ifrs16_plus_d_un_an - location_ifrs16_moins_d_un_an — INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
+     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_moins_d_un_an, credit_bail_plus_d_un_an, location_ifrs16_moins_d_un_an, location_ifrs16_plus_d_un_an), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 347.5,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 347.5,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      }
      },
      "composantes_exclues": [
       "autres passifs non courants (dont consignations)",
-      "autres dettes et comptes de régularisation",
-      "dette crédit bail et dettes de location IFRS 16 (note 14.2) : retirées, montants cités en composantes"
+      "autres dettes et comptes de régularisation"
      ],
      "composantes_incluses": {
       "dettes_financement_plus_d_un_an": "dettes de financement à plus d'un an",
@@ -1966,24 +2011,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "credit_bail_plus_d_un_an": {
-       "valeur_mdh": 217.367,
-       "unite_source": "KMAD",
-       "valeur_source": "217 367",
-       "document": "AFG_RFA_2024.pdf",
-       "page": 134,
-       "citation": "Dette crédit bail 112 997 195 370 - 9 664 - 81 333 217 367",
-       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       },
-       "note": "colonne de clôture 31/12/2023 de la note 14.2 du rapport 2024 (le rapport 2023 est lu en image seulement par ses états ; la note n'a pas été lue dans le rapport 2023)"
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "credit_bail_moins_d_un_an": {
        "valeur_mdh": 81.333,
        "unite_source": "KMAD",
@@ -2001,13 +2031,13 @@
        },
        "note": "colonne de clôture 31/12/2023 de la note 14.2 du rapport 2024 (le rapport 2023 est lu en image seulement par ses états ; la note n'a pas été lue dans le rapport 2023)"
       },
-      "location_ifrs16_plus_d_un_an": {
-       "valeur_mdh": 77.641,
+      "credit_bail_plus_d_un_an": {
+       "valeur_mdh": 217.367,
        "unite_source": "KMAD",
-       "valeur_source": "77 641",
+       "valeur_source": "217 367",
        "document": "AFG_RFA_2024.pdf",
        "page": 134,
-       "citation": "Autres dettes de location (IFRS 16) 76 011 39 966 - 5 797 - 32 541 77 641",
+       "citation": "Dette crédit bail 112 997 195 370 - 9 664 - 81 333 217 367",
        "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
        "perimetre": "consolide",
        "referentiel": "IFRS",
@@ -2034,8 +2064,32 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "colonne de clôture 31/12/2023 de la note 14.2 du rapport 2024 (le rapport 2023 est lu en image seulement par ses états ; la note n'a pas été lue dans le rapport 2023)"
+      },
+      "location_ifrs16_plus_d_un_an": {
+       "valeur_mdh": 77.641,
+       "unite_source": "KMAD",
+       "valeur_source": "77 641",
+       "document": "AFG_RFA_2024.pdf",
+       "page": 134,
+       "citation": "Autres dettes de location (IFRS 16) 76 011 39 966 - 5 797 - 32 541 77 641",
+       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "colonne de clôture 31/12/2023 de la note 14.2 du rapport 2024 (le rapport 2023 est lu en image seulement par ses états ; la note n'a pas été lue dans le rapport 2023)"
       }
-     }
+     },
+     "valeur_avant_definition_unique": -61.351,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 408.882
+     },
+     "note": "crédit-bail et location compris (408,9 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 1484.757,
@@ -2267,19 +2321,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -357.331,
+     "valeur_mdh": 215.519,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif - credit_bail_plus_d_un_an - credit_bail_moins_d_un_an - location_ifrs16_plus_d_un_an - location_ifrs16_moins_d_un_an — INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
+     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_moins_d_un_an, credit_bail_plus_d_un_an, location_ifrs16_moins_d_un_an, location_ifrs16_plus_d_un_an), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 215.5,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 215.5,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      }
      },
      "composantes_exclues": [
       "autres passifs non courants (dont consignations)",
-      "autres dettes et comptes de régularisation",
-      "dette crédit bail et dettes de location IFRS 16 (note 14.2) : retirées, montants cités en composantes"
+      "autres dettes et comptes de régularisation"
      ],
      "composantes_incluses": {
       "dettes_financement_plus_d_un_an": "dettes de financement à plus d'un an",
@@ -2351,23 +2408,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "credit_bail_plus_d_un_an": {
-       "valeur_mdh": 375.054,
-       "unite_source": "KMAD",
-       "valeur_source": "375 054",
-       "document": "AFG_RFA_2024.pdf",
-       "page": 134,
-       "citation": "Dette crédit bail 217 367 268 063 (13 143) (97 233) 375 054",
-       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "credit_bail_moins_d_un_an": {
        "valeur_mdh": 97.233,
        "unite_source": "KMAD",
@@ -2384,13 +2427,13 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       },
-      "location_ifrs16_plus_d_un_an": {
-       "valeur_mdh": 75.493,
+      "credit_bail_plus_d_un_an": {
+       "valeur_mdh": 375.054,
        "unite_source": "KMAD",
-       "valeur_source": "75 493",
+       "valeur_source": "375 054",
        "document": "AFG_RFA_2024.pdf",
        "page": 134,
-       "citation": "Autres dettes de location (IFRS 16) 77 641 15 743 (2 244) (15 647) 75 493",
+       "citation": "Dette crédit bail 217 367 268 063 (13 143) (97 233) 375 054",
        "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
        "perimetre": "consolide",
        "referentiel": "IFRS",
@@ -2415,8 +2458,31 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "location_ifrs16_plus_d_un_an": {
+       "valeur_mdh": 75.493,
+       "unite_source": "KMAD",
+       "valeur_source": "75 493",
+       "document": "AFG_RFA_2024.pdf",
+       "page": 134,
+       "citation": "Autres dettes de location (IFRS 16) 77 641 15 743 (2 244) (15 647) 75 493",
+       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers (en milliers MAD) ; colonne de clôture = dernier montant de la ligne",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       }
-     }
+     },
+     "valeur_avant_definition_unique": -357.331,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 572.85
+     },
+     "note": "crédit-bail et location compris (572,9 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 3437500.0,
@@ -2583,19 +2649,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -127.644,
+     "valeur_mdh": 473.513,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif - credit_bail_plus_d_un_an - credit_bail_moins_d_un_an - location_ifrs16_plus_d_un_an - location_ifrs16_moins_d_un_an — INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
+     "formule": "+ dettes_financement_plus_d_un_an + dettes_financement_moins_d_un_an + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (credit_bail_moins_d_un_an, credit_bail_plus_d_un_an, location_ifrs16_moins_d_un_an, location_ifrs16_plus_d_un_an), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement à plus et à moins d'un an du bilan consolidé, trésorerie et équivalents du passif, moins trésorerie actif ; RETIRÉS : la « Dette crédit bail » et les « Autres dettes de location (IFRS 16) », à plus et à moins d'un an, isolées par la note 14.2 (leur somme égale la mention « dont dettes de location » de la note 14.1) ; NON INCLUS : autres passifs non courants (dont dettes de consignation), autres dettes. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 473.5,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 473.5,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie du passif - trésorerie actif, sans retirer la dette crédit-bail ni les dettes de location IFRS 16 que la note 14.2 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes (FY2022-FY2025)."
+      }
      },
      "composantes_exclues": [
       "autres passifs non courants (dont consignations)",
-      "autres dettes et comptes de régularisation",
-      "dette crédit bail et dettes de location IFRS 16 (note 14.2) : retirées, montants cités en composantes"
+      "autres dettes et comptes de régularisation"
      ],
      "composantes_incluses": {
       "dettes_financement_plus_d_un_an": "dettes de financement à plus d'un an",
@@ -2667,24 +2736,10 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "credit_bail_plus_d_un_an": {
-       "valeur_mdh": 401.899,
-       "unite_source": "KMAD",
-       "valeur_source": "401 899",
-       "document": "AFG_RFA_2025.pdf",
-       "page": 135,
-       "citation": "Dette crédit bail 375 054 150 931 (12 371) (111 716) 401 899",
-       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers au 31/12/2025 (en milliers MAD), colonne 31/12/2025",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       },
-       "note": "page image sans couche texte : valeur lue sur la page rendue"
-      },
+      }
+     },
+     "reserve": "la note 14.2 est lue sur page rendue (page image)",
+     "composantes_reintegrees": {
       "credit_bail_moins_d_un_an": {
        "valeur_mdh": 111.716,
        "unite_source": "KMAD",
@@ -2702,13 +2757,13 @@
        },
        "note": "page image sans couche texte : valeur lue sur la page rendue"
       },
-      "location_ifrs16_plus_d_un_an": {
-       "valeur_mdh": 66.628,
+      "credit_bail_plus_d_un_an": {
+       "valeur_mdh": 401.899,
        "unite_source": "KMAD",
-       "valeur_source": "66 628",
+       "valeur_source": "401 899",
        "document": "AFG_RFA_2025.pdf",
        "page": 135,
-       "citation": "Autres dettes de location (IFRS 16) 75 493 13 500 (1 448) (20 917) 66 628",
+       "citation": "Dette crédit bail 375 054 150 931 (12 371) (111 716) 401 899",
        "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers au 31/12/2025 (en milliers MAD), colonne 31/12/2025",
        "perimetre": "consolide",
        "referentiel": "IFRS",
@@ -2735,9 +2790,32 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "page image sans couche texte : valeur lue sur la page rendue"
+      },
+      "location_ifrs16_plus_d_un_an": {
+       "valeur_mdh": 66.628,
+       "unite_source": "KMAD",
+       "valeur_source": "66 628",
+       "document": "AFG_RFA_2025.pdf",
+       "page": 135,
+       "citation": "Autres dettes de location (IFRS 16) 75 493 13 500 (1 448) (20 917) 66 628",
+       "entete_colonnes": "Note 14.2 : nature et mouvements des emprunts et passifs financiers au 31/12/2025 (en milliers MAD), colonne 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       },
+       "note": "page image sans couche texte : valeur lue sur la page rendue"
       }
      },
-     "reserve": "la note 14.2 est lue sur page rendue (page image)"
+     "valeur_avant_definition_unique": -127.644,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 601.157
+     },
+     "note": "crédit-bail et location compris (601,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "flux_exploitation": {
      "valeur_mdh": 804.904,
@@ -3192,6 +3270,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -3437,6 +3520,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -3683,6 +3771,11 @@
        },
        "note": "le texte extrait sépare le libellé « Trésorerie actif » de ses montants (deux lignes consécutives du bilan actif) ; citation reconstituée"
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -3912,6 +4005,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "capitaux_propres_part_groupe": {
@@ -4174,6 +4272,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -4419,6 +4522,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {
@@ -4664,6 +4772,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "interets_minoritaires": {

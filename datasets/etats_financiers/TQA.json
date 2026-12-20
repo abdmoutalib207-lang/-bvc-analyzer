@@ -211,6 +211,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -456,6 +461,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -703,6 +713,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -948,6 +963,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -1138,20 +1158,24 @@
      "note": "valeur lue sur la page rendue : la couche texte du PDF ne porte pas ce montant (ou le libellé est brouillé) ; part des minoritaires dans le résultat (résultat consolidé 1 143 827 - part du groupe 880 159)"
     },
     "dette_nette": {
-     "valeur_mdh": 8887.038,
+     "valeur_mdh": 8927.994,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement - retraitement_credit_bail — INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (retraitement_credit_bail), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 10499.3,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 8 928,0 et ms-screener 10 499,3 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 10499.3,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      }
      },
      "composantes_exclues": [
       "autres dettes",
       "dettes d'exploitation",
-      "provisions pour risques et charges",
-      "retraitement crédit-bail (note 10 « Dettes de financement ») : retiré, montant cité en composante"
+      "provisions pour risques et charges"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement du bilan consolidé",
@@ -1224,7 +1248,9 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "libellé brouillé dans le texte extrait ; la ligne se recoupe par le total du passif (19 635 385 = 6 636 538 + 25 852 + 10 781 257 + 88 976 + 757 897 + 1 344 866, à 1 près)"
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "retraitement_credit_bail": {
        "valeur_mdh": 40.956,
        "unite_source": "KMAD",
@@ -1242,7 +1268,14 @@
        },
        "note": "page à texte brouillé : montant lu sur la ligne « Retraitement crédit-bail 40 956 » ; recoupé par la colonne 31 décembre 2020 du rapport 2021 (p.62 : 40 956) et par le total de la note 10 (10 781 257)"
       }
-     }
+     },
+     "valeur_avant_definition_unique": 8887.038,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 40.956
+     },
+     "note": "crédit-bail et location compris (41,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 23588542.0,
@@ -1416,20 +1449,24 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 8044.075,
+     "valeur_mdh": 8081.07,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement - retraitement_credit_bail — INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (retraitement_credit_bail), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 9186.4,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 8 081,1 et ms-screener 9 186,4 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 9186.4,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      }
      },
      "composantes_exclues": [
       "autres dettes",
       "dettes d'exploitation",
-      "provisions pour risques et charges",
-      "retraitement crédit-bail (note 10 « Dettes de financement ») : retiré, montant cité en composante"
+      "provisions pour risques et charges"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement du bilan consolidé",
@@ -1501,7 +1538,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "retraitement_credit_bail": {
        "valeur_mdh": 36.995,
        "unite_source": "KMAD",
@@ -1518,7 +1557,14 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 8044.075,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 36.995
+     },
+     "note": "crédit-bail et location compris (37,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 23588542.0,
@@ -1692,20 +1738,24 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 7533.101,
+     "valeur_mdh": 7565.924,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement - retraitement_credit_bail — INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (retraitement_credit_bail), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 8689.5,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 7 565,9 et ms-screener 8 689,5 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 8689.5,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      }
      },
      "composantes_exclues": [
       "autres dettes",
       "dettes d'exploitation",
-      "provisions pour risques et charges",
-      "retraitement crédit-bail (note 10 « Dettes de financement ») : retiré, montant cité en composante"
+      "provisions pour risques et charges"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement du bilan consolidé",
@@ -1777,7 +1827,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "retraitement_credit_bail": {
        "valeur_mdh": 32.823,
        "unite_source": "KMAD",
@@ -1794,7 +1846,14 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 7533.101,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 32.823
+     },
+     "note": "crédit-bail et location compris (32,8 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 23588542.0,
@@ -1982,20 +2041,24 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 6758.258,
+     "valeur_mdh": 6786.685,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement - retraitement_credit_bail — INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (retraitement_credit_bail), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 10151.8,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 6 786,7 et ms-screener 10 151,8 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 10151.8,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      }
      },
      "composantes_exclues": [
       "autres dettes",
       "dettes d'exploitation",
-      "provisions pour risques et charges",
-      "retraitement crédit-bail (note 10 « Dettes de financement ») : retiré, montant cité en composante"
+      "provisions pour risques et charges"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement du bilan consolidé",
@@ -2067,7 +2130,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "retraitement_credit_bail": {
        "valeur_mdh": 28.427,
        "unite_source": "KMAD",
@@ -2084,7 +2149,14 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 6758.258,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 28.427
+     },
+     "note": "crédit-bail et location compris (28,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 23588542.0,
@@ -2284,20 +2356,24 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 6748.761,
+     "valeur_mdh": 6772.558,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement - retraitement_credit_bail — INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (retraitement_credit_bail), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 10290.4,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 6 772,6 et ms-screener 10 290,4 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 10290.4,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      }
      },
      "composantes_exclues": [
       "autres dettes",
       "dettes d'exploitation",
       "provisions pour risques et charges",
-      "retraitement crédit-bail (note 10 « Dettes de financement ») : retiré, montant cité en composante",
       "trésorerie passif : aucune ligne au bilan consolidé de cette période (néant)"
      ],
      "composantes_incluses": {
@@ -2354,7 +2430,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "retraitement_credit_bail": {
        "valeur_mdh": 23.797,
        "unite_source": "KMAD",
@@ -2371,7 +2449,14 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 6748.761,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 23.797
+     },
+     "note": "crédit-bail et location compris (23,8 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 23588542.0,
@@ -2558,20 +2643,24 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 6391.09,
+     "valeur_mdh": 6410.009,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement - retraitement_credit_bail — INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (retraitement_credit_bail), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes de financement du bilan consolidé, trésorerie passif, moins trésorerie actif et titres et valeurs de placement (le tableau des flux compte les titres et valeurs de placement dans la trésorerie de clôture) ; RETIRÉ : la ligne « Retraitement crédit-bail » de la note 10 « Dettes de financement » (comprise dans le total des dettes de financement du bilan) ; NON INCLUS : autres dettes, dettes d'exploitation, provisions. Calcul propre au projet : ne pas confondre avec l'endettement net publié par l'émetteur (voir dette_nette_publiee quand il existe).",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 9637.0,
-      "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 6 410,0 et ms-screener 9 637,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 9637.0,
+       "arbitrage": "MASI Screener = dettes de financement + trésorerie passif - trésorerie actif, sans retrancher les titres et valeurs de placement ; la valeur du projet les retranche parce que le tableau des flux les compte dans la trésorerie de clôture, et elle retire le « retraitement crédit-bail » de la note 10 (FY2020-FY2025). Écart = titres de placement de la période diminués, à partir de 2020, de ce retraitement."
+      }
      },
      "composantes_exclues": [
       "autres dettes",
       "dettes d'exploitation",
       "provisions pour risques et charges",
-      "retraitement crédit-bail (note 10 « Dettes de financement ») : retiré, montant cité en composante",
       "trésorerie passif : aucune ligne au bilan consolidé de cette période (néant)"
      ],
      "composantes_incluses": {
@@ -2628,7 +2717,9 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
+      }
+     },
+     "composantes_reintegrees": {
       "retraitement_credit_bail": {
        "valeur_mdh": 18.919,
        "unite_source": "KMAD",
@@ -2645,7 +2736,14 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 6391.09,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 18.919
+     },
+     "note": "crédit-bail et location compris (18,9 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 23588542.0,
@@ -2931,6 +3029,11 @@
        },
        "note": "valeur lue sur la page rendue : la couche texte du PDF ne porte pas ce montant (ou le libellé est brouillé)"
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3177,6 +3280,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3423,6 +3531,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3670,6 +3783,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3902,6 +4020,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -4133,6 +4256,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -4380,6 +4508,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -4612,6 +4745,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {

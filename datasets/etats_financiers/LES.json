@@ -233,6 +233,11 @@
       "resultat": "ecart",
       "ms_valeur": -519.0,
       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (22,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -470,6 +475,11 @@
       "resultat": "ecart",
       "ms_valeur": -120.0,
       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (54,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -691,6 +701,11 @@
       "resultat": "ecart",
       "ms_valeur": -247.0,
       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (80,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "chiffre_affaires": {
@@ -960,6 +975,11 @@
       "resultat": "ecart",
       "ms_valeur": -132.0,
       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (106,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -1136,9 +1156,9 @@
      "signe_note": "ligne imprimée « 0 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (157 − 157 = 0,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -376.0,
+     "valeur_mdh": -220.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 156.0,
@@ -1188,23 +1208,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 156.0,
-       "unite_source": "MMAD",
-       "valeur_source": "156",
-       "document": "Lesieur Cristal _ RFA 2020_0.pdf",
-       "page": 17,
-       "citation": "En millions de dirhams | - Dettes liées aux contrat de location financement | 156 | 169",
-       "entete_colonnes": "En millions de dirhams - Dettes liées aux contrat de location financement 156 169",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 208.0,
        "unite_source": "MMAD",
@@ -1230,15 +1233,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -12.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (364,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut -220,0 et ms-screener -12,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -12.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (364,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 156.0,
+       "unite_source": "MMAD",
+       "valeur_source": "156",
+       "document": "Lesieur Cristal _ RFA 2020_0.pdf",
+       "page": 17,
+       "citation": "En millions de dirhams | - Dettes liées aux contrat de location financement | 156 | 169",
+       "entete_colonnes": "En millions de dirhams - Dettes liées aux contrat de location financement 156 169",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -376.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 156.0
+     },
+     "note": "crédit-bail et location compris (156,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -1500,6 +1533,11 @@
       "resultat": "ecart",
       "ms_valeur": -200.0,
       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (256,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "dividende_par_action_propose": {
@@ -1686,9 +1724,9 @@
      "signe_note": "ligne imprimée « 12 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (193 − 206 = -13,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -1090.0,
+     "valeur_mdh": -917.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 173.0,
@@ -1738,23 +1776,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 173.0,
-       "unite_source": "MMAD",
-       "valeur_source": "173",
-       "document": "Lesieur_Cristal_RFA_2022.pdf",
-       "page": 56,
-       "citation": "- Dettes liées aux contrats de location financement | 173 | 201",
-       "entete_colonnes": "PASSIF (En millions de dirhams) 31-déc-22 31-déc-21 Part dans les résultats des sociétés mises en équivalence 3 3",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 442.0,
        "unite_source": "MMAD",
@@ -1780,15 +1801,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -475.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (615,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut -917,0 et ms-screener -475,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -475.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (615,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 173.0,
+       "unite_source": "MMAD",
+       "valeur_source": "173",
+       "document": "Lesieur_Cristal_RFA_2022.pdf",
+       "page": 56,
+       "citation": "- Dettes liées aux contrats de location financement | 173 | 201",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 31-déc-22 31-déc-21 Part dans les résultats des sociétés mises en équivalence 3 3",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -1090.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 173.0
+     },
+     "note": "crédit-bail et location compris (173,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 4.5,
@@ -1974,9 +2025,9 @@
      "signe_note": "ligne imprimée « 5 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (-3 − 2 = -5,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": 37.0,
+     "valeur_mdh": 227.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 191.0,
@@ -2026,23 +2077,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 190.0,
-       "unite_source": "MMAD",
-       "valeur_source": "190",
-       "document": "Lesieur_Cristal_RFA_2023.pdf",
-       "page": 68,
-       "citation": "- Dettes liées aux contrat de location financement | 190 | 173",
-       "entete_colonnes": "ACTIF (En millions de dirhams) 31-déc-23 31-déc-22 PASSIF (En millions de dirhams) 31-déc-23 31-déc-22",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 612.0,
        "unite_source": "MMAD",
@@ -2068,15 +2102,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 839.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (802,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 227,0 et ms-screener 839,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 839.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (802,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 190.0,
+       "unite_source": "MMAD",
+       "valeur_source": "190",
+       "document": "Lesieur_Cristal_RFA_2023.pdf",
+       "page": 68,
+       "citation": "- Dettes liées aux contrat de location financement | 190 | 173",
+       "entete_colonnes": "ACTIF (En millions de dirhams) 31-déc-23 31-déc-22 PASSIF (En millions de dirhams) 31-déc-23 31-déc-22",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": 37.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 190.0
+     },
+     "note": "crédit-bail et location compris (190,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 2.0,
@@ -2262,9 +2326,9 @@
      "signe_note": "ligne imprimée « 6 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (18 − 24 = -6,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -221.0,
+     "valeur_mdh": 45.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 269.0,
@@ -2314,23 +2378,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 266.0,
-       "unite_source": "MMAD",
-       "valeur_source": "266",
-       "document": "LesieurCristal_RFA_2024.pdf",
-       "page": 80,
-       "citation": "Impôts différés actifs | 56 | 31 | - Dettes liées aux contrat de location financement | 266 | 190",
-       "entete_colonnes": "31-Déc-24 31-Déc-23 31-Déc-24 31-Déc-23",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 634.0,
        "unite_source": "MMAD",
@@ -2356,15 +2403,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 679.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (900,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 45,0 et ms-screener 679,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 679.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (900,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 266.0,
+       "unite_source": "MMAD",
+       "valeur_source": "266",
+       "document": "LesieurCristal_RFA_2024.pdf",
+       "page": 80,
+       "citation": "Impôts différés actifs | 56 | 31 | - Dettes liées aux contrat de location financement | 266 | 190",
+       "entete_colonnes": "31-Déc-24 31-Déc-23 31-Déc-24 31-Déc-23",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -221.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 266.0
+     },
+     "note": "crédit-bail et location compris (266,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 3.5,
@@ -2550,9 +2627,9 @@
      "signe_note": "ligne imprimée « -3 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (5 − 8 = -3,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -290.0,
+     "valeur_mdh": 6.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 298.0,
@@ -2602,23 +2679,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 296.0,
-       "unite_source": "MMAD",
-       "valeur_source": "296",
-       "document": "Lesieur_Cristal_RFA_2025.pdf",
-       "page": 81,
-       "citation": "- Dettes liées aux contrat de location financement | 296 | 266",
-       "entete_colonnes": "31-Déc-25 31-Déc-24 31-Déc-25 31-Déc-24",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 634.0,
        "unite_source": "MMAD",
@@ -2644,15 +2704,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 640.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (930,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 6,0 et ms-screener 640,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 640.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (930,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 296.0,
+       "unite_source": "MMAD",
+       "valeur_source": "296",
+       "document": "Lesieur_Cristal_RFA_2025.pdf",
+       "page": 81,
+       "citation": "- Dettes liées aux contrat de location financement | 296 | 266",
+       "entete_colonnes": "31-Déc-25 31-Déc-24 31-Déc-25 31-Déc-24",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -290.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 296.0
+     },
+     "note": "crédit-bail et location compris (296,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 0.0,
@@ -2897,6 +2987,11 @@
      "controle_ms": {
       "resultat": "absent_ms",
       "ms_brut": "—"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3148,6 +3243,11 @@
      "controle_ms": {
       "resultat": "ms_indique_non_publie",
       "ms_brut": "n.p."
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3417,6 +3517,11 @@
       "resultat": "ecart",
       "ms_valeur": 39.0,
       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (273,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3594,9 +3699,9 @@
      "signe_note": "ligne imprimée « 0 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (223 − 223 = 0,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -741.0,
+     "valeur_mdh": -561.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 180.0,
@@ -3646,23 +3751,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 180.0,
-       "unite_source": "MMAD",
-       "valeur_source": "180",
-       "document": "Lesieur_Cristal_RFS_juin_22.pdf",
-       "page": 24,
-       "citation": "- Dettes liées aux contrat de location financement | 180 | 201",
-       "entete_colonnes": "CAPITAUX PROPRES ET PASSIF (En millions de dirhams) 30/06/2022 31/12/2021",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 397.0,
        "unite_source": "MMAD",
@@ -3688,15 +3776,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -164.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (577,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut -561,0 et ms-screener -164,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -164.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (577,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 180.0,
+       "unite_source": "MMAD",
+       "valeur_source": "180",
+       "document": "Lesieur_Cristal_RFS_juin_22.pdf",
+       "page": 24,
+       "citation": "- Dettes liées aux contrat de location financement | 180 | 201",
+       "entete_colonnes": "CAPITAUX PROPRES ET PASSIF (En millions de dirhams) 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -741.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 180.0
+     },
+     "note": "crédit-bail et location compris (180,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3873,9 +3991,9 @@
      "signe_note": "ligne imprimée « 1 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (22 − 23 = -1,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -477.0,
+     "valeur_mdh": -280.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 198.0,
@@ -3925,23 +4043,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 197.0,
-       "unite_source": "MMAD",
-       "valeur_source": "197",
-       "document": "Lesieur_Cristal_RFS_2023.pdf",
-       "page": 24,
-       "citation": "- Dettes liées aux contrat de location financement | 197 | 173",
-       "entete_colonnes": "CAPITAUX PROPRES ET PASSIF (En millions de dirhams) 30/06/2023 31/12/2022",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 719.0,
        "unite_source": "MMAD",
@@ -3967,15 +4068,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 439.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (916,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut -280,0 et ms-screener 439,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 439.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (916,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 197.0,
+       "unite_source": "MMAD",
+       "valeur_source": "197",
+       "document": "Lesieur_Cristal_RFS_2023.pdf",
+       "page": 24,
+       "citation": "- Dettes liées aux contrat de location financement | 197 | 173",
+       "entete_colonnes": "CAPITAUX PROPRES ET PASSIF (En millions de dirhams) 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -477.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 197.0
+     },
+     "note": "crédit-bail et location compris (197,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4152,9 +4283,9 @@
      "signe_note": "ligne imprimée « 1 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (78 − 79 = -1,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -20.0,
+     "valeur_mdh": 195.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 219.0,
@@ -4204,23 +4335,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 215.0,
-       "unite_source": "MMAD",
-       "valeur_source": "215",
-       "document": "LesieurCristal_RFS_juin_2024.pdf",
-       "page": 24,
-       "citation": "- Dettes liées aux contrat de location financement | 215 | 190",
-       "entete_colonnes": "CAPITAUX PROPRES ET PASSIF (En millions de dirhams) 30-juin-24 31-déc-23",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 638.0,
        "unite_source": "MMAD",
@@ -4246,15 +4360,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 833.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (853,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 195,0 et ms-screener 833,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 833.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (853,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 215.0,
+       "unite_source": "MMAD",
+       "valeur_source": "215",
+       "document": "LesieurCristal_RFS_juin_2024.pdf",
+       "page": 24,
+       "citation": "- Dettes liées aux contrat de location financement | 215 | 190",
+       "entete_colonnes": "CAPITAUX PROPRES ET PASSIF (En millions de dirhams) 30-juin-24 31-déc-23",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -20.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 215.0
+     },
+     "note": "crédit-bail et location compris (215,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4431,9 +4575,9 @@
      "signe_note": "ligne imprimée « -3 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (9 − 12 = -3,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -368.0,
+     "valeur_mdh": -97.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 274.0,
@@ -4483,23 +4627,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 271.0,
-       "unite_source": "MMAD",
-       "valeur_source": "271",
-       "document": "Lesieur_Cristal_RFS_S1_25.pdf",
-       "page": 26,
-       "citation": "- Dettes liées aux contrat de location financement | 271 | 266",
-       "entete_colonnes": "PASSIF (En millions de dirhams) 30-Jun-25 31-Dec-24",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 819.0,
        "unite_source": "MMAD",
@@ -4525,15 +4652,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 722.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (1090,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut -97,0 et ms-screener 722,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 722.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (1090,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 271.0,
+       "unite_source": "MMAD",
+       "valeur_source": "271",
+       "document": "Lesieur_Cristal_RFS_S1_25.pdf",
+       "page": 26,
+       "citation": "- Dettes liées aux contrat de location financement | 271 | 266",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30-Jun-25 31-Dec-24",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -368.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 271.0
+     },
+     "note": "crédit-bail et location compris (271,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4710,9 +4867,9 @@
      "signe_note": "ligne imprimée « -4 » ; valeur stockée = part des minoritaires, sens qui boucle résultat de l'ensemble − part du groupe (-51 − -47 = -4,0, tolérance d'arrondi de 1 MMAD, états en millions entiers)"
     },
     "dette_nette": {
-     "valeur_mdh": -180.0,
+     "valeur_mdh": 116.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - dettes_location_financement_non_courantes - instruments_derives_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - instruments_derives_courants — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_location_financement_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (crédits auprès des établissements de crédit, y compris découverts), moins la trésorerie et équivalents (le tableau des flux compte les dettes envers les établissements de crédit courantes dans la trésorerie nette, cohérent avec ce choix) ; RETIRÉES, montants cités en composantes quand le bilan les isole : dettes de location financement (IFRS 16) et instruments financiers dérivés. Calcul propre au projet, l'émetteur ne publie pas de dette nette. Valeurs en MMAD entiers arrondis par l'émetteur.",
      "composantes": {
       "dettes_financieres_non_courantes": {
        "valeur_mdh": 297.0,
@@ -4762,23 +4919,6 @@
         "note": "composante de bilan"
        }
       },
-      "dettes_location_financement_non_courantes": {
-       "valeur_mdh": 296.0,
-       "unite_source": "MMAD",
-       "valeur_source": "296",
-       "document": "Lesieur_Cristal_RFS_S1_26.pdf",
-       "page": 25,
-       "citation": "- Dettes liées aux contrats de location financement | 296 | 296",
-       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2026 31/12/2025",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan"
-       },
-       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
-      },
       "instruments_derives_courants": {
        "valeur_mdh": 648.0,
        "unite_source": "MMAD",
@@ -4804,15 +4944,45 @@
       "tresorerie_et_equivalents": "trésorerie et équivalents (en déduction)"
      },
      "composantes_exclues": [
-      "dettes de location financement IFRS 16 (sous-ligne du bilan)",
       "instruments financiers dérivés courants (sous-ligne du bilan)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 764.0,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (944,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
-     }
+      "resultat": "non_verifie",
+      "note": "comparaison à refaire : après réintégration du crédit-bail et de la location, la valeur vaut 116,0 et ms-screener 764,0 ; origine de l'écart non établie",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 764.0,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les sous-lignes que le bilan isole (dette de location IFRS 16, dérivés) ; l'écart (944,0 MMAD) égale exactement leur somme. La valeur du projet les retire (convention des lots précédents)."
+      }
+     },
+     "composantes_reintegrees": {
+      "dettes_location_financement_non_courantes": {
+       "valeur_mdh": 296.0,
+       "unite_source": "MMAD",
+       "valeur_source": "296",
+       "document": "Lesieur_Cristal_RFS_S1_26.pdf",
+       "page": 25,
+       "citation": "- Dettes liées aux contrats de location financement | 296 | 296",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan"
+       },
+       "note": "retirée : dette de location IFRS 16 isolée au bilan, sous-ligne des dettes financières non courantes"
+      }
+     },
+     "valeur_avant_definition_unique": -180.0,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 296.0
+     },
+     "note": "crédit-bail et location compris (296,0 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "ebe": {
      "valeur_mdh": null,

@@ -355,6 +355,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -584,6 +589,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "nombre_actions": {
@@ -758,19 +768,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -666.925,
+     "valeur_mdh": -364.072,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - emprunts_location_ifrs16_non_courants - emprunts_location_ifrs16_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (emprunts_location_ifrs16_courants, emprunts_location_ifrs16_non_courants), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -364.1,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -364.1,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      }
      },
      "composantes_exclues": [
       "provisions et autres passifs",
-      "fournisseurs et autres créditeurs",
-      "emprunts en location IFRS 16, courants et non courants (note 22) : retirés, montants cités en composantes"
+      "fournisseurs et autres créditeurs"
      ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
@@ -825,6 +838,25 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "note": "rupture de série : IFRS 16 est applicable à partir de 2019 ; avant 2019 les dettes financières ne comprennent aucune dette de location. crédit-bail et location compris (302,9 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "composantes_reintegrees": {
+      "emprunts_location_ifrs16_courants": {
+       "valeur_mdh": 51.328,
+       "unite_source": "KMAD",
+       "valeur_source": "51 328",
+       "document": "Total_RFA_2019_0.pdf",
+       "page": 56,
+       "citation": "Emprunts en location IFRS 16 51 328",
+       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "emprunts_location_ifrs16_non_courants": {
        "valeur_mdh": 251.525,
@@ -841,25 +873,14 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "emprunts_location_ifrs16_courants": {
-       "valeur_mdh": 51.328,
-       "unite_source": "KMAD",
-       "valeur_source": "51 328",
-       "document": "Total_RFA_2019_0.pdf",
-       "page": 56,
-       "citation": "Emprunts en location IFRS 16 51 328",
-       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
      },
-     "note": "rupture de série : IFRS 16 est applicable à partir de 2019 ; avant 2019 les dettes financières ne comprennent aucune dette de location"
+     "valeur_avant_definition_unique": -666.925,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 302.853
+     }
     },
     "nombre_actions": {
      "valeur_mdh": 8960000.0,
@@ -1033,19 +1054,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -1245.62,
+     "valeur_mdh": -791.476,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - emprunts_location_ifrs16_non_courants - emprunts_location_ifrs16_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (emprunts_location_ifrs16_courants, emprunts_location_ifrs16_non_courants), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -791.5,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -791.5,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      }
      },
      "composantes_exclues": [
       "provisions et autres passifs",
-      "fournisseurs et autres créditeurs",
-      "emprunts en location IFRS 16, courants et non courants (note 22) : retirés, montants cités en composantes"
+      "fournisseurs et autres créditeurs"
      ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
@@ -1100,6 +1124,24 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "composantes_reintegrees": {
+      "emprunts_location_ifrs16_courants": {
+       "valeur_mdh": 62.967,
+       "unite_source": "KMAD",
+       "valeur_source": "62 967",
+       "document": "Total_Maroc_-_Rapport_Financier_Annuel_2020.pdf",
+       "page": 62,
+       "citation": "Emprunts en location IFRS 16 62 967 51 328",
+       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "emprunts_location_ifrs16_non_courants": {
        "valeur_mdh": 391.177,
@@ -1116,24 +1158,15 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "emprunts_location_ifrs16_courants": {
-       "valeur_mdh": 62.967,
-       "unite_source": "KMAD",
-       "valeur_source": "62 967",
-       "document": "Total_Maroc_-_Rapport_Financier_Annuel_2020.pdf",
-       "page": 62,
-       "citation": "Emprunts en location IFRS 16 62 967 51 328",
-       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
-     }
+     },
+     "valeur_avant_definition_unique": -1245.62,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 454.144
+     },
+     "note": "crédit-bail et location compris (454,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 8960000.0,
@@ -1295,19 +1328,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -1169.946,
+     "valeur_mdh": -746.577,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - emprunts_location_ifrs16_non_courants - emprunts_location_ifrs16_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (emprunts_location_ifrs16_courants, emprunts_location_ifrs16_non_courants), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -746.6,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -746.6,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      }
      },
      "composantes_exclues": [
       "provisions et autres passifs",
-      "fournisseurs et autres créditeurs",
-      "emprunts en location IFRS 16, courants et non courants (note 22) : retirés, montants cités en composantes"
+      "fournisseurs et autres créditeurs"
      ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
@@ -1362,6 +1398,24 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "composantes_reintegrees": {
+      "emprunts_location_ifrs16_courants": {
+       "valeur_mdh": 74.772,
+       "unite_source": "KMAD",
+       "valeur_source": "74772",
+       "document": "TOTALENERGIES_-_RFA_2021_0.pdf",
+       "page": 62,
+       "citation": "Emprunts en location IFRS 16 74772 62 967",
+       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "emprunts_location_ifrs16_non_courants": {
        "valeur_mdh": 348.597,
@@ -1378,24 +1432,15 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "emprunts_location_ifrs16_courants": {
-       "valeur_mdh": 74.772,
-       "unite_source": "KMAD",
-       "valeur_source": "74772",
-       "document": "TOTALENERGIES_-_RFA_2021_0.pdf",
-       "page": 62,
-       "citation": "Emprunts en location IFRS 16 74772 62 967",
-       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
-     }
+     },
+     "valeur_avant_definition_unique": -1169.946,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 423.369
+     },
+     "note": "crédit-bail et location compris (423,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 8960000.0,
@@ -1573,19 +1618,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 124.561,
+     "valeur_mdh": 477.728,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - emprunts_location_ifrs16_non_courants - emprunts_location_ifrs16_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (emprunts_location_ifrs16_courants, emprunts_location_ifrs16_non_courants), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 477.7,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": 477.7,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      }
      },
      "composantes_exclues": [
       "provisions et autres passifs",
-      "fournisseurs et autres créditeurs",
-      "emprunts en location IFRS 16, courants et non courants (note 22) : retirés, montants cités en composantes"
+      "fournisseurs et autres créditeurs"
      ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
@@ -1640,6 +1688,24 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "composantes_reintegrees": {
+      "emprunts_location_ifrs16_courants": {
+       "valeur_mdh": 31.836,
+       "unite_source": "KMAD",
+       "valeur_source": "31836",
+       "document": "TEMM_RFA_2022.pdf",
+       "page": 63,
+       "citation": "Emprunts en location IFRS 16 31836 74 772",
+       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "emprunts_location_ifrs16_non_courants": {
        "valeur_mdh": 321.331,
@@ -1656,24 +1722,15 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "emprunts_location_ifrs16_courants": {
-       "valeur_mdh": 31.836,
-       "unite_source": "KMAD",
-       "valeur_source": "31836",
-       "document": "TEMM_RFA_2022.pdf",
-       "page": 63,
-       "citation": "Emprunts en location IFRS 16 31836 74 772",
-       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
-     }
+     },
+     "valeur_avant_definition_unique": 124.561,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 353.167
+     },
+     "note": "crédit-bail et location compris (353,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 8960000.0,
@@ -1847,19 +1904,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -723.838,
+     "valeur_mdh": -225.608,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - emprunts_location_ifrs16_non_courants - emprunts_location_ifrs16_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (emprunts_location_ifrs16_courants, emprunts_location_ifrs16_non_courants), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -225.6,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -225.6,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      }
      },
      "composantes_exclues": [
       "provisions et autres passifs",
-      "fournisseurs et autres créditeurs",
-      "emprunts en location IFRS 16, courants et non courants (note 22) : retirés, montants cités en composantes"
+      "fournisseurs et autres créditeurs"
      ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
@@ -1914,6 +1974,24 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "composantes_reintegrees": {
+      "emprunts_location_ifrs16_courants": {
+       "valeur_mdh": 59.887,
+       "unite_source": "KMAD",
+       "valeur_source": "59 887",
+       "document": "TEMM_RFA_2023_0.pdf",
+       "page": 66,
+       "citation": "Emprunts en location IFRS 16 59 887 31 836",
+       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "emprunts_location_ifrs16_non_courants": {
        "valeur_mdh": 438.343,
@@ -1930,24 +2008,15 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "emprunts_location_ifrs16_courants": {
-       "valeur_mdh": 59.887,
-       "unite_source": "KMAD",
-       "valeur_source": "59 887",
-       "document": "TEMM_RFA_2023_0.pdf",
-       "page": 66,
-       "citation": "Emprunts en location IFRS 16 59 887 31 836",
-       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
-     }
+     },
+     "valeur_avant_definition_unique": -723.838,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 498.23
+     },
+     "note": "crédit-bail et location compris (498,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 8960000.0,
@@ -2121,19 +2190,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -1117.007,
+     "valeur_mdh": -546.37,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - emprunts_location_ifrs16_non_courants - emprunts_location_ifrs16_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (emprunts_location_ifrs16_courants, emprunts_location_ifrs16_non_courants), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -546.4,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -546.4,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      }
      },
      "composantes_exclues": [
       "provisions et autres passifs",
-      "fournisseurs et autres créditeurs",
-      "emprunts en location IFRS 16, courants et non courants (note 22) : retirés, montants cités en composantes"
+      "fournisseurs et autres créditeurs"
      ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
@@ -2188,6 +2260,24 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "composantes_reintegrees": {
+      "emprunts_location_ifrs16_courants": {
+       "valeur_mdh": 82.439,
+       "unite_source": "KMAD",
+       "valeur_source": "82 439",
+       "document": "Total_RFA_2024_0.pdf",
+       "page": 67,
+       "citation": "Emprunts en location IFRS 16 82 439 59 887",
+       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "emprunts_location_ifrs16_non_courants": {
        "valeur_mdh": 488.198,
@@ -2204,24 +2294,15 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "emprunts_location_ifrs16_courants": {
-       "valeur_mdh": 82.439,
-       "unite_source": "KMAD",
-       "valeur_source": "82 439",
-       "document": "Total_RFA_2024_0.pdf",
-       "page": 67,
-       "citation": "Emprunts en location IFRS 16 82 439 59 887",
-       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
-     }
+     },
+     "valeur_avant_definition_unique": -1117.007,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 570.637
+     },
+     "note": "crédit-bail et location compris (570,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 8960000.0,
@@ -2395,19 +2476,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -904.948,
+     "valeur_mdh": -288.58,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents - emprunts_location_ifrs16_non_courants - emprunts_location_ifrs16_courants — INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (emprunts_location_ifrs16_courants, emprunts_location_ifrs16_non_courants), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes du bilan consolidé (emprunts bancaires, découverts de trésorerie-passif), moins trésorerie et équivalents de trésorerie ; RETIRÉES : les « Emprunts en location IFRS 16 » (courants et non courants) isolés par la note 22 « dettes financières courantes et non courantes » ; NON INCLUS : provisions, fournisseurs, autres créditeurs. Calcul propre au projet.",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -288.6,
-      "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      "resultat": "concordant",
+      "avant_definition_unique": {
+       "resultat": "ecart",
+       "ms_valeur": -288.6,
+       "arbitrage": "MASI Screener = dettes financières non courantes + courantes - trésorerie, sans retirer les emprunts en location IFRS 16 que la note 22 isole ; la valeur du projet les retire (convention des lots précédents). Écart = ces dettes de location de la période (non courantes + courantes)."
+      }
      },
      "composantes_exclues": [
       "provisions et autres passifs",
-      "fournisseurs et autres créditeurs",
-      "emprunts en location IFRS 16, courants et non courants (note 22) : retirés, montants cités en composantes"
+      "fournisseurs et autres créditeurs"
      ],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
@@ -2462,6 +2546,24 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      }
+     },
+     "composantes_reintegrees": {
+      "emprunts_location_ifrs16_courants": {
+       "valeur_mdh": 102.022,
+       "unite_source": "KMAD",
+       "valeur_source": "102 022",
+       "document": "TEMM_-_Rapport_Financier_Annuel_2025_VDEF.pdf",
+       "page": 66,
+       "citation": "Emprunts en location IFRS 16 102 022 82 439",
+       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
       },
       "emprunts_location_ifrs16_non_courants": {
        "valeur_mdh": 514.346,
@@ -2478,24 +2580,15 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
-      },
-      "emprunts_location_ifrs16_courants": {
-       "valeur_mdh": 102.022,
-       "unite_source": "KMAD",
-       "valeur_source": "102 022",
-       "document": "TEMM_-_Rapport_Financier_Annuel_2025_VDEF.pdf",
-       "page": 66,
-       "citation": "Emprunts en location IFRS 16 102 022 82 439",
-       "entete_colonnes": "Note 22 : dettes financières courantes et non courantes du Groupe (en milliers de MAD) Déc-N, Déc-N-1",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
       }
-     }
+     },
+     "valeur_avant_definition_unique": -904.948,
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "appliquee",
+      "reintegre_mdh": 616.368
+     },
+     "note": "crédit-bail et location compris (616,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
     },
     "nombre_actions": {
      "valeur_mdh": 8960000.0,
@@ -2858,6 +2951,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3074,6 +3172,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3290,6 +3393,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3522,6 +3630,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -3750,6 +3863,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
@@ -4100,6 +4218,11 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
       }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "ebe": {
