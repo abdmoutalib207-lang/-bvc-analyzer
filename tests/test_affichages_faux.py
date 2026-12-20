@@ -103,7 +103,7 @@ def test_actualites_dedoublonnees_avant_la_coupe_a_six():
 @NODE
 def test_bandeau_variation_nulle_sans_tiret():
     res = _node(_bloc_formats() + "\nconsole.log(JSON.stringify([0,-0,1.2,-0.54].map(varBandeau)));")
-    assert res == ["0,00 %", "0,00 %", "▲1.20%", "▼0.54%"]
+    assert res == ["0,00 %", "0,00 %", "▲1,20 %", "▼0,54 %"]
 
 
 def test_bandeau_utilise_le_format():
@@ -116,7 +116,7 @@ def test_bandeau_utilise_le_format():
 @NODE
 def test_classement_dividende_absent_et_nul():
     res = _node(_bloc_formats() + "\nconsole.log(JSON.stringify([null,undefined,0,4.49].map(divClassement)));")
-    assert res == ["—", "—", "0.0%", "4.5%"]
+    assert res == ["—", "—", "0,0 %", "4,5 %"]
 
 
 def test_classement_utilise_le_format():
@@ -129,7 +129,7 @@ def test_classement_utilise_le_format():
 @NODE
 def test_fiche_dividende_zero_n_est_pas_non_releve():
     res = _node(_bloc_formats() + "\nconsole.log(JSON.stringify([0,null,undefined,3.13].map(divFiche)));")
-    assert res == ["0 %", "—", "—", "3.1%"]
+    assert res == ["0 %", "—", "—", "3,1 %"]
 
 
 def test_fiche_dividende_zero_sans_rang_secteur():

@@ -162,7 +162,7 @@ def test_le_macd_dit_sa_position_par_rapport_a_sa_moyenne():
 
 def test_les_valeurs_restent_affichees():
     z = _zones_fiche()["tuiles Haut/Bas, MACD, STOCH, OBV, ADX"]
-    for v in ("{r.macd?.toFixed(2)}", "{r.stoch_k?.toFixed(0)}", "{(r.obv/1000).toFixed(0)}K",
+    for v in ("{r.macd!=null?fmt(r.macd):\"\"}", "{r.stoch_k?.toFixed(0)}", "{(r.obv/1000).toFixed(0)}K",
               "{zoneStoch(r.stoch_k)}", "{positionMACD(r.macd,r.macd_signal)}",
               'px(h90)', 'px(l90)', 'px(r.h52w)', 'px(r.l52w)'):
         assert v in z, v
@@ -270,8 +270,9 @@ def test_l_ecart_au_cours_porte_son_signe():
     """L'ancienne tuile « BULL » forçait un « + » : « +-3.2% » sous le cours."""
     i = SRC.index("const ecart=v=>")
     f = SRC[i:SRC.index("\n", i)]
-    res = _node(f"const price=100;{f}\nconsole.log(JSON.stringify([112.34,96.8,100,null].map(ecart)));")
-    assert res == ["+12.3%", "-3.2%", "0.0%", "—"]
+    fm = SRC[SRC.index("const fmt=(n,d=2)"):SRC.index("\n", SRC.index("const fmt=(n,d=2)"))]
+    res = _node(f"{fm}\nconst price=100;{f}\nconsole.log(JSON.stringify([112.34,96.8,100,null].map(ecart)));")
+    assert res == ["+12,3 %", "-3,2 %", "0,0 %", "—"]
 
 
 # ── 4. Classement : filtres RSI ; boutons qui effacent un filtre ────────────

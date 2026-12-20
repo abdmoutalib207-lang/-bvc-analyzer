@@ -36,7 +36,7 @@ def test_la_regle_se_comporte_comme_annonce():
 const cas=[[251.9,0.68],[100,1],[100.1,1],[18.5,4],[null,-1.85],[null,null],[-3,1]];
 console.log(JSON.stringify(cas.map(([p,b])=>perTxt(p,b))));"""
     out = subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout
-    assert json.loads(out) == ["n.s.", "100.0", "n.s.", "18.5", "n.s.", "—", "n.s."]
+    assert json.loads(out) == ["n.s.", "100,0", "n.s.", "18,5", "n.s.", "—", "n.s."]
 
 
 def test_le_rang_sectoriel_ecarte_un_per_non_significatif():
