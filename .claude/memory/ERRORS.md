@@ -1601,7 +1601,11 @@ de la valeur : inconnue.
 
 **Parade.** `_jour_sans_seance()` dans `update_data.py` : une ligne CDG datée
 d'un jour sans séance est écartée avant toute écriture et avant l'arbitrage.
-Côté IDBourse, le week-end est désormais traité comme le férié fixe. Tests :
+Côté IDBourse, le week-end est désormais traité comme le férié fixe.
+Le MASI 20 avait le même défaut, vu au passage du 20/12 à 21h01 (1 196,01
+« au 19/12 » publié) : `fetch_masi20()` écarte la ligne et reconduit le
+dernier MASI 20 daté d'une vraie séance (`_masi20_precedent()`). **Une garde
+posée sur un indice doit l'être sur tous ceux qui lisent la même source.** Tests :
 `tests/test_masi_jour_sans_seance.py`. **Leçon (déjà tirée le 06/11, pas
 appliquée partout) : une date fictive ne participe jamais à un arbitrage. Et
 on ne lance pas le moteur un jour sans séance sans raison.**
