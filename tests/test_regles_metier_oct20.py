@@ -234,8 +234,15 @@ def test_g_conversion_au_taux_du_jour_du_cours_seulement():
     assert taux["2026-10-19"]["tnd_par_mad"] == 0.3054 and "Banque Centrale de Tunisie" in taux["2026-10-19"]["source"]
     c = cap_en_devise(1404.0, "2026-10-19", "TND", taux)
     assert (c["valeur"], c["date_taux"], c["devise"]) == (round(1404.0 * 0.3054, 1), "2026-10-19", "TND")
-    # Jour sans taux relevé : pas de conversion, jamais le taux de la veille.
-    assert cap_en_devise(1404.0, "2026-10-20", "TND", taux)["valeur"] is None
+    # ⚠️ 19/12/2026 — option 2 de la règle g (décision d'Abd Moutalib) : sans
+    # taux du jour du cours, le dernier publié au plus 7 jours AVANT, sa date
+    # publiée à côté ; jamais un taux postérieur, rien au-delà de 7 jours.
+    seul = {"2026-10-19": taux["2026-10-19"]}
+    c = cap_en_devise(1404.0, "2026-10-20", "TND", seul)
+    assert (c["date_taux"], c["date_cours"], c["ecart_jours"]) == ("2026-10-19", "2026-10-20", 1)
+    assert cap_en_devise(1404.0, "2026-10-26", "TND", seul)["ecart_jours"] == 7
+    assert cap_en_devise(1404.0, "2026-10-27", "TND", seul)["valeur"] is None   # 8 jours
+    assert cap_en_devise(1404.0, "2026-10-18", "TND", seul)["valeur"] is None   # taux postérieur
     assert cap_en_devise(1404.0, "2026-10-19", "MAD", taux) is None
     p = analyser("<td>Journée du 19/10/2026</td> ... <td>DIRHAM MAROCAIN</td><td>MAD</td><td>10</td><td>3,0540</td>")
     assert p == {"date": "2026-10-19", "tnd_par_mad": 0.3054, "citation": "DIRHAM MAROCAIN MAD 10 3,0540"}

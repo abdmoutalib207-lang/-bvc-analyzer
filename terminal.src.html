@@ -1509,6 +1509,7 @@ const SOURCES_FOND={faits_ammc:"faits financiers relevés page par page dans les
   servie:"capitalisation servie par la source de cotation (dernier recours)"};
 const explRatio=(cle,r,price)=>{const src=x=>SOURCES_FOND[x]||x||"source non précisée";const m=r._meta||{};
   if((cle==="pe"||cle==="pb")&&r.comptes_s1?.ratios_ns?.[cle])return r.comptes_s1.ratios_ns[cle];
+  if((cle==="pe"||cle==="pb")&&r[cle]==null&&r.ratios_devise?.ratios)return `Comptes publiés en ${r.ratios_devise.devise} : pas de ${cle==="pe"?"PER":"P/B"} en dirhams. Voir juste en dessous, « ratios calculés en ${r.ratios_devise.devise} », au taux BCT daté.`;
   if(cle==="pe"&&perNS(r.pe,r.bpa_12m??r.bpa))return `${perNS(r.pe,r.bpa_12m??r.bpa)}.${r.pe!=null?`\nCalcul : ${px(price)} DH ÷ BPA ${fmt(r.bpa_12m??r.bpa)} DH${r.pe_base?` (${r.pe_base})`:""} = ${fmt(r.pe,1)}.`:""}`;
   if(cle==="pe")return r.pe==null?"Pas de PER : pas de bénéfice par action positif tiré des comptes.":
     `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(r.bpa_12m??r.bpa)} DH${r.pe_base?` (${r.pe_base})`:""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.pe_annuel!=null?` Exercice 2025 seul : ${fmt(r.pe_annuel,1)}.`:""}${r.pe_capitalisation!=null&&r.pe_capitalisation!==r.pe?`\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation,1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).`:""}${r.bpa_reserve?`\n⚠ ${r.bpa_reserve}`:""}`;
@@ -5607,6 +5608,21 @@ const TroisChiffres=({r,price})=>{const [ex,setEx]=useState(null);const bpa=r.bp
   </div>;};
 /* Les sources des ratios, en clair sous la grille « Fondamentaux » : celles
    que l'explication au toucher donnait déjà, une par ratio. */
+/* 19/12/2026 (Ennakl) : comptes publiés dans une autre monnaie. PER, P/B et
+   ROE dans la monnaie des comptes, au taux BCT daté (règle g, option 2) ;
+   le taux et sa date s'affichent toujours. Hors Score BVC (R8). */
+const RatiosDevise=({rd})=>{const [vu,setVu]=useState(false);if(!rd||!rd.ratios)return null;
+  const R=rd.ratios,c=rd.capitalisation,dv=rd.devise==="TND"?"dinars tunisiens":rd.devise;
+  const cases=[["PER 12 mois",R.per_12m&&fmt(R.per_12m.valeur,1),rd.non_calcules?.per_12m],["P/B",R.pb&&fmt(R.pb.valeur,2),rd.non_calcules?.pb],["ROE 2025",R.roe_2025&&`${fmt(R.roe_2025.valeur,1)} %`,rd.non_calcules?.roe_2025]];
+  return <div className="ratios-devise" style={{marginTop:8,background:"#0a1220",border:"1px solid #1a2540",borderRadius:4,padding:"6px 8px"}}>
+    <div style={{fontSize:10,color:"#8892a4",lineHeight:1.4}}>Comptes publiés en {dv} — ratios calculés en {rd.devise}</div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6,marginTop:4}}>
+      {cases.map(([k,v,m])=><div key={k} title={v?undefined:m} style={{minWidth:0}}><div style={{fontSize:10,color:"#8892a4"}}>{k}</div><div style={{fontSize:14,fontWeight:700,color:v?"#e8eef8":"#8892a4",fontVariantNumeric:"tabular-nums"}}>{v||"—"}</div></div>)}
+    </div>
+    {c&&<div style={{fontSize:10,color:"#aab4c8",lineHeight:1.45,marginTop:4}}>Taux BCT {String(c.taux).replace(".",",")} {rd.devise}/MAD du {dateFait(c.date_taux)}{c.ecart_jours?` (dernier publié ; cours du ${dateFait(c.date_cours)}, ${c.ecart_jours} jour${c.ecart_jours>1?"s":""} d'écart)`:" (jour du cours)"} · capitalisation {fmt(c.valeur,1)} M{rd.devise}</div>}
+    <button type="button" aria-expanded={vu} onClick={()=>setVu(x=>!x)} style={{marginTop:4,border:"none",background:"none",color:"#4db8ff",fontSize:11,padding:"4px 0",minHeight:24,cursor:"pointer"}}>{vu?"Masquer les calculs":"Voir les calculs et les sources"}</button>
+    {vu&&<div role="note" style={{fontSize:10.5,color:"#c8d3e8",lineHeight:1.45,whiteSpace:"pre-line"}}>{Object.entries(R).map(([k,x])=>`${{per_12m:"PER 12 mois",pb:"P/B",roe_2025:"ROE 2025"}[k]||k} : ${x.formule}${x.taux_utilise?"":" — sans taux de change"}.\nSources : ${(x.sources||[]).map(s=>`${s.document} p.${s.page}`).join(" ; ")}.`).join("\n")}{c?.formule?`\nCapitalisation : ${c.formule}.`:""}</div>}
+  </div>;};
 const SourcesRatios=({r})=>{const m=meta(r);
   const l=[["PER",m.source_fond],["P/B",m.pb_source],["capitalisation",m.cap_source]].filter(([,s])=>SOURCES_FOND[s]).map(([k,s])=>`${k} — ${SOURCES_FOND[s]}`);
   return l.length?<div className="sources-ratios" style={{fontSize:10,color:"#8892a4",lineHeight:1.5,marginTop:8}}>Sources : {l.join(" ; ")}.</div>:null;};
@@ -5803,6 +5819,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               <div style={{flex:1,minWidth:0}}><DetailConfiance r={r}/></div>
             </div>
             <TroisChiffres key={sym} r={r} price={price}/>
+            <RatiosDevise rd={r.ratios_devise}/>
           </div>
           </section>
 
@@ -6811,7 +6828,7 @@ function App(){
           note_fond:t.note_fond,
           bear:t.bear,base:t.base,bull:t.bull,upside:t.upside,flags:t.flags,alertes:t.alertes,ratios_publies:t.ratios_publies,risque:t.risque,score_bvc:t.score_bvc,
           /* 09/11/2026 : « Dernier semestre » et « À savoir » de la fiche. */
-          comptes_s1:t.comptes_s1,trimestre:t.trimestre,a_savoir:t.a_savoir,
+          comptes_s1:t.comptes_s1,trimestre:t.trimestre,a_savoir:t.a_savoir,ratios_devise:t.ratios_devise,
           obv:t.obv,adx:t.adx,adx_pdi:t.adx_pdi,adx_mdi:t.adx_mdi,
           /* ⚠️ DEUX CHAMPS CALCULÉS QUI N'ARRIVAIENT PAS JUSQU'ICI — 25/09.
              `rang_secteur`, publié le 24/09, et `niveaux`, le 25/09 : les

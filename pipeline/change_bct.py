@@ -10,6 +10,13 @@ Pas de taux de ce jour : pas de conversion — jamais le taux de la veille en
 silence. Et l'on n'additionne jamais du SCE (exercice 2025, système comptable
 tunisien) et de l'IFRS (S1 2026) pour faire un douze mois.
 
+⚠️ OPTION 2 — 19/12/2026 (décision d'Abd Moutalib). La BCT publie avec deux à
+trois jours ouvrés de retard : la règle stricte laissait Ennakl sans ratio la
+plupart des soirs. Désormais, sans taux du jour du cours, on retient le DERNIER
+taux publié au plus `JOURS_TAUX_MAX` jours calendaires AVANT ce jour (jamais
+après), et sa date est publiée et affichée à côté (`date_taux`, `ecart_jours`).
+« Jamais en silence » reste la règle : c'est l'affichage de la date qui la tient.
+
 SOURCE ÉTABLIE le 20/10/2026 : la BCT publie chaque jour, sous le titre « Cours
 Moyens des Devises Cotées en dinar tunisien sur le Marché des Changes
 interbancaire », la ligne « DIRHAM MAROCAIN MAD 10 x,xxxx » (TND pour 10 MAD),
@@ -29,6 +36,7 @@ import re
 import sys
 import urllib.parse
 import urllib.request
+from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -36,6 +44,7 @@ TAUX = RACINE / "datasets" / "change_mad_tnd.json"
 URL_ARCHIVE = "https://www.bct.gov.tn/bct/siteprod/cours_archiv.jsp"
 SOURCE = ("Banque Centrale de Tunisie — Cours moyens des devises cotées en dinar tunisien sur le marché des "
           "changes interbancaire, ligne « DIRHAM MAROCAIN MAD 10 » (TND pour 10 MAD)")
+JOURS_TAUX_MAX = 7   # option 2 de la règle g, 19/12/2026
 
 
 def lire_taux() -> dict:
@@ -66,23 +75,46 @@ def relever(date_iso: str) -> dict | None:
             "sha256": hashlib.sha256(brut).hexdigest()}
 
 
-def cap_en_devise(cap_mdh, prix_asof: str | None, devise: str | None, taux: dict) -> dict | None:
-    """Capitalisation convertie dans la monnaie des comptes, au taux du JOUR DU COURS. Pure.
+def _jj(iso: str | None) -> str:
+    return "/".join(reversed(str(iso)[:10].split("-"))) if iso else "jour du cours"
 
-    None si les comptes sont en MAD. Sinon {"valeur", "devise", "taux", "date_taux", "source"}, ou
-    {"valeur": None, "motif"} quand le taux de ce jour n'est pas relevé."""
+
+def taux_retenu(prix_asof: str | None, taux: dict) -> tuple[str, dict] | None:
+    """(date du taux, taux) : celui du jour du cours, sinon le dernier publié au
+    plus `JOURS_TAUX_MAX` jours avant — jamais un taux postérieur. Pure."""
+    if not prix_asof:
+        return None
+    if taux.get(prix_asof):
+        return prix_asof, taux[prix_asof]
+    try:
+        j = date.fromisoformat(prix_asof[:10])
+    except ValueError:
+        return None
+    avant = [d for d in taux if taux[d] and d < prix_asof
+             and 0 < (j - date.fromisoformat(d)).days <= JOURS_TAUX_MAX]
+    return (max(avant), taux[max(avant)]) if avant else None
+
+
+def cap_en_devise(cap_mdh, prix_asof: str | None, devise: str | None, taux: dict) -> dict | None:
+    """Capitalisation convertie dans la monnaie des comptes. Pure.
+
+    None si les comptes sont en MAD. Sinon {"valeur", "devise", "taux", "date_taux", "date_cours",
+    "ecart_jours", "source"}, ou {"valeur": None, "motif"} sans taux publié dans la fenêtre."""
     if not devise or devise == "MAD":
         return None
     if devise != "TND":
         return {"valeur": None, "devise": devise, "motif": f"aucune source de change {devise}/MAD établie"}
-    t = taux.get(prix_asof or "")
-    if cap_mdh is None or not t:
+    r = taux_retenu(prix_asof, taux)
+    if cap_mdh is None or not r:
         return {"valeur": None, "devise": "TND",
-                "motif": f"taux BCT du {prix_asof or 'jour du cours'} non relevé : pas de conversion "
-                         "(jamais le taux d'un autre jour)"}
+                "motif": f"aucun taux BCT publié le {_jj(prix_asof)} ni dans les "
+                         f"{JOURS_TAUX_MAX} jours qui précèdent : pas de conversion"}
+    d, t = r
+    ecart = (date.fromisoformat(prix_asof[:10]) - date.fromisoformat(d)).days
     return {"valeur": round(cap_mdh * t["tnd_par_mad"], 1), "unite": "MTND", "devise": "TND",
-            "taux": t["tnd_par_mad"], "date_taux": prix_asof, "source": t["source"], "citation": t.get("citation"),
-            "formule": f"{cap_mdh} MMAD × {t['tnd_par_mad']} TND/MAD"}
+            "taux": t["tnd_par_mad"], "date_taux": d, "date_cours": prix_asof, "ecart_jours": ecart,
+            "source": t["source"], "citation": t.get("citation"),
+            "formule": f"{cap_mdh} MMAD × {t['tnd_par_mad']} TND/MAD (taux BCT du {_jj(d)})"}
 
 
 def main(dates: list[str]) -> int:
