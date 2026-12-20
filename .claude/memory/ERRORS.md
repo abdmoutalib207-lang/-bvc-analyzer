@@ -1585,3 +1585,23 @@ traités (DAR, Ennakl, MUT 2018 avaient été arbitrés en relecture).
 **Parade.** `a_un_arbitrage()` lit les deux endroits ; test
 `test_arbitrage_lu_aux_deux_endroits`. **Leçon : avant d'annoncer qu'une
 information manque, ouvrir trois des cas comptés comme manquants.**
+
+## Famille 38 — Une synthèse d'indice datée d'un samedi (20/12/2026)
+
+**Ce qui s'est passé.** Passage manuel du dimanche 20/12 à 18h44 : CDG servait
+`INDICE-SYNTHESE` avec `DateCotation` au samedi 19/12. La ligne avait un cours
+de 16 186,88 (+0,21 %), mais la largeur et le montant échangé étaient copiés au
+centime du 18. Le 19/12 a gagné l'arbitrage contre IDBourse (18/12). La ligne
+s'est inscrite dans `marche_history` et `masi_history`, et le faux MASI est
+passé dans les briefings et le journal des scores (commit 2e99e5a). Le contrôle
+de séance a échoué, mais APRÈS la publication. Retiré par la PR #440. Origine
+de la valeur : inconnue.
+
+**Signal.** `DateCotation` un samedi, un dimanche ou un férié fixe.
+
+**Parade.** `_jour_sans_seance()` dans `update_data.py` : une ligne CDG datée
+d'un jour sans séance est écartée avant toute écriture et avant l'arbitrage.
+Côté IDBourse, le week-end est désormais traité comme le férié fixe. Tests :
+`tests/test_masi_jour_sans_seance.py`. **Leçon (déjà tirée le 06/11, pas
+appliquée partout) : une date fictive ne participe jamais à un arbitrage. Et
+on ne lance pas le moteur un jour sans séance sans raison.**
