@@ -3784,6 +3784,17 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
     }
 
 
+def _masi20_precedent(chemin=None):
+    """Le MASI 20 du data.json publié, s'il est daté d'une vraie séance. Ou None."""
+    try:
+        p = Path(chemin) if chemin else Path(__file__).parent / "data.json"
+        m = json.loads(p.read_text(encoding="utf-8")).get("masi20") or {}
+    except (OSError, ValueError, AttributeError):
+        return None
+    asof = m.get("asof")
+    return m if asof and not _jour_sans_seance(asof) else None
+
+
 def fetch_masi20():
     """Le MASI 20 — les vingt valeurs les plus liquides parmi les quarante plus
     grandes capitalisations flottantes (fiche signalétique de la Bourse). Ou None.
@@ -3819,6 +3830,13 @@ def fetch_masi20():
         if re.match(r"\d{2}/\d{2}/\d{4}", brut):
             j, mo, a = brut[:10].split("/")
             asof = f"{a}-{mo}-{j}"
+        # ⚠️ 20/12/2026 — même défaut que le MASI (famille 38) : CDG datait
+        # aussi le MASI 20 du samedi 19/12 (1 196,01, −0,14 %). Un jour sans
+        # séance, la ligne est écartée et le dernier MASI 20 publié pour une
+        # vraie séance est reconduit tel quel, avec sa date.
+        if asof and _jour_sans_seance(asof):
+            logger.warning(f"MASI 20 CDG daté du {asof}, jour sans séance — ligne écartée")
+            return _masi20_precedent()
         return {
             "value": e.get("cours"),
             "change_pct": e.get("variation_pct"),
