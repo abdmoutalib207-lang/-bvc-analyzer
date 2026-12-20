@@ -67,3 +67,17 @@ def test_arbitrage_lu_aux_deux_endroits():
     assert R.a_un_arbitrage({"controle_ms": {**ecart, "arbitrage": "la pièce prime"}})
     assert R.a_un_arbitrage({"controle_ms": ecart, "arbitrage": "comptes sociaux retenus"})
     assert not R.a_un_arbitrage({"controle_ms": ecart})
+
+
+def test_pas_encore_de_comptes_publies():
+    """Décision du 20/12/2026 : LPH et NRJ, cotés en novembre 2026, restent vides avec ce motif."""
+    assert R.pas_encore_de_comptes("2026-11-25", "2026-06-30")
+    assert not R.pas_encore_de_comptes("2026-11-25", "2026-12-31")   # l'exercice 2026 relevé ailleurs : redevient « non »
+    assert not R.pas_encore_de_comptes(None, "2026-06-30")
+    s = {x["ticker"]: x for x in R.mesurer()["societes"]}
+    for t in ("LPH", "NRJ"):
+        if not s[t]["etats"]:
+            assert s[t]["pas_encore_de_comptes"], t
+    assert not s["CTM"]["pas_encore_de_comptes"]                        # titre ancien sans dossier : reste « non »
+    assert not s["LBG"]["pas_encore_de_comptes"]                        # décision : comptes de Retail Holding à relever
+
