@@ -1,14 +1,14 @@
 {
  "schema": "etat_service/1",
  "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py dans le commit de data.json ; ne pas éditer.",
- "genere_a": "2026-12-21T10:07:34+00:00",
+ "genere_a": "2026-12-21T11:05:55+00:00",
  "derniere_publication": {
-  "ecrit_a": "2026-12-21T10:02:33+0000",
+  "ecrit_a": "2026-12-21T11:01:53+0000",
   "seance": "2026-12-21",
-  "titres_seance": 49,
+  "titres_seance": 53,
   "titres": 82,
   "cloture": false,
-  "motif": "49 titres au prix de la séance (minimum 50); écrit avant la clôture de 15h30"
+  "motif": "écrit avant la clôture de 15h30"
  },
  "derniere_cloture": {
   "seance": "2026-12-18",
@@ -17,10 +17,8 @@
  },
  "prochaine_echeance": "2026-12-22T08:00:00+00:00",
  "seance_attendue_ensuite": "2026-12-21",
- "statut": "en retard",
- "en_retard": [
-  "Chandelles (pipeline/candles)"
- ],
+ "statut": "à jour",
+ "en_retard": [],
  "taches": [
   {
    "nom": "Publication de la clôture (update_bvc)",
@@ -38,9 +36,9 @@
   },
   {
    "nom": "Chandelles (pipeline/candles)",
-   "derniere": null,
-   "en_retard": true,
-   "statut": "état inconnu",
+   "derniere": "2026-12-21",
+   "en_retard": false,
+   "statut": "à jour",
    "detail": "dernière séance portée par au moins 50 titres"
   },
   {
@@ -69,7 +67,7 @@
    "derniere": "2026-12-21",
    "en_retard": false,
    "statut": "à jour",
-   "detail": "cdg 49 · candles 30 · idbourse_perime 2 · data_json_precedent 1"
+   "detail": "cdg 53 · candles 26 · idbourse_perime 2 · data_json_precedent 1"
   },
   {
    "nom": "Contrôle du soir (verifier_seance)",
@@ -287,7 +285,7 @@
    "de": "2026-11-05",
    "a": "2026-12-18",
    "mesure": "complete",
-   "passages": 600,
+   "passages": 601,
    "passages_bloques": 53,
    "jours_touches": 12,
    "par_motif": {
@@ -721,6 +719,10 @@
    },
    "2026-12-20": {
     "passages": 2,
+    "bloques": {}
+   },
+   "2026-12-21": {
+    "passages": 1,
     "bloques": {}
    }
   }
