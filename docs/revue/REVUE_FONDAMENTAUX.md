@@ -5,9 +5,9 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **72** ; sans : **10** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, NRJ, REB), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **73** ; sans : **9** (CAR, DIS, DLM, IBM, INV, LBG, LPH, NRJ, REB), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **4163** · concordant **5795** · ecart **222** · ms_indique_non_publie **1457** · non_verifie **3692**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **4338** · concordant **5874** · ecart **222** · ms_indique_non_publie **1457** · non_verifie **3708**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 222.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
@@ -19,7 +19,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ADH | oui | 2016–2025 (10) | 8 | 29.5 | 1.48 | 40.1 | 5 | 8 |  | 14 | 9 | 37 |
 | ADI | oui | 2016–2025 (10) | 8 | 16.8 | 1.73 | 40.5 | 4 |  |  | 59 | 19 | 17 |
-| AFI | **non** | — | — | 11.5 | 1.94 | 54.9 | 2 |  |  |  |  |  |
+| AFI | oui | 2016–2025 (10) | 8 | 11.5 | 1.94 | 54.9 | 2 | 80 |  | 16 |  | 54 |
 | AFM | oui | 2016–2025 (10) | 7 | 15.2 | 17.05 | 31.7 | 2 | 8 |  | 13 | 36 | 46 |
 | AGM | oui | 2018–2025 (8) | 4 | 18.0 | — | 47.2 | 2 | 8 |  | 29 | 34 | 128 |
 | AKD | oui | 2022–2025 (4) | 4 | 29.2 | 4.86 | 36.5 | 5 | 8 |  | 150 |  | 19 |
@@ -109,6 +109,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 |---|---|---|---|---|---|---|
 | ADH | 0 | 0 | 0 | 0 | 0 | 270 |
 | ADI | 138 | 1 | 0 | 46 | 13 | 38 |
+| AFI | 79 | 0 | 0 | 175 | 0 | 16 |
 | AFM | 108 | 14 | 0 | 28 | 40 | 43 |
 | AGM | 40 | 0 | 0 | 18 | 107 | 64 |
 | AKD | 0 | 0 | 0 | 0 | 0 | 93 |

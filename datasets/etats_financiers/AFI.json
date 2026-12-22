@@ -1,0 +1,4278 @@
+{
+ "schema": "etats_financiers/1",
+ "ticker": "AFI",
+ "nom": "Afric Industries",
+ "emetteur_ammc_id": 14266,
+ "unite": "MDH",
+ "perimetre_principal": "social",
+ "archetype": "standard_nonfin",
+ "periodes": {
+  "FY2016": {
+   "type": "annuel",
+   "cloture": "2016-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 42.318913,
+     "unite_source": "DH",
+     "valeur_source": "42318913,12",
+     "document": "AFI_2016.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 42318913,12",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 42.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "ebe": {
+     "valeur_mdh": 9.895669,
+     "unite_source": "DH",
+     "valeur_source": "9895668,73",
+     "document": "AFI_2016.pdf",
+     "page": 1,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 9895668,73",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 8.547332,
+     "unite_source": "DH",
+     "valeur_source": "8547331,81",
+     "document": "AFI_2016.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 8547331,81",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 8.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 5.398511,
+     "unite_source": "DH",
+     "valeur_source": "5398511,30",
+     "document": "AFI_2016.pdf",
+     "page": 1,
+     "citation": "Résultat net de l'exercice (2) 5398511,30",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.4,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5.4,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 40.460543,
+     "unite_source": "DH",
+     "valeur_source": "40460542,67",
+     "document": "AFI_2016.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 40460542,67",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 40.5,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 1.203011,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 1.374381,
+       "unite_source": "DH",
+       "valeur_source": "1374380,52",
+       "document": "AFI_2016.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-PASSIF TOTAL III 1374380,52",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.17137,
+       "unite_source": "DH",
+       "valeur_source": "171369,98",
+       "document": "AFI_2016.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 171369,98",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291.500",
+     "document": "AVIS_CONVOCATION_AGO_300617.pdf",
+     "page": 1,
+     "citation": "291.500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 15.0,
+     "unite_source": "DH par action",
+     "valeur_source": "15",
+     "document": "AVIS_CONVOCATION_AGO_300617.pdf",
+     "page": 1,
+     "citation": "distribution en 2017 de dividendes 2016 (15 dh / action)",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "résolution soumise à l'assemblée du 30/06/2017"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2017": {
+   "type": "annuel",
+   "cloture": "2017-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 42.335674,
+     "unite_source": "DH",
+     "valeur_source": "42335673,71",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "Chiffre d'affaires 42335673,71",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 42.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » de la publication 2018 : le fichier annuel 2017 n'est pas en ligne à l'AMMC"
+    },
+    "ebe": {
+     "valeur_mdh": 10.745253,
+     "unite_source": "DH",
+     "valeur_source": "10745253,34",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 10745253,34",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » de la publication 2018 : le fichier annuel 2017 n'est pas en ligne à l'AMMC"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 9.362089,
+     "unite_source": "DH",
+     "valeur_source": "9362089,37",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 9362089,37",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 9.4,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » de la publication 2018 : le fichier annuel 2017 n'est pas en ligne à l'AMMC"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 6.759969,
+     "unite_source": "DH",
+     "valeur_source": "6759969,09",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "Résultat net de l'exercice (2) 6759969,09",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 6.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » de la publication 2018 : le fichier annuel 2017 n'est pas en ligne à l'AMMC"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 6.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 42.848012,
+     "unite_source": "DH",
+     "valeur_source": "42848011,76",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "Total des capitaux propres (A) 42848011,76",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 42.8,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » de la publication 2018 : le fichier annuel 2017 n'est pas en ligne à l'AMMC"
+    },
+    "dette_nette": {
+     "valeur_mdh": -2.913375,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 2.913375,
+       "unite_source": "DH",
+       "valeur_source": "2913375,26",
+       "document": "Afric_industries_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE-ACTIF TOTAL III 2913375,26",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » de la publication 2018 : le fichier annuel 2017 n'est pas en ligne à l'AMMC"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » de la publication 2018 : le fichier annuel 2017 n'est pas en ligne à l'AMMC ; aucune dette de financement au bilan, aucune trésorerie passif ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291.500",
+     "document": "Afric_industries_avis_AGO_15_05_2018.pdf",
+     "page": 1,
+     "citation": "291.500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 20.0,
+     "unite_source": "DH par action",
+     "valeur_source": "20",
+     "document": "Afric_industries_avis_AGO_15_05_2018.pdf",
+     "page": 1,
+     "citation": "(20 dh / action)",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "résolution soumise à l'assemblée du 15/05/2018"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2018": {
+   "type": "annuel",
+   "cloture": "2018-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 39.162818,
+     "unite_source": "DH",
+     "valeur_source": "39162817,69",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "Chiffre d'affaires 39162817,69",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 39.2,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "ebe": {
+     "valeur_mdh": 9.633818,
+     "unite_source": "DH",
+     "valeur_source": "9633817,85",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 9633817,85",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 8.707972,
+     "unite_source": "DH",
+     "valeur_source": "8707972,16",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 8707972,16",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 8.7,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 6.333483,
+     "unite_source": "DH",
+     "valeur_source": "6333483,30",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "Résultat net de l'exercice (2) 6333483,30",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 6.3,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 6.3,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 43.351495,
+     "unite_source": "DH",
+     "valeur_source": "43351495,06",
+     "document": "Afric_industries_2018.pdf",
+     "page": 2,
+     "citation": "Total des capitaux propres (A) 43351495,06",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 43.4,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 2.204916,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.2,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 18"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 2.719893,
+       "unite_source": "DH",
+       "valeur_source": "2719892,98",
+       "document": "Afric_industries_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE-PASSIF TOTAL III 2719892,98",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.514977,
+       "unite_source": "DH",
+       "valeur_source": "514977,28",
+       "document": "Afric_industries_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE-ACTIF TOTAL III 514977,28",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "Afric_industrie_RFA_2019.pdf",
+     "page": 29,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 20.0,
+     "unite_source": "DH par action",
+     "valeur_source": "20",
+     "document": "Avis_Afric_industries_AGO_14_mai_2019.pdf",
+     "page": 1,
+     "citation": "(20 dh / action)",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "résolution soumise à l'assemblée du 14/05/2019"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2019": {
+   "type": "annuel",
+   "cloture": "2019-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 43.072279,
+     "unite_source": "DH",
+     "valeur_source": "43 072 279,08",
+     "document": "Afric_industrie_RFA_2019.pdf",
+     "page": 18,
+     "citation": "Chiffre d'affaires 43 072 279,08",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 43.1,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": 12.129792,
+     "unite_source": "DH",
+     "valeur_source": "12 129 791,70",
+     "document": "Afric_industrie_RFA_2019.pdf",
+     "page": 20,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 12 129 791,70",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 10.361791,
+     "unite_source": "DH",
+     "valeur_source": "10 361 791,04",
+     "document": "Afric_industrie_RFA_2019.pdf",
+     "page": 18,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 10 361 791,04",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 10.4,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 7.262261,
+     "unite_source": "DH",
+     "valeur_source": "7 262 260,78",
+     "document": "Afric_industrie_RFA_2019.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'exercice (2) 7 262 260,78",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 7.3,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 7.3,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 44.783756,
+     "unite_source": "DH",
+     "valeur_source": "44 783 755,84",
+     "document": "Afric_industrie_RFA_2019.pdf",
+     "page": 17,
+     "citation": "Total des capitaux propres (A) 44 783 755,84",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 44.8,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 3.466078,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.5,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 19"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 3.515973,
+       "unite_source": "DH",
+       "valeur_source": "3 515 973,19",
+       "document": "Afric_industrie_RFA_2019.pdf",
+       "page": 17,
+       "citation": "TRESORERIE-PASSIF TOTAL III 3 515 973,19",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.049895,
+       "unite_source": "DH",
+       "valeur_source": "49 895,32",
+       "document": "Afric_industrie_RFA_2019.pdf",
+       "page": 16,
+       "citation": "TRESORERIE-ACTIF TOTAL III 49 895,32",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "Afric_industrie_RFA_2019.pdf",
+     "page": 28,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 20.0,
+     "unite_source": "DH par action",
+     "valeur_source": "20,00",
+     "document": "CP_Afric_industries_post__AGO_18_06_20.pdf",
+     "page": 1,
+     "citation": "d'un dividende de 20,00 dh par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "voté par l'assemblée générale"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2020": {
+   "type": "annuel",
+   "cloture": "2020-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 41.702622,
+     "unite_source": "DH",
+     "valeur_source": "41 702 621,97",
+     "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+     "page": 18,
+     "citation": "Chiffre d'affaires 41 702 621,97",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 41.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": 12.049708,
+     "unite_source": "DH",
+     "valeur_source": "12 049 707,68",
+     "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+     "page": 20,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 12 049 707,68",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 10.60422,
+     "unite_source": "DH",
+     "valeur_source": "10 604 219,91",
+     "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+     "page": 18,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 10 604 219,91",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 10.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 7.74002,
+     "unite_source": "DH",
+     "valeur_source": "7 740 020,45",
+     "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'exercice (2) 7 740 020,45",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 7.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 7.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 46.693776,
+     "unite_source": "DH",
+     "valeur_source": "46 693 776,29",
+     "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+     "page": 17,
+     "citation": "Total des capitaux propres (A) 46 693 776,29",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 46.7,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 2.63786,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.6,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 20"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 2.87118,
+       "unite_source": "DH",
+       "valeur_source": "2 871 180,41",
+       "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+       "page": 17,
+       "citation": "TRESORERIE-PASSIF TOTAL III 2 871 180,41",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.23332,
+       "unite_source": "DH",
+       "valeur_source": "233 320,35",
+       "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+       "page": 16,
+       "citation": "TRESORERIE-ACTIF TOTAL III 233 320,35",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+     "page": 3,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 22.0,
+     "unite_source": "DH par action",
+     "valeur_source": "22,00",
+     "document": "CP_Afric_industries_post_AGO_25_05_21.pdf",
+     "page": 1,
+     "citation": "d'un dividende de 22,00 dh par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 22.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "voté par l'assemblée générale"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2021": {
+   "type": "annuel",
+   "cloture": "2021-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 46.839072,
+     "unite_source": "DH",
+     "valeur_source": "46 839 072,10",
+     "document": "AFI_RFA_2021.pdf",
+     "page": 18,
+     "citation": "Chiffre d'affaires 46 839 072,10",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 46.8,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": 13.439173,
+     "unite_source": "DH",
+     "valeur_source": "13 439 173,31",
+     "document": "AFI_RFA_2021.pdf",
+     "page": 20,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 13 439 173,31",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 12.53961,
+     "unite_source": "DH",
+     "valeur_source": "12 539 610,16",
+     "document": "AFI_RFA_2021.pdf",
+     "page": 18,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 12 539 610,16",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 12.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 5.267965,
+     "unite_source": "DH",
+     "valeur_source": "5 267 965,39",
+     "document": "AFI_RFA_2021.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'exercice (2) 5 267 965,39",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.3,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 5.3,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 45.548742,
+     "unite_source": "DH",
+     "valeur_source": "45 548 741,68",
+     "document": "AFI_RFA_2021.pdf",
+     "page": 17,
+     "citation": "Total des capitaux propres (A) 45 548 741,68",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 45.5,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -3.124727,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 1.769439,
+       "unite_source": "DH",
+       "valeur_source": "1 769 438,60",
+       "document": "AFI_RFA_2021.pdf",
+       "page": 16,
+       "citation": "TRESORERIE-ACTIF TOTAL III 1 769 438,60",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 1.355288,
+       "unite_source": "DH",
+       "valeur_source": "1 355 287,99",
+       "document": "AFI_RFA_2021.pdf",
+       "page": 16,
+       "citation": "TITRES ET VALEURS DE PLACEMENT (H) 1 355 287,99",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan, aucune trésorerie passif"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "AFI_RFA_2021.pdf",
+     "page": 34,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 22.0,
+     "unite_source": "DH par action",
+     "valeur_source": "22,00",
+     "document": "CP_AFRIC_INDUSTRIES_POST_AGM_01_06_22.pdf",
+     "page": 1,
+     "citation": "d'un dividende de 22,00 dh par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 22.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "voté par l'assemblée générale"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2022": {
+   "type": "annuel",
+   "cloture": "2022-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 39.857164,
+     "unite_source": "DH",
+     "valeur_source": "39 857 163,88",
+     "document": "Africindustries_RFA_2022.pdf",
+     "page": 18,
+     "citation": "Chiffre d'affaires 39 857 163,88",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 39.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": 9.508723,
+     "unite_source": "DH",
+     "valeur_source": "9 508 722,65",
+     "document": "Africindustries_RFA_2022.pdf",
+     "page": 20,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 9 508 722,65",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 8.699587,
+     "unite_source": "DH",
+     "valeur_source": "8 699 587,03",
+     "document": "Africindustries_RFA_2022.pdf",
+     "page": 18,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 8 699 587,03",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 8.7,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 6.187228,
+     "unite_source": "DH",
+     "valeur_source": "6 187 228,07",
+     "document": "Africindustries_RFA_2022.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'exercice (2) 6 187 228,07",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 6.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 6.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 45.32297,
+     "unite_source": "DH",
+     "valeur_source": "45 322 969,75",
+     "document": "Africindustries_RFA_2022.pdf",
+     "page": 17,
+     "citation": "Total des capitaux propres (A) 45 322 969,75",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 45.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 4.001984,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.0,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 22"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 5.207594,
+       "unite_source": "DH",
+       "valeur_source": "5 207 594,25",
+       "document": "Africindustries_RFA_2022.pdf",
+       "page": 17,
+       "citation": "TRESORERIE-PASSIF TOTAL III 5 207 594,25",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.20561,
+       "unite_source": "DH",
+       "valeur_source": "1 205 610,41",
+       "document": "Africindustries_RFA_2022.pdf",
+       "page": 16,
+       "citation": "TRESORERIE-ACTIF TOTAL III 1 205 610,41",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "Africindustries_RFA_2022.pdf",
+     "page": 34,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 20.0,
+     "unite_source": "DH par action",
+     "valeur_source": "20",
+     "document": "CP_AFI_post_AGO_20_06_23.pdf",
+     "page": 1,
+     "citation": "a décidé la distribution d'un dividende de 20 dh par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "voté par l'assemblée générale"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2023": {
+   "type": "annuel",
+   "cloture": "2023-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 43.090761,
+     "unite_source": "DH",
+     "valeur_source": "43 090 761,16",
+     "document": "AFI_RFA_2023.pdf",
+     "page": 18,
+     "citation": "Chiffre d'affaires 43 090 761,16",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 43.1,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": 8.065743,
+     "unite_source": "DH",
+     "valeur_source": "8 065 743,46",
+     "document": "AFI_RFA_2023.pdf",
+     "page": 20,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 8 065 743,46",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 7.186343,
+     "unite_source": "DH",
+     "valeur_source": "7 186 342,80",
+     "document": "AFI_RFA_2023.pdf",
+     "page": 18,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 7 186 342,80",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 7.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 4.456707,
+     "unite_source": "DH",
+     "valeur_source": "4 456 706,78",
+     "document": "AFI_RFA_2023.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'exercice (2) 4 456 706,78",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.5,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 4.5,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 43.949677,
+     "unite_source": "DH",
+     "valeur_source": "43 949 676,53",
+     "document": "AFI_RFA_2023.pdf",
+     "page": 17,
+     "citation": "Total des capitaux propres (A) 43 949 676,53",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 43.9,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -6.009031,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 6.009031,
+       "unite_source": "DH",
+       "valeur_source": "6 009 030,65",
+       "document": "AFI_RFA_2023.pdf",
+       "page": 16,
+       "citation": "TRESORERIE-ACTIF TOTAL III 6 009 030,65",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan, aucune trésorerie passif ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "AFI_RFA_2023.pdf",
+     "page": 3,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 20.0,
+     "unite_source": "DH par action",
+     "valeur_source": "20",
+     "document": "CP_AFI_post_AGO_11_06_24.pdf",
+     "page": 1,
+     "citation": "a décidé la distribution d'un dividende de 20 dh par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "voté par l'assemblée générale"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2024": {
+   "type": "annuel",
+   "cloture": "2024-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 43.110077,
+     "unite_source": "DH",
+     "valeur_source": "43 110 076,58",
+     "document": "AfricIndustries_RFA_2024.pdf",
+     "page": 20,
+     "citation": "Chiffre d'affaires 43 110 076,58",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 43.1,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": 10.283097,
+     "unite_source": "DH",
+     "valeur_source": "10 283 097,38",
+     "document": "AfricIndustries_RFA_2024.pdf",
+     "page": 22,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 10 283 097,38",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 9.586464,
+     "unite_source": "DH",
+     "valeur_source": "9 586 463,63",
+     "document": "AfricIndustries_RFA_2024.pdf",
+     "page": 20,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 9 586 463,63",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 9.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 9.916767,
+     "unite_source": "DH",
+     "valeur_source": "9 916 766,71",
+     "document": "AfricIndustries_RFA_2024.pdf",
+     "page": 19,
+     "citation": "Résultat net de l'exercice (2) 9 916 766,71",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 9.9,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; supérieur au résultat d'exploitation grâce à un résultat financier de 5 052 247,58 DH"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 9.9,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 48.036443,
+     "unite_source": "DH",
+     "valeur_source": "48 036 443,24",
+     "document": "AfricIndustries_RFA_2024.pdf",
+     "page": 19,
+     "citation": "Total des capitaux propres (A) 48 036 443,24",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 48.0,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -6.538432,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 6.538432,
+       "unite_source": "DH",
+       "valeur_source": "6 538 432,38",
+       "document": "AfricIndustries_RFA_2024.pdf",
+       "page": 18,
+       "citation": "TRESORERIE-ACTIF TOTAL III 6 538 432,38",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan, aucune trésorerie passif ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "AfricIndustries_RFA_2024.pdf",
+     "page": 3,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 22.0,
+     "unite_source": "DH par action",
+     "valeur_source": "22",
+     "document": "CP_Afric_Industries_post_AGO_06_05_25.pdf",
+     "page": 1,
+     "citation": "a décidé la distribution d'un dividende de 22 dh par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 22.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "voté par l'assemblée générale"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2025": {
+   "type": "annuel",
+   "cloture": "2025-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 43.951933,
+     "unite_source": "DH",
+     "valeur_source": "43 951 933,16",
+     "document": "AFI_RFA_2025.pdf",
+     "page": 19,
+     "citation": "Chiffre d'affaires 43 951 933,16",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 44.0,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": 11.549493,
+     "unite_source": "DH",
+     "valeur_source": "11 549 493,38",
+     "document": "AFI_RFA_2025.pdf",
+     "page": 21,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 11 549 493,38",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 11.150507,
+     "unite_source": "DH",
+     "valeur_source": "11 150 507,17",
+     "document": "AFI_RFA_2025.pdf",
+     "page": 19,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 11 150 507,17",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 11.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 7.530116,
+     "unite_source": "DH",
+     "valeur_source": "7 530 115,56",
+     "document": "AFI_RFA_2025.pdf",
+     "page": 18,
+     "citation": "Résultat net de l'exercice (2) 7 530 115,56",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 7.5,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 7.5,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 49.153559,
+     "unite_source": "DH",
+     "valeur_source": "49 153 558,80",
+     "document": "AFI_RFA_2025.pdf",
+     "page": 18,
+     "citation": "Total des capitaux propres (A) 49 153 558,80",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 49.2,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -8.175538,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 8.175538,
+       "unite_source": "DH",
+       "valeur_source": "8 175 538,28",
+       "document": "AFI_RFA_2025.pdf",
+       "page": 17,
+       "citation": "TRESORERIE-ACTIF TOTAL III 8 175 538,28",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan, aucune trésorerie passif ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 291500.0,
+     "unite_source": "actions",
+     "valeur_source": "291 500",
+     "document": "AFI_RFA_2025.pdf",
+     "page": 3,
+     "citation": "291 500 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "capital de 14 575 000 DH au nominal de 50 DH"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 20.0,
+     "unite_source": "DH par action",
+     "valeur_source": "20",
+     "document": "CP_AFI_post_AGO_12_05_26.pdf",
+     "page": 1,
+     "citation": "a décidé la distribution d'un dividende de 20 dh par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "voté par l'assemblée générale"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2019": {
+   "type": "semestriel",
+   "cloture": "2019-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 22.47851,
+     "unite_source": "DH",
+     "valeur_source": "22 478 510,25",
+     "document": "Afric_industrie_S1_19.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 22 478 510,25",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 22.5,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 5.333848,
+     "unite_source": "DH",
+     "valeur_source": "5 333 848,16",
+     "document": "Afric_industrie_S1_19.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 5 333 848,16",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 3.774358,
+     "unite_source": "DH",
+     "valeur_source": "3 774 358,43",
+     "document": "Afric_industrie_S1_19.pdf",
+     "page": 1,
+     "citation": "Résultat net de l'exercice (2) 3 774 358,43",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 41.295853,
+     "unite_source": "DH",
+     "valeur_source": "41 295 853,49",
+     "document": "Afric_industrie_S1_19.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 41 295 853,49",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 5.909806,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 6.187058,
+       "unite_source": "DH",
+       "valeur_source": "6 187 057,52",
+       "document": "Afric_industrie_S1_19.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-PASSIF TOTAL III 6 187 057,52",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.277252,
+       "unite_source": "DH",
+       "valeur_source": "277 251,77",
+       "document": "Afric_industrie_S1_19.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 277 251,77",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2020": {
+   "type": "semestriel",
+   "cloture": "2020-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 17.169174,
+     "unite_source": "DH",
+     "valeur_source": "17 169 174,04",
+     "document": "Afric_industries_RFS_juin_2020.pdf",
+     "page": 9,
+     "citation": "Chiffre d'affaires 17 169 174,04",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 17.2,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 3.497196,
+     "unite_source": "DH",
+     "valeur_source": "3 497 195,54",
+     "document": "Afric_industries_RFS_juin_2020.pdf",
+     "page": 9,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 3 497 195,54",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 2.62323,
+     "unite_source": "DH",
+     "valeur_source": "2 623 230,47",
+     "document": "Afric_industries_RFS_juin_2020.pdf",
+     "page": 8,
+     "citation": "Résultat net de l'exercice (2) 2 623 230,47",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 41.576986,
+     "unite_source": "DH",
+     "valeur_source": "41 576 986,31",
+     "document": "Afric_industries_RFS_juin_2020.pdf",
+     "page": 8,
+     "citation": "Total des capitaux propres (A) 41 576 986,31",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -0.301395,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.396052,
+       "unite_source": "DH",
+       "valeur_source": "396 052,30",
+       "document": "Afric_industries_RFS_juin_2020.pdf",
+       "page": 8,
+       "citation": "TRESORERIE-PASSIF TOTAL III 396 052,30",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.697447,
+       "unite_source": "DH",
+       "valeur_source": "697 447,38",
+       "document": "Afric_industries_RFS_juin_2020.pdf",
+       "page": 7,
+       "citation": "TRESORERIE-ACTIF TOTAL III 697 447,38",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2021": {
+   "type": "semestriel",
+   "cloture": "2021-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 26.48325,
+     "unite_source": "DH",
+     "valeur_source": "26 483 250,06",
+     "document": "Afric_industries_S1_21.pdf",
+     "page": 4,
+     "citation": "Chiffre d'affaires 26 483 250,06",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 26.5,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 8.107861,
+     "unite_source": "DH",
+     "valeur_source": "8 107 860,52",
+     "document": "Afric_industries_S1_21.pdf",
+     "page": 4,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 8 107 860,52",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 8.1,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 5.662615,
+     "unite_source": "DH",
+     "valeur_source": "5 662 614,80",
+     "document": "Afric_industries_S1_21.pdf",
+     "page": 3,
+     "citation": "Résultat net de l'exercice (2) 5 662 614,80",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 45.943391,
+     "unite_source": "DH",
+     "valeur_source": "45 943 391,09",
+     "document": "Afric_industries_S1_21.pdf",
+     "page": 3,
+     "citation": "Total des capitaux propres (A) 45 943 391,09",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -5.512897,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 2.739624,
+       "unite_source": "DH",
+       "valeur_source": "2 739 624,43",
+       "document": "Afric_industries_S1_21.pdf",
+       "page": 2,
+       "citation": "TRESORERIE-ACTIF TOTAL III 2 739 624,43",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 2.773273,
+       "unite_source": "DH",
+       "valeur_source": "2 773 273,46",
+       "document": "Afric_industries_S1_21.pdf",
+       "page": 2,
+       "citation": "TITRES ET VALEURS DE PLACEMENT (H) 2 773 273,46",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan, aucune trésorerie passif"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2022": {
+   "type": "semestriel",
+   "cloture": "2022-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 21.708103,
+     "unite_source": "DH",
+     "valeur_source": "21 708 103,48",
+     "document": "Afric_industries_RFS_juin_2022.pdf",
+     "page": 9,
+     "citation": "Chiffre d'affaires 21 708 103,48",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 21.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 6.330571,
+     "unite_source": "DH",
+     "valeur_source": "6 330 571,50",
+     "document": "Afric_industries_RFS_juin_2022.pdf",
+     "page": 9,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 6 330 571,50",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 6.3,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 4.456844,
+     "unite_source": "DH",
+     "valeur_source": "4 456 844,43",
+     "document": "Afric_industries_RFS_juin_2022.pdf",
+     "page": 8,
+     "citation": "Résultat net de l'exercice (2) 4 456 844,43",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 43.592586,
+     "unite_source": "DH",
+     "valeur_source": "43 592 586,11",
+     "document": "Afric_industries_RFS_juin_2022.pdf",
+     "page": 8,
+     "citation": "Total des capitaux propres (A) 43 592 586,11",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 2.611846,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 4.002459,
+       "unite_source": "DH",
+       "valeur_source": "4 002 458,74",
+       "document": "Afric_industries_RFS_juin_2022.pdf",
+       "page": 8,
+       "citation": "TRESORERIE-PASSIF TOTAL III 4 002 458,74",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.390613,
+       "unite_source": "DH",
+       "valeur_source": "1 390 612,51",
+       "document": "Afric_industries_RFS_juin_2022.pdf",
+       "page": 7,
+       "citation": "TRESORERIE-ACTIF TOTAL III 1 390 612,51",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2023": {
+   "type": "semestriel",
+   "cloture": "2023-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 18.767689,
+     "unite_source": "DH",
+     "valeur_source": "18 767 688,60",
+     "document": "AFI_RFS_2023.pdf",
+     "page": 8,
+     "citation": "Chiffre d'affaires 18 767 688,60",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 18.8,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 2.615664,
+     "unite_source": "DH",
+     "valeur_source": "2 615 664,49",
+     "document": "AFI_RFS_2023.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 2 615 664,49",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 1.698075,
+     "unite_source": "DH",
+     "valeur_source": "1 698 075,41",
+     "document": "AFI_RFS_2023.pdf",
+     "page": 7,
+     "citation": "Résultat net de l'exercice (2) 1 698 075,41",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 41.191045,
+     "unite_source": "DH",
+     "valeur_source": "41 191 045,16",
+     "document": "AFI_RFS_2023.pdf",
+     "page": 7,
+     "citation": "Total des capitaux propres (A) 41 191 045,16",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -0.313751,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.809437,
+       "unite_source": "DH",
+       "valeur_source": "809 437,08",
+       "document": "AFI_RFS_2023.pdf",
+       "page": 7,
+       "citation": "TRESORERIE-PASSIF TOTAL III 809 437,08",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.123188,
+       "unite_source": "DH",
+       "valeur_source": "1 123 187,91",
+       "document": "AFI_RFS_2023.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 1 123 187,91",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2024": {
+   "type": "semestriel",
+   "cloture": "2024-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 19.852827,
+     "unite_source": "DH",
+     "valeur_source": "19 852 827,07",
+     "document": "AFI_RFS_juin_24.pdf",
+     "page": 8,
+     "citation": "Chiffre d'affaires 19 852 827,07",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 19.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 3.847485,
+     "unite_source": "DH",
+     "valeur_source": "3 847 484,88",
+     "document": "AFI_RFS_juin_24.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 3 847 484,88",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.8,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 2.347536,
+     "unite_source": "DH",
+     "valeur_source": "2 347 535,99",
+     "document": "AFI_RFS_juin_24.pdf",
+     "page": 7,
+     "citation": "Résultat net de l'exercice (2) 2 347 535,99",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 40.467213,
+     "unite_source": "DH",
+     "valeur_source": "40 467 212,52",
+     "document": "AFI_RFS_juin_24.pdf",
+     "page": 7,
+     "citation": "Total des capitaux propres (A) 40 467 212,52",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -4.037522,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.188465,
+       "unite_source": "DH",
+       "valeur_source": "188 465,31",
+       "document": "AFI_RFS_juin_24.pdf",
+       "page": 7,
+       "citation": "TRESORERIE-PASSIF TOTAL III 188 465,31",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 4.225987,
+       "unite_source": "DH",
+       "valeur_source": "4 225 987,40",
+       "document": "AFI_RFS_juin_24.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 4 225 987,40",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2025": {
+   "type": "semestriel",
+   "cloture": "2025-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 21.323097,
+     "unite_source": "DH",
+     "valeur_source": "21 323 097,02",
+     "document": "AFI_RFS_S1_25.pdf",
+     "page": 8,
+     "citation": "Chiffre d'affaires 21 323 097,02",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 21.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 4.956043,
+     "unite_source": "DH",
+     "valeur_source": "4 956 042,77",
+     "document": "AFI_RFS_S1_25.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 4 956 042,77",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.0,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 3.171208,
+     "unite_source": "DH",
+     "valeur_source": "3 171 207,69",
+     "document": "AFI_RFS_S1_25.pdf",
+     "page": 7,
+     "citation": "Résultat net de l'exercice (2) 3 171 207,69",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 3.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 44.794651,
+     "unite_source": "DH",
+     "valeur_source": "44 794 650,93",
+     "document": "AFI_RFS_S1_25.pdf",
+     "page": 7,
+     "citation": "Total des capitaux propres (A) 44 794 650,93",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -1.65666,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.159809,
+       "unite_source": "DH",
+       "valeur_source": "159 808,58",
+       "document": "AFI_RFS_S1_25.pdf",
+       "page": 7,
+       "citation": "TRESORERIE-PASSIF TOTAL III 159 808,58",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.816469,
+       "unite_source": "DH",
+       "valeur_source": "1 816 468,68",
+       "document": "AFI_RFS_S1_25.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 1 816 468,68",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2026": {
+   "type": "semestriel",
+   "cloture": "2026-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 22.489807,
+     "unite_source": "DH",
+     "valeur_source": "22 489 807,49",
+     "document": "Afric_Industries_RFS_S1_26.pdf",
+     "page": 8,
+     "citation": "Chiffre d'affaires 22 489 807,49",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 22.5,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 5.963214,
+     "unite_source": "DH",
+     "valeur_source": "5 963 213,80",
+     "document": "Afric_Industries_RFS_S1_26.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 5 963 213,80",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 6.0,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 3.952247,
+     "unite_source": "DH",
+     "valeur_source": "3 952 247,24",
+     "document": "Afric_Industries_RFS_S1_26.pdf",
+     "page": 7,
+     "citation": "Résultat net de l'exercice (2) 3 952 247,24",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 4.0,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 47.275806,
+     "unite_source": "DH",
+     "valeur_source": "47 275 806,04",
+     "document": "Afric_Industries_RFS_S1_26.pdf",
+     "page": 7,
+     "citation": "Total des capitaux propres (A) 47 275 806,04",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 47.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -1.149239,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social ; la société n'a aucune dette de financement. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1.1,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 26"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 1.243191,
+       "unite_source": "DH",
+       "valeur_source": "1 243 191,43",
+       "document": "Afric_Industries_RFS_S1_26.pdf",
+       "page": 7,
+       "citation": "TRESORERIE-PASSIF TOTAL III 1 243 191,43",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 2.39243,
+       "unite_source": "DH",
+       "valeur_source": "2 392 430,09",
+       "document": "Afric_Industries_RFS_S1_26.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 2 392 430,09",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; aucune dette de financement au bilan ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 291500.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  }
+ },
+ "documents": {
+  "AFI_2016.pdf": {
+   "fichier": "AFI_2016.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFI_2016.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-13",
+   "sha256": "992ae562a313577f89d1287429d215473291e0e092abf09e5064abf73b26be4c",
+   "octets": 522316,
+   "pages": 2,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "AFI_RFA_2021.pdf": {
+   "fichier": "AFI_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFI_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfa-2021",
+   "sha256": "e833d23fa35e4441601e2740fede96f981b0b7b9053071c7f63edff7eee4942d",
+   "octets": 4453916,
+   "pages": 48,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "AFI_RFA_2023.pdf": {
+   "fichier": "AFI_RFA_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFI_RFA_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfa-2023",
+   "sha256": "3fb800e1ac6c0dfdd4c5f132ca175ad0aafce23bfcc1e07f04f7add52859ffce",
+   "octets": 4983915,
+   "pages": 45,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "AFI_RFA_2025.pdf": {
+   "fichier": "AFI_RFA_2025.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFI_RFA_2025.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfa-2025",
+   "sha256": "446fcfe8a84934ff8c286f4e1e582a36b01d353a9b96d2cd159642bb31254457",
+   "octets": 9385406,
+   "pages": 46,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "AFI_RFS_2023.pdf": {
+   "fichier": "AFI_RFS_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFI_RFS_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfs-juin-2023",
+   "sha256": "8fb3a5a5a6a09a0d0ed95918c356cb12c4edd23c3a52e6088dbdbf5b030781af",
+   "octets": 1208368,
+   "pages": 15,
+   "type": "H1",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "AFI_RFS_S1_25.pdf": {
+   "fichier": "AFI_RFS_S1_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFI_RFS_S1_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfs-juin-2025",
+   "sha256": "87adb1a5eac01ab5c012ae7655cbea68b8b2b798c15d0668b943c4cabb7e88af",
+   "octets": 1315667,
+   "pages": 15,
+   "type": "H1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "AFI_RFS_juin_24.pdf": {
+   "fichier": "AFI_RFS_juin_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFI_RFS_juin_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfs-juin-2024",
+   "sha256": "d47d1d2c8db06c8b3bc7b34f3becce95d1eab496de8875794911cf974e7d2b8f",
+   "octets": 1282762,
+   "pages": 15,
+   "type": "H1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "AFRIC_INDUSTRIES_-_RFA_2020.pdf": {
+   "fichier": "AFRIC_INDUSTRIES_-_RFA_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFRIC%20INDUSTRIES%20-%20RFA%202020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfa-2020",
+   "sha256": "91f5e111db38e6c3cc980dc6bea16a82467e2e18a158029c2fae052a52796da1",
+   "octets": 2948795,
+   "pages": 46,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "AVIS_CONVOCATION_AGO_300617.pdf": {
+   "fichier": "AVIS_CONVOCATION_AGO_300617.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AVIS%20CONVOCATION%20AGO_300617.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "f7b95649f518557f2beb5e82116e731878ec1d199ff95c474a5080e0628c23a5",
+   "octets": 115589,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Communiqué : AFRIC INDUSTRIES - Avis de convocation en AGO prévue le 30 juin 2017"
+  },
+  "AfricIndustries_RFA_2024.pdf": {
+   "fichier": "AfricIndustries_RFA_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AfricIndustries_RFA_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfa-2024",
+   "sha256": "e7b0928f9c9930e9ff5a2dfaf139deb41ab0a7e09c651ef8aa63337a480857f4",
+   "octets": 6798206,
+   "pages": 47,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Afric_Industries_RFS_S1_26.pdf": {
+   "fichier": "Afric_Industries_RFS_S1_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_Industries_RFS_S1_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfs-juin-2026",
+   "sha256": "24914bfedf43c98b9699dd335cd9d51123f4a3459c6f7cb66e0e8db73c9d5554",
+   "octets": 3713216,
+   "pages": 15,
+   "type": "H1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Afric_industrie_RFA_2019.pdf": {
+   "fichier": "Afric_industrie_RFA_2019.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_industrie_RFA_2019.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfa-2019",
+   "sha256": "6f8ee145f33762e9648514b6739d26548de75a65db7f412f67378b5ae5d54ac9",
+   "octets": 2620414,
+   "pages": 39,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Afric_industrie_S1_19.pdf": {
+   "fichier": "Afric_industrie_S1_19.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_industrie_S1_19.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industrie-0",
+   "sha256": "8926e2f8d7fbec458b317ee28f4db68a6519aa9e491b8881309f94d9da02183d",
+   "octets": 1197931,
+   "pages": 1,
+   "type": "H1",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "Afric_industries_2018.pdf": {
+   "fichier": "Afric_industries_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_industries_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-16",
+   "sha256": "fcfc4b67c286e3e68648e4b759e0f9ad55ab9dbf2fbb77cc81e2925d78242a2e",
+   "octets": 2216832,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Afric_industries_RFS_juin_2020.pdf": {
+   "fichier": "Afric_industries_RFS_juin_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_industries_RFS_juin_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfs-juin-2020",
+   "sha256": "e18ee3ad57a43d275a57ce8f95866b86e7b31a5cdffb61580787c94979233638",
+   "octets": 1489845,
+   "pages": 15,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Afric_industries_RFS_juin_2022.pdf": {
+   "fichier": "Afric_industries_RFS_juin_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_industries_RFS_juin_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/afric-industries-rfs-juin-2022",
+   "sha256": "7e3cbebf645cfcfab3ec62ec31844dac60e45e1280e1b57cdc6c862c82356685",
+   "octets": 1125573,
+   "pages": 15,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Afric_industries_S1_21.pdf": {
+   "fichier": "Afric_industries_S1_21.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_industries_S1_21.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "50b05e23091e3a8ac9a7409214482ece011ca2bafd89cc3710d5ccb847a2e428",
+   "octets": 552249,
+   "pages": 6,
+   "type": "H1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Communiqué : Afric Industrie - Résultats financiers du 1er semestre 2021"
+  },
+  "Afric_industries_avis_AGO_15_05_2018.pdf": {
+   "fichier": "Afric_industries_avis_AGO_15_05_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Afric_industries_avis_AGO_15_05_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "ef660f2baae7607f88f1ba91a0ffbd6dbdc0b628e958cced5d125a2d881b25e5",
+   "octets": 116229,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Communiqué : AFRIC INDUSTRIES - Avis de convocation à l’AGO du 15 mai 2018"
+  },
+  "Africindustries_RFA_2022.pdf": {
+   "fichier": "Africindustries_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Africindustries%20RFA%202022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/africindustries-rfa-2022",
+   "sha256": "9e3e214cb010f68a7a9c8de31262730eb6950d02e4ad7bd71ae39e4a3625da97",
+   "octets": 2571669,
+   "pages": 47,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Avis_Afric_industries_AGO_14_mai_2019.pdf": {
+   "fichier": "Avis_Afric_industries_AGO_14_mai_2019.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Afric_industries_AGO_14_mai_2019.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "ba29e83e6a2dc078f2ce6baf0766bd235fbdd8bec35e52b12fb56c12b1655161",
+   "octets": 210771,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Communiqué : Afric Industries - Avis de convocation pour l'AGO du 14 mai 2019"
+  },
+  "CP_AFI_post_AGO_11_06_24.pdf": {
+   "fichier": "CP_AFI_post_AGO_11_06_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_AFI_post_AGO_11_06_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "002fb9331fdd795d91895f8c9df4711260f23cd299fdf48a92be01463bd857b3",
+   "octets": 169393,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Communiqué : Afric industries - CP post AGO du 11 juin 2024"
+  },
+  "CP_AFI_post_AGO_12_05_26.pdf": {
+   "fichier": "CP_AFI_post_AGO_12_05_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_AFI_post_AGO_12_05_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "b75a09b51433d96498c2cfc7660672d90261cafa67b85c8bf37d40adc1c14368",
+   "octets": 421648,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : Afric Industries - CP post AGO du 12 mai 2026"
+  },
+  "CP_AFI_post_AGO_20_06_23.pdf": {
+   "fichier": "CP_AFI_post_AGO_20_06_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_AFI_post_AGO_20_06_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "1b0183d2a148b569d7d984ac9b5c3e7c861b8e4d80b3a1ec33c79be0eb46c32c",
+   "octets": 136095,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Communiqué : Afric Industries - CP post AGO du 20 juin 2023"
+  },
+  "CP_AFRIC_INDUSTRIES_POST_AGM_01_06_22.pdf": {
+   "fichier": "CP_AFRIC_INDUSTRIES_POST_AGM_01_06_22.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_AFRIC_INDUSTRIES_POST_AGM_01_06_22.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "8b3d054fbe495aef78caaabf4d077a232a5f4341e95b1c732cb6c5a347260ec8",
+   "octets": 136888,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Communiqué : Afric Industries - CP post AGM du 1er juin 2022"
+  },
+  "CP_Afric_Industries_post_AGO_06_05_25.pdf": {
+   "fichier": "CP_Afric_Industries_post_AGO_06_05_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_Afric_Industries_post_AGO_06_05_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "2bb3c751f46f01ab7255c309ff495d8b4cb40715ce1baf1951422222e587f71e",
+   "octets": 421619,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Communiqué : Afric Industries - CP post AGO du 6 mai 2025"
+  },
+  "CP_Afric_industries_post_AGO_25_05_21.pdf": {
+   "fichier": "CP_Afric_industries_post_AGO_25_05_21.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_Afric_industries_post_AGO_25_05_21.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "de25945321727fbe51d1292452270aabd6b32229880712bfd2d5f910e382fcbc",
+   "octets": 137252,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Communiqué : Afric Industries - CP post AGO du 25 mai 2021"
+  },
+  "CP_Afric_industries_post__AGO_18_06_20.pdf": {
+   "fichier": "CP_Afric_industries_post__AGO_18_06_20.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_Afric_industries_post_%20AGO_18_06_20.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14266",
+   "sha256": "25abe0e1327fcb7b858c5d6002977655f7ef0333461eb17b34ffa37c31f19d9d",
+   "octets": 139089,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Communiqué : Afric Industries - CP post AGO du 18 juin 2020"
+  }
+ },
+ "couverture": {
+  "attendues": 216,
+  "remplies": 120,
+  "supplementaires_remplis": 0,
+  "ecarts_ms_screener": 0,
+  "note": "Comptes SOCIAUX uniquement (la société ne publie ni consolidé ni tableau des flux de trésorerie). Aucune dette de financement sur toute la période."
+ }
+}
