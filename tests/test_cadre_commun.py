@@ -83,13 +83,17 @@ def _css_telephone() -> str:
     return css[i:css.index("@keyframes ticker", i)]
 
 
-def test_le_bandeau_defilant_est_masque_sur_telephone_seulement():
+def test_le_bandeau_defilant_reste_visible_sur_telephone():
+    """Masqué sur téléphone le 19/11/2026, rétabli le 18/12/2026 à la demande
+    d'Abd Moutalib, en carte comme sur le radar."""
     tape = _entre(SRC, "const TickerTape=", "\n};\n")
     assert 'className="bandeau-defilant"' in tape
-    assert ".bandeau-defilant{display:none!important}" in _css_telephone()
-    # ailleurs, il reste : aucune autre règle ne le masque
-    hors = SRC[:SRC.index("</style>")].replace(_css_telephone(), "")
-    assert "bandeau-defilant" not in hors
+    tel = _css_telephone()
+    assert ".bandeau-defilant{display:none" not in tel
+    assert ".bandeau-defilant{margin:8px 12px 0;" in tel and "border-radius:8px" in tel
+    assert ".bandeau-defilant:active .ticker-inner{animation-play-state:paused}" in tel
+    # aucune règle ne le masque, ni ici ni ailleurs
+    assert "bandeau-defilant{display:none" not in SRC
     assert "{etatDonnees===\"ok\"&&<TickerTape rows={rows}/>}" in SRC
 
 

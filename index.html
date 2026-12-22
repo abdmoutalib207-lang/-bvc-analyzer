@@ -101,9 +101,14 @@
        Tout passe par ces classes : sur ordinateur, RIEN ne change. */
     @media(max-width:640px){
       .entete,.entete-suite{padding:8px 12px!important}
-      /* Bandeau défilant (19/11/2026) : 30 px de cours qui filent en haut
-         d'un écran de 844, illisibles au passage. Le classement les donne. */
-      .bandeau-defilant{display:none!important}
+      /* Bandeau défilant : masqué le 19/11/2026 (« 30 px de cours qui
+         filent, illisibles »), RÉTABLI le 18/12/2026 à la demande d'Abd
+         Moutalib, sur le modèle du radar (radar.html) : une carte arrondie,
+         des cours plus grands, et le défilement s'arrête tant qu'on touche. */
+      .bandeau-defilant{margin:8px 12px 0;background:#0d1829!important;border:1px solid #1a2540!important;
+        border-radius:8px;padding:8px 0!important}
+      .bandeau-defilant .ticker-inner>span{font-size:12.5px!important;margin-right:28px!important}
+      .bandeau-defilant:active .ticker-inner{animation-play-state:paused}
       /* Ligne collée du téléphone (19/11/2026), une seule rangée : l'emblème
          sans le mot, MENU sans le nom de la vue, « ? », la date à droite.
          L'état de la séance et ↻ rejoignent la ligne des indices. */
