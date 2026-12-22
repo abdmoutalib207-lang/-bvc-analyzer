@@ -186,6 +186,10 @@ _RAISONS = (
     # Colorado (20/12/2026) : comptes sociaux AVEC tableau des flux aux rapports semestriels
     (r"^sans objet \(comptes sociaux\)",
      "Sans objet : comptes sociaux uniquement, sans part du groupe ni intérêts minoritaires."),
+    # Balima (22/12/2026) : le compte consolidé du semestre n'imprime que les produits d'exploitation
+    (r"^chiffre d'affaires consolidé non imprimé",
+     "Non relevé : le compte consolidé du semestre n'imprime que « Produits d'exploitation », qui comprend "
+     "la variation des stocks ; ce n'est pas le chiffre d'affaires."),
     (r"^aucun endettement net publié",
      "Non relevé : aucun endettement net publié par l'émetteur n'a été trouvé dans le dépôt de cette période."),
     (r"colonne du semestre à « - »",

@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **67** ; sans : **15** (AFI, BAL, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **68** ; sans : **14** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **3271** · concordant **5434** · ecart **213** · ms_indique_non_publie **1457** · non_verifie **3604**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 213.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **3469** · concordant **5490** · ecart **218** · ms_indique_non_publie **1457** · non_verifie **3615**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 218.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -27,7 +27,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | ARD | oui | 2017–2025 (9) | 8 | 10.8 | 1.02 | 42.6 | 5 | 8 | 4 | 20 | 4 | 51 |
 | ATL | oui | 2016–2025 (10) | 8 | 13.8 | 2.67 | 39.4 | 5 | 98 |  | 18 | 2 | 18 |
 | ATW | oui | 2016–2025 (10) | 8 | 13.4 | 1.92 | 47.6 | 5 | 18 |  | 37 | 5 |  |
-| BAL | **non** | — | — | 23.7 | 2.65 | 51.4 | 2 |  |  |  |  |  |
+| BAL | oui | 2016–2025 (10) | 8 | 23.7 | 2.65 | 51.4 | 2 | 24 |  | 28 |  | 82 |
 | BCP | oui | 2016–2025 (10) | 8 | 10.2 | 1.28 | 34.8 | 5 | 26 |  | 4 | 8 |  |
 | BMC | oui | 2017–2025 (9) | 8 | 14.6 | 1.06 | 65.5 | 0 | 26 | 11 |  | 17 | 1 |
 | BOA | oui | 2016–2025 (10) | 8 | 9.9 | 1.19 | 27.3 | 5 | 26 |  | 5 | 9 |  |
@@ -116,6 +116,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | ARD | 146 | 0 | 0 | 105 | 16 | 3 |
 | ATL | 109 | 0 | 0 | 25 | 33 | 13 |
 | ATW | 156 | 0 | 0 | 16 | 8 | 18 |
+| BAL | 56 | 5 | 0 | 198 | 0 | 11 |
 | BCP | 175 | 0 | 0 | 7 | 7 | 1 |
 | BMC | 159 | 0 | 0 | 20 | 17 | 20 |
 | BOA | 175 | 1 | 0 | 6 | 2 | 6 |
@@ -294,6 +295,7 @@ La fiche « États financiers » et les ratios publiés (dette nette / EBITDA) c
 |---|---|---|---|
 | ADI | 1 361.5 | 1 785.9 | — |
 | AKD | 3 370.9 | 3 972.6 | — |
+| BAL | -5.6 | 1.2 | — |
 | DAR | -365.7 | -38.4 | — |
 | DSW | 208.6 | 237.3 | — |
 | MNG | 10 933.2 | 12 641.1 | — |

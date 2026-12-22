@@ -60,12 +60,12 @@ def _ligne(texte):
 
 def test_les_titres_des_lots_sont_la():
     assert RELEVES_LISTE == [
-    "ADH", "ADI", "AFM", "AGM", "AKD", "ALU", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH",
-    "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "COL", "CSR", "CTM", "DAR", "DHO", "DSW",
-    "DTT", "ENK", "EQD", "FNB", "GAZ", "HAL", "HPS", "IAM", "IMI", "JET", "LBV", "LES", "LHM",
-    "M2M", "MGL", "MIC", "MNG", "MOX", "MRL", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS", "RIS",
-    "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SNP", "SOT", "SRM", "STK", "T2S", "TGCC",
-    "TMA", "TQA", "UNI", "VCNE", "WAF"]
+    "ADH", "ADI", "AFM", "AGM", "AKD", "ALU", "ARD", "ATL", "ATW", "BAL", "BCP", "BMC", "BOA",
+    "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "COL", "CSR", "CTM", "DAR", "DHO",
+    "DSW", "DTT", "ENK", "EQD", "FNB", "GAZ", "HAL", "HPS", "IAM", "IMI", "JET", "LBV", "LES",
+    "LHM", "M2M", "MGL", "MIC", "MNG", "MOX", "MRL", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS",
+    "RIS", "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SNP", "SOT", "SRM", "STK", "T2S",
+    "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():
