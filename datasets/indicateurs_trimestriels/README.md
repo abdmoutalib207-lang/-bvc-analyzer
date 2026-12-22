@@ -20,7 +20,9 @@ la citation est alors ce qui a été lu sur le rendu de la page.
 
 Clés standard : `chiffre_affaires_trimestre`, `chiffre_affaires_trimestre_n1`, `chiffre_affaires_9m`,
 `chiffre_affaires_9m_n1` (PNB pour une banque, primes émises pour un assureur : `libelle_imprime` le dit),
-`endettement_net` (date d'arrêté dans `periode`), `investissements_9m`. Tout autre indicateur : `autre_<mot>`
+`endettement_net` (date d'arrêté dans `periode`), `investissements_9m`. Exercice
+décalé d'avril à mars (Cartier Saada) : le trimestre civil juillet-septembre reste `T3-2026`, le cumul imprimé va dans
+`autre_ca_6m` / `autre_ca_6m_n1` (`6M-2026`, `6M-2025`) et les cellules 9 mois sont vides avec leur raison. Tout autre indicateur : `autre_<mot>`
 (`autre_investissements_trimestre`, `autre_endettement_net_n1`, `autre_carnet_de_commandes`…).
 
 ## Règles de lecture
@@ -58,6 +60,15 @@ Clés standard : `chiffre_affaires_trimestre`, `chiffre_affaires_trimestre_n1`, 
   (`datasets/etats_financiers`) ; un écart se note en réserve (LES 1 378 contre 1 227 ; LBV 4 866 contre 4 867 ; AKD +30).
 - Le test refuse un solde « au … » identique à deux dates relevées dans le même fichier (copie du trimestre précédent). La
   comparaison avec le T2 relevé ailleurs reste manuelle : pas de jeu T2 dans ce répertoire.
+
+## Titres sans indicateurs du 3e trimestre 2026 (listes de l'AMMC par émetteur, relues le 22/12/2026)
+
+- **Rien de déposé pour ce trimestre** : Agma, Colorado, Disty Technologies, Involys, Microdata. Leur dernière publication
+  chiffrée est le 1er semestre 2026.
+- **Plus de publication** : Diac Salaf (dernier communiqué 14/01/2013), Delattre Levivier Maroc (16/11/2022), IB Maroc.com
+  (31/10/2023).
+- **Label Vie Groupe (LBG)** : cotée depuis le 15/12/2026, pas encore d'indicateurs à son nom ; ceux de Label'Vie restent
+  sous LBV (décision du 20/12/2026).
 
 ## Tests
 
