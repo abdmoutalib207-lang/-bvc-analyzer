@@ -26,7 +26,7 @@ FACTEURS = {"MDH": 1.0, "MMAD": 1.0, "M MAD": 1.0, "MDh": 1.0, "millions de dirh
             "KMAD": 0.001, "milliers de dirhams": 0.001,
             "Md MAD": 1000.0, "Mds MAD": 1000.0, "Mrds de DH": 1000.0, "MMDH": 1000.0, "milliards de dirhams": 1000.0,
             "DH": 1e-6}
-PERIODE_RE = re.compile(r"^(T3-2026|T3-2025|9M-2026|9M-2025|au \d{4}-\d{2}-\d{2})$")
+PERIODE_RE = re.compile(r"^(T3-2026|T3-2025|9M-2026|9M-2025|6M-2026|6M-2025|au \d{4}-\d{2}-\d{2})$")
 COMPARATIFS = {"chiffre_affaires_trimestre": "chiffre_affaires_trimestre_n1",
                "chiffre_affaires_9m": "chiffre_affaires_9m_n1"}
 
