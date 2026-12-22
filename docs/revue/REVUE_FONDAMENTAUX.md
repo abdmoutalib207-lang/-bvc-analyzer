@@ -5,11 +5,11 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **62** ; sans : **20** (AFI, BAL, CAR, DIS, DLM, DTT, FNB, IBM, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **63** ; sans : **19** (AFI, BAL, CAR, DIS, DLM, DTT, IBM, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2513** · concordant **4924** · ecart **210** · ms_indique_non_publie **1457** · non_verifie **3525**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **2678** · concordant **5006** · ecart **210** · ms_indique_non_publie **1457** · non_verifie **3548**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 210.
-- Dette nette, notre calcul face au chiffre de la société : **88** paires, dont **52** concordantes, **0** expliquées par le seul crédit-bail / location, **36** à expliquer à la main.
+- Dette nette, notre calcul face au chiffre de la société : **99** paires, dont **62** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
 
@@ -50,7 +50,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | DTT | **non** | — | — | 11.4 | 1.82 | 43.4 | 2 |  |  |  |  |  |
 | ENK | oui | 2019–2025 (7) | 3 | en TND | — | 39.9 | 1 | 8 |  | 10 | 59 | 92 |
 | EQD | oui | 2016–2025 (10) | 8 | 28.4 | 1.65 | 52.0 | 2 | 18 |  | 7 | 22 | 18 |
-| FNB | **non** | — | — | 20.6 | 2.44 | 32.2 | 2 |  |  |  |  |  |
+| FNB | oui | 2016–2025 (10) | 8 | 20.6 | 2.44 | 32.2 | 2 | 24 |  | 24 |  | 71 |
 | GAZ | oui | 2016–2025 (10) | 8 | 16.1 | 3.85 | 46.5 | 2 | 8 |  | 16 | 55 | 24 |
 | HAL | oui | 2016–2025 (9) | 4 | 24.6 | 2.15 | 46.2 | 2 | 22 | 46 | 12 | 30 |  |
 | HPS | oui | 2016–2025 (10) | 8 | 19.6 | 4.64 | 37.7 | 5 | 8 |  | 13 | 57 | 40 |
@@ -134,6 +134,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | DSW | 111 | 0 | 0 | 60 | 28 | 17 |
 | ENK | 24 | 39 | 0 | 38 | 79 | 36 |
 | EQD | 86 | 1 | 0 | 80 | 30 | 19 |
+| FNB | 82 | 0 | 0 | 165 | 0 | 23 |
 | GAZ | 134 | 0 | 0 | 22 | 8 | 3 |
 | HAL | 92 | 2 | 0 | 26 | 47 | 56 |
 | HPS | 118 | 0 | 0 | 88 | 34 | 30 |
@@ -186,6 +187,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | CMGP | FY2023 | 601.2 | 568.0 | -33.2 | — | non expliqué automatiquement | CMGP_RFA_2024.pdf, p. 24 |
 | CMGP | FY2024 | 154.2 | 150.0 | -4.2 | — | non expliqué automatiquement | CMGP_RFA_2024.pdf, p. 24 |
 | CTM | FY2025 | 309.5 | 335.0 | 25.5 | — | non expliqué automatiquement | CTM_RFA_2025.pdf, p. 6 |
+| FNB | FY2019 | 124.8 | 135.0 | 10.2 | — | non expliqué automatiquement | Fenie_Brossette_2020.pdf, p. 1 |
 | MNG | FY2018 | 2 683.2 | 2 792.0 | 108.8 | — | non expliqué automatiquement | Managem_RFA_2019.pdf, p. 16 |
 | MNG | FY2019 | 4 454.9 | 4 164.0 | -290.9 | — | non expliqué automatiquement | Managem_RFA_2019.pdf, p. 16 |
 | MNG | FY2020 | 5 739.4 | 5 503.0 | -236.4 | — | non expliqué automatiquement | Managem_RFA_2020.pdf, p. 32 |
@@ -226,6 +228,16 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | ARD | FY2025 | 2 805.2 | 2 805.0 | -0.2 | — | concordant | Aradei_Capital_RFA_2025.pdf, p. 5 |
 | ARD | H1-2025 | 2 844.9 | 2 845.0 | 0.1 | — | concordant | Aradei_Capital_RFS_S1_25.pdf, p. 3 |
 | ARD | H1-2026 | 3 142.3 | 3 142.0 | -0.3 | — | concordant | CP_Aradei_Capital_RFS_S1_26.pdf, p. 2 |
+| FNB | FY2020 | 84.2 | 84.0 | -0.2 | — | concordant | Fenie_Brossette_2020.pdf, p. 1 |
+| FNB | FY2022 | 46.5 | 47.0 | 0.5 | — | concordant | Fenie_Brossette_2022_CP_RFA_2022.pdf, p. 2 |
+| FNB | FY2023 | 54.5 | 55.0 | 0.5 | — | concordant | Fenie_Brossette_2023.pdf, p. 2 |
+| FNB | FY2024 | 67.7 | 68.0 | 0.3 | — | concordant | Fenie_Brossette_2024_CP_RFA_2024.pdf, p. 2 |
+| FNB | FY2025 | 59.4 | 59.0 | -0.4 | — | concordant | Fenie_Brossette_RFA_2025_0.pdf, p. 4 |
+| FNB | H1-2021 | 62.2 | 62.0 | -0.2 | — | concordant | Fénie_Brossette_S1_21.pdf, p. 2 |
+| FNB | H1-2023 | 53.0 | 53.0 | 0.0 | — | concordant | Fenie_Brossette_S1_23.pdf, p. 1 |
+| FNB | H1-2024 | 52.4 | 52.0 | -0.4 | — | concordant | Fenie_Brossette_S1_24.pdf, p. 2 |
+| FNB | H1-2025 | 98.8 | 99.0 | 0.2 | — | concordant | Fenie_Brossette_S1_25.pdf, p. 2 |
+| FNB | H1-2026 | 98.6 | 99.0 | 0.4 | — | concordant | Fenie_Brossette_S1_26.pdf, p. 2 |
 | GAZ | FY2023 | 347.5 | 347.5 | 0.0 | — | concordant | AFG_RFA_2024.pdf, p. 132 |
 | GAZ | FY2024 | 215.5 | 215.5 | 0.0 | — | concordant | AFG_RFA_2024.pdf, p. 132 |
 | GAZ | FY2025 | 473.5 | 473.5 | 0.0 | — | concordant | AFG_RFA_2025.pdf, p. 133 |
