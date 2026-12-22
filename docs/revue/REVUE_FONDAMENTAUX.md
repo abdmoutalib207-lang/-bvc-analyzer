@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **75** ; sans : **7** (CAR, DIS, DLM, IBM, LBG, LPH, NRJ), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **76** ; sans : **6** (DIS, DLM, IBM, LBG, LPH, NRJ), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **4764** · concordant **5927** · ecart **239** · ms_indique_non_publie **1457** · non_verifie **3752**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 239.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **4962** · concordant **5954** · ecart **257** · ms_indique_non_publie **1457** · non_verifie **3779**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 257.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -31,7 +31,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | BCP | oui | 2016–2025 (10) | 8 | 10.2 | 1.28 | 34.8 | 5 | 26 |  | 4 | 8 |  |
 | BMC | oui | 2017–2025 (9) | 8 | 14.6 | 1.06 | 65.5 | 0 | 26 | 11 |  | 17 | 1 |
 | BOA | oui | 2016–2025 (10) | 8 | 9.9 | 1.19 | 27.3 | 5 | 26 |  | 5 | 9 |  |
-| CAR | **non** | — | — | — | 0.55 | 37.1 | 2 |  |  |  |  |  |
+| CAR | oui | 2016–2025 (10) | 7 | — | 0.55 | 37.1 | 2 | 80 |  | 20 |  | 54 |
 | CASH | oui | 2023–2025 (3) | 2 | 18.6 | 6.24 | 36.0 | 5 | 26 |  | 151 | 2 |  |
 | CDM | oui | 2016–2025 (10) | 8 | 10.5 | — | 48.7 | 5 | 26 | 5 | 4 | 5 |  |
 | CFGB | oui | 2016–2025 (10) | 8 | 17.1 | 3.22 | 46.0 | 5 | 26 |  | 15 | 8 |  |
@@ -121,6 +121,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | BCP | 175 | 0 | 0 | 7 | 7 | 1 |
 | BMC | 159 | 0 | 0 | 20 | 17 | 20 |
 | BOA | 175 | 1 | 0 | 6 | 2 | 6 |
+| CAR | 27 | 18 | 0 | 198 | 0 | 27 |
 | CASH | 0 | 0 | 0 | 0 | 0 | 37 |
 | CDM | 158 | 0 | 0 | 21 | 3 | 8 |
 | CFGB | 0 | 0 | 0 | 0 | 0 | 167 |

@@ -380,6 +380,8 @@ def _jeton(texte: str, virgule_milliers: bool = False):
 def _periode(cle: str, p: dict) -> dict:
     an = cle[-4:]
     lib = an if p.get("type") == "annuel" else f"S1 {an}"
+    if (p.get("cloture") or "")[5:7] in ("03", "09"):   # exercice du 1er avril au 31 mars (Cartier Saada, 22/12/2026)
+        lib = f"{an}/{(int(an) + 1) % 100:02d}" if p.get("type") == "annuel" else f"S1 {an[2:]}/{(int(an) + 1) % 100:02d}"
     return {"cle": cle, "libelle": lib, "cloture": p.get("cloture")}
 
 
