@@ -5,9 +5,9 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **58** ; sans : **24** (AFI, ALU, BAL, CAR, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, MRL, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **59** ; sans : **23** (AFI, ALU, BAL, CAR, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2033** · concordant **4456** · ecart **196** · ms_indique_non_publie **1457** · non_verifie **3407**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **2162** · concordant **4568** · ecart **196** · ms_indique_non_publie **1457** · non_verifie **3436**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 196.
 - Dette nette, notre calcul face au chiffre de la société : **88** paires, dont **52** concordantes, **0** expliquées par le seul crédit-bail / location, **36** à expliquer à la main.
 
@@ -70,7 +70,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | MIC | oui | 2016–2025 (10) | 8 | 15.8 | 6.45 | 48.6 | 2 | 80 |  | 21 | 54 |  |
 | MNG | oui | 2016–2025 (10) | 8 | 21.3 | 8.84 | 35.0 | 5 |  |  | 50 | 23 | 13 |
 | MOX | **non** | — | — | 19.4 | 0.89 | 36.3 | 2 |  |  |  |  |  |
-| MRL | **non** | — | — | 8.5 | 0.76 | 40.2 | 2 |  |  |  |  |  |
+| MRL | oui | 2016–2025 (10) | 8 | 8.5 | 0.76 | 40.2 | 2 | 116 |  | 14 |  | 18 |
 | MSA | oui | 2018–2025 (8) | 8 | 32.9 | 13.48 | 41.7 | 5 | 8 | 22 |  | 53 | 32 |
 | MUT | oui | 2017–2025 (9) | 8 | 39.2 | 1.44 | 49.7 | 4 | 8 | 12 | 11 | 29 | 16 |
 | NEJ | oui | 2016–2025 (10) | 7 | 21.2 | 4.44 | 76.0 | 2 | 52 | 11 |  | 35 | 18 |
@@ -144,6 +144,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | MGL | 15 | 0 | 0 | 112 | 80 | 9 |
 | MIC | 83 | 0 | 0 | 32 | 98 | 3 |
 | MNG | 143 | 21 | 0 | 33 | 14 | 42 |
+| MRL | 112 | 0 | 0 | 129 | 0 | 29 |
 | MSA | 0 | 0 | 0 | 0 | 0 | 270 |
 | MUT | 87 | 15 | 0 | 62 | 44 | 34 |
 | NEJ | 44 | 0 | 0 | 113 | 8 | 51 |
