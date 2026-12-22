@@ -5,11 +5,11 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **65** ; sans : **17** (AFI, BAL, CAR, DIS, DLM, DTT, IBM, INV, LBG, LPH, M2M, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **66** ; sans : **16** (AFI, BAL, CAR, DIS, DLM, IBM, INV, LBG, LPH, M2M, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2916** · concordant **5272** · ecart **212** · ms_indique_non_publie **1457** · non_verifie **3582**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 212.
-- Dette nette, notre calcul face au chiffre de la société : **99** paires, dont **62** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **3123** · concordant **5330** · ecart **213** · ms_indique_non_publie **1457** · non_verifie **3586**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 213.
+- Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
 
@@ -47,7 +47,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | DIS | **non** | — | — | — | — | — | 0 |  |  |  |  |  |
 | DLM | **non** | — | — | — | — | — | 0 |  |  |  |  |  |
 | DSW | oui | 2016–2025 (10) | 8 | 14.6 | 2.12 | 50.7 | 2 | 8 |  | 12 |  | 79 |
-| DTT | **non** | — | — | 11.4 | 1.82 | 43.4 | 2 |  |  |  |  |  |
+| DTT | oui | 2021–2025 (5) | 6 | 11.4 | 1.82 | 43.4 | 2 | 50 |  | 113 |  | 29 |
 | ENK | oui | 2019–2025 (7) | 3 | en TND | — | 39.9 | 1 | 8 |  | 10 | 59 | 92 |
 | EQD | oui | 2016–2025 (10) | 8 | 28.4 | 1.65 | 52.0 | 2 | 18 |  | 7 | 22 | 18 |
 | FNB | oui | 2016–2025 (10) | 8 | 20.6 | 2.44 | 32.2 | 2 | 24 |  | 24 |  | 71 |
@@ -132,6 +132,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | DAR | 23 | 15 | 0 | 72 | 91 | 15 |
 | DHO | 132 | 0 | 0 | 75 | 33 | 30 |
 | DSW | 111 | 0 | 0 | 60 | 28 | 17 |
+| DTT | 58 | 1 | 0 | 207 | 0 | 4 |
 | ENK | 24 | 39 | 0 | 38 | 79 | 36 |
 | EQD | 86 | 1 | 0 | 80 | 30 | 19 |
 | FNB | 82 | 0 | 0 | 165 | 0 | 23 |
@@ -230,6 +231,10 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | ARD | FY2025 | 2 805.2 | 2 805.0 | -0.2 | — | concordant | Aradei_Capital_RFA_2025.pdf, p. 5 |
 | ARD | H1-2025 | 2 844.9 | 2 845.0 | 0.1 | — | concordant | Aradei_Capital_RFS_S1_25.pdf, p. 3 |
 | ARD | H1-2026 | 3 142.3 | 3 142.0 | -0.3 | — | concordant | CP_Aradei_Capital_RFS_S1_26.pdf, p. 2 |
+| DTT | FY2023 | 139.5 | 139.5 | -0.0 | — | concordant | DISTY_RFA_2024.pdf, p. 10 |
+| DTT | FY2024 | 95.4 | 95.4 | -0.0 | — | concordant | DISTY_RFA_2024.pdf, p. 10 |
+| DTT | H1-2025 | 98.7 | 98.0 | -0.7 | — | concordant | Disty_RFS_S1_25.pdf, p. 4 |
+| DTT | H1-2026 | 153.6 | 153.6 | -0.0 | — | concordant | Disty_technolgies_RFS_S1_26_0.pdf, p. 4 |
 | FNB | FY2020 | 84.2 | 84.0 | -0.2 | — | concordant | Fenie_Brossette_2020.pdf, p. 1 |
 | FNB | FY2022 | 46.5 | 47.0 | 0.5 | — | concordant | Fenie_Brossette_2022_CP_RFA_2022.pdf, p. 2 |
 | FNB | FY2023 | 54.5 | 55.0 | 0.5 | — | concordant | Fenie_Brossette_2023.pdf, p. 2 |
