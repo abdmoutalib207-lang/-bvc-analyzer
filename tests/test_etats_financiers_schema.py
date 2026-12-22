@@ -163,6 +163,16 @@ def test_non_isole_exige_la_note_des_dettes_citee(chemin):
 # (`flux_exploitation.tresorerie` = {ouverture, cloture}) doivent la respecter, d'un exercice à l'autre et
 # du semestre à l'exercice précédent. Aucun relevé antérieur au lot 12 ne porte ces valeurs : rien à
 # déclarer en xfail aujourd'hui ; si un relevé la viole, nommer le titre ici avec la raison, sans corriger le lot.
+# Écarts imprimés par l'ÉMETTEUR lui-même, relus sur les deux pièces : (titre, période) → (ouverture, clôture
+# précédente), en MDH. Exception au couple exact — toute autre valeur refait échouer le contrôle.
+#   FNB S1 2026 : ouverture −59 325 KMAD (= trésorerie du bilan 2025, 1 771 − 61 097 à 1 près), alors que le
+#   tableau des flux 2025 imprime une clôture de −59 296 KMAD.
+OUVERTURES_ECART_EMETTEUR = {
+    ("FNB", "H1-2026"): (-59.325, -59.296),
+    # Stokvis : le S1 2022 ouvre sur la trésorerie du bilan de fin 2021 (18 186 − 351 332),
+    # le tableau des flux 2021 clôt sur −330 768 (rapport annuel 2021, p.40).
+    ("STK", "H1-2022"): (-333.146, -330.768),
+}
 OUVERTURE_A_RELIRE = {}
 
 
@@ -203,6 +213,8 @@ def test_tresorerie_ouverture_egale_cloture_precedente(chemin):
         if prev is None:
             continue
         o, c = t["ouverture"]["valeur_mdh"], prev["cloture"]["valeur_mdh"]
+        if OUVERTURES_ECART_EMETTEUR.get((chemin.stem, per)) == (o, c):
+            continue
         tolerance = max(0.0025, 1e-5 * abs(c), max(_demi_pas(t["ouverture"]), _demi_pas(prev["cloture"])) * 1.001)
         assert abs(o - c) <= tolerance, f"{chemin.stem} {per} : ouverture {o} ≠ clôture {c} de l'exercice {an - 1}"
 

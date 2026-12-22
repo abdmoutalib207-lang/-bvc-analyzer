@@ -1,0 +1,5534 @@
+{
+ "schema": "etats_financiers/1",
+ "ticker": "SNP",
+ "nom": "SNEP",
+ "emetteur_ammc_id": 2822,
+ "unite": "MDH",
+ "perimetre_principal": "consolide",
+ "archetype": "standard_nonfin",
+ "periodes": {
+  "FY2016": {
+   "type": "annuel",
+   "cloture": "2016-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 811.676,
+     "unite_source": "KMAD",
+     "valeur_source": "811 676",
+     "document": "SNEP_conso_2016.pdf",
+     "page": 2,
+     "citation": "Chiffres d’affaires 811 676 666 615",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 811.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 140.4,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 75.996,
+     "unite_source": "KMAD",
+     "valeur_source": "75 996",
+     "document": "SNEP_conso_2016.pdf",
+     "page": 2,
+     "citation": "Résultat d’exploitation 75 996 -10 775",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 76.0,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 39.804,
+     "unite_source": "KMAD",
+     "valeur_source": "39 804",
+     "document": "SNEP_conso_2016.pdf",
+     "page": 2,
+     "citation": "Résultat net de l’ensemble 39 804 -49 300",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 39.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 39.804,
+     "unite_source": "KMAD",
+     "valeur_source": "39 804",
+     "document": "SNEP_conso_2016.pdf",
+     "page": 2,
+     "citation": "Résultat net (Part du groupe) 39 804 -49 300",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 39.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 470.384,
+     "unite_source": "KMAD",
+     "valeur_source": "470 384",
+     "document": "SNEP_conso_2016.pdf",
+     "page": 2,
+     "citation": "Capitaux propres part du Groupe 470 384 430 580",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 470.4,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 416.358,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif - titres_placement — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 416.4,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 16"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)",
+      "titres_placement": "valeurs mobilières de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 66.433,
+       "unite_source": "KMAD",
+       "valeur_source": "66 433",
+       "document": "SNEP_conso_2016.pdf",
+       "page": 2,
+       "citation": "Dettes financières à long terme 66 433 19 517",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 372.422,
+       "unite_source": "KMAD",
+       "valeur_source": "372 422",
+       "document": "SNEP_conso_2016.pdf",
+       "page": 2,
+       "citation": "Trésorerie passif 372 422 431 107",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 3.038,
+       "unite_source": "KMAD",
+       "valeur_source": "3 038",
+       "document": "SNEP_conso_2016.pdf",
+       "page": 2,
+       "citation": "Disponibilité 3 038 3 022",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 19.459,
+       "unite_source": "KMAD",
+       "valeur_source": "19 459",
+       "document": "SNEP_conso_2016.pdf",
+       "page": 2,
+       "citation": "Valeurs mobilières de placement 19 459 10 325",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 20.505,
+     "unite_source": "KMAD",
+     "valeur_source": "20 505",
+     "document": "SNEP_conso_2016.pdf",
+     "page": 2,
+     "citation": "Flux net de trésorerie lié à l'activité 20 505 2 561",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -428.085,
+       "unite_source": "KMAD",
+       "valeur_source": "428 085",
+       "document": "SNEP_conso_2016.pdf",
+       "page": 2,
+       "citation": "Trésorerie au début de l’exercice -428 085 -420 688",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -369.384,
+       "unite_source": "KMAD",
+       "valeur_source": "369 384",
+       "document": "SNEP_conso_2016.pdf",
+       "page": 2,
+       "citation": "Trésorerie à la fin de l’exercice -369 384 -428 085",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -6.9,
+     "unite_source": "KMAD",
+     "valeur_source": "6 900",
+     "document": "SNEP_conso_2016.pdf",
+     "page": 2,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -6 900 -8 717",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé en toutes lettres dans les documents relevés de cet exercice (capital de 240 000 000 DH, inchangé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 5.0,
+     "unite_source": "DH par action",
+     "valeur_source": "5",
+     "document": "Avis_SNEP_AGO_30_06_17.pdf",
+     "page": 1,
+     "citation": "dividende unitaire de 5",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2017": {
+   "type": "annuel",
+   "cloture": "2017-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 875.661,
+     "unite_source": "KMAD",
+     "valeur_source": "875 661",
+     "document": "SNEP_conso_S2_2017.pdf",
+     "page": 1,
+     "citation": "Chiffres d'affaires 875 661 811 676",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 875.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 156.0,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 92.568,
+     "unite_source": "KMAD",
+     "valeur_source": "92 568",
+     "document": "SNEP_conso_S2_2017.pdf",
+     "page": 1,
+     "citation": "Résultat d'exploitation 92 568 75 996",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 92.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 76.571,
+     "unite_source": "KMAD",
+     "valeur_source": "76 571",
+     "document": "SNEP_conso_S2_2017.pdf",
+     "page": 1,
+     "citation": "Résultat net de l'ensemble consolidé 76 571 39 804",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 76.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 76.571,
+     "unite_source": "KMAD",
+     "valeur_source": "76 571",
+     "document": "SNEP_conso_S2_2017.pdf",
+     "page": 1,
+     "citation": "Résultat net (Part du groupe) 76 571 39 804",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 76.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 535.569,
+     "unite_source": "KMAD",
+     "valeur_source": "535 569",
+     "document": "SNEP_conso_S2_2017.pdf",
+     "page": 1,
+     "citation": "Capitaux propres part du Groupe 535 569 470 384",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 535.6,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 313.948,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif - titres_placement — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 313.9,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 17"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)",
+      "titres_placement": "valeurs mobilières de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 55.814,
+       "unite_source": "KMAD",
+       "valeur_source": "55 814",
+       "document": "SNEP_conso_S2_2017.pdf",
+       "page": 1,
+       "citation": "Dettes financières à long terme 55 814 66 433",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 336.61,
+       "unite_source": "KMAD",
+       "valeur_source": "336 610",
+       "document": "SNEP_conso_S2_2017.pdf",
+       "page": 1,
+       "citation": "Trésorerie passif 336 610 372 422",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 10.975,
+       "unite_source": "KMAD",
+       "valeur_source": "10 975",
+       "document": "SNEP_conso_S2_2017.pdf",
+       "page": 1,
+       "citation": "Disponibilités 10 975 3 038",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 67.501,
+       "unite_source": "KMAD",
+       "valeur_source": "67 501",
+       "document": "SNEP_conso_S2_2017.pdf",
+       "page": 1,
+       "citation": "Valeurs mobilières de placement 67 501 19 459",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 61.259,
+     "unite_source": "KMAD",
+     "valeur_source": "61 259",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Flux net de trésorerie lié à l'activité 96 890 61 259",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -369.384,
+       "unite_source": "KMAD",
+       "valeur_source": "369 384",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "Trésorerie au début de l’exercice -325 634 -369 384",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "lu_dans_document_ulterieur_comparatif"
+      },
+      "cloture": {
+       "valeur_mdh": -325.634,
+       "unite_source": "KMAD",
+       "valeur_source": "325 634",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "Trésorerie à la fin de l’exercice -220 084 -325 634",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "lu_dans_document_ulterieur_comparatif"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -16.476,
+     "unite_source": "KMAD",
+     "valeur_source": "16 476",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -54 784 -16 476",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé en toutes lettres dans les documents relevés de cet exercice (capital de 240 000 000 DH, inchangé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 7.0,
+     "unite_source": "DH par action",
+     "valeur_source": "7",
+     "document": "SNEP_2017.pdf",
+     "page": 1,
+     "citation": "dividende unitaire de 7",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2018": {
+   "type": "annuel",
+   "cloture": "2018-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 935.484,
+     "unite_source": "KMAD",
+     "valeur_source": "935 484",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Chiffres d’affaires 935 484 875 661",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 935.5,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 143.1,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 91.021,
+     "unite_source": "KMAD",
+     "valeur_source": "91 021",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Résultat d’exploitation 91 021 92 568",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 91.0,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 39.757,
+     "unite_source": "KMAD",
+     "valeur_source": "39 757",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Résultat net de l’ensemble 39 757 76 571",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 39.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 39.757,
+     "unite_source": "KMAD",
+     "valeur_source": "39 757",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Résultat net (Part du groupe) 39 757 76 571",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 39.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 558.528,
+     "unite_source": "KMAD",
+     "valeur_source": "558 528",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Capitaux propres part du Groupe 558 528 535 569",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 558.5,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 346.984,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif - titres_placement — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 347.0,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 18"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)",
+      "titres_placement": "valeurs mobilières de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 127.009,
+       "unite_source": "KMAD",
+       "valeur_source": "127 009",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "Dettes financières à long terme 127 009 55 814",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 282.272,
+       "unite_source": "KMAD",
+       "valeur_source": "282 272",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "Trésorerie passif 282 272 336 610",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 62.188,
+       "unite_source": "KMAD",
+       "valeur_source": "62 188",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "62 188 10 975 Disponibilité",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.109,
+       "unite_source": "KMAD",
+       "valeur_source": "109",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "109 67 501 Valeurs mobilières de placement",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 96.89,
+     "unite_source": "KMAD",
+     "valeur_source": "96 890",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Flux net de trésorerie lié à l'activité 96 890 61 259",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 96.9,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 18"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -325.634,
+       "unite_source": "KMAD",
+       "valeur_source": "325 634",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "Trésorerie au début de l’exercice -325 634 -369 384",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -220.084,
+       "unite_source": "KMAD",
+       "valeur_source": "220 084",
+       "document": "SNEP_conso_2018.pdf",
+       "page": 2,
+       "citation": "Trésorerie à la fin de l’exercice -220 084 -325 634",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -54.784,
+     "unite_source": "KMAD",
+     "valeur_source": "54 784",
+     "document": "SNEP_conso_2018.pdf",
+     "page": 2,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -54 784 -16 476",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -54.8,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé en toutes lettres dans les documents relevés de cet exercice (capital de 240 000 000 DH, inchangé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 10.0,
+     "unite_source": "DH par action",
+     "valeur_source": "10",
+     "document": "SNEP_2018.pdf",
+     "page": 1,
+     "citation": "dividende unitaire de 10",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "proposition du conseil ; communiqué d'après assemblée non retrouvé à l'AMMC"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2019": {
+   "type": "annuel",
+   "cloture": "2019-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 943.939,
+     "unite_source": "KMAD",
+     "valeur_source": "943 939",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 75,
+     "citation": "Chiffres d'affaires 943 939 935 484",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 943.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 164.8,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 117.715,
+     "unite_source": "KMAD",
+     "valeur_source": "117 715",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 75,
+     "citation": "Résultat d'exploitation 117 715 91 021",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 117.7,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 57.145,
+     "unite_source": "KMAD",
+     "valeur_source": "57 145",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 75,
+     "citation": "Résultat net de l'ensemble consolidé 57 145 39 757",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 57.1,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 57.145,
+     "unite_source": "KMAD",
+     "valeur_source": "57 145",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 75,
+     "citation": "Résultat net (Part du groupe) 57 145 39 757",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 57.1,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 591.676,
+     "unite_source": "KMAD",
+     "valeur_source": "591 676",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 74,
+     "citation": "Capitaux propres part du Groupe 591 676 558 528",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 591.7,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 225.626,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif - titres_placement — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 225.6,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 19"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)",
+      "titres_placement": "valeurs mobilières de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 157.46,
+       "unite_source": "KMAD",
+       "valeur_source": "157 460",
+       "document": "SNEP_RFA_2019.pdf",
+       "page": 74,
+       "citation": "Dettes financières à long terme 157 460 127 009",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 141.032,
+       "unite_source": "KMAD",
+       "valeur_source": "141 032",
+       "document": "SNEP_RFA_2019.pdf",
+       "page": 74,
+       "citation": "Trésorerie passif 141 032 282 272",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 57.744,
+       "unite_source": "KMAD",
+       "valeur_source": "57 744",
+       "document": "SNEP_RFA_2019.pdf",
+       "page": 74,
+       "citation": "Disponibilités 57 744 62 188",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 15.122,
+       "unite_source": "KMAD",
+       "valeur_source": "15 122",
+       "document": "SNEP_RFA_2019.pdf",
+       "page": 74,
+       "citation": "Valeurs mobilières de placement 15 122 109",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 160.324,
+     "unite_source": "KMAD",
+     "valeur_source": "160 324",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 77,
+     "citation": "Flux net de trésorerie lié à l'activité 160 324 96 890",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 160.3,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 19"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -220.083,
+       "unite_source": "KMAD",
+       "valeur_source": "220 083",
+       "document": "SNEP_RFA_2019.pdf",
+       "page": 77,
+       "citation": "Trésorerie au début de l’exercice -220 083 -325 634",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -83.288,
+       "unite_source": "KMAD",
+       "valeur_source": "83 288",
+       "document": "SNEP_RFA_2019.pdf",
+       "page": 77,
+       "citation": "Trésorerie à la fin de l’exercice -83 288 -220 084",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -29.965,
+     "unite_source": "KMAD",
+     "valeur_source": "29 965",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 77,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -29 965 -54 784",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -30.0,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 2400000.0,
+     "unite_source": "actions",
+     "valeur_source": "2400000",
+     "document": "SNEP_RFA_2019.pdf",
+     "page": 65,
+     "citation": "2400000 2400000 … 240 000 000,00",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "ligne de total du tableau de répartition du capital (240 000 000 DH de capital)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "CP_SNEP_Post_AGO_24_06_20.pdf",
+     "page": 1,
+     "citation": "distribuer de dividende cette année et d’affecter l’ensemble du résultat de l’exercice 2019 au report à nouveau",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "7 DH proposés par le conseil (rapport annuel 2019, p.15) ; l'assemblée du 24/06/2020 a décidé de ne pas distribuer : le vote est retenu"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2020": {
+   "type": "annuel",
+   "cloture": "2020-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 916.916,
+     "unite_source": "KMAD",
+     "valeur_source": "916 916",
+     "document": "SNEP_RFA_2020.pdf",
+     "page": 40,
+     "citation": "Chiffre d'affaires 916 916 943 939",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 916.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 191.2,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 148.174,
+     "unite_source": "KMAD",
+     "valeur_source": "148 174",
+     "document": "SNEP_RFA_2020.pdf",
+     "page": 40,
+     "citation": "Résultat d'exploitation 148 174 117 715",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 148.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 80.271,
+     "unite_source": "KMAD",
+     "valeur_source": "80 271",
+     "document": "SNEP_RFA_2020.pdf",
+     "page": 40,
+     "citation": "Résultat net de l'ensemble consolidé 80 271 57 145",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 80.3,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 80.271,
+     "unite_source": "KMAD",
+     "valeur_source": "80 271",
+     "document": "SNEP_RFA_2020.pdf",
+     "page": 40,
+     "citation": "Résultat net (Part du groupe) 80 271 57 145",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 80.3,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 671.947,
+     "unite_source": "KMAD",
+     "valeur_source": "671 947",
+     "document": "SNEP_RFA_2020.pdf",
+     "page": 40,
+     "citation": "Capitaux propres part du Groupe 671 947 591 676",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 671.9,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 224.648,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif - titres_placement — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 224.6,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 20"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)",
+      "titres_placement": "valeurs mobilières de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 316.659,
+       "unite_source": "KMAD",
+       "valeur_source": "316 659",
+       "document": "SNEP_RFA_2020.pdf",
+       "page": 40,
+       "citation": "Dettes financières à long terme 316 659 157 460",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 133.854,
+       "unite_source": "KMAD",
+       "valeur_source": "133 854",
+       "document": "SNEP_RFA_2020.pdf",
+       "page": 40,
+       "citation": "Trésorerie passif 133 854 141 032",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 225.75,
+       "unite_source": "KMAD",
+       "valeur_source": "225 750",
+       "document": "SNEP_RFA_2020.pdf",
+       "page": 40,
+       "citation": "Disponibilités 225 750 57 744",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.115,
+       "unite_source": "KMAD",
+       "valeur_source": "115",
+       "document": "SNEP_RFA_2020.pdf",
+       "page": 40,
+       "citation": "Valeurs mobilières de placement 115 15 122",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 153.899,
+     "unite_source": "KMAD",
+     "valeur_source": "153 899",
+     "document": "SNEP_RFA_2020.pdf",
+     "page": 41,
+     "citation": "Flux net de trésorerie lié à l'activité 153 899 160 324",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 153.9,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 20"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -83.286,
+       "unite_source": "KMAD",
+       "valeur_source": "83 286",
+       "document": "SNEP_RFA_2020.pdf",
+       "page": 41,
+       "citation": "Trésorerie au début de l’exercice -83 286 -220 083",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": 91.895,
+       "unite_source": "KMAD",
+       "valeur_source": "91 895",
+       "document": "SNEP_RFA_2020.pdf",
+       "page": 41,
+       "citation": "Trésorerie à la fin de période 91 895 -83 288",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -128.609,
+     "unite_source": "KMAD",
+     "valeur_source": "128 609",
+     "document": "SNEP_RFA_2020.pdf",
+     "page": 41,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -128 609 -29 965",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -128.6,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé en toutes lettres dans les documents relevés de cet exercice (capital de 240 000 000 DH, inchangé)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 15.0,
+     "unite_source": "DH par action",
+     "valeur_source": "15",
+     "document": "CP_SNEP_post_AGO_24_06_21.pdf",
+     "page": 1,
+     "citation": "Dividende (15",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 15.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "12 DH proposés par le conseil (rapport annuel 2020, p.27), 15 DH votés par l'assemblée : le vote est retenu"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2021": {
+   "type": "annuel",
+   "cloture": "2021-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 1082.78,
+     "unite_source": "KMAD",
+     "valeur_source": "1.082.780",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 44,
+     "citation": "Chiffres d'affaires 1.082.780 916.916",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1082.8,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 254.4,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 213.074,
+     "unite_source": "KMAD",
+     "valeur_source": "213.074",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 44,
+     "citation": "Résultat d'exploitation 213.074 148.174",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 213.1,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 126.164,
+     "unite_source": "KMAD",
+     "valeur_source": "126.164",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 44,
+     "citation": "Résultat net de l'ensemble consolidé 126.164 80.271",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 126.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 126.164,
+     "unite_source": "KMAD",
+     "valeur_source": "126.164",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 44,
+     "citation": "Résultat net (Part du groupe) 126.164 80.271",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 126.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 762.112,
+     "unite_source": "KMAD",
+     "valeur_source": "762.112",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 44,
+     "citation": "Capitaux propres part du Groupe 762.112 671.947",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 762.1,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 288.844,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 288.8,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 21"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 303.446,
+       "unite_source": "KMAD",
+       "valeur_source": "303.446",
+       "document": "SNEP_RFA_2021.pdf",
+       "page": 44,
+       "citation": "Dettes financières à long terme 303.446 316.659",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 178.097,
+       "unite_source": "KMAD",
+       "valeur_source": "178.097",
+       "document": "SNEP_RFA_2021.pdf",
+       "page": 44,
+       "citation": "Trésorerie passif 178.097 133.854",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 192.699,
+       "unite_source": "KMAD",
+       "valeur_source": "192.699",
+       "document": "SNEP_RFA_2021.pdf",
+       "page": 44,
+       "citation": "Disponibilités 192.699 225.750",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 177.986,
+     "unite_source": "KMAD",
+     "valeur_source": "177.986",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 45,
+     "citation": "Flux net de trésorerie lié à l'activité 177.986 153.899",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 178.0,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 21"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": 91.896,
+       "unite_source": "KMAD",
+       "valeur_source": "91.896",
+       "document": "SNEP_RFA_2021.pdf",
+       "page": 45,
+       "citation": "Trésorerie au début de l’exercice 91.896 - 83.286",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": 14.601,
+       "unite_source": "KMAD",
+       "valeur_source": "14.601",
+       "document": "SNEP_RFA_2021.pdf",
+       "page": 45,
+       "citation": "Trésorerie à la fin de période 14.601 91.895",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -228.232,
+     "unite_source": "KMAD",
+     "valeur_source": "228.232",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 45,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement - 228.232 - 128.609",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -228.2,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé en toutes lettres dans les documents relevés de cet exercice (capital de 240 000 000 DH, inchangé)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 20.0,
+     "unite_source": "DH par action",
+     "valeur_source": "20",
+     "document": "SNEP_RFA_2021.pdf",
+     "page": 30,
+     "citation": "Dividende (20",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2022": {
+   "type": "annuel",
+   "cloture": "2022-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 1107.442,
+     "unite_source": "KMAD",
+     "valeur_source": "1 107 442",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 48,
+     "citation": "Chiffres d'affaires 1 107 442 1 082 780",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1107.4,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 222.5,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 173.181,
+     "unite_source": "KMAD",
+     "valeur_source": "173 181",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 48,
+     "citation": "Résultat d'exploitation 173 181 213 074 -",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 173.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 86.964,
+     "unite_source": "KMAD",
+     "valeur_source": "86 964",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 48,
+     "citation": "Résultat net de l'ensemble consolidé 86 964 126 164",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 87.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 86.964,
+     "unite_source": "KMAD",
+     "valeur_source": "86 964",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 48,
+     "citation": "Résultat net (Part du groupe) 86 964 126 164",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 87.0,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 801.076,
+     "unite_source": "KMAD",
+     "valeur_source": "801 076",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 47,
+     "citation": "Capitaux propres part du Groupe 801 076 762 112",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 801.1,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 398.358,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 398.4,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 22"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 288.398,
+       "unite_source": "KMAD",
+       "valeur_source": "288 398",
+       "document": "SNEP_RFA_2022.pdf",
+       "page": 47,
+       "citation": "Dettes financières à long terme 288 398 303 446",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 217.706,
+       "unite_source": "KMAD",
+       "valeur_source": "217 706",
+       "document": "SNEP_RFA_2022.pdf",
+       "page": 47,
+       "citation": "Trésorerie passif 217 706 178 097",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 107.746,
+       "unite_source": "KMAD",
+       "valeur_source": "107 746",
+       "document": "SNEP_RFA_2022.pdf",
+       "page": 47,
+       "citation": "Disponibilités 107 746 192 699",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 48.856,
+     "unite_source": "KMAD",
+     "valeur_source": "48 856",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 48,
+     "citation": "Flux net de trésorerie lié à l'activité 48 856 177 985",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 48.9,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 22"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": 14.602,
+       "unite_source": "KMAD",
+       "valeur_source": "14 602",
+       "document": "SNEP_RFA_2022.pdf",
+       "page": 48,
+       "citation": "Trésorerie au début de l’exercice 14 602 91 896",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -109.96,
+       "unite_source": "KMAD",
+       "valeur_source": "109 960",
+       "document": "SNEP_RFA_2022.pdf",
+       "page": 48,
+       "citation": "Trésorerie à la fin de période - 109 960 14 601",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -110.355,
+     "unite_source": "KMAD",
+     "valeur_source": "110 355",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 48,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement - 110 355 - 228 232",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -110.4,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 2400000.0,
+     "unite_source": "actions",
+     "valeur_source": "2400000",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 33,
+     "citation": "2400000 2400000 … 240 000 000,00",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "ligne de total du tableau de répartition du capital (240 000 000 DH de capital)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 16.0,
+     "unite_source": "DH par action",
+     "valeur_source": "16",
+     "document": "SNEP_RFA_2022.pdf",
+     "page": 24,
+     "citation": "Dividende (16",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 16.0,
+      "ms_libelle": "Dividende proposé par action (MAD)",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2023": {
+   "type": "annuel",
+   "cloture": "2023-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 794.476,
+     "unite_source": "KMAD",
+     "valeur_source": "794.476",
+     "document": "SNEP_RFA_2023.pdf",
+     "page": 58,
+     "citation": "Chiffres d'affaires 794.476 1.107.442",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 794.5,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 74.7,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 14.62,
+     "unite_source": "KMAD",
+     "valeur_source": "14.620",
+     "document": "SNEP_RFA_2023.pdf",
+     "page": 58,
+     "citation": "Résultat d'exploitation 14.620 173.181",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 14.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -46.628,
+     "unite_source": "KMAD",
+     "valeur_source": "46.628",
+     "document": "SNEP_RFA_2023.pdf",
+     "page": 58,
+     "citation": "Résultat net de l'ensemble consolidé - 46.628 86.964",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -46.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -46.628,
+     "unite_source": "KMAD",
+     "valeur_source": "46.628",
+     "document": "SNEP_RFA_2023.pdf",
+     "page": 58,
+     "citation": "Résultat net (Part du groupe) - 46.628 86.964",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -46.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 716.048,
+     "unite_source": "KMAD",
+     "valeur_source": "716.048",
+     "document": "SNEP_RFA_2023.pdf",
+     "page": 58,
+     "citation": "Capitaux propres part du Groupe 716.048 801.076 - 85.028",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 716.0,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 695.439,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 695.4,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 23"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 260.262,
+       "unite_source": "KMAD",
+       "valeur_source": "260.262",
+       "document": "SNEP_RFA_2023.pdf",
+       "page": 58,
+       "citation": "Dettes financières à long terme 260.262 288.398 - 28.136",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 448.64,
+       "unite_source": "KMAD",
+       "valeur_source": "448.640",
+       "document": "SNEP_RFA_2023.pdf",
+       "page": 58,
+       "citation": "Trésorerie passif 448.640 217.706 230.934",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 13.463,
+       "unite_source": "KMAD",
+       "valeur_source": "13.463",
+       "document": "SNEP_RFA_2023.pdf",
+       "page": 58,
+       "citation": "Disponibilités 13.463 107.746 - 94.283",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 72.47,
+     "unite_source": "KMAD",
+     "valeur_source": "72.470",
+     "document": "SNEP_RFA_2023.pdf",
+     "page": 59,
+     "citation": "Flux net de trésorerie lié à l'activité 72.470 48.858",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 72.5,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 23"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -109.961,
+       "unite_source": "KMAD",
+       "valeur_source": "109.961",
+       "document": "SNEP_RFA_2023.pdf",
+       "page": 59,
+       "citation": "Trésorerie au début de l’exercice - 109.961 14.602",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -435.178,
+       "unite_source": "KMAD",
+       "valeur_source": "435.178",
+       "document": "SNEP_RFA_2023.pdf",
+       "page": 59,
+       "citation": "Trésorerie à la fin de période - 435.178 - 109.960",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -245.08,
+     "unite_source": "KMAD",
+     "valeur_source": "245.080",
+     "document": "SNEP_RFA_2023.pdf",
+     "page": 59,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement - 245.080 - 110.355",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -245.1,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé en toutes lettres dans les documents relevés de cet exercice (capital de 240 000 000 DH, inchangé)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_SNEP_AGO_24_06_24.pdf",
+     "page": 1,
+     "citation": "(-) Dividende -",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "perte de l'exercice, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2024": {
+   "type": "annuel",
+   "cloture": "2024-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 633.333,
+     "unite_source": "KMAD",
+     "valeur_source": "633 333",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 62,
+     "citation": "Chiffres d’affaires 633 333 794 476 -161 143",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 633.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 62.7,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -26.755,
+     "unite_source": "KMAD",
+     "valeur_source": "26 755",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 62,
+     "citation": "Résultat d’exploitation -26 755 14 620 -41 376",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -26.8,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -43.811,
+     "unite_source": "KMAD",
+     "valeur_source": "43 811",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 62,
+     "citation": "Résultat net de l’ensemble consolidé -43 811 -46 628 2 817",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -43.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -43.811,
+     "unite_source": "KMAD",
+     "valeur_source": "43 811",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 62,
+     "citation": "Résultat net (Part du groupe) -43 811 -46 628 2 817",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -43.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 672.236,
+     "unite_source": "KMAD",
+     "valeur_source": "672 236",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 61,
+     "citation": "Capitaux propres part du Groupe 672 236 716 048 -43 812",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 672.2,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 821.781,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 821.8,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 24"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 331.417,
+       "unite_source": "KMAD",
+       "valeur_source": "331 417",
+       "document": "SNEP_RFA_2024.pdf",
+       "page": 61,
+       "citation": "Dettes financières à long terme 331 417 260 262 71 155",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 491.566,
+       "unite_source": "KMAD",
+       "valeur_source": "491 566",
+       "document": "SNEP_RFA_2024.pdf",
+       "page": 61,
+       "citation": "Trésorerie passif 491 566",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.202,
+       "unite_source": "KMAD",
+       "valeur_source": "1 202",
+       "document": "SNEP_RFA_2024.pdf",
+       "page": 61,
+       "citation": "Disponibilités 1 202 13 463 -12 261",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "« Trésorerie passif » : montant imprimé seul sur sa ligne, confirmé par le comparatif du rapport 2025 (p.50)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 97.832,
+     "unite_source": "KMAD",
+     "valeur_source": "97 832",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 62,
+     "citation": "Flux net de trésorerie lié à l’activité 97 832 72 470",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 97.8,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 24"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -435.178,
+       "unite_source": "KMAD",
+       "valeur_source": "435 178",
+       "document": "SNEP_RFA_2024.pdf",
+       "page": 62,
+       "citation": "Trésorerie au début de l’exercice -435 178 -109 961",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -490.363,
+       "unite_source": "KMAD",
+       "valeur_source": "490 363",
+       "document": "SNEP_RFA_2024.pdf",
+       "page": 62,
+       "citation": "Trésorerie à la fin de période -490 363 -435 178",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -225.966,
+     "unite_source": "KMAD",
+     "valeur_source": "225 966",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 62,
+     "citation": "Flux de trésorerie liés aux opérations d’investissement -225 966 -245 080",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -226.0,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 2400000.0,
+     "unite_source": "actions",
+     "valeur_source": "2 400 000",
+     "document": "SNEP_RFA_2024.pdf",
+     "page": 57,
+     "citation": "2 400 000 2 400 000 … 240 000 000,00",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "ligne de total du tableau de répartition du capital (240 000 000 DH de capital)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_SNEP_AGO_24_06_25.pdf",
+     "page": 1,
+     "citation": "ne pas distribuer de dividende au titre de l’exercice 2024",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "perte de l'exercice, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2025": {
+   "type": "annuel",
+   "cloture": "2025-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 745.692,
+     "unite_source": "KMAD",
+     "valeur_source": "745 692",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 51,
+     "citation": "Chiffre d’affaires 745 692 633 333 112 359",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 745.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -28.8,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -133.729,
+     "unite_source": "KMAD",
+     "valeur_source": "133 729",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 51,
+     "citation": "Résultat d’exploitation - 133 729 -26 755 - 106 974",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -133.7,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -185.186,
+     "unite_source": "KMAD",
+     "valeur_source": "185 186",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 51,
+     "citation": "Résultat net de l’ensemble consolidé - 185 186 -43 811 - 141 375",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -185.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -185.186,
+     "unite_source": "KMAD",
+     "valeur_source": "185 186",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 51,
+     "citation": "Résultat net (Part du groupe) - 185 186 -43 811 - 141 375",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -185.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 487.051,
+     "unite_source": "KMAD",
+     "valeur_source": "487 051",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 50,
+     "citation": "Capitaux propres part du Groupe 487 051 672 236 -185 185",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 487.1,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 815.038,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 815.0,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 25"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 258.619,
+       "unite_source": "KMAD",
+       "valeur_source": "258 619",
+       "document": "SNEP_RFA_2025.pdf",
+       "page": 50,
+       "citation": "Dettes financières à long terme 258 619 331 417 -72 798",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 557.681,
+       "unite_source": "KMAD",
+       "valeur_source": "557 681",
+       "document": "SNEP_RFA_2025.pdf",
+       "page": 50,
+       "citation": "Trésorerie passif 557 681 491 566 66 115",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.262,
+       "unite_source": "KMAD",
+       "valeur_source": "1 262",
+       "document": "SNEP_RFA_2025.pdf",
+       "page": 50,
+       "citation": "Disponibilités 1 262 1 202 60",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -12.498,
+     "unite_source": "KMAD",
+     "valeur_source": "12 498",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 51,
+     "citation": "Flux net de trésorerie lié à l’activité -12 498 97 832",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -12.5,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 25"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -490.363,
+       "unite_source": "KMAD",
+       "valeur_source": "490 363",
+       "document": "SNEP_RFA_2025.pdf",
+       "page": 51,
+       "citation": "Trésorerie au début de l’exercice -490 363 -435 178",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -556.419,
+       "unite_source": "KMAD",
+       "valeur_source": "556 419",
+       "document": "SNEP_RFA_2025.pdf",
+       "page": 51,
+       "citation": "Trésorerie à la fin de période -556 419 -490 363",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -37.412,
+     "unite_source": "KMAD",
+     "valeur_source": "37 412",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 51,
+     "citation": "Flux de trésorerie liés aux opérations d’investissement -37 412 -225 966",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -37.4,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 2400000.0,
+     "unite_source": "actions",
+     "valeur_source": "2 400 000",
+     "document": "SNEP_RFA_2025.pdf",
+     "page": 46,
+     "citation": "2 400 000 2 400 000 … 240 000 000,00",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "ligne de total du tableau de répartition du capital (240 000 000 DH de capital)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_SNEP_AGO_24_06_26.pdf",
+     "page": 1,
+     "citation": "(-) Dividende -",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "perte de l'exercice, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2019": {
+   "type": "semestriel",
+   "cloture": "2019-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 474.694,
+     "unite_source": "KMAD",
+     "valeur_source": "474 694",
+     "document": "SNEP_RFS_2019_0.pdf",
+     "page": 10,
+     "citation": "Chiffres d’affaires 474 694 477 714",
+     "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 474.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 19"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 69.0,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 19"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 54.586,
+     "unite_source": "KMAD",
+     "valeur_source": "54 586",
+     "document": "SNEP_RFS_2019_0.pdf",
+     "page": 10,
+     "citation": "RÉSULTAT D’EXPLOITATION 54 586 51 036",
+     "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 54.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 19"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 23.729,
+     "unite_source": "KMAD",
+     "valeur_source": "23 729",
+     "document": "SNEP_RFS_2019_0.pdf",
+     "page": 10,
+     "citation": "RÉSULTAT NET DE L’ENSEMBLE CONSOLIDÉ 23 729 21 371",
+     "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 23.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 19"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 23.729,
+     "unite_source": "KMAD",
+     "valeur_source": "23 729",
+     "document": "SNEP_RFS_2019_0.pdf",
+     "page": 10,
+     "citation": "RÉSULTAT NET PART DU GROUPE 23 729 21 371",
+     "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 23.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 19"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 19"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 558.26,
+     "unite_source": "KMAD",
+     "valeur_source": "558 260",
+     "document": "SNEP_RFS_2019_0.pdf",
+     "page": 10,
+     "citation": "Capitaux propres part du Groupe 558 260 558 528",
+     "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 292.37,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif - titres_placement — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)",
+      "titres_placement": "valeurs mobilières de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 124.034,
+       "unite_source": "KMAD",
+       "valeur_source": "124 034",
+       "document": "SNEP_RFS_2019_0.pdf",
+       "page": 10,
+       "citation": "Dettes financières à long terme 124 034 127 009",
+       "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 225.451,
+       "unite_source": "KMAD",
+       "valeur_source": "225 451",
+       "document": "SNEP_RFS_2019_0.pdf",
+       "page": 10,
+       "citation": "Trésorerie passif 225 451 282 272",
+       "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 57.015,
+       "unite_source": "KMAD",
+       "valeur_source": "57 015",
+       "document": "SNEP_RFS_2019_0.pdf",
+       "page": 10,
+       "citation": "Disponibilités 57 015 62 188",
+       "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.1,
+       "unite_source": "KMAD",
+       "valeur_source": "100",
+       "document": "SNEP_RFS_2019_0.pdf",
+       "page": 10,
+       "citation": "Valeurs mobilières de placement 100 109",
+       "entete_colonnes": "30/06/2019 | 30/06/2018 (bilan : 31/12/2018)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux non publié dans les comptes consolidés du 1er semestre 2019 ; le rapport du 1er semestre 2020 donne en comparatif l'exercice 2019 entier",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux non publié dans les comptes consolidés du 1er semestre 2019 ; le rapport du 1er semestre 2020 donne en comparatif l'exercice 2019 entier",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2020": {
+   "type": "semestriel",
+   "cloture": "2020-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 403.724,
+     "unite_source": "KMAD",
+     "valeur_source": "403 724",
+     "document": "SNEP_RFS_juin_2020.pdf",
+     "page": 19,
+     "citation": "Chiffre d'affaires 403 724 474 694",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 403.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 70.9,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 56.112,
+     "unite_source": "KMAD",
+     "valeur_source": "56 112",
+     "document": "SNEP_RFS_juin_2020.pdf",
+     "page": 19,
+     "citation": "Résultat d'exploitation 56 112 54 586",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 56.1,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 23.727,
+     "unite_source": "KMAD",
+     "valeur_source": "23 727",
+     "document": "SNEP_RFS_juin_2020.pdf",
+     "page": 19,
+     "citation": "Résultat net de l'ensemble consolidé 23 727 23 729",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 23.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 23.727,
+     "unite_source": "KMAD",
+     "valeur_source": "23 727",
+     "document": "SNEP_RFS_juin_2020.pdf",
+     "page": 19,
+     "citation": "Résultat net (Part du groupe) 23 727 23 729",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 23.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 615.403,
+     "unite_source": "KMAD",
+     "valeur_source": "615 403",
+     "document": "SNEP_RFS_juin_2020.pdf",
+     "page": 18,
+     "citation": "Capitaux propres part du Groupe 615 403 591 676",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 615.4,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 220.306,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif - titres_placement — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 220.3,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 20"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)",
+      "titres_placement": "valeurs mobilières de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 157.569,
+       "unite_source": "KMAD",
+       "valeur_source": "157 569",
+       "document": "SNEP_RFS_juin_2020.pdf",
+       "page": 18,
+       "citation": "Dettes financières à long terme 157 569 157 460",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 140.814,
+       "unite_source": "KMAD",
+       "valeur_source": "140 814",
+       "document": "SNEP_RFS_juin_2020.pdf",
+       "page": 18,
+       "citation": "Trésorerie passif 140 814 141 032",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 66.964,
+       "unite_source": "KMAD",
+       "valeur_source": "66 964",
+       "document": "SNEP_RFS_juin_2020.pdf",
+       "page": 18,
+       "citation": "Disponibilités 66 964 57 744",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 11.113,
+       "unite_source": "KMAD",
+       "valeur_source": "11 113",
+       "document": "SNEP_RFS_juin_2020.pdf",
+       "page": 18,
+       "citation": "Valeurs mobilières de placement 11 113 15 122",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 47.469,
+     "unite_source": "KMAD",
+     "valeur_source": "47 469",
+     "document": "SNEP_RFS_juin_2020.pdf",
+     "page": 20,
+     "citation": "Flux net de trésorerie lié à l'activité 47 469 160 324",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -83.286,
+       "unite_source": "KMAD",
+       "valeur_source": "83 286",
+       "document": "SNEP_RFS_juin_2020.pdf",
+       "page": 20,
+       "citation": "Trésorerie au début de l’exercice -83 286 -220 083",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -73.851,
+       "unite_source": "KMAD",
+       "valeur_source": "73 851",
+       "document": "SNEP_RFS_juin_2020.pdf",
+       "page": 20,
+       "citation": "TRÉSORERIE À LA FIN DE PÉRIODE -73 851 -83 288",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -38.355,
+     "unite_source": "KMAD",
+     "valeur_source": "38 355",
+     "document": "SNEP_RFS_juin_2020.pdf",
+     "page": 20,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -38 355 -29 965",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2021": {
+   "type": "semestriel",
+   "cloture": "2021-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 516.95751,
+     "unite_source": "KMAD",
+     "valeur_source": "516.957,51",
+     "document": "SNEP_RFS_juin_2021.pdf",
+     "page": 17,
+     "citation": "Chiffres d'affaires 516.957,51 403.724,44",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 517.0,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 104.6,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 89.49598,
+     "unite_source": "KMAD",
+     "valeur_source": "89.495,98",
+     "document": "SNEP_RFS_juin_2021.pdf",
+     "page": 17,
+     "citation": "Résultat d'exploitation 89.495,98 56.111,75",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 89.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 46.36577,
+     "unite_source": "KMAD",
+     "valeur_source": "46.365,77",
+     "document": "SNEP_RFS_juin_2021.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'ensemble consolidé 46.365,77 23.726,89",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 46.4,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 46.36577,
+     "unite_source": "KMAD",
+     "valeur_source": "46.365,77",
+     "document": "SNEP_RFS_juin_2021.pdf",
+     "page": 17,
+     "citation": "Résultat net (Part du groupe) 46.365,77 23.726,89",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 46.4,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 682.31426,
+     "unite_source": "KMAD",
+     "valeur_source": "682.314,26",
+     "document": "SNEP_RFS_juin_2021.pdf",
+     "page": 16,
+     "citation": "Capitaux propres part du Groupe 682.314,26 671.947,04",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 682.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 264.12635,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 264.1,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 21"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 293.90006,
+       "unite_source": "KMAD",
+       "valeur_source": "293.900,06",
+       "document": "SNEP_RFS_juin_2021.pdf",
+       "page": 16,
+       "citation": "Dettes financières à long terme 293.900,06 316.659,47",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 197.48724,
+       "unite_source": "KMAD",
+       "valeur_source": "197.487,24",
+       "document": "SNEP_RFS_juin_2021.pdf",
+       "page": 16,
+       "citation": "Trésorerie passif 197.487,24 133.853,86",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 227.26095,
+       "unite_source": "KMAD",
+       "valeur_source": "227.260,95",
+       "document": "SNEP_RFS_juin_2021.pdf",
+       "page": 16,
+       "citation": "Disponibilités 227.260,95 225.750,15",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 158.70919,
+     "unite_source": "KMAD",
+     "valeur_source": "158.709,19",
+     "document": "SNEP_RFS_juin_2021.pdf",
+     "page": 18,
+     "citation": "Flux net de trésorerie lié à l'activité 158.709,19 47.468,57",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": 91.89529,
+       "unite_source": "KMAD",
+       "valeur_source": "91.895,29",
+       "document": "SNEP_RFS_juin_2021.pdf",
+       "page": 18,
+       "citation": "Trésorerie au début de l’exercice 91.895,29 -83.286,44",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": 29.77272,
+       "unite_source": "KMAD",
+       "valeur_source": "29.772,72",
+       "document": "SNEP_RFS_juin_2021.pdf",
+       "page": 18,
+       "citation": "Trésorerie à la fin de période 29.772,72 -73.851,31",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -161.7357,
+     "unite_source": "KMAD",
+     "valeur_source": "161.735,70",
+     "document": "SNEP_RFS_juin_2021.pdf",
+     "page": 18,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -161.735,70 -38.355,49",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2022": {
+   "type": "semestriel",
+   "cloture": "2022-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 623.592,
+     "unite_source": "KMAD",
+     "valeur_source": "623.592",
+     "document": "SNEP_RFS_juin_2022.pdf",
+     "page": 12,
+     "citation": "Chiffres d'affaires 623.592 516.958",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 623.6,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 127.638,
+     "unite_source": "KMAD",
+     "valeur_source": "127.638",
+     "document": "SNEP_RFS_juin_2022.pdf",
+     "page": 12,
+     "citation": "Résultat d'exploitation 127.638 89.496",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 127.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 61.673,
+     "unite_source": "KMAD",
+     "valeur_source": "61.673",
+     "document": "SNEP_RFS_juin_2022.pdf",
+     "page": 12,
+     "citation": "Résultat net de l'ensemble consolidé 61.673 46.366",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 61.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 61.673,
+     "unite_source": "KMAD",
+     "valeur_source": "61.673",
+     "document": "SNEP_RFS_juin_2022.pdf",
+     "page": 12,
+     "citation": "Résultat net (Part du groupe) 61.673 46.366",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 61.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 775.785,
+     "unite_source": "KMAD",
+     "valeur_source": "775.785",
+     "document": "SNEP_RFS_juin_2022.pdf",
+     "page": 12,
+     "citation": "Capitaux propres part du Groupe 775.785 762.112",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 775.8,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 335.133,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 296.828,
+       "unite_source": "KMAD",
+       "valeur_source": "296.828",
+       "document": "SNEP_RFS_juin_2022.pdf",
+       "page": 12,
+       "citation": "Dettes financières à long terme 296.828 303.446",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 204.285,
+       "unite_source": "KMAD",
+       "valeur_source": "204.285",
+       "document": "SNEP_RFS_juin_2022.pdf",
+       "page": 12,
+       "citation": "Trésorerie passif 204.285 178.097",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 165.98,
+       "unite_source": "KMAD",
+       "valeur_source": "165.980",
+       "document": "SNEP_RFS_juin_2022.pdf",
+       "page": 12,
+       "citation": "Disponibilités 165.980 192.699",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 57.424,
+     "unite_source": "KMAD",
+     "valeur_source": "57.424",
+     "document": "SNEP_RFS_juin_2022.pdf",
+     "page": 13,
+     "citation": "Flux net de trésorerie lié à l'activité 57.424 158.709",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": 14.602,
+       "unite_source": "KMAD",
+       "valeur_source": "14.602",
+       "document": "SNEP_RFS_juin_2022.pdf",
+       "page": 13,
+       "citation": "Trésorerie au début de l’exercice 14.602 91.895",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -38.307,
+       "unite_source": "KMAD",
+       "valeur_source": "38.307",
+       "document": "SNEP_RFS_juin_2022.pdf",
+       "page": 13,
+       "citation": "Trésorerie à la fin de période -38.307 29.773",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -55.713,
+     "unite_source": "KMAD",
+     "valeur_source": "55.713",
+     "document": "SNEP_RFS_juin_2022.pdf",
+     "page": 13,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -55.713 -161.736",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2023": {
+   "type": "semestriel",
+   "cloture": "2023-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 478.308,
+     "unite_source": "KMAD",
+     "valeur_source": "478.308",
+     "document": "SNEP_RFS_S1_23.pdf",
+     "page": 13,
+     "citation": "Chiffres d'affaires 478.308 623.592",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 478.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 24.6,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 4.658,
+     "unite_source": "KMAD",
+     "valeur_source": "4.658",
+     "document": "SNEP_RFS_S1_23.pdf",
+     "page": 13,
+     "citation": "Résultat d'exploitation 4.658 127.638",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.7,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -20.537,
+     "unite_source": "KMAD",
+     "valeur_source": "20.537",
+     "document": "SNEP_RFS_S1_23.pdf",
+     "page": 13,
+     "citation": "Résultat net de l'ensemble consolidé - 20.537 61.673",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -20.5,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -20.537,
+     "unite_source": "KMAD",
+     "valeur_source": "20.537",
+     "document": "SNEP_RFS_S1_23.pdf",
+     "page": 13,
+     "citation": "Résultat net (Part du groupe) - 20.537 61.673",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -20.5,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 742.139,
+     "unite_source": "KMAD",
+     "valeur_source": "742.139",
+     "document": "SNEP_RFS_S1_23.pdf",
+     "page": 12,
+     "citation": "Capitaux propres part du Groupe 742.139 801.076",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 742.1,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 553.714,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 252.853,
+       "unite_source": "KMAD",
+       "valeur_source": "252.853",
+       "document": "SNEP_RFS_S1_23.pdf",
+       "page": 12,
+       "citation": "Dettes financières à long terme 252.853 288.398",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 313.623,
+       "unite_source": "KMAD",
+       "valeur_source": "313.623",
+       "document": "SNEP_RFS_S1_23.pdf",
+       "page": 12,
+       "citation": "Trésorerie passif 313.623 217.706",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 12.762,
+       "unite_source": "KMAD",
+       "valeur_source": "12.762",
+       "document": "SNEP_RFS_S1_23.pdf",
+       "page": 12,
+       "citation": "Disponibilités 12.762 107.746",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -9.756,
+     "unite_source": "KMAD",
+     "valeur_source": "9.756",
+     "document": "SNEP_RFS_S1_23.pdf",
+     "page": 13,
+     "citation": "Flux net de trésorerie lié à l'activité - 9.756 57.424",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -109.961,
+       "unite_source": "KMAD",
+       "valeur_source": "109.961",
+       "document": "SNEP_RFS_S1_23.pdf",
+       "page": 13,
+       "citation": "Trésorerie au début de l’exercice - 109.961 14.602",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -300.862,
+       "unite_source": "KMAD",
+       "valeur_source": "300.862",
+       "document": "SNEP_RFS_S1_23.pdf",
+       "page": 13,
+       "citation": "Trésorerie à la fin de période - 300.862 - 38.307",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -59.275,
+     "unite_source": "KMAD",
+     "valeur_source": "59.275",
+     "document": "SNEP_RFS_S1_23.pdf",
+     "page": 13,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement - 59.275 - 55.713",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2024": {
+   "type": "semestriel",
+   "cloture": "2024-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 256.242,
+     "unite_source": "KMAD",
+     "valeur_source": "256 242",
+     "document": "SNEP_RFS_2024.pdf",
+     "page": 15,
+     "citation": "Chiffres d'affaires 256 242 478 308",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 256.2,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 13.2,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -34.648,
+     "unite_source": "KMAD",
+     "valeur_source": "34 648",
+     "document": "SNEP_RFS_2024.pdf",
+     "page": 15,
+     "citation": "Résultat d'exploitation -34 648 4 658",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -34.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -32.097,
+     "unite_source": "KMAD",
+     "valeur_source": "32 097",
+     "document": "SNEP_RFS_2024.pdf",
+     "page": 15,
+     "citation": "Résultat net de l'ensemble consolidé -32 097 -20 537",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -32.1,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -32.097,
+     "unite_source": "KMAD",
+     "valeur_source": "32 097",
+     "document": "SNEP_RFS_2024.pdf",
+     "page": 15,
+     "citation": "Résultat net (Part du groupe) -32 097 -20 537",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -32.1,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 683.951,
+     "unite_source": "KMAD",
+     "valeur_source": "683 951",
+     "document": "SNEP_RFS_2024.pdf",
+     "page": 14,
+     "citation": "Capitaux propres part du Groupe 683 951 716 048",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 684.0,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 737.448,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 737.4,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 24"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 219.025,
+       "unite_source": "KMAD",
+       "valeur_source": "219 025",
+       "document": "SNEP_RFS_2024.pdf",
+       "page": 14,
+       "citation": "Dettes financières à long terme 219 025 260 262",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 524.461,
+       "unite_source": "KMAD",
+       "valeur_source": "524 461",
+       "document": "SNEP_RFS_2024.pdf",
+       "page": 14,
+       "citation": "Trésorerie passif 524 461 448 640",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 6.038,
+       "unite_source": "KMAD",
+       "valeur_source": "6 038",
+       "document": "SNEP_RFS_2024.pdf",
+       "page": 14,
+       "citation": "Disponibilités 6 038 13 463",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 50.54,
+     "unite_source": "KMAD",
+     "valeur_source": "50 540",
+     "document": "SNEP_RFS_2024.pdf",
+     "page": 16,
+     "citation": "FLUX NET DE TRÉSORERIE LIÉ À L’ACTIVITÉ 50 540 -9 756",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -435.178,
+       "unite_source": "KMAD",
+       "valeur_source": "435 178",
+       "document": "SNEP_RFS_2024.pdf",
+       "page": 16,
+       "citation": "Trésorerie au début de l’exercice -435 178 -109 961",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -518.423,
+       "unite_source": "KMAD",
+       "valeur_source": "518 423",
+       "document": "SNEP_RFS_2024.pdf",
+       "page": 16,
+       "citation": "TRÉSORERIE À LA FIN DE PÉRIODE -518 423 -300 862",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -92.545,
+     "unite_source": "KMAD",
+     "valeur_source": "92 545",
+     "document": "SNEP_RFS_2024.pdf",
+     "page": 16,
+     "citation": "FLUX DE TRÉSORERIE LIÉS AUX OPÉRATIONS D’INVESTISSEMENT -92 545 -59 275",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2025": {
+   "type": "semestriel",
+   "cloture": "2025-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 359.803,
+     "unite_source": "KMAD",
+     "valeur_source": "359 803",
+     "document": "SNEP_S1_25_0.pdf",
+     "page": 2,
+     "citation": "Chiffres d'affaires 359 803 126,59 256 242 288,25",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 359.8,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -28.6,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -82.203,
+     "unite_source": "KMAD",
+     "valeur_source": "82 203",
+     "document": "SNEP_S1_25_0.pdf",
+     "page": 3,
+     "citation": "Résultat d'exploitation -82 203 -34 648",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -82.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -91.075,
+     "unite_source": "KMAD",
+     "valeur_source": "91 075",
+     "document": "SNEP_S1_25_0.pdf",
+     "page": 3,
+     "citation": "Résultat net de l'ensemble consolidé -91 075 -32 097",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -91.1,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -91.075,
+     "unite_source": "KMAD",
+     "valeur_source": "91 075",
+     "document": "SNEP_S1_25_0.pdf",
+     "page": 3,
+     "citation": "Résultat net (Part du groupe) -91 075 -32 097",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -91.1,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 581.162,
+     "unite_source": "KMAD",
+     "valeur_source": "581 162",
+     "document": "SNEP_S1_25_0.pdf",
+     "page": 3,
+     "citation": "Capitaux propres part du Groupe 581 162 672 236",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 581.2,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 820.44,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 820.4,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 25"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 296.475,
+       "unite_source": "KMAD",
+       "valeur_source": "296 475",
+       "document": "SNEP_S1_25_0.pdf",
+       "page": 3,
+       "citation": "Dettes financières à long terme 296 475 331 417",
+       "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 525.903,
+       "unite_source": "KMAD",
+       "valeur_source": "525 903",
+       "document": "SNEP_S1_25_0.pdf",
+       "page": 2,
+       "citation": "TRÉSORERIE PASSIF 525 903 140,20 491 566 352,43",
+       "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.938,
+       "unite_source": "KMAD",
+       "valeur_source": "1 938",
+       "document": "SNEP_S1_25_0.pdf",
+       "page": 3,
+       "citation": "Disponibilités 1 938 1 202",
+       "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 8.824,
+     "unite_source": "KMAD",
+     "valeur_source": "8 824",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 20,
+     "citation": "Flux net de trésorerie lié à l'activité 32 950 8 824",
+     "entete_colonnes": "30/06/2026 | 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "l'ouverture de trésorerie (−490 366 KMAD) diffère de 3 KMAD de la clôture 2024 (−490 363)",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -490.366,
+       "unite_source": "KMAD",
+       "valeur_source": "490 366",
+       "document": "SNEP_RFS_S1_26.pdf",
+       "page": 20,
+       "citation": "Trésorerie au début de l’exercice -556 419 -490 366",
+       "entete_colonnes": "30/06/2026 | 30/06/2025",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "lu_dans_document_ulterieur_comparatif"
+      },
+      "cloture": {
+       "valeur_mdh": -523.965,
+       "unite_source": "KMAD",
+       "valeur_source": "523 965",
+       "document": "SNEP_RFS_S1_26.pdf",
+       "page": 20,
+       "citation": "Trésorerie à la fin de période -515 219 -523 965",
+       "entete_colonnes": "30/06/2026 | 30/06/2025",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "lu_dans_document_ulterieur_comparatif"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -19.243,
+     "unite_source": "KMAD",
+     "valeur_source": "19 243",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 20,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -4 622 -19 243",
+     "entete_colonnes": "30/06/2026 | 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2026": {
+   "type": "semestriel",
+   "cloture": "2026-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 379.281,
+     "unite_source": "KMAD",
+     "valeur_source": "379 281",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 19,
+     "citation": "Chiffre d'affaires 379 281 359 803",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 379.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les états de synthèse consolidés (CNC)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 26.5,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -26.498,
+     "unite_source": "KMAD",
+     "valeur_source": "26 498",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 19,
+     "citation": "Résultat d'exploitation -26 498 -82 203",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -26.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -50.029,
+     "unite_source": "KMAD",
+     "valeur_source": "50 029",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 19,
+     "citation": "Résultat net de l'ensemble consolidé -50 029 -91 075",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -50.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -50.029,
+     "unite_source": "KMAD",
+     "valeur_source": "50 029",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 19,
+     "citation": "Résultat net (Part du groupe) -50 029 -91 075",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -50.0,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "aucun intérêt minoritaire : ligne vide ou nulle dans les états consolidés",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 437.022,
+     "unite_source": "KMAD",
+     "valeur_source": "437 022",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 18,
+     "citation": "Capitaux propres part du Groupe 437 022 487 051",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 437.0,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": 728.15,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes + tresorerie_passif - tresorerie_actif — dettes financières à long terme + trésorerie passif − disponibilités − valeurs mobilières de placement du bilan consolidé. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 728.2,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 26"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes": "dettes financières à long terme",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "disponibilités (en déduction)"
+     },
+     "composantes": {
+      "dettes": {
+       "valeur_mdh": 212.931,
+       "unite_source": "KMAD",
+       "valeur_source": "212 931",
+       "document": "SNEP_RFS_S1_26.pdf",
+       "page": 18,
+       "citation": "Dettes financières à long terme 212 931 258 619",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 519.042,
+       "unite_source": "KMAD",
+       "valeur_source": "519 042",
+       "document": "SNEP_RFS_S1_26.pdf",
+       "page": 18,
+       "citation": "Trésorerie passif 519 042 557 681",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 3.823,
+       "unite_source": "KMAD",
+       "valeur_source": "3 823",
+       "document": "SNEP_RFS_S1_26.pdf",
+       "page": 17,
+       "citation": "Disponibilités 3 823 1 262",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 32.95,
+     "unite_source": "KMAD",
+     "valeur_source": "32 950",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 20,
+     "citation": "Flux net de trésorerie lié à l'activité 32 950 8 824",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -556.419,
+       "unite_source": "KMAD",
+       "valeur_source": "556 419",
+       "document": "SNEP_RFS_S1_26.pdf",
+       "page": 20,
+       "citation": "Trésorerie au début de l’exercice -556 419 -490 366",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      },
+      "cloture": {
+       "valeur_mdh": -515.219,
+       "unite_source": "KMAD",
+       "valeur_source": "515 219",
+       "document": "SNEP_RFS_S1_26.pdf",
+       "page": 20,
+       "citation": "Trésorerie à la fin de période -515 219 -523 965",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5, normes marocaines)",
+       "statut": "publie"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -4.622,
+     "unite_source": "KMAD",
+     "valeur_source": "4 622",
+     "document": "SNEP_RFS_S1_26.pdf",
+     "page": 20,
+     "citation": "Flux de trésorerie liés aux opérations d'investissement -4 622 -19 243",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (avis n°5, normes marocaines)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes consolidés du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2400000.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  }
+ },
+ "documents": {
+  "Avis_SNEP_AGO_24_06_24.pdf": {
+   "fichier": "Avis_SNEP_AGO_24_06_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_SNEP_AGO_24_06_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2822",
+   "sha256": "29bb86fddf007be336a1bdccc3cbf6e589d82874d262a8862b311cf95eb8161f",
+   "octets": 2371920,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Communiqué : SNEP - Avis de convocation à l'AGO du 26 juin 2024"
+  },
+  "Avis_SNEP_AGO_24_06_25.pdf": {
+   "fichier": "Avis_SNEP_AGO_24_06_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_SNEP_AGO_24_06_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2822",
+   "sha256": "c550dd1f9d16b36e2cdf15b3213aa127566de34508ee28f4a17930df335f642e",
+   "octets": 2372599,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Communiqué : SNEP - Avis de convocation à l'AGO du 24 juin 2025"
+  },
+  "Avis_SNEP_AGO_24_06_26.pdf": {
+   "fichier": "Avis_SNEP_AGO_24_06_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_SNEP_AGO_24_06_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2822",
+   "sha256": "46603da2800414c7c630d7ad93ce0edb8ab87a80d74f35f96a61ea09fbcb2b94",
+   "octets": 2792783,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : SNEP - Avis de convocation à l'AGO du 24 juin 2026"
+  },
+  "Avis_SNEP_AGO_30_06_17.pdf": {
+   "fichier": "Avis_SNEP_AGO_30_06_17.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_SNEP_AGO_30_06_17.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2822",
+   "sha256": "f8a538fe383765e2a255f047898b6f813842efbf759026db8da94b2d5a47d4cd",
+   "octets": 212950,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Communiqué : SNEP - Avis de convocation à l'AGO du 30 juin 2017"
+  },
+  "CP_SNEP_Post_AGO_24_06_20.pdf": {
+   "fichier": "CP_SNEP_Post_AGO_24_06_20.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_SNEP_Post_AGO_24_06_20.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2822",
+   "sha256": "69d1c8f3a018d5a0dd0d63795a78b6dcafc69be77a922a1bbba3c1d66634a491",
+   "octets": 120837,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Communiqué : SNEP - CP post AGO du 24 juin 2020"
+  },
+  "CP_SNEP_post_AGO_24_06_21.pdf": {
+   "fichier": "CP_SNEP_post_AGO_24_06_21.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_SNEP_post_AGO_24_06_21.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2822",
+   "sha256": "b73a19c06594ea2d19342eb9607bd3502f0244a2567474199ab7bf89a52e7970",
+   "octets": 145475,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Communiqué : SNEP - CP post AGO du 24 juin 2021"
+  },
+  "SNEP_2017.pdf": {
+   "fichier": "SNEP_2017.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_2017.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-soc-ann-2017",
+   "sha256": "67ecf589b45f4a23c818e764b914893ab1b888bca6e6b2e23c6904af66b64893",
+   "octets": 2048963,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "SNEP_2018.pdf": {
+   "fichier": "SNEP_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-38",
+   "sha256": "fe7fc8779b5fe1a206f2a5ec00ec846d487b9e6a761479ab73ffdae2d7013695",
+   "octets": 510648,
+   "pages": 4,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "SNEP_RFA_2019.pdf": {
+   "fichier": "SNEP_RFA_2019.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFA_2019.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfa-2019-0",
+   "sha256": "fef5c6504247490e57701c1a7298f2532f579e91195e095440b231a118db8cd7",
+   "octets": 4041663,
+   "pages": 113,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports consolidés annuels"
+  },
+  "SNEP_RFA_2020.pdf": {
+   "fichier": "SNEP_RFA_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFA_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfa-2020",
+   "sha256": "90c1bc1acf110ffe88aac85c398078bccd2ef39dceed0effb6a38042c0991cb6",
+   "octets": 3589371,
+   "pages": 54,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "SNEP_RFA_2021.pdf": {
+   "fichier": "SNEP_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfa-2021",
+   "sha256": "71e920648bd065b0f8213a9914ea5d33c7cb25dd5f9536eb90437ed6652cb6a6",
+   "octets": 4067749,
+   "pages": 86,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "SNEP_RFA_2022.pdf": {
+   "fichier": "SNEP_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFA_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfa-2022",
+   "sha256": "ae7f86a288c6f265d8c5131f77832118ef61611f52493622d32a78848fd002a3",
+   "octets": 3006737,
+   "pages": 81,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "SNEP_RFA_2023.pdf": {
+   "fichier": "SNEP_RFA_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFA_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfa-2023",
+   "sha256": "6f864955cb0212caee425f2a6e7c0409fb211f52dc86eededd9a3781877884c7",
+   "octets": 3269730,
+   "pages": 79,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "SNEP_RFA_2024.pdf": {
+   "fichier": "SNEP_RFA_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFA_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfa-2024",
+   "sha256": "e8840d0ff7f41448cbb591aee030475a578e134415835fa9f91713f68d1a93fa",
+   "octets": 3973683,
+   "pages": 79,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "SNEP_RFA_2025.pdf": {
+   "fichier": "SNEP_RFA_2025.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFA_2025.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfa-2025",
+   "sha256": "7c7fc52eb87321ed626d57d37dccb9cc7fc06e021441b2e33f4fea927d202f42",
+   "octets": 16986710,
+   "pages": 68,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "SNEP_RFS_2019_0.pdf": {
+   "fichier": "SNEP_RFS_2019_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFS_2019_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfs-2019",
+   "sha256": "0c1c57b87a7453a31e06a0f9a662b4c4152f36b3ce0ebf0a6dce8c3523def377",
+   "octets": 2678586,
+   "pages": 19,
+   "type": "H1",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "SNEP_RFS_2024.pdf": {
+   "fichier": "SNEP_RFS_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP%20RFS%202024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfs-juin-2024",
+   "sha256": "84b951a2f9489dc83cafb626617a7db05400510072bde49abf2c8a3d65cab52f",
+   "octets": 3887594,
+   "pages": 21,
+   "type": "H1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "SNEP_RFS_S1_23.pdf": {
+   "fichier": "SNEP_RFS_S1_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFS_S1_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfs-juin-2023",
+   "sha256": "1a747cfc9d6b20c6e2b065093284ee106dc00a74dad8d3d8ee1a4ac8df4f583d",
+   "octets": 704869,
+   "pages": 15,
+   "type": "H1",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "SNEP_RFS_S1_26.pdf": {
+   "fichier": "SNEP_RFS_S1_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFS_S1_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfs-juin-2026",
+   "sha256": "faca2f29a91dce9d3ff695966a15c607f4e54d3e67f7937faad55ee66a940b56",
+   "octets": 2794188,
+   "pages": 24,
+   "type": "H1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "SNEP_RFS_juin_2020.pdf": {
+   "fichier": "SNEP_RFS_juin_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFS_juin_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfs-juin-2020",
+   "sha256": "3a78e54fffcf9abe58968e1d02aff3b710b937e22abb325892e7a5d57272d2ff",
+   "octets": 3714684,
+   "pages": 24,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "SNEP_RFS_juin_2021.pdf": {
+   "fichier": "SNEP_RFS_juin_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFS_juin_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfs-juin-2021",
+   "sha256": "cbdcfbd4be2d51aeba88bdff88b2547e99013259ffc0d920ad01bbe68f279b4c",
+   "octets": 2922548,
+   "pages": 21,
+   "type": "H1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "SNEP_RFS_juin_2022.pdf": {
+   "fichier": "SNEP_RFS_juin_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_RFS_juin_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-rfs-juin-2022",
+   "sha256": "7325b82f6731b97867bae0e446371d7f8f7088b758264c3e4d1c38802ecb64db",
+   "octets": 1207356,
+   "pages": 14,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "SNEP_S1_25_0.pdf": {
+   "fichier": "SNEP_S1_25_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_S1_25_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2822",
+   "sha256": "c4ac9ba043c17ccb5519cda969d9aedd5d93c32a47272e806159e1915b5c441f",
+   "octets": 3252180,
+   "pages": 3,
+   "type": "H1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : SNEP - Résultats financiers du 1er semestre 2025"
+  },
+  "SNEP_conso_2016.pdf": {
+   "fichier": "SNEP_conso_2016.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_conso_2016.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-33",
+   "sha256": "469d80bf5ffd80007b7695236181756428bd4a5e3cc6e2b4a39a996796f11fae",
+   "octets": 294940,
+   "pages": 2,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Rapports consolidés annuels"
+  },
+  "SNEP_conso_2018.pdf": {
+   "fichier": "SNEP_conso_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_conso_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-39",
+   "sha256": "e39521c10e73b9f75f57946585eed7327572c38a1421efa6f7fd388f42ebedcd",
+   "octets": 453762,
+   "pages": 2,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports consolidés annuels"
+  },
+  "SNEP_conso_S2_2017.pdf": {
+   "fichier": "SNEP_conso_S2_2017.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SNEP_conso_S2_2017.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/snep-cons-s2-2017",
+   "sha256": "c569eb0b1e4cad86d69ab905af88faaeebe62dfeeec57ad5a69b2714968a3801",
+   "octets": 320258,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Rapports consolidés 2eme semestre"
+  }
+ },
+ "couverture": {
+  "attendues": 216,
+  "remplies": 156,
+  "supplementaires_remplis": 0,
+  "ecarts_ms_screener": 0,
+  "note": "Comptes consolidés (normes marocaines). Le résultat net comprend la quote-part des sociétés mises en équivalence. FY2017 et S1 2025 : flux lus en colonne comparative du document suivant. Dividende : montant voté par l'assemblée quand le communiqué existe, sinon proposition du conseil."
+ }
+}
