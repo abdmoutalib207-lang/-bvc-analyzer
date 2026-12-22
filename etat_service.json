@@ -1,14 +1,14 @@
 {
  "schema": "etat_service/1",
  "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py dans le commit de data.json ; ne pas éditer.",
- "genere_a": "2026-12-21T22:54:42+00:00",
+ "genere_a": "2026-12-22T10:05:19+00:00",
  "derniere_publication": {
-  "ecrit_a": "2026-12-21T22:50:19+0000",
-  "seance": "2026-12-21",
-  "titres_seance": 69,
+  "ecrit_a": "2026-12-22T10:01:17+0000",
+  "seance": "2026-12-22",
+  "titres_seance": 40,
   "titres": 82,
-  "cloture": true,
-  "motif": "conforme"
+  "cloture": false,
+  "motif": "40 titres au prix de la séance (minimum 50); écrit avant la clôture de 15h30"
  },
  "derniere_cloture": {
   "seance": "2026-12-21",
@@ -17,8 +17,10 @@
  },
  "prochaine_echeance": "2026-12-23T08:00:00+00:00",
  "seance_attendue_ensuite": "2026-12-22",
- "statut": "à jour",
- "en_retard": [],
+ "statut": "en retard",
+ "en_retard": [
+  "Chandelles (pipeline/candles)"
+ ],
  "taches": [
   {
    "nom": "Publication de la clôture (update_bvc)",
@@ -29,21 +31,21 @@
   },
   {
    "nom": "Indice MASI",
-   "derniere": "2026-12-21",
+   "derniere": "2026-12-22",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de l'indice dans data.json"
   },
   {
    "nom": "Chandelles (pipeline/candles)",
-   "derniere": "2026-12-21",
-   "en_retard": false,
-   "statut": "à jour",
+   "derniere": null,
+   "en_retard": true,
+   "statut": "état inconnu",
    "detail": "dernière séance portée par au moins 50 titres"
   },
   {
    "nom": "Actualités (news.json)",
-   "derniere": "2026-12-21",
+   "derniere": "2026-12-22",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de collecte"
@@ -64,10 +66,10 @@
   },
   {
    "nom": "Sources de prix réelles",
-   "derniere": "2026-12-21",
+   "derniere": "2026-12-22",
    "en_retard": false,
    "statut": "à jour",
-   "detail": "cdg 69 · candles 10 · data_json_precedent 1 · idbourse 1 · idbourse_perime 1"
+   "detail": "cdg 40 · candles 39 · idbourse_perime 2 · data_json_precedent 1"
   },
   {
    "nom": "Contrôle du soir (verifier_seance)",
@@ -288,7 +290,7 @@
    "de": "2026-11-09",
    "a": "2026-12-21",
    "mesure": "complete",
-   "passages": 577,
+   "passages": 581,
    "passages_bloques": 49,
    "jours_touches": 11,
    "par_motif": {
@@ -725,7 +727,11 @@
     "bloques": {}
    },
    "2026-12-21": {
-    "passages": 17,
+    "passages": 18,
+    "bloques": {}
+   },
+   "2026-12-22": {
+    "passages": 3,
     "bloques": {}
    }
   }
