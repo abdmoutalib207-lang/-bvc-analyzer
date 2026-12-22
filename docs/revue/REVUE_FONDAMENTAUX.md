@@ -5,9 +5,9 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **68** ; sans : **14** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **69** ; sans : **13** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **3469** · concordant **5490** · ecart **218** · ms_indique_non_publie **1457** · non_verifie **3615**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **3647** · concordant **5570** · ecart **218** · ms_indique_non_publie **1457** · non_verifie **3627**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 218.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
@@ -99,7 +99,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | UNI | oui | 2019–2025 (7) | 8 | 96.9 | 2.30 | 60.6 | 2 | 8 | 30 | 16 | 60 | 45 |
 | VCNE | oui | 2024–2025 (2) | 3 | 18.0 | 2.25 | 37.3 | 4 | 8 |  | 159 | 1 | 5 |
 | WAF | oui | 2016–2025 (10) | 6 | 15.8 | 1.16 | 42.5 | 4 | 98 |  | 66 |  | 1 |
-| ZLD | **non** | — | — | 6.9 | 1.66 | 43.9 | 2 |  |  |  |  |  |
+| ZLD | oui | 2016–2025 (10) | 8 | 6.9 | 1.66 | 43.9 | 2 | 24 |  | 18 |  | 68 |
 
 ## 2. MS Screener — les écarts
 
@@ -176,6 +176,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | UNI | 25 | 5 | 0 | 81 | 81 | 24 |
 | VCNE | 0 | 0 | 0 | 0 | 0 | 50 |
 | WAF | 91 | 0 | 0 | 14 | 63 | 12 |
+| ZLD | 80 | 0 | 0 | 178 | 0 | 12 |
 
 ## 3. Dette nette — notre calcul face à la société
 

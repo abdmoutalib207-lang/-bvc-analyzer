@@ -65,7 +65,7 @@ def test_les_titres_des_lots_sont_la():
     "DSW", "DTT", "ENK", "EQD", "FNB", "GAZ", "HAL", "HPS", "IAM", "IMI", "JET", "LBV", "LES",
     "LHM", "M2M", "MGL", "MIC", "MNG", "MOX", "MRL", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS",
     "RIS", "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SNP", "SOT", "SRM", "STK", "T2S",
-    "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF"]
+    "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF", "ZLD"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():
