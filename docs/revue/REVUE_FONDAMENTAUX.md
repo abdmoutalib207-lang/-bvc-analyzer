@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **69** ; sans : **13** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **70** ; sans : **12** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **3647** · concordant **5570** · ecart **218** · ms_indique_non_publie **1457** · non_verifie **3627**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 218.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **3814** · concordant **5647** · ecart **219** · ms_indique_non_publie **1457** · non_verifie **3652**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 219.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -91,7 +91,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | SOT | oui | 2018–2025 (8) | 7 | 29.0 | 4.50 | 44.0 | 2 | 8 | 44 | 4 | 10 | 20 |
 | SRM | oui | 2019–2025 (7) | — | 47.5 | 0.75 | 29.9 | 2 | 68 | 102 |  | 26 | 29 |
 | STK | oui | 2016–2025 (10) | 8 | — | — | 30.8 | 1 | 8 |  | 29 |  | 73 |
-| STR | **non** | — | — | — | — | 27.2 | 1 |  |  |  |  |  |
+| STR | oui | 2016–2025 (10) | 8 | — | — | 27.2 | 1 | 80 |  | 21 |  | 54 |
 | T2S | oui | 2023–2025 (3) | 2 | 22.4 | 2.93 | 34.8 | 5 | 2 |  | 184 | 4 | 25 |
 | TGCC | oui | 2020–2025 (6) | 6 | 20.3 | 4.45 | 35.7 | 5 | 6 |  | 76 | 26 | 38 |
 | TMA | oui | 2016–2025 (10) | 8 | 13.2 | 7.32 | 38.1 | 5 | 8 |  | 12 | 44 | 49 |
@@ -169,6 +169,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | SOT | 0 | 0 | 0 | 0 | 0 | 184 |
 | SRM | 0 | 0 | 0 | 0 | 0 | 45 |
 | STK | 123 | 2 | 0 | 119 | 0 | 26 |
+| STR | 77 | 1 | 0 | 167 | 0 | 25 |
 | T2S | 45 | 7 | 0 | 208 | 4 | 6 |
 | TGCC | 0 | 0 | 0 | 0 | 0 | 270 |
 | TMA | 123 | 0 | 0 | 26 | 8 | 0 |
