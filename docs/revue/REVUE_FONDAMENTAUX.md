@@ -5,9 +5,9 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **61** ; sans : **21** (AFI, BAL, CAR, DIS, DLM, DTT, FNB, IBM, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **62** ; sans : **20** (AFI, BAL, CAR, DIS, DLM, DTT, FNB, IBM, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2409** · concordant **4798** · ecart **210** · ms_indique_non_publie **1457** · non_verifie **3485**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **2513** · concordant **4924** · ecart **210** · ms_indique_non_publie **1457** · non_verifie **3525**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 210.
 - Dette nette, notre calcul face au chiffre de la société : **88** paires, dont **52** concordantes, **0** expliquées par le seul crédit-bail / location, **36** à expliquer à la main.
 
@@ -87,7 +87,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | SLM | oui | 2016–2025 (10) | 8 | 12.8 | 1.46 | 36.7 | 2 | 80 |  | 20 | 48 | 18 |
 | SMI | oui | 2016–2025 (9) | 8 | 9.3 | 2.99 | 13.5 | 5 | 75 |  | 21 | 41 | 51 |
 | SNA | oui | 2016–2025 (10) | 8 | 20.2 | 3.46 | 48.1 | 5 | 8 |  | 10 | 10 | 54 |
-| SNP | **non** | — | — | — | 1.36 | 52.2 | 2 |  |  |  |  |  |
+| SNP | oui | 2016–2025 (10) | 8 | — | 1.36 | 52.2 | 2 | 8 |  | 16 |  | 90 |
 | SOT | oui | 2018–2025 (8) | 7 | 29.0 | 4.50 | 44.0 | 2 | 8 | 44 | 4 | 10 | 20 |
 | SRM | oui | 2019–2025 (7) | — | 47.5 | 0.75 | 29.9 | 2 | 68 | 102 |  | 26 | 29 |
 | STK | **non** | — | — | — | — | 30.8 | 1 |  |  |  |  |  |
@@ -160,6 +160,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | SLM | 41 | 0 | 0 | 63 | 92 | 20 |
 | SMI | 0 | 0 | 0 | 0 | 0 | 82 |
 | SNA | 0 | 0 | 0 | 0 | 0 | 188 |
+| SNP | 126 | 0 | 0 | 104 | 0 | 40 |
 | SOT | 0 | 0 | 0 | 0 | 0 | 184 |
 | SRM | 0 | 0 | 0 | 0 | 0 | 45 |
 | T2S | 45 | 7 | 0 | 208 | 4 | 6 |
