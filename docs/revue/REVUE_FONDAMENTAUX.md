@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **59** ; sans : **23** (AFI, ALU, BAL, CAR, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **60** ; sans : **22** (AFI, BAL, CAR, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2162** · concordant **4568** · ecart **196** · ms_indique_non_publie **1457** · non_verifie **3436**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 196.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **2281** · concordant **4689** · ecart **204** · ms_indique_non_publie **1457** · non_verifie **3458**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 204.
 - Dette nette, notre calcul face au chiffre de la société : **88** paires, dont **52** concordantes, **0** expliquées par le seul crédit-bail / location, **36** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -23,7 +23,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | AFM | oui | 2016–2025 (10) | 7 | 15.2 | 17.05 | 31.7 | 2 | 8 |  | 13 | 36 | 46 |
 | AGM | oui | 2018–2025 (8) | 4 | 18.0 | — | 47.2 | 2 | 8 |  | 29 | 34 | 128 |
 | AKD | oui | 2022–2025 (4) | 4 | 29.2 | 4.86 | 36.5 | 5 | 8 |  | 150 |  | 19 |
-| ALU | **non** | — | — | 11.8 | 3.38 | 46.6 | 2 |  |  |  |  |  |
+| ALU | oui | 2016–2025 (10) | 8 | 11.8 | 3.38 | 46.6 | 2 | 28 |  | 16 |  | 67 |
 | ARD | oui | 2017–2025 (9) | 8 | 10.8 | 1.02 | 42.6 | 5 | 8 | 4 | 20 | 4 | 51 |
 | ATL | oui | 2016–2025 (10) | 8 | 13.8 | 2.67 | 39.4 | 5 | 98 |  | 18 | 2 | 18 |
 | ATW | oui | 2016–2025 (10) | 8 | 13.4 | 1.92 | 47.6 | 5 | 18 |  | 37 | 5 |  |
@@ -112,6 +112,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | AFM | 108 | 14 | 0 | 28 | 40 | 43 |
 | AGM | 40 | 0 | 0 | 18 | 107 | 64 |
 | AKD | 0 | 0 | 0 | 0 | 0 | 93 |
+| ALU | 121 | 8 | 0 | 119 | 0 | 22 |
 | ARD | 146 | 0 | 0 | 105 | 16 | 3 |
 | ATL | 109 | 0 | 0 | 25 | 33 | 13 |
 | ATW | 156 | 0 | 0 | 16 | 8 | 18 |

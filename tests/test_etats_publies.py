@@ -59,7 +59,7 @@ def _ligne(texte):
 # ── 1. sortie exacte du générateur, 2. poids ───────────────────────────────
 
 def test_les_titres_des_lots_sont_la():
-    assert RELEVES_LISTE == ["ADH", "ADI", "AFM", "AGM", "AKD", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "COL", "CSR", "CTM", "DAR", "DHO", "DSW", "ENK", "EQD", "GAZ", "HAL", "HPS", "IAM", "JET", "LBV", "LES", "LHM", "MGL", "MIC", "MNG", "MRL", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS", "RIS", "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF"]
+    assert RELEVES_LISTE == ["ADH", "ADI", "AFM", "AGM", "AKD", "ALU", "ARD", "ATL", "ATW", "BCP", "BMC", "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "COL", "CSR", "CTM", "DAR", "DHO", "DSW", "ENK", "EQD", "GAZ", "HAL", "HPS", "IAM", "JET", "LBV", "LES", "LHM", "MGL", "MIC", "MNG", "MRL", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS", "RIS", "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():
