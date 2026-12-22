@@ -5,9 +5,9 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **66** ; sans : **16** (AFI, BAL, CAR, DIS, DLM, IBM, INV, LBG, LPH, M2M, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **67** ; sans : **15** (AFI, BAL, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **3123** · concordant **5330** · ecart **213** · ms_indique_non_publie **1457** · non_verifie **3586**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **3271** · concordant **5434** · ecart **213** · ms_indique_non_publie **1457** · non_verifie **3604**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 213.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
@@ -64,7 +64,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | LES | oui | 2016–2025 (10) | 8 | — | 4.13 | 32.7 | 2 | 8 |  | 18 | 9 | 21 |
 | LHM | oui | 2016–2025 (10) | 7 | 17.4 | 2.99 | 41.2 | 5 |  |  | 89 | 16 | 18 |
 | LPH | pas encore de comptes publiés (cotée le 25/11/2026) | — | — | — | — | 76.8 | 1 |  |  |  |  |  |
-| M2M | **non** | — | — | 16.8 | 1.35 | 27.2 | 2 |  |  |  |  |  |
+| M2M | oui | 2016–2025 (10) | 8 | 16.8 | 1.35 | 27.2 | 2 | 8 |  | 18 |  | 72 |
 | MDP | **non** | — | — | 15.9 | — | 42.1 | 2 |  |  |  |  |  |
 | MGL | oui | 2016–2025 (10) | 8 | 7.7 | — | 47.7 | 2 | 62 |  | 6 | 54 | 21 |
 | MIC | oui | 2016–2025 (10) | 8 | 15.8 | 6.45 | 48.6 | 2 | 80 |  | 21 | 54 |  |
@@ -145,6 +145,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | LBV | 128 | 1 | 0 | 10 | 52 | 32 |
 | LES | 138 | 6 | 0 | 28 | 16 | 46 |
 | LHM | 109 | 17 | 0 | 73 | 19 | 33 |
+| M2M | 104 | 0 | 0 | 148 | 0 | 18 |
 | MGL | 15 | 0 | 0 | 112 | 80 | 9 |
 | MIC | 83 | 0 | 0 | 32 | 98 | 3 |
 | MNG | 143 | 21 | 0 | 33 | 14 | 42 |
