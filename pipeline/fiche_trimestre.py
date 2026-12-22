@@ -34,6 +34,8 @@ REPERTOIRE = RACINE / "datasets" / "indicateurs_trimestriels"
 _LIGNES = (
     ("ca_trimestre", "chiffre_affaires_trimestre", "chiffre_affaires_trimestre_n1", "{ca} du trimestre"),
     ("ca_9m", "chiffre_affaires_9m", "chiffre_affaires_9m_n1", "{ca} sur 9 mois"),
+    # Exercice décalé d'avril à mars (Cartier Saada) : le cumul imprimé court sur 6 mois.
+    ("ca_6m", "autre_ca_6m", "autre_ca_6m_n1", "{ca} sur 6 mois (avril à septembre)"),
     ("investissements_9m", "investissements_9m", "autre_investissements_9m_n1", "Investissements sur 9 mois"),
 )
 _NOMS_VIDES = {
