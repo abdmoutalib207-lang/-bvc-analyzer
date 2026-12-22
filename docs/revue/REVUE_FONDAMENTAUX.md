@@ -5,11 +5,11 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **64** ; sans : **18** (AFI, BAL, CAR, DIS, DLM, DTT, IBM, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **68** ; sans : **14** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2797** · concordant **5129** · ecart **212** · ms_indique_non_publie **1457** · non_verifie **3574**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 212.
-- Dette nette, notre calcul face au chiffre de la société : **99** paires, dont **62** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **3469** · concordant **5490** · ecart **218** · ms_indique_non_publie **1457** · non_verifie **3615**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 218.
+- Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
 
@@ -27,7 +27,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | ARD | oui | 2017–2025 (9) | 8 | 10.8 | 1.02 | 42.6 | 5 | 8 | 4 | 20 | 4 | 51 |
 | ATL | oui | 2016–2025 (10) | 8 | 13.8 | 2.67 | 39.4 | 5 | 98 |  | 18 | 2 | 18 |
 | ATW | oui | 2016–2025 (10) | 8 | 13.4 | 1.92 | 47.6 | 5 | 18 |  | 37 | 5 |  |
-| BAL | **non** | — | — | 23.7 | 2.65 | 51.4 | 2 |  |  |  |  |  |
+| BAL | oui | 2016–2025 (10) | 8 | 23.7 | 2.65 | 51.4 | 2 | 24 |  | 28 |  | 82 |
 | BCP | oui | 2016–2025 (10) | 8 | 10.2 | 1.28 | 34.8 | 5 | 26 |  | 4 | 8 |  |
 | BMC | oui | 2017–2025 (9) | 8 | 14.6 | 1.06 | 65.5 | 0 | 26 | 11 |  | 17 | 1 |
 | BOA | oui | 2016–2025 (10) | 8 | 9.9 | 1.19 | 27.3 | 5 | 26 |  | 5 | 9 |  |
@@ -47,7 +47,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | DIS | **non** | — | — | — | — | — | 0 |  |  |  |  |  |
 | DLM | **non** | — | — | — | — | — | 0 |  |  |  |  |  |
 | DSW | oui | 2016–2025 (10) | 8 | 14.6 | 2.12 | 50.7 | 2 | 8 |  | 12 |  | 79 |
-| DTT | **non** | — | — | 11.4 | 1.82 | 43.4 | 2 |  |  |  |  |  |
+| DTT | oui | 2021–2025 (5) | 6 | 11.4 | 1.82 | 43.4 | 2 | 50 |  | 113 |  | 29 |
 | ENK | oui | 2019–2025 (7) | 3 | en TND | — | 39.9 | 1 | 8 |  | 10 | 59 | 92 |
 | EQD | oui | 2016–2025 (10) | 8 | 28.4 | 1.65 | 52.0 | 2 | 18 |  | 7 | 22 | 18 |
 | FNB | oui | 2016–2025 (10) | 8 | 20.6 | 2.44 | 32.2 | 2 | 24 |  | 24 |  | 71 |
@@ -64,12 +64,12 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | LES | oui | 2016–2025 (10) | 8 | — | 4.13 | 32.7 | 2 | 8 |  | 18 | 9 | 21 |
 | LHM | oui | 2016–2025 (10) | 7 | 17.4 | 2.99 | 41.2 | 5 |  |  | 89 | 16 | 18 |
 | LPH | pas encore de comptes publiés (cotée le 25/11/2026) | — | — | — | — | 76.8 | 1 |  |  |  |  |  |
-| M2M | **non** | — | — | 16.8 | 1.35 | 27.2 | 2 |  |  |  |  |  |
+| M2M | oui | 2016–2025 (10) | 8 | 16.8 | 1.35 | 27.2 | 2 | 8 |  | 18 |  | 72 |
 | MDP | **non** | — | — | 15.9 | — | 42.1 | 2 |  |  |  |  |  |
 | MGL | oui | 2016–2025 (10) | 8 | 7.7 | — | 47.7 | 2 | 62 |  | 6 | 54 | 21 |
 | MIC | oui | 2016–2025 (10) | 8 | 15.8 | 6.45 | 48.6 | 2 | 80 |  | 21 | 54 |  |
 | MNG | oui | 2016–2025 (10) | 8 | 21.3 | 8.84 | 35.0 | 5 |  |  | 50 | 23 | 13 |
-| MOX | **non** | — | — | 19.4 | 0.89 | 36.3 | 2 |  |  |  |  |  |
+| MOX | oui | 2016–2025 (10) | 8 | 19.4 | 0.89 | 36.3 | 2 | 8 |  | 11 |  | 73 |
 | MRL | oui | 2016–2025 (10) | 8 | 8.5 | 0.76 | 40.2 | 2 | 116 |  | 14 |  | 18 |
 | MSA | oui | 2018–2025 (8) | 8 | 32.9 | 13.48 | 41.7 | 5 | 8 | 22 |  | 53 | 32 |
 | MUT | oui | 2017–2025 (9) | 8 | 39.2 | 1.44 | 49.7 | 4 | 8 | 12 | 11 | 29 | 16 |
@@ -116,6 +116,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | ARD | 146 | 0 | 0 | 105 | 16 | 3 |
 | ATL | 109 | 0 | 0 | 25 | 33 | 13 |
 | ATW | 156 | 0 | 0 | 16 | 8 | 18 |
+| BAL | 56 | 5 | 0 | 198 | 0 | 11 |
 | BCP | 175 | 0 | 0 | 7 | 7 | 1 |
 | BMC | 159 | 0 | 0 | 20 | 17 | 20 |
 | BOA | 175 | 1 | 0 | 6 | 2 | 6 |
@@ -132,6 +133,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | DAR | 23 | 15 | 0 | 72 | 91 | 15 |
 | DHO | 132 | 0 | 0 | 75 | 33 | 30 |
 | DSW | 111 | 0 | 0 | 60 | 28 | 17 |
+| DTT | 58 | 1 | 0 | 207 | 0 | 4 |
 | ENK | 24 | 39 | 0 | 38 | 79 | 36 |
 | EQD | 86 | 1 | 0 | 80 | 30 | 19 |
 | FNB | 82 | 0 | 0 | 165 | 0 | 23 |
@@ -144,9 +146,11 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | LBV | 128 | 1 | 0 | 10 | 52 | 32 |
 | LES | 138 | 6 | 0 | 28 | 16 | 46 |
 | LHM | 109 | 17 | 0 | 73 | 19 | 33 |
+| M2M | 104 | 0 | 0 | 148 | 0 | 18 |
 | MGL | 15 | 0 | 0 | 112 | 80 | 9 |
 | MIC | 83 | 0 | 0 | 32 | 98 | 3 |
 | MNG | 143 | 21 | 0 | 33 | 14 | 42 |
+| MOX | 143 | 0 | 0 | 119 | 0 | 8 |
 | MRL | 112 | 0 | 0 | 129 | 0 | 29 |
 | MSA | 0 | 0 | 0 | 0 | 0 | 270 |
 | MUT | 87 | 15 | 0 | 62 | 44 | 34 |
@@ -229,6 +233,10 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | ARD | FY2025 | 2 805.2 | 2 805.0 | -0.2 | — | concordant | Aradei_Capital_RFA_2025.pdf, p. 5 |
 | ARD | H1-2025 | 2 844.9 | 2 845.0 | 0.1 | — | concordant | Aradei_Capital_RFS_S1_25.pdf, p. 3 |
 | ARD | H1-2026 | 3 142.3 | 3 142.0 | -0.3 | — | concordant | CP_Aradei_Capital_RFS_S1_26.pdf, p. 2 |
+| DTT | FY2023 | 139.5 | 139.5 | -0.0 | — | concordant | DISTY_RFA_2024.pdf, p. 10 |
+| DTT | FY2024 | 95.4 | 95.4 | -0.0 | — | concordant | DISTY_RFA_2024.pdf, p. 10 |
+| DTT | H1-2025 | 98.7 | 98.0 | -0.7 | — | concordant | Disty_RFS_S1_25.pdf, p. 4 |
+| DTT | H1-2026 | 153.6 | 153.6 | -0.0 | — | concordant | Disty_technolgies_RFS_S1_26_0.pdf, p. 4 |
 | FNB | FY2020 | 84.2 | 84.0 | -0.2 | — | concordant | Fenie_Brossette_2020.pdf, p. 1 |
 | FNB | FY2022 | 46.5 | 47.0 | 0.5 | — | concordant | Fenie_Brossette_2022_CP_RFA_2022.pdf, p. 2 |
 | FNB | FY2023 | 54.5 | 55.0 | 0.5 | — | concordant | Fenie_Brossette_2023.pdf, p. 2 |
@@ -287,6 +295,7 @@ La fiche « États financiers » et les ratios publiés (dette nette / EBITDA) c
 |---|---|---|---|
 | ADI | 1 361.5 | 1 785.9 | — |
 | AKD | 3 370.9 | 3 972.6 | — |
+| BAL | -5.6 | 1.2 | — |
 | DAR | -365.7 | -38.4 | — |
 | DSW | 208.6 | 237.3 | — |
 | MNG | 10 933.2 | 12 641.1 | — |
