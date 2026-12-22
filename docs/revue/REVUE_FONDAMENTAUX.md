@@ -5,11 +5,11 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **72** ; sans : **10** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, NRJ, REB), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **77** ; sans : **5** (DIS, DLM, IBM, LPH, NRJ), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **4163** · concordant **5795** · ecart **222** · ms_indique_non_publie **1457** · non_verifie **3692**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 222.
-- Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **5208** · concordant **5977** · ecart **257** · ms_indique_non_publie **1457** · non_verifie **3780**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 257.
+- Dette nette, notre calcul face au chiffre de la société : **107** paires, dont **70** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
 
@@ -19,7 +19,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | ADH | oui | 2016–2025 (10) | 8 | 29.5 | 1.48 | 40.1 | 5 | 8 |  | 14 | 9 | 37 |
 | ADI | oui | 2016–2025 (10) | 8 | 16.8 | 1.73 | 40.5 | 4 |  |  | 59 | 19 | 17 |
-| AFI | **non** | — | — | 11.5 | 1.94 | 54.9 | 2 |  |  |  |  |  |
+| AFI | oui | 2016–2025 (10) | 8 | 11.5 | 1.94 | 54.9 | 2 | 80 |  | 16 |  | 54 |
 | AFM | oui | 2016–2025 (10) | 7 | 15.2 | 17.05 | 31.7 | 2 | 8 |  | 13 | 36 | 46 |
 | AGM | oui | 2018–2025 (8) | 4 | 18.0 | — | 47.2 | 2 | 8 |  | 29 | 34 | 128 |
 | AKD | oui | 2022–2025 (4) | 4 | 29.2 | 4.86 | 36.5 | 5 | 8 |  | 150 |  | 19 |
@@ -31,7 +31,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | BCP | oui | 2016–2025 (10) | 8 | 10.2 | 1.28 | 34.8 | 5 | 26 |  | 4 | 8 |  |
 | BMC | oui | 2017–2025 (9) | 8 | 14.6 | 1.06 | 65.5 | 0 | 26 | 11 |  | 17 | 1 |
 | BOA | oui | 2016–2025 (10) | 8 | 9.9 | 1.19 | 27.3 | 5 | 26 |  | 5 | 9 |  |
-| CAR | **non** | — | — | — | 0.55 | 37.1 | 2 |  |  |  |  |  |
+| CAR | oui | 2016–2025 (10) | 7 | — | 0.55 | 37.1 | 2 | 80 |  | 20 |  | 54 |
 | CASH | oui | 2023–2025 (3) | 2 | 18.6 | 6.24 | 36.0 | 5 | 26 |  | 151 | 2 |  |
 | CDM | oui | 2016–2025 (10) | 8 | 10.5 | — | 48.7 | 5 | 26 | 5 | 4 | 5 |  |
 | CFGB | oui | 2016–2025 (10) | 8 | 17.1 | 3.22 | 46.0 | 5 | 26 |  | 15 | 8 |  |
@@ -57,9 +57,9 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | IAM | oui | 2016–2025 (10) | 7 | 15.0 | 4.12 | 59.5 | 5 |  |  | 59 | 9 | 5 |
 | IBM | **non** | — | — | — | — | 38.3 | 1 |  |  |  |  |  |
 | IMI | oui | 2016–2025 (10) | 8 | 19.2 | 1.01 | 45.8 | 2 | 8 |  | 13 | 27 | 65 |
-| INV | **non** | — | — | — | 0.42 | 40.6 | 2 |  |  |  |  |  |
+| INV | oui | 2016–2025 (10) | 8 | — | 0.42 | 40.6 | 2 | 80 |  | 18 |  | 54 |
 | JET | oui | 2017–2025 (9) | 8 | 21.3 | 3.04 | 30.6 | 5 | 6 | 29 | 17 | 27 |  |
-| LBG | **non** — comptes de Retail Holding à relever, ceux de Label'Vie gardés à part sous leur nom | — | — | — | — | — | 1 |  |  |  |  |  |
+| LBG | oui | 2023–2025 (3) | 2 | — | — | — | 1 | 8 |  | 197 |  | 11 |
 | LBV (non coté) | oui | 2016–2025 (10) | 8 | — | — | — | — | 8 | 3 |  | 33 | 22 |
 | LES | oui | 2016–2025 (10) | 8 | — | 4.13 | 32.7 | 2 | 8 |  | 18 | 9 | 21 |
 | LHM | oui | 2016–2025 (10) | 7 | 17.4 | 2.99 | 41.2 | 5 |  |  | 89 | 16 | 18 |
@@ -78,7 +78,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | OUL | oui | 2016–2025 (10) | 8 | 23.5 | 3.01 | 54.3 | 2 | 8 |  | 19 | 58 | 20 |
 | PPM | oui | 2016–2025 (7) | 8 | 35.1 | 2.40 | 54.4 | 2 | 80 |  | 28 | 72 | 40 |
 | RDS | oui | 2019–2025 (7) | 5 | 236.0 | 1.12 | 39.8 | 5 | 8 | 39 |  | 47 | 48 |
-| REB | **non** | — | — | 21.0 | 0.55 | 38.6 | 2 |  |  |  |  |  |
+| REB | oui | 2016–2025 (10) | 8 | 21.0 | 0.55 | 38.6 | 2 | 98 |  | 20 |  | 54 |
 | RIS | oui | 2019–2025 (7) | 6 | 15.5 | 2.75 | 39.9 | 5 | 8 | 29 | 29 | 19 | 32 |
 | S2M | oui | 2016–2025 (10) | 8 | 10.4 | 2.40 | 45.6 | 2 | 20 |  | 26 |  | 69 |
 | SAF | oui | 2016–2025 (10) | 8 | — | — | 51.8 | 1 | 98 |  | 12 | 2 |  |
@@ -109,6 +109,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 |---|---|---|---|---|---|---|
 | ADH | 0 | 0 | 0 | 0 | 0 | 270 |
 | ADI | 138 | 1 | 0 | 46 | 13 | 38 |
+| AFI | 79 | 0 | 0 | 175 | 0 | 16 |
 | AFM | 108 | 14 | 0 | 28 | 40 | 43 |
 | AGM | 40 | 0 | 0 | 18 | 107 | 64 |
 | AKD | 0 | 0 | 0 | 0 | 0 | 93 |
@@ -120,6 +121,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | BCP | 175 | 0 | 0 | 7 | 7 | 1 |
 | BMC | 159 | 0 | 0 | 20 | 17 | 20 |
 | BOA | 175 | 1 | 0 | 6 | 2 | 6 |
+| CAR | 27 | 18 | 0 | 198 | 0 | 27 |
 | CASH | 0 | 0 | 0 | 0 | 0 | 37 |
 | CDM | 158 | 0 | 0 | 21 | 3 | 8 |
 | CFGB | 0 | 0 | 0 | 0 | 0 | 167 |
@@ -142,7 +144,9 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | HPS | 118 | 0 | 0 | 88 | 34 | 30 |
 | IAM | 148 | 15 | 0 | 62 | 0 | 26 |
 | IMI | 109 | 6 | 0 | 128 | 0 | 27 |
+| INV | 35 | 10 | 0 | 201 | 0 | 24 |
 | JET | 114 | 0 | 0 | 13 | 50 | 39 |
+| LBG | 23 | 0 | 0 | 246 | 0 | 1 |
 | LBV | 128 | 1 | 0 | 10 | 52 | 32 |
 | LES | 138 | 6 | 0 | 28 | 16 | 46 |
 | LHM | 109 | 17 | 0 | 73 | 19 | 33 |
@@ -159,6 +163,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | OUL | 116 | 0 | 0 | 49 | 34 | 17 |
 | PPM | 48 | 0 | 0 | 2 | 124 | 42 |
 | RDS | 0 | 0 | 0 | 0 | 0 | 128 |
+| REB | 18 | 7 | 0 | 225 | 0 | 20 |
 | RIS | 0 | 0 | 0 | 0 | 0 | 153 |
 | S2M | 105 | 1 | 0 | 144 | 0 | 20 |
 | SAF | 117 | 0 | 0 | 41 | 14 | 8 |
@@ -266,6 +271,10 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | IAM | FY2024 | 22 463.0 | 22 436.0 | -27.0 | — | concordant | Maroc_Teecom_Document_enregistrement_universel_2024.pdf, p. 157 |
 | IAM | FY2025 | 17 637.0 | 17 610.0 | -27.0 | — | concordant | Maroc_Telecom_Document_enregistrement_universel_2025.pdf, p. 172 |
 | IAM | H1-2026 | 18 223.0 | 18 194.0 | -29.0 | — | concordant | Maroc_Telecom_RFS_S1_26.pdf, p. 11 |
+| LBG | FY2023 | 5 320.0 | 5 320.0 | 0.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 320 |
+| LBG | FY2024 | 6 005.0 | 6 006.0 | 1.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 320 |
+| LBG | FY2025 | 7 394.0 | 7 395.0 | 1.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 320 |
+| LBG | H1-2026 | 7 691.0 | 7 690.0 | -1.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 365 |
 | MSA | FY2021 | 1 027.6 | 1 027.6 | 0.0 | — | concordant | Marsa_Maroc_RFA_2022.pdf, p. 96 |
 | MSA | FY2022 | 342.1 | 342.1 | 0.0 | — | concordant | Marsa_Maroc_RFA_2022.pdf, p. 96 |
 | MSA | FY2023 | 24.4 | 24.4 | 0.0 | — | concordant | Marsa_Maroc_RFA_2023.pdf, p. 111 |

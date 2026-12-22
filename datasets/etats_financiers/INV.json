@@ -1,0 +1,4832 @@
+{
+ "schema": "etats_financiers/1",
+ "ticker": "INV",
+ "nom": "Involys",
+ "emetteur_ammc_id": 2781,
+ "unite": "MDH",
+ "perimetre_principal": "social",
+ "archetype": "standard_nonfin",
+ "periodes": {
+  "FY2016": {
+   "type": "annuel",
+   "cloture": "2016-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 38.938145,
+     "unite_source": "DH",
+     "valeur_source": "38 938 145,41",
+     "document": "Involys_S2_16_e.pdf",
+     "page": 1,
+     "citation": "Chiffres d'affaires 38 938 145,41",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 46.1,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 16",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 10.002427,
+     "unite_source": "DH",
+     "valeur_source": "10 002 426,79",
+     "document": "Involys_2016.pdf",
+     "page": 1,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 10 002 426,79",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 10.458717,
+     "unite_source": "DH",
+     "valeur_source": "10 458 716,94",
+     "document": "Involys_S2_16_e.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 10 458 716,94",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 10.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 7.583622,
+     "unite_source": "DH",
+     "valeur_source": "7 583 621,59",
+     "document": "Involys_S2_16_e.pdf",
+     "page": 1,
+     "citation": "Résultat net de l'exercice (2) 7 583 621,59",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 7.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 7.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 83.840754,
+     "unite_source": "DH",
+     "valeur_source": "83 840 753,73",
+     "document": "Involys_S2_16_e.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 83 840 753,73",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 83.8,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 18.177487,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 18.2,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 16"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 18.478039,
+       "unite_source": "DH",
+       "valeur_source": "18 478 039,17",
+       "document": "Involys_S2_16_e.pdf",
+       "page": 1,
+       "citation": "TRESORERIE PASSIF TOTAL III 18 478 039,17",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.20262,
+       "unite_source": "DH",
+       "valeur_source": "202 620,09",
+       "document": "Involys_S2_16_e.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF TOTAL III 202 620,09",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097932,
+       "unite_source": "DH",
+       "valeur_source": "97 931,60",
+       "document": "Involys_S2_16_e.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 931,60",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -71.7,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -7.3,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les documents relevés de cet exercice (capital de 38 271 600 DH au nominal de 100 DH)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_AGO_INVOLYS_290617_e.pdf",
+     "page": 1,
+     "citation": "Affectation du Résultat de l'exercice",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "ligne imprimée « Solde : 17.777.870,64 Dhs » ; projet d'affectation soumis à l'assemblée : aucun dividende, tout le solde reste au report à nouveau ; confirmé par l'état C3 du rapport 2019 (bénéfices distribués en 2017 : 0,00)"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2017": {
+   "type": "annuel",
+   "cloture": "2017-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 48.65637,
+     "unite_source": "DH",
+     "valeur_source": "48 656 369,75",
+     "document": "Involys_2017.pdf",
+     "page": 2,
+     "citation": "Chiffres d'affaires 48 656 369,75",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 55.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 17",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 11.887795,
+     "unite_source": "DH",
+     "valeur_source": "11 887 795,20",
+     "document": "Involys_2017.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 11 887 795,20",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 5.071084,
+     "unite_source": "DH",
+     "valeur_source": "5 071 083,79",
+     "document": "Involys_2017.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 5 071 083,79",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.1,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 4.481185,
+     "unite_source": "DH",
+     "valeur_source": "4 481 185,50",
+     "document": "Involys_2017.pdf",
+     "page": 2,
+     "citation": "Résultat net de l'exercice (2) 4 481 185,50",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.5,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 4.5,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 88.321939,
+     "unite_source": "DH",
+     "valeur_source": "88 321 939,23",
+     "document": "Involys_2017.pdf",
+     "page": 2,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 88 321 939,23",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 88.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 24.278768,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 24.3,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 17"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 24.576382,
+       "unite_source": "DH",
+       "valeur_source": "24 576 381,80",
+       "document": "Involys_2017.pdf",
+       "page": 2,
+       "citation": "TRESORERIE PASSIF TOTAL III 24 576 381,80",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.199682,
+       "unite_source": "DH",
+       "valeur_source": "199 681,70",
+       "document": "Involys_2017.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - ACTIF TOTAL III 199 681,70",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097932,
+       "unite_source": "DH",
+       "valeur_source": "97 931,60",
+       "document": "Involys_2017.pdf",
+       "page": 2,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 931,60",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -84.7,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -7.5,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les documents relevés de cet exercice (capital de 38 271 600 DH au nominal de 100 DH)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 6.0,
+     "unite_source": "DH par action",
+     "valeur_source": "6",
+     "document": "Avis_involys_AGO_25_06_18.pdf",
+     "page": 1,
+     "citation": "soit Six (6) dirhams par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "résolution soumise à l'assemblée du 25/06/2018 ; confirmé par l'état C3 du rapport 2019"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2018": {
+   "type": "annuel",
+   "cloture": "2018-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 43.399108,
+     "unite_source": "DH",
+     "valeur_source": "43.399.108,17",
+     "document": "Involys_2018.pdf",
+     "page": 1,
+     "citation": "Chiffres d'affaires 43.399.108,17",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 50.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 18",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 13.447699,
+     "unite_source": "DH",
+     "valeur_source": "13.447.699,01",
+     "document": "Involys_2018.pdf",
+     "page": 1,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 13.447.699,01",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 6.53308,
+     "unite_source": "DH",
+     "valeur_source": "6.533.080,20",
+     "document": "Involys_2018.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 6.533.080,20",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 6.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 7.590839,
+     "unite_source": "DH",
+     "valeur_source": "7.590.839,07",
+     "document": "Involys_2018.pdf",
+     "page": 1,
+     "citation": "Résultat net de l'exercice (2) 7.590.839,07",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 7.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; supérieur au résultat d'exploitation grâce à un résultat financier de 2.816.299,85 DH"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 7.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 93.616482,
+     "unite_source": "DH",
+     "valeur_source": "93.616.482,30",
+     "document": "Involys_2018.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 93.616.482,30",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 93.6,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 17.935597,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 17.9,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 18"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 18.642507,
+       "unite_source": "DH",
+       "valeur_source": "18.642.506,60",
+       "document": "Involys_2018.pdf",
+       "page": 1,
+       "citation": "TRESORERIE PASSIF TOTAL III 18.642.506,60",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.608978,
+       "unite_source": "DH",
+       "valeur_source": "608.978,01",
+       "document": "Involys_2018.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF TOTAL III 608.978,01",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097932,
+       "unite_source": "DH",
+       "valeur_source": "97.931,60",
+       "document": "Involys_2018.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97.931,60",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 41.8,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -7.3,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382.716",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 54,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382.716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 8.0,
+     "unite_source": "DH par action",
+     "valeur_source": "8,00",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 56,
+     "citation": "2. Bénéfices distribués par action ou part sociale 8,00",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "colonne « exercice N » = dividende versé en 2019 au titre de 2018, décision du 28/06/2019 (état C2 p.55 : 3.061.728,00 DH)"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2019": {
+   "type": "annuel",
+   "cloture": "2019-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 38.109873,
+     "unite_source": "DH",
+     "valeur_source": "38.109.872,58",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 24,
+     "citation": "Chiffres d'affaires 38.109.872,58",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 47.4,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 19",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 8.397502,
+     "unite_source": "DH",
+     "valeur_source": "8.397.501,81",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 31,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 8.397.501,81",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 0.936542,
+     "unite_source": "DH",
+     "valeur_source": "936.542,07",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 24,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 936.542,07",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.9,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 3.783224,
+     "unite_source": "DH",
+     "valeur_source": "3.783.223,62",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 23,
+     "citation": "Résultat net de l'exercice (2) 3.783.223,62",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; supérieur au résultat d'exploitation grâce à un résultat financier de 3.832.479,43 DH"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 3.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 94.337978,
+     "unite_source": "DH",
+     "valeur_source": "94.337.977,92",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 23,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 94.337.977,92",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 94.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 24.68354,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 24.7,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 19"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 12.220344,
+       "unite_source": "DH",
+       "valeur_source": "12.220.343,57",
+       "document": "Involys_RFA_2019_0.pdf",
+       "page": 23,
+       "citation": "DETTES DE FINANCEMENT (C) 12.220.343,57",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 12.956151,
+       "unite_source": "DH",
+       "valeur_source": "12.956.151,43",
+       "document": "Involys_RFA_2019_0.pdf",
+       "page": 23,
+       "citation": "TRESORERIE PASSIF TOTAL III 12.956.151,43",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.395023,
+       "unite_source": "DH",
+       "valeur_source": "395.023,16",
+       "document": "Involys_RFA_2019_0.pdf",
+       "page": 22,
+       "citation": "TRESORERIE - ACTIF TOTAL III 395.023,16",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097932,
+       "unite_source": "DH",
+       "valeur_source": "97.931,60",
+       "document": "Involys_RFA_2019_0.pdf",
+       "page": 22,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97.931,60",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -4.8,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -9.1,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382.716",
+     "document": "Involys_RFA_2019_0.pdf",
+     "page": 54,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382.716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Involys_AGM_26_06_20.pdf",
+     "page": 1,
+     "citation": "Affectation du Résultat de l'exercice",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "ligne imprimée « Réserves facultatives : 3.061.728,00 Dhs » ; projet d'affectation soumis à l'assemblée : aucun dividende ; la somme mise en réserve a été distribuée fin 2021, voir l'exercice 2020"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2020": {
+   "type": "annuel",
+   "cloture": "2020-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 33.434047,
+     "unite_source": "DH",
+     "valeur_source": "33.434.047,27",
+     "document": "Involys_RFA_2020.pdf",
+     "page": 26,
+     "citation": "Chiffres d'affaires 33.434.047,27",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 43.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 20",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 7.480469,
+     "unite_source": "DH",
+     "valeur_source": "7 480 468,58",
+     "document": "Involys_RFA_2020.pdf",
+     "page": 37,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 7 480 468,58",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 2.863685,
+     "unite_source": "DH",
+     "valeur_source": "2.863.684,66",
+     "document": "Involys_RFA_2020.pdf",
+     "page": 26,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 2.863.684,66",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.9,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.410912,
+     "unite_source": "DH",
+     "valeur_source": "410.912,34",
+     "document": "Involys_RFA_2020.pdf",
+     "page": 25,
+     "citation": "Résultat net de l'exercice (2) 410.912,34",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.4,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.4,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 94.74889,
+     "unite_source": "DH",
+     "valeur_source": "94.748.890,26",
+     "document": "Involys_RFA_2020.pdf",
+     "page": 25,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 94.748.890,26",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 94.7,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 30.574176,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 30.5,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 20",
+      "arbitrage": "arrondi de la source tierce (30,5) ; le calcul depuis le bilan donne 30,574"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 18.626534,
+       "unite_source": "DH",
+       "valeur_source": "18.626.533,86",
+       "document": "Involys_RFA_2020.pdf",
+       "page": 25,
+       "citation": "DETTES DE FINANCEMENT (C) 18.626.533,86",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 12.397684,
+       "unite_source": "DH",
+       "valeur_source": "12.397.683,90",
+       "document": "Involys_RFA_2020.pdf",
+       "page": 25,
+       "citation": "TRESORERIE PASSIF TOTAL III 12.397.683,90",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.352147,
+       "unite_source": "DH",
+       "valeur_source": "352.147,26",
+       "document": "Involys_RFA_2020.pdf",
+       "page": 24,
+       "citation": "TRESORERIE - ACTIF TOTAL III 352.147,26",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97.895,07",
+       "document": "Involys_RFA_2020.pdf",
+       "page": 24,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97.895,07",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382 716",
+     "document": "Involys_RFA_2020.pdf",
+     "page": 60,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382 716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 8.0,
+     "unite_source": "DH par action",
+     "valeur_source": "8,00",
+     "document": "Involys-convocation-AGO-30-10-2021.pdf",
+     "page": 1,
+     "citation": "8,00 dirhams par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "aucun dividende ordinaire ; distribution exceptionnelle de réserves facultatives soumise à l'assemblée du 30/10/2021, rattachée ici à l'exercice 2020 parce que versée en 2021 ; versement confirmé par l'état C2 du rapport 2021"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2021": {
+   "type": "annuel",
+   "cloture": "2021-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 36.49183,
+     "unite_source": "DH",
+     "valeur_source": "36.491.830,27",
+     "document": "Involys_RFA_2021.pdf",
+     "page": 33,
+     "citation": "Chiffres d'affaires 36.491.830,27",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 51.8,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 21",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 18.488414,
+     "unite_source": "DH",
+     "valeur_source": "18.488.414,18",
+     "document": "Involys_RFA_2021.pdf",
+     "page": 34,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 18.488.414,18",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés) : 15.340.476,33 DH en 2021 contre 9 898 718,07 en 2020"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 2.96395,
+     "unite_source": "DH",
+     "valeur_source": "2.963.949,76",
+     "document": "Involys_RFA_2021.pdf",
+     "page": 33,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 2.963.949,76",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.0,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.005422,
+     "unite_source": "DH",
+     "valeur_source": "5.422,38",
+     "document": "Involys_RFA_2021.pdf",
+     "page": 32,
+     "citation": "Résultat net de l'exercice (2) 5.422,38",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 91.692585,
+     "unite_source": "DH",
+     "valeur_source": "91.692.584,64",
+     "document": "Involys_RFA_2021.pdf",
+     "page": 32,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 91.692.584,64",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 91.7,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 21.575819,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 21.6,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 21"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 18.706446,
+       "unite_source": "DH",
+       "valeur_source": "18.706.446,40",
+       "document": "Involys_RFA_2021.pdf",
+       "page": 32,
+       "citation": "DETTES DE FINANCEMENT (C) 18.706.446,40",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 3.962878,
+       "unite_source": "DH",
+       "valeur_source": "3.962.877,87",
+       "document": "Involys_RFA_2021.pdf",
+       "page": 32,
+       "citation": "TRESORERIE PASSIF TOTAL III 3.962.877,87",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.99561,
+       "unite_source": "DH",
+       "valeur_source": "995.610,04",
+       "document": "Involys_RFA_2021.pdf",
+       "page": 31,
+       "citation": "TRESORERIE - ACTIF TOTAL III 995.610,04",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97.895,07",
+       "document": "Involys_RFA_2021.pdf",
+       "page": 31,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97.895,07",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 70.1,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382.716",
+     "document": "Involys_RFA_2021.pdf",
+     "page": 55,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382.716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 5.0,
+     "unite_source": "DH par action",
+     "valeur_source": "5,00",
+     "document": "Avis_Involys_AGO_05_12_22_erratum.pdf",
+     "page": 1,
+     "citation": "cette distribution à 5,00 dirhams par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "aucun dividende ordinaire ; distribution exceptionnelle de réserves facultatives soumise à l'assemblée du 05/12/2022, rattachée ici à l'exercice 2021 parce que versée fin 2022 ; les capitaux propres de fin 2022 la retranchent"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2022": {
+   "type": "annuel",
+   "cloture": "2022-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 40.113356,
+     "unite_source": "DH",
+     "valeur_source": "40 113 355,73",
+     "document": "Involys_RFA_2022.pdf",
+     "page": 27,
+     "citation": "Chiffres d'affaires 40 113 355,73",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 50.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 22",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 16.752699,
+     "unite_source": "DH",
+     "valeur_source": "16.752.698,52",
+     "document": "Involys_RFA_2022.pdf",
+     "page": 37,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 16.752.698,52",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 4.569886,
+     "unite_source": "DH",
+     "valeur_source": "4.569.886,18",
+     "document": "Involys_RFA_2022.pdf",
+     "page": 37,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 4.569.886,18",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.091251,
+     "unite_source": "DH",
+     "valeur_source": "91.250,89",
+     "document": "Involys_RFA_2022.pdf",
+     "page": 26,
+     "citation": "Résultat net de l'exercice (2) -91.250,89",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.1,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -0.1,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 89.687754,
+     "unite_source": "DH",
+     "valeur_source": "89 687 753,75",
+     "document": "Involys_RFA_2022.pdf",
+     "page": 26,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 89 687 753,75",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 89.7,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 25.60919,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 25.6,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 22"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 15.36301,
+       "unite_source": "DH",
+       "valeur_source": "15 363 010,29",
+       "document": "Involys_RFA_2022.pdf",
+       "page": 26,
+       "citation": "DETTES DE FINANCEMENT (C) 15 363 010,29",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 10.928911,
+       "unite_source": "DH",
+       "valeur_source": "10 928 911,05",
+       "document": "Involys_RFA_2022.pdf",
+       "page": 26,
+       "citation": "TRESORERIE PASSIF TOTAL III 10 928 911,05",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.584836,
+       "unite_source": "DH",
+       "valeur_source": "584 836,25",
+       "document": "Involys_RFA_2022.pdf",
+       "page": 25,
+       "citation": "TRESORERIE - ACTIF TOTAL III 584 836,25",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFA_2022.pdf",
+       "page": 25,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -8.4,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -27.4,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382.716",
+     "document": "Involys_RFA_2022.pdf",
+     "page": 59,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382.716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Involys_AGO_15_06_23.pdf",
+     "page": 1,
+     "citation": "Affectation du Résultat de l'exercice",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "ligne imprimée « Réserves facultatives : 3.061.728,00 Dhs » ; projet d'affectation soumis à l'assemblée : aucun dividende, la somme est mise en réserve"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2023": {
+   "type": "annuel",
+   "cloture": "2023-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 37.116135,
+     "unite_source": "DH",
+     "valeur_source": "37 116 135,35",
+     "document": "Involys_RFA_2023.pdf",
+     "page": 34,
+     "citation": "Chiffres d'affaires 37 116 135,35",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 46.2,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 23",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 14.065833,
+     "unite_source": "DH",
+     "valeur_source": "14 065 833,25",
+     "document": "Involys_RFA_2023.pdf",
+     "page": 35,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 14 065 833,25",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 1.763667,
+     "unite_source": "DH",
+     "valeur_source": "1 763 667,41",
+     "document": "Involys_RFA_2023.pdf",
+     "page": 34,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 1 763 667,41",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1.8,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.688665,
+     "unite_source": "DH",
+     "valeur_source": "688 665,10",
+     "document": "Involys_RFA_2023.pdf",
+     "page": 32,
+     "citation": "Résultat net de l'exercice (2) 688 665,10",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 90.376419,
+     "unite_source": "DH",
+     "valeur_source": "90 376 418,85",
+     "document": "Involys_RFA_2023.pdf",
+     "page": 32,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 90 376 418,85",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 90.4,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+    },
+    "dette_nette": {
+     "valeur_mdh": 20.289601,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.3,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 23"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 12.904272,
+       "unite_source": "DH",
+       "valeur_source": "12 904 271,80",
+       "document": "Involys_RFA_2023.pdf",
+       "page": 32,
+       "citation": "DETTES DE FINANCEMENT (C) 12 904 271,80",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 7.702736,
+       "unite_source": "DH",
+       "valeur_source": "7 702 735,97",
+       "document": "Involys_RFA_2023.pdf",
+       "page": 32,
+       "citation": "TRESORERIE PASSIF TOTAL III 7 702 735,97",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.219512,
+       "unite_source": "DH",
+       "valeur_source": "219 511,62",
+       "document": "Involys_RFA_2023.pdf",
+       "page": 31,
+       "citation": "TRESORERIE - ACTIF TOTAL III 219 511,62",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFA_2023.pdf",
+       "page": 31,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; séparateurs à l'anglaise dans la pièce, écrits ici à la française"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -9.3,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382 716",
+     "document": "Involys_RFA_2023.pdf",
+     "page": 56,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382 716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé ; 382,716 imprimé à l'anglaise"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Involys_AGO_28_06_24.pdf",
+     "page": 1,
+     "citation": "Affectation du Résultat de l'exercice",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "ligne imprimée « Report à nouveau : 20.403.785,85 Dhs » ; projet d'affectation soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2024": {
+   "type": "annuel",
+   "cloture": "2024-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 37.516822,
+     "unite_source": "DH",
+     "valeur_source": "37 516 821,87",
+     "document": "Involys_RFA_2024.pdf",
+     "page": 33,
+     "citation": "Chiffres d'affaires 37 516 821,87",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 46.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 24",
+      "arbitrage": "la source tierce ajoute les immobilisations produites par l'entreprise pour elle-même ; la ligne « Chiffres d'affaires » de la pièce est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 15.359512,
+     "unite_source": "DH",
+     "valeur_source": "15 359 511,82",
+     "document": "Involys_RFA_2025.pdf",
+     "page": 36,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 15 359 511,82",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés) ; colonne « exercice précédent » du rapport 2025 : le rapport 2024 n'imprime pas l'état des soldes de gestion ; ligne repérée par le calcul, voir l'exercice 2025"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 1.664692,
+     "unite_source": "DH",
+     "valeur_source": "1 664 692,50",
+     "document": "Involys_RFA_2024.pdf",
+     "page": 33,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 1 664 692,50",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1.7,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.123469,
+     "unite_source": "DH",
+     "valeur_source": "123 469,25",
+     "document": "Involys_RFA_2024.pdf",
+     "page": 32,
+     "citation": "Résultat net de l'exercice (2) -123 469,25",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.1,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -0.1,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 90.25295,
+     "unite_source": "DH",
+     "valeur_source": "90 252 949,60",
+     "document": "Involys_RFA_2024.pdf",
+     "page": 32,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 90 252 949,60",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 90.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 19.395471,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 19.4,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 24"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 8.672952,
+       "unite_source": "DH",
+       "valeur_source": "8 672 951,73",
+       "document": "Involys_RFA_2024.pdf",
+       "page": 32,
+       "citation": "DETTES DE FINANCEMENT (C) 8 672 951,73",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 11.075354,
+       "unite_source": "DH",
+       "valeur_source": "11 075 353,52",
+       "document": "Involys_RFA_2024.pdf",
+       "page": 32,
+       "citation": "TRESORERIE PASSIF TOTAL III 11 075 353,52",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.25494,
+       "unite_source": "DH",
+       "valeur_source": "254 940,40",
+       "document": "Involys_RFA_2024.pdf",
+       "page": 31,
+       "citation": "TRESORERIE - ACTIF TOTAL III 254 940,40",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFA_2024.pdf",
+       "page": 31,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -9.8,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382 716",
+     "document": "Involys_RFA_2024.pdf",
+     "page": 55,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382 716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Involys_AGO_26_06_25_erratum.pdf",
+     "page": 1,
+     "citation": "Affectation du Résultat de l'exercice",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "ligne imprimée « Report à nouveau : 20.280.326,10 Dhs » ; projet d'affectation soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2025": {
+   "type": "annuel",
+   "cloture": "2025-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 37.387849,
+     "unite_source": "DH",
+     "valeur_source": "37 387 849,45",
+     "document": "Involys_RFA_2025.pdf",
+     "page": 34,
+     "citation": "Chiffres d'affaires 37 387 849,45",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": 13.708308,
+     "unite_source": "DH",
+     "valeur_source": "13 708 308,03",
+     "document": "Involys_RFA_2025.pdf",
+     "page": 36,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION ( E.B.E ) 13 708 308,03",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; comprend les immobilisations produites par l'entreprise pour elle-même (frais de développement activés) ; libellés de l'état décalés par rapport aux montants : ligne repérée par le calcul (valeur ajoutée 38 032 841,31 − impôts et taxes 289 588,74 − charges de personnel 24 034 944,54)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 0.315065,
+     "unite_source": "DH",
+     "valeur_source": "315 064,97",
+     "document": "Involys_RFA_2025.pdf",
+     "page": 34,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 315 064,97",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.116179,
+     "unite_source": "DH",
+     "valeur_source": "116 178,88",
+     "document": "Involys_RFA_2025.pdf",
+     "page": 33,
+     "citation": "Résultat net de l'exercice (2) 116 178,88",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 90.369128,
+     "unite_source": "DH",
+     "valeur_source": "90 369 128,48",
+     "document": "Involys_RFA_2025.pdf",
+     "page": 33,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 90 369 128,48",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 16.406628,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 5.706874,
+       "unite_source": "DH",
+       "valeur_source": "5 706 874,15",
+       "document": "Involys_RFA_2025.pdf",
+       "page": 33,
+       "citation": "DETTES DE FINANCEMENT (C) 5 706 874,15",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 11.0474,
+       "unite_source": "DH",
+       "valeur_source": "11 047 400,10",
+       "document": "Involys_RFA_2025.pdf",
+       "page": 33,
+       "citation": "TRESORERIE PASSIF TOTAL III 11 047 400,10",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.249751,
+       "unite_source": "DH",
+       "valeur_source": "249 750,77",
+       "document": "Involys_RFA_2025.pdf",
+       "page": 32,
+       "citation": "TRESORERIE - ACTIF TOTAL III 249 750,77",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFA_2025.pdf",
+       "page": 32,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; libellés de l'actif circulant décalés : titres de placement repérés par leur montant, inchangé depuis 2020"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 382716.0,
+     "unite_source": "actions",
+     "valeur_source": "382 716",
+     "document": "Involys_RFA_2025.pdf",
+     "page": 57,
+     "citation": "NOMBRE DE TITRES Exercice actuel 382 716",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Involys_AGO_26_06_26.pdf",
+     "page": 1,
+     "citation": "Affectation du Résultat de l'exercice",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "ligne imprimée « Report à nouveau : 20.402.314,42 Dhs » ; projet d'affectation soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2019": {
+   "type": "semestriel",
+   "cloture": "2019-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 19.771512,
+     "unite_source": "DH",
+     "valeur_source": "19.771.511,79",
+     "document": "Involys_S1_19.pdf",
+     "page": 1,
+     "citation": "Chiffres d'affaires 19.771.511,79",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 0.833943,
+     "unite_source": "DH",
+     "valeur_source": "833.942,74",
+     "document": "Involys_S1_19.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 833.942,74",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 1.880433,
+     "unite_source": "DH",
+     "valeur_source": "1.880.433,18",
+     "document": "Involys_S1_19.pdf",
+     "page": 1,
+     "citation": "Résultat net de l'exercice (2) 1.880.433,18",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; supérieur au résultat d'exploitation grâce au résultat financier (1.038.424,68 DH) et au non courant"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 92.435187,
+     "unite_source": "DH",
+     "valeur_source": "92.435.187,48",
+     "document": "Involys_S1_19.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 92.435.187,48",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 24.72071,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 6.5,
+       "unite_source": "DH",
+       "valeur_source": "6.500.000,00",
+       "document": "Involys_S1_19.pdf",
+       "page": 1,
+       "citation": "DETTES DE FINANCEMENT (C) 6.500.000,00",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 18.732488,
+       "unite_source": "DH",
+       "valeur_source": "18.732.488,21",
+       "document": "Involys_S1_19.pdf",
+       "page": 1,
+       "citation": "TRESORERIE PASSIF TOTAL III 18.732.488,21",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.413846,
+       "unite_source": "DH",
+       "valeur_source": "413.846,31",
+       "document": "Involys_S1_19.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF TOTAL III 413.846,31",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097932,
+       "unite_source": "DH",
+       "valeur_source": "97.931,60",
+       "document": "Involys_S1_19.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97.931,60",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2020": {
+   "type": "semestriel",
+   "cloture": "2020-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 19.041464,
+     "unite_source": "DH",
+     "valeur_source": "19 041 463,60",
+     "document": "Involys_RFS_juin_2020.pdf",
+     "page": 12,
+     "citation": "Chiffres d'affaires 19 041 463,60",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 2.747874,
+     "unite_source": "DH",
+     "valeur_source": "2 747 873,94",
+     "document": "Involys_RFS_juin_2020.pdf",
+     "page": 12,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 2 747 873,94",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 1.143489,
+     "unite_source": "DH",
+     "valeur_source": "1 143 489,02",
+     "document": "Involys_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Résultat net de l'exercice (2) 1 143 489,02",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 95.481467,
+     "unite_source": "DH",
+     "valeur_source": "95 481 466,94",
+     "document": "Involys_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 95 481 466,94",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 19.187413,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 15.264312,
+       "unite_source": "DH",
+       "valeur_source": "15 264 312,29",
+       "document": "Involys_RFS_juin_2020.pdf",
+       "page": 11,
+       "citation": "DETTES DE FINANCEMENT (C) 15 264 312,29",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 4.252094,
+       "unite_source": "DH",
+       "valeur_source": "4 252 093,72",
+       "document": "Involys_RFS_juin_2020.pdf",
+       "page": 11,
+       "citation": "TRESORERIE PASSIF TOTAL III 4 252 093,72",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.231098,
+       "unite_source": "DH",
+       "valeur_source": "231 097,69",
+       "document": "Involys_RFS_juin_2020.pdf",
+       "page": 10,
+       "citation": "TRESORERIE - ACTIF TOTAL III 231 097,69",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFS_juin_2020.pdf",
+       "page": 10,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2021": {
+   "type": "semestriel",
+   "cloture": "2021-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 21.224585,
+     "unite_source": "DH",
+     "valeur_source": "21 224 585,34",
+     "document": "Involys_RFS_21.pdf",
+     "page": 13,
+     "citation": "Chiffres d'affaires 21 224 585,34",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 4.356464,
+     "unite_source": "DH",
+     "valeur_source": "4 356 463,69",
+     "document": "Involys_RFS_21.pdf",
+     "page": 13,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 4 356 463,69",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 1.744995,
+     "unite_source": "DH",
+     "valeur_source": "1 744 995,02",
+     "document": "Involys_RFS_21.pdf",
+     "page": 12,
+     "citation": "Résultat net de l'exercice (2) 1 744 995,02",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 96.493885,
+     "unite_source": "DH",
+     "valeur_source": "96 493 885,28",
+     "document": "Involys_RFS_21.pdf",
+     "page": 12,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 96 493 885,28",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 28.858467,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 20.877651,
+       "unite_source": "DH",
+       "valeur_source": "20 877 650,96",
+       "document": "Involys_RFS_21.pdf",
+       "page": 12,
+       "citation": "DETTES DE FINANCEMENT (C) 20 877 650,96",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 8.357844,
+       "unite_source": "DH",
+       "valeur_source": "8 357 844,35",
+       "document": "Involys_RFS_21.pdf",
+       "page": 12,
+       "citation": "TRESORERIE PASSIF TOTAL III 8 357 844,35",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.279133,
+       "unite_source": "DH",
+       "valeur_source": "279 133,13",
+       "document": "Involys_RFS_21.pdf",
+       "page": 11,
+       "citation": "TRESORERIE - ACTIF TOTAL III 279 133,13",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFS_21.pdf",
+       "page": 11,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2022": {
+   "type": "semestriel",
+   "cloture": "2022-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 20.079975,
+     "unite_source": "DH",
+     "valeur_source": "20.079.975,46",
+     "document": "Involys_RFS_S1_22.pdf",
+     "page": 13,
+     "citation": "Chiffres d'affaires 20.079.975,46",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 3.264317,
+     "unite_source": "DH",
+     "valeur_source": "3.264.316,83",
+     "document": "Involys_RFS_S1_22.pdf",
+     "page": 13,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 3.264.316,83",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 2.388927,
+     "unite_source": "DH",
+     "valeur_source": "2.388.927,40",
+     "document": "Involys_RFS_S1_22.pdf",
+     "page": 12,
+     "citation": "Résultat net de l'exercice (2) 2.388.927,40",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 94.081512,
+     "unite_source": "DH",
+     "valeur_source": "94.081.512,04",
+     "document": "Involys_RFS_S1_22.pdf",
+     "page": 12,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 94.081.512,04",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 27.260371,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 17.064277,
+       "unite_source": "DH",
+       "valeur_source": "17.064.277,08",
+       "document": "Involys_RFS_S1_22.pdf",
+       "page": 12,
+       "citation": "DETTES DE FINANCEMENT (C) 17.064.277,08",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 10.752779,
+       "unite_source": "DH",
+       "valeur_source": "10.752.778,52",
+       "document": "Involys_RFS_S1_22.pdf",
+       "page": 12,
+       "citation": "TRESORERIE PASSIF TOTAL III 10.752.778,52",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.460485,
+       "unite_source": "DH",
+       "valeur_source": "460.485,45",
+       "document": "Involys_RFS_S1_22.pdf",
+       "page": 11,
+       "citation": "TRESORERIE - ACTIF TOTAL III 460.485,45",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.0962,
+       "unite_source": "DH",
+       "valeur_source": "96.200,00",
+       "document": "Involys_RFS_S1_22.pdf",
+       "page": 11,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 96.200,00",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2023": {
+   "type": "semestriel",
+   "cloture": "2023-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 14.152642,
+     "unite_source": "DH",
+     "valeur_source": "14 152 642,33",
+     "document": "Involys_RFS_2023.pdf",
+     "page": 12,
+     "citation": "Chiffres d'affaires 14 152 642,33",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -3.160596,
+     "unite_source": "DH",
+     "valeur_source": "3 160 595,59",
+     "document": "Involys_RFS_2023.pdf",
+     "page": 12,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) -3 160 595,59",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -3.920954,
+     "unite_source": "DH",
+     "valeur_source": "3 920 954,14",
+     "document": "Involys_RFS_2023.pdf",
+     "page": 11,
+     "citation": "Résultat net de l'exercice (2) -3 920 954,14",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 85.7668,
+     "unite_source": "DH",
+     "valeur_source": "85 766 799,61",
+     "document": "Involys_RFS_2023.pdf",
+     "page": 11,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 85 766 799,61",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; confirmé par l'attestation d'examen limité, p.13"
+    },
+    "dette_nette": {
+     "valeur_mdh": 21.342633,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 14.579084,
+       "unite_source": "DH",
+       "valeur_source": "14 579 084,34",
+       "document": "Involys_RFS_2023.pdf",
+       "page": 11,
+       "citation": "DETTES DE FINANCEMENT (C) 14 579 084,34",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 7.499063,
+       "unite_source": "DH",
+       "valeur_source": "7 499 062,99",
+       "document": "Involys_RFS_2023.pdf",
+       "page": 11,
+       "citation": "TRESORERIE PASSIF TOTAL III 7 499 062,99",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.637619,
+       "unite_source": "DH",
+       "valeur_source": "637 619,48",
+       "document": "Involys_RFS_2023.pdf",
+       "page": 10,
+       "citation": "TRESORERIE - ACTIF TOTAL III 637 619,48",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFS_2023.pdf",
+       "page": 10,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2024": {
+   "type": "semestriel",
+   "cloture": "2024-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 20.372819,
+     "unite_source": "DH",
+     "valeur_source": "20 372 819,28",
+     "document": "Involys_RFS_S1_24.pdf",
+     "page": 12,
+     "citation": "Chiffres d'affaires 20 372 819,28",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 2.141629,
+     "unite_source": "DH",
+     "valeur_source": "2 141 628,99",
+     "document": "Involys_RFS_S1_24.pdf",
+     "page": 12,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 2 141 628,99",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.707253,
+     "unite_source": "DH",
+     "valeur_source": "707 252,88",
+     "document": "Involys_RFS_S1_24.pdf",
+     "page": 11,
+     "citation": "Résultat net de l'exercice (2) 707 252,88",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 91.083672,
+     "unite_source": "DH",
+     "valeur_source": "91 083 671,73",
+     "document": "Involys_RFS_S1_24.pdf",
+     "page": 11,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 91 083 671,73",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 18.42188,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 10.189228,
+       "unite_source": "DH",
+       "valeur_source": "10 189 227,85",
+       "document": "Involys_RFS_S1_24.pdf",
+       "page": 11,
+       "citation": "DETTES DE FINANCEMENT (C) 10 189 227,85",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 8.559649,
+       "unite_source": "DH",
+       "valeur_source": "8 559 649,19",
+       "document": "Involys_RFS_S1_24.pdf",
+       "page": 11,
+       "citation": "TRESORERIE PASSIF TOTAL III 8 559 649,19",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.229102,
+       "unite_source": "DH",
+       "valeur_source": "229 102,49",
+       "document": "Involys_RFS_S1_24.pdf",
+       "page": 10,
+       "citation": "TRESORERIE - ACTIF TOTAL III 229 102,49",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFS_S1_24.pdf",
+       "page": 10,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2025": {
+   "type": "semestriel",
+   "cloture": "2025-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 22.020312,
+     "unite_source": "DH",
+     "valeur_source": "22 020 312,26",
+     "document": "Involys_RFS_S1_25.pdf",
+     "page": 12,
+     "citation": "Chiffres d'affaires 22 020 312,26",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 3.79189,
+     "unite_source": "DH",
+     "valeur_source": "3 791 889,78",
+     "document": "Involys_RFS_S1_25.pdf",
+     "page": 12,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) 3 791 889,78",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 2.81795,
+     "unite_source": "DH",
+     "valeur_source": "2 817 949,81",
+     "document": "Involys_RFS_S1_25.pdf",
+     "page": 11,
+     "citation": "Résultat net de l'exercice (2) 2 817 949,81",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 93.070899,
+     "unite_source": "DH",
+     "valeur_source": "93 070 899,41",
+     "document": "Involys_RFS_S1_25.pdf",
+     "page": 11,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 93 070 899,41",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 13.852915,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 6.939275,
+       "unite_source": "DH",
+       "valeur_source": "6 939 275,00",
+       "document": "Involys_RFS_S1_25.pdf",
+       "page": 11,
+       "citation": "DETTES DE FINANCEMENT (C) 6 939 275,00",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 7.100541,
+       "unite_source": "DH",
+       "valeur_source": "7 100 540,81",
+       "document": "Involys_RFS_S1_25.pdf",
+       "page": 11,
+       "citation": "TRESORERIE PASSIF TOTAL III 7 100 540,81",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.089006,
+       "unite_source": "DH",
+       "valeur_source": "89 005,70",
+       "document": "Involys_RFS_S1_25.pdf",
+       "page": 10,
+       "citation": "TRESORERIE - ACTIF TOTAL III 89 005,70",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFS_S1_25.pdf",
+       "page": 10,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; point décimal dans la pièce, écrit ici avec une virgule"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2026": {
+   "type": "semestriel",
+   "cloture": "2026-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 14.372027,
+     "unite_source": "DH",
+     "valeur_source": "14 372 027,42",
+     "document": "Involys_RFS_S1_26.pdf",
+     "page": 12,
+     "citation": "Chiffres d'affaires 14 372 027,42",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; hors immobilisations produites par l'entreprise pour elle-même, inscrites sur leur propre ligne"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -1.539782,
+     "unite_source": "DH",
+     "valeur_source": "1 539 782,43",
+     "document": "Involys_RFS_S1_26.pdf",
+     "page": 12,
+     "citation": "RESULTAT D'EXPLOITATION ( I - II ) -1 539 782,43",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -3.815024,
+     "unite_source": "DH",
+     "valeur_source": "3 815 023,63",
+     "document": "Involys_RFS_S1_26.pdf",
+     "page": 11,
+     "citation": "Résultat net de l'exercice (2) -3 815 023,63",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; la ligne est décalée au bilan ; montant du compte de résultat et de l'attestation p.13 ; charges non courantes de 2 032 388,71 DH"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 86.554105,
+     "unite_source": "DH",
+     "valeur_source": "86 554 104,85",
+     "document": "Involys_RFS_S1_26.pdf",
+     "page": 11,
+     "citation": "TOTAL DES CAPITAUX PROPRES (a) 86 554 104,85",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 0.394241,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 4.339787,
+       "unite_source": "DH",
+       "valeur_source": "4 339 786,72",
+       "document": "Involys_RFS_S1_26.pdf",
+       "page": 11,
+       "citation": "DETTES DE FINANCEMENT (C) 4 339 786,72",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 9.342241,
+       "unite_source": "DH",
+       "valeur_source": "9 342 241,04",
+       "document": "Involys_RFS_S1_26.pdf",
+       "page": 11,
+       "citation": "TRESORERIE PASSIF TOTAL III 9 342 241,04",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 13.189892,
+       "unite_source": "DH",
+       "valeur_source": "13 189 892,07",
+       "document": "Involys_RFS_S1_26.pdf",
+       "page": 10,
+       "citation": "TRESORERIE - ACTIF TOTAL III 13 189 892,07",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.097895,
+       "unite_source": "DH",
+       "valeur_source": "97 895,07",
+       "document": "Involys_RFS_S1_26.pdf",
+       "page": 10,
+       "citation": "TITRES ET VALEUR DE PLACEMENT (h) 97 895,07",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; trésorerie actif gonflée par 12 988 340,22 DH de chèques et valeurs à encaisser"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  }
+ },
+ "documents": {
+  "Avis_AGO_INVOLYS_290617_e.pdf": {
+   "fichier": "Avis_AGO_INVOLYS_290617_e.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_AGO_INVOLYS_290617%20e.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "7989b062e26fd7c28eb05c8782dd284cca667243883d4e059cd9c2b0edfc07ae",
+   "octets": 104164,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Communiqué : INVOLYS - Avis de convocation AGO du 29 juin 2017"
+  },
+  "Avis_Involys_AGM_26_06_20.pdf": {
+   "fichier": "Avis_Involys_AGM_26_06_20.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Involys_AGM_26_06_20.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "dfdc9f35a17eb134cfbfaa120de2e51c2b23bea142c41fce1b771826670876c6",
+   "octets": 208973,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Communiqué : Involys - Avis de convocation à l'AGM du 26 juin 2020"
+  },
+  "Avis_Involys_AGO_05_12_22_erratum.pdf": {
+   "fichier": "Avis_Involys_AGO_05_12_22_erratum.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Involys_AGO_05_12_22_erratum.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "56c4b0e299733fb71f6407181286d1bc76ac9cfbb113bad91949d3f748bc0e1d",
+   "octets": 476437,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Communiqué : Involys - Erratum relatif à l'avis de convocation à l'AGO du 5 décembre 2022"
+  },
+  "Avis_Involys_AGO_15_06_23.pdf": {
+   "fichier": "Avis_Involys_AGO_15_06_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Involys_AGO_15_06_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "9a67e9f667e8827613e4d35f66169a5596468c9db5bd7385eebdd122dfe5dd84",
+   "octets": 211273,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Communiqué : Involys - Avis de convocation à l'AGO du 15 juin 2023"
+  },
+  "Avis_Involys_AGO_26_06_25_erratum.pdf": {
+   "fichier": "Avis_Involys_AGO_26_06_25_erratum.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Involys_AGO_26_06_25_erratum.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "53aab0099f7bb30c8bda32a42c63633fb01f5ee2b966d93efe730c8537f534ff",
+   "octets": 202521,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Communiqué : Involys - Erratum sur l'avis de convocation à l'AGO du 26 juin 2025"
+  },
+  "Avis_Involys_AGO_26_06_26.pdf": {
+   "fichier": "Avis_Involys_AGO_26_06_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Involys_AGO_26_06_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "466e1b309e6cd8d623da7049495346063a73d3fd0c7c8f4d5be4940f4389397a",
+   "octets": 285745,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : Involys - Avis de convocation à l'AGO du 26 juin 2026"
+  },
+  "Avis_Involys_AGO_28_06_24.pdf": {
+   "fichier": "Avis_Involys_AGO_28_06_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Involys_AGO_28_06_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "e9679660fc3ee82c480a8b8cca028a7d399cdc00cd18912a5ceb7f93578811ac",
+   "octets": 225555,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Communiqué : Involys - Avis de convocation à l'AGO du 28 juin 2024"
+  },
+  "Avis_involys_AGO_25_06_18.pdf": {
+   "fichier": "Avis_involys_AGO_25_06_18.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_involys_AGO_25_06_18.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "19db0aa3ad3611310f391b2a85e5e8eed229b6bb4b0a1f18c8c9ece974da9d2d",
+   "octets": 480394,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Communiqué : Involys -Avis de convocation à l'AGO du 25 juin 2018"
+  },
+  "Involys-convocation-AGO-30-10-2021.pdf": {
+   "fichier": "Involys-convocation-AGO-30-10-2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys-convocation-AGO-30-10-2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "b2a126b66a3c0c9378bdc086806377bb1a9eae4c7bb011809b5e6e3b21de2283",
+   "octets": 191207,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Communiqué : Involys - Avis de convocation à l'assemblée générale ordinaire du 1er novembre 2021"
+  },
+  "Involys_2016.pdf": {
+   "fichier": "Involys_2016.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_2016.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-13",
+   "sha256": "c68cbf85fa615c10c6320f51bdea3f45f7253b4ce1203f3dd43fb8edeeb406ff",
+   "octets": 1142419,
+   "pages": 2,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Involys_2017.pdf": {
+   "fichier": "Involys_2017.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_2017.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "79706ada602ac392897e634e9711fea5daeae7278fc042a8a14568c4a0217aa9",
+   "octets": 4740627,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Comptes au 31/12/2017"
+  },
+  "Involys_2018.pdf": {
+   "fichier": "Involys_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-17",
+   "sha256": "111a9b31ff6d3c603bdbed1d93450df1ce31fa27775ad625c6115cd42954f78a",
+   "octets": 4538702,
+   "pages": 2,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Involys_RFA_2019_0.pdf": {
+   "fichier": "Involys_RFA_2019_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFA_2019_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-19",
+   "sha256": "caa21d6ae3adcb894fea419280afdac72d00c942421f50b3706afc02e6cd373b",
+   "octets": 3492767,
+   "pages": 74,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Involys_RFA_2020.pdf": {
+   "fichier": "Involys_RFA_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFA_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfa-2020",
+   "sha256": "2c01f80eee27be5f3b55e7b3f244efee939214a2ca2148b1afff7db8c8f5596d",
+   "octets": 5037003,
+   "pages": 81,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Involys_RFA_2021.pdf": {
+   "fichier": "Involys_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfa-2021",
+   "sha256": "139b6f249b04d224f22df22feaba6966e3b915a9ec83f674d418f6949709b008",
+   "octets": 2870893,
+   "pages": 74,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Involys_RFA_2022.pdf": {
+   "fichier": "Involys_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFA_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfa-2022",
+   "sha256": "6bc2aaa7317d4cfe05dbbee62b35a8b8310d6e0c8047d11af5d0f6fe90696db7",
+   "octets": 5259483,
+   "pages": 78,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Involys_RFA_2023.pdf": {
+   "fichier": "Involys_RFA_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFA_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfa-2023",
+   "sha256": "cea50a0b8be06cfb1d130ff7dea6ecd926d797022f0f137bbabd7e8943cadcb3",
+   "octets": 7908231,
+   "pages": 77,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Involys_RFA_2024.pdf": {
+   "fichier": "Involys_RFA_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFA_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-20",
+   "sha256": "c686290dd165e7dec2a276bd2342d7dddb4e11514e28e9acedc786112e44f912",
+   "octets": 8192961,
+   "pages": 76,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Involys_RFA_2025.pdf": {
+   "fichier": "Involys_RFA_2025.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFA_2025.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfa-2025",
+   "sha256": "90f27668c8d2a79d609d09e4ce3a09ab629f1b9cbf4b6c8ca00ea8910dac4283",
+   "octets": 6959773,
+   "pages": 78,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Involys_RFS_2023.pdf": {
+   "fichier": "Involys_RFS_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFS_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfs-juin-2023",
+   "sha256": "f2addd022145278c5da0e1112067a4a609989ee9e28f9755dc3e0363eebb37ec",
+   "octets": 1872465,
+   "pages": 13,
+   "type": "H1",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Involys_RFS_21.pdf": {
+   "fichier": "Involys_RFS_21.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFS_21.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfs-juin-2021",
+   "sha256": "070824fb213aaff0fff07b38251e182d86a24aac6e221932199877d2c1ec332d",
+   "octets": 738509,
+   "pages": 14,
+   "type": "H1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Involys_RFS_S1_22.pdf": {
+   "fichier": "Involys_RFS_S1_22.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFS_S1_22.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfd-juin-2022",
+   "sha256": "c522b741278637ed91d123e4a8fa9f30d998f4ee54b4170a81fb67f20be7256c",
+   "octets": 727744,
+   "pages": 14,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Involys_RFS_S1_24.pdf": {
+   "fichier": "Involys_RFS_S1_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFS_S1_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfs-juin-2024",
+   "sha256": "dd3ed932e8b969da7ca9ee2c2328700111920b2c530a3edb55a28d52123b8164",
+   "octets": 1633591,
+   "pages": 13,
+   "type": "H1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Involys_RFS_S1_25.pdf": {
+   "fichier": "Involys_RFS_S1_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFS_S1_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfs-juin-2025",
+   "sha256": "d2a7d147c46e17402c825742d5efb06562478f74bdf2ed315fc7c6327474ac3b",
+   "octets": 1865738,
+   "pages": 14,
+   "type": "H1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Involys_RFS_S1_26.pdf": {
+   "fichier": "Involys_RFS_S1_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFS_S1_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfs-juin-2026",
+   "sha256": "ef4eae2ab11f30306533a5ee259f11d6432930adf5e47ceaf94bd8de6da14405",
+   "octets": 2105892,
+   "pages": 14,
+   "type": "H1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Involys_RFS_juin_2020.pdf": {
+   "fichier": "Involys_RFS_juin_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_RFS_juin_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-rfs-juin-2020",
+   "sha256": "18821f549db4c89c8b1eab2458a459bdc1f0559524237fb3f3aebac90fbf8846",
+   "octets": 597104,
+   "pages": 13,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "Involys_S1_19.pdf": {
+   "fichier": "Involys_S1_19.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_S1_19.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/involys-18",
+   "sha256": "b5b8b4b44eca9a79f2349023c7583a9b3abcd38a5c89666839e73c1470443938",
+   "octets": 10873118,
+   "pages": 1,
+   "type": "H1",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "Involys_S2_16_e.pdf": {
+   "fichier": "Involys_S2_16_e.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Involys_S2_16_e.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2781",
+   "sha256": "da4c0fbd6a3f54b79408b736517709c67d2a7781450c6e787103394e4b481659",
+   "octets": 1143610,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Comptes sociaux au 31/12/2016 (dépôt du 2e semestre)"
+  }
+ },
+ "couverture": {
+  "attendues": 216,
+  "remplies": 118,
+  "supplementaires_remplis": 0,
+  "ecarts_ms_screener": 10,
+  "note": "Comptes SOCIAUX uniquement : la société dit ne pas établir de comptes consolidés, ses filiales étrangères n'ayant plus d'activité. Pas de tableau des flux de trésorerie."
+ }
+}

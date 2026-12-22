@@ -1,0 +1,4039 @@
+{
+ "schema": "etats_financiers/1",
+ "ticker": "REB",
+ "nom": "Rebab Company",
+ "emetteur_ammc_id": 2813,
+ "unite": "MDH",
+ "perimetre_principal": "social",
+ "archetype": "standard_nonfin",
+ "periodes": {
+  "FY2016": {
+   "type": "annuel",
+   "cloture": "2016-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.122573,
+     "unite_source": "DH",
+     "valeur_source": "122 573,33",
+     "document": "Rebab_2016_0.pdf",
+     "page": 1,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -122 573,33",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.100515,
+     "unite_source": "DH",
+     "valeur_source": "100 514,51",
+     "document": "Rebab_2016_0.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -100 514,51",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": -0.3,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 16",
+      "arbitrage": "la source tierce retire les intérêts, dividendes et jetons de présence que la pièce range dans les produits d'exploitation ; la ligne imprimée est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -3.73279,
+     "unite_source": "DH",
+     "valeur_source": "3 732 789,51",
+     "document": "Rebab_2016_0.pdf",
+     "page": 1,
+     "citation": ". Résultat net de l'exercice (2) -3 732 789,51",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -3.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; perte due aux provisions sur titres de participation (non courant)"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -3.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 44.229838,
+     "unite_source": "DH",
+     "valeur_source": "44 229 838,12",
+     "document": "Rebab_2016_0.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 44 229 838,12",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 44.2,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 16"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -0.583277,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.085036,
+       "unite_source": "DH",
+       "valeur_source": "85 035,89",
+       "document": "Rebab_2016_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 85 035,89",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.498241,
+       "unite_source": "DH",
+       "valeur_source": "498 240,55",
+       "document": "Rebab_2016_0.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 498 240,55",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -0.6,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 16"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les documents relevés de cet exercice (capital de 17 645 600 DH au nominal de 100 DH)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_AGO_22-05-2017.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2017": {
+   "type": "annuel",
+   "cloture": "2017-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.111815,
+     "unite_source": "DH",
+     "valeur_source": "111 814,92",
+     "document": "Rebab_2017.pdf",
+     "page": 1,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -111 814,92",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.091706,
+     "unite_source": "DH",
+     "valeur_source": "91 706,12",
+     "document": "Rebab_2017.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -91 706,12",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": -0.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 17",
+      "arbitrage": "la source tierce retire les intérêts, dividendes et jetons de présence que la pièce range dans les produits d'exploitation ; la ligne imprimée est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.394706,
+     "unite_source": "DH",
+     "valeur_source": "394 706,12",
+     "document": "Rebab_2017.pdf",
+     "page": 1,
+     "citation": ". Résultat net de l'exercice (2) -394 706,12",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.4,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -0.4,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 43.835132,
+     "unite_source": "DH",
+     "valeur_source": "43 835 132,00",
+     "document": "Rebab_2017.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 43 835 132,00",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 43.8,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 17"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -0.329905,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.3,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 17"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.002149,
+       "unite_source": "DH",
+       "valeur_source": "2 148,65",
+       "document": "Rebab_2017.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-PASSIF TOTAL III 2 148,65",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.081934,
+       "unite_source": "DH",
+       "valeur_source": "81 934,07",
+       "document": "Rebab_2017.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 81 934,07",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.25012,
+       "unite_source": "DH",
+       "valeur_source": "250 120,27",
+       "document": "Rebab_2017.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 250 120,27",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -0.1,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 17"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les documents relevés de cet exercice (capital de 17 645 600 DH au nominal de 100 DH)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_rebab_AGO_25062018.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2018": {
+   "type": "annuel",
+   "cloture": "2018-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.090117,
+     "unite_source": "DH",
+     "valeur_source": "90 116,60",
+     "document": "Rebab_S2_18.pdf",
+     "page": 1,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -90 116,60",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.070398,
+     "unite_source": "DH",
+     "valeur_source": "70 397,79",
+     "document": "Rebab_S2_18.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -70 397,79",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": -0.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 18",
+      "arbitrage": "la source tierce retire les intérêts, dividendes et jetons de présence que la pièce range dans les produits d'exploitation ; la ligne imprimée est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -12.840776,
+     "unite_source": "DH",
+     "valeur_source": "12 840 775,83",
+     "document": "Rebab_S2_18.pdf",
+     "page": 1,
+     "citation": ". Résultat net de l'exercice (2) -12 840 775,83",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -12.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; perte due aux provisions sur titres de participation (non courant) ; le tableau résumé du rapport 2019 (p.5) imprime -12 622,9 KDH pour 2018 : les comptes certifiés sont retenus"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -12.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 30.994356,
+     "unite_source": "DH",
+     "valeur_source": "30 994 356,17",
+     "document": "Rebab_S2_18.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 30 994 356,17",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 31.0,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 18"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -0.356843,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.189429,
+       "unite_source": "DH",
+       "valeur_source": "189 429,25",
+       "document": "Rebab_S2_18.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 189 429,25",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.167414,
+       "unite_source": "DH",
+       "valeur_source": "167 413,51",
+       "document": "Rebab_S2_18.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 167 413,51",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -1.3,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -4.2,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 18"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les documents relevés de cet exercice (capital de 17 645 600 DH au nominal de 100 DH)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_AGO_25_06_19.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende ; le report à nouveau de départ est imprimé avec un signe moins de trop"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2019": {
+   "type": "annuel",
+   "cloture": "2019-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.287898,
+     "unite_source": "DH",
+     "valeur_source": "287 897,80",
+     "document": "Rebab_2019_0.pdf",
+     "page": 1,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -287 897,80",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.268179,
+     "unite_source": "DH",
+     "valeur_source": "268 178,97",
+     "document": "Rebab_2019_0.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -268 178,97",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": -0.4,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 19",
+      "arbitrage": "la source tierce retire les intérêts, dividendes et jetons de présence que la pièce range dans les produits d'exploitation ; la ligne imprimée est retenue"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 2.195245,
+     "unite_source": "DH",
+     "valeur_source": "2 195 245,33",
+     "document": "Rebab_2019_0.pdf",
+     "page": 1,
+     "citation": ". Résultat net de l'exercice (2) 2 195 245,33",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; bénéfice dû à la cession d'une participation (non courant)"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 2.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 33.189602,
+     "unite_source": "DH",
+     "valeur_source": "33 189 601,50",
+     "document": "Rebab_2019_0.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 33 189 601,50",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 33.2,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -7.696955,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.240107,
+       "unite_source": "DH",
+       "valeur_source": "240 106,57",
+       "document": "Rebab_2019_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 240 106,57",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 7.456848,
+       "unite_source": "DH",
+       "valeur_source": "7 456 847,66",
+       "document": "Rebab_2019_0.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 7 456 847,66",
+       "entete_colonnes": "31/12/2019 | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -1.1,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 7.4,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les documents relevés de cet exercice (capital de 17 645 600 DH au nominal de 100 DH)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_AGM_29_06_20.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2020": {
+   "type": "annuel",
+   "cloture": "2020-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.269788,
+     "unite_source": "DH",
+     "valeur_source": "269.788,26",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 37,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -269.788,26",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » du rapport 2021 : le rapport 2020 n'imprime que des tableaux résumés en milliers, qui concordent (p.5 et 6)"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.340069,
+     "unite_source": "DH",
+     "valeur_source": "340.069,46",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 35,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -340.069,46",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.3,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » du rapport 2021 : le rapport 2020 n'imprime que des tableaux résumés en milliers, qui concordent (p.5 et 6)"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -4.845275,
+     "unite_source": "DH",
+     "valeur_source": "4.845.275,11",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 34,
+     "citation": ". Résultat net de l'exercice (2) -4.845.275,11",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": -3.9,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 20",
+      "arbitrage": "la source tierce lit le résultat CONSOLIDÉ (-3 931 KDH, rapport 2020 p.8) ; la série est en comptes sociaux"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » du rapport 2021 : le rapport 2020 n'imprime que des tableaux résumés en milliers, qui concordent (p.5 et 6)"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -3.9,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 28.344326,
+     "unite_source": "DH",
+     "valeur_source": "28.344.326,39",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 34,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 28.344.326,39",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 10.4,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 20",
+      "arbitrage": "la source tierce lit les capitaux propres CONSOLIDÉS (10 445 KDH, rapport 2020 p.8) ; la série est en comptes sociaux"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » du rapport 2021 : le rapport 2020 n'imprime que des tableaux résumés en milliers, qui concordent (p.5 et 6)"
+    },
+    "dette_nette": {
+     "valeur_mdh": -6.100268,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.138066,
+       "unite_source": "DH",
+       "valeur_source": "138.065,53",
+       "document": "Rebab_Company_RFA_2021.pdf",
+       "page": 33,
+       "citation": "TRESORERIE-ACTIF TOTAL III 138.065,53",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » du rapport 2021 : le rapport 2020 n'imprime que des tableaux résumés en milliers, qui concordent (p.5 et 6)"
+      },
+      "titres_placement": {
+       "valeur_mdh": 5.962202,
+       "unite_source": "DH",
+       "valeur_source": "5.962.202,29",
+       "document": "Rebab_Company_RFA_2021.pdf",
+       "page": 33,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 5.962.202,29",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » du rapport 2021 : le rapport 2020 n'imprime que des tableaux résumés en milliers, qui concordent (p.5 et 6)"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; colonne « exercice précédent » du rapport 2021 : le rapport 2020 n'imprime que des tableaux résumés en milliers, qui concordent (p.5 et 6) ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -0.1,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 176456.0,
+     "unite_source": "actions",
+     "valeur_source": "176.456",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 59,
+     "citation": "Nombre de titres Exercice précédent 176.456",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_Company_AGO_30_06_21.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2021": {
+   "type": "annuel",
+   "cloture": "2021-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.304301,
+     "unite_source": "DH",
+     "valeur_source": "304.300,93",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 37,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -304.300,93",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; le rapport 2022 donne -349 300,93 pour 2021 après reclassement des jetons de présence reçus ; valeur d'origine retenue"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.374582,
+     "unite_source": "DH",
+     "valeur_source": "374.582,13",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 35,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -374.582,13",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -4.12228,
+     "unite_source": "DH",
+     "valeur_source": "4.122.280,40",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 34,
+     "citation": ". Résultat net de l'exercice (2) -4.122.280,40",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; perte due aux provisions sur titres de participation (non courant)"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 24.222046,
+     "unite_source": "DH",
+     "valeur_source": "24.222.045,99",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 34,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 24.222.045,99",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -7.995746,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.056785,
+       "unite_source": "DH",
+       "valeur_source": "56.784,94",
+       "document": "Rebab_Company_RFA_2021.pdf",
+       "page": 33,
+       "citation": "TRESORERIE-ACTIF TOTAL III 56.784,94",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 7.938961,
+       "unite_source": "DH",
+       "valeur_source": "7.938.961,08",
+       "document": "Rebab_Company_RFA_2021.pdf",
+       "page": 33,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 7.938.961,08",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 176456.0,
+     "unite_source": "actions",
+     "valeur_source": "176.456",
+     "document": "Rebab_Company_RFA_2021.pdf",
+     "page": 59,
+     "citation": "Nombre de titres Exercice actuel 176.456",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_company_AGO_29_06_22.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2022": {
+   "type": "annuel",
+   "cloture": "2022-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.324963,
+     "unite_source": "DH",
+     "valeur_source": "324 962,74",
+     "document": "Rebab_company_RFA_2022.pdf",
+     "page": 26,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -324 962,74",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.365244,
+     "unite_source": "DH",
+     "valeur_source": "365 243,94",
+     "document": "Rebab_company_RFA_2022.pdf",
+     "page": 24,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -365 243,94",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": -27.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 22",
+      "arbitrage": "-27,6 MDH chez la source tierce n'apparaît pas au compte de résultat 2022 ; la pièce imprime -365 243,94 DH (p.24 et p.26)"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.221853,
+     "unite_source": "DH",
+     "valeur_source": "221 853,37",
+     "document": "Rebab_company_RFA_2022.pdf",
+     "page": 23,
+     "citation": ". Résultat net de l'exercice (2) -221 853,37",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": -0.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 24.000193,
+     "unite_source": "DH",
+     "valeur_source": "24 000 192,62",
+     "document": "Rebab_company_RFA_2022.pdf",
+     "page": 23,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 24 000 192,62",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 24.0,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -22.069515,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.069457,
+       "unite_source": "DH",
+       "valeur_source": "69 457,10",
+       "document": "Rebab_company_RFA_2022.pdf",
+       "page": 22,
+       "citation": "TRESORERIE-ACTIF TOTAL III 69 457,10",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 22.000058,
+       "unite_source": "DH",
+       "valeur_source": "22 000 058,30",
+       "document": "Rebab_company_RFA_2022.pdf",
+       "page": 22,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 22 000 058,30",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.2,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 13.8,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 176456.0,
+     "unite_source": "actions",
+     "valeur_source": "176 456",
+     "document": "Rebab_company_RFA_2022.pdf",
+     "page": 46,
+     "citation": "Nombre de titres Exercice actuel 176 456",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_AGM_26_06_23.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2023": {
+   "type": "annuel",
+   "cloture": "2023-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.321768,
+     "unite_source": "DH",
+     "valeur_source": "321.768,30",
+     "document": "Rebab_company_RFA_2023.pdf",
+     "page": 25,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -321.768,30",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; montants négatifs imprimés entre parenthèses"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.361659,
+     "unite_source": "DH",
+     "valeur_source": "361.659,50",
+     "document": "Rebab_company_RFA_2023.pdf",
+     "page": 23,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -361.659,50",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.4,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; montants négatifs imprimés entre parenthèses"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.217734,
+     "unite_source": "DH",
+     "valeur_source": "217.734,04",
+     "document": "Rebab_company_RFA_2023.pdf",
+     "page": 22,
+     "citation": ". Résultat net de l'exercice (2) 217.734,04",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; montants négatifs imprimés entre parenthèses"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 24.217927,
+     "unite_source": "DH",
+     "valeur_source": "24.217.926,66",
+     "document": "Rebab_company_RFA_2023.pdf",
+     "page": 22,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 24.217.926,66",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 24.2,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; montants négatifs imprimés entre parenthèses"
+    },
+    "dette_nette": {
+     "valeur_mdh": -22.006916,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.191761,
+       "unite_source": "DH",
+       "valeur_source": "191.761,04",
+       "document": "Rebab_company_RFA_2023.pdf",
+       "page": 21,
+       "citation": "TRESORERIE-ACTIF TOTAL III 191.761,04",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; montants négatifs imprimés entre parenthèses"
+      },
+      "titres_placement": {
+       "valeur_mdh": 21.815155,
+       "unite_source": "DH",
+       "valeur_source": "21.815.154,51",
+       "document": "Rebab_company_RFA_2023.pdf",
+       "page": 21,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 21.815.154,51",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule ; montants négatifs imprimés entre parenthèses"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; montants négatifs imprimés entre parenthèses ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.3,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 176456.0,
+     "unite_source": "actions",
+     "valeur_source": "176.456",
+     "document": "Rebab_company_RFA_2023.pdf",
+     "page": 46,
+     "citation": "Nombre de titres Exercice actuel 176.456",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_AGO_24_06_24.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2024": {
+   "type": "annuel",
+   "cloture": "2024-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.325279,
+     "unite_source": "DH",
+     "valeur_source": "325 279,44",
+     "document": "Rebab_company_RFA_2024.pdf",
+     "page": 25,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -325 279,44",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.355279,
+     "unite_source": "DH",
+     "valeur_source": "355 279,44",
+     "document": "Rebab_company_RFA_2024.pdf",
+     "page": 23,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -355 279,44",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.4,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; le tableau de gestion (p.4) y ajoute les produits financiers et affiche 325 KDH"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.591973,
+     "unite_source": "DH",
+     "valeur_source": "591 972,65",
+     "document": "Rebab_company_RFA_2024.pdf",
+     "page": 22,
+     "citation": ". Résultat net de l'exercice (2) 591 972,65",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 24.809899,
+     "unite_source": "DH",
+     "valeur_source": "24 809 899,31",
+     "document": "Rebab_company_RFA_2024.pdf",
+     "page": 22,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 24 809 899,31",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 24.8,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -22.082433,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.086049,
+       "unite_source": "DH",
+       "valeur_source": "86 049,44",
+       "document": "Rebab_company_RFA_2024.pdf",
+       "page": 21,
+       "citation": "TRESORERIE-ACTIF TOTAL III 86 049,44",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 21.996384,
+       "unite_source": "DH",
+       "valeur_source": "21 996 383,60",
+       "document": "Rebab_company_RFA_2024.pdf",
+       "page": 21,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 21 996 383,60",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 0.3,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 176456.0,
+     "unite_source": "actions",
+     "valeur_source": "176456",
+     "document": "Rebab_company_RFA_2024.pdf",
+     "page": 47,
+     "citation": "Nombre de titres Exercice actuel 176456",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_Company_AGO_23_06_25.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2025": {
+   "type": "annuel",
+   "cloture": "2025-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": -0.352899,
+     "unite_source": "DH",
+     "valeur_source": "352 898,99",
+     "document": "Rebab_company_RFA_2025.pdf",
+     "page": 25,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) -352 898,99",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.382899,
+     "unite_source": "DH",
+     "valeur_source": "382 898,99",
+     "document": "Rebab_company_RFA_2025.pdf",
+     "page": 23,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -382 898,99",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; le tableau de gestion (p.4) y ajoute les produits financiers et affiche 303 KDH"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 1.054255,
+     "unite_source": "DH",
+     "valeur_source": "1 054 255,05",
+     "document": "Rebab_company_RFA_2025.pdf",
+     "page": 22,
+     "citation": ". Résultat net de l'exercice (2) 1 054 255,05",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; le rapport de gestion (p.4, 5 et 9) écrit 1.028 KDH ; les comptes et la résolution soumise à l'assemblée donnent 1 054 255,05 DH, retenu"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 25.864154,
+     "unite_source": "DH",
+     "valeur_source": "25 864 154,36",
+     "document": "Rebab_company_RFA_2025.pdf",
+     "page": 22,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 25 864 154,36",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -22.517362,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.341931,
+       "unite_source": "DH",
+       "valeur_source": "341 931,26",
+       "document": "Rebab_company_RFA_2025.pdf",
+       "page": 21,
+       "citation": "TRESORERIE-ACTIF TOTAL III 341 931,26",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 22.175431,
+       "unite_source": "DH",
+       "valeur_source": "22 175 430,80",
+       "document": "Rebab_company_RFA_2025.pdf",
+       "page": 21,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 22 175 430,80",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 176456.0,
+     "unite_source": "actions",
+     "valeur_source": "176456",
+     "document": "Rebab_company_RFA_2025.pdf",
+     "page": 47,
+     "citation": "Nombre de titres Exercice actuel 176456",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital, total seul relevé"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Rebab_AGO_24_06_26.pdf",
+     "page": 1,
+     "citation": "Ainsi le report à nouveau atteint",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet d'affectation soumis à l'assemblée : tout le résultat va au report à nouveau, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2019": {
+   "type": "semestriel",
+   "cloture": "2019-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.150713,
+     "unite_source": "DH",
+     "valeur_source": "150 713,32",
+     "document": "Rebab_S1_19.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -150 713,32",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.153713,
+     "unite_source": "DH",
+     "valeur_source": "153 713,32",
+     "document": "Rebab_S1_19.pdf",
+     "page": 1,
+     "citation": ". Résultat net de l'exercice (2) -153 713,32",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 30.840643,
+     "unite_source": "DH",
+     "valeur_source": "30 840 642,85",
+     "document": "Rebab_S1_19.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 30 840 642,85",
+     "entete_colonnes": "30/06/2019 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -0.30047,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.023915,
+       "unite_source": "DH",
+       "valeur_source": "23 914,86",
+       "document": "Rebab_S1_19.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-PASSIF TOTAL III 23 914,86",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.156971,
+       "unite_source": "DH",
+       "valeur_source": "156 971,39",
+       "document": "Rebab_S1_19.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 156 971,39",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.167414,
+       "unite_source": "DH",
+       "valeur_source": "167 413,51",
+       "document": "Rebab_S1_19.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 167 413,51",
+       "entete_colonnes": "30/06/2019 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan ; titres de placement : montant identique à celui de fin 2018 dans la pièce"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2020": {
+   "type": "semestriel",
+   "cloture": "2020-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.190479,
+     "unite_source": "DH",
+     "valeur_source": "190 478,59",
+     "document": "Rebab_S1_20.pdf",
+     "page": 1,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -190 478,59",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.407086,
+     "unite_source": "DH",
+     "valeur_source": "407 085,98",
+     "document": "Rebab_S1_20.pdf",
+     "page": 1,
+     "citation": ". Résultat net de l'exercice (2) 407 085,98",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; bénéfice dû à une reprise de provision (non courant)"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 33.596687,
+     "unite_source": "DH",
+     "valeur_source": "33 596 687,48",
+     "document": "Rebab_S1_20.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 33 596 687,48",
+     "entete_colonnes": "30/06/2020 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -6.6136,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.250167,
+       "unite_source": "DH",
+       "valeur_source": "250 167,04",
+       "document": "Rebab_S1_20.pdf",
+       "page": 1,
+       "citation": "TRESORERIE-ACTIF TOTAL III 250 167,04",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 6.363433,
+       "unite_source": "DH",
+       "valeur_source": "6 363 432,56",
+       "document": "Rebab_S1_20.pdf",
+       "page": 1,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 6 363 432,56",
+       "entete_colonnes": "30/06/2020 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2021": {
+   "type": "semestriel",
+   "cloture": "2021-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.22685,
+     "unite_source": "DH",
+     "valeur_source": "226 850,01",
+     "document": "Rebab_RFS_JUIN_2021.pdf",
+     "page": 10,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -226 850,01",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.233128,
+     "unite_source": "DH",
+     "valeur_source": "233 127,69",
+     "document": "Rebab_RFS_JUIN_2021.pdf",
+     "page": 9,
+     "citation": ". Résultat net de l'exercice (2) -233 127,69",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 28.111199,
+     "unite_source": "DH",
+     "valeur_source": "28 111 198,70",
+     "document": "Rebab_RFS_JUIN_2021.pdf",
+     "page": 9,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 28 111 198,70",
+     "entete_colonnes": "30/06/2021 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -8.101495,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.056953,
+       "unite_source": "DH",
+       "valeur_source": "56 953,43",
+       "document": "Rebab_RFS_JUIN_2021.pdf",
+       "page": 8,
+       "citation": "TRESORERIE-ACTIF TOTAL III 56 953,43",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 8.044542,
+       "unite_source": "DH",
+       "valeur_source": "8 044 542,30",
+       "document": "Rebab_RFS_JUIN_2021.pdf",
+       "page": 8,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 8 044 542,30",
+       "entete_colonnes": "30/06/2021 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2022": {
+   "type": "semestriel",
+   "cloture": "2022-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.221119,
+     "unite_source": "DH",
+     "valeur_source": "221 118,60",
+     "document": "Rebab_company_RFS_juin_22.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -221 118,60",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.254005,
+     "unite_source": "DH",
+     "valeur_source": "254 004,89",
+     "document": "Rebab_company_RFS_juin_22.pdf",
+     "page": 7,
+     "citation": ". Résultat net de l'exercice (2) -254 004,89",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 23.968041,
+     "unite_source": "DH",
+     "valeur_source": "23 968 041,10",
+     "document": "Rebab_company_RFS_juin_22.pdf",
+     "page": 7,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 23 968 041,10",
+     "entete_colonnes": "30/06/2022 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -22.055248,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.114261,
+       "unite_source": "DH",
+       "valeur_source": "114 261,27",
+       "document": "Rebab_company_RFS_juin_22.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 114 261,27",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 21.940987,
+       "unite_source": "DH",
+       "valeur_source": "21 940 987,44",
+       "document": "Rebab_company_RFS_juin_22.pdf",
+       "page": 6,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 21 940 987,44",
+       "entete_colonnes": "30/06/2022 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2023": {
+   "type": "semestriel",
+   "cloture": "2023-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.169058,
+     "unite_source": "DH",
+     "valeur_source": "169 057,64",
+     "document": "Rebab_company_RFS_2023.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -169 057,64",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.090873,
+     "unite_source": "DH",
+     "valeur_source": "90 873,17",
+     "document": "Rebab_company_RFS_2023.pdf",
+     "page": 7,
+     "citation": ". Résultat net de l'exercice (2) -90 873,17",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 23.909319,
+     "unite_source": "DH",
+     "valeur_source": "23 909 319,45",
+     "document": "Rebab_company_RFS_2023.pdf",
+     "page": 7,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 23 909 319,45",
+     "entete_colonnes": "30/06/2023 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -22.072568,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.064377,
+       "unite_source": "DH",
+       "valeur_source": "64 377,16",
+       "document": "Rebab_company_RFS_2023.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 64 377,16",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 22.008191,
+       "unite_source": "DH",
+       "valeur_source": "22 008 191,27",
+       "document": "Rebab_company_RFS_2023.pdf",
+       "page": 6,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 22 008 191,27",
+       "entete_colonnes": "30/06/2023 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2024": {
+   "type": "semestriel",
+   "cloture": "2024-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.204252,
+     "unite_source": "DH",
+     "valeur_source": "204 251,81",
+     "document": "Rebab_company_RFS_juin_24.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -204 251,81",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; le tableau de gestion (p.3) y ajoute les produits financiers et affiche 473,6 KDH"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.46316,
+     "unite_source": "DH",
+     "valeur_source": "463 159,78",
+     "document": "Rebab_company_RFS_juin_24.pdf",
+     "page": 7,
+     "citation": ". Résultat net de l'exercice (2) 463 159,78",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 24.681086,
+     "unite_source": "DH",
+     "valeur_source": "24 681 086,44",
+     "document": "Rebab_company_RFS_juin_24.pdf",
+     "page": 7,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 24 681 086,44",
+     "entete_colonnes": "30/06/2024 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -22.187444,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.091987,
+       "unite_source": "DH",
+       "valeur_source": "91 987,13",
+       "document": "Rebab_company_RFS_juin_24.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 91 987,13",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 22.095457,
+       "unite_source": "DH",
+       "valeur_source": "22 095 457,40",
+       "document": "Rebab_company_RFS_juin_24.pdf",
+       "page": 6,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 22 095 457,40",
+       "entete_colonnes": "30/06/2024 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2025": {
+   "type": "semestriel",
+   "cloture": "2025-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.215504,
+     "unite_source": "DH",
+     "valeur_source": "215 503,92",
+     "document": "Rebab_Company_RFS_S1_25.pdf",
+     "page": 8,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -215 503,92",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; le tableau de gestion (p.3) affiche -189,9 KDH, produits financiers compris"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.399198,
+     "unite_source": "DH",
+     "valeur_source": "399 197,70",
+     "document": "Rebab_Company_RFS_S1_25.pdf",
+     "page": 7,
+     "citation": ". Résultat net de l'exercice (2) 399 197,70",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 25.209097,
+     "unite_source": "DH",
+     "valeur_source": "25 209 097,01",
+     "document": "Rebab_Company_RFS_S1_25.pdf",
+     "page": 7,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 25 209 097,01",
+     "entete_colonnes": "30/06/2025 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -21.912659,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.400636,
+       "unite_source": "DH",
+       "valeur_source": "400 636,33",
+       "document": "Rebab_Company_RFS_S1_25.pdf",
+       "page": 6,
+       "citation": "TRESORERIE-ACTIF TOTAL III 400 636,33",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 21.512023,
+       "unite_source": "DH",
+       "valeur_source": "21 512 022,80",
+       "document": "Rebab_Company_RFS_S1_25.pdf",
+       "page": 6,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 21 512 022,80",
+       "entete_colonnes": "30/06/2025 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2026": {
+   "type": "semestriel",
+   "cloture": "2026-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : société de participations, le rapport dit que son activité ne génère pas de chiffre d'affaires",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "état des soldes de gestion absent du dépôt semestriel (l'EBE n'est donc pas imprimé)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.132847,
+     "unite_source": "DH",
+     "valeur_source": "132 846,59",
+     "document": "Rebab_Company_S1_26.pdf",
+     "page": 4,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) -132 846,59",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; le tableau de gestion affiche -114,9 KDH, produits financiers compris"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 0.017407,
+     "unite_source": "DH",
+     "valeur_source": "17 407,05",
+     "document": "Rebab_Company_S1_26.pdf",
+     "page": 3,
+     "citation": ". Résultat net de l'exercice (2) 17 407,05",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 25.881561,
+     "unite_source": "DH",
+     "valeur_source": "25 881 561,41",
+     "document": "Rebab_Company_S1_26.pdf",
+     "page": 3,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 25 881 561,41",
+     "entete_colonnes": "30/06/2026 | période précédente",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": -21.914497,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif - titres_placement — trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social (aucune dette de financement). Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 0.192975,
+       "unite_source": "DH",
+       "valeur_source": "192 975,16",
+       "document": "Rebab_Company_S1_26.pdf",
+       "page": 2,
+       "citation": "TRESORERIE-ACTIF TOTAL III 192 975,16",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "titres_placement": {
+       "valeur_mdh": 21.721522,
+       "unite_source": "DH",
+       "valeur_source": "21 721 522,29",
+       "document": "Rebab_Company_S1_26.pdf",
+       "page": 2,
+       "citation": "TITRES ET VALEURS DE PLACEMENTS (H) 21 721 522,29",
+       "entete_colonnes": "30/06/2026 | période précédente",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucune dette de financement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  }
+ },
+ "documents": {
+  "Avis_Rebab_AGM_26_06_23.pdf": {
+   "fichier": "Avis_Rebab_AGM_26_06_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_AGM_26_06_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "1122f991800dc8b377d4b6a533baf6f07ee9783cc04df52ddb516623d639f326",
+   "octets": 1622774,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation pour l'AGM du 26 juin 2023"
+  },
+  "Avis_Rebab_AGM_29_06_20.pdf": {
+   "fichier": "Avis_Rebab_AGM_29_06_20.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_AGM_29_06_20.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "7ea213e8051819d84ec5cfb569d05576bba1c6cd9927df0812c486786d9d9212",
+   "octets": 157047,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation à l'AGM du 29 juin 2020"
+  },
+  "Avis_Rebab_AGO_22-05-2017.pdf": {
+   "fichier": "Avis_Rebab_AGO_22-05-2017.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_AGO_22-05-2017.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "5a81faa42ac41922a6665cb2936476e34251f24ce85e26b6dec79de16fc14006",
+   "octets": 1873928,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Communiqué : Rebab - Avis AGO du 22-05-2017"
+  },
+  "Avis_Rebab_AGO_24_06_24.pdf": {
+   "fichier": "Avis_Rebab_AGO_24_06_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_AGO_24_06_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "d373edf1d7fa36ec2c60f5d71f35106bb51255a77078722e32ed1d7ed56b041b",
+   "octets": 822634,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation à l'AGO du 24 juin 2024"
+  },
+  "Avis_Rebab_AGO_24_06_26.pdf": {
+   "fichier": "Avis_Rebab_AGO_24_06_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_AGO_24_06_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "89d4c93945b21ff08b7b1868639f73f11fd8e7186ef86a89bb3612b2a707e1d6",
+   "octets": 151813,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation à l'AGO du 24 juin 2026"
+  },
+  "Avis_Rebab_AGO_25_06_19.pdf": {
+   "fichier": "Avis_Rebab_AGO_25_06_19.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_AGO_25_06_19.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "8db88fef5973cadbea4dc760753e86e64d2e95b33093fc0d9fa9fb04e6e6abee",
+   "octets": 204895,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation à l'AGO du 25 juin 2019"
+  },
+  "Avis_Rebab_Company_AGO_23_06_25.pdf": {
+   "fichier": "Avis_Rebab_Company_AGO_23_06_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_Company_AGO_23_06_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "6120269f930814f9c8e53fa25c6542e29352bca73c4e6fd39c371f123b5ff913",
+   "octets": 1257833,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation à l'AGO du 23 juin 2025"
+  },
+  "Avis_Rebab_Company_AGO_30_06_21.pdf": {
+   "fichier": "Avis_Rebab_Company_AGO_30_06_21.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_Company_AGO_30_06_21.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "1c373d59dd419f49aae321c1bd26d1826bb416c9da805165b67b6d9fe898553f",
+   "octets": 365829,
+   "pages": 2,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation à l'AGO du 30 juin 2021"
+  },
+  "Avis_Rebab_company_AGO_29_06_22.pdf": {
+   "fichier": "Avis_Rebab_company_AGO_29_06_22.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Rebab_company_AGO_29_06_22.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "a0f4227eead5e1ee2d62a8a1a0c6abb5da2f2dc777f7f01814bacfafdf390208",
+   "octets": 847465,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation à l'AGO du 29 juin 2022"
+  },
+  "Avis_rebab_AGO_25062018.pdf": {
+   "fichier": "Avis_rebab_AGO_25062018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_rebab_AGO_25062018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "67090643a99078e26b569d2ce89e1977d3399b63e51cc24e6529631885fe0406",
+   "octets": 2048519,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Communiqué : Rebab Company - Avis de convocation pour l'AGO du 25 06 2017"
+  },
+  "Rebab_2016_0.pdf": {
+   "fichier": "Rebab_2016_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_2016_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-0",
+   "sha256": "34820e71cc08475d088e575796e27189caeb615ea508612ca64b65040c44b7ec",
+   "octets": 4312864,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Rebab_2017.pdf": {
+   "fichier": "Rebab_2017.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_2017.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "7f3d6509c30d5212e97ba4163e1ea8c890023de75f920cdb5d96e2cd4ca843d2",
+   "octets": 5559117,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Comptes au 31/12/2017"
+  },
+  "Rebab_2019_0.pdf": {
+   "fichier": "Rebab_2019_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_2019_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-16",
+   "sha256": "e5d659cbc09e22a5e6fdd23dbca9327fbd97c68b6c9675494d0b5c33009f36fe",
+   "octets": 1909410,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "Rebab_Company_RFA_2021.pdf": {
+   "fichier": "Rebab_Company_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_Company_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfa-2021",
+   "sha256": "1b784798e067ed5f4192e52aa7b1212884b988a47c0f595c076a3f9861a8a9aa",
+   "octets": 2072613,
+   "pages": 63,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Rebab_Company_RFS_S1_25.pdf": {
+   "fichier": "Rebab_Company_RFS_S1_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_Company_RFS_S1_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfs-juin-2025",
+   "sha256": "57a1f2e113504a017e97859579b2f84dcd93ddfe47b7804c33f271968f3f73b8",
+   "octets": 339323,
+   "pages": 10,
+   "type": "H1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Rebab_Company_S1_26.pdf": {
+   "fichier": "Rebab_Company_S1_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_Company_S1_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "73f49d257ea1d97c68e9f84b65eff1ae5ce10dd637f3333ce8c8f8060ff950e0",
+   "octets": 1137747,
+   "pages": 6,
+   "type": "H1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Communiqué : Rebab Company - Résultats financiers du 1er semestre 2026"
+  },
+  "Rebab_RFS_JUIN_2021.pdf": {
+   "fichier": "Rebab_RFS_JUIN_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_RFS_JUIN_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfs-juin-2021",
+   "sha256": "9a82e460bcafa50c3f9be684cb5faad61f69d2442a8bc0de0d5e776ed7c542bc",
+   "octets": 599075,
+   "pages": 16,
+   "type": "H1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Rebab_S1_19.pdf": {
+   "fichier": "Rebab_S1_19.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_S1_19.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-15",
+   "sha256": "db25eae1c7ee4aecee2c401507be67a3decdf17eb8b6ed87f528e231d02c6467",
+   "octets": 879734,
+   "pages": 1,
+   "type": "H1",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "Rebab_S1_20.pdf": {
+   "fichier": "Rebab_S1_20.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_S1_20.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2813",
+   "sha256": "c952573a0dc3cd8d5bbc9813782210ddc06a9597df5318f1413a9366d653ccba",
+   "octets": 1641674,
+   "pages": 2,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Communiqué : Rebab Company - Résultats financiers du 1er semestre 2020"
+  },
+  "Rebab_S2_18.pdf": {
+   "fichier": "Rebab_S2_18.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_S2_18.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-13",
+   "sha256": "69fe110ed7b074aeba1000dab7512dc590ccc962f6b7a085a9d7f75904642b27",
+   "octets": 2733355,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports sociaux 2eme semestre"
+  },
+  "Rebab_company_RFA_2022.pdf": {
+   "fichier": "Rebab_company_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab%20company_RFA_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfa-2022",
+   "sha256": "f443b81b8e371ba47fa076ae11109b4e6612e03b433baf354131c705608e41cc",
+   "octets": 1314039,
+   "pages": 50,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Rebab_company_RFA_2023.pdf": {
+   "fichier": "Rebab_company_RFA_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_company_RFA_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfa-2023",
+   "sha256": "625b6ac7c6156eb1de4a88301af89c7a457ab1224c70f4d81dff546ac1547a64",
+   "octets": 1540922,
+   "pages": 50,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Rebab_company_RFA_2024.pdf": {
+   "fichier": "Rebab_company_RFA_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_company_RFA_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfa-2024",
+   "sha256": "be1128f882e3815415e323f8d4d8f9878fe4fa20182d95f2250f18cfe1ce37b0",
+   "octets": 975516,
+   "pages": 51,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Rebab_company_RFA_2025.pdf": {
+   "fichier": "Rebab_company_RFA_2025.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_company_RFA_2025.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfa-2025",
+   "sha256": "29b29cb8f00b9e3e5cbc39e5c6c6465c03e49e52d2ec261885f0afe75c3586bf",
+   "octets": 1090265,
+   "pages": 51,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Rebab_company_RFS_2023.pdf": {
+   "fichier": "Rebab_company_RFS_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_company_RFS_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfs-juin-2023",
+   "sha256": "a247e4b84345eba7cc33aaa62367f563855054a14832b0a9d4e0ed3f8861b8f4",
+   "octets": 567314,
+   "pages": 11,
+   "type": "H1",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Rebab_company_RFS_juin_22.pdf": {
+   "fichier": "Rebab_company_RFS_juin_22.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_company_RFS_juin_22.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfs-juin-2022",
+   "sha256": "3ae8462c400ba36ca6fdcff4c6238ff6e68b6f380b7378f05137d4e9d0d63116",
+   "octets": 867449,
+   "pages": 11,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Rebab_company_RFS_juin_24.pdf": {
+   "fichier": "Rebab_company_RFS_juin_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Rebab_company_RFS_juin_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/rebab-company-rfs-juin-2024",
+   "sha256": "0720c0d35142d0206fd8267518ee3d0d5e1d34d4635d07d0514427a802879c59",
+   "octets": 585002,
+   "pages": 11,
+   "type": "H1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports 1er semestre"
+  }
+ },
+ "couverture": {
+  "attendues": 216,
+  "remplies": 98,
+  "supplementaires_remplis": 0,
+  "ecarts_ms_screener": 7,
+  "note": "Comptes SOCIAUX : société de participations (hôtellerie, mines), sans chiffre d'affaires. Des comptes consolidés par mise en équivalence existent seulement pour 2019, 2020 et 2021 (capitaux propres consolidés : 14 376, 10 445 et 8 704 KDH) ; la série reste en social, seule base publiée sur dix exercices."
+ }
+}
