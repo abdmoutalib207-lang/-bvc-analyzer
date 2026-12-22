@@ -5,11 +5,11 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **76** ; sans : **6** (DIS, DLM, IBM, LBG, LPH, NRJ), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **77** ; sans : **5** (DIS, DLM, IBM, LPH, NRJ), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **4962** · concordant **5954** · ecart **257** · ms_indique_non_publie **1457** · non_verifie **3779**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **5208** · concordant **5977** · ecart **257** · ms_indique_non_publie **1457** · non_verifie **3780**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 257.
-- Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
+- Dette nette, notre calcul face au chiffre de la société : **107** paires, dont **70** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
 
@@ -59,7 +59,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | IMI | oui | 2016–2025 (10) | 8 | 19.2 | 1.01 | 45.8 | 2 | 8 |  | 13 | 27 | 65 |
 | INV | oui | 2016–2025 (10) | 8 | — | 0.42 | 40.6 | 2 | 80 |  | 18 |  | 54 |
 | JET | oui | 2017–2025 (9) | 8 | 21.3 | 3.04 | 30.6 | 5 | 6 | 29 | 17 | 27 |  |
-| LBG | **non** — comptes de Retail Holding à relever, ceux de Label'Vie gardés à part sous leur nom | — | — | — | — | — | 1 |  |  |  |  |  |
+| LBG | oui | 2023–2025 (3) | 2 | — | — | — | 1 | 8 |  | 197 |  | 11 |
 | LBV (non coté) | oui | 2016–2025 (10) | 8 | — | — | — | — | 8 | 3 |  | 33 | 22 |
 | LES | oui | 2016–2025 (10) | 8 | — | 4.13 | 32.7 | 2 | 8 |  | 18 | 9 | 21 |
 | LHM | oui | 2016–2025 (10) | 7 | 17.4 | 2.99 | 41.2 | 5 |  |  | 89 | 16 | 18 |
@@ -146,6 +146,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | IMI | 109 | 6 | 0 | 128 | 0 | 27 |
 | INV | 35 | 10 | 0 | 201 | 0 | 24 |
 | JET | 114 | 0 | 0 | 13 | 50 | 39 |
+| LBG | 23 | 0 | 0 | 246 | 0 | 1 |
 | LBV | 128 | 1 | 0 | 10 | 52 | 32 |
 | LES | 138 | 6 | 0 | 28 | 16 | 46 |
 | LHM | 109 | 17 | 0 | 73 | 19 | 33 |
@@ -270,6 +271,10 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | IAM | FY2024 | 22 463.0 | 22 436.0 | -27.0 | — | concordant | Maroc_Teecom_Document_enregistrement_universel_2024.pdf, p. 157 |
 | IAM | FY2025 | 17 637.0 | 17 610.0 | -27.0 | — | concordant | Maroc_Telecom_Document_enregistrement_universel_2025.pdf, p. 172 |
 | IAM | H1-2026 | 18 223.0 | 18 194.0 | -29.0 | — | concordant | Maroc_Telecom_RFS_S1_26.pdf, p. 11 |
+| LBG | FY2023 | 5 320.0 | 5 320.0 | 0.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 320 |
+| LBG | FY2024 | 6 005.0 | 6 006.0 | 1.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 320 |
+| LBG | FY2025 | 7 394.0 | 7 395.0 | 1.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 320 |
+| LBG | H1-2026 | 7 691.0 | 7 690.0 | -1.0 | — | concordant | Fusion_LBV_RH_034_2026.pdf, p. 365 |
 | MSA | FY2021 | 1 027.6 | 1 027.6 | 0.0 | — | concordant | Marsa_Maroc_RFA_2022.pdf, p. 96 |
 | MSA | FY2022 | 342.1 | 342.1 | 0.0 | — | concordant | Marsa_Maroc_RFA_2022.pdf, p. 96 |
 | MSA | FY2023 | 24.4 | 24.4 | 0.0 | — | concordant | Marsa_Maroc_RFA_2023.pdf, p. 111 |
