@@ -186,6 +186,9 @@ _RAISONS = (
     # Colorado (20/12/2026) : comptes sociaux AVEC tableau des flux aux rapports semestriels
     (r"^sans objet \(comptes sociaux\)",
      "Sans objet : comptes sociaux uniquement, sans part du groupe ni intérêts minoritaires."),
+    # Rebab Company (22/12/2026)
+    (r"^sans objet : société de participations",
+     "Sans objet : société de participations ; son rapport dit que son activité ne génère pas de chiffre d'affaires."),
     # Balima (22/12/2026) : le compte consolidé du semestre n'imprime que les produits d'exploitation
     (r"^chiffre d'affaires consolidé non imprimé",
      "Non relevé : le compte consolidé du semestre n'imprime que « Produits d'exploitation », qui comprend "
