@@ -95,7 +95,7 @@ def test_annexion_sur_data_json():
     data = json.loads((RACINE / "data.json").read_text(encoding="utf-8"))
     calcul = FT.annexer_trimestre(data["tickers"])
     releves = [t for t, v in calcul.items() if v and v["etat"] == "releve"]
-    # 73 fichiers T3-2026, dont LBV radié (hors data.json depuis le 15/12/2026).
+    # 74 fichiers T3-2026, dont LBV radié (hors data.json depuis le 15/12/2026).
     assert len(releves) >= 70
     sans = [x["symbol"] for x in data["tickers"] if "trimestre" not in x]
     assert all(calcul[t] is None for t in sans)
@@ -118,3 +118,11 @@ def test_le_terminal_affiche_le_pli():
     assert "trimestre:t.trimestre" in s
     assert 'Pli titre={`Dernier trimestre (${r.trimestre.periode})`}' in s
     assert "non audités" in s
+
+
+def test_exercice_decale_le_cumul_est_dit_sur_six_mois():
+    """Cartier Saada (exercice avril-mars) : son cumul de 6 mois n'est jamais présenté comme un cumul de 9 mois."""
+    b = FT.bloc_trimestre(JEUX["CAR"])
+    libs = {l["cle"]: l["libelle"] for l in b["lignes"]}
+    assert "ca_9m" not in libs and "6 mois" in libs["ca_6m"]
+    assert any(p["libelle"] == "Exercice" and "avril" in p["texte"] for p in b["precisions"])
