@@ -574,7 +574,8 @@ def prendre_prix_live(ligne, seance):
     )
 
 
-def recalculer_variation(ticker, price, chg, candles, seance, asof_prix=""):
+def recalculer_variation(ticker, price, chg, candles, seance, asof_prix="",
+                         reference_servie=None, dividendes=None):
     """Recalcule la variation depuis la dernière clôture connue. Renvoie `chg`.
 
     Les sources renvoient parfois `variation=0` alors que le cours a bougé —
@@ -655,6 +656,18 @@ def recalculer_variation(ticker, price, chg, candles, seance, asof_prix=""):
         veille = _cloture_precedente(candles, seance) or 0
     except Exception:
         return chg
+    # Un dividende détaché depuis notre dernière clôture : la Bourse a baissé la
+    # référence d'autant (IMI, 21/12/2026).
+    _ref_div = reference_ex_dividende(ticker, candles, veille, asof_prix or seance,
+                                      reference_servie, dividendes)
+    if _ref_div:
+        logger.info(f"  {ticker}: dividende détaché — variation calculée sur la référence"
+                    f" {_ref_div} (dernière clôture {veille})")
+        veille = _ref_div
+        # Sous le centime, la variation est nulle : celle de la source ou
+        # celle calculée plus haut sur la clôture d'avant ne vaut plus.
+        if abs(price - veille) <= 0.01:
+            return 0.0
     if veille <= 0 or abs(price - veille) <= 0.01:
         return chg
     calcule = round((price - veille) / veille * 100, 2)
@@ -728,6 +741,58 @@ def reference_d_admission(ticker: str, jour: str) -> float | None:
     except (TypeError, ValueError):
         return None
     return prix if prix > 0 else None
+
+
+def _charger_dividendes_detaches(chemin: Path | None = None) -> dict:
+    """Le calendrier des détachements ({ticker: [{detachement, montant_ajuste_split…}]})."""
+    f = chemin or Path(__file__).parent / "datasets" / "dividendes_bvc.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8")).get("dividendes") or {}
+    except (OSError, ValueError, AttributeError) as e:
+        logger.warning(f"calendrier des dividendes illisible ({e}) — variation non ajustée des détachements")
+        return {}
+
+
+def reference_ex_dividende(ticker, candles, veille, jour, servie=None, dividendes=None):
+    """La base de la variation quand un dividende a été DÉTACHÉ entre notre
+    dernière clôture (exclue) et la séance `jour` (incluse) ; None sinon.
+
+    ⚠️ 22/12/2026 — IMMORENTE INVEST. Dividende de 1,00 DH détaché le 21/12 : la
+    Bourse a ramené la référence de 91,69 à 90,69 (bulletin de la cote du
+    21/12, colonne « cours de référence »). Le moteur est resté sur la clôture
+    de 91,69 : à 91,00 il publiait −0,75 % au lieu de +0,34 %. Le contrôle de
+    chaîne a refusé la séance, à juste titre — et la séance refusée n'étant pas
+    enregistrée, la base est restée fausse le 22/12 (91,69 au lieu de 91,00) :
+    le refus s'entretenait seul. D'où la fenêtre « depuis notre dernière
+    clôture » et non « le jour même ».
+
+    Base retenue : la référence SERVIE par l'opérateur pour cette séance ; à
+    défaut, notre dernière clôture moins les dividendes détachés depuis.
+
+    Le détachement se lit au calendrier (R11), il ne se déduit pas d'un écart
+    de cours. AUCUNE bougie n'est touchée : seule la variation change de base.
+    """
+    if not veille or veille <= 0 or not jour or candles is None or "d" not in candles:
+        return None
+    jour = str(jour)[:10]
+    avant = [str(d)[:10] for d in candles["d"] if str(d)[:10] < jour]
+    if not avant:
+        return None
+    derniere = max(avant)
+    if dividendes is None:
+        dividendes = _charger_dividendes_detaches()
+    try:
+        total = sum(float(x.get("montant_ajuste_split") or x.get("montant") or 0)
+                    for x in dividendes.get(ticker) or []
+                    if derniere < str(x.get("detachement") or "")[:10] <= jour)
+    except (TypeError, ValueError):
+        return None
+    if total <= 0:
+        return None
+    if servie and float(servie) > 0:
+        return float(servie)
+    base = round(veille - total, 2)
+    return base if base > 0 else None
 
 
 def _reprise_sur_reference_inscrite(ticker: str) -> bool:
@@ -4727,6 +4792,7 @@ def run(dry_run=False, push=False, token=""):
         logger.info(f"Nouvelle session détectée ({_prev_date_str} → {_today_str}) — recalcul chg depuis clôtures")
 
     # 4. Traitement par ticker
+    _dividendes = _charger_dividendes_detaches()
     tickers_out = []
     passe1 = {}          # ce que `appliquer_note_sectorielle` relit, par titre
     for ticker in TICKERS:
@@ -5048,7 +5114,9 @@ def run(dry_run=False, push=False, token=""):
         # Si le résultat dépasse ±10% → anomalie de données → on garde 0 et on alerte.
         chg = recalculer_variation(ticker, price, chg,
                                    _candles_cache.get(ticker), IDB_ASOF,
-                                   asof_prix=prix_asof or "")
+                                   asof_prix=prix_asof or "",
+                                   reference_servie=_reference,
+                                   dividendes=_dividendes)
 
         # ── Titre suspendu : la référence de prix est la DERNIÈRE COTATION ──
         #

@@ -1609,3 +1609,26 @@ posée sur un indice doit l'être sur tous ceux qui lisent la même source.** Te
 `tests/test_masi_jour_sans_seance.py`. **Leçon (déjà tirée le 06/11, pas
 appliquée partout) : une date fictive ne participe jamais à un arbitrage. Et
 on ne lance pas le moteur un jour sans séance sans raison.**
+
+## Famille 39 — Un dividende détaché lu comme une baisse (21-22/12/2026)
+
+**Ce qui s'est passé.** Immorente Invest a détaché 1,00 DH le 21/12. La Bourse
+a ramené la référence de 91,69 à 90,69 (bulletin de la cote du 21/12). Le
+moteur a gardé notre clôture de 91,69 : à 91,00, il calculait −0,75 % au lieu de
++0,34 %. Le contrôle de chaîne a vu deux sens contraires et a mis le titre en
+quarantaine. Le cours était juste, c'est la variation qui ne l'était pas.
+
+**Pourquoi ça durait.** La séance refusée n'est pas enregistrée. Le lendemain,
+la base est donc restée 91,69 au lieu de 91,00, et la séance suivante a été
+refusée à son tour : **un refus peut fabriquer la cause du refus suivant.**
+Chaque passage du robot des prix finissait en échec.
+
+**Signal.** Un titre en quarantaine sur `arith.chg` ou `arith.chg_ecart`, dont
+`datasets/dividendes_bvc.json` porte un détachement après sa dernière bougie.
+
+**Parade.** `reference_ex_dividende()` dans `update_data.py` : si un dividende
+s'est détaché depuis notre dernière clôture, la variation se calcule sur la
+référence de l'opérateur (à défaut, clôture moins dividende). Le contrôle n'est
+pas assoupli, aucune bougie n'est ajustée. Tests :
+`tests/test_dividende_detache.py`. ⚠️ Le calendrier doit contenir le
+détachement AVANT la séance : la collecte du matin en a la charge.
