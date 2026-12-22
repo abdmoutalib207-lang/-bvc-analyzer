@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **73** ; sans : **9** (CAR, DIS, DLM, IBM, INV, LBG, LPH, NRJ, REB), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **74** ; sans : **8** (CAR, DIS, DLM, IBM, LBG, LPH, NRJ, REB), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **4338** · concordant **5874** · ecart **222** · ms_indique_non_publie **1457** · non_verifie **3708**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 222.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **4539** · concordant **5909** · ecart **232** · ms_indique_non_publie **1457** · non_verifie **3732**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 232.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -57,7 +57,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | IAM | oui | 2016–2025 (10) | 7 | 15.0 | 4.12 | 59.5 | 5 |  |  | 59 | 9 | 5 |
 | IBM | **non** | — | — | — | — | 38.3 | 1 |  |  |  |  |  |
 | IMI | oui | 2016–2025 (10) | 8 | 19.2 | 1.01 | 45.8 | 2 | 8 |  | 13 | 27 | 65 |
-| INV | **non** | — | — | — | 0.42 | 40.6 | 2 |  |  |  |  |  |
+| INV | oui | 2016–2025 (10) | 8 | — | 0.42 | 40.6 | 2 | 80 |  | 18 |  | 54 |
 | JET | oui | 2017–2025 (9) | 8 | 21.3 | 3.04 | 30.6 | 5 | 6 | 29 | 17 | 27 |  |
 | LBG | **non** — comptes de Retail Holding à relever, ceux de Label'Vie gardés à part sous leur nom | — | — | — | — | — | 1 |  |  |  |  |  |
 | LBV (non coté) | oui | 2016–2025 (10) | 8 | — | — | — | — | 8 | 3 |  | 33 | 22 |
@@ -143,6 +143,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | HPS | 118 | 0 | 0 | 88 | 34 | 30 |
 | IAM | 148 | 15 | 0 | 62 | 0 | 26 |
 | IMI | 109 | 6 | 0 | 128 | 0 | 27 |
+| INV | 35 | 10 | 0 | 201 | 0 | 24 |
 | JET | 114 | 0 | 0 | 13 | 50 | 39 |
 | LBV | 128 | 1 | 0 | 10 | 52 | 32 |
 | LES | 138 | 6 | 0 | 28 | 16 | 46 |

@@ -62,10 +62,10 @@ def test_les_titres_des_lots_sont_la():
     assert RELEVES_LISTE == [
     "ADH", "ADI", "AFI", "AFM", "AGM", "AKD", "ALU", "ARD", "ATL", "ATW", "BAL", "BCP", "BMC",
     "BOA", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "COL", "CSR", "CTM", "DAR",
-    "DHO", "DSW", "DTT", "ENK", "EQD", "FNB", "GAZ", "HAL", "HPS", "IAM", "IMI", "JET", "LBV",
-    "LES", "LHM", "M2M", "MDP", "MGL", "MIC", "MNG", "MOX", "MRL", "MSA", "MUT", "NEJ", "OUL",
-    "PPM", "RDS", "RIS", "S2M", "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SNP", "SOT", "SRM",
-    "STK", "STR", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF", "ZLD"]
+    "DHO", "DSW", "DTT", "ENK", "EQD", "FNB", "GAZ", "HAL", "HPS", "IAM", "IMI", "INV", "JET",
+    "LBV", "LES", "LHM", "M2M", "MDP", "MGL", "MIC", "MNG", "MOX", "MRL", "MSA", "MUT", "NEJ",
+    "OUL", "PPM", "RDS", "RIS", "S2M", "SAF", "SBS", "SGTM", "SLM", "SMI", "SNA", "SNP", "SOT",
+    "SRM", "STK", "STR", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE", "WAF", "ZLD"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():
