@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **71** ; sans : **11** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, NRJ, REB, S2M), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **72** ; sans : **10** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, NRJ, REB), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **4019** · concordant **5690** · ecart **221** · ms_indique_non_publie **1457** · non_verifie **3672**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 221.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **4163** · concordant **5795** · ecart **222** · ms_indique_non_publie **1457** · non_verifie **3692**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 222.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -80,7 +80,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | RDS | oui | 2019–2025 (7) | 5 | 236.0 | 1.12 | 39.8 | 5 | 8 | 39 |  | 47 | 48 |
 | REB | **non** | — | — | 21.0 | 0.55 | 38.6 | 2 |  |  |  |  |  |
 | RIS | oui | 2019–2025 (7) | 6 | 15.5 | 2.75 | 39.9 | 5 | 8 | 29 | 29 | 19 | 32 |
-| S2M | **non** | — | — | 10.4 | 2.40 | 45.6 | 2 |  |  |  |  |  |
+| S2M | oui | 2016–2025 (10) | 8 | 10.4 | 2.40 | 45.6 | 2 | 20 |  | 26 |  | 69 |
 | SAF | oui | 2016–2025 (10) | 8 | — | — | 51.8 | 1 | 98 |  | 12 | 2 |  |
 | SBS | oui | 2016–2025 (10) | 8 | 16.2 | 3.45 | 46.9 | 2 | 8 |  | 9 | 6 | 18 |
 | SGTM | oui | 2023–2025 (3) | 2 | 23.2 | 9.13 | 36.3 | 5 | 8 |  | 167 | 5 | 4 |
@@ -160,6 +160,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | PPM | 48 | 0 | 0 | 2 | 124 | 42 |
 | RDS | 0 | 0 | 0 | 0 | 0 | 128 |
 | RIS | 0 | 0 | 0 | 0 | 0 | 153 |
+| S2M | 105 | 1 | 0 | 144 | 0 | 20 |
 | SAF | 117 | 0 | 0 | 41 | 14 | 8 |
 | SBS | 122 | 13 | 0 | 19 | 41 | 21 |
 | SGTM | 0 | 0 | 0 | 0 | 0 | 38 |

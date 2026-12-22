@@ -1,0 +1,5195 @@
+{
+ "schema": "etats_financiers/1",
+ "ticker": "S2M",
+ "nom": "S.M Monétique (S2M)",
+ "emetteur_ammc_id": 14274,
+ "unite": "MDH",
+ "perimetre_principal": "consolide",
+ "archetype": "standard_nonfin",
+ "periodes": {
+  "FY2016": {
+   "type": "annuel",
+   "cloture": "2016-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 190.318357,
+     "unite_source": "DH",
+     "valeur_source": "190 318 357",
+     "document": "S2M_2016_0.pdf",
+     "page": 2,
+     "citation": "CHIFFRE D'AFFAIRES 190 318 357",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "ebe": {
+     "valeur_mdh": 37.966541,
+     "unite_source": "DH",
+     "valeur_source": "37 966 541",
+     "document": "S2M_2016_0.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 37 966 541",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 31.404242,
+     "unite_source": "DH",
+     "valeur_source": "31 404 242",
+     "document": "S2M_2016_0.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION 31 404 242",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 17.460281,
+     "unite_source": "DH",
+     "valeur_source": "17 460 281",
+     "document": "S2M_2016_0.pdf",
+     "page": 2,
+     "citation": "RESULTAT NET 17 460 281",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 76.484262,
+     "unite_source": "DH",
+     "valeur_source": "76 484 262",
+     "document": "S2M_2016_0.pdf",
+     "page": 2,
+     "citation": "FONDS PROPRES (A) 76 484 262",
+     "entete_colonnes": "31/12/2016 | 31/12/2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 71.600128,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 6.684,
+       "unite_source": "DH",
+       "valeur_source": "6 684 000",
+       "document": "S2M_2016_0.pdf",
+       "page": 2,
+       "citation": "DETTES DE FINANCEMENT (C) 6 684 000",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 66.544067,
+       "unite_source": "DH",
+       "valeur_source": "66 544 067",
+       "document": "S2M_2016_0.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - PASSIF TOTAL III 66 544 067",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.627939,
+       "unite_source": "DH",
+       "valeur_source": "1 627 939",
+       "document": "S2M_2016_0.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - ACTIF TOTAL III 1 627 939",
+       "entete_colonnes": "31/12/2016 | 31/12/2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812.070",
+     "document": "S2M_2016_0.pdf",
+     "page": 1,
+     "citation": "Soit pour 812.070 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de distribution du dividende"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 14.5,
+     "unite_source": "DH par action",
+     "valeur_source": "14,5",
+     "document": "CP_SM_post_AGO_29_06_17.pdf",
+     "page": 1,
+     "citation": "paiement du dividende de 14,5 Dhs par action le 28 septembre",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "voté par l'assemblée du 29/06/2017"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2017": {
+   "type": "annuel",
+   "cloture": "2017-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 214.27849,
+     "unite_source": "DH",
+     "valeur_source": "214 278 490",
+     "document": "S2M_2017.pdf",
+     "page": 2,
+     "citation": "CHIFFRE D'AFFAIRES 214 278 490",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "ebe": {
+     "valeur_mdh": 49.436817,
+     "unite_source": "DH",
+     "valeur_source": "49 436 817",
+     "document": "S2M_2017.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 49 436 817",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 34.729371,
+     "unite_source": "DH",
+     "valeur_source": "34 729 371",
+     "document": "S2M_2017.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION 34 729 371",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 19.538132,
+     "unite_source": "DH",
+     "valeur_source": "19 538 132",
+     "document": "S2M_2017.pdf",
+     "page": 2,
+     "citation": "RESULTAT NET 19 538 132",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 84.247379,
+     "unite_source": "DH",
+     "valeur_source": "84 247 379",
+     "document": "S2M_2017.pdf",
+     "page": 2,
+     "citation": "FONDS PROPRES (A) 84 247 379",
+     "entete_colonnes": "31/12/2017 | 31/12/2016",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 64.665072,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 5.198667,
+       "unite_source": "DH",
+       "valeur_source": "5 198 667",
+       "document": "S2M_2017.pdf",
+       "page": 2,
+       "citation": "DETTES DE FINANCEMENT (C) 5 198 667",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 62.451947,
+       "unite_source": "DH",
+       "valeur_source": "62 451 947",
+       "document": "S2M_2017.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - PASSIF TOTAL III 62 451 947",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 2.985542,
+       "unite_source": "DH",
+       "valeur_source": "2 985 542",
+       "document": "S2M_2017.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - ACTIF TOTAL III 2 985 542",
+       "entete_colonnes": "31/12/2017 | 31/12/2016",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812.070",
+     "document": "S2M_2017.pdf",
+     "page": 1,
+     "citation": "Soit pour 812.070 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de distribution du dividende"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 15.5,
+     "unite_source": "DH par action",
+     "valeur_source": "15,5",
+     "document": "S2M_2017.pdf",
+     "page": 1,
+     "citation": "soit un dividende de DH 15,5 par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "résolution soumise à l'assemblée du 27/06/2018, qui a adopté l'ensemble des résolutions"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2018": {
+   "type": "annuel",
+   "cloture": "2018-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 229.62548,
+     "unite_source": "DH",
+     "valeur_source": "229 625 480",
+     "document": "S2M_2018.pdf",
+     "page": 2,
+     "citation": "CHIFFRE D'AFFAIRES 229 625 480",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "ebe": {
+     "valeur_mdh": 51.313291,
+     "unite_source": "DH",
+     "valeur_source": "51 313 291",
+     "document": "S2M_2018.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 51 313 291",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 31.97895,
+     "unite_source": "DH",
+     "valeur_source": "31 978 950",
+     "document": "S2M_2018.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION 31 978 950",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 20.312921,
+     "unite_source": "DH",
+     "valeur_source": "20 312 921",
+     "document": "S2M_2018.pdf",
+     "page": 2,
+     "citation": "RESULTAT NET 20 312 921",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 91.973215,
+     "unite_source": "DH",
+     "valeur_source": "91 973 215",
+     "document": "S2M_2018.pdf",
+     "page": 2,
+     "citation": "FONDS PROPRES (A) 91 973 215",
+     "entete_colonnes": "31/12/2018 | 31/12/2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule"
+    },
+    "dette_nette": {
+     "valeur_mdh": 57.853799,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement + trésorerie passif − trésorerie actif − titres et valeurs de placement du bilan social. Crédit-bail hors bilan non compris. Négatif = trésorerie nette. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 4.540667,
+       "unite_source": "DH",
+       "valeur_source": "4 540 667",
+       "document": "S2M_2018.pdf",
+       "page": 2,
+       "citation": "DETTES DE FINANCEMENT (C) 4 540 667",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 53.976197,
+       "unite_source": "DH",
+       "valeur_source": "53 976 197",
+       "document": "S2M_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - PASSIF TOTAL III 53 976 197",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 0.663065,
+       "unite_source": "DH",
+       "valeur_source": "663 065",
+       "document": "S2M_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - ACTIF TOTAL III 663 065",
+       "entete_colonnes": "31/12/2018 | 31/12/2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; comptes de la société seule"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; comptes de la société seule ; aucun titre de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812.070",
+     "document": "S2M_2018.pdf",
+     "page": 1,
+     "citation": "Soit pour 812.070 actions",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de distribution du dividende"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "CP_S2M_post_AGO_27_06_19.pdf",
+     "page": 1,
+     "citation": "L'AGO a décidé de porter en réserve l'ensemble du résultat de l'exercice 2018 et de sursoir à la distribution des dividendes.",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "le Directoire avait proposé une distribution ; l'assemblée du 27/06/2019 l'a écartée"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2019": {
+   "type": "annuel",
+   "cloture": "2019-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 215.013563,
+     "unite_source": "DH",
+     "valeur_source": "215 013 563",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Chiffre d'affaires 215 013 563",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 215.0,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 27.6,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 19"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 3.008494,
+     "unite_source": "DH",
+     "valeur_source": "3 008 494",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Résultat d'exploitation 3 008 494",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.0,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés ; changement de méthode en 2019 : chiffre d'affaires et en-cours des projets de solutions comptés à l'achèvement et non plus à l'avancement (rapport 2020, p.44), donc non comparable à 2018"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -33.305118,
+     "unite_source": "DH",
+     "valeur_source": "33 305 118",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Résultat net de l'ensemble consolidé -33 305 118",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -33.3,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -31.757857,
+     "unite_source": "DH",
+     "valeur_source": "31 757 857",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Résultat net part du Groupe -31 757 857",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -31.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -1.547261,
+     "unite_source": "DH",
+     "valeur_source": "1 547 261",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Intérêts minoritaires dans le résultat -1 547 261",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1.5,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 51.685415,
+     "unite_source": "DH",
+     "valeur_source": "51 685 415",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 49,
+     "citation": "Capitaux propres part du groupe 51 685 415",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 51.7,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+    },
+    "dette_nette": {
+     "valeur_mdh": 65.959746,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 66.0,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 19"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 21.901481,
+       "unite_source": "DH",
+       "valeur_source": "21 901 481",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Dettes de financement 21 901 481",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 50.203699,
+       "unite_source": "DH",
+       "valeur_source": "50 203 699",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Trésorerie - passif 50 203 699",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 5.734782,
+       "unite_source": "DH",
+       "valeur_source": "5 734 782",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Trésorerie - actif 5 734 782",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.410652,
+       "unite_source": "DH",
+       "valeur_source": "410 652",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Valeurs mobilières de placement 410 652",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 13.416779,
+     "unite_source": "DH",
+     "valeur_source": "13 416 779",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Flux net de Trésorerie généré par l'activité 13 416 779",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 13.4,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -50.738732,
+       "unite_source": "DH",
+       "valeur_source": "50 738 732",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 50,
+       "citation": "Trésorerie d'ouverture -50 738 732",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+      },
+      "cloture": {
+       "valeur_mdh": -44.468917,
+       "unite_source": "DH",
+       "valeur_source": "44 468 917",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 50,
+       "citation": "Trésorerie de clôture -44 468 917",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -16.554313,
+     "unite_source": "DH",
+     "valeur_source": "16 554 313",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Flux net de trésorerie liés aux opérations d'investissement -16 554 313",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812 070",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 39,
+     "citation": "C1 : Etat de répartition du capital social, Total, nombre de titres précédent 812 070",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "état de répartition du capital social (40 603 500 DH au nominal de 50 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "S2M_RFA_2019_0.pdf",
+     "page": 19,
+     "citation": "proposer à l'assemblée générale ordinaire d'affecter les résultats de l'exercice 2019 sur les autres réserves",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "proposition du Directoire : perte, aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2020": {
+   "type": "annuel",
+   "cloture": "2020-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 228.910682,
+     "unite_source": "DH",
+     "valeur_source": "228 910 682",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Chiffre d'affaires 228 910 682",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 228.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 27.8,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 20"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -0.58546,
+     "unite_source": "DH",
+     "valeur_source": "585 460",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Résultat d'exploitation -585 460",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page ; comprend un effet négatif non récurrent de 9 MDH lié au coût des travaux en cours (rapport 2020, p.44)"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -26.936702,
+     "unite_source": "DH",
+     "valeur_source": "26 936 702",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Résultat net de l'ensemble consolidé -26 936 702",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -26.9,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -23.792199,
+     "unite_source": "DH",
+     "valeur_source": "23 792 199",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Résultat net part du Groupe -23 792 199",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -23.8,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -3.144503,
+     "unite_source": "DH",
+     "valeur_source": "3 144 503",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Intérêts minoritaires dans le résultat -3 144 503",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -3.1,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 27.540078,
+     "unite_source": "DH",
+     "valeur_source": "27 540 078",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 49,
+     "citation": "Capitaux propres part du groupe 27 540 078",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 27.5,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 80.997839,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 81.0,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 20"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 43.518356,
+       "unite_source": "DH",
+       "valeur_source": "43 518 356",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Dettes de financement 43 518 356",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 44.881801,
+       "unite_source": "DH",
+       "valeur_source": "44 881 801",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Trésorerie - passif 44 881 801",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 7.00339,
+       "unite_source": "DH",
+       "valeur_source": "7 003 390",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Trésorerie - actif 7 003 390",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.398928,
+       "unite_source": "DH",
+       "valeur_source": "398 928",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 49,
+       "citation": "Valeurs mobilières de placement 398 928",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -10.310011,
+     "unite_source": "DH",
+     "valeur_source": "10 310 011",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Flux net de Trésorerie généré par l'activité -10 310 011",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -10.3,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -44.468917,
+       "unite_source": "DH",
+       "valeur_source": "44 468 917",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 50,
+       "citation": "Trésorerie d'ouverture -44 468 917",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      },
+      "cloture": {
+       "valeur_mdh": -37.878411,
+       "unite_source": "DH",
+       "valeur_source": "37 878 411",
+       "document": "S2M_RFA_2020.pdf",
+       "page": 50,
+       "citation": "Trésorerie de clôture -37 878 411",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -4.036722,
+     "unite_source": "DH",
+     "valeur_source": "4 036 722",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 50,
+     "citation": "Flux net de trésorerie liés aux opérations d'investissement -4 036 722",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -4.0,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812 070",
+     "document": "S2M_RFA_2020.pdf",
+     "page": 39,
+     "citation": "C1 : Etat de répartition du capital social, Total, nombre de titres 812 070",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 20"
+     },
+     "note": "état de répartition du capital social (40 603 500 DH au nominal de 50 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_S2M_AGO_30_06_21.pdf",
+     "page": 1,
+     "citation": "L'Assemblée Générale Ordinaire Annuelle décide d'affecter la perte nette comptable",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de résolution soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2021": {
+   "type": "annuel",
+   "cloture": "2021-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 263.175043,
+     "unite_source": "DH",
+     "valeur_source": "263 175 043",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 43,
+     "citation": "Chiffre d'affaires 263 175 043",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 263.2,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 90.7,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 21"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 59.209124,
+     "unite_source": "DH",
+     "valeur_source": "59 209 124",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 43,
+     "citation": "Résultat d'exploitation 59 209 124",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 59.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; gonflé par la ligne « Dotations d'exploitation », imprimée en produit net (+31 530 031 DH : reprises de provisions supérieures aux dotations), et compensé par un résultat non courant de −51 168 939 DH"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 1.168369,
+     "unite_source": "DH",
+     "valeur_source": "1 168 369",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 43,
+     "citation": "Résultat net de l'ensemble consolidé 1 168 369",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1.2,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 2.682146,
+     "unite_source": "DH",
+     "valeur_source": "2 682 146",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 43,
+     "citation": "Résultat net part du Groupe 2 682 146",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -1.513778,
+     "unite_source": "DH",
+     "valeur_source": "1 513 778",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 43,
+     "citation": "Intérêts minoritaires dans le résultat -1 513 778",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1.5,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 30.29434,
+     "unite_source": "DH",
+     "valeur_source": "30 294 340",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 42,
+     "citation": "Capitaux propres part du groupe 30 294 340",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 30.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 55.110872,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 55.1,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 21"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 41.635798,
+       "unite_source": "DH",
+       "valeur_source": "41 635 798",
+       "document": "S2M_RFA_2021.pdf",
+       "page": 42,
+       "citation": "Dettes de financement 41 635 798",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 29.383053,
+       "unite_source": "DH",
+       "valeur_source": "29 383 053",
+       "document": "S2M_RFA_2021.pdf",
+       "page": 42,
+       "citation": "Trésorerie - passif 29 383 053",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 15.907979,
+       "unite_source": "DH",
+       "valeur_source": "15 907 979",
+       "document": "S2M_RFA_2021.pdf",
+       "page": 42,
+       "citation": "Trésorerie - actif 15 907 979",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 31.066231,
+     "unite_source": "DH",
+     "valeur_source": "31 066 231",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 44,
+     "citation": "Flux net de Trésorerie généré par l'activité 31 066 231",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 31.1,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "lue sur le rendu de la page ; le rapport 2022 imprime 27 939 672 pour 2021 (reclassement de 3 126 558 d'immobilisations financières vers le besoin en fonds de roulement)",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -37.878411,
+       "unite_source": "DH",
+       "valeur_source": "37 878 411",
+       "document": "S2M_RFA_2021.pdf",
+       "page": 44,
+       "citation": "Trésorerie d'ouverture -37 878 411",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      },
+      "cloture": {
+       "valeur_mdh": -13.475074,
+       "unite_source": "DH",
+       "valeur_source": "13 475 074",
+       "document": "S2M_RFA_2021.pdf",
+       "page": 44,
+       "citation": "Trésorerie de clôture -13 475 074",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -4.931072,
+     "unite_source": "DH",
+     "valeur_source": "4 931 072",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 44,
+     "citation": "Flux net de trésorerie liés aux opérations d'investissement -4 931 072",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; le rapport 2022 imprime −1 804 514 pour 2021 (même reclassement)"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812 070",
+     "document": "S2M_RFA_2021.pdf",
+     "page": 34,
+     "citation": "C1 : Etat de répartition du capital social, Total, nombre de titres 812 070",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 21"
+     },
+     "note": "état de répartition du capital social (40 603 500 DH au nominal de 50 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "S2M-Avisconvoc-AGO27.06.2022.pdf",
+     "page": 1,
+     "citation": "d'affecter le bénéfice enregistré au titre de l'exercice 2021 au compte report à nouveau",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de résolution soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2022": {
+   "type": "annuel",
+   "cloture": "2022-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 279.61382,
+     "unite_source": "DH",
+     "valeur_source": "279 613 820",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 45,
+     "citation": "Chiffre d'affaires 279 613 820",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 279.6,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 42.9,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 22"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 22.487352,
+     "unite_source": "DH",
+     "valeur_source": "22 487 352",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 45,
+     "citation": "Résultat d'exploitation 22 487 352",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 22.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 17.039803,
+     "unite_source": "DH",
+     "valeur_source": "17 039 803",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 45,
+     "citation": "Résultat net de l'ensemble consolidé 17 039 803",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 17.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 20.323768,
+     "unite_source": "DH",
+     "valeur_source": "20 323 768",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 45,
+     "citation": "Résultat net part du Groupe 20 323 768",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.3,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -3.283965,
+     "unite_source": "DH",
+     "valeur_source": "3 283 965",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 45,
+     "citation": "Intérêts minoritaires dans le résultat -3 283 965",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -3.3,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 50.833794,
+     "unite_source": "DH",
+     "valeur_source": "50 833 794",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 44,
+     "citation": "Capitaux propres part du groupe 50 833 794",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 50.8,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 36.481727,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 36.5,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 22"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 29.14063,
+       "unite_source": "DH",
+       "valeur_source": "29 140 630",
+       "document": "S2M_RFA_2022.pdf",
+       "page": 44,
+       "citation": "Dettes de financement 29 140 630",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 23.275933,
+       "unite_source": "DH",
+       "valeur_source": "23 275 933",
+       "document": "S2M_RFA_2022.pdf",
+       "page": 44,
+       "citation": "Trésorerie - passif 23 275 933",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 15.934836,
+       "unite_source": "DH",
+       "valeur_source": "15 934 836",
+       "document": "S2M_RFA_2022.pdf",
+       "page": 44,
+       "citation": "Trésorerie - actif 15 934 836",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 23.484738,
+     "unite_source": "DH",
+     "valeur_source": "23 484 738",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 46,
+     "citation": "Flux net de Trésorerie généré par l'activité 23 484 738",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 23.5,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -13.475074,
+       "unite_source": "DH",
+       "valeur_source": "13 475 074",
+       "document": "S2M_RFA_2022.pdf",
+       "page": 46,
+       "citation": "Trésorerie d'ouverture -13 475 074",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      },
+      "cloture": {
+       "valeur_mdh": -7.341097,
+       "unite_source": "DH",
+       "valeur_source": "7 341 097",
+       "document": "S2M_RFA_2022.pdf",
+       "page": 46,
+       "citation": "Trésorerie de clôture -7 341 097",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -5.271739,
+     "unite_source": "DH",
+     "valeur_source": "5 271 739",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 46,
+     "citation": "Flux net de trésorerie liés aux opérations d'investissement -5 271 739",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -5.3,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812070",
+     "document": "S2M_RFA_2022.pdf",
+     "page": 35,
+     "citation": "C1 : Etat de répartition du capital social, Total, nombre de titres 812070",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 22"
+     },
+     "note": "état de répartition du capital social (40 603 500 DH au nominal de 50 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_S2M_AGo_22_06_23.pdf",
+     "page": 1,
+     "citation": "d'affecter le bénéfice enregistré au titre de l'exercice 2022 au compte report à nouveau",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de résolution soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2023": {
+   "type": "annuel",
+   "cloture": "2023-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 279.980937,
+     "unite_source": "DH",
+     "valeur_source": "279.980.937",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 47,
+     "citation": "Chiffre d'affaires 279.980.937",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 280.0,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 54.6,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 23"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 37.625661,
+     "unite_source": "DH",
+     "valeur_source": "37.625.661",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 47,
+     "citation": "Résultat d'exploitation 37.625.661",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 37.6,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 19.394165,
+     "unite_source": "DH",
+     "valeur_source": "19.394.165",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 47,
+     "citation": "Résultat net de l'ensemble consolidé 19.394.165",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 19.4,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 21.551405,
+     "unite_source": "DH",
+     "valeur_source": "21.551.405",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 47,
+     "citation": "Résultat net part du Groupe 21.551.405",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 21.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -2.15724,
+     "unite_source": "DH",
+     "valeur_source": "2.157.240",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 47,
+     "citation": "Intérêts minoritaires dans le résultat -2.157.240",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -2.2,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 72.401642,
+     "unite_source": "DH",
+     "valeur_source": "72.401.642",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 46,
+     "citation": "Capitaux propres part du groupe 72.401.642",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 72.4,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 3.391198,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.4,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 23"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 20.661996,
+       "unite_source": "DH",
+       "valeur_source": "20.661.996",
+       "document": "S2M_RFA_2023.pdf",
+       "page": 46,
+       "citation": "Dettes de financement 20.661.996",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 19.86993,
+       "unite_source": "DH",
+       "valeur_source": "19.869.930",
+       "document": "S2M_RFA_2023.pdf",
+       "page": 46,
+       "citation": "Trésorerie - passif 19.869.930",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 37.140728,
+       "unite_source": "DH",
+       "valeur_source": "37.140.728",
+       "document": "S2M_RFA_2023.pdf",
+       "page": 46,
+       "citation": "Trésorerie - actif 37.140.728",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 30.59527,
+     "unite_source": "DH",
+     "valeur_source": "30.595.270",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 48,
+     "citation": "Flux net de Trésorerie généré par l'activité 30.595.270",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 30.6,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -7.341097,
+       "unite_source": "DH",
+       "valeur_source": "7.341.097",
+       "document": "S2M_RFA_2023.pdf",
+       "page": 48,
+       "citation": "Trésorerie d'ouverture -7.341.097",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      },
+      "cloture": {
+       "valeur_mdh": 17.270798,
+       "unite_source": "DH",
+       "valeur_source": "17.270.798",
+       "document": "S2M_RFA_2023.pdf",
+       "page": 48,
+       "citation": "Trésorerie de clôture 17.270.798",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 2.256046,
+     "unite_source": "DH",
+     "valeur_source": "2.256.046",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 48,
+     "citation": "Flux net de trésorerie liés aux opérations d'investissement 2.256.046",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2.3,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812070",
+     "document": "S2M_RFA_2023.pdf",
+     "page": 36,
+     "citation": "C1 : Etat de répartition du capital social, Total, nombre de titres 812070",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 23"
+     },
+     "note": "état de répartition du capital social (40 603 500 DH au nominal de 50 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_S2M_AGO_27_06_24.pdf",
+     "page": 1,
+     "citation": "l'Assemblée Générale décide d'affecter le bénéfice enregistré au titre de l'exercice 2023 au compte report à nouveau",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de résolution soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2024": {
+   "type": "annuel",
+   "cloture": "2024-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 312.710114,
+     "unite_source": "DH",
+     "valeur_source": "312 710 114",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Chiffre d'affaires 312 710 114",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 312.7,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 57.1,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 24"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 44.299308,
+     "unite_source": "DH",
+     "valeur_source": "44 299 308",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Résultat d'exploitation 44 299 308",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 44.3,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 28.463643,
+     "unite_source": "DH",
+     "valeur_source": "28 463 643",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Résultat net de l'ensemble consolidé 28 463 643",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 28.5,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; le bilan du même rapport et le rapport 2025 impriment 28 464 006 (écart de 363 DH)"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 29.41348,
+     "unite_source": "DH",
+     "valeur_source": "29 413 480",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Résultat net part du Groupe 29 413 480",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 29.4,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page ; le rapport 2025 imprime 29 413 844 pour 2024"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -0.949838,
+     "unite_source": "DH",
+     "valeur_source": "949 838",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Intérêts minoritaires dans le résultat -949 838",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.9,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 103.027431,
+     "unite_source": "DH",
+     "valeur_source": "103 027 431",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Capitaux propres part du groupe 103 027 431",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 103.0,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": -24.861701,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement - tresorerie_actif - titres_placement — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": -19.9,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 24",
+      "arbitrage": "le tiers ne retranche pas les valeurs mobilières de placement (4,997 MDH), omises au bilan consolidé 2024 et imprimées au comparatif du rapport 2025 : 14,940 − 34,804 = −19,9 ; notre définition les retranche"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 14.939547,
+       "unite_source": "DH",
+       "valeur_source": "14 939 547",
+       "document": "S2M_RFA_2024.pdf",
+       "page": 27,
+       "citation": "Dettes de financement 14 939 547",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 34.803825,
+       "unite_source": "DH",
+       "valeur_source": "34 803 825",
+       "document": "S2M_RFA_2024.pdf",
+       "page": 27,
+       "citation": "Trésorerie - actif 34 803 825",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "titres_placement": {
+       "valeur_mdh": 4.997423,
+       "unite_source": "DH",
+       "valeur_source": "4 997 423",
+       "document": "S2M_RFA_2025.pdf",
+       "page": 25,
+       "citation": "Valeurs mobilières de placement 4 997 423",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "note": "lue sur le rendu de la page ; ligne omise au bilan consolidé du rapport 2024 (ses lignes d'actif circulant n'atteignent leur total qu'avec elle), imprimée en comparatif au rapport 2025 et présente au bilan social 2024 (4 997 422,62)"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "trésorerie nette ; aucune trésorerie passif imprimée (tiret) ; valeurs de placement lues au comparatif du rapport 2025, car omises au bilan consolidé 2024"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 26.564919,
+     "unite_source": "DH",
+     "valeur_source": "26 564 919",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Flux net de Trésorerie généré par l'activité 26 564 919",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 26.6,
+      "ms_libelle": "Flux de trésorerie d'exploitation",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": 17.270798,
+       "unite_source": "DH",
+       "valeur_source": "17 270 798",
+       "document": "S2M_RFA_2024.pdf",
+       "page": 27,
+       "citation": "Trésorerie d'ouverture 17 270 798",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      },
+      "cloture": {
+       "valeur_mdh": 34.803825,
+       "unite_source": "DH",
+       "valeur_source": "34 803 825",
+       "document": "S2M_RFA_2024.pdf",
+       "page": 27,
+       "citation": "Trésorerie de clôture 34 803 825",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -3.305164,
+     "unite_source": "DH",
+     "valeur_source": "3 305 164",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 27,
+     "citation": "Flux net de trésorerie liés aux opérations d'investissement -3 305 164",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -3.3,
+      "ms_libelle": "Flux d'investissement",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812070",
+     "document": "S2M_RFA_2024.pdf",
+     "page": 25,
+     "citation": "C1 : Etat de répartition du capital social, Total, nombre de titres 812070",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 24"
+     },
+     "note": "état de répartition du capital social (40 603 500 DH au nominal de 50 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_S2M_AGO_20_06_25.pdf",
+     "page": 1,
+     "citation": "l'Assemblée Générale décide d'affecter le bénéfice enregistré au titre de l'exercice 2024 au compte report à nouveau",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de résolution soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "FY2025": {
+   "type": "annuel",
+   "cloture": "2025-12-31",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 366.845581,
+     "unite_source": "DH",
+     "valeur_source": "366 845 581",
+     "document": "S2M_RFA_2025.pdf",
+     "page": 25,
+     "citation": "Chiffre d'affaires 366 845 581",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 366.8,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 64.8,
+      "ms_libelle": "EBE",
+      "ms_colonne": "Déc. 25"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 53.863016,
+     "unite_source": "DH",
+     "valeur_source": "53 863 016",
+     "document": "S2M_RFA_2025.pdf",
+     "page": 25,
+     "citation": "Résultat d'exploitation 53 863 016",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 53.9,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 32.558354,
+     "unite_source": "DH",
+     "valeur_source": "32 558 354",
+     "document": "S2M_RFA_2025.pdf",
+     "page": 25,
+     "citation": "Résultat net de l'ensemble consolidé 32 558 354",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 32.6,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 32.558354,
+     "unite_source": "DH",
+     "valeur_source": "32 558 354",
+     "document": "S2M_RFA_2025.pdf",
+     "page": 25,
+     "citation": "Résultat net part du Groupe 32 558 354",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 32.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page ; identique au résultat de l'ensemble : plus de minoritaires depuis la cession d'African Card Company (14/11/2024)"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH",
+     "valeur_source": "0",
+     "document": "S2M_RFA_2025.pdf",
+     "page": 25,
+     "citation": "Intérêts minoritaires dans le résultat 0",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 135.589205,
+     "unite_source": "DH",
+     "valeur_source": "135 589 205",
+     "document": "S2M_RFA_2025.pdf",
+     "page": 25,
+     "citation": "Capitaux propres part du groupe 135 589 205",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 135.6,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": -56.554289,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -56.6,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "Déc. 25"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 8.151347,
+       "unite_source": "DH",
+       "valeur_source": "8 151 347",
+       "document": "S2M_RFA_2025.pdf",
+       "page": 25,
+       "citation": "Dettes de financement 8 151 347",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 64.705636,
+       "unite_source": "DH",
+       "valeur_source": "64 705 636",
+       "document": "S2M_RFA_2025.pdf",
+       "page": 25,
+       "citation": "Trésorerie - actif 64 705 636",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune trésorerie passif imprimée (tiret) ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux non publié dans le rapport 2025 (bilan et compte de résultat consolidés seulement)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux non publié dans le rapport 2025 (bilan et compte de résultat consolidés seulement)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 812070.0,
+     "unite_source": "actions",
+     "valeur_source": "812070",
+     "document": "S2M_RFA_2025.pdf",
+     "page": 23,
+     "citation": "C1 : Etat de répartition du capital social, Total, nombre de titres 812070",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "Déc. 25"
+     },
+     "note": "état de répartition du capital social (40 603 500 DH au nominal de 50 DH)"
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_S2M_AGM_04_06_26.pdf",
+     "page": 3,
+     "citation": "l'Assemblée Générale décide d'affecter le bénéfice enregistré au titre de l'exercice 2025 au compte report à nouveau",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "projet de résolution soumis à l'assemblée : aucun dividende"
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2019": {
+   "type": "semestriel",
+   "cloture": "2019-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 108.905402,
+     "unite_source": "DH",
+     "valeur_source": "108.905.402",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Chiffre d'affaires 108.905.402",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 108.9,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport semestriel 2020 (en-tête « 01/06/2019 ») ; le dépôt du 1er semestre 2019 est social"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 8.9,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 19"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -8.183707,
+     "unite_source": "DH",
+     "valeur_source": "8.183.707",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Résultat d'exploitation -8.183.707",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -8.2,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport semestriel 2020 (en-tête « 01/06/2019 ») ; le dépôt du 1er semestre 2019 est social"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -12.012441,
+     "unite_source": "DH",
+     "valeur_source": "12.012.441",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Résultat net de l'ensemble consolidé -12.012.441",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -12.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport semestriel 2020 (en-tête « 01/06/2019 ») ; le dépôt du 1er semestre 2019 est social"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -10.162941,
+     "unite_source": "DH",
+     "valeur_source": "10.162.941",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Résultat net part du Groupe -10.162.941",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -10.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport semestriel 2020 (en-tête « 01/06/2019 ») ; le dépôt du 1er semestre 2019 est social"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -1.8495,
+     "unite_source": "DH",
+     "valeur_source": "1.849.500",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Intérêts minoritaires dans le résultat -1.849.500",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1.8,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 19"
+     },
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport semestriel 2020 (en-tête « 01/06/2019 ») ; le dépôt du 1er semestre 2019 est social"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": null,
+     "raison_null": "bilan au 30/06 consolidé non publié pour 2019 (dépôt social ; le comparatif du S1 2020 porte sur le 31/12/2019)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "bilan au 30/06 consolidé non publié pour 2019 (dépôt social ; le comparatif du S1 2020 porte sur le 31/12/2019)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié : la colonne « 06-2019 » du rapport semestriel 2020 porte les montants de l'exercice 2019 entier",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié : la colonne « 06-2019 » du rapport semestriel 2020 porte les montants de l'exercice 2019 entier",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2020": {
+   "type": "semestriel",
+   "cloture": "2020-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 106.571289,
+     "unite_source": "DH",
+     "valeur_source": "106.571.289",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Chiffre d'affaires 106.571.289",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 106.6,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 1.5,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": -13.83779,
+     "unite_source": "DH",
+     "valeur_source": "13.837.790",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Résultat d'exploitation -13.837.790",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -13.8,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -23.457602,
+     "unite_source": "DH",
+     "valeur_source": "23.457.602",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Résultat net de l'ensemble consolidé -23.457.602",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -23.5,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": -22.204326,
+     "unite_source": "DH",
+     "valeur_source": "22.204.326",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Résultat net part du Groupe -22.204.326",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -22.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -1.253277,
+     "unite_source": "DH",
+     "valeur_source": "1.253.277",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Intérêts minoritaires dans le résultat -1.253.277",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1.3,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 20"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 29.566031,
+     "unite_source": "DH",
+     "valeur_source": "29.566.031",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 10,
+     "citation": "Capitaux propres part du groupe 29.566.031",
+     "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 60.991888,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 21.232203,
+       "unite_source": "DH",
+       "valeur_source": "21.232.203",
+       "document": "S2M_RFS_juin_2020.pdf",
+       "page": 10,
+       "citation": "Dettes de financement 21.232.203",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 50.748264,
+       "unite_source": "DH",
+       "valeur_source": "50.748.264",
+       "document": "S2M_RFS_juin_2020.pdf",
+       "page": 10,
+       "citation": "Trésorerie - passif 50.748.264",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 10.580615,
+       "unite_source": "DH",
+       "valeur_source": "10.580.615",
+       "document": "S2M_RFS_juin_2020.pdf",
+       "page": 10,
+       "citation": "Trésorerie - actif 10.580.615",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.407964,
+       "unite_source": "DH",
+       "valeur_source": "407.964",
+       "document": "S2M_RFS_juin_2020.pdf",
+       "page": 10,
+       "citation": "Valeurs mobilières de placement 407.964",
+       "entete_colonnes": "30/06/2020 | 30/06/2019 (bilan : 31/12/2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 6.43445,
+     "unite_source": "DH",
+     "valeur_source": "6 434 450",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Flux net de Trésorerie généré par l'activité 6 434 450",
+     "entete_colonnes": "06-2020 | 06-2019 (montants de l'exercice 2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page",
+     "tresorerie": {
+      "ouverture": {
+       "valeur_mdh": -44.468917,
+       "unite_source": "DH",
+       "valeur_source": "44 468 917",
+       "document": "S2M_RFS_juin_2020.pdf",
+       "page": 11,
+       "citation": "Trésorerie d'ouverture -44 468 917",
+       "entete_colonnes": "06-2020 | 06-2019 (montants de l'exercice 2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      },
+      "cloture": {
+       "valeur_mdh": -40.16765,
+       "unite_source": "DH",
+       "valeur_source": "40 167 650",
+       "document": "S2M_RFS_juin_2020.pdf",
+       "page": 11,
+       "citation": "Trésorerie de clôture -40 167 650",
+       "entete_colonnes": "06-2020 | 06-2019 (montants de l'exercice 2019)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "note": "lue sur le rendu de la page"
+      }
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -1.634357,
+     "unite_source": "DH",
+     "valeur_source": "1 634 357",
+     "document": "S2M_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "Flux net de trésorerie liés aux opérations d'investissement -1 634 357",
+     "entete_colonnes": "06-2020 | 06-2019 (montants de l'exercice 2019)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 20"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2021": {
+   "type": "semestriel",
+   "cloture": "2021-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 120.529466,
+     "unite_source": "DH",
+     "valeur_source": "120 529 466",
+     "document": "S2M_RFS_juin_21.pdf",
+     "page": 18,
+     "citation": "Chiffre d'affaires 120 529 466",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 120.5,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 15.1,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 3.479037,
+     "unite_source": "DH",
+     "valeur_source": "3 479 037",
+     "document": "S2M_RFS_juin_21.pdf",
+     "page": 18,
+     "citation": "Résultat d'exploitation 3 479 037",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.5,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": -0.356409,
+     "unite_source": "DH",
+     "valeur_source": "356 409",
+     "document": "S2M_RFS_juin_21.pdf",
+     "page": 18,
+     "citation": "Résultat net de l'ensemble consolidé -356 409",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.4,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 0.551062,
+     "unite_source": "DH",
+     "valeur_source": "551 062",
+     "document": "S2M_RFS_juin_21.pdf",
+     "page": 18,
+     "citation": "Résultat net part du Groupe 551 062",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.6,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -0.907471,
+     "unite_source": "DH",
+     "valeur_source": "907 471",
+     "document": "S2M_RFS_juin_21.pdf",
+     "page": 18,
+     "citation": "Intérêts minoritaires dans le résultat -907 471",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.9,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 21"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 28.067408,
+     "unite_source": "DH",
+     "valeur_source": "28 067 408",
+     "document": "S2M_RFS_juin_21.pdf",
+     "page": 17,
+     "citation": "Capitaux propres part du groupe 28 067 408",
+     "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 110.685921,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_placement": "titres et valeurs de placement (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 46.32543,
+       "unite_source": "DH",
+       "valeur_source": "46 325 430",
+       "document": "S2M_RFS_juin_21.pdf",
+       "page": 17,
+       "citation": "Dettes de financement 46 325 430",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 71.136982,
+       "unite_source": "DH",
+       "valeur_source": "71 136 982",
+       "document": "S2M_RFS_juin_21.pdf",
+       "page": 17,
+       "citation": "Trésorerie - passif 71 136 982",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 6.389683,
+       "unite_source": "DH",
+       "valeur_source": "6 389 683",
+       "document": "S2M_RFS_juin_21.pdf",
+       "page": 17,
+       "citation": "Trésorerie - actif 6 389 683",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.386808,
+       "unite_source": "DH",
+       "valeur_source": "386 808",
+       "document": "S2M_RFS_juin_21.pdf",
+       "page": 17,
+       "citation": "Valeurs mobilières de placement 386 808",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 21"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2022": {
+   "type": "semestriel",
+   "cloture": "2022-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 128.278488,
+     "unite_source": "DH",
+     "valeur_source": "128 278 488",
+     "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+     "page": 17,
+     "citation": "Chiffre d'affaires 128 278 488",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 128.3,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 11.8,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 5.810835,
+     "unite_source": "DH",
+     "valeur_source": "5 810 835",
+     "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+     "page": 17,
+     "citation": "Résultat d'exploitation 5 810 835",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.8,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 4.791098,
+     "unite_source": "DH",
+     "valeur_source": "4 791 098",
+     "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'ensemble consolidé 4 791 098",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 5.667599,
+     "unite_source": "DH",
+     "valeur_source": "5 667 599",
+     "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+     "page": 17,
+     "citation": "Résultat net part du Groupe 5 667 599",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -0.876501,
+     "unite_source": "DH",
+     "valeur_source": "876 501",
+     "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+     "page": 17,
+     "citation": "Intérêts minoritaires dans le résultat -876 501",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.9,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 36.15976,
+     "unite_source": "DH",
+     "valeur_source": "36 159 760",
+     "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+     "page": 16,
+     "citation": "Capitaux propres part du groupe 36 159 760",
+     "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 36.2,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 22"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 60.506794,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 60.5,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 22"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 34.704851,
+       "unite_source": "DH",
+       "valeur_source": "34 704 851",
+       "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+       "page": 16,
+       "citation": "Dettes de financement 34 704 851",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 37.267206,
+       "unite_source": "DH",
+       "valeur_source": "37 267 206",
+       "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+       "page": 16,
+       "citation": "Trésorerie - passif 37 267 206",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 11.465263,
+       "unite_source": "DH",
+       "valeur_source": "11 465 263",
+       "document": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+       "page": 16,
+       "citation": "Trésorerie - actif 11 465 263",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 22"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2023": {
+   "type": "semestriel",
+   "cloture": "2023-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 130.445431,
+     "unite_source": "DH",
+     "valeur_source": "130 445 431",
+     "document": "S2M_RFS_juin_23.pdf",
+     "page": 17,
+     "citation": "Chiffre d'affaires 130 445 431",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 130.4,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 11.882123,
+     "unite_source": "DH",
+     "valeur_source": "11 882 123",
+     "document": "S2M_RFS_juin_23.pdf",
+     "page": 17,
+     "citation": "Résultat d'exploitation 11 882 123",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 11.9,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 3.833875,
+     "unite_source": "DH",
+     "valeur_source": "3 833 875",
+     "document": "S2M_RFS_juin_23.pdf",
+     "page": 17,
+     "citation": "Résultat net de l'ensemble consolidé 3 833 875",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.8,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 5.155894,
+     "unite_source": "DH",
+     "valeur_source": "5 155 894",
+     "document": "S2M_RFS_juin_23.pdf",
+     "page": 17,
+     "citation": "Résultat net part du Groupe 5 155 894",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 5.2,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -1.322019,
+     "unite_source": "DH",
+     "valeur_source": "1 322 019",
+     "document": "S2M_RFS_juin_23.pdf",
+     "page": 17,
+     "citation": "Intérêts minoritaires dans le résultat -1 322 019",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1.3,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 55.646749,
+     "unite_source": "DH",
+     "valeur_source": "55 646 749",
+     "document": "S2M_RFS_juin_23.pdf",
+     "page": 16,
+     "citation": "Capitaux propres part du groupe 55 646 749",
+     "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 55.6,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 23"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": 13.340428,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 24.784807,
+       "unite_source": "DH",
+       "valeur_source": "24 784 807",
+       "document": "S2M_RFS_juin_23.pdf",
+       "page": 16,
+       "citation": "Dettes de financement 24 784 807",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 14.682303,
+       "unite_source": "DH",
+       "valeur_source": "14 682 303",
+       "document": "S2M_RFS_juin_23.pdf",
+       "page": 16,
+       "citation": "Trésorerie - passif 14 682 303",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 26.126682,
+       "unite_source": "DH",
+       "valeur_source": "26 126 682",
+       "document": "S2M_RFS_juin_23.pdf",
+       "page": 16,
+       "citation": "Trésorerie - actif 26 126 682",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 23"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2024": {
+   "type": "semestriel",
+   "cloture": "2024-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 147.995795,
+     "unite_source": "DH",
+     "valeur_source": "147 995 795",
+     "document": "S2M_RFS_juin_2024.pdf",
+     "page": 18,
+     "citation": "Chiffre d'affaires 147 995 795",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 10.22329,
+     "unite_source": "DH",
+     "valeur_source": "10 223 290",
+     "document": "S2M_RFS_juin_2024.pdf",
+     "page": 18,
+     "citation": "Résultat d'exploitation 10 223 290",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 5.721682,
+     "unite_source": "DH",
+     "valeur_source": "5 721 682",
+     "document": "S2M_RFS_juin_2024.pdf",
+     "page": 18,
+     "citation": "Résultat net de l'ensemble consolidé 5 721 682",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 6.67152,
+     "unite_source": "DH",
+     "valeur_source": "6 671 520",
+     "document": "S2M_RFS_juin_2024.pdf",
+     "page": 18,
+     "citation": "Résultat net part du Groupe 6 671 520",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": -0.949838,
+     "unite_source": "DH",
+     "valeur_source": "949 838",
+     "document": "S2M_RFS_juin_2024.pdf",
+     "page": 18,
+     "citation": "Intérêts minoritaires dans le résultat -949 838",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page ; montant identique à celui de l'exercice 2024 entier : S2M TGCC (51 %) est mise en liquidation en janvier 2024 et African Card Company (51 %) est cédée le 14/11/2024"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 76.688096,
+     "unite_source": "DH",
+     "valeur_source": "76 688 096",
+     "document": "S2M_RFS_juin_2024.pdf",
+     "page": 18,
+     "citation": "Capitaux propres part du groupe 76 688 096",
+     "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": -2.098182,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 16.543909,
+       "unite_source": "DH",
+       "valeur_source": "16 543 909",
+       "document": "S2M_RFS_juin_2024.pdf",
+       "page": 18,
+       "citation": "Dettes de financement 16 543 909",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 6.791409,
+       "unite_source": "DH",
+       "valeur_source": "6 791 409",
+       "document": "S2M_RFS_juin_2024.pdf",
+       "page": 18,
+       "citation": "Trésorerie - passif 6 791 409",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 25.4335,
+       "unite_source": "DH",
+       "valeur_source": "25 433 500",
+       "document": "S2M_RFS_juin_2024.pdf",
+       "page": 18,
+       "citation": "Trésorerie - actif 25 433 500",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 24"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2025": {
+   "type": "semestriel",
+   "cloture": "2025-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 149.118761,
+     "unite_source": "DH",
+     "valeur_source": "149 118 761",
+     "document": "S2M_S1_25.pdf",
+     "page": 3,
+     "citation": "Chiffre d'affaires 149 118 761",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 149.1,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 23.2,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 25.037976,
+     "unite_source": "DH",
+     "valeur_source": "25 037 976",
+     "document": "S2M_S1_25.pdf",
+     "page": 3,
+     "citation": "Résultat d'exploitation 25 037 976",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 25.0,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page ; comprend une ligne « Dotations d'exploitation » en produit net (+1 871 991 DH)"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 11.049645,
+     "unite_source": "DH",
+     "valeur_source": "11 049 645",
+     "document": "S2M_S1_25.pdf",
+     "page": 3,
+     "citation": "Résultat net de l'ensemble consolidé 11 049 645",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 11.0,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 11.049645,
+     "unite_source": "DH",
+     "valeur_source": "11 049 645",
+     "document": "S2M_S1_25.pdf",
+     "page": 3,
+     "citation": "Résultat net part du Groupe 11 049 645",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 11.0,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH",
+     "valeur_source": "0",
+     "document": "S2M_S1_25.pdf",
+     "page": 3,
+     "citation": "Intérêts minoritaires dans le résultat 0",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page ; tiret imprimé : aucun minoritaire"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 114.069839,
+     "unite_source": "DH",
+     "valeur_source": "114 069 839",
+     "document": "S2M_S1_25.pdf",
+     "page": 2,
+     "citation": "Capitaux propres part du groupe 114 069 839",
+     "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 114.1,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 25"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": -19.634231,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -19.6,
+      "ms_libelle": "Dette nette",
+      "ms_colonne": "S1 25"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 10.613039,
+       "unite_source": "DH",
+       "valeur_source": "10 613 039",
+       "document": "S2M_S1_25.pdf",
+       "page": 2,
+       "citation": "Dettes de financement 10 613 039",
+       "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 30.24727,
+       "unite_source": "DH",
+       "valeur_source": "30 247 270",
+       "document": "S2M_S1_25.pdf",
+       "page": 2,
+       "citation": "Trésorerie - actif 30 247 270",
+       "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune trésorerie passif imprimée (tiret) ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 25"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  },
+  "H1-2026": {
+   "type": "semestriel",
+   "cloture": "2026-06-30",
+   "donnees": {
+    "chiffre_affaires": {
+     "valeur_mdh": 181.466089,
+     "unite_source": "DH",
+     "valeur_source": "181 466 089",
+     "document": "S2M_RFS_S1_26.pdf",
+     "page": 9,
+     "citation": "Chiffre d'affaires 181 466 089",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 181.5,
+      "ms_libelle": "Chiffre d'affaires",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "ebe": {
+     "valeur_mdh": null,
+     "raison_null": "aucune ligne EBE ni EBITDA dans les comptes consolidés (l'EBITDA des communiqués n'est pas rattaché à un état)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 23.0,
+      "ms_libelle": "EBE",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "resultat_exploitation": {
+     "valeur_mdh": 16.706914,
+     "unite_source": "DH",
+     "valeur_source": "16 706 914",
+     "document": "S2M_RFS_S1_26.pdf",
+     "page": 9,
+     "citation": "Résultat d'exploitation 16 706 914",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 16.7,
+      "ms_libelle": "Résultat d'exploitation",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_ensemble": {
+     "valeur_mdh": 12.711697,
+     "unite_source": "DH",
+     "valeur_source": "12 711 697",
+     "document": "S2M_RFS_S1_26.pdf",
+     "page": 9,
+     "citation": "Résultat net de l'ensemble consolidé 12 711 697",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 12.7,
+      "ms_libelle": "Résultat net de l'ensemble",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "resultat_net_part_groupe": {
+     "valeur_mdh": 12.711697,
+     "unite_source": "DH",
+     "valeur_source": "12 711 697",
+     "document": "S2M_RFS_S1_26.pdf",
+     "page": 9,
+     "citation": "Résultat net part du Groupe 12 711 697",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 12.7,
+      "ms_libelle": "Résultat net part du groupe",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "interets_minoritaires": {
+     "valeur_mdh": 0.0,
+     "unite_source": "DH",
+     "valeur_source": "0",
+     "document": "S2M_RFS_S1_26.pdf",
+     "page": 9,
+     "citation": "Intérêts minoritaires dans le résultat 0",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.0,
+      "ms_libelle": "Intérêts minoritaires",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page ; imprimé « (0) » : aucun minoritaire"
+    },
+    "capitaux_propres_part_groupe": {
+     "valeur_mdh": 148.309452,
+     "unite_source": "DH",
+     "valeur_source": "148 309 452",
+     "document": "S2M_RFS_S1_26.pdf",
+     "page": 9,
+     "citation": "Capitaux propres part du groupe 148 309 452",
+     "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+     "perimetre": "consolide",
+     "referentiel": "CNC (normes marocaines, comptes consolidés)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 148.3,
+      "ms_libelle": "Capitaux propres part du groupe",
+      "ms_colonne": "S1 26"
+     },
+     "note": "lue sur le rendu de la page"
+    },
+    "dette_nette": {
+     "valeur_mdh": -35.808691,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financement - tresorerie_actif — dettes de financement (crédit-bail retraité compris) + trésorerie passif − trésorerie actif − valeurs mobilières de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [],
+     "composantes_incluses": {
+      "dettes_financement": "dettes de financement",
+      "tresorerie_actif": "trésorerie actif (en déduction)"
+     },
+     "composantes": {
+      "dettes_financement": {
+       "valeur_mdh": 7.211803,
+       "unite_source": "DH",
+       "valeur_source": "7 211 803",
+       "document": "S2M_RFS_S1_26.pdf",
+       "page": 9,
+       "citation": "Dettes de financement 7 211 803",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 43.020494,
+       "unite_source": "DH",
+       "valeur_source": "43 020 494",
+       "document": "S2M_RFS_S1_26.pdf",
+       "page": 9,
+       "citation": "Trésorerie - actif 43 020 494",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie"
+       },
+       "note": "lue sur le rendu de la page"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
+     },
+     "note": "lue sur le rendu de la page ; aucune trésorerie passif imprimée (tiret) ; aucune valeur mobilière de placement au bilan"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": null,
+     "raison_null": "tableau des flux au 30/06 non publié dans le dépôt de ce semestre",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans les comptes du semestre",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 812070.0,
+      "ms_libelle": "Nombre d'actions",
+      "ms_colonne": "S1 26"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "ebitda_ajuste": {
+     "valeur_mdh": null,
+     "raison_null": "aucun EBITDA consolidé publié lu pour cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": null,
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes consolidés (présentation CNC)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": null,
+     "raison_null": "aucun endettement net publié trouvé dans le dépôt de cette période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    }
+   }
+  }
+ },
+ "documents": {
+  "Avis_S2M_AGM_04_06_26.pdf": {
+   "fichier": "Avis_S2M_AGM_04_06_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_S2M_AGM_04_06_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "d97a71caf6a4f590469ce26a26fe75883eb45129a376d2753551fe1c41958648",
+   "octets": 970678,
+   "pages": 5,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : S2M - Avis de convocation à l'AGM du 4 juin 2026"
+  },
+  "Avis_S2M_AGO_20_06_25.pdf": {
+   "fichier": "Avis_S2M_AGO_20_06_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_S2M_AGO_20_06_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "ce37eeb4a1d6efbac06c5c9f70464ab81130fb613f5fdfe2808e59feb6f7ff2a",
+   "octets": 7729773,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Communiqué : S2M - Avis de convocation à l'AGO du 20 juin 2025"
+  },
+  "Avis_S2M_AGO_27_06_24.pdf": {
+   "fichier": "Avis_S2M_AGO_27_06_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_S2M_AGO_27_06_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "1b42f11b5d11ff0853d62e8f6341c70329b95b82c1f58713c90fc4073fba824c",
+   "octets": 1746722,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Communiqué : S2M - Avis de convocation à l'AGO du 27 juin 2024"
+  },
+  "Avis_S2M_AGO_30_06_21.pdf": {
+   "fichier": "Avis_S2M_AGO_30_06_21.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_S2M_AGO_30_06_21.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "4c2e0f96d72089fc020238dba33e0b0e9f1282d511eed457b2bc7f7d489031c3",
+   "octets": 144368,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Communiqué : S2M - Avis de convocation à l'AGO du 30 juin 2021"
+  },
+  "Avis_S2M_AGo_22_06_23.pdf": {
+   "fichier": "Avis_S2M_AGo_22_06_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_S2M_AGo_22_06_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "3ece6d8ba9bab5bbb9cd7dbdbd49702bbb7baa666b8adee0ba920b37aa2fac36",
+   "octets": 1252701,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Communiqué : S2M - Avis de convocation à l'AGO du 22 juin 2023"
+  },
+  "CP_S2M_post_AGO_27_06_19.pdf": {
+   "fichier": "CP_S2M_post_AGO_27_06_19.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_S2M_post_AGO_27_06_19.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "c3d853e0085d6624a0b01f8897ceb890e457a94b98041a26b29f4b791781300c",
+   "octets": 180732,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Communiqué : S2M - CP post AGO du 27 juin 2019"
+  },
+  "CP_SM_post_AGO_29_06_17.pdf": {
+   "fichier": "CP_SM_post_AGO_29_06_17.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_SM_post_AGO_29_06_17.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "20d9e54a4615f241b53e81ce0ab8178b210f3b9a7111f3313558e5ecf61277a2",
+   "octets": 669850,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Communiqué : S2M - CP post AGO du 29 juin 2017"
+  },
+  "S2M-Avisconvoc-AGO27.06.2022.pdf": {
+   "fichier": "S2M-Avisconvoc-AGO27.06.2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M-Avisconvoc-AGO27.06.2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "c95e8ab6dfa22904241665f43e9a4a000a925a6c33324075e518054abfcfc901",
+   "octets": 173145,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Communiqué : S2M - Avis de convocation à l'AGO du 27 juin 2022"
+  },
+  "S2M-Rapport-Financier_Semestriel__2022.pdf": {
+   "fichier": "S2M-Rapport-Financier_Semestriel__2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M-Rapport-Financier%20Semestriel%20%202022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfs-juin-2022",
+   "sha256": "4154de18a0d3be175ad4cc8cd47c6858b95f6b099ac8620834c85641531471d0",
+   "octets": 5806478,
+   "pages": 21,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "S2M_2016_0.pdf": {
+   "fichier": "S2M_2016_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_2016_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-15",
+   "sha256": "c8498ab7a3c4c131280801f6c61b647f4f5131e9f3791acc248c233f4310ff91",
+   "octets": 973634,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "S2M_2017.pdf": {
+   "fichier": "S2M_2017.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_2017.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "84b49ebffdee25c5a7e947d6b75731dddf270a9817e8dd59553cc387195249ce",
+   "octets": 990369,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2017,
+   "libelle_ammc": "Publication des comptes sociaux annuels 2017 (URL directe AMMC)"
+  },
+  "S2M_2018.pdf": {
+   "fichier": "S2M_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-18",
+   "sha256": "7c11f0995f6c1966d58f575ff8349dfb84a15441e877b0d84983313a7bc94fe8",
+   "octets": 984375,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "S2M_RFA_2019_0.pdf": {
+   "fichier": "S2M_RFA_2019_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFA_2019_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-20",
+   "sha256": "997023bb13c4aee57a5085e3c3007c649db6b7b4e7dbdfacf8775bf61f88a267",
+   "octets": 1738758,
+   "pages": 24,
+   "type": "FY",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "Rapports sociaux annuels"
+  },
+  "S2M_RFA_2020.pdf": {
+   "fichier": "S2M_RFA_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFA_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfa-2020",
+   "sha256": "82b8dfd8504f083ba2f3a3407132af94a39862fb96f38cb342d0e9c58b3b1a36",
+   "octets": 16420794,
+   "pages": 53,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "S2M_RFA_2021.pdf": {
+   "fichier": "S2M_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfa-2021",
+   "sha256": "be5b31104997eb7c2e2eab595c36e6950220da6a4dcaa3435cc193c1b7a7c672",
+   "octets": 15202877,
+   "pages": 47,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "S2M_RFA_2022.pdf": {
+   "fichier": "S2M_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFA_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfa-2022",
+   "sha256": "f4b4d0d88b82d5a66e11d56cc9d6038bd211591a0681a369b149f17ee7df172d",
+   "octets": 19977551,
+   "pages": 50,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "S2M_RFA_2023.pdf": {
+   "fichier": "S2M_RFA_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFA_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfa-2023",
+   "sha256": "68e56d7ffffb013dd7bdb8269f0a091c29c46fb5ee7036154824c0aba300c78b",
+   "octets": 4871015,
+   "pages": 51,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "S2M_RFA_2024.pdf": {
+   "fichier": "S2M_RFA_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFA_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfa-2024",
+   "sha256": "84d9b0c2f502e3a4224e8048049c44b255527b9dc0e5c24e740f5314a7b2af70",
+   "octets": 43356792,
+   "pages": 32,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "S2M_RFA_2025.pdf": {
+   "fichier": "S2M_RFA_2025.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFA_2025.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfa-2025",
+   "sha256": "81084c026ed0386c318271d9040e658f258888f6df1d57e150417244c90df12f",
+   "octets": 8778567,
+   "pages": 32,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "S2M_RFS_S1_26.pdf": {
+   "fichier": "S2M_RFS_S1_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFS_S1_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfs-juin-2026",
+   "sha256": "3de821c3b1d45bcff596ab2de623f7f169356e12b972fd33d1eb86c0d7f90baf",
+   "octets": 7710415,
+   "pages": 11,
+   "type": "H1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "S2M_RFS_juin_2020.pdf": {
+   "fichier": "S2M_RFS_juin_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFS_juin_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfs-juin-2020",
+   "sha256": "9cbf87e1fc882b24beeee799dcd040fba2e178585ba0601090f2120949d8baa6",
+   "octets": 1739719,
+   "pages": 14,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports sociaux 1er semestre"
+  },
+  "S2M_RFS_juin_2024.pdf": {
+   "fichier": "S2M_RFS_juin_2024.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFS_juin_2024.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfs-juin-2024",
+   "sha256": "c7a2256840d59f948744cfdedc9114dfb73384cb39a00b5d918c0f1d5a35d5c9",
+   "octets": 5458058,
+   "pages": 22,
+   "type": "H1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "S2M_RFS_juin_21.pdf": {
+   "fichier": "S2M_RFS_juin_21.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFS_juin_21.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfs-juin-2021",
+   "sha256": "8e2f297613087a4bb3d8bf3c60a1ad289c466ed4a9b2811689b67d6e710e2418",
+   "octets": 4679409,
+   "pages": 22,
+   "type": "H1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "S2M_RFS_juin_23.pdf": {
+   "fichier": "S2M_RFS_juin_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_RFS_juin_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/s2m-rfs-juin-2023",
+   "sha256": "446af27924a66c70eeda765498c1c47f413808a45e83c3af5e29d82ffbf1e1fb",
+   "octets": 3548682,
+   "pages": 21,
+   "type": "H1",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "S2M_S1_25.pdf": {
+   "fichier": "S2M_S1_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2M_S1_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=14274",
+   "sha256": "5d5d1e0beff3beea7f1d7e57d151bd6fc803e369fc91bd9a7dd3d4ffdf36355c",
+   "octets": 6775847,
+   "pages": 8,
+   "type": "H1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : S2M - Résultats financiers du 1er semestre 2025"
+  }
+ },
+ "couverture": {
+  "attendues": 216,
+  "remplies": 155,
+  "supplementaires_remplis": 0,
+  "ecarts_ms_screener": 1,
+  "note": "PÉRIMÈTRE PAR PÉRIODE : comptes SOCIAUX pour FY2016-FY2018 (seuls déposés) ; comptes CONSOLIDÉS (normes marocaines) à partir de FY2019 et du S1 2019, lus au comparatif de 2020 pour l'année 2019. Les deux séries ne se comparent pas. African Card Company cédée le 14/11/2024 : comprise jusqu'au S1 2024."
+ }
+}
