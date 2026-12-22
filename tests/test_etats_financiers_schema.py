@@ -167,7 +167,12 @@ def test_non_isole_exige_la_note_des_dettes_citee(chemin):
 # précédente), en MDH. Exception au couple exact — toute autre valeur refait échouer le contrôle.
 #   FNB S1 2026 : ouverture −59 325 KMAD (= trésorerie du bilan 2025, 1 771 − 61 097 à 1 près), alors que le
 #   tableau des flux 2025 imprime une clôture de −59 296 KMAD.
-OUVERTURES_ECART_EMETTEUR = {("FNB", "H1-2026"): (-59.325, -59.296)}
+OUVERTURES_ECART_EMETTEUR = {
+    ("FNB", "H1-2026"): (-59.325, -59.296),
+    # Stokvis : le S1 2022 ouvre sur la trésorerie du bilan de fin 2021 (18 186 − 351 332),
+    # le tableau des flux 2021 clôt sur −330 768 (rapport annuel 2021, p.40).
+    ("STK", "H1-2022"): (-333.146, -330.768),
+}
 OUVERTURE_A_RELIRE = {}
 
 

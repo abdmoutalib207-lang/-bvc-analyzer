@@ -64,8 +64,8 @@ def test_les_titres_des_lots_sont_la():
     "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "COL", "CSR", "CTM", "DAR", "DHO", "DSW",
     "ENK", "EQD", "FNB", "GAZ", "HAL", "HPS", "IAM", "IMI", "JET", "LBV", "LES", "LHM", "MGL",
     "MIC", "MNG", "MRL", "MSA", "MUT", "NEJ", "OUL", "PPM", "RDS", "RIS", "SAF", "SBS", "SGTM",
-    "SLM", "SMI", "SNA", "SNP", "SOT", "SRM", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE",
-    "WAF"]
+    "SLM", "SMI", "SNA", "SNP", "SOT", "SRM", "STK", "T2S", "TGCC", "TMA", "TQA", "UNI",
+    "VCNE", "WAF"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():
@@ -235,7 +235,7 @@ def test_variations_et_marges_recalculees(t):
                     assert b["v"] > 0 and m["v"] == round(a["v"] / b["v"] * 100, 1)
                 else:
                     assert "v" not in a or "v" not in b or b["v"] <= 0
-    assert n_var > (10 if t in ("CMGP", "SRM", "CASH", "SGTM", "VCNE", "T2S") else 25 if t in ("PPM", "UNI", "AGM") else 20 if t in ("AKD", "RDS") else 50)       # PPM (comptes sociaux, états en image pour 2020-2021 et les semestres 2021-2025) et UNI (dépôts en image 2016-2018, états semestriels en image) : couverture partielle ; AKD : quatre exercices et quatre semestres seulement (introduit fin 2022) ; RDS : exercices 2019-2025, semestres 2022-2026 seulement, tableau des flux absent ; CASH, SGTM, VCNE : variations de FY2025 et H1-2026 seulement (introduits en 2025)
+    assert n_var > (10 if t in ("CMGP", "SRM", "CASH", "SGTM", "VCNE", "T2S") else 25 if t in ("PPM", "UNI", "AGM", "STK") else 20 if t in ("AKD", "RDS") else 50)       # STK : résultats et capitaux propres négatifs la plupart des années, donc « ns » (33 variations calculables) ; PPM (comptes sociaux, états en image pour 2020-2021 et les semestres 2021-2025) et UNI (dépôts en image 2016-2018, états semestriels en image) : couverture partielle ; AKD : quatre exercices et quatre semestres seulement (introduit fin 2022) ; RDS : exercices 2019-2025, semestres 2022-2026 seulement, tableau des flux absent ; CASH, SGTM, VCNE : variations de FY2025 et H1-2026 seulement (introduits en 2025)
     if t in ("ADI", "MNG"):                      # pertes relues dans les relevés : des « ns » existent
         assert n_ns >= 1
 
