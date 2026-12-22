@@ -12231,6 +12231,136 @@ const EtatsFinanciers = ({
     }
   }, "Chiffres relus dans les documents officiels ; rien n'entre dans le Score BVC.")));
 };
+let CS_P = null;
+const chargerSecteur = () => CS_P || (CS_P = fetch("datasets/contexte_sectoriel/assurance.json?t=" + vpub()).then(x => x.ok ? x.json() : null).then(j => {
+  if (!j) CS_P = null;
+  return j;
+}).catch(() => {
+  CS_P = null;
+  return null;
+}));
+const csVal = (v, u) => nfr(v, u === "MDH" ? 0 : 1);
+const csVar = (v, u) => (v > 0 ? "+" : "") + nfr(v, 1) + (u === "%" ? " pt" : " %");
+const ContexteAssurance = () => {
+  const [d, setD] = useState(null);
+  useEffect(() => {
+    let vivant = true;
+    chargerSecteur().then(j => {
+      if (vivant) setD(j);
+    });
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  if (!d) return null;
+  const P = d.periodes,
+    n = P.length,
+    gris = {
+      color: "#8892a4"
+    };
+  return React.createElement("div", {
+    className: "carte fiche-secteur",
+    style: {
+      background: "#0d1829",
+      border: "1px solid #1a2540",
+      borderRadius: 8,
+      padding: 12,
+      marginBottom: 10,
+      minWidth: 0
+    }
+  }, React.createElement("div", {
+    style: EF_TITRE
+  }, "Le secteur de l'assurance ", React.createElement("span", {
+    style: {
+      color: "#4db8ff"
+    }
+  }, P[0], " \u2192 ", P[n - 1])), React.createElement("div", {
+    style: {
+      fontSize: 12,
+      color: "#c8d3e8",
+      margin: "6px 0 8px",
+      lineHeight: 1.5
+    }
+  }, "Tous les assureurs du Maroc r\xE9unis, pas cette soci\xE9t\xE9 : un rep\xE8re pour lire ses propres chiffres."), React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: 12,
+      fontVariantNumeric: "tabular-nums"
+    }
+  }, React.createElement("thead", null, React.createElement("tr", null, ["Millions de DH", ...P, "Sur un an"].map((t, i) => React.createElement("th", {
+    key: i,
+    scope: "col",
+    style: {
+      ...gris,
+      fontWeight: 400,
+      fontSize: 12,
+      textAlign: i ? "right" : "left",
+      padding: "0 0 5px 4px"
+    }
+  }, t)))), React.createElement("tbody", null, d.lignes.map(l => React.createElement("tr", {
+    key: l.cle,
+    style: {
+      borderTop: "1px solid #1a2540"
+    }
+  }, React.createElement("th", {
+    scope: "row",
+    style: {
+      textAlign: "left",
+      fontWeight: 400,
+      color: l.niveau ? "#8892a4" : "#c8d3e8",
+      padding: `7px 0 7px ${l.niveau ? 10 : 0}px`
+    }
+  }, l.libelle, l.unite === "Md DH" ? " (milliards)" : l.unite === "%" ? " (%)" : "", l.statut === "calcule" && React.createElement("sup", {
+    title: "Somme de deux lignes publi\xE9es",
+    style: {
+      color: "#4db8ff"
+    }
+  }, "\u2211")), l.valeurs.map((v, i) => React.createElement("td", {
+    key: i,
+    style: {
+      textAlign: "right",
+      padding: "7px 0 7px 4px",
+      whiteSpace: "nowrap",
+      color: i === n - 1 ? "#e8eef8" : "#8892a4"
+    }
+  }, csVal(v, l.unite))), React.createElement("td", {
+    style: {
+      textAlign: "right",
+      padding: "7px 0 7px 4px",
+      whiteSpace: "nowrap",
+      color: VC(l.variation)
+    }
+  }, csVar(l.variation, l.unite)))))), React.createElement("div", {
+    style: {
+      fontSize: 11,
+      ...gris,
+      marginTop: 8,
+      lineHeight: 1.6
+    }
+  }, "\u2211 somme de deux lignes publi\xE9es. Source : ACAPS, sur ", React.createElement("a", {
+    href: d.documents.d2.page,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    style: {
+      color: "#4db8ff"
+    }
+  }, "data.gov.ma"), ", licence ouverte ", React.createElement("a", {
+    href: d.licence_url,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    style: {
+      color: "#4db8ff"
+    }
+  }, d.licence), ".", " ", "Trimestres plus r\xE9cents (", d.plus_recent.libelle, ") : ", React.createElement("a", {
+    href: d.plus_recent.url,
+    target: "_blank",
+    rel: "noopener noreferrer",
+    style: {
+      color: "#4db8ff"
+    }
+  }, "site de l'ACAPS"), ". Rien n'entre dans le Score BVC."));
+};
 const TickerNews = ({
   sym
 }) => {
@@ -13849,7 +13979,10 @@ const Detail = ({
     titre: `États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion`
   }, React.createElement(EtatsFinanciers, {
     sym: f.historique.ticker
-  }))), Array.isArray(r.a_savoir) && React.createElement(Pli, {
+  }))), r.sector === "Assurance" && React.createElement(Pli, {
+    titre: "Le secteur de l'assurance",
+    resume: "ACAPS"
+  }, React.createElement(ContexteAssurance, null)), Array.isArray(r.a_savoir) && React.createElement(Pli, {
     titre: "\xC0 savoir",
     resume: r.a_savoir.length ? `${r.a_savoir.length} fait${r.a_savoir.length > 1 ? "s" : ""}` : "rien de particulier"
   }, React.createElement(ASavoir, {

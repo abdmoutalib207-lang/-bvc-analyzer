@@ -1553,24 +1553,7 @@ const ResumeNote=({r})=>{
   return <div className="resume-note" style={{fontSize:11,color:"#8892a4",lineHeight:1.6,margin:"2px 0 4px"}}>
     {al.map((x,i)=><div key={i} className="alerte-verifiee"><span style={{color:NIV[x.niveau]||"#ff8f00"}}>⚠ {x.raison} : {x.valeur}</span> <span>({x.seuil}) — comptes au {dfr(x.date)}, {x.source}</span></div>)}
   </div>;};
-/* ── EN-TÊTE DE FICHE : L'ESSENTIEL AVANT LE SCORE (13/11/2026) ────────────
-   Audit externe du 12/11 : « le gros score coloré attire l'œil avant la date
-   du cours, le montant échangé et la réserve principale. Je mettrais ces
-   trois informations en haut de chaque fiche. » Elles passent sous le cours,
-   AVANT le Score BVC, qui reste tel quel (valeur, couleur, logique).
-   Rien n'est calculé ici : date, montant et réserve sont lus tels que le
-   moteur les publie. Aucune réserve n'est créée.
-
-   Réserve d'en-tête, UNE seule, la première qui existe :
-     suspendu → confiance ≤ 1 → réserve P/B → réserve BPA → rupture de
-     référence des moyennes mobiles → réserve principale de la note
-     (`reservePrincipale`) → rien. C'est la SEULE réserve principale de la
-     fiche : la ligne « Réserve principale » sous le score est retirée.
-   ⚠️ La suspension passe AVANT la confiance, comme au classement et sur la
-   pastille de la carte : un titre suspendu a une confiance nulle, et
-   « Données insuffisantes » y serait un contresens (règle du 24/09). Pour
-   la même raison, une reprise récente à confiance ≤ 1 reprend le libellé
-   de la pastille. */
+/* ── EN-TÊTE DE FICHE : L'ESSENTIEL AVANT LE SCORE (13/11/2026) ── Note : docs/NOTES_TERMINAL.md § 7. */
 const reserveEnTete=r=>{const m=meta(r);
   if(m.susp)return {texte:"Cotation suspendue",c:"#ff6b6b"};
   if(m.conf<=1)return m.reprise_recente
@@ -1943,27 +1926,7 @@ const RSIGauge=({value,asof})=>{
   );
 };
 
-/* ── RED FLAGS ───────────────────────────────────────────────────────────────
-   « Je veux une réponse sur les red flag, qu'est-ce que ça veut dire » (Noure,
-   16/09). La réponse honnête tient en trois lignes, et elle n'est pas
-   flatteuse : AUJOURD'HUI, CE NOMBRE N'EST PAS UNE MESURE.
-
-   Il est écrit à la main, titre par titre, dans la table `FOND_DATA` du
-   moteur (`update_data.py`) — la même table dont le `pb` s'est révélé être une
-   constante tapée dans le code, fausse d'un facteur 3 à 9 sur trois titres.
-   Aucun commentaire, aucun document du dépôt ne dit ce que chaque unité
-   compte. Relevé le 16/09 sur les 80 titres publiés : 65 à zéro, 7 à un, 4 à
-   deux, 2 à trois, 2 à quatre.
-
-   Ce qu'il FAIT, en revanche, est parfaitement défini et vérifiable : au-delà
-   de deux, il retire 0,30 point de note v5.3 par unité supplémentaire. Quatre
-   titres sont dans ce cas — ADH, RDS, SNA, SRM.
-
-   On l'affiche donc avec sa provenance. Publier un chiffre sans dire d'où il
-   vient est exactement ce que l'audit du 09/09 reprochait au `pb_fige` : « une
-   constante signalée comme figée reste une constante ». Le corriger demanderait
-   de définir les critères ET de rejouer le backtest, puisqu'il entre dans la
-   note — R8. Ce n'est pas un travail d'affichage. */
+/* ── RED FLAGS ── Note : docs/NOTES_TERMINAL.md § 5. */
 const RedFlags=({alertes})=>{
   /* ⚠️ ALERTES EXPLIQUÉES — 30/09/2026. Ce bouton affichait un nombre tiré
      d'une table écrite à la main, sans raison enregistrée, et ce nombre
@@ -4173,25 +4136,7 @@ const SourceCotation=({l})=>{
       title={`Vérifier ${l.nom||l.ticker} chez la source`}>Source ↗</a></>}
   </span>;
 };
-// ── TABLEAU DE BORD DE LA SÉANCE — 13/10/2026 ───────────────────────────────
-// Demande d'Abd Moutalib : le détail de la séance « dans le style d'un tableau
-// de bord Power BI », sans Power BI ni aucune dépendance nouvelle — React,
-// CSS et des <div>. Cartes de chiffres en tête, visuels reliés par un FILTRE
-// CROISÉ (un secteur ou une tranche de variation filtre les visuels par titre).
-//
-// ⚠️ D'OÙ VIENT CHAQUE CHIFFRE. Les cartes et la fourchette du MASI lisent le
-// briefing (`b.veille`, `b.trajectoire`), donc la synthèse CDG. Les visuels PAR
-// TITRE lisent `data.json` — le briefing ne publie pas la liste complète — et
-// ne s'affichent que si les deux décrivent le MÊME relevé : cours datés de la
-// séance ET somme des montants par titre égale au volume CDG (à 0,5 % près).
-// Mesuré le 13/10 à 11h56 : 56 titres, 113 895 434,97 DH des deux côtés.
-// Sinon (lecture de mi-journée relue le soir, archive), ils sont retirés et
-// déclarés dans « Ce que cette lecture ne dit pas ». Jamais de mélange de deux
-// moments sous une seule date.
-//
-// ⚠️ CE QUE LE COMPOSANT CALCULE, ET RIEN D'AUTRE : des comptes, des sommes de
-// montants publiés, et la MÉDIANE des variations des titres d'un secteur —
-// chacune nommée comme telle à l'écran. Aucune note, aucun palier, aucun avis.
+// ── TABLEAU DE BORD DE LA SÉANCE — 13/10/2026. Note : docs/NOTES_TERMINAL.md § 8.
 const VARC=x=>x==null||!isFinite(x)?"#8892a4":x>0?"#00e5a0":x<0?"#ff4f5a":"#8892a4";
 const sgp=(x,d=2)=>x==null||!isFinite(x)?"—":`${x>0?"+":""}${nfr(x,d)} %`;
 const mediane=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2):null;};
@@ -5510,6 +5455,42 @@ const EtatsFinanciers=({sym})=>{
     </div>);
 };
 
+// ── FICHE : « LE SECTEUR DE L'ASSURANCE » (ACAPS) ────────────────────────────
+// 22/12/2026, demande d'Abd Moutalib. Chiffres de l'ENSEMBLE des assureurs,
+// jamais ceux du titre. Lus à la demande dans datasets/contexte_sectoriel/ ;
+// source data.gov.ma (licence ouverte ODbL). Le site acaps.ma interdit la
+// recopie : ses trimestres, plus récents, sont un lien, sans aucun chiffre.
+// Descriptif, hors Score BVC. Totaux et variations viennent du fichier.
+let CS_P=null;
+const chargerSecteur=()=>CS_P||(CS_P=fetch("datasets/contexte_sectoriel/assurance.json?t="+vpub())
+  .then(x=>x.ok?x.json():null).then(j=>{if(!j)CS_P=null;return j;}).catch(()=>{CS_P=null;return null;}));
+const csVal=(v,u)=>nfr(v,u==="MDH"?0:1);
+const csVar=(v,u)=>(v>0?"+":"")+nfr(v,1)+(u==="%"?" pt":" %");
+const ContexteAssurance=()=>{
+  const [d,setD]=useState(null);
+  useEffect(()=>{let vivant=true;chargerSecteur().then(j=>{if(vivant)setD(j);});return()=>{vivant=false;};},[]);
+  if(!d)return null;
+  const P=d.periodes,n=P.length,gris={color:"#8892a4"};
+  return(
+    <div className="carte fiche-secteur" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,marginBottom:10,minWidth:0}}>
+      <div style={EF_TITRE}>Le secteur de l'assurance <span style={{color:"#4db8ff"}}>{P[0]} → {P[n-1]}</span></div>
+      <div style={{fontSize:12,color:"#c8d3e8",margin:"6px 0 8px",lineHeight:1.5}}>Tous les assureurs du Maroc réunis, pas cette société : un repère pour lire ses propres chiffres.</div>
+      <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,fontVariantNumeric:"tabular-nums"}}>
+        <thead><tr>{["Millions de DH",...P,"Sur un an"].map((t,i)=><th key={i} scope="col" style={{...gris,fontWeight:400,fontSize:12,textAlign:i?"right":"left",padding:"0 0 5px 4px"}}>{t}</th>)}</tr></thead>
+        <tbody>{d.lignes.map(l=>
+          <tr key={l.cle} style={{borderTop:"1px solid #1a2540"}}>
+            <th scope="row" style={{textAlign:"left",fontWeight:400,color:l.niveau?"#8892a4":"#c8d3e8",padding:`7px 0 7px ${l.niveau?10:0}px`}}>{l.libelle}{l.unite==="Md DH"?" (milliards)":l.unite==="%"?" (%)":""}{l.statut==="calcule"&&<sup title="Somme de deux lignes publiées" style={{color:"#4db8ff"}}>∑</sup>}</th>
+            {l.valeurs.map((v,i)=><td key={i} style={{textAlign:"right",padding:"7px 0 7px 4px",whiteSpace:"nowrap",color:i===n-1?"#e8eef8":"#8892a4"}}>{csVal(v,l.unite)}</td>)}
+            <td style={{textAlign:"right",padding:"7px 0 7px 4px",whiteSpace:"nowrap",color:VC(l.variation)}}>{csVar(l.variation,l.unite)}</td>
+          </tr>)}</tbody>
+      </table>
+      <div style={{fontSize:11,...gris,marginTop:8,lineHeight:1.6}}>
+        ∑ somme de deux lignes publiées. Source : ACAPS, sur <a href={d.documents.d2.page} target="_blank" rel="noopener noreferrer" style={{color:"#4db8ff"}}>data.gov.ma</a>, licence ouverte <a href={d.licence_url} target="_blank" rel="noopener noreferrer" style={{color:"#4db8ff"}}>{d.licence}</a>.
+        {" "}Trimestres plus récents ({d.plus_recent.libelle}) : <a href={d.plus_recent.url} target="_blank" rel="noopener noreferrer" style={{color:"#4db8ff"}}>site de l'ACAPS</a>. Rien n'entre dans le Score BVC.
+      </div>
+    </div>);
+};
+
 // ── TICKER NEWS (inline dans Detail) ─────────────────────────────────────────
 const TickerNews=({sym})=>{
   const [articles,setArticles]=useState([]);
@@ -5545,24 +5526,7 @@ const TickerNews=({sym})=>{
 
 // ── DETAIL ────────────────────────────────────────────────────────────────────
 // ── FICHE EN TROIS ÉTAGES — 19/11/2026 (feuille de route, lots 1.3 et 1.5) ───
-/* Demande d'Abd Moutalib : « faire le nettoyage du bruit sur l'interface, la
-   lecture doit être simple facile ». La fiche se lit en trois étages, dans cet
-   ordre sur toutes les largeurs :
-     1. EN BREF — tient dans le premier écran du téléphone (390 × 844), sous
-        l'en-tête : société, cours et variation de la séance, Score BVC de la
-        semaine close avec sa tranche, fiabilité, trois chiffres clés ;
-     2. COMPRENDRE — composition du score, ratios avec leur source et la date
-        d'arrêté des comptes, liquidité, alertes sur les comptes ;
-     3. DÉTAIL — graphique, indicateurs, risque, comptes, pièces : replié sur
-        téléphone, ouvert sur tablette et ordinateur.
-   Mesuré avant (390 px, IAM) : le PER à 1 771 px du haut de l'écran, la date
-   du score dans une seconde carte.
-   UNE DATE PAR CHIFFRE, au même format (JJ/MM/AAAA), à côté de son chiffre :
-   quatre sortes au plus — cours (séance), score (semaine close), comptes
-   (date d'arrêté), risque (date de mesure). Aucune n'est déduite : chacune est
-   lue telle que le moteur la publie.
-   Rien n'est retiré : les blocs changent d'étage ; réserves, motifs d'absence
-   et dates suivent leur chiffre. */
+/* La fiche en trois étages. Note : docs/NOTES_TERMINAL.md § 6. */
 const DATES_FICHE={cours:"cours du",score:"semaine close le",comptes:"comptes au",risque:"mesuré au"};
 // Le terme du glossaire porté par le libellé de la date (20/11/2026, lot 1.6).
 const TERME_DATE={score:"semaine_close",comptes:"date_arrete"};
@@ -6174,6 +6138,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               sous leur propre nom — jamais attribués à la nouvelle valeur. */}
           {Array.isArray(r.a_savoir)&&r.a_savoir.filter(f=>f.historique?.etats_financiers&&efCouvert(ixEtats,f.historique.ticker)).map(f=>
             <Pli key={"ef-"+f.historique.ticker} titre={`États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion`}><EtatsFinanciers sym={f.historique.ticker}/></Pli>)}
+          {r.sector==="Assurance"&&<Pli titre="Le secteur de l'assurance" resume="ACAPS"><ContexteAssurance/></Pli>}
           {Array.isArray(r.a_savoir)&&<Pli titre="À savoir" resume={r.a_savoir.length?`${r.a_savoir.length} fait${r.a_savoir.length>1?"s":""}`:"rien de particulier"}><ASavoir items={r.a_savoir}/></Pli>}
 
           {r.fwd&&<Pli titre="Prévisionnel IDBourse DATA+" resume={<span style={{color:"#ff8f00"}}>non vérifié</span>}>
