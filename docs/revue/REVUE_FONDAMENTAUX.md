@@ -5,9 +5,9 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **64** ; sans : **18** (AFI, BAL, CAR, DIS, DLM, DTT, IBM, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **65** ; sans : **17** (AFI, BAL, CAR, DIS, DLM, DTT, IBM, INV, LBG, LPH, M2M, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2797** · concordant **5129** · ecart **212** · ms_indique_non_publie **1457** · non_verifie **3574**.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **2916** · concordant **5272** · ecart **212** · ms_indique_non_publie **1457** · non_verifie **3582**.
 - Écarts avec MS Screener sans arbitrage écrit : **0** sur 212.
 - Dette nette, notre calcul face au chiffre de la société : **99** paires, dont **62** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
@@ -69,7 +69,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | MGL | oui | 2016–2025 (10) | 8 | 7.7 | — | 47.7 | 2 | 62 |  | 6 | 54 | 21 |
 | MIC | oui | 2016–2025 (10) | 8 | 15.8 | 6.45 | 48.6 | 2 | 80 |  | 21 | 54 |  |
 | MNG | oui | 2016–2025 (10) | 8 | 21.3 | 8.84 | 35.0 | 5 |  |  | 50 | 23 | 13 |
-| MOX | **non** | — | — | 19.4 | 0.89 | 36.3 | 2 |  |  |  |  |  |
+| MOX | oui | 2016–2025 (10) | 8 | 19.4 | 0.89 | 36.3 | 2 | 8 |  | 11 |  | 73 |
 | MRL | oui | 2016–2025 (10) | 8 | 8.5 | 0.76 | 40.2 | 2 | 116 |  | 14 |  | 18 |
 | MSA | oui | 2018–2025 (8) | 8 | 32.9 | 13.48 | 41.7 | 5 | 8 | 22 |  | 53 | 32 |
 | MUT | oui | 2017–2025 (9) | 8 | 39.2 | 1.44 | 49.7 | 4 | 8 | 12 | 11 | 29 | 16 |
@@ -147,6 +147,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | MGL | 15 | 0 | 0 | 112 | 80 | 9 |
 | MIC | 83 | 0 | 0 | 32 | 98 | 3 |
 | MNG | 143 | 21 | 0 | 33 | 14 | 42 |
+| MOX | 143 | 0 | 0 | 119 | 0 | 8 |
 | MRL | 112 | 0 | 0 | 129 | 0 | 29 |
 | MSA | 0 | 0 | 0 | 0 | 0 | 270 |
 | MUT | 87 | 15 | 0 | 62 | 44 | 34 |
