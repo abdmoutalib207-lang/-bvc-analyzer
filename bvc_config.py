@@ -695,6 +695,28 @@ def seuil_statique_pct(ticker: str) -> float:
 SEANCES_ADMISSION = 5
 SEUIL_ADMISSION_PCT = 20.0
 INTRODUCTIONS: dict = {
+    # T2S Group Holding : introduite le 27/07/2026, APRÈS la décision AMMC du
+    # 23/06/2026 — ses cinq premières séances relevaient donc du plafond de
+    # ±20 % (27, 28, 29, 31/07 et 03/08 ; le 30/07, fête du Trône, n'est pas une
+    # séance), ±10 % à partir du 04/08. Inscrite le 17/12/2026, après coup : le
+    # registre avait été créé le 17/11 pour NRJ et T2S n'y avait pas été portée.
+    # Offre à prix ferme de 223 MAD (nominal 50, prime 173) : 1 569 506 actions
+    # nouvelles + 3 363 228 cédées. Première séance : 267,55, soit +19,98 % sur
+    # 223 — recoupé jour par jour avec TradingView (22 séances, 0 écart).
+    # `actions` : 21 785 174 = 20 215 668 + 1 569 506, nombre APRÈS l'opération
+    # (note p. 43, tableau d'actionnariat p. 44). C'est aussi `ACTIONS_OPERATEUR`.
+    # ⚠️ L'augmentation de capital réservée aux dirigeants (+798 944, total
+    # 22 584 118, note p. 45) est une opération POSTÉRIEURE : elle est portée au
+    # relevé de la Bourse (`ACTIONS_BOURSE`), pas ici.
+    "T2S": {
+        "date": "2026-07-27", "prix": 223.0, "actions": 21_785_174,
+        "source": ("note d'opération visée par l'AMMC le 06/07/2026 (VI/EM/021/2026), "
+                   "p. 1 (offre à prix ferme, prix de souscription 223 MAD), p. 18 (ISIN "
+                   "MA0000012858, date de cotation 27 juillet 2026), p. 19 (ticker T2S, date "
+                   "de 1ère cotation) et p. 43-44 (20 215 668 + 1 569 506 = 21 785 174 actions)"),
+        "url": "https://www.ammc.ma/sites/default/files/T2S_IPO_NO_021_2026.pdf",
+        "piece": "datasets/pieces/T2S/index.json",
+    },
     "NRJ": {
         "date": "2026-11-16", "prix": 143.0, "actions": 13_125_000,
         "source": ("note d'opération visée par l'AMMC le 21/10/2026 (VI/EM/030/2026), "
