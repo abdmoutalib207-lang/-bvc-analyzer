@@ -176,6 +176,16 @@ def _tresoreries(doc):
     return out
 
 
+def _demi_pas(cellule):
+    """Demi-unité de la dernière décimale IMPRIMÉE quand la pièce arrondit en millions, 0 sinon.
+
+    Aluminium du Maroc imprime ses flux 2024 en millions à une décimale (« - 363,7 ») et ses flux 2025 en
+    milliers (« 363 673,54 ») : 0,026 d'écart est l'arrondi de la pièce, pas une colonne décalée."""
+    if cellule.get("unite_source") != "MDH":
+        return 0.0
+    return 0.5 * 10 ** -len(str(cellule["valeur_source"]).partition(",")[2])
+
+
 @pytest.mark.parametrize("chemin", FICHIERS, ids=lambda p: p.stem)
 def test_tresorerie_ouverture_egale_cloture_precedente(chemin):
     if chemin.stem in OUVERTURE_A_RELIRE:
@@ -193,7 +203,8 @@ def test_tresorerie_ouverture_egale_cloture_precedente(chemin):
         if prev is None:
             continue
         o, c = t["ouverture"]["valeur_mdh"], prev["cloture"]["valeur_mdh"]
-        assert abs(o - c) <= max(0.0025, 1e-5 * abs(c)), f"{chemin.stem} {per} : ouverture {o} ≠ clôture {c} de l'exercice {an - 1}"
+        tolerance = max(0.0025, 1e-5 * abs(c), max(_demi_pas(t["ouverture"]), _demi_pas(prev["cloture"])) * 1.001)
+        assert abs(o - c) <= tolerance, f"{chemin.stem} {per} : ouverture {o} ≠ clôture {c} de l'exercice {an - 1}"
 
 
 # ── dividende par action × nombre d'actions = total versé, quand la citation donne le total ─────────
