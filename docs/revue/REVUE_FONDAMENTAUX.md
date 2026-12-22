@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **68** ; sans : **14** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, MDP, NRJ, REB, S2M, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **72** ; sans : **10** (AFI, CAR, DIS, DLM, IBM, INV, LBG, LPH, NRJ, REB), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **3469** · concordant **5490** · ecart **218** · ms_indique_non_publie **1457** · non_verifie **3615**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 218.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **4163** · concordant **5795** · ecart **222** · ms_indique_non_publie **1457** · non_verifie **3692**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 222.
 - Dette nette, notre calcul face au chiffre de la société : **103** paires, dont **66** concordantes, **0** expliquées par le seul crédit-bail / location, **37** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -65,7 +65,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | LHM | oui | 2016–2025 (10) | 7 | 17.4 | 2.99 | 41.2 | 5 |  |  | 89 | 16 | 18 |
 | LPH | pas encore de comptes publiés (cotée le 25/11/2026) | — | — | — | — | 76.8 | 1 |  |  |  |  |  |
 | M2M | oui | 2016–2025 (10) | 8 | 16.8 | 1.35 | 27.2 | 2 | 8 |  | 18 |  | 72 |
-| MDP | **non** | — | — | 15.9 | — | 42.1 | 2 |  |  |  |  |  |
+| MDP | oui | 2016–2025 (10) | 8 | 15.9 | — | 42.1 | 2 | 80 |  | 14 |  | 54 |
 | MGL | oui | 2016–2025 (10) | 8 | 7.7 | — | 47.7 | 2 | 62 |  | 6 | 54 | 21 |
 | MIC | oui | 2016–2025 (10) | 8 | 15.8 | 6.45 | 48.6 | 2 | 80 |  | 21 | 54 |  |
 | MNG | oui | 2016–2025 (10) | 8 | 21.3 | 8.84 | 35.0 | 5 |  |  | 50 | 23 | 13 |
@@ -80,7 +80,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | RDS | oui | 2019–2025 (7) | 5 | 236.0 | 1.12 | 39.8 | 5 | 8 | 39 |  | 47 | 48 |
 | REB | **non** | — | — | 21.0 | 0.55 | 38.6 | 2 |  |  |  |  |  |
 | RIS | oui | 2019–2025 (7) | 6 | 15.5 | 2.75 | 39.9 | 5 | 8 | 29 | 29 | 19 | 32 |
-| S2M | **non** | — | — | 10.4 | 2.40 | 45.6 | 2 |  |  |  |  |  |
+| S2M | oui | 2016–2025 (10) | 8 | 10.4 | 2.40 | 45.6 | 2 | 20 |  | 26 |  | 69 |
 | SAF | oui | 2016–2025 (10) | 8 | — | — | 51.8 | 1 | 98 |  | 12 | 2 |  |
 | SBS | oui | 2016–2025 (10) | 8 | 16.2 | 3.45 | 46.9 | 2 | 8 |  | 9 | 6 | 18 |
 | SGTM | oui | 2023–2025 (3) | 2 | 23.2 | 9.13 | 36.3 | 5 | 8 |  | 167 | 5 | 4 |
@@ -91,7 +91,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | SOT | oui | 2018–2025 (8) | 7 | 29.0 | 4.50 | 44.0 | 2 | 8 | 44 | 4 | 10 | 20 |
 | SRM | oui | 2019–2025 (7) | — | 47.5 | 0.75 | 29.9 | 2 | 68 | 102 |  | 26 | 29 |
 | STK | oui | 2016–2025 (10) | 8 | — | — | 30.8 | 1 | 8 |  | 29 |  | 73 |
-| STR | **non** | — | — | — | — | 27.2 | 1 |  |  |  |  |  |
+| STR | oui | 2016–2025 (10) | 8 | — | — | 27.2 | 1 | 80 |  | 21 |  | 54 |
 | T2S | oui | 2023–2025 (3) | 2 | 22.4 | 2.93 | 34.8 | 5 | 2 |  | 184 | 4 | 25 |
 | TGCC | oui | 2020–2025 (6) | 6 | 20.3 | 4.45 | 35.7 | 5 | 6 |  | 76 | 26 | 38 |
 | TMA | oui | 2016–2025 (10) | 8 | 13.2 | 7.32 | 38.1 | 5 | 8 |  | 12 | 44 | 49 |
@@ -99,7 +99,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | UNI | oui | 2019–2025 (7) | 8 | 96.9 | 2.30 | 60.6 | 2 | 8 | 30 | 16 | 60 | 45 |
 | VCNE | oui | 2024–2025 (2) | 3 | 18.0 | 2.25 | 37.3 | 4 | 8 |  | 159 | 1 | 5 |
 | WAF | oui | 2016–2025 (10) | 6 | 15.8 | 1.16 | 42.5 | 4 | 98 |  | 66 |  | 1 |
-| ZLD | **non** | — | — | 6.9 | 1.66 | 43.9 | 2 |  |  |  |  |  |
+| ZLD | oui | 2016–2025 (10) | 8 | 6.9 | 1.66 | 43.9 | 2 | 24 |  | 18 |  | 68 |
 
 ## 2. MS Screener — les écarts
 
@@ -147,6 +147,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | LES | 138 | 6 | 0 | 28 | 16 | 46 |
 | LHM | 109 | 17 | 0 | 73 | 19 | 33 |
 | M2M | 104 | 0 | 0 | 148 | 0 | 18 |
+| MDP | 43 | 2 | 0 | 205 | 0 | 20 |
 | MGL | 15 | 0 | 0 | 112 | 80 | 9 |
 | MIC | 83 | 0 | 0 | 32 | 98 | 3 |
 | MNG | 143 | 21 | 0 | 33 | 14 | 42 |
@@ -159,6 +160,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | PPM | 48 | 0 | 0 | 2 | 124 | 42 |
 | RDS | 0 | 0 | 0 | 0 | 0 | 128 |
 | RIS | 0 | 0 | 0 | 0 | 0 | 153 |
+| S2M | 105 | 1 | 0 | 144 | 0 | 20 |
 | SAF | 117 | 0 | 0 | 41 | 14 | 8 |
 | SBS | 122 | 13 | 0 | 19 | 41 | 21 |
 | SGTM | 0 | 0 | 0 | 0 | 0 | 38 |
@@ -169,6 +171,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | SOT | 0 | 0 | 0 | 0 | 0 | 184 |
 | SRM | 0 | 0 | 0 | 0 | 0 | 45 |
 | STK | 123 | 2 | 0 | 119 | 0 | 26 |
+| STR | 77 | 1 | 0 | 167 | 0 | 25 |
 | T2S | 45 | 7 | 0 | 208 | 4 | 6 |
 | TGCC | 0 | 0 | 0 | 0 | 0 | 270 |
 | TMA | 123 | 0 | 0 | 26 | 8 | 0 |
@@ -176,6 +179,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | UNI | 25 | 5 | 0 | 81 | 81 | 24 |
 | VCNE | 0 | 0 | 0 | 0 | 0 | 50 |
 | WAF | 91 | 0 | 0 | 14 | 63 | 12 |
+| ZLD | 80 | 0 | 0 | 178 | 0 | 12 |
 
 ## 3. Dette nette — notre calcul face à la société
 
