@@ -5,10 +5,10 @@
 
 ## En bref
 
-- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **60** ; sans : **22** (AFI, BAL, CAR, DIS, DLM, DTT, FNB, IBM, IMI, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
+- Titres cotés dans data.json : **82** ; avec un dossier d'états financiers : **61** ; sans : **21** (AFI, BAL, CAR, DIS, DLM, DTT, FNB, IBM, INV, LBG, LPH, M2M, MDP, MOX, NRJ, REB, S2M, SNP, STK, STR, ZLD), dont **2** pas encore de comptes publiés car cotés après la dernière clôture relevée (LPH, NRJ).
 - PER vide : **14** · P/B vide : **15** · RSI vide : **3**.
-- Comparaison MS Screener, chiffre par chiffre : absent_ms **2281** · concordant **4689** · ecart **204** · ms_indique_non_publie **1457** · non_verifie **3458**.
-- Écarts avec MS Screener sans arbitrage écrit : **0** sur 204.
+- Comparaison MS Screener, chiffre par chiffre : absent_ms **2409** · concordant **4798** · ecart **210** · ms_indique_non_publie **1457** · non_verifie **3485**.
+- Écarts avec MS Screener sans arbitrage écrit : **0** sur 210.
 - Dette nette, notre calcul face au chiffre de la société : **88** paires, dont **52** concordantes, **0** expliquées par le seul crédit-bail / location, **36** à expliquer à la main.
 
 ## 1. Couverture, société par société
@@ -56,7 +56,7 @@ Cases vides des états financiers, par cause : SO = sans objet (ex. dette nette 
 | HPS | oui | 2016–2025 (10) | 8 | 19.6 | 4.64 | 37.7 | 5 | 8 |  | 13 | 57 | 40 |
 | IAM | oui | 2016–2025 (10) | 7 | 15.0 | 4.12 | 59.5 | 5 |  |  | 59 | 9 | 5 |
 | IBM | **non** | — | — | — | — | 38.3 | 1 |  |  |  |  |  |
-| IMI | **non** | — | — | 19.2 | 1.01 | 45.8 | 2 |  |  |  |  |  |
+| IMI | oui | 2016–2025 (10) | 8 | 19.2 | 1.01 | 45.8 | 2 | 8 |  | 13 | 27 | 65 |
 | INV | **non** | — | — | — | 0.42 | 40.6 | 2 |  |  |  |  |  |
 | JET | oui | 2017–2025 (9) | 8 | 21.3 | 3.04 | 30.6 | 5 | 6 | 29 | 17 | 27 |  |
 | LBG | **non** — comptes de Retail Holding à relever, ceux de Label'Vie gardés à part sous leur nom | — | — | — | — | — | 1 |  |  |  |  |  |
@@ -138,6 +138,7 @@ Pour chaque titre : écarts, dont ceux où le dossier ne dit pas encore quel chi
 | HAL | 92 | 2 | 0 | 26 | 47 | 56 |
 | HPS | 118 | 0 | 0 | 88 | 34 | 30 |
 | IAM | 148 | 15 | 0 | 62 | 0 | 26 |
+| IMI | 109 | 6 | 0 | 128 | 0 | 27 |
 | JET | 114 | 0 | 0 | 13 | 50 | 39 |
 | LBV | 128 | 1 | 0 | 10 | 52 | 32 |
 | LES | 138 | 6 | 0 | 28 | 16 | 46 |
