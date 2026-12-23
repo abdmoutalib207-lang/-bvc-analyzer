@@ -195,6 +195,25 @@ def test_flux_exploitation_jamais_avant_impots():
     assert _flux_avant_impots(faux) == ["H1-2025"]
 
 
+def _flux_sans_ligne_nommee(doc):
+    """Citation réduite à des chiffres : la note doit dire quelle ligne a été lue (six des sept citations fautives
+    de Maroc Telecom n'avaient ni libellé ni note)."""
+    return [(per, m) for per, p in (doc.get("periodes") or {}).items() for m in ("flux_exploitation", "flux_investissement")
+            for c in [p["donnees"].get(m) or {}]
+            if c.get("valeur_mdh") is not None and not re.search(r"[A-Za-zÀ-ÿ]{4}", c.get("citation") or "") and not c.get("note")]
+
+
+def test_flux_cite_ou_nomme_sa_ligne():
+    fautes = {}
+    for chemin in sorted((Path(__file__).resolve().parents[1] / "datasets" / "etats_financiers").glob("*.json")):
+        f = _flux_sans_ligne_nommee(json.loads(chemin.read_text(encoding="utf-8")))
+        if f:
+            fautes[chemin.stem] = f
+    assert not fautes, fautes
+    faux = {"periodes": {"H1-2020": {"donnees": {"flux_exploitation": {"valeur_mdh": 4461.0, "citation": "8 135 4 461"}}}}}
+    assert _flux_sans_ligne_nommee(faux) == [("H1-2020", "flux_exploitation")]
+
+
 def test_maroc_telecom_flux_semestriels_apres_impots():
     """Valeurs de la ligne (a) des tableaux des flux ; exploitation + investissement + financement + change = variation."""
     doc = json.loads((Path(__file__).resolve().parents[1] / "datasets/etats_financiers/IAM.json").read_text(encoding="utf-8"))

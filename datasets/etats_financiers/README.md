@@ -241,7 +241,13 @@ Holcim Maroc, exercices 2016 et 2017 de Managem.
 **Erreur corrigée, Maroc Telecom, flux d'exploitation des S1 2020 à 2026 (7 cellules)** : la ligne lue était
 « flux nets provenant des activités d'exploitation **avant impôts** » ; les exercices, eux, sont après impôts. La
 ligne (a), après impôts payés, est retenue partout (S1 2026 : 5 511 MDH, et non 9 472). Recherche sur tous les
-titres : aucun autre flux relevé ne cite une ligne « avant impôts ».
+titres : aucune autre citation ne porte « avant impôts » ; les flux cités sans libellé doivent désormais avoir une note
+qui nomme la ligne (test).
 
 Quatre valeurs ramenées à la précision imprimée : Managem 2016 (4 376,9) et 2017 (5 199,5),
 résultat net semestriel de Holcim Maroc 2024 et 2025 (en milliers de dirhams au lieu du million arrondi).
+
+**Contre-lecture à l'aveugle** (graine 20261224) : 58 valeurs sur 58 exactes. Notes corrigées à sa suite, dont la formule
+de dette nette de ces quatre titres : elle disait « non inclus : dettes de location » alors que l'émetteur les inscrit
+dans ses dettes financières. Même mention à contrôler dans la formule d'ADH, RDS et CMGP (non fait ici).
+Alliances : les titres de placement ne sont pas retranchés de la dette nette ; leur montant est en note.

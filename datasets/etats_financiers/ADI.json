@@ -144,7 +144,7 @@
     "dette_nette": {
      "valeur_mdh": 5950.599,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 4129.933,
@@ -222,7 +222,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -429,7 +428,7 @@
     "dette_nette": {
      "valeur_mdh": 4078.791,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP, obligations remboursables en actions (ORA, 996,6 MDH) exclues. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP, obligations remboursables en actions (ORA, 996,6 MDH) exclues. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2652.89,
@@ -504,7 +503,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP",
       "obligations remboursables en actions (ORA, 996,6 MDH) exclues"
@@ -710,7 +708,7 @@
     "dette_nette": {
      "valeur_mdh": 2289.499,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1761.917,
@@ -785,7 +783,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -986,7 +983,7 @@
     "dette_nette": {
      "valeur_mdh": 2114.605,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1506.276,
@@ -1061,7 +1058,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -1094,13 +1090,14 @@
      "valeur_mdh": -537.793,
      "unite_source": "KMAD",
      "valeur_source": "-537 793",
-     "document": "ADI_RFA_2020.pdf",
-     "page": 9,
-     "citation": "FLUX NETS DE TRÉSORERIE LIÉS AUX OPÉRATIONS D’INVESTISSEMENT -2 509 -537 793",
-     "entete_colonnes": "2020 | 2019",
+     "document": "ADI_RFA_2019_0.pdf",
+     "page": 73,
+     "citation": "-537 793 -208",
+     "entete_colonnes": "2019 | 2018",
      "perimetre": "consolide",
      "referentiel": "normes marocaines",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
+     "note": "ligne « Flux nets de trésorerie liés aux opérations d'investissement » ; libellé et montants sur des lignes voisines dans le texte extrait",
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": -537.793
@@ -1288,7 +1285,7 @@
     "dette_nette": {
      "valeur_mdh": 2400.689,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2159.582,
@@ -1363,7 +1360,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -1580,7 +1576,7 @@
     "dette_nette": {
      "valeur_mdh": 2300.889,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2262.481,
@@ -1655,7 +1651,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -1872,7 +1867,7 @@
     "dette_nette": {
      "valeur_mdh": 2165.676,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2007.466,
@@ -1947,7 +1942,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -2164,7 +2158,7 @@
     "dette_nette": {
      "valeur_mdh": 1979.138,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1945.718,
@@ -2239,7 +2233,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -2456,7 +2449,7 @@
     "dette_nette": {
      "valeur_mdh": 1161.543,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1681.143,
@@ -2531,7 +2524,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -2748,7 +2740,7 @@
     "dette_nette": {
      "valeur_mdh": 1785.905,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1980.718,
@@ -2823,7 +2815,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -3037,7 +3028,7 @@
     "dette_nette": {
      "valeur_mdh": 2178.868,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1622.623,
@@ -3087,7 +3078,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -3283,7 +3273,7 @@
     "dette_nette": {
      "valeur_mdh": 2502.735,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2250.373,
@@ -3333,7 +3323,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -3529,7 +3518,7 @@
     "dette_nette": {
      "valeur_mdh": 2362.382,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2237.577,
@@ -3579,7 +3568,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -3588,6 +3576,7 @@
       "date": "2026-12-20",
       "etat": "non_verifiee"
      },
+     "note": "titres et valeurs de placement (42,272 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3775,7 +3764,7 @@
     "dette_nette": {
      "valeur_mdh": 2277.069,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2194.06,
@@ -3825,7 +3814,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -3834,6 +3822,7 @@
       "date": "2026-12-20",
       "etat": "non_verifiee"
      },
+     "note": "titres et valeurs de placement (18,307 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4021,7 +4010,7 @@
     "dette_nette": {
      "valeur_mdh": 2230.558,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1993.613,
@@ -4071,7 +4060,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -4080,6 +4068,7 @@
       "date": "2026-12-20",
       "etat": "non_verifiee"
      },
+     "note": "titres et valeurs de placement (58,551 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4267,7 +4256,7 @@
     "dette_nette": {
      "valeur_mdh": 1643.808,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1660.225,
@@ -4317,7 +4306,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -4326,6 +4314,7 @@
       "date": "2026-12-20",
       "etat": "non_verifiee"
      },
+     "note": "titres et valeurs de placement (267,016 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4514,7 +4503,7 @@
     "dette_nette": {
      "valeur_mdh": 1163.798,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1406.827,
@@ -4564,7 +4553,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
@@ -4573,6 +4561,7 @@
       "date": "2026-12-20",
       "etat": "non_verifiee"
      },
+     "note": "titres et valeurs de placement (226,168 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4781,7 +4770,7 @@
     "dette_nette": {
      "valeur_mdh": 1628.081,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents ; NON INCLUS : dettes financières non courantes, dettes financières courantes, dettes de location, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1659.282,
@@ -4856,7 +4845,6 @@
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "dettes de location",
       "comptes courants d'associés",
       "placements / TVP"
      ],
