@@ -30,3 +30,16 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
   l'accueil : il ne peut pas infirmer un « non publié » sur plusieurs mois.
 - node_modules de test sans @babel/standalone : test_terminal_compile échoue
   pour l'environnement ; vérifier `ls node_modules/@babel/standalone` avant.
+
+## 23/12/2026
+
+- L'avis AV-2026-153 (introduction de Watec, première cotation le 24/12) datait
+  du 08/12 et n'était dans aucun registre : relevé la veille seulement. L'accueil
+  du site ne montre que quatre publications d'émetteurs, jamais les avis de la
+  Bourse. → Règle : chaque matin, demander directement les avis SUIVANT le
+  dernier numéro connu
+  (`https://www.casablanca-bourse.com/sites/default/files/avis/AAAA-MM/av-AAAA-NNN_fr.pdf`,
+  avec `tools/telecharger_bulletin_cote.js`) jusqu'au premier 404. Dernier lu : 154.
+- Une introduction se prépare AVANT sa première séance : `univers_au` ajoute le
+  titre à sa date, et `tools/repetition_evenement.py` dit si la garde passerait.
+  Le 23/12, cinq tests auraient refusé la publication du 24.
