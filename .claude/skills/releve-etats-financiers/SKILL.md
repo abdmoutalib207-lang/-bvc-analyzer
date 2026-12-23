@@ -150,6 +150,9 @@ valeur, PUIS seulement comparer.
 | Premier exercice IFRS (Dar Saada 2017) : 2016 déposé en normes marocaines, retraité dans le dépôt suivant | garder le dépôt d'origine avec son référentiel, écrire en réserve que la série n'est pas comparable et donner le montant retraité |
 | Motif de case vide faux (Dar Saada : « aucun endettement net publié » alors que le rapport de gestion l'imprime en toutes lettres) ; même mot, autre définition (« endettement global net » hors concours bancaires et trésorerie non déduite depuis fin 2022) | chercher « endettement » dans chaque document avant d'accepter le vide ; rapprocher le chiffre du bilan pour établir sa définition et l'écrire en réserve |
 | Composante retraitée au comparatif suivant (Dar Saada, trésorerie 2024 : 425 368 puis 356 260) | comparer aussi les composantes de la dette nette au document suivant, pas seulement les lignes principales |
+| « Non relevé » laissé des mois sur des pages en image parfaitement lisibles (Promopharm : bilans, soldes de gestion de 2020 à 2026) | rendre les pages et contrôler chaque bilan (permanent + circulant + trésorerie = total) et l'EBE jusqu'au résultat d'exploitation : une image qui boucle au centime est aussi sûre qu'un texte |
+| Dividende absent du rapport annuel (Promopharm : total distribué seulement) | ouvrir les avis d'assemblée et le communiqué post-assemblée (liste des communiqués) : montant par action et nombre d'actions y sont imprimés |
+| Comptes d'associés gonflés au 30 juin (Promopharm : 30 ou 40 MDH) | ce sont les dividendes votés à payer, pas une dette financière : hors dette nette, à dire dans les exclusions |
 
 ## 3. Contre-vérification (verificateur-finance)
 
