@@ -154,3 +154,107 @@ dans `terminal.src.html` par une ligne « Note : docs/NOTES_TERMINAL.md § N ».
    Les dates sont ÉCRITES : une infobulle ne s'ouvre pas au doigt. L'année
    n'apparaît que si la fenêtre affichée chevauche deux années.
 ```
+
+## § 5 — RED FLAGS
+
+(ligne 1946 de terminal.src.html avant le déplacement, 22/12/2026)
+
+```text
+ ── RED FLAGS ───────────────────────────────────────────────────────────────
+   « Je veux une réponse sur les red flag, qu'est-ce que ça veut dire » (Noure,
+   16/09). La réponse honnête tient en trois lignes, et elle n'est pas
+   flatteuse : AUJOURD'HUI, CE NOMBRE N'EST PAS UNE MESURE.
+
+   Il est écrit à la main, titre par titre, dans la table `FOND_DATA` du
+   moteur (`update_data.py`) — la même table dont le `pb` s'est révélé être une
+   constante tapée dans le code, fausse d'un facteur 3 à 9 sur trois titres.
+   Aucun commentaire, aucun document du dépôt ne dit ce que chaque unité
+   compte. Relevé le 16/09 sur les 80 titres publiés : 65 à zéro, 7 à un, 4 à
+   deux, 2 à trois, 2 à quatre.
+
+   Ce qu'il FAIT, en revanche, est parfaitement défini et vérifiable : au-delà
+   de deux, il retire 0,30 point de note v5.3 par unité supplémentaire. Quatre
+   titres sont dans ce cas — ADH, RDS, SNA, SRM.
+
+   On l'affiche donc avec sa provenance. Publier un chiffre sans dire d'où il
+   vient est exactement ce que l'audit du 09/09 reprochait au `pb_fige` : « une
+   constante signalée comme figée reste une constante ». Le corriger demanderait
+   de définir les critères ET de rejouer le backtest, puisqu'il entre dans la
+   note — R8. Ce n'est pas un travail d'affichage. 
+```
+
+## § 6 — La fiche en trois étages
+
+(ligne 5564 de terminal.src.html avant le déplacement, 22/12/2026)
+
+```text
+ Demande d'Abd Moutalib : « faire le nettoyage du bruit sur l'interface, la
+   lecture doit être simple facile ». La fiche se lit en trois étages, dans cet
+   ordre sur toutes les largeurs :
+     1. EN BREF — tient dans le premier écran du téléphone (390 × 844), sous
+        l'en-tête : société, cours et variation de la séance, Score BVC de la
+        semaine close avec sa tranche, fiabilité, trois chiffres clés ;
+     2. COMPRENDRE — composition du score, ratios avec leur source et la date
+        d'arrêté des comptes, liquidité, alertes sur les comptes ;
+     3. DÉTAIL — graphique, indicateurs, risque, comptes, pièces : replié sur
+        téléphone, ouvert sur tablette et ordinateur.
+   Mesuré avant (390 px, IAM) : le PER à 1 771 px du haut de l'écran, la date
+   du score dans une seconde carte.
+   UNE DATE PAR CHIFFRE, au même format (JJ/MM/AAAA), à côté de son chiffre :
+   quatre sortes au plus — cours (séance), score (semaine close), comptes
+   (date d'arrêté), risque (date de mesure). Aucune n'est déduite : chacune est
+   lue telle que le moteur la publie.
+   Rien n'est retiré : les blocs changent d'étage ; réserves, motifs d'absence
+   et dates suivent leur chiffre. 
+```
+
+## § 7 — En-tête de fiche : l'essentiel avant le score (13/11/2026)
+
+(ligne 1556 de terminal.src.html avant le déplacement, 22/12/2026)
+
+```text
+ ── EN-TÊTE DE FICHE : L'ESSENTIEL AVANT LE SCORE (13/11/2026) ────────────
+   Audit externe du 12/11 : « le gros score coloré attire l'œil avant la date
+   du cours, le montant échangé et la réserve principale. Je mettrais ces
+   trois informations en haut de chaque fiche. » Elles passent sous le cours,
+   AVANT le Score BVC, qui reste tel quel (valeur, couleur, logique).
+   Rien n'est calculé ici : date, montant et réserve sont lus tels que le
+   moteur les publie. Aucune réserve n'est créée.
+
+   Réserve d'en-tête, UNE seule, la première qui existe :
+     suspendu → confiance ≤ 1 → réserve P/B → réserve BPA → rupture de
+     référence des moyennes mobiles → réserve principale de la note
+     (`reservePrincipale`) → rien. C'est la SEULE réserve principale de la
+     fiche : la ligne « Réserve principale » sous le score est retirée.
+   ⚠️ La suspension passe AVANT la confiance, comme au classement et sur la
+   pastille de la carte : un titre suspendu a une confiance nulle, et
+   « Données insuffisantes » y serait un contresens (règle du 24/09). Pour
+   la même raison, une reprise récente à confiance ≤ 1 reprend le libellé
+   de la pastille. 
+```
+
+## § 8 — Tableau de bord de la séance (13/10/2026)
+
+(ligne 4139 de terminal.src.html avant le déplacement, 22/12/2026)
+
+```text
+// ── TABLEAU DE BORD DE LA SÉANCE — 13/10/2026 ───────────────────────────────
+// Demande d'Abd Moutalib : le détail de la séance « dans le style d'un tableau
+// de bord Power BI », sans Power BI ni aucune dépendance nouvelle — React,
+// CSS et des <div>. Cartes de chiffres en tête, visuels reliés par un FILTRE
+// CROISÉ (un secteur ou une tranche de variation filtre les visuels par titre).
+//
+// ⚠️ D'OÙ VIENT CHAQUE CHIFFRE. Les cartes et la fourchette du MASI lisent le
+// briefing (`b.veille`, `b.trajectoire`), donc la synthèse CDG. Les visuels PAR
+// TITRE lisent `data.json` — le briefing ne publie pas la liste complète — et
+// ne s'affichent que si les deux décrivent le MÊME relevé : cours datés de la
+// séance ET somme des montants par titre égale au volume CDG (à 0,5 % près).
+// Mesuré le 13/10 à 11h56 : 56 titres, 113 895 434,97 DH des deux côtés.
+// Sinon (lecture de mi-journée relue le soir, archive), ils sont retirés et
+// déclarés dans « Ce que cette lecture ne dit pas ». Jamais de mélange de deux
+// moments sous une seule date.
+//
+// ⚠️ CE QUE LE COMPOSANT CALCULE, ET RIEN D'AUTRE : des comptes, des sommes de
+// montants publiés, et la MÉDIANE des variations des titres d'un secteur —
+// chacune nommée comme telle à l'écran. Aucune note, aucun palier, aucun avis.
+```
