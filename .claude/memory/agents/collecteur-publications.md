@@ -43,3 +43,8 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
 - Une introduction se prépare AVANT sa première séance : `univers_au` ajoute le
   titre à sa date, et `tools/repetition_evenement.py` dit si la garde passerait.
   Le 23/12, cinq tests auraient refusé la publication du 24.
+- `CALENDRIER_BOURSE` (bvc_config) porte les jours fériés 2027 de l'avis
+  AV-2026-151. Les fêtes religieuses y sont « mobiles à un jour près » : dans les
+  trois jours ouvrés qui précèdent (10-11/03, 17-18/05, 16/08/2027), chercher la
+  date officielle et, si elle a bougé, proposer la correction par PR. Chaque
+  décembre, chercher l'avis « Publication jours fériés » de l'année suivante.

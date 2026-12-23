@@ -64,7 +64,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
-from bvc_config import (decalage_maroc, est_ferie_fixe, heure_maroc,  # noqa: E402
+from bvc_config import (decalage_maroc, est_ferie_prevu, heure_maroc,  # noqa: E402
                         seance_annulee, seance_sans_cotation)
 from pipeline.porte_rattrapage import seance_portee  # noqa: E402
 from pipeline import passages_moteur  # noqa: E402
@@ -105,7 +105,7 @@ def jour_ouvre(j) -> bool:
     """Jour où une séance est attendue (lun.-ven., hors fériés et registres)."""
     j = _jour(j)
     iso = j.isoformat()
-    return (j.weekday() < 5 and not est_ferie_fixe(iso)
+    return (j.weekday() < 5 and not est_ferie_prevu(iso)
             and not seance_sans_cotation(iso) and not seance_annulee(iso))
 
 
