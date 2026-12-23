@@ -5295,6 +5295,8 @@ const efCase=(v,u)=>u==="actions"&&efA(v)?efSigne(v/1e6,2):efNombre(v,u);
 const efAvecUnite=(v,u)=>efNombre(v,u)+(!efA(v)||u==="%"?"":" "+u);
 const efCourt=v=>!efA(v)?"":Math.abs(v)>=10000?efSigne(v/1000,1)+" Md":efSigne(v,0);
 const efVar=g=>g==="ns"?"n.s.":efA(g)?(g>0?"+":g<0?"−":"")+efFr(Math.abs(g),1)+" %":null;
+// 23/12/2026 : étiquette d'axe sur deux lignes — « 2023/24 » et « 2024 (9 mois) » se chevauchaient sur téléphone.
+const efAxe=s=>{const m=/^(\d{4}) ?(\/\d\d|\(\d+ mois\))$/.exec(s);return m?[m[1],m[2].replace(/\((\d+) mois\)/,"$1 m.")]:[s.replace(" 20"," ")];};
 const efTextes=(e,l)=>(l||[]).map(i=>e.textes[i]).filter(Boolean);
 /* [marque, couleur] d'une case : ° lue dans un comparatif, ∑ calculée depuis
    composantes, ⚠ réserve. Un état incertain se voit dans le tableau même. */
@@ -5389,7 +5391,7 @@ const EtatsFinanciers=({sym})=>{
               l'émetteur publie la sienne — l'autre valeur, même période, à côté. */}
           {lu.pendant&&<div className="ef-pendant" style={{color:"#aab4c8"}}>{lu.pendant}</div>}
         </div>
-        <svg width="100%" height={T+H+32} role="group" aria-label={`${g.libelle}, ${P[0].libelle} à ${P[n-1].libelle}, en millions de DH`} style={{display:"block",overflow:"visible"}}>
+        <svg width="100%" height={T+H+(P.some(p=>efAxe(p.libelle)[1])?44:32)} role="group" aria-label={`${g.libelle}, ${P[0].libelle} à ${P[n-1].libelle}, en millions de DH`} style={{display:"block",overflow:"visible"}}>
           <line x1="0" x2="100%" y1={T+b.zero} y2={T+b.zero} stroke="#2a3a5c"/>
           {gc.map((c,i)=>{const B=b.barres[i],on=i===bi,x=`${(i+.5)*100/n}%`,coul=B&&B.neg?"#7d8aa5":"#4db8ff";
             return(
@@ -5400,7 +5402,7 @@ const EtatsFinanciers=({sym})=>{
                   stroke={on?"#e8eef8":coul} strokeWidth={on?1.5:1} strokeDasharray={c.s==="p"?"none":"3 2"}/>
                 :<text x={x} y={T+b.zero-5} textAnchor="middle" fontSize="11" fill="#8892a4">—</text>}
               {B&&<text className={on?"":"ef-val"} x={x} y={B.neg?T+B.y+B.h+11:T+B.y-4} textAnchor="middle" fontSize="10" fill={on?"#e8eef8":"#8892a4"}>{efCourt(c.v)}</text>}
-              <text x={x} y={T+H+27} textAnchor="middle" fontSize="10" fill={on?"#e8eef8":"#8892a4"} fontWeight={on?700:400}>{P[i].libelle.replace(" 20"," ")}</text>
+              <text x={x} y={T+H+27} textAnchor="middle" fontSize="10" fill={on?"#e8eef8":"#8892a4"} fontWeight={on?700:400}>{efAxe(P[i].libelle).map((z,q)=><tspan key={q} x={x} dy={q?12:0}>{z}</tspan>)}</text>
             </g>);})}
         </svg>
       </div>}
