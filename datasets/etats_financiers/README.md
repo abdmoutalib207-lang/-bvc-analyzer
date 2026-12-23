@@ -91,7 +91,7 @@ MNG +7 % (31/12/2019), ADI +38 % (30/06/2026).
   nette publiée (IAM FY2024 22 463 contre 22 436 publiée ; ADI H1-2026 1 628 contre 1 179 ; MNG FY2019 4 455 contre 4 164).
 * Managem : `nombre_actions` FY2025 (11 864 676) est AVANT la division par 10 du 27/07/2026 (118 646 760 actions
   aujourd'hui) — R11 : ne pas rapporter à un cours postérieur sans ajuster ; les montants en MDH ne changent pas.
-* LHM FY2025 : 23 431 240 actions émises (23 319 589 hors autodétention). LHM H1-2026 : aucun dépôt dans la liste AMMC.
+* LHM FY2025 : 23 431 240 actions émises (23 319 589 hors autodétention). LHM H1-2026 : absent de la liste « états financiers » de l'AMMC, lu dans les communiqués (`Holcim_Maroc_S1_26.pdf`), sans tableau des flux.
 * `lu_dans_document_ulterieur_comparatif` : pièce d'origine non exploitée par la recherche automatique (fichier image,
   nom inattendu ou libellé différent) ; potentiellement valeur retraitée, à relire pièce en main.
 
@@ -231,3 +231,23 @@ Une seule pièce par société : le document de référence enregistré par l'AM
 * **WTC (Watec)** : consolidé, KMAD, 54 cellules ; absent de MS Screener au 23/12/2026, donc sans contrôle par un tiers. Le tableau des flux est à cheval sur les p.216 et 217.
 * **Dette nette** : les trois émetteurs publient un « endettement net » ; Watec et Laprophan y ajoutent les comptes d'associés (286 125 KMAD pour Laprophan au 30/06/2026), que la définition unique ne compte pas. Les deux chiffres sont côte à côte.
 * **Actions et dividendes** : imprimés au nominal d'avant l'introduction (100 DH pour NRJ et WTC, 1 750 DH pour LPH), sans ajustement (R11).
+
+## Lot 7 (23/12/2026) : trous de Holcim Maroc, Maroc Telecom, Managem et Alliances
+
+132 cellules vides remplies (LHM 43, IAM 29, MNG 29, ADI 31) : flux d'investissement et d'exploitation, capitaux
+propres et dette nette des semestres, S1 2019 de Maroc Telecom (colonne comparative du rapport S1 2020), S1 2026 de
+Holcim Maroc, exercices 2016 et 2017 de Managem.
+
+**Erreur corrigée, Maroc Telecom, flux d'exploitation des S1 2020 à 2026 (7 cellules)** : la ligne lue était
+« flux nets provenant des activités d'exploitation **avant impôts** » ; les exercices, eux, sont après impôts. La
+ligne (a), après impôts payés, est retenue partout (S1 2026 : 5 511 MDH, et non 9 472). Recherche sur tous les
+titres : aucune autre citation ne porte « avant impôts » ; les flux cités sans libellé doivent désormais avoir une note
+qui nomme la ligne (test).
+
+Quatre valeurs ramenées à la précision imprimée : Managem 2016 (4 376,9) et 2017 (5 199,5),
+résultat net semestriel de Holcim Maroc 2024 et 2025 (en milliers de dirhams au lieu du million arrondi).
+
+**Contre-lecture à l'aveugle** (graine 20261224) : 58 valeurs sur 58 exactes. Notes corrigées à sa suite, dont la formule
+de dette nette de ces quatre titres : elle disait « non inclus : dettes de location » alors que l'émetteur les inscrit
+dans ses dettes financières. Même mention à contrôler dans la formule d'ADH, RDS et CMGP (non fait ici).
+Alliances : les titres de placement ne sont pas retranchés de la dette nette ; leur montant est en note.

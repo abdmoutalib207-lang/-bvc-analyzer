@@ -131,7 +131,7 @@
     "dette_nette": {
      "valeur_mdh": 4695.592,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP, dette non courante lue au comparatif 31/12/2016 du S1-2017, recoupée par différence du passif non courant. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP, dette non courante lue au comparatif 31/12/2016 du S1-2017, recoupée par différence du passif non courant. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 4000.0,
@@ -203,7 +203,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -411,19 +410,26 @@
      "note": "pièce d'origine de la période non retrouvée par la recherche automatique : valeur lue dans un document ultérieur (colonne comparative)"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "total « part du groupe » non imprimé (somme de lignes du bilan) : non reconstitué dans ce lot ; valeur de ms-screener (9811.17) non vérifiée",
+     "valeur_mdh": 9811.17,
+     "unite_source": "KMAD",
+     "valeur_source": "9 811 170",
+     "document": "Lafrge_conso_2018.pdf",
+     "page": 1,
+     "citation": "Capitaux propres de l’ensemble consolidé 9 815 954 9 811 170",
+     "entete_colonnes": "31-déc-18 | 31-déc-17",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "note": "total de l'ensemble consolidé ; aucun intérêt minoritaire imprimé au bilan, donc égal à la part du groupe",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 9811.17,
-      "ms_document": "États financiers 2017",
-      "ms_page": 1
+      "resultat": "concordant",
+      "ms_valeur": 9811.17
      }
     },
     "dette_nette": {
      "valeur_mdh": 7111.553,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 6200.0,
@@ -499,7 +505,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -715,7 +720,7 @@
     "dette_nette": {
      "valeur_mdh": 6949.515,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 6200.0,
@@ -791,7 +796,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -804,15 +808,32 @@
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 2523.136,
+     "unite_source": "KMAD",
+     "valeur_source": "2 523 136",
+     "document": "Lafrge_conso_2018.pdf",
+     "page": 1,
+     "citation": "Flux net de trésorerie liés aux activités opérationnelles 2 523 136 1 748 458",
+     "entete_colonnes": "31-déc-18 | 31-déc-17",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "retraité à 2 694 150 en comparatif du rapport 2019 ; dépôt d'origine retenu ; l'écart est la variation des comptes courants d'associés, passée de l'exploitation au financement : ne se compare pas directement aux périodes suivantes",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -822.005,
+     "unite_source": "KMAD",
+     "valeur_source": "(822 005)",
+     "document": "Lafrge_conso_2018.pdf",
+     "page": 1,
+     "citation": "Flux net de trésorerie liés aux activités d’investissement (822 005) (561 542)",
+     "entete_colonnes": "31-déc-18 | 31-déc-17",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1005,7 +1026,7 @@
     "dette_nette": {
      "valeur_mdh": 6860.805,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 6228.416,
@@ -1078,7 +1099,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -1110,8 +1130,16 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -1343.197,
+     "unite_source": "KMAD",
+     "valeur_source": "(1 343 197)",
+     "document": "Lafarge_HolcimMaroc_RFA_2019.pdf",
+     "page": 45,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (1 343 197) (822 005)",
+     "entete_colonnes": "31/12/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1302,7 +1330,7 @@
     "dette_nette": {
      "valeur_mdh": 5902.327,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5834.908,
@@ -1375,7 +1403,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -1407,8 +1434,16 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -445.762,
+     "unite_source": "KMAD",
+     "valeur_source": "(445 762)",
+     "document": "LAFARGE_HOLCIM_MAROC_RFA_2020.pdf",
+     "page": 61,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (445 762) (1 343 197)",
+     "entete_colonnes": "31/12/2020 | 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1587,7 +1622,7 @@
     "dette_nette": {
      "valeur_mdh": 5059.851,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5425.295,
@@ -1660,7 +1695,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -1692,8 +1726,16 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -905.381,
+     "unite_source": "KMAD",
+     "valeur_source": "(905 381)",
+     "document": "LafargeHolcim_RFA_2021.pdf",
+     "page": 63,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (905 381) (445 762)",
+     "entete_colonnes": "31/12/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1871,14 +1913,69 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "valeur de ms-screener non retrouvée dans les pièces téléchargées (pièce non lue, libellé différent ou valeur dérivée)",
+     "valeur_mdh": 5526.279,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "composantes": {
+      "dettes_financieres_nc": {
+       "valeur_mdh": 5186.2,
+       "unite_source": "KMAD",
+       "valeur_source": "5 186 200",
+       "document": "lafargeholcim_Maroc_RFA_2022.pdf",
+       "page": 76,
+       "citation": "dettes financières non courantes 5 186 200 5 425 295",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "dettes_financieres_c": {
+       "valeur_mdh": 480.036,
+       "unite_source": "KMAD",
+       "valeur_source": "480 036",
+       "document": "lafargeholcim_Maroc_RFA_2022.pdf",
+       "page": 76,
+       "citation": "Dettes financières courantes 480 036 166 724",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "tresorerie": {
+       "valeur_mdh": 139.957,
+       "unite_source": "KMAD",
+       "valeur_source": "139 957",
+       "document": "lafargeholcim_Maroc_RFA_2022.pdf",
+       "page": 62,
+       "citation": "Trésorerie et équivalent de trésorerie 139 957 532 168",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      }
+     },
+     "perimetre": "consolide",
+     "statut": "calcule_depuis_composantes_publiees",
+     "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financières non courantes",
+      "dettes_financieres_c": "dettes financières courantes",
+      "tresorerie": "trésorerie et équivalents"
+     },
+     "composantes_exclues": [
+      "dettes de financement",
+      "trésorerie passive",
+      "comptes courants d'associés",
+      "placements / TVP"
+     ],
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 5526.279,
-      "ms_document": "Rapport financier annuel 2022",
-      "ms_page": null,
-      "ms_libelle": null
+      "resultat": "concordant",
+      "ms_valeur": 5526.279
      }
     },
     "flux_exploitation": {
@@ -1901,8 +1998,16 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -591.399,
+     "unite_source": "KMAD",
+     "valeur_source": "(591 399)",
+     "document": "lafargeholcim_Maroc_RFA_2022.pdf",
+     "page": 63,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (591 399) (905 381)",
+     "entete_colonnes": "31/12/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -2081,7 +2186,7 @@
     "dette_nette": {
      "valeur_mdh": 4990.76,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 4824.729,
@@ -2154,7 +2259,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -2186,8 +2290,16 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -340.362,
+     "unite_source": "KMAD",
+     "valeur_source": "(340 362)",
+     "document": "LafargeHolcim_RFA_2023.pdf",
+     "page": 67,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (340 362) (591 399)",
+     "entete_colonnes": "31/12/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -2345,19 +2457,26 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "total « part du groupe » non imprimé (somme de lignes du bilan) : non reconstitué dans ce lot ; valeur de ms-screener (11665.123) non vérifiée",
+     "valeur_mdh": 11665.123,
+     "unite_source": "KMAD",
+     "valeur_source": "11 665 123",
+     "document": "LafargeHolcim_Maroc_RFA_2024.pdf",
+     "page": 65,
+     "citation": "Capitaux propres de l’ensemble consolidé 11 665 123 11 417 059",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "total de l'ensemble consolidé ; aucun intérêt minoritaire imprimé au bilan, donc égal à la part du groupe",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 11665.123,
-      "ms_document": "Rapport financier annuel 2024",
-      "ms_page": 65
+      "resultat": "concordant",
+      "ms_valeur": 11665.123
      }
     },
     "dette_nette": {
      "valeur_mdh": 4365.954,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 4335.073,
@@ -2430,7 +2549,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -2462,8 +2580,16 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -370.819,
+     "unite_source": "KMAD",
+     "valeur_source": "(370 819)",
+     "document": "LafargeHolcim_Maroc_RFA_2024.pdf",
+     "page": 66,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (370 819) (340 362)",
+     "entete_colonnes": "31/12/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -2642,7 +2768,7 @@
     "dette_nette": {
      "valeur_mdh": 3569.803,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 3510.859,
@@ -2715,7 +2841,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -2747,8 +2872,16 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -517.857,
+     "unite_source": "KMAD",
+     "valeur_source": "(517 857)",
+     "document": "LafargeHolcim_RFA_2025.pdf",
+     "page": 74,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (517 857) (370 819)",
+     "entete_colonnes": "31/12/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -2906,29 +3039,113 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 9242.362,
+     "unite_source": "KMAD",
+     "valeur_source": "9 242 362",
+     "document": "Lafarge_RFS_2019.pdf",
+     "page": 11,
+     "citation": "Capitaux propres de l’ensemble consolidé 9 242 362 9 815 954",
+     "entete_colonnes": "30/06/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "total de l'ensemble consolidé ; aucun intérêt minoritaire imprimé au bilan, donc égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 8028.241,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "composantes": {
+      "dettes_financieres_nc": {
+       "valeur_mdh": 6221.702,
+       "unite_source": "KMAD",
+       "valeur_source": "6 221 702",
+       "document": "Lafarge_RFS_2019.pdf",
+       "page": 11,
+       "citation": "Dettes financières non courantes 6 221 702 6 200 000",
+       "entete_colonnes": "30/06/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "dettes_financieres_c": {
+       "valeur_mdh": 1826.048,
+       "unite_source": "KMAD",
+       "valeur_source": "1 826 048",
+       "document": "Lafarge_RFS_2019.pdf",
+       "page": 11,
+       "citation": "Dettes financières courantes 1 826 048 800 042",
+       "entete_colonnes": "30/06/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "tresorerie": {
+       "valeur_mdh": 19.509,
+       "unite_source": "KMAD",
+       "valeur_source": "19 509",
+       "document": "Lafarge_RFS_2019.pdf",
+       "page": 11,
+       "citation": "Trésorerie et équivalent de trésorerie 19 509 50 527",
+       "entete_colonnes": "30/06/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      }
+     },
+     "perimetre": "consolide",
+     "statut": "calcule_depuis_composantes_publiees",
+     "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financières non courantes",
+      "dettes_financieres_c": "dettes financières courantes",
+      "tresorerie": "trésorerie et équivalents"
+     },
+     "composantes_exclues": [
+      "dettes de financement",
+      "trésorerie passive",
+      "comptes courants d'associés",
+      "placements / TVP"
+     ],
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 1121.039,
+     "unite_source": "KMAD",
+     "valeur_source": "1 121 039",
+     "document": "Lafarge_RFS_2019.pdf",
+     "page": 14,
+     "citation": "Flux nets de trésorerie liés aux activités opérationnelles 1 121 039 1 192 313",
+     "entete_colonnes": "30/06/2019 | 30/06/2018",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "retraité à 1 102 992 en comparatif du rapport suivant ; dépôt d'origine retenu ; l'écart est la variation des comptes courants d'associés, passée de l'exploitation au financement : ne se compare pas directement aux périodes suivantes",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -609.421,
+     "unite_source": "KMAD",
+     "valeur_source": "(609 421)",
+     "document": "Lafarge_RFS_2019.pdf",
+     "page": 14,
+     "citation": "Flux nets de trésorerie liés aux activités d’investissement (609 421) (175 978)",
+     "entete_colonnes": "30/06/2019 | 30/06/2018",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3095,7 +3312,7 @@
     "dette_nette": {
      "valeur_mdh": 6618.145,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 6035.043,
@@ -3168,7 +3385,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -3181,15 +3397,31 @@
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non publié (constat de ms-screener ; non recherché dans la pièce, à confirmer)",
+     "valeur_mdh": 1193.841,
+     "unite_source": "KMAD",
+     "valeur_source": "1 193 841",
+     "document": "LafargeHolcim_Maroc_RFS_S1_20.pdf",
+     "page": 16,
+     "citation": "Flux net de trésorerie liés aux activités opérationnelles 1 193 841 1 102 992",
+     "entete_colonnes": "30/06/2020 | 30/06/2019",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -181.755,
+     "unite_source": "KMAD",
+     "valeur_source": "(181 755)",
+     "document": "LafargeHolcim_Maroc_RFS_S1_20.pdf",
+     "page": 16,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (181 755) (609 421)",
+     "entete_colonnes": "30/06/2020 | 30/06/2019",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3336,8 +3568,17 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 10477.787,
+     "unite_source": "KMAD",
+     "valeur_source": "10 477 787",
+     "document": "LAFARGE_HOLCIM_MAROC_RFS_2021.pdf",
+     "page": 14,
+     "citation": "Capitaux propres de l’ensemble consolidé 10 477 787 10 605 254",
+     "entete_colonnes": "30/06/2021 | 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "total de l'ensemble consolidé ; aucun intérêt minoritaire imprimé au bilan, donc égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3345,7 +3586,7 @@
     "dette_nette": {
      "valeur_mdh": 5622.279,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5635.424,
@@ -3418,7 +3659,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -3431,15 +3671,31 @@
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non publié (constat de ms-screener ; non recherché dans la pièce, à confirmer)",
+     "valeur_mdh": 1532.957,
+     "unite_source": "KMAD",
+     "valeur_source": "1 532 957",
+     "document": "LAFARGE_HOLCIM_MAROC_RFS_2021.pdf",
+     "page": 17,
+     "citation": "Flux net de trésorerie liés aux activités opérationnelles 1 532 957 1 193 841",
+     "entete_colonnes": "30/06/2021 | 30/06/2020",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -281.751,
+     "unite_source": "KMAD",
+     "valeur_source": "(281 751)",
+     "document": "LAFARGE_HOLCIM_MAROC_RFS_2021.pdf",
+     "page": 17,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (281 751) (181 755)",
+     "entete_colonnes": "30/06/2021 | 30/06/2020",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3586,8 +3842,16 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 10650.913,
+     "unite_source": "KMAD",
+     "valeur_source": "10 650 913",
+     "document": "Lafarge_Holcim_RFS_juin_22.pdf",
+     "page": 13,
+     "citation": "Capitaux propres attribuables aux actionnaires ordinaires de la société mère 10 650 913 11 431 699",
+     "entete_colonnes": "30/06/2022 | 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3595,7 +3859,7 @@
     "dette_nette": {
      "valeur_mdh": 5843.39,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5209.195,
@@ -3668,7 +3932,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -3681,15 +3944,31 @@
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non publié (constat de ms-screener ; non recherché dans la pièce, à confirmer)",
+     "valeur_mdh": 474.247,
+     "unite_source": "KMAD",
+     "valeur_source": "474 247",
+     "document": "Lafarge_Holcim_RFS_juin_22.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités opérationnelles 474 247 1 532 957",
+     "entete_colonnes": "30/06/2022 | 30/06/2021",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -176.475,
+     "unite_source": "KMAD",
+     "valeur_source": "(176 475)",
+     "document": "Lafarge_Holcim_RFS_juin_22.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (176 475) (281 751)",
+     "entete_colonnes": "30/06/2022 | 30/06/2021",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3836,8 +4115,16 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 10626.485,
+     "unite_source": "KMAD",
+     "valeur_source": "10.626.485",
+     "document": "LafargeHolcimMaroc_RFS_S1_23.pdf",
+     "page": 13,
+     "citation": "Capitaux propres attribuables aux actionnaires ordinaires de la société mère 10.626.485 11.340.575",
+     "entete_colonnes": "30/06/2023 | 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3845,7 +4132,7 @@
     "dette_nette": {
      "valeur_mdh": 4932.751,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents ; NON INCLUS : dettes de location, dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5059.924,
@@ -3918,7 +4205,6 @@
       "tresorerie": "trésorerie et équivalents"
      },
      "composantes_exclues": [
-      "dettes de location",
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
@@ -3931,15 +4217,31 @@
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non publié (constat de ms-screener ; non recherché dans la pièce, à confirmer)",
+     "valeur_mdh": 2507.88,
+     "unite_source": "KMAD",
+     "valeur_source": "2.507.880",
+     "document": "LafargeHolcimMaroc_RFS_S1_23.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités opérationnelles 2.507.880 474.247",
+     "entete_colonnes": "30/06/2023 | 30/06/2022",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -72.887,
+     "unite_source": "KMAD",
+     "valeur_source": "(72.887)",
+     "document": "LafargeHolcimMaroc_RFS_S1_23.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (72.887) (176.475)",
+     "entete_colonnes": "30/06/2023 | 30/06/2022",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4036,26 +4338,32 @@
      }
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": 756.0,
-     "unite_source": "MDH",
-     "valeur_source": "756",
+     "valeur_mdh": 756.324,
+     "unite_source": "KMAD",
+     "valeur_source": "756 324",
      "document": "LafargeHolcimMaroc-S1-2024.pdf",
-     "page": 4,
-     "citation": "Résultat net 826 756 -8,4%",
-     "entete_colonnes": "En MDH S1 2023 S1 2024 +/-",
+     "page": 14,
+     "citation": "Résultat de l’ensemble consolidé 756 324 825 648",
+     "entete_colonnes": "30/06/2024 | 30/06/2023",
      "perimetre": "consolide",
      "referentiel": "IFRS",
      "statut": "publie",
      "controle_ms": {
       "resultat": "concordant",
-      "ms_valeur": 756.0,
-      "ms_document": "Communiqué financier S1 2024",
-      "ms_page": 1
+      "ms_valeur": 756.0
      }
     },
     "resultat_net_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 756.324,
+     "unite_source": "KMAD",
+     "valeur_source": "756 324",
+     "document": "LafargeHolcimMaroc-S1-2024.pdf",
+     "page": 14,
+     "citation": "Résultat net - Part du Groupe 756 324 825 648",
+     "entete_colonnes": "30/06/2024 | 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4068,29 +4376,111 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 10634.027,
+     "unite_source": "KMAD",
+     "valeur_source": "10 634 027",
+     "document": "LafargeHolcimMaroc-S1-2024.pdf",
+     "page": 13,
+     "citation": "Capitaux propres attribuables aux actionnaires ordinaires de la société mère 10 634 027 11 417 059",
+     "entete_colonnes": "30/06/2024 | 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 6006.742,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "composantes": {
+      "dettes_financieres_nc": {
+       "valeur_mdh": 4582.116,
+       "unite_source": "KMAD",
+       "valeur_source": "4 582 116",
+       "document": "LafargeHolcimMaroc-S1-2024.pdf",
+       "page": 13,
+       "citation": "Dettes financières non courantes 4 582 116 4 824 729",
+       "entete_colonnes": "30/06/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "dettes_financieres_c": {
+       "valeur_mdh": 1548.665,
+       "unite_source": "KMAD",
+       "valeur_source": "1 548 665",
+       "document": "LafargeHolcimMaroc-S1-2024.pdf",
+       "page": 13,
+       "citation": "Dettes financières courantes 1 548 665 319 717",
+       "entete_colonnes": "30/06/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "tresorerie": {
+       "valeur_mdh": 124.039,
+       "unite_source": "KMAD",
+       "valeur_source": "124 039",
+       "document": "LafargeHolcimMaroc-S1-2024.pdf",
+       "page": 13,
+       "citation": "Trésorerie et équivalent de trésorerie 124 039 153 686",
+       "entete_colonnes": "30/06/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      }
+     },
+     "perimetre": "consolide",
+     "statut": "calcule_depuis_composantes_publiees",
+     "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financières non courantes",
+      "dettes_financieres_c": "dettes financières courantes",
+      "tresorerie": "trésorerie et équivalents"
+     },
+     "composantes_exclues": [
+      "dettes de financement",
+      "trésorerie passive",
+      "comptes courants d'associés",
+      "placements / TVP"
+     ],
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non publié (constat de ms-screener ; non recherché dans la pièce, à confirmer)",
+     "valeur_mdh": 814.92,
+     "unite_source": "KMAD",
+     "valeur_source": "814 920",
+     "document": "LafargeHolcimMaroc-S1-2024.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités opérationnelles 814 920 2 507 880",
+     "entete_colonnes": "30/06/2024 | 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -60.158,
+     "unite_source": "KMAD",
+     "valeur_source": "(60 158)",
+     "document": "LafargeHolcimMaroc-S1-2024.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (60 158) (72 887)",
+     "entete_colonnes": "30/06/2024 | 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4181,26 +4571,32 @@
      }
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": 918.0,
-     "unite_source": "MDH",
-     "valeur_source": "918",
+     "valeur_mdh": 917.501,
+     "unite_source": "KMAD",
+     "valeur_source": "917 501",
      "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
-     "page": 4,
-     "citation": "Résultat net 756 918 + 21,3%",
-     "entete_colonnes": "En MDH S1 2024 S1 2025 +/-",
+     "page": 14,
+     "citation": "Résultat de l’ensemble consolidé 917 501 756 324",
+     "entete_colonnes": "30/06/2025 | 30/06/2024",
      "perimetre": "consolide",
      "referentiel": "IFRS",
      "statut": "publie",
      "controle_ms": {
       "resultat": "concordant",
-      "ms_valeur": 918.0,
-      "ms_document": "Communiqué financier S1 2025",
-      "ms_page": 1
+      "ms_valeur": 918.0
      }
     },
     "resultat_net_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 917.501,
+     "unite_source": "KMAD",
+     "valeur_source": "917 501",
+     "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
+     "page": 14,
+     "citation": "Résultat net - Part du Groupe 917 501 756 324",
+     "entete_colonnes": "30/06/2025 | 30/06/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4213,29 +4609,111 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 10950.527,
+     "unite_source": "KMAD",
+     "valeur_source": "10 950 527",
+     "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
+     "page": 13,
+     "citation": "Capitaux propres attribuables aux actionnaires ordinaires de la société mère 10 950 527 11 665 123",
+     "entete_colonnes": "30/06/2025 | 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 5218.329,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "composantes": {
+      "dettes_financieres_nc": {
+       "valeur_mdh": 3925.48,
+       "unite_source": "KMAD",
+       "valeur_source": "3 925 480",
+       "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
+       "page": 13,
+       "citation": "Dettes financières non courantes 3 925 480 4 335 073",
+       "entete_colonnes": "30/06/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "dettes_financieres_c": {
+       "valeur_mdh": 1494.513,
+       "unite_source": "KMAD",
+       "valeur_source": "1 494 513",
+       "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
+       "page": 13,
+       "citation": "Dettes financières courantes 1 494 513 193 956",
+       "entete_colonnes": "30/06/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "tresorerie": {
+       "valeur_mdh": 201.664,
+       "unite_source": "KMAD",
+       "valeur_source": "201 664",
+       "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
+       "page": 13,
+       "citation": "Trésorerie et équivalent de trésorerie 201 664 163 075",
+       "entete_colonnes": "30/06/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      }
+     },
+     "perimetre": "consolide",
+     "statut": "calcule_depuis_composantes_publiees",
+     "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financières non courantes",
+      "dettes_financieres_c": "dettes financières courantes",
+      "tresorerie": "trésorerie et équivalents"
+     },
+     "composantes_exclues": [
+      "dettes de financement",
+      "trésorerie passive",
+      "comptes courants d'associés",
+      "placements / TVP"
+     ],
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non publié (constat de ms-screener ; non recherché dans la pièce, à confirmer)",
+     "valeur_mdh": 903.126,
+     "unite_source": "KMAD",
+     "valeur_source": "903 126",
+     "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités opérationnelles 903 126 814 920",
+     "entete_colonnes": "30/06/2025 | 30/06/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": -110.36,
+     "unite_source": "KMAD",
+     "valeur_source": "(110 360)",
+     "document": "LafargeHolcim_Maroc_RFS_S1_25.pdf",
+     "page": 15,
+     "citation": "Flux net de trésorerie liés aux activités d'investissement (110 360) (60 158)",
+     "entete_colonnes": "30/06/2025 | 30/06/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4284,8 +4762,16 @@
    "cloture": "2026-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 4151.801,
+     "unite_source": "KMAD",
+     "valeur_source": "4 151 801",
+     "document": "Holcim_Maroc_S1_26.pdf",
+     "page": 1,
+     "citation": "Chiffre d’affaires 4 151 801 4 159 038",
+     "entete_colonnes": "30/06/2026 | 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4298,22 +4784,46 @@
      }
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 1469.795,
+     "unite_source": "KMAD",
+     "valeur_source": "1 469 795",
+     "document": "Holcim_Maroc_S1_26.pdf",
+     "page": 1,
+     "citation": "Résultat d’exploitation 1 469 795 1 590 853",
+     "entete_colonnes": "30/06/2026 | 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 843.283,
+     "unite_source": "KMAD",
+     "valeur_source": "843 283",
+     "document": "Holcim_Maroc_S1_26.pdf",
+     "page": 1,
+     "citation": "Résultat de l’ensemble consolidé 843 283 917 501",
+     "entete_colonnes": "30/06/2026 | 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "resultat_net_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 843.283,
+     "unite_source": "KMAD",
+     "valeur_source": "843 283",
+     "document": "Holcim_Maroc_S1_26.pdf",
+     "page": 1,
+     "citation": "Résultat net - Part du Groupe 843 283 917 501",
+     "entete_colonnes": "30/06/2026 | 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4326,29 +4836,96 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 10760.931,
+     "unite_source": "KMAD",
+     "valeur_source": "10 760 931",
+     "document": "Holcim_Maroc_S1_26.pdf",
+     "page": 1,
+     "citation": "Capitaux propres de l’ensemble consolidé 10 760 931 12 156 299",
+     "entete_colonnes": "30-juin-26 | 31-déc-25",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "total de l'ensemble consolidé ; ligne « Intérêts minoritaires » vide, donc égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "valeur_mdh": 5202.136,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "composantes": {
+      "dettes_financieres_nc": {
+       "valeur_mdh": 3086.848,
+       "unite_source": "KMAD",
+       "valeur_source": "3 086 848",
+       "document": "Holcim_Maroc_S1_26.pdf",
+       "page": 1,
+       "citation": "Dettes financières non courantes 3 086 848 3 510 859",
+       "entete_colonnes": "30-juin-26 | 31-déc-25",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "dettes_financieres_c": {
+       "valeur_mdh": 2287.159,
+       "unite_source": "KMAD",
+       "valeur_source": "2 287 159",
+       "document": "Holcim_Maroc_S1_26.pdf",
+       "page": 1,
+       "citation": "Dettes financières courantes 2 287 159 177 044",
+       "entete_colonnes": "30-juin-26 | 31-déc-25",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "tresorerie": {
+       "valeur_mdh": 171.871,
+       "unite_source": "KMAD",
+       "valeur_source": "171 871",
+       "document": "Holcim_Maroc_S1_26.pdf",
+       "page": 1,
+       "citation": "Trésorerie et équivalent de trésorerie 171 871 118 100",
+       "entete_colonnes": "30-juin-26 | 31-déc-25",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      }
+     },
+     "perimetre": "consolide",
+     "statut": "calcule_depuis_composantes_publiees",
+     "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
+     "composantes_incluses": {
+      "dettes_financieres_nc": "dettes financières non courantes",
+      "dettes_financieres_c": "dettes financières courantes",
+      "tresorerie": "trésorerie et équivalents"
+     },
+     "composantes_exclues": [
+      "dettes de financement",
+      "trésorerie passive",
+      "comptes courants d'associés",
+      "placements / TVP"
+     ],
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "raison_null": "tableau des flux non publié dans les comptes du 1er semestre 2026 déposés à l'AMMC (bilan, compte de résultat et notes seulement) ; ils renvoient au rapport semestriel de l'émetteur, dont le site refuse la lecture automatique",
      "controle_ms": {
       "resultat": "absent_ms"
      }
     },
     "flux_investissement": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "raison_null": "tableau des flux non publié dans les comptes du 1er semestre 2026 déposés à l'AMMC (bilan, compte de résultat et notes seulement) ; ils renvoient au rapport semestriel de l'émetteur, dont le site refuse la lecture automatique",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4370,6 +4947,21 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot (absent de ms-screener, pas de lecture indépendante)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "resultat_exploitation_courant": {
+     "valeur_mdh": 1655.058,
+     "unite_source": "KMAD",
+     "valeur_source": "1 655 058",
+     "document": "Holcim_Maroc_S1_26.pdf",
+     "page": 1,
+     "citation": "Résultat d’exploitation courant 1 655 058 1 746 700",
+     "entete_colonnes": "30/06/2026 | 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -4557,11 +5149,21 @@
    "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers//fr/espace-emetteurs/etats-financiers/lafargeholcim-maroc-rfs-juin-2025",
    "type": "H1",
    "annee_nom_fichier": 2025
+  },
+  "Holcim_Maroc_S1_26.pdf": {
+   "fichier": "Holcim_Maroc_S1_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Holcim_Maroc_S1_26.pdf",
+   "sha256": "f02f75b03f8d91bcf8f1a900303a8ff8b4cf6e5ca5ff9925742f482b9f9cc63d",
+   "octets": 2823140,
+   "pages": 3,
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2784",
+   "type": "S1",
+   "annee_nom_fichier": 2026
   }
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 111,
+  "remplies": 154,
   "supplementaires_remplis": 17,
   "ecarts_ms_screener": 17,
   "note": "attendues = 12 métriques demandées × 18 périodes (dette nette sans objet pour ATW) ; supplémentaires = resultat_exploitation_courant, ebitda_ajuste, dette_nette_publiee"
