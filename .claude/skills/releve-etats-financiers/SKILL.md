@@ -148,6 +148,8 @@ valeur, PUIS seulement comparer.
 | Total de la note des dettes financières faux dans le dépôt (Dar Saada 2018 : 4 066 033 pour 3 216 033, une ligne comptée deux fois) | additionner les lignes du bilan, puis comparer au comparatif du rapport suivant |
 | Comptes annuels ou semestriels marqués « introuvables » (Auto Hall 2017, Dar Saada S1 2019) | essayer le nom de fichier direct sur le modèle des voisins (`<Société>_conso_<AAAA>.pdf`, `_conso_S1_<AA>`, `_conso_S2_<AA>`) avant de conclure |
 | Premier exercice IFRS (Dar Saada 2017) : 2016 déposé en normes marocaines, retraité dans le dépôt suivant | garder le dépôt d'origine avec son référentiel, écrire en réserve que la série n'est pas comparable et donner le montant retraité |
+| Motif de case vide faux (Dar Saada : « aucun endettement net publié » alors que le rapport de gestion l'imprime en toutes lettres) ; même mot, autre définition (« endettement global net » hors concours bancaires et trésorerie non déduite depuis fin 2022) | chercher « endettement » dans chaque document avant d'accepter le vide ; rapprocher le chiffre du bilan pour établir sa définition et l'écrire en réserve |
+| Composante retraitée au comparatif suivant (Dar Saada, trésorerie 2024 : 425 368 puis 356 260) | comparer aussi les composantes de la dette nette au document suivant, pas seulement les lignes principales |
 
 ## 3. Contre-vérification (verificateur-finance)
 
