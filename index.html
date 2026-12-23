@@ -11609,6 +11609,10 @@ const efCase = (v, u) => u === "actions" && efA(v) ? efSigne(v / 1e6, 2) : efNom
 const efAvecUnite = (v, u) => efNombre(v, u) + (!efA(v) || u === "%" ? "" : " " + u);
 const efCourt = v => !efA(v) ? "" : Math.abs(v) >= 10000 ? efSigne(v / 1000, 1) + " Md" : efSigne(v, 0);
 const efVar = g => g === "ns" ? "n.s." : efA(g) ? (g > 0 ? "+" : g < 0 ? "−" : "") + efFr(Math.abs(g), 1) + " %" : null;
+const efAxe = s => {
+  const m = /^(\d{4}) ?(\/\d\d|\(\d+ mois\))$/.exec(s);
+  return m ? [m[1], m[2].replace(/\((\d+) mois\)/, "$1 m.")] : [s.replace(" 20", " ")];
+};
 const efTextes = (e, l) => (l || []).map(i => e.textes[i]).filter(Boolean);
 const efMarque = c => c.s === "c" ? ["°", "#ffb74d"] : (c.r || []).length ? ["⚠", "#ffb74d"] : c.s === "k" ? ["∑", "#4db8ff"] : null;
 const efSrc = (e, c, unite) => {
@@ -11921,7 +11925,7 @@ const EtatsFinanciers = ({
     }
   }, lu.pendant)), React.createElement("svg", {
     width: "100%",
-    height: T + H + 32,
+    height: T + H + (P.some(p => efAxe(p.libelle)[1]) ? 44 : 32),
     role: "group",
     "aria-label": `${g.libelle}, ${P[0].libelle} à ${P[n - 1].libelle}, en millions de DH`,
     style: {
@@ -11989,7 +11993,11 @@ const EtatsFinanciers = ({
       fontSize: "10",
       fill: on ? "#e8eef8" : "#8892a4",
       fontWeight: on ? 700 : 400
-    }, P[i].libelle.replace(" 20", " ")));
+    }, efAxe(P[i].libelle).map((z, q) => React.createElement("tspan", {
+      key: q,
+      x: x,
+      dy: q ? 12 : 0
+    }, z))));
   }))), React.createElement("div", {
     className: "ef-defile" + (ombre ? " ef-ombre" : ""),
     ref: defile,

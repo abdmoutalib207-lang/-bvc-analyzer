@@ -14,6 +14,7 @@ Le fichier compact de la fiche (pipeline/etats_publies.py) :
 
 Les attendus sont relus dans les RELEVÉS, pas dans le code testé.
 """
+import copy
 import json
 import re
 from pathlib import Path
@@ -63,10 +64,10 @@ def test_les_titres_des_lots_sont_la():
     "ADH", "ADI", "AFI", "AFM", "AGM", "AKD", "ALU", "ARD", "ATL", "ATW", "BAL", "BCP", "BMC",
     "BOA", "CAR", "CASH", "CDM", "CFGB", "CIH", "CIM", "CMGP", "CMT", "COL", "CSR", "CTM",
     "DAR", "DHO", "DSW", "DTT", "ENK", "EQD", "FNB", "GAZ", "HAL", "HPS", "IAM", "IMI", "INV",
-    "JET", "LBG", "LBV", "LES", "LHM", "M2M", "MDP", "MGL", "MIC", "MNG", "MOX", "MRL", "MSA",
-    "MUT", "NEJ", "OUL", "PPM", "RDS", "REB", "RIS", "S2M", "SAF", "SBS", "SGTM", "SLM", "SMI",
+    "JET", "LBG", "LBV", "LES", "LHM", "LPH", "M2M", "MDP", "MGL", "MIC", "MNG", "MOX", "MRL", "MSA",
+    "MUT", "NEJ", "NRJ", "OUL", "PPM", "RDS", "REB", "RIS", "S2M", "SAF", "SBS", "SGTM", "SLM", "SMI",
     "SNA", "SNP", "SOT", "SRM", "STK", "STR", "T2S", "TGCC", "TMA", "TQA", "UNI", "VCNE",
-    "WAF", "ZLD"]
+    "WAF", "WTC", "ZLD"]
 
 
 def test_fichiers_commites_sont_la_sortie_exacte_du_generateur():
@@ -142,7 +143,7 @@ def test_chaque_valeur_a_document_page_citation(t):
             assert c["s"] in ("p", "c"), ou
             source(c, ou)
             assert c.get("u") or docs[c["d"]].get("un"), f"{ou} : unité imprimée"
-    assert n > (60 if t == "SMI" else 40 if t in ("CMGP", "SRM", "T2S", "PPM", "AGM", "DTT", "REB", "LBG") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # LBG : Retail Holding, introduit en décembre 2026, trois exercices et deux semestres dans le prospectus ; T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; DTT : introduit en bourse en juillet 2022, cinq exercices et six semestres, comptes sociaux ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025 ; REB : société de participations sans chiffre d'affaires, comptes sociaux ; AGM (lot 12) : états consolidés en pages image lus pour FY2019-FY2022 seulement, communiqués pour le reste
+    assert n > (60 if t == "SMI" else 40 if t in ("CMGP", "SRM", "T2S", "PPM", "AGM", "DTT", "REB", "LBG", "NRJ", "LPH", "WTC") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # LBG : Retail Holding, introduit en décembre 2026, trois exercices et deux semestres dans le prospectus ; NRJ, LPH, WTC : introduits en novembre et décembre 2026, même cas ; T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; DTT : introduit en bourse en juillet 2022, cinq exercices et six semestres, comptes sociaux ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025 ; REB : société de participations sans chiffre d'affaires, comptes sociaux ; AGM (lot 12) : états consolidés en pages image lus pour FY2019-FY2022 seulement, communiqués pour le reste
 
 
 # ── 4. fidélité au relevé, cellule par cellule ──────────────────────────────
@@ -236,7 +237,7 @@ def test_variations_et_marges_recalculees(t):
                     assert b["v"] > 0 and m["v"] == round(a["v"] / b["v"] * 100, 1)
                 else:
                     assert "v" not in a or "v" not in b or b["v"] <= 0
-    assert n_var > (10 if t in ("CMGP", "SRM", "CASH", "SGTM", "VCNE", "T2S", "LBG") else 25 if t in ("PPM", "UNI", "AGM", "STK", "DTT", "MDP") else 20 if t in ("AKD", "RDS", "REB", "STR") else 50)       # LBG : trois exercices et deux semestres seulement (17 variations calculables) ; MDP : capitaux propres négatifs de 2016 à 2021 et pertes, donc « ns » (49 variations calculables) ; STR : résultats et capitaux propres négatifs presque tous les ans, donc « ns » (24 variations calculables) ; DTT : cinq exercices et six semestres (introduction en bourse en 2022) ; STK : résultats et capitaux propres négatifs la plupart des années, donc « ns » (33 variations calculables) ; PPM (comptes sociaux, états en image pour 2020-2021 et les semestres 2021-2025) et UNI (dépôts en image 2016-2018, états semestriels en image) : couverture partielle ; AKD : quatre exercices et quatre semestres seulement (introduit fin 2022) ; RDS : exercices 2019-2025, semestres 2022-2026 seulement, tableau des flux absent ; CASH, SGTM, VCNE : variations de FY2025 et H1-2026 seulement (introduits en 2025)
+    assert n_var > (10 if t in ("CMGP", "SRM", "CASH", "SGTM", "VCNE", "T2S", "LBG", "NRJ", "WTC") else 4 if t == "LPH" else 25 if t in ("PPM", "UNI", "AGM", "STK", "DTT", "MDP") else 20 if t in ("AKD", "RDS", "REB", "STR") else 50)       # LBG : trois exercices et deux semestres seulement (17 variations calculables) ; NRJ, WTC : même cas ; LPH : même cas, et aucune variation avec l'exercice 2024 de neuf mois ; MDP : capitaux propres négatifs de 2016 à 2021 et pertes, donc « ns » (49 variations calculables) ; STR : résultats et capitaux propres négatifs presque tous les ans, donc « ns » (24 variations calculables) ; DTT : cinq exercices et six semestres (introduction en bourse en 2022) ; STK : résultats et capitaux propres négatifs la plupart des années, donc « ns » (33 variations calculables) ; PPM (comptes sociaux, états en image pour 2020-2021 et les semestres 2021-2025) et UNI (dépôts en image 2016-2018, états semestriels en image) : couverture partielle ; AKD : quatre exercices et quatre semestres seulement (introduit fin 2022) ; RDS : exercices 2019-2025, semestres 2022-2026 seulement, tableau des flux absent ; CASH, SGTM, VCNE : variations de FY2025 et H1-2026 seulement (introduits en 2025)
     if t in ("ADI", "MNG"):                      # pertes relues dans les relevés : des « ns » existent
         assert n_ns >= 1
 
@@ -380,3 +381,21 @@ def test_jeton_virgule_des_milliers_en_kmad():
     assert EP._jeton("52,03", virgule_milliers=True) == 52.03   # deux décimales : jamais des milliers
     assert EP._jeton("1 012 305", virgule_milliers=True) == 1012305.0
 
+
+
+def test_exercice_court_sans_variation():
+    """Laprophan : l'exercice 2024 compte neuf mois (avril à décembre). Le comparer à une année
+    pleine lirait la durée, pas l'activité (+41,9 % affichés de 2024 à 2025 contre +11,1 % à
+    périmètre et durée égaux selon l'émetteur)."""
+    v = _publie("LPH")["vues"]["annuel"]
+    lib = {p["cle"]: p["libelle"] for p in v["periodes"]}
+    assert lib["FY2023"] == "2023/24" and lib["FY2024"] == "2024 (9 mois)" and lib["FY2025"] == "2025"
+    assert not [1 for cs in v["cellules"].values() for c in cs if "g" in c]
+    # contrôle négatif : sans la durée déclarée, la variation trompeuse revient
+    r = copy.deepcopy(_releve("LPH"))
+    del r["periodes"]["FY2024"]["duree_mois"]
+    ca = EP.construire(r)["vues"]["annuel"]["cellules"]["chiffre_affaires"]
+    assert ca[-1]["g"] == 41.9
+    # les semestres de six mois gardent leur variation
+    s = _publie("LPH")["vues"]["semestriel"]["cellules"]["chiffre_affaires"]
+    assert "g" in s[-1]

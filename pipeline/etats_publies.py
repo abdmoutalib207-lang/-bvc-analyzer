@@ -179,7 +179,7 @@ _RAISONS = (
     (r"^aucun EBITDA",
      "Non relevé : aucun EBITDA ou EBE publié par l'émetteur n'a été lu pour cette période."),
     (r"^nombre d'actions non imprimé",
-     "Non relevé : le document n'imprime pas le nombre d'actions (capital seul, nominal non cité)."),
+     "Non relevé : le nombre d'actions n'est pas imprimé pour cette période dans le document."),
     # lot 3 (AKD, SOT, SMI, SNA)
     (r"^sans objet : comptes sociaux",
      "Sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie."),
@@ -239,7 +239,7 @@ _RAISONS = (
     (r"^EBITDA publié identique",
      "Sans objet : l'EBITDA publié par l'émetteur est son excédent brut d'exploitation, déjà affiché à la ligne EBE."),
     (r"^tableau des flux non publié",
-     "Non relevé : le document ne contient pas de tableau des flux de trésorerie."),
+     "Non relevé : le document ne donne pas de tableau des flux de trésorerie pour cette période."),
     (r"^tableau des flux au 31/12/2017",
      "Non relevé : le tableau des flux de cet exercice ne figure dans aucun document déposé (le rapport suivant ne porte que sur les deux exercices les plus récents)."),
     # lot 11 (OUL, MUT, UNI, PPM)
@@ -382,6 +382,8 @@ def _periode(cle: str, p: dict) -> dict:
     lib = an if p.get("type") == "annuel" else f"S1 {an}"
     if (p.get("cloture") or "")[5:7] in ("03", "09"):   # exercice du 1er avril au 31 mars (Cartier Saada, 22/12/2026)
         lib = f"{an}/{(int(an) + 1) % 100:02d}" if p.get("type") == "annuel" else f"S1 {an[2:]}/{(int(an) + 1) % 100:02d}"
+    if p.get("duree_mois", 12) != 12 and p.get("type") == "annuel":
+        lib += f" ({p['duree_mois']} mois)"
     return {"cle": cle, "libelle": lib, "cloture": p.get("cloture")}
 
 
@@ -600,9 +602,13 @@ def construire(releve: dict) -> dict | None:
                                              else RAISON_BASE)})
             cel[cle] = ligne
         annee = {int(p["cle"][-4:]): i for i, p in enumerate(v["periodes"])}
+        court = {int(k[-4:]) for k, p in releve["periodes"].items()
+                 if v is vues["annuel"] and p.get("type") == "annuel" and p.get("duree_mois", 12) != 12}
         for cle in varier & set(cel):
             for an, i in annee.items():
-                if an - 1 in annee:
+                # Exercice de transition (Laprophan 2024, neuf mois) : pas de variation avec une
+                # année pleine, ni l'année courte ni la suivante — elle lirait la durée, pas l'activité.
+                if an - 1 in annee and not court & {an, an - 1}:
                     g = variation(cel[cle][annee[an - 1]].get("v"), cel[cle][i].get("v"))
                     if g is not None:
                         cel[cle][i]["g"] = _nombre(g)

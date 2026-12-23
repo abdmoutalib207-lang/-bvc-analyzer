@@ -221,3 +221,13 @@ Identité vérifiée dans `COMPANY_NAMES` puis dans la liste AMMC : COL = COLORA
 * **Dividende 2023** : le RFA 2023 (p.65) imprime « 2 DH » pour une masse de 36 264 624,75 DH, soit 2,25 × 16 117 611 ; 2,25 est retenu (comparatif de l'état C3 du RFA 2025) et la contradiction est en réserve.
 * **Nombre d'actions** : 12 088 208 (capital 120 882 080) jusqu'en 2021, 16 117 611 (capital 161 176 110) après l'incorporation de réserves de 2022 (rapport semestriel 2022, p.4). Seuls FY2023 et FY2024 portent le nombre imprimé (état C1 du RFA 2024) ; les masses distribuées d'avant 2022 sont citées en note, pas dans la citation.
 * **Comparaison MASI Screener (après lecture)** : 0 écart sur les grandeurs qu'il publie ; il n'a pas de flux (absent) ni de dette aux semestres 2019, 2020, 2021 et 2025.
+
+## Lot 6 — NRJ, LPH, WTC (introductions de fin 2026), 23/12/2026
+
+Une seule pièce par société : le document de référence enregistré par l'AMMC (exercices 2023 à 2025, premiers semestres 2025 et 2026). Rien n'est publié avant : les années 2016-2022 et les semestres 2019-2024 sont « document introuvable ». Bilan au 30/06/2025 non imprimé dans les trois pièces ; flux semestriels chez Watec seulement.
+
+* **NRJ (Jet Energy)** : comptes sociaux, KMAD, 40 cellules. Le tableau des flux existe (p.115-116) malgré le social. Crédit-bail cité à côté de la dette nette, non ajouté. Texte extrait p.95 : montants coupés sur deux lignes (« 75 » / « 631 »).
+* **LPH (Laprophan)** : consolidé, KMAD, 50 cellules. **Colonnes « PF » (pro forma) jamais reprises** ; MS Screener, lui, publie les pro forma pour 2023 et 2024. **Exercices** : 2023 = avril 2023 à mars 2024 (`cloture` 2024-03-31), 2024 = neuf mois (`duree_mois` 9), 2025 = année civile : le générateur n'affiche aucune variation annuelle avec l'exercice de neuf mois.
+* **WTC (Watec)** : consolidé, KMAD, 54 cellules ; absent de MS Screener au 23/12/2026, donc sans contrôle par un tiers. Le tableau des flux est à cheval sur les p.216 et 217.
+* **Dette nette** : les trois émetteurs publient un « endettement net » ; Watec et Laprophan y ajoutent les comptes d'associés (286 125 KMAD pour Laprophan au 30/06/2026), que la définition unique ne compte pas. Les deux chiffres sont côte à côte.
+* **Actions et dividendes** : imprimés au nominal d'avant l'introduction (100 DH pour NRJ et WTC, 1 750 DH pour LPH), sans ajustement (R11).
