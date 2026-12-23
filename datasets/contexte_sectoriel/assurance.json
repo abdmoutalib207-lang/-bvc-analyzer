@@ -1,0 +1,208 @@
+{
+ "schema": "contexte_sectoriel/1",
+ "secteur": "Assurance",
+ "titres": [
+  "AFM",
+  "AGM",
+  "ATL",
+  "SAF",
+  "WAF"
+ ],
+ "organisme": "ACAPS (Autorité de Contrôle des Assurances et de la Prévoyance Sociale)",
+ "diffusion": "data.gov.ma",
+ "licence": "ODbL",
+ "licence_url": "https://opendefinition.org/licenses/odc-odbl",
+ "population": "ensemble des entreprises d'assurances du Maroc",
+ "releve_le": "2026-12-22",
+ "periodes": [
+  2022,
+  2023,
+  2024
+ ],
+ "documents": {
+  "d1": {
+   "titre": "Compte technique simplifié de l'assurance vie",
+   "page": "https://data.gov.ma/data/fr/dataset/compte-technique-simplifie-de-l-assurance-vie",
+   "url": "https://data.gov.ma/data/fr/dataset/c06ff1a5-ab9a-4561-b8bc-75998018fbe3/resource/0d3d7164-a374-441e-9b88-78ccde196d44/download/compte-technique-vie-simplifie-2022-2024.xlsx",
+   "sha256": "782899e4c0e2588eb90c5875c65204ad10a4abfbb40c55921b0d923448bd20ce",
+   "mis_en_ligne": "2026-08-24"
+  },
+  "d2": {
+   "titre": "Évolution des primes émises en assurance non-vie",
+   "page": "https://data.gov.ma/data/fr/dataset/evolution-des-primes-emises-en-assurance-non-vie",
+   "url": "https://data.gov.ma/data/fr/dataset/486fe61d-76a7-46b1-8cf7-3c13e93129a1/resource/4c916d8f-5583-43dc-92e4-5357c763332a/download/evolution-des-primes-emises-non-vie-2022-2024.xlsx",
+   "sha256": "faa2721b155fa88453822c60adb26c9e15bc764e9a834af2ec2e2426590c8a91",
+   "mis_en_ligne": "2026-08-24"
+  },
+  "d3": {
+   "titre": "Indicateurs clés de rentabilité et de solvabilité",
+   "page": "https://data.gov.ma/data/fr/dataset/indicateurs-cles-de-rentabilite-et-de-solvabilite",
+   "url": "https://data.gov.ma/data/fr/dataset/42392e20-2f0b-4106-8f1d-575679aa446f/resource/37a54673-39c5-4732-adf2-41409529be51/download/tableau-synthetique-des-indicateurs-cles-de-rentabilite-et-solvabilite-2022-2024.xlsx",
+   "sha256": "bfca96bf61ded37ac32c64a336fd00fe9c8190b3b3b0b2acd38f1d1bb551f8bf",
+   "mis_en_ligne": "2026-08-24"
+  },
+  "d4": {
+   "titre": "Répartition des placements par type d'actifs",
+   "page": "https://data.gov.ma/data/fr/dataset/repartition-des-placements-par-type-d-actifs",
+   "url": "https://data.gov.ma/data/fr/dataset/e2f82ccc-55eb-422c-b59d-e5b0d2f4371a/resource/c6f4eb40-414e-4e79-8a55-233b86f29887/download/repartition-de-lensemble-des-placements-par-type-dactifs-2022-2024.xlsx",
+   "sha256": "0c5a21351838906dfa5227d30266063e2597085992af17b760edc1508028c115",
+   "mis_en_ligne": "2026-08-24"
+  }
+ },
+ "lignes": [
+  {
+   "cle": "primes_total",
+   "libelle": "Primes, total",
+   "unite": "MDH",
+   "valeurs": [
+    54502.7,
+    56687.8,
+    59623.0
+   ],
+   "statut": "calcule",
+   "formule": "primes_vie + primes_non_vie",
+   "variation": 5.2
+  },
+  {
+   "cle": "primes_vie",
+   "libelle": "Primes vie",
+   "unite": "MDH",
+   "valeurs": [
+    25397.1,
+    25852.5,
+    27143.9
+   ],
+   "statut": "publie",
+   "document": "d1",
+   "cellules": "Q3:S3",
+   "libelle_imprime": "Primes",
+   "variation": 5.0
+  },
+  {
+   "cle": "primes_non_vie",
+   "libelle": "Primes non-vie",
+   "unite": "MDH",
+   "valeurs": [
+    29105.6,
+    30835.3,
+    32479.1
+   ],
+   "statut": "publie",
+   "document": "d2",
+   "cellules": "B15:D15",
+   "libelle_imprime": "Total",
+   "variation": 5.3
+  },
+  {
+   "cle": "primes_auto",
+   "libelle": "dont automobile",
+   "unite": "MDH",
+   "valeurs": [
+    13726.7,
+    14370.5,
+    15172
+   ],
+   "statut": "publie",
+   "document": "d2",
+   "cellules": "B5:D5",
+   "libelle_imprime": "Véhicules terrestres à moteur",
+   "variation": 5.6,
+   "niveau": 1
+  },
+  {
+   "cle": "resultat_net",
+   "libelle": "Résultat net",
+   "unite": "Md DH",
+   "valeurs": [
+    4.3,
+    4.5,
+    4.8
+   ],
+   "statut": "publie",
+   "document": "d3",
+   "cellules": "B3:D3",
+   "libelle_imprime": "Résultat net",
+   "variation": 6.7
+  },
+  {
+   "cle": "fonds_propres",
+   "libelle": "Fonds propres",
+   "unite": "Md DH",
+   "valeurs": [
+    45.5,
+    47.2,
+    48.7
+   ],
+   "statut": "publie",
+   "document": "d3",
+   "cellules": "B2:D2",
+   "libelle_imprime": "Fonds propres",
+   "variation": 3.2
+  },
+  {
+   "cle": "roe",
+   "libelle": "ROE, rendement des fonds propres",
+   "unite": "%",
+   "valeurs": [
+    9.4,
+    9.6,
+    9.9
+   ],
+   "statut": "publie",
+   "document": "d3",
+   "cellules": "B4:D4",
+   "libelle_imprime": "Rendement des fonds propres (ROE)",
+   "variation": 0.3
+  },
+  {
+   "cle": "solvabilite",
+   "libelle": "Marge de solvabilité",
+   "unite": "%",
+   "valeurs": [
+    297.4,
+    309.8,
+    337.5
+   ],
+   "statut": "publie",
+   "document": "d3",
+   "cellules": "B5:D5",
+   "libelle_imprime": "Taux de marge de solvabilité",
+   "variation": 27.7
+  },
+  {
+   "cle": "placements",
+   "libelle": "Placements, total",
+   "unite": "MDH",
+   "valeurs": [
+    232649.2,
+    244793.6,
+    256308.9
+   ],
+   "statut": "publie",
+   "document": "d4",
+   "cellules": "B8:D8",
+   "libelle_imprime": "Total des placements",
+   "variation": 4.7
+  },
+  {
+   "cle": "placements_actions_cotees",
+   "libelle": "dont actions cotées",
+   "unite": "MDH",
+   "valeurs": [
+    52613.5,
+    56362.5,
+    58388.1
+   ],
+   "statut": "publie",
+   "document": "d4",
+   "cellules": "B5:D5",
+   "libelle_imprime": "dont Actions cotées",
+   "variation": 3.6,
+   "niveau": 1
+  }
+ ],
+ "plus_recent": {
+  "libelle": "T3 2026",
+  "url": "https://www.acaps.ma/fr/statistiques"
+ }
+}
