@@ -153,6 +153,7 @@ valeur, PUIS seulement comparer.
 | « Non relevé » laissé des mois sur des pages en image parfaitement lisibles (Promopharm : bilans, soldes de gestion de 2020 à 2026) | rendre les pages et contrôler chaque bilan (permanent + circulant + trésorerie = total) et l'EBE jusqu'au résultat d'exploitation : une image qui boucle au centime est aussi sûre qu'un texte |
 | Dividende absent du rapport annuel (Promopharm : total distribué seulement) | ouvrir les avis d'assemblée et le communiqué post-assemblée (liste des communiqués) : montant par action et nombre d'actions y sont imprimés |
 | Comptes d'associés gonflés au 30 juin (Promopharm : 30 ou 40 MDH) | ce sont les dividendes votés à payer, pas une dette financière : hors dette nette, à dire dans les exclusions |
+| Motif de case vide faux, récidive (Ennakl : « aucun dépôt S1 2024 » alors que la pièce est dans la liste des communiqués ; Promopharm : « montant global » pour des années sans distribution) | « aucun dépôt » ne s'écrit qu'après avoir ouvert les DEUX listes AMMC ; un dividende vide se motive après le pont des capitaux propres (N+1 = N + résultat − distribution) |
 
 ## 3. Contre-vérification (verificateur-finance)
 

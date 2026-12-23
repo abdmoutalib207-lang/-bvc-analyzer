@@ -113,3 +113,12 @@ Ce qui m'a coûté :
 - Une note citant un autre document doit être vérifiée dans ce document : elle était fausse (MNG).
 
 Règles : (1) S1 + T3 = 9M contre etats_financiers ; (2) tout comparatif N-1 contre le communiqué d'origine ; (3) toute variation imprimée recalculée, même sans cellule de comparaison ; (4) règle unique endettement_net.
+
+## 23/12/2026 — lot 11 des états financiers (Promopharm, Ennakl), PR #460
+
+Tirage graine 20261229, 58 cellules : 0 erreur de relevé (un faux désaccord : intérêts minoritaires du résultat confondus avec ceux du bilan, grandeur non définie dans la consigne).
+
+- Le pont des capitaux propres (N+1 = N + résultat − distribution) a cassé trois motifs de dividende vide.
+- La liste des communiqués AMMC a cassé un motif « aucun dépôt » (Ennakl S1 2024).
+
+Règles : (1) demander la définition d'une grandeur ambiguë avant de lire ; (2) vérifier tout « aucun dépôt » dans les deux listes AMMC ; (3) refaire le pont des capitaux propres pour tout dividende vide.
