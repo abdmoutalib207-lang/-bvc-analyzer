@@ -12,64 +12,190 @@
    "cloture": "2016-12-31",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "valeur_mdh": 359.241405,
+     "unite_source": "DH",
+     "valeur_source": "359 241 405,19",
+     "document": "SRM.pdf",
+     "page": 2,
+     "citation": "Chiffre d'affaires 359 241 405,19",
+     "entete_colonnes": "exercice 2016",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 359.2
+     }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "valeur_mdh": 18.690587,
+     "unite_source": "DH",
+     "valeur_source": "18 690 587,13",
+     "document": "SRM.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 18 690 587,13",
+     "entete_colonnes": "exercice 2016 (état des soldes de gestion)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 18.7
+     }
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "valeur_mdh": 20.259197,
+     "unite_source": "DH",
+     "valeur_source": "20 259 196,55",
+     "document": "SRM.pdf",
+     "page": 2,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) 20 259 196,55",
+     "entete_colonnes": "exercice 2016",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 20.3
+     }
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "valeur_mdh": 10.783887,
+     "unite_source": "DH",
+     "valeur_source": "10 783 887,14",
+     "document": "SRM.pdf",
+     "page": 2,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) 10 783 887,14",
+     "entete_colonnes": "exercice 2016",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 10.8
+     }
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "valeur_mdh": 151.953116,
+     "unite_source": "DH",
+     "valeur_source": "151 953 116,28",
+     "document": "SRM.pdf",
+     "page": 2,
+     "citation": "Total des capitaux propres (A) 151 953 116,28",
+     "entete_colonnes": "exercice 2016",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 152.0
+     },
+     "note": "capitaux propres (A) des comptes sociaux"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "valeur_mdh": 82.976514,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — INCLUS : trésorerie passif (aucune dette de financement au bilan), moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 90.166776,
+       "unite_source": "DH",
+       "valeur_source": "90 166 775,69",
+       "document": "SRM.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 90 166 775,69",
+       "entete_colonnes": "exercice 2016",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF »"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 7.190262,
+       "unite_source": "DH",
+       "valeur_source": "7 190 261,82",
+       "document": "SRM.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 7 190 261,82",
+       "entete_colonnes": "exercice 2016 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF »"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
+     "note": "ligne « Dettes de financement (C) » vide au bilan de cette période"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "flux_investissement": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "nombre d'actions non imprimé dans le document lu pour cette période"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "valeur_mdh": 10.0,
+     "unite_source": "DH par action",
+     "valeur_source": "10",
+     "document": "SRM.pdf",
+     "page": 1,
+     "citation": "Le Conseil d'Administration propose de distribuer un dividende de 10 Dhs au titre de l'exercice 2016",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "3 200 000 dirhams distribués au titre de 2016 (rappel du rapport 2019)"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » aux comptes sociaux (plan comptable marocain)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : exercice antérieur à 2019, dépôt de comptes sociaux non lu"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -78,64 +204,182 @@
    "cloture": "2017-12-31",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 373.143359,
+     "unite_source": "DH",
+     "valeur_source": "373 143 359,14",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "Chiffre d'affaires 373 143 359,14",
+     "entete_colonnes": "exercice précédent, 2017",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 373.1
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte) ; colonne comparative d'un document ultérieur (SRM_2018.pdf), peut-être retraitée"
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 30.94712,
+     "unite_source": "DH",
+     "valeur_source": "30 947 119,58",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 30 947 119,58",
+     "entete_colonnes": "exercice précédent, 2017 (état des soldes de gestion)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 30.9
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte) ; colonne comparative d'un document ultérieur (SRM_2018.pdf), peut-être retraitée"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 25.426802,
+     "unite_source": "DH",
+     "valeur_source": "25 426 802,06",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) 25 426 802,06",
+     "entete_colonnes": "exercice précédent, 2017",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 25.4
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte) ; colonne comparative d'un document ultérieur (SRM_2018.pdf), peut-être retraitée"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 13.028918,
+     "unite_source": "DH",
+     "valeur_source": "13 028 918,20",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) 13 028 918,20",
+     "entete_colonnes": "exercice précédent, 2017",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 13.0
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte) ; colonne comparative d'un document ultérieur (SRM_2018.pdf), peut-être retraitée"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 161.782034,
+     "unite_source": "DH",
+     "valeur_source": "161 782 034,48",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "Total des capitaux propres (A) 161 782 034,48",
+     "entete_colonnes": "exercice précédent, 2017",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 161.8
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte) ; colonne comparative d'un document ultérieur (SRM_2018.pdf), peut-être retraitée"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 138.042539,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — INCLUS : trésorerie passif (aucune dette de financement au bilan), moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 140.136118,
+       "unite_source": "DH",
+       "valeur_source": "140 136 118,36",
+       "document": "SRM_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 140 136 118,36",
+       "entete_colonnes": "exercice précédent, 2017",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte) ; colonne comparative d'un document ultérieur (SRM_2018.pdf), peut-être retraitée"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 2.093579,
+       "unite_source": "DH",
+       "valeur_source": "2 093 579,35",
+       "document": "SRM_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 2 093 579,35",
+       "entete_colonnes": "exercice précédent, 2017 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte) ; colonne comparative d'un document ultérieur (SRM_2018.pdf), peut-être retraitée"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
+     "note": "ligne « Dettes de financement (C) » vide au bilan de cette période"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "flux_investissement": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le document lu pour cette période"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "montant du dividende par action non imprimé : seul le total distribué l'est (4 160 000 dirhams au titre de 2017)"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » aux comptes sociaux (plan comptable marocain)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2017 déposés en image, non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -144,64 +388,205 @@
    "cloture": "2018-12-31",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 354.515035,
+     "unite_source": "DH",
+     "valeur_source": "354 515 034,65",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "Chiffre d'affaires 354 515 034,65",
+     "entete_colonnes": "exercice 2018",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 354.5
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 9.880933,
+     "unite_source": "DH",
+     "valeur_source": "9 880 932,86",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 9 880 932,86",
+     "entete_colonnes": "exercice 2018 (état des soldes de gestion)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 12.278222,
+     "unite_source": "DH",
+     "valeur_source": "12 278 222,16",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) 12 278 222,16",
+     "entete_colonnes": "exercice 2018",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 12.3
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 4.030628,
+     "unite_source": "DH",
+     "valeur_source": "4 030 628,47",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) 4 030 628,47",
+     "entete_colonnes": "exercice 2018",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 4.0
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 161.652663,
+     "unite_source": "DH",
+     "valeur_source": "161 652 662,95",
+     "document": "SRM_2018.pdf",
+     "page": 2,
+     "citation": "Total des capitaux propres (A) 161 652 662,95",
+     "entete_colonnes": "exercice 2018",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 161.7
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 120.908057,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — INCLUS : trésorerie passif (aucune dette de financement au bilan), moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 121.96184,
+       "unite_source": "DH",
+       "valeur_source": "121 961 839,81",
+       "document": "SRM_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 121 961 839,81",
+       "entete_colonnes": "exercice 2018",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.053783,
+       "unite_source": "DH",
+       "valeur_source": "1 053 782,50",
+       "document": "SRM_2018.pdf",
+       "page": 2,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 1 053 782,50",
+       "entete_colonnes": "exercice 2018 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
+     "note": "ligne « Dettes de financement (C) » vide au bilan de cette période"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "flux_investissement": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 320000.0,
+     "unite_source": "actions",
+     "valeur_source": "320000",
+     "document": "SRM_RFA_2019.pdf",
+     "page": 86,
+     "citation": "320000 320000 32 000 000,00",
+     "entete_colonnes": "NOMBRE DE TITRES : exercice précédent | exercice actuel (tableau du capital social)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (page en image dans le rapport) ; colonne comparative d'un document ultérieur (SRM_RFA_2019.pdf), peut-être retraitée"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_RFA_2019.pdf",
+     "page": 96,
+     "citation": "2018 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » aux comptes sociaux (plan comptable marocain)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : comptes sociaux 2018 déposés en image, non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -352,8 +737,20 @@
      "note": "résultat net social (SRM ne publie pas de comptes consolidés)"
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 14.691317,
+     "unite_source": "DH",
+     "valeur_source": "14 691 316,54",
+     "document": "SRM_RFA_2019.pdf",
+     "page": 8,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 14 691 316,54",
+     "entete_colonnes": "EXERCICE | EXERCICE PRÉCÉDENT (état des soldes de gestion)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (page en image dans le rapport)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -372,12 +769,36 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 320000.0,
+     "unite_source": "actions",
+     "valeur_source": "320000",
+     "document": "SRM_RFA_2019.pdf",
+     "page": 86,
+     "citation": "320000 320000 32 000 000,00",
+     "entete_colonnes": "NOMBRE DE TITRES : exercice précédent | exercice actuel (tableau du capital social)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (page en image dans le rapport)"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_RFA_2022.pdf",
+     "page": 103,
+     "citation": "2019 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
@@ -538,8 +959,20 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 9.747717,
+     "unite_source": "DH",
+     "valeur_source": "9 747 717,19",
+     "document": "SRM_RFA 2020.pdf",
+     "page": 20,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 9 747 717,19",
+     "entete_colonnes": "EXERCICE | EXERCICE PRÉCÉDENT (état des soldes de gestion)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (page en image dans le rapport)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -558,12 +991,36 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 320000.0,
+     "unite_source": "actions",
+     "valeur_source": "320000",
+     "document": "SRM_RFA 2020.pdf",
+     "page": 29,
+     "citation": "320000 320000 32 000 000,00",
+     "entete_colonnes": "NOMBRE DE TITRES : exercice précédent | exercice actuel (tableau du capital social)",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (page en image dans le rapport)"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_RFA_2022.pdf",
+     "page": 103,
+     "citation": "2020 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
@@ -780,8 +1237,20 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_RFA_2022.pdf",
+     "page": 103,
+     "citation": "2021 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
@@ -990,8 +1459,20 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_Rapport_Financier_2024.pdf",
+     "page": 80,
+     "citation": "2022 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
@@ -1201,8 +1682,20 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_Rapport_Financier_2024.pdf",
+     "page": 80,
+     "citation": "2023 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
@@ -1412,8 +1905,20 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_Rapport_Financier_2024.pdf",
+     "page": 80,
+     "citation": "2024 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
@@ -1623,8 +2128,20 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "SRM_RFA_2025.pdf",
+     "page": 138,
+     "citation": "2025 : néant",
+     "entete_colonnes": null,
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "rappel des dividendes distribués : aucun dividende au titre de cet exercice"
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
@@ -1645,20 +2162,56 @@
    "cloture": "2019-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 130.919719,
+     "unite_source": "DH",
+     "valeur_source": "130 919 719,49",
+     "document": "S2_304167-14.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 130 919 719,49",
+     "entete_colonnes": "30/06/2019",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 0.114745,
+     "unite_source": "DH",
+     "valeur_source": "114 745,20",
+     "document": "S2_304167-14.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) 114 745,20",
+     "entete_colonnes": "30/06/2019",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -3.517227,
+     "unite_source": "DH",
+     "valeur_source": "-3 517 227,02",
+     "document": "S2_304167-14.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) -3 517 227,02",
+     "entete_colonnes": "30/06/2019",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -1669,12 +2222,77 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 158.135436,
+     "unite_source": "DH",
+     "valeur_source": "158 135 435,93",
+     "document": "S2_304167-14.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 158 135 435,93",
+     "entete_colonnes": "30/06/2019",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 129.094142,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — INCLUS : trésorerie passif (aucune dette de financement au bilan), moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 130.628641,
+       "unite_source": "DH",
+       "valeur_source": "130 628 640,59",
+       "document": "S2_304167-14.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 130 628 640,59",
+       "entete_colonnes": "30/06/2019",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.534498,
+       "unite_source": "DH",
+       "valeur_source": "1 534 498,34",
+       "document": "S2_304167-14.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 1 534 498,34",
+       "entete_colonnes": "30/06/2019 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     },
+     "note": "ligne « Dettes de financement (C) » vide au bilan de cette période"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1686,7 +2304,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1694,7 +2312,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -1702,7 +2320,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -1711,20 +2329,59 @@
    "cloture": "2020-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 90.69113,
+     "unite_source": "DH",
+     "valeur_source": "90 691 129,87",
+     "document": "SRM_S1_20_0.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 90 691 129,87",
+     "entete_colonnes": "30/06/2020",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 90.7
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -0.057622,
+     "unite_source": "DH",
+     "valeur_source": "-57 622,34",
+     "document": "SRM_S1_20_0.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) -57 622,34",
+     "entete_colonnes": "30/06/2020",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -0.1
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -3.520793,
+     "unite_source": "DH",
+     "valeur_source": "-3 520 792,55",
+     "document": "SRM_S1_20_0.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) -3 520 792,55",
+     "entete_colonnes": "30/06/2020",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -3.5
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -1735,12 +2392,95 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 163.409826,
+     "unite_source": "DH",
+     "valeur_source": "163 409 826,35",
+     "document": "SRM_S1_20_0.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 163 409 826,35",
+     "entete_colonnes": "30/06/2020",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 163.4
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 116.90062,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie passif, moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 116.9
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 33.457162,
+       "unite_source": "DH",
+       "valeur_source": "33 457 161,89",
+       "document": "SRM_S1_20_0.pdf",
+       "page": 1,
+       "citation": "Dettes de financement (C) 33 457 161,89",
+       "entete_colonnes": "30/06/2020",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 84.935815,
+       "unite_source": "DH",
+       "valeur_source": "84 935 814,95",
+       "document": "SRM_S1_20_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 84 935 814,95",
+       "entete_colonnes": "30/06/2020",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 1.492357,
+       "unite_source": "DH",
+       "valeur_source": "1 492 357,03",
+       "document": "SRM_S1_20_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 1 492 357,03",
+       "entete_colonnes": "30/06/2020 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1752,7 +2492,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1760,7 +2500,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -1768,7 +2508,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -1777,20 +2517,57 @@
    "cloture": "2021-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 105.421284,
+     "unite_source": "DH",
+     "valeur_source": "105 421 283,99",
+     "document": "SRM_S1_21_0.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 105 421 283,99",
+     "entete_colonnes": "30/06/2021",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 105.4
+     }
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -6.446005,
+     "unite_source": "DH",
+     "valeur_source": "-6 446 004,56",
+     "document": "SRM_S1_21_0.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) -6 446 004,56",
+     "entete_colonnes": "30/06/2021",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -6.4
+     },
+     "note": "le commentaire de cette page imprime −6 556 004,56 ; l'erratum de l'émetteur (publication du 24 septembre 2021) le corrige en −6 446 004,56, chiffre du compte de produits et charges retenu ici"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -10.341202,
+     "unite_source": "DH",
+     "valeur_source": "-10 341 202,25",
+     "document": "SRM_S1_21_0.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) -10 341 202,25",
+     "entete_colonnes": "30/06/2021",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -10.3
+     }
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -1801,12 +2578,94 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 160.429481,
+     "unite_source": "DH",
+     "valeur_source": "160 429 481,35",
+     "document": "SRM_S1_21_0.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 160 429 481,35",
+     "entete_colonnes": "30/06/2021",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 160.4
+     },
+     "note": "capitaux propres (A) des comptes sociaux"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 71.498177,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie passif, moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 71.5
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 29.636881,
+       "unite_source": "DH",
+       "valeur_source": "29 636 880,92",
+       "document": "SRM_S1_21_0.pdf",
+       "page": 1,
+       "citation": "Dettes de financement (C) 29 636 880,92",
+       "entete_colonnes": "30/06/2021",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 73.208438,
+       "unite_source": "DH",
+       "valeur_source": "73 208 437,95",
+       "document": "SRM_S1_21_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 73 208 437,95",
+       "entete_colonnes": "30/06/2021",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF »"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 31.347142,
+       "unite_source": "DH",
+       "valeur_source": "31 347 141,71",
+       "document": "SRM_S1_21_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 31 347 141,71",
+       "entete_colonnes": "30/06/2021 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF »"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1818,7 +2677,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1826,7 +2685,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -1834,7 +2693,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -1843,20 +2702,59 @@
    "cloture": "2022-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 147.318804,
+     "unite_source": "DH",
+     "valeur_source": "147 318 804,33",
+     "document": "SRM_S1_22.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 147 318 804,33",
+     "entete_colonnes": "30/06/2022",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 147.3
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 0.641631,
+     "unite_source": "DH",
+     "valeur_source": "641 631,43",
+     "document": "SRM_S1_22.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) 641 631,43",
+     "entete_colonnes": "30/06/2022",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.6
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -1.814998,
+     "unite_source": "DH",
+     "valeur_source": "-1 814 997,52",
+     "document": "SRM_S1_22.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) -1 814 997,52",
+     "entete_colonnes": "30/06/2022",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1.8
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -1867,12 +2765,95 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 167.940343,
+     "unite_source": "DH",
+     "valeur_source": "167 940 342,87",
+     "document": "SRM_S1_22.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 167 940 342,87",
+     "entete_colonnes": "30/06/2022",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 167.9
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 114.33012,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie passif, moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 114.3
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 20.559323,
+       "unite_source": "DH",
+       "valeur_source": "20 559 323,45",
+       "document": "SRM_S1_22.pdf",
+       "page": 1,
+       "citation": "Dettes de financement (C) 20 559 323,45",
+       "entete_colonnes": "30/06/2022",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 104.930627,
+       "unite_source": "DH",
+       "valeur_source": "104 930 627,24",
+       "document": "SRM_S1_22.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 104 930 627,24",
+       "entete_colonnes": "30/06/2022",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 11.159831,
+       "unite_source": "DH",
+       "valeur_source": "11 159 830,97",
+       "document": "SRM_S1_22.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 11 159 830,97",
+       "entete_colonnes": "30/06/2022 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1884,7 +2865,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1892,7 +2873,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -1900,7 +2881,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -1909,20 +2890,59 @@
    "cloture": "2023-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 126.067791,
+     "unite_source": "DH",
+     "valeur_source": "126 067 790,76",
+     "document": "CP_SRM_S1_23.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 126 067 790,76",
+     "entete_colonnes": "30/06/2023",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 126.1
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -5.63668,
+     "unite_source": "DH",
+     "valeur_source": "-5 636 680,07",
+     "document": "CP_SRM_S1_23.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) -5 636 680,07",
+     "entete_colonnes": "30/06/2023",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -5.6
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -9.314272,
+     "unite_source": "DH",
+     "valeur_source": "-9 314 272,49",
+     "document": "CP_SRM_S1_23.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) -9 314 272,49",
+     "entete_colonnes": "30/06/2023",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -9.3
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -1933,12 +2953,95 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 163.132295,
+     "unite_source": "DH",
+     "valeur_source": "163 132 294,67",
+     "document": "CP_SRM_S1_23.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 163 132 294,67",
+     "entete_colonnes": "30/06/2023",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 163.1
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 108.192294,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie passif, moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 108.2
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 25.85106,
+       "unite_source": "DH",
+       "valeur_source": "25 851 060,45",
+       "document": "CP_SRM_S1_23.pdf",
+       "page": 1,
+       "citation": "Dettes de financement (C) 25 851 060,45",
+       "entete_colonnes": "30/06/2023",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 87.856627,
+       "unite_source": "DH",
+       "valeur_source": "87 856 626,78",
+       "document": "CP_SRM_S1_23.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 87 856 626,78",
+       "entete_colonnes": "30/06/2023",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 5.515394,
+       "unite_source": "DH",
+       "valeur_source": "5 515 393,57",
+       "document": "CP_SRM_S1_23.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 5 515 393,57",
+       "entete_colonnes": "30/06/2023 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1950,7 +3053,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1958,7 +3061,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -1966,7 +3069,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -1975,20 +3078,59 @@
    "cloture": "2024-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 141.222716,
+     "unite_source": "DH",
+     "valeur_source": "141 222 716,01",
+     "document": "SRM_S1_24_0.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 141 222 716,01",
+     "entete_colonnes": "30/06/2024",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 141.2
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -7.898336,
+     "unite_source": "DH",
+     "valeur_source": "-7 898 335,82",
+     "document": "SRM_S1_24_0.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) -7 898 335,82",
+     "entete_colonnes": "30/06/2024",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -7.9
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -10.739804,
+     "unite_source": "DH",
+     "valeur_source": "-10 739 804,10",
+     "document": "SRM_S1_24_0.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) -10 739 804,10",
+     "entete_colonnes": "30/06/2024",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -10.7
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -1999,12 +3141,95 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 153.057181,
+     "unite_source": "DH",
+     "valeur_source": "153 057 180,82",
+     "document": "SRM_S1_24_0.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 153 057 180,82",
+     "entete_colonnes": "30/06/2024",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 153.1
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 77.913085,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie passif, moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 77.9
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 17.933728,
+       "unite_source": "DH",
+       "valeur_source": "17 933 728,02",
+       "document": "SRM_S1_24_0.pdf",
+       "page": 1,
+       "citation": "Dettes de financement (C) 17 933 728,02",
+       "entete_colonnes": "30/06/2024",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 75.325955,
+       "unite_source": "DH",
+       "valeur_source": "75 325 954,76",
+       "document": "SRM_S1_24_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 75 325 954,76",
+       "entete_colonnes": "30/06/2024",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 15.346597,
+       "unite_source": "DH",
+       "valeur_source": "15 346 597,47",
+       "document": "SRM_S1_24_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 15 346 597,47",
+       "entete_colonnes": "30/06/2024 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -2016,7 +3241,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -2024,7 +3249,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -2032,7 +3257,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -2041,20 +3266,59 @@
    "cloture": "2025-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 151.241414,
+     "unite_source": "DH",
+     "valeur_source": "151 241 414,33",
+     "document": "SRM_S1_25.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 151 241 414,33",
+     "entete_colonnes": "30/06/2025",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 151.2
+     },
+     "note": "le commentaire du communiqué du S1 2026 imprime « 151 214 414,33 » pour ce semestre (chiffres intervertis) ; le compte de produits et charges imprime 151 241 414,33 ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 3.625786,
+     "unite_source": "DH",
+     "valeur_source": "3 625 785,87",
+     "document": "SRM_S1_25.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) 3 625 785,87",
+     "entete_colonnes": "30/06/2025",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3.6
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 0.816978,
+     "unite_source": "DH",
+     "valeur_source": "816 977,66",
+     "document": "SRM_S1_25.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) 816 977,66",
+     "entete_colonnes": "30/06/2025",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 0.8
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -2065,12 +3329,95 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 166.535702,
+     "unite_source": "DH",
+     "valeur_source": "166 535 702,25",
+     "document": "SRM_S1_25.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 166 535 702,25",
+     "entete_colonnes": "30/06/2025",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 166.5
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 80.097554,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie passif, moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 80.1
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 9.652182,
+       "unite_source": "DH",
+       "valeur_source": "9 652 182,19",
+       "document": "SRM_S1_25.pdf",
+       "page": 1,
+       "citation": "Dettes de financement (C) 9 652 182,19",
+       "entete_colonnes": "30/06/2025",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 78.87437,
+       "unite_source": "DH",
+       "valeur_source": "78 874 370,03",
+       "document": "SRM_S1_25.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 78 874 370,03",
+       "entete_colonnes": "30/06/2025",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 8.428998,
+       "unite_source": "DH",
+       "valeur_source": "8 428 998,11",
+       "document": "SRM_S1_25.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 8 428 998,11",
+       "entete_colonnes": "30/06/2025 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -2082,7 +3429,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -2090,7 +3437,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -2098,7 +3445,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   },
@@ -2107,20 +3454,59 @@
    "cloture": "2026-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 122.329284,
+     "unite_source": "DH",
+     "valeur_source": "122 329 284,41",
+     "document": "SRM_S1_26_0.pdf",
+     "page": 1,
+     "citation": "Chiffre d'affaires 122 329 284,41",
+     "entete_colonnes": "30/06/2026",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 122.3
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "ebe": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA ni EBE : le dépôt semestriel ne contient pas d'état des soldes de gestion"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -6.637975,
+     "unite_source": "DH",
+     "valeur_source": "-6 637 975,02",
+     "document": "SRM_S1_26_0.pdf",
+     "page": 1,
+     "citation": "III - RESULTAT D'EXPLOITATION ( I - II ) -6 637 975,02",
+     "entete_colonnes": "30/06/2026",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -6.6
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": -8.463061,
+     "unite_source": "DH",
+     "valeur_source": "-8 463 060,59",
+     "document": "SRM_S1_26_0.pdf",
+     "page": 1,
+     "citation": "XIII - RESULTAT NET ( XI - XII ) -8 463 060,59",
+     "entete_colonnes": "30/06/2026",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -8.5
+     },
+     "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "resultat_net_part_groupe": {
      "valeur_mdh": null,
@@ -2131,12 +3517,95 @@
      "raison_null": "sans objet : comptes sociaux, ni part du groupe ni minoritaires ni tableau des flux de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 169.32188,
+     "unite_source": "DH",
+     "valeur_source": "169 321 880,42",
+     "document": "SRM_S1_26_0.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 169 321 880,42",
+     "entete_colonnes": "30/06/2026",
+     "perimetre": "social",
+     "referentiel": "Normes marocaines (CGNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 169.3
+     },
+     "note": "capitaux propres (A) des comptes sociaux ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "valeur_mdh": 98.514118,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie passif, moins trésorerie actif ; NON INCLUS : crédit-bail hors bilan, comptes d'associés. Comptes sociaux. Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 98.5
+     },
+     "composantes_exclues": [
+      "contrats de crédit-bail : hors bilan dans les comptes sociaux (état des biens en crédit-bail de l'ETIC)",
+      "comptes d'associés"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 1.212796,
+       "unite_source": "DH",
+       "valeur_source": "1 212 795,60",
+       "document": "SRM_S1_26_0.pdf",
+       "page": 1,
+       "citation": "Dettes de financement (C) 1 212 795,60",
+       "entete_colonnes": "30/06/2026",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 106.327167,
+       "unite_source": "DH",
+       "valeur_source": "106 327 166,76",
+       "document": "SRM_S1_26_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - PASSIF / TOTAL III 106 327 166,76",
+       "entete_colonnes": "30/06/2026",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - PASSIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 9.025844,
+       "unite_source": "DH",
+       "valeur_source": "9 025 844,08",
+       "document": "SRM_S1_26_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE - ACTIF / TOTAL III 9 025 844,08",
+       "entete_colonnes": "30/06/2026 (net)",
+       "perimetre": "social",
+       "referentiel": "Normes marocaines (CGNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "absent_ms"
+       },
+       "note": "total III de la masse « TRÉSORERIE - ACTIF » ; lu sur le rendu de la page (dépôt en image, sans couche texte)"
+      }
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
+     }
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -2148,7 +3617,7 @@
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "nombre d'actions non imprimé dans le dépôt semestriel"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -2156,7 +3625,7 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun EBITDA relevé dans ce lot"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
@@ -2164,7 +3633,7 @@
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : dépôt semestriel numérisé ou réduit à un commentaire, états chiffrés non lus dans ce lot"
+     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
     }
    }
   }
@@ -2235,13 +3704,123 @@
    "type": "FY",
    "annee_nom_fichier": 2024,
    "libelle_ammc": "Rapports annuels"
+  },
+  "SRM.pdf": {
+   "fichier": "SRM.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/srm-11",
+   "sha256": "38189be0fa8150edc7c0fd982b53a06e4c181b5372c6ffccaf40be234248f369",
+   "octets": 3172083,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2016,
+   "libelle_ammc": "États financiers"
+  },
+  "SRM_2018.pdf": {
+   "fichier": "SRM_2018.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM_2018.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/srm-14",
+   "sha256": "bcd83694838a207c051c240b8904647e3fddcfecffd3295991442de5bcb9e167",
+   "octets": 8280601,
+   "pages": 3,
+   "type": "FY",
+   "annee_nom_fichier": 2018,
+   "libelle_ammc": "États financiers"
+  },
+  "S2_304167-14.pdf": {
+   "fichier": "S2_304167-14.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/S2_304167-14.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/srm-15",
+   "sha256": "5d71858850a7c9a853383e271e7403e7db52f1e6a13b0b5bb070ee0a36467669",
+   "octets": 8687788,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2019,
+   "libelle_ammc": "États financiers"
+  },
+  "SRM_S1_20_0.pdf": {
+   "fichier": "SRM_S1_20_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM_S1_20_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/srm-rfs-juin-2020",
+   "sha256": "efc5f81545c5fb416d4aa1cb990705969d25f2075cc3cf6c14c4e48a4673dff1",
+   "octets": 7210543,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "États financiers"
+  },
+  "SRM_S1_21_0.pdf": {
+   "fichier": "SRM_S1_21_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM_S1_21_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2832",
+   "sha256": "a170478e7d63aadc04adbc090678dc9b260a9d607f5b6bdbcf602114b10c72c3",
+   "octets": 1261924,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Communiqué : résultats financiers"
+  },
+  "SRM_S1_22.pdf": {
+   "fichier": "SRM_S1_22.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM_S1_22.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2832",
+   "sha256": "1e7fe94f6d62e90df6447e69a6c2742972ef37e455d5531376f4b658b6c305de",
+   "octets": 2804834,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Communiqué : résultats financiers"
+  },
+  "CP_SRM_S1_23.pdf": {
+   "fichier": "CP_SRM_S1_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_SRM_S1_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2832",
+   "sha256": "a03d108b11984df15af81ccbc8cf6be6a2ca830368c0c7c3c3418c3405e261d4",
+   "octets": 2868630,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Communiqué : résultats financiers"
+  },
+  "SRM_S1_24_0.pdf": {
+   "fichier": "SRM_S1_24_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM_S1_24_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/srm-rfs-juin-2024",
+   "sha256": "86da8eaf35c19f71e9688d6e5a9f1aa70d5907943a44399a591de036579bfbcb",
+   "octets": 1988140,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "États financiers"
+  },
+  "SRM_S1_25.pdf": {
+   "fichier": "SRM_S1_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM_S1_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2832",
+   "sha256": "aa4e9b4892ecbe216a370e0ec7ace05f84107abc26722886d2c1e37cbb8d69ce",
+   "octets": 1909004,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Communiqué : résultats financiers"
+  },
+  "SRM_S1_26_0.pdf": {
+   "fichier": "SRM_S1_26_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/SRM_S1_26_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/srm-rfs-juin-2026",
+   "sha256": "62925da1982b3d3d03991e469a5fffc3cf706613caaeb6b6b8aad9406381a20c",
+   "octets": 5305879,
+   "pages": 1,
+   "type": "S1",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "États financiers"
   }
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 45,
+  "remplies": 117,
   "supplementaires_remplis": 0,
   "ecarts_ms_screener": 0,
-  "note": "Réalisations Mécaniques : comptes SOCIAUX uniquement (normes marocaines, en dirhams), l'émetteur ne publie pas de comptes consolidés : pas de part du groupe, de minoritaires ni de tableau des flux de trésorerie. Résultat net = résultat net social, capitaux propres = capitaux propres (A) du bilan social. Les montants du compte de produits et charges se lisent dans la colonne des totaux de l'exercice (le tableau a quatre colonnes, les colonnes vides ne sont pas imprimées). FY2019 : états de synthèse annuels 2019 du dépôt de l'exercice (page 109 du rapport, format communiqué avec colonnes de variation) ; FY2021 : lu en colonne comparative du dépôt 2022. EBE : état des soldes de gestion, absent du texte du dépôt 2020. FY2016-FY2018 et tous les semestres : non lus. Dette nette : dettes de financement + trésorerie passif − trésorerie actif ; le crédit-bail est hors bilan dans les comptes sociaux. Dividende non relevé. Aucune valeur tierce consultée."
+  "note": "Réalisations Mécaniques : comptes SOCIAUX uniquement (normes marocaines, en dirhams), l'émetteur ne publie pas de comptes consolidés : pas de part du groupe, de minoritaires ni de tableau des flux de trésorerie. Résultat net = résultat net social, capitaux propres = capitaux propres (A) du bilan social. Compte de produits et charges : colonne des totaux de la période (le tableau a quatre colonnes, les vides ne sont pas imprimées). FY2017 et FY2021 : lus en colonne comparative du dépôt suivant. Semestres : dépôts d'une page, lus sur le rendu sauf 2021 (texte) ; 2021, 2022, 2023 et 2025 viennent des communiqués de l'émetteur. EBE : état des soldes de gestion, absent des dépôts semestriels. Dette nette : dettes de financement + trésorerie passif − trésorerie actif ; le crédit-bail est hors bilan dans les comptes sociaux. Dividende : rappel des dividendes distribués des rapports annuels ; 2017 : 4 160 000 dirhams au total, montant par action non imprimé. Comparaison à un relevé tiers après lecture : aucun écart."
  }
 }
