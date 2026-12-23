@@ -141,6 +141,9 @@ valeur, PUIS seulement comparer.
 | (SRM) Dépôt semestriel de la liste « États financiers » réduit au commentaire (S1 2021) ou absent (S1 2022, 2023, 2025) | les états complets sont dans la liste des communiqués, pages 3 et suivantes comprises (`&page=0..7`) ; un tiers qui a le bilan prouve que la pièce existe |
 | (SRM) Rapport annuel dont la liasse est en image, tableaux couchés | OCR (`tesseract`) des pages droites PUIS tournées à 90°, seulement pour situer l'état des soldes de gestion et le tableau du capital ; la valeur se lit ensuite sur le rendu |
 | (SRM) Comptes sociaux sans tableau des flux : contrôle gratuit | capitaux propres N = N−1 + résultat − dividende distribué, sur toute la série, au centime |
+| (SRM 2019) Ligne qui imprime deux fois le même nombre (« 34 353 679,75 34 353 679,75 ») | le second est la colonne VARIATION quand l'exercice précédent est vide : l'écrire dans l'en-tête |
+| (CIM, 23/12/2026) Rapport financier semestriel en image à l'AMMC | chercher d'abord le communiqué du même semestre (`<Nom>_S1_<AA>.pdf`, y compris par nom direct) : les mêmes états y sont souvent en texte |
+| (CIM) « Excédent brut d'exploitation » des chiffres-clés consolidés d'un communiqué | ligne `ebitda_ajuste` (indicateur non audité), jamais `ebe` ; « Chiffre d'affaires opérationnel » n'est pas la ligne du compte de résultat |
 
 ## 3. Contre-vérification (verificateur-finance)
 
