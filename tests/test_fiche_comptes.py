@@ -298,6 +298,8 @@ def test_regenere_compte_les_blocs(jumeaux):
     # comme société cotée — son absence est légitime et dite (motif).
     # LPH (Laprophan) : introduite le 25/11/2026, même cas que NRJ.
     attendus = {"CAR", "ENK", "STK", "IBM", "DLM", "DIS", "NRJ", "LPH"} | ({"LBG"} if apres_lbg else set())
+    # WTC (Watec) : introduite le 24/12/2026, même cas, dans l'univers à cette date.
+    attendus |= {"WTC"} & set(C.TICKERS_ALL)
     assert {x["symbol"] for x in sans} == attendus
     assert all(x["comptes_s1"]["motif"] for x in sans)          # chacun dit pourquoi
 

@@ -17,7 +17,7 @@ import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
-from bvc_config import VALEURS_RADIEES  # noqa: E402
+from bvc_config import INTRODUCTIONS, VALEURS_RADIEES  # noqa: E402
 FICHIER = RACINE / "datasets" / "previsions_emetteurs.json"
 REGLE = "estimation future publiée par la société — jamais fondue dans les chiffres réalisés, hors note"
 META = {"releve_le", "agent"}
@@ -52,11 +52,16 @@ def test_entete():
 
 def test_titres_connus_et_couverture_complete():
     d = _charger()
-    connus = {r["symbol"] for r in json.loads((RACINE / "data.json").read_text(encoding="utf-8"))["tickers"]}
+    publie = json.loads((RACINE / "data.json").read_text(encoding="utf-8"))
+    connus = {r["symbol"] for r in publie["tickers"]}
+    jour_publie = max(r["_meta"]["prix_asof"] or "" for r in publie["tickers"])
     titres = _titres(d)
     # Un émetteur radié (LBV, 15/12/2026) garde ses prévisions publiées : ce
     # sont des archives. Tout autre titre absent de data.json est refusé.
-    assert set(titres) <= connus | set(VALEURS_RADIEES), set(titres) - connus
+    # Une introduction inscrite d'avance (Watec, 24/12/2026) n'est publiée qu'à
+    # partir de sa première séance : attendue, pas inconnue.
+    a_venir = {t for t, e in INTRODUCTIONS.items() if e["date"] > jour_publie}
+    assert set(titres) <= connus | set(VALEURS_RADIEES) | a_venir, set(titres) - connus
     assert connus <= set(titres), f"titres absents : {sorted(connus - set(titres))}"
 
 

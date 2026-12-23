@@ -250,6 +250,11 @@ def copier(dest: Path) -> Path:
     # raison qui n'existe pas en production.
     subprocess.run(["git", "init", "-q"], cwd=dest, check=True)
     subprocess.run(["git", "add", "-A"], cwd=dest, check=True)
+    # … et UN commit : la quarantaine lit l'état publié par `git show HEAD:…`
+    # (tests/test_quarantaine_titres.py). Constaté le 23/12/2026 (Watec).
+    subprocess.run(["git", "-c", "user.name=repetition", "-c", "user.email=repetition@localhost",
+                    "-c", "commit.gpgsign=false", "commit", "-q", "-m", "état publié"],
+                   cwd=dest, check=True)
     return dest
 
 

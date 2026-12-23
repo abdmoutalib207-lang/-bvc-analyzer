@@ -78,7 +78,8 @@ def test_la_config_ne_porte_plus_la_version_ni_le_seuil_de_verdict():
     # 85 depuis le 26/11/2026 : LPH (Laprophan), même accord, seule entrée ajoutée.
     # 86 depuis le 01/12/2026 : LBG (Label Vie Groupe, cotée le 15/12), accord R2
     # du 01/12 ; l'entrée LBV, radiée le 15/12, est archivée comme celle de TIM.
-    assert len(bvc_config.ISIN_MAP) == 86
+    # 87 depuis le 23/12/2026 : WTC (Watec, cotée le 24/12), accord permanent du 26/11.
+    assert len(bvc_config.ISIN_MAP) == 87
 
 
 def test_le_second_pipeline_ne_publie_plus_la_note_v53(monkeypatch):
