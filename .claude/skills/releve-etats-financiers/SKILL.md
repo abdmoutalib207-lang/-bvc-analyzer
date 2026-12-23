@@ -154,6 +154,10 @@ valeur, PUIS seulement comparer.
 | Dividende absent du rapport annuel (Promopharm : total distribué seulement) | ouvrir les avis d'assemblée et le communiqué post-assemblée (liste des communiqués) : montant par action et nombre d'actions y sont imprimés |
 | Comptes d'associés gonflés au 30 juin (Promopharm : 30 ou 40 MDH) | ce sont les dividendes votés à payer, pas une dette financière : hors dette nette, à dire dans les exclusions |
 | Motif de case vide faux, récidive (Ennakl : « aucun dépôt S1 2024 » alors que la pièce est dans la liste des communiqués ; Promopharm : « montant global » pour des années sans distribution) | « aucun dépôt » ne s'écrit qu'après avoir ouvert les DEUX listes AMMC ; un dividende vide se motive après le pont des capitaux propres (N+1 = N + résultat − distribution) |
+| (relevé du 23/12/2026) Fiche AMMC sans fichier, d'où « document introuvable » (Jet 2018, Risma 2018, S1 2019 et RFA 2019) | le fichier peut exister à son adresse directe : essayer les variantes de nom du même émetteur (`_conso_2018`, `_conso_S2_18`, `_S1_19`, `_RFS_S1_2019`, `_RFA_2019_0`) avant d'écrire la raison ; le dire dans `libelle_ammc` et mettre la LISTE en `page_emetteur_ammc`, jamais une fiche devinée |
+| (relevé du 23/12/2026) Dividende absent des rapports de gestion | état C3 des comptes sociaux, « bénéfices distribués par action » : Jet range le dividende dans la colonne de l'exercice auquel il se rapporte, Risma dans celle de l'exercice où il est VERSÉ (« de l'exercice précédent ») ; recouper par les dividendes versés du tableau des flux. Les tableaux de dividendes voisins peuvent être ceux des filiales |
+| (relevé du 23/12/2026) Montant total d'un dividende différent de dividende × actions à la clôture (Jet 2018 : 4,50 × 2 972 380, et non 2 400 000) | augmentation de capital entre la clôture et le paiement : garder les deux nombres, mettre le total en note |
+| (relevé du 23/12/2026) Tiret imprimé pour une composante nulle (Risma 2016, disponibilités « - ») | ne pas créer de composante sans chiffre : la retirer de la formule et l'écrire dans `composantes_exclues` |
 
 ## 3. Contre-vérification (verificateur-finance)
 
