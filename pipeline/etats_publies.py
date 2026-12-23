@@ -179,7 +179,7 @@ _RAISONS = (
     (r"^aucun EBITDA",
      "Non relevé : aucun EBITDA ou EBE publié par l'émetteur n'a été lu pour cette période."),
     (r"^nombre d'actions non imprimé",
-     "Non relevé : le document n'imprime pas le nombre d'actions (capital seul, nominal non cité)."),
+     "Non relevé : le nombre d'actions n'est pas imprimé pour cette période dans le document."),
     # lot 3 (AKD, SOT, SMI, SNA)
     (r"^sans objet : comptes sociaux",
      "Sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie."),
@@ -239,7 +239,7 @@ _RAISONS = (
     (r"^EBITDA publié identique",
      "Sans objet : l'EBITDA publié par l'émetteur est son excédent brut d'exploitation, déjà affiché à la ligne EBE."),
     (r"^tableau des flux non publié",
-     "Non relevé : le document ne contient pas de tableau des flux de trésorerie."),
+     "Non relevé : le document ne donne pas de tableau des flux de trésorerie pour cette période."),
     (r"^tableau des flux au 31/12/2017",
      "Non relevé : le tableau des flux de cet exercice ne figure dans aucun document déposé (le rapport suivant ne porte que sur les deux exercices les plus récents)."),
     # lot 11 (OUL, MUT, UNI, PPM)
