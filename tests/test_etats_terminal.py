@@ -91,9 +91,11 @@ def test_carte_branchee_dans_la_fiche_et_chargee_a_la_demande():
 
 
 def test_couverture_index_et_titre_sans_releve():
+    # IBM : ne publie plus de comptes (bvc_config.SANS_COMPTES), donc jamais couvert ;
+    # BAL servait d'exemple jusqu'à son relevé du 22/12/2026.
     r = _node(f"""const ix=JSON.parse(fs.readFileSync({json.dumps(str(PUBLIES / 'index.json'))},'utf8'));
-console.log(JSON.stringify({{iam:efCouvert(ix,'IAM'),bal:efCouvert(ix,'BAL'),nul:efCouvert(null,'IAM'),vide:efCouvert({{}},'IAM')}}));""")
-    assert r == {"iam": True, "bal": False, "nul": False, "vide": False}
+console.log(JSON.stringify({{iam:efCouvert(ix,'IAM'),ibm:efCouvert(ix,'IBM'),nul:efCouvert(null,'IAM'),vide:efCouvert({{}},'IAM')}}));""")
+    assert r == {"iam": True, "ibm": False, "nul": False, "vide": False}
 
 
 # ── 2. les fonctions pures, sur les fichiers publiés ────────────────────────
