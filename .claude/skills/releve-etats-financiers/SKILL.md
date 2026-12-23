@@ -144,6 +144,10 @@ valeur, PUIS seulement comparer.
 | (SRM 2019) Ligne qui imprime deux fois le même nombre (« 34 353 679,75 34 353 679,75 ») | le second est la colonne VARIATION quand l'exercice précédent est vide : l'écrire dans l'en-tête |
 | (CIM, 23/12/2026) Rapport financier semestriel en image à l'AMMC | chercher d'abord le communiqué du même semestre (`<Nom>_S1_<AA>.pdf`, y compris par nom direct) : les mêmes états y sont souvent en texte |
 | (CIM) « Excédent brut d'exploitation » des chiffres-clés consolidés d'un communiqué | ligne `ebitda_ajuste` (indicateur non audité), jamais `ebe` ; « Chiffre d'affaires opérationnel » n'est pas la ligne du compte de résultat |
+| Note « Dividendes » à colonnes « Décision de distribution N » (Dar Saada) : c'est le dividende décidé PENDANT N, au titre de N−1 (3,00 DH « 2019 » était celui de 2018 ; la proposition au titre de 2019 est nulle) | rattacher au projet d'affectation de l'exercice (« Distribution des dividendes … ») et au bénéfice distribué du tableau social |
+| Total de la note des dettes financières faux dans le dépôt (Dar Saada 2018 : 4 066 033 pour 3 216 033, une ligne comptée deux fois) | additionner les lignes du bilan, puis comparer au comparatif du rapport suivant |
+| Comptes annuels ou semestriels marqués « introuvables » (Auto Hall 2017, Dar Saada S1 2019) | essayer le nom de fichier direct sur le modèle des voisins (`<Société>_conso_<AAAA>.pdf`, `_conso_S1_<AA>`, `_conso_S2_<AA>`) avant de conclure |
+| Premier exercice IFRS (Dar Saada 2017) : 2016 déposé en normes marocaines, retraité dans le dépôt suivant | garder le dépôt d'origine avec son référentiel, écrire en réserve que la série n'est pas comparable et donner le montant retraité |
 
 ## 3. Contre-vérification (verificateur-finance)
 
