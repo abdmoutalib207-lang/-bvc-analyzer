@@ -186,6 +186,13 @@ _RAISONS = (
     # Colorado (20/12/2026) : comptes sociaux AVEC tableau des flux aux rapports semestriels
     (r"^sans objet \(comptes sociaux\)",
      "Sans objet : comptes sociaux uniquement, sans part du groupe ni intérêts minoritaires."),
+    # Rebab Company (22/12/2026)
+    (r"^sans objet : société de participations",
+     "Sans objet : société de participations ; son rapport dit que son activité ne génère pas de chiffre d'affaires."),
+    # Balima (22/12/2026) : le compte consolidé du semestre n'imprime que les produits d'exploitation
+    (r"^chiffre d'affaires consolidé non imprimé",
+     "Non relevé : le compte consolidé du semestre n'imprime que « Produits d'exploitation », qui comprend "
+     "la variation des stocks ; ce n'est pas le chiffre d'affaires."),
     (r"^aucun endettement net publié",
      "Non relevé : aucun endettement net publié par l'émetteur n'a été trouvé dans le dépôt de cette période."),
     (r"colonne du semestre à « - »",
@@ -373,6 +380,8 @@ def _jeton(texte: str, virgule_milliers: bool = False):
 def _periode(cle: str, p: dict) -> dict:
     an = cle[-4:]
     lib = an if p.get("type") == "annuel" else f"S1 {an}"
+    if (p.get("cloture") or "")[5:7] in ("03", "09"):   # exercice du 1er avril au 31 mars (Cartier Saada, 22/12/2026)
+        lib = f"{an}/{(int(an) + 1) % 100:02d}" if p.get("type") == "annuel" else f"S1 {an[2:]}/{(int(an) + 1) % 100:02d}"
     return {"cle": cle, "libelle": lib, "cloture": p.get("cloture")}
 
 
