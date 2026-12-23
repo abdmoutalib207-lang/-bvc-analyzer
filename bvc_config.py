@@ -76,6 +76,7 @@ COMPANY_NAMES: dict = {
     "JET":  "Jet Contractors",
     "NRJ":  "Jet Energy",        # introduite le 16/11/2026 — ne pas confondre avec JET
     "LPH":  "Laprophan",         # introduite le 25/11/2026 (libellé de l'avis AV-2026-137)
+    "WTC":  "Watec",             # admise le 24/12/2026 (libellé de la note d'opération, p. 18)
     # Label Vie Groupe (ex-Retail Holding) — cotée à partir du 15/12/2026 en
     # remplacement de Label'Vie (CONVERSIONS). Libellé : avis AV-2026-147, p. 2.
     "LBG":  "Label Vie Groupe",
@@ -192,6 +193,7 @@ COMPANY_SECTORS: dict = {
     "JET": "Construction",
     "NRJ": "Énergie",            # « Electricité » (note d'opération, p. 17), comme TQA
     "LPH": "Santé",              # « Industrie Pharmaceutique » (note d'opération, p. 24), comme SOT
+    "WTC": "Industrie",          # « Ingénieries et Biens d'équipements industriels » (note d'opération, p. 18), comme STR, SRM, DLM
     "LBV": "Distribution",
     "LBG": "Distribution",       # « Distributeurs » (avis AV-2026-147, p. 1 ; prospectus p. 17), comme LBV
     "LES": "Agroalimentaire",
@@ -264,6 +266,7 @@ ISIN_MAP: dict = {
     "IBM": "MA0000011132", "IMI": "MA0000012387", "INV": "MA0000011579",
     "NRJ": "MA0000012874",  # Jet Energy — note d'opération AMMC VI/EM/030/2026, p. 17 ; clé de contrôle vérifiée
     "LPH": "MA0000012882",  # Laprophan — note d'opération AMMC VI/EM/033/2026, p. 23 ; clé de contrôle vérifiée
+    "WTC": "MA0000012924",  # Watec — note d'opération AMMC VI/EM/036/2026, p. 18 ; clé de contrôle vérifiée
     # Label Vie Groupe (ex-Retail Holding) — prospectus AMMC VI/EM/035/2026, p. 15 ;
     # clé de contrôle vérifiée (8). Accord R2 d'Abd Moutalib du 01/12/2026. Cotée
     # à partir du 15/12/2026 seulement : l'univers collecté bascule PAR LA DATE
@@ -361,6 +364,10 @@ IDB_TICKER_MAP: dict = {
     # LPH (Laprophan, 25/11/2026) : code de CDG vérifié (« LPH », libellé
     # « LAPROPHAN S.A », relevé hors registre du 25/11) ; code IDBourse NON vérifié.
     "LPH": "LPH",
+    # WTC (Watec, 24/12/2026) : ticker officiel de l'avis AV-2026-153 (p. 2) et de
+    # la note d'opération (p. 18). Codes CDG et IDBourse NON vérifiés — la valeur
+    # ne cote pas avant le 24/12 ; à relire dans la charge utile ce jour-là.
+    "WTC": "WTC",
     # LBG (Label Vie Groupe, 15/12/2026) : ticker officiel de l'avis AV-2026-147
     # (p. 2) et du prospectus (p. 17). Code CDG et code IDBourse NON vérifiés —
     # la valeur ne cote pas avant le 15/12 ; à relire dans la charge utile ce jour-là.
@@ -719,6 +726,22 @@ INTRODUCTIONS: dict = {
                    "et AV-2026-145 (résultats : 6 517 700 actions attribuées)"),
         "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-10/av-2026-137_fr.pdf",
         "piece": "datasets/pieces/LPH/index.json",
+    },
+    # Watec : 1 132 040 actions nouvelles + 1 937 362 cédées = 3 069 402, au prix
+    # de 255,00 MAD, soit 782 697 510 MAD (le montant de l'opération, p. 17) ;
+    # 4 500 000 + 1 132 040 = 5 632 040 actions après l'opération (p. 43, la
+    # division du nominal de 100 à 10 MAD étant antérieure à la cotation).
+    # INSCRITE AVANT la première cotation (24/12) : elle n'est pas dans la liste
+    # écrite de TICKERS_ALL, `univers_au` l'y ajoute à sa date d'admission.
+    "WTC": {
+        "date": "2026-12-24", "prix": 255.0, "actions": 5_632_040,
+        "source": ("note d'opération visée par l'AMMC le 07/12/2026 (VI/EM/036/2026), "
+                   "p. 17 (prix, nombre d'actions offertes), p. 18 (ISIN, ticker, date de "
+                   "cotation, secteur) et p. 43 (5 632 040 actions après l'opération) ; avis "
+                   "de la Bourse de Casablanca AV-2026-153 du 08/12/2026, p. 1-2 (prix "
+                   "255,00 MAD, ticker WTC, date de cotation 24/12/2026)"),
+        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-12/av-2026-153_fr.pdf",
+        "piece": "datasets/pieces/WTC/index.json",
     },
     # Label Vie Groupe (ex-Retail Holding) — ADMISSION À LA COTE le 15/12/2026
     # par cotation directe, en rémunération de l'apport de Label'Vie (fusion-
@@ -2107,11 +2130,18 @@ def jour_univers() -> str:
 def univers_au(jour: str, base: list | None = None) -> list:
     """L'univers collecté à `jour` : `base` (par défaut la liste écrite
     ci-dessus) où chaque valeur convertie à cette date est REMPLACÉE, à la même
-    place, par celle qui lui succède. Avant la date, rien ne change."""
+    place, par celle qui lui succède, et où une introduction inscrite d'avance
+    est AJOUTÉE le jour de son admission. Avant la date, rien ne change."""
     out = list(_TICKERS_ALL_ECRITS if base is None else base)
     for ancien, c in CONVERSIONS.items():
         if str(jour)[:10] >= c["date"] and ancien in out:
             out[out.index(ancien)] = c["vers"]
+    # Une introduction inscrite AVANT sa première cotation (Watec, 24/12/2026)
+    # entre dans l'univers le jour de son admission, jamais plus tôt. Les valeurs
+    # d'une conversion sont déjà placées ci-dessus.
+    admises = {c["vers"] for c in CONVERSIONS.values()}
+    out += [t for t, e in INTRODUCTIONS.items()
+            if t not in out and t not in admises and str(jour)[:10] >= e["date"]]
     return out
 
 

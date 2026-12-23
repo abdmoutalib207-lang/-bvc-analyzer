@@ -115,7 +115,10 @@ def test_avant_le_15_12_l_univers_ne_change_pas(jour):
 def test_a_partir_du_15_12_lbg_remplace_lbv_a_la_meme_place(jour):
     u = C.univers_au(jour)
     assert "LBG" in u and "LBV" not in u
-    assert len(u) == len(C._TICKERS_ALL_ECRITS)
+    # une introduction inscrite d'avance (Watec, 24/12) s'ajoute à sa date
+    ajoutees = {t for t in u if t not in C._TICKERS_ALL_ECRITS} - {"LBG"}
+    assert all(C.INTRODUCTIONS[t]["date"] <= jour for t in ajoutees)
+    assert len(u) == len(C._TICKERS_ALL_ECRITS) + len(ajoutees)
     assert u.index("LBG") == C._TICKERS_ALL_ECRITS.index("LBV")
     assert C.radiees_au(jour)["LBV"]["date"] == JOUR
 
