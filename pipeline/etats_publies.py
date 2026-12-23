@@ -180,6 +180,9 @@ _RAISONS = (
      "Non relevé : aucun EBITDA ou EBE publié par l'émetteur n'a été lu pour cette période."),
     (r"^nombre d'actions non imprimé",
      "Non relevé : le nombre d'actions n'est pas imprimé pour cette période dans le document."),
+    # Réalisations Mécaniques 2017 (23/12/2026) : le rapport n'imprime que le total distribué
+    (r"^montant du dividende par action non imprimé",
+     "Non relevé : le document imprime le total distribué, pas le montant par action."),
     # lot 3 (AKD, SOT, SMI, SNA)
     (r"^sans objet : comptes sociaux",
      "Sans objet : comptes sociaux uniquement, sans part du groupe, sans minoritaires et sans tableau des flux de trésorerie."),
