@@ -14,6 +14,7 @@ Chaque contrôle a son contrôle négatif. Les violations des lots précédents 
 déclarées en xfail strict, nommées, avec leur raison.
 """
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -173,3 +174,32 @@ def test_controle_negatif_pont():
     assert ecarts_pont_ran(doc) == []
     doc["periodes"]["FY2018"]["donnees"]["dividende_par_action_propose"]["valeur_mdh"] = 53.0
     assert ecarts_pont_ran(doc) != []
+
+
+# ── flux d'exploitation : jamais la ligne « avant impôts » (Maroc Telecom, S1 2020 à 2026, corrigé le 23/12/2026) ──
+def _flux_avant_impots(doc):
+    return [per for per, p in (doc.get("periodes") or {}).items()
+            if re.search(r"avant\s+imp[oô]t", (p["donnees"].get("flux_exploitation") or {}).get("citation") or "", re.I)]
+
+
+def test_flux_exploitation_jamais_avant_impots():
+    fautes = {}
+    for chemin in sorted((Path(__file__).resolve().parents[1] / "datasets" / "etats_financiers").glob("*.json")):
+        f = _flux_avant_impots(json.loads(chemin.read_text(encoding="utf-8")))
+        if f:
+            fautes[chemin.stem] = f
+    assert not fautes, fautes
+    # contrôle négatif : la citation fautive d'origine est bien refusée
+    faux = {"periodes": {"H1-2025": {"donnees": {"flux_exploitation": {
+        "citation": "Flux nets de trésorerie provenant des activités d’exploitation avant impôts 8 553 10 804"}}}}}
+    assert _flux_avant_impots(faux) == ["H1-2025"]
+
+
+def test_maroc_telecom_flux_semestriels_apres_impots():
+    """Valeurs de la ligne (a) des tableaux des flux ; exploitation + investissement + financement + change = variation."""
+    doc = json.loads((Path(__file__).resolve().parents[1] / "datasets/etats_financiers/IAM.json").read_text(encoding="utf-8"))
+    # financement (d), change (g), variation : lus sur la même page que (a) et (b)
+    autres = {"H1-2020": (894, 42, 788), "H1-2021": (-3680, -69, -215), "H1-2022": (-3082, -80, 264)}
+    for per, (d, g, var) in autres.items():
+        x = doc["periodes"][per]["donnees"]
+        assert abs(x["flux_exploitation"]["valeur_mdh"] + x["flux_investissement"]["valeur_mdh"] + d + g - var) <= 2, per
