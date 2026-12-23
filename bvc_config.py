@@ -453,6 +453,51 @@ JOURS_FERIES_FIXES: set = {
     (11, 18),  # Fête de l'Indépendance
 }
 
+# ─────────────────────────────────────────────────────────────────────────────
+# CALENDRIER ANNUEL PUBLIÉ PAR LA BOURSE (23/12/2026)
+# ─────────────────────────────────────────────────────────────────────────────
+# La liste ci-dessus ne connaît que les fêtes grégoriennes ; la Bourse publie
+# chaque mois de décembre celle de l'année suivante, fêtes religieuses comprises.
+# On la recopie SUR PIÈCE (R11), une année à la fois : elle ne se déduit pas.
+#
+# ⚠️ `mobile` : l'avis marque ces fêtes « mobile à un jour près ». Il n'étoile que
+# le premier jour ; le second est marqué ici aussi, parce qu'il suit le premier —
+# c'est notre lecture, pas le texte de l'avis. Une date mobile annonce une
+# fermeture PROBABLE. Elle ne fait donc jamais jeter une donnée : elle abaisse le
+# seuil de `_recaler_seance_fantome` et dit quelle séance attendre, et si le
+# marché cote ce jour-là, ses cours sont gardés. Dès que la date officielle est
+# connue (la veille ou l'avant-veille), corriger la ligne ici.
+#
+# ⚠️ La Fête de l'Unité (31/10) n'est PAS dans `JOURS_FERIES_FIXES` : le
+# 31/10/2025 a coté, l'y mettre rendrait fausses 75 séries.
+CALENDRIER_BOURSE: dict = {
+    "2027": {
+        "source": "avis de la Bourse de Casablanca AV-2026-151 du 07/12/2026, article 1",
+        "url": "https://www.casablanca-bourse.com/sites/default/files/avis/2026-12/av-2026-151_fr.pdf",
+        "piece": "datasets/pieces_reglementaires/av-2026-151_fr.pdf",
+        "jours": {
+            "2027-01-01": {"fete": "Nouvel an"},
+            "2027-01-11": {"fete": "Présentation du manifeste de l'indépendance"},
+            "2027-01-14": {"fete": "Nouvel an Amazigh"},
+            "2027-03-10": {"fete": "Aïd Al Fitr", "mobile": True},
+            "2027-03-11": {"fete": "Aïd Al Fitr", "mobile": True},
+            "2027-05-01": {"fete": "Fête du travail"},
+            "2027-05-17": {"fete": "Aïd Al Adha", "mobile": True},
+            "2027-05-18": {"fete": "Aïd Al Adha", "mobile": True},
+            "2027-06-06": {"fete": "1er Moharam", "mobile": True},
+            "2027-07-30": {"fete": "Fête du trône"},
+            "2027-08-14": {"fete": "Fête de l'allégeance d'Oued Eddahab"},
+            "2027-08-15": {"fete": "Aïd Al Mawlid Annabaoui", "mobile": True},
+            "2027-08-16": {"fete": "Aïd Al Mawlid Annabaoui", "mobile": True},
+            "2027-08-20": {"fete": "La Révolution du Roi et du Peuple"},
+            "2027-08-21": {"fete": "Fête de la Jeunesse"},
+            "2027-10-31": {"fete": "Fête de l'Unité"},
+            "2027-11-06": {"fete": "Fête de la Marche Verte"},
+            "2027-11-18": {"fete": "Fête de l'indépendance"},
+        },
+    },
+}
+
 
 # ⚠️ DES SÉANCES QUI ONT EU LIEU, PUIS N'ONT PLUS EXISTÉ.
 #
@@ -642,6 +687,19 @@ def est_ferie_fixe(date_iso: str) -> bool:
         return False
 
 
+def est_ferie_prevu(date_iso: str) -> bool:
+    """Vrai si la Bourse prévoit d'être fermée : férié à date fixe, ou jour inscrit
+    au calendrier annuel de l'opérateur (`CALENDRIER_BOURSE`, fêtes mobiles comprises).
+
+    ⚠️ Une PRÉVISION : « mobile à un jour près ». À employer pour dire quelle séance
+    attendre, jamais pour écarter un cours ou une bougie — pour cela,
+    `est_ferie_fixe`, ou les registres de séances constatées."""
+    if est_ferie_fixe(date_iso):
+        return True
+    d = str(date_iso or "")[:10]
+    return d in CALENDRIER_BOURSE.get(d[:4], {}).get("jours", {})
+
+
 # ─── Groupes de cotation et seuils statiques de variation ──────────────────
 # Constaté sur pièce le 12/11/2026 (R11 : un fait réglementaire se constate,
 # il ne se déduit pas d'une série de prix) :
@@ -785,7 +843,7 @@ INTRODUCTIONS: dict = {
 
 def seances_depuis_introduction(ticker: str, seance: str) -> int | None:
     """Rang de `seance` parmi les séances du titre depuis son introduction (1 =
-    jour de la première cotation), en jours ouvrés hors fériés à date fixe.
+    jour de la première cotation), en jours ouvrés hors fériés prévus.
     None si le titre n'est pas au registre ou si `seance` précède l'admission."""
     e = INTRODUCTIONS.get(ticker)
     if not e or not seance or str(seance)[:10] < e["date"]:
@@ -793,7 +851,7 @@ def seances_depuis_introduction(ticker: str, seance: str) -> int | None:
     from datetime import date, timedelta
     d, fin, n = date.fromisoformat(e["date"]), date.fromisoformat(str(seance)[:10]), 0
     while d <= fin:
-        if d.weekday() < 5 and (d.month, d.day) not in JOURS_FERIES_FIXES:
+        if d.weekday() < 5 and not est_ferie_prevu(d.isoformat()):
             n += 1
         d += timedelta(days=1)
     return n

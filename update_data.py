@@ -59,7 +59,7 @@ except NameError:
 
 from bvc_config import decalage_maroc
 from bvc_config import (ISIN_MAP, IDB_NAME_MAP, IDB_TICKER_MAP, TICKERS_ALL,
-                        COMPANY_NAMES, COMPANY_SECTORS, est_ferie_fixe,
+                        COMPANY_NAMES, COMPANY_SECTORS, est_ferie_fixe, est_ferie_prevu,
                         est_suspendu, SPLITS, SUSPENSIONS, sans_comptes,
                         SEANCES_ANNULEES, seance_annulee, rupture_methode,
                         offre_publique, derniere_reprise_remise_a_neuf,
@@ -1446,10 +1446,10 @@ def _recaler_seance_fantome(live_prices):
     # calendrier relève la présomption, la donnée tranche. Si la Bourse cotait
     # malgré tout un jour férié, les clôtures différeraient et rien ne serait
     # purgé.
-    ferie = est_ferie_fixe(IDB_ASOF)
+    ferie = est_ferie_prevu(IDB_ASOF)
     seuil = 0.70 if ferie else 0.95
     if ferie:
-        logger.warning(f"{IDB_ASOF} est un jour férié à date fixe — "
+        logger.warning(f"{IDB_ASOF} est un jour férié prévu — "
                        f"seuil de détection abaissé à {seuil:.0%}")
     if total >= 20 and ident / total >= seuil and veille:
         logger.warning(
@@ -4533,11 +4533,11 @@ def run(dry_run=False, push=False, token=""):
     h, mn = now_ca.hour, now_ca.minute
     tot = h * 60 + mn
     day = now_ca.weekday()  # 0=lun, 5=sam, 6=dim
-    # Un férié à date fixe ferme la Bourse aussi sûrement qu'un dimanche. Sans
+    # Un férié prévu (calendrier de la Bourse compris) ferme la Bourse aussi sûrement qu'un dimanche. Sans
     # ce test, le statut annonçait OPEN de 9h30 à 15h30 les 20 et 21/08, deux
     # jours fériés : l'en-tête du terminal affichait un marché ouvert, et le
     # disjoncteur « marché fermé + source en panne » ne protégeait pas.
-    if day >= 5 or est_ferie_fixe(now_ca.strftime("%Y-%m-%d")):
+    if day >= 5 or est_ferie_prevu(now_ca.strftime("%Y-%m-%d")):
         mkt_status = "CLOSED"
     elif 9*60+20 <= tot < 9*60+30:
         mkt_status = "PRE_MARKET"
