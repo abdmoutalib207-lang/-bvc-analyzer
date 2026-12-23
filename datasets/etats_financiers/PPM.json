@@ -42,21 +42,75 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 153.501476,
+     "unite_source": "DH",
+     "valeur_source": "153.501.475,79",
+     "document": "Promopharm_2016.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 153.501.475,79 154.130.866,05",
+     "entete_colonnes": "EXERCICE 2016 | EXERCICE PRECEDENT 2015",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 153.5,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 153.5
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -44.920301,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement, titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": -44.9,
-      "ms_libelle": "Dette nette"
+      "resultat": "concordant",
+      "ms_valeur": -44.9
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.26706,
+       "unite_source": "DH",
+       "valeur_source": "267.060,07",
+       "document": "Promopharm_2016.pdf",
+       "page": 2,
+       "citation": "TRESORERIE PASSIF 267.060,07 1.001,00",
+       "entete_colonnes": "EXERCICE 2016 | EXERCICE PRECEDENT 2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 45.187361,
+       "unite_source": "DH",
+       "valeur_source": "45.187.361,03",
+       "document": "Promopharm_2016.pdf",
+       "page": 2,
+       "citation": "Trésorerie-Actif 45.187.361,03 124.528.533,97",
+       "entete_colonnes": "EXERCICE 2016 | EXERCICE PRECEDENT 2015",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -68,22 +122,22 @@
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "raison_null": "montant du dividende par action non imprimé dans les documents lus : 148 000 000 DH distribués en 2017 (rapport 2018, page 2, colonne 2017)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 529.788922,
@@ -198,21 +252,78 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 126.95833,
+     "unite_source": "DH",
+     "valeur_source": "126.958.329,53",
+     "document": "Promopharm_2018.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 83.681.695,50 126.958.329,53",
+     "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "note": "colonne comparative du rapport suivant : aucun rapport annuel 2017 dans la liste AMMC",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 127.0,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 127.0
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 70.760155,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement, titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 70.8,
-      "ms_libelle": "Dette nette"
+      "resultat": "concordant",
+      "ms_valeur": 70.8
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 97.267373,
+       "unite_source": "DH",
+       "valeur_source": "97.267.373,18",
+       "document": "Promopharm_2018.pdf",
+       "page": 1,
+       "citation": "TRESORERIE PASSIF 49.027.746,43 97.267.373,18",
+       "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "note": "colonne comparative du rapport suivant : aucun rapport annuel 2017 dans la liste AMMC",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 26.507218,
+       "unite_source": "DH",
+       "valeur_source": "26.507.217,76",
+       "document": "Promopharm_2018.pdf",
+       "page": 1,
+       "citation": "Trésorerie-Actif 26.636.907,67 26.507.217,76",
+       "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "note": "colonne comparative du rapport suivant : aucun rapport annuel 2017 dans la liste AMMC",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -224,57 +335,89 @@
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "raison_null": "aucune distribution dans les comptes de l'exercice suivant (report à nouveau 2018 = 940 794,59 + résultat 2017 de 65 800 744,96) ; résolution d'affectation non lue, 0 non affirmé",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "aucun dépôt annuel exploitable dans la liste AMMC pour cet exercice (seuls les semestres figurent)",
+     "valeur_mdh": 511.203839,
+     "unite_source": "DH",
+     "valeur_source": "511.203.838,56",
+     "document": "Promopharm_2018.pdf",
+     "page": 2,
+     "citation": "Chiffres d'affaires 444.532.858,69 511.203.838,56",
+     "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "note": "colonne comparative du rapport suivant : aucun rapport annuel 2017 dans la liste AMMC",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 511.2,
-      "ms_libelle": "Chiffre d'affaires"
+      "resultat": "concordant",
+      "ms_valeur": 511.2
      }
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "aucun dépôt annuel exploitable dans la liste AMMC pour cet exercice (seuls les semestres figurent)",
+     "valeur_mdh": 102.035278,
+     "unite_source": "DH",
+     "valeur_source": "102.035.277,87",
+     "document": "Promopharm_2018.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 54.724.313,09 102.035.277,87",
+     "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "note": "colonne comparative du rapport suivant : aucun rapport annuel 2017 dans la liste AMMC",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 102.0,
-      "ms_libelle": "Résultat d'exploitation"
+      "resultat": "concordant",
+      "ms_valeur": 102.0
      }
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "aucun dépôt annuel exploitable dans la liste AMMC pour cet exercice (seuls les semestres figurent)",
+     "valeur_mdh": 65.800745,
+     "unite_source": "DH",
+     "valeur_source": "65.800.744,96",
+     "document": "Promopharm_2018.pdf",
+     "page": 2,
+     "citation": "RESULTAT NET DE L'EXERCICE 38.745.630,54 65.800.744,96",
+     "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "note": "colonne comparative du rapport suivant : aucun rapport annuel 2017 dans la liste AMMC",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 65.8,
-      "ms_libelle": "Résultat net de l'ensemble"
+      "resultat": "concordant",
+      "ms_valeur": 65.8
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "aucun dépôt annuel exploitable dans la liste AMMC pour cet exercice (seuls les semestres figurent)",
+     "valeur_mdh": 233.498731,
+     "unite_source": "DH",
+     "valeur_source": "233.498.730,53",
+     "document": "Promopharm_2018.pdf",
+     "page": 1,
+     "citation": "Total des capitaux propres (A) 272.244.361,07 233.498.730,53",
+     "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "note": "colonne comparative du rapport suivant : aucun rapport annuel 2017 dans la liste AMMC",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 233.5,
-      "ms_libelle": "Capitaux propres part du groupe"
+      "resultat": "concordant",
+      "ms_valeur": 233.5
      }
     }
    }
@@ -314,19 +457,74 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 83.681696,
+     "unite_source": "DH",
+     "valeur_source": "83.681.695,50",
+     "document": "Promopharm_2018.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 83.681.695,50 126.958.329,53",
+     "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 83.7,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 83.7
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 22.390838,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement, titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 49.027746,
+       "unite_source": "DH",
+       "valeur_source": "49.027.746,43",
+       "document": "Promopharm_2018.pdf",
+       "page": 1,
+       "citation": "TRESORERIE PASSIF 49.027.746,43 97.267.373,18",
+       "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 26.636908,
+       "unite_source": "DH",
+       "valeur_source": "26.636.907,67",
+       "document": "Promopharm_2018.pdf",
+       "page": 1,
+       "citation": "Trésorerie-Actif 26.636.907,67 26.507.217,76",
+       "entete_colonnes": "EXERCICE 2018 | EXERCICE PRECEDENT 2017",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -337,23 +535,31 @@
      }
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Promopharm_2018.pdf",
+     "page": 1,
+     "citation": "au compte report à nouveau",
+     "entete_colonnes": "Affectation des résultats 2018",
+     "perimetre": "social",
+     "statut": "publie",
+     "note": "0 déduit de l'affectation proposée au même alinéa : tout le résultat net (38 745 630,54) en report à nouveau ; recoupé : capitaux propres 2019 = 2018 + résultat 2019, à 0,42 DH près",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 444.532859,
@@ -468,19 +674,91 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 102.097739,
+     "unite_source": "DH",
+     "valeur_source": "102.097.738,68",
+     "document": "Promopharm_2019_0.pdf",
+     "page": 2,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 102.097.738,68 83.681.695,50",
+     "entete_colonnes": "EXERCICE 2019 | EXERCICE PRECEDENT 2018",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 102.1,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 102.1
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -148.299997,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.002283,
+       "unite_source": "DH",
+       "valeur_source": "2.283,30",
+       "document": "Promopharm_2019_0.pdf",
+       "page": 1,
+       "citation": "TRESORERIE PASSIF 2.283,30 49.027.746,43",
+       "entete_colonnes": "EXERCICE 2019 | EXERCICE PRECEDENT 2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 119.30228,
+       "unite_source": "DH",
+       "valeur_source": "119.302.279,65",
+       "document": "Promopharm_2019_0.pdf",
+       "page": 1,
+       "citation": "Trésorerie-Actif 119.302.279,65 26.636.907,67",
+       "entete_colonnes": "EXERCICE 2019 | EXERCICE PRECEDENT 2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 29.0,
+       "unite_source": "DH",
+       "valeur_source": "29.000.000,00",
+       "document": "Promopharm_2019_0.pdf",
+       "page": 1,
+       "citation": "Titres valeurs de placement [H] 29.000.000,00",
+       "entete_colonnes": "EXERCICE 2019 | EXERCICE PRECEDENT 2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -492,22 +770,22 @@
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "raison_null": "aucune distribution dans les comptes de l'exercice suivant (capitaux propres 2020 = capitaux propres 2019 + résultat 2020, au centime) ; résolution d'affectation non lue, 0 non affirmé",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 522.45018,
@@ -619,19 +897,95 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 123.859589,
+     "unite_source": "DH",
+     "valeur_source": "123 859 588,72",
+     "document": "Promopharm_RFA_2020.pdf",
+     "page": 12,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 123 859 588,72 102 097 738,68",
+     "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 123.9,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 123.9
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -139.107668,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.000268,
+       "unite_source": "DH",
+       "valeur_source": "268,35",
+       "document": "Promopharm_RFA_2020.pdf",
+       "page": 9,
+       "citation": "TRESORERIE PASSIF 268,35 2 283,30",
+       "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 104.109343,
+       "unite_source": "DH",
+       "valeur_source": "104 109 342,95",
+       "document": "Promopharm_RFA_2020.pdf",
+       "page": 8,
+       "citation": "Trésorerie-Actif 104 109 342,95 119 302 279,65",
+       "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 34.998593,
+       "unite_source": "DH",
+       "valeur_source": "34 998 592,88",
+       "document": "Promopharm_RFA_2020.pdf",
+       "page": 8,
+       "citation": "Titres valeurs de placement [H] 34 998 592,88 29 000 000,00",
+       "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -643,57 +997,89 @@
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "raison_null": "montant du dividende par action non imprimé dans les documents lus : 30 000 000 DH distribués en 2021 (rapport 2021, page 22)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 573.195996,
+     "unite_source": "DH",
+     "valeur_source": "573 195 995,70",
+     "document": "Promopharm_RFA_2020.pdf",
+     "page": 10,
+     "citation": "Chiffres d'affaires 573 195 995,70 522 450 180,24",
+     "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 573.2,
-      "ms_libelle": "Chiffre d'affaires"
+      "resultat": "concordant",
+      "ms_valeur": 573.2
      }
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 101.480571,
+     "unite_source": "DH",
+     "valeur_source": "101 480 571,14",
+     "document": "Promopharm_RFA_2020.pdf",
+     "page": 12,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 101 480 571,14 91 239 923,93",
+     "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 101.5,
-      "ms_libelle": "Résultat d'exploitation"
+      "resultat": "concordant",
+      "ms_valeur": 101.5
      }
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 60.26089,
+     "unite_source": "DH",
+     "valeur_source": "60 260 890,38",
+     "document": "Promopharm_RFA_2020.pdf",
+     "page": 12,
+     "citation": "RESULTAT NET DE L'EXERCICE 60 260 890,38 52 114 203,41",
+     "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 60.3,
-      "ms_libelle": "Résultat net de l'ensemble"
+      "resultat": "concordant",
+      "ms_valeur": 60.3
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 384.619455,
+     "unite_source": "DH",
+     "valeur_source": "384 619 455,28",
+     "document": "Promopharm_RFA_2020.pdf",
+     "page": 9,
+     "citation": "Total des capitaux propres (A) 384 619 455,28 324 358 564,90",
+     "entete_colonnes": "EXERCICE 2020 | EXERCICE PRECEDENT 2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 384.6,
-      "ms_libelle": "Capitaux propres part du groupe"
+      "resultat": "concordant",
+      "ms_valeur": 384.6
      }
     }
    }
@@ -733,21 +1119,97 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 130.634964,
+     "unite_source": "DH",
+     "valeur_source": "130 634 963,67",
+     "document": "Promopharm_RFA_2021.pdf",
+     "page": 15,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 130 634 963,67 123 859 588,72",
+     "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 130.6,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 130.6
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -205.085678,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : trésorerie passif",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
+      "resultat": "ecart",
       "ms_valeur": -130.1,
-      "ms_libelle": "Dette nette"
+      "arbitrage": "MS Screener ne retranche pas les titres et valeurs de placement (74.968313 MDH) ; les retrancher suit la définition unique du 20/12/2026 ; sans eux, -130.117365 MDH, comme le tiers"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 30.0,
+       "unite_source": "DH",
+       "valeur_source": "30 000 000,00",
+       "document": "Promopharm_RFA_2021.pdf",
+       "page": 12,
+       "citation": "Dettes de financement (C) 30 000 000,00",
+       "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 160.117365,
+       "unite_source": "DH",
+       "valeur_source": "160 117 365,12",
+       "document": "Promopharm_RFA_2021.pdf",
+       "page": 11,
+       "citation": "Trésorerie-Actif 160 117 365,12 104 109 342,95",
+       "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 74.968313,
+       "unite_source": "DH",
+       "valeur_source": "74 968 312,86",
+       "document": "Promopharm_RFA_2021.pdf",
+       "page": 11,
+       "citation": "Titres valeurs de placement [H] 74 968 312,86 34 998 592,88",
+       "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -759,57 +1221,89 @@
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "raison_null": "montant du dividende par action non imprimé dans les documents lus : 40 MMAD distribués en 2022 (rapport 2022, page 19)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 630.491043,
+     "unite_source": "DH",
+     "valeur_source": "630 491 043,46",
+     "document": "Promopharm_RFA_2021.pdf",
+     "page": 13,
+     "citation": "Chiffres d'affaires 630 491 043,46 573 195 995,70",
+     "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 630.5,
-      "ms_libelle": "Chiffre d'affaires"
+      "resultat": "concordant",
+      "ms_valeur": 630.5
      }
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 104.922804,
+     "unite_source": "DH",
+     "valeur_source": "104 922 804,49",
+     "document": "Promopharm_RFA_2021.pdf",
+     "page": 15,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 104 922 804,49 101 480 571,14",
+     "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 104.9,
-      "ms_libelle": "Résultat d'exploitation"
+      "resultat": "concordant",
+      "ms_valeur": 104.9
      }
     },
     "resultat_net_ensemble": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 68.970135,
+     "unite_source": "DH",
+     "valeur_source": "68 970 135,27",
+     "document": "Promopharm_RFA_2021.pdf",
+     "page": 15,
+     "citation": "RESULTAT NET DE L'EXERCICE 68 970 135,27 60 260 890,38",
+     "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 69.0,
-      "ms_libelle": "Résultat net de l'ensemble"
+      "resultat": "concordant",
+      "ms_valeur": 69.0
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 423.589591,
+     "unite_source": "DH",
+     "valeur_source": "423 589 590,55",
+     "document": "Promopharm_RFA_2021.pdf",
+     "page": 12,
+     "citation": "Total des capitaux propres (A) 423 589 590,55 384 619 455,28",
+     "entete_colonnes": "EXERCICE 2021 | EXERCICE PRECEDENT 2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 423.6,
-      "ms_libelle": "Capitaux propres part du groupe"
+      "resultat": "concordant",
+      "ms_valeur": 423.6
      }
     }
    }
@@ -849,124 +1343,225 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 160.69442,
+     "unite_source": "DH",
+     "valeur_source": "160.694.419,51",
+     "document": "Promopharm_RFA_2022.pdf",
+     "page": 11,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 160.694.419,51 130.634.963,67",
+     "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 160.7,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 160.7
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -56.77982,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
+      "resultat": "ecart",
       "ms_valeur": -37.8,
-      "ms_libelle": "Dette nette"
+      "arbitrage": "MS Screener ne retranche pas les titres et valeurs de placement (18.99988 MDH) ; les retrancher suit la définition unique du 20/12/2026 ; sans eux, -37.77994 MDH, comme le tiers"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 67.533496,
+       "unite_source": "DH",
+       "valeur_source": "67.533.495,69",
+       "document": "Promopharm_RFA_2022.pdf",
+       "page": 9,
+       "citation": "Dettes de financement (C) 67.533.495,69 30.000.000,00",
+       "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 0.986869,
+       "unite_source": "DH",
+       "valeur_source": "986.869,49",
+       "document": "Promopharm_RFA_2022.pdf",
+       "page": 9,
+       "citation": "TRESORERIE PASSIF 986.869,49 0,00",
+       "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 106.300305,
+       "unite_source": "DH",
+       "valeur_source": "106.300.304,87",
+       "document": "Promopharm_RFA_2022.pdf",
+       "page": 8,
+       "citation": "Trésorerie-Actif 106.300.304,87 160.117.365,12",
+       "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 18.99988,
+       "unite_source": "DH",
+       "valeur_source": "18.999.879,80",
+       "document": "Promopharm_RFA_2022.pdf",
+       "page": 8,
+       "citation": "Titres valeurs de placement [H] 18.999.879,80 74.968.312,86",
+       "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "nombre d'actions non imprimé dans la pièce (capital de 100 000 000 DH seul, nominal non cité) ; non déduit",
+     "valeur_mdh": 1000000.0,
+     "unite_source": "actions",
+     "valeur_source": "1 000 000",
+     "document": "PROMOPHARM_CP_POST_AGO_21_06_2023.pdf",
+     "page": 1,
+     "citation": "Distribution d'un Dividende brut de 40 DH par action (soit pour 1 000 000 actions )",
+     "entete_colonnes": "communiqué post-assemblée du 21 juin 2023",
+     "perimetre": "social",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "valeur_mdh": 40.0,
+     "unite_source": "DH par action",
+     "valeur_source": "40",
+     "document": "Avis_Promopharm_AGO_21_06_23.pdf",
+     "page": 1,
+     "citation": "Distribution de Dividendes brut (40 DHS par action) 40.000.000,00 dirhams",
+     "entete_colonnes": "résultats de l'exercice 2022",
+     "perimetre": "social",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 704.639805,
      "unite_source": "DH",
-     "valeur_source": "704 639 805.16",
-     "document": "Promopharm_RFA_2023.pdf",
-     "page": 11,
-     "citation": "Chiffres d'affaires 805 516 174.89 805 516 174.89 704 639 805.16",
-     "entete_colonnes": "PROMOPHARM S.A Du 01/01/2023 AU 31/12/2023",
+     "valeur_source": "704.639.805,16",
+     "document": "Promopharm_RFA_2022.pdf",
+     "page": 10,
+     "citation": "Chiffres d'affaires 704.639.805,16 630.491.043,46",
+     "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
      "perimetre": "social",
      "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
       "resultat": "concordant",
-      "ms_valeur": 704.6,
-      "ms_libelle": "Chiffre d'affaires",
-      "ms_colonne": "Déc. 22"
-     },
-     "note": "colonne de l'exercice précédent du rapport 2023 ; états 2022 du rapport 2022 en image"
+      "ms_valeur": 704.6
+     }
     },
     "resultat_exploitation": {
      "valeur_mdh": 134.115437,
      "unite_source": "DH",
-     "valeur_source": "134 115 436.66",
-     "document": "Promopharm_RFA_2023.pdf",
-     "page": 12,
-     "citation": "RESULTAT D'EXPLOITATION(+ou-) 100 662 043.33 134 115 436.66",
-     "entete_colonnes": "PROMOPHARM S.A Du 01/01/2023 AU 31/12/2023",
+     "valeur_source": "134.115.436,66",
+     "document": "Promopharm_RFA_2022.pdf",
+     "page": 11,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 134.115.436,66 104.922.804,49",
+     "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
      "perimetre": "social",
      "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
       "resultat": "concordant",
-      "ms_valeur": 134.1,
-      "ms_libelle": "Résultat d'exploitation",
-      "ms_colonne": "Déc. 22"
-     },
-     "note": "colonne de l'exercice précédent du rapport 2023 ; états 2022 du rapport 2022 en image"
+      "ms_valeur": 134.1
+     }
     },
     "resultat_net_ensemble": {
      "valeur_mdh": 75.278245,
      "unite_source": "DH",
-     "valeur_source": "75 278 244.80",
-     "document": "Promopharm_RFA_2023.pdf",
-     "page": 12,
-     "citation": "RESULTAT NET DE L'EXERCICE 56 897 946.82 75 278 244.80",
-     "entete_colonnes": "PROMOPHARM S.A Du 01/01/2023 AU 31/12/2023",
+     "valeur_source": "75.278.244,80",
+     "document": "Promopharm_RFA_2022.pdf",
+     "page": 11,
+     "citation": "RESULTAT NET DE L'EXERCICE 75.278.244,80 68.970.135,27",
+     "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
      "perimetre": "social",
      "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
       "resultat": "concordant",
-      "ms_valeur": 75.3,
-      "ms_libelle": "Résultat net de l'ensemble",
-      "ms_colonne": "Déc. 22"
-     },
-     "note": "colonne de l'exercice précédent du rapport 2023 ; états 2022 du rapport 2022 en image"
+      "ms_valeur": 75.3
+     }
     },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": 458.867835,
      "unite_source": "DH",
-     "valeur_source": "458 867 835.35",
-     "document": "Promopharm_RFA_2023.pdf",
-     "page": 10,
-     "citation": "Total des capitaux propres (A) 475 765 782.17 458 867 835.35",
-     "entete_colonnes": "PROMOPHARM S.A Du 01/01/2023 AU 31/12/2023",
+     "valeur_source": "458.867.835,35",
+     "document": "Promopharm_RFA_2022.pdf",
+     "page": 9,
+     "citation": "Total des capitaux propres (A) 458.867.835,35 423.589.590,55",
+     "entete_colonnes": "EXERCICE 31/12/2022 | EXERCICE PRECEDENT 31/12/2021",
      "perimetre": "social",
      "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
       "resultat": "concordant",
-      "ms_valeur": 458.9,
-      "ms_libelle": "Capitaux propres part du groupe",
-      "ms_colonne": "Déc. 22"
-     },
-     "note": "colonne de l'exercice précédent du rapport 2023 ; états 2022 du rapport 2022 en image"
+      "ms_valeur": 458.9
+     }
     }
    }
   },
@@ -1005,21 +1600,92 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 121.188259,
+     "unite_source": "DH",
+     "valeur_source": "121 188 258.68",
+     "document": "Promopharm_RFA_2023.pdf",
+     "page": 12,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 121 188 258.68 160 694 419.51",
+     "entete_colonnes": "EXERCICE 31/12/2023 | EXERCICE PRECEDENT 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 121.2,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 121.2
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 68.435,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 68.4,
-      "ms_libelle": "Dette nette"
+      "resultat": "concordant",
+      "ms_valeur": 68.4
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 104.372103,
+       "unite_source": "DH",
+       "valeur_source": "104 372 103.39",
+       "document": "Promopharm_RFA_2023.pdf",
+       "page": 10,
+       "citation": "Dettes de financement (C) 104 372 103.39 67 533 495.69",
+       "entete_colonnes": "EXERCICE 31/12/2023 | EXERCICE PRECEDENT 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 26.804434,
+       "unite_source": "DH",
+       "valeur_source": "26 804 434.31",
+       "document": "Promopharm_RFA_2023.pdf",
+       "page": 10,
+       "citation": "TRESORERIE PASSIF 26 804 434.31 986 869.49",
+       "entete_colonnes": "EXERCICE 31/12/2023 | EXERCICE PRECEDENT 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 62.741537,
+       "unite_source": "DH",
+       "valeur_source": "62 741 537.20",
+       "document": "Promopharm_RFA_2023.pdf",
+       "page": 9,
+       "citation": "Trésorerie-Actif 62 741 537.20 106 300 304.87",
+       "entete_colonnes": "EXERCICE 31/12/2023 | EXERCICE PRECEDENT 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -1030,23 +1696,31 @@
      }
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Promopharm_AGO_20_06_24.pdf",
+     "page": 2,
+     "citation": "Affectation en report à nouveau",
+     "entete_colonnes": "résultats de l'exercice 2023",
+     "perimetre": "social",
+     "statut": "publie",
+     "note": "aucun dividende, 0 déduit : le projet de résolution affecte tout le résultat en report à nouveau ; recoupé par les capitaux propres du bilan suivant ; montant affecté imprimé : 56.897.946,82",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 805.516175,
@@ -1157,21 +1831,110 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 131.328557,
+     "unite_source": "DH",
+     "valeur_source": "131 328 556,55",
+     "document": "PROMOPHARM_RFA_2024.pdf",
+     "page": 13,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 131 328 556,55 121 188 258,68",
+     "entete_colonnes": "EXERCICE 31/12/2024 | EXERCICE PRECEDENT 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 131.3,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 131.3
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 109.884866,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
+      "resultat": "ecart",
       "ms_valeur": 127.9,
-      "ms_libelle": "Dette nette"
+      "arbitrage": "MS Screener ne retranche pas les titres et valeurs de placement (17.98876 MDH) ; les retrancher suit la définition unique du 20/12/2026 ; sans eux, 127.873626 MDH, comme le tiers"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 227.569237,
+       "unite_source": "DH",
+       "valeur_source": "227 569 236,68",
+       "document": "PROMOPHARM_RFA_2024.pdf",
+       "page": 11,
+       "citation": "Dettes de financement (C) 227 569 236,68 104 372 103,39",
+       "entete_colonnes": "EXERCICE 31/12/2024 | EXERCICE PRECEDENT 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 0.344989,
+       "unite_source": "DH",
+       "valeur_source": "344 989,34",
+       "document": "PROMOPHARM_RFA_2024.pdf",
+       "page": 11,
+       "citation": "TRESORERIE PASSIF 344 989,34 26 804 434,31",
+       "entete_colonnes": "EXERCICE 31/12/2024 | EXERCICE PRECEDENT 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 100.0406,
+       "unite_source": "DH",
+       "valeur_source": "100 040 599,80",
+       "document": "PROMOPHARM_RFA_2024.pdf",
+       "page": 10,
+       "citation": "Trésorerie-Actif 100 040 599,80 62 741 537,20",
+       "entete_colonnes": "EXERCICE 31/12/2024 | EXERCICE PRECEDENT 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 17.98876,
+       "unite_source": "DH",
+       "valeur_source": "17 988 760,05",
+       "document": "PROMOPHARM_RFA_2024.pdf",
+       "page": 10,
+       "citation": "Titres valeurs de placement [H] 17 988 760,05 0,00",
+       "entete_colonnes": "EXERCICE 31/12/2024 | EXERCICE PRECEDENT 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -1182,23 +1945,31 @@
      }
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "valeur_mdh": 0.0,
+     "unite_source": "DH par action",
+     "valeur_source": "0",
+     "document": "Avis_Promopharm_AGO_20_06_25.pdf",
+     "page": 1,
+     "citation": "Affectation en report à nouveau",
+     "entete_colonnes": "résultats de l'exercice 2024",
+     "perimetre": "social",
+     "statut": "publie",
+     "note": "aucun dividende, 0 déduit : le projet de résolution affecte tout le résultat en report à nouveau ; recoupé par les capitaux propres du bilan suivant ; montant affecté imprimé : 55.159.969,69",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 898.713863,
@@ -1309,21 +2080,78 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 120.423769,
+     "unite_source": "DH",
+     "valeur_source": "120.423.768,68",
+     "document": "Promopharm_RFA_2025.pdf",
+     "page": 12,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 120.423.768,68 131.328.556,55",
+     "entete_colonnes": "EXERCICE 31/12/2025 | EXERCICE PRECEDENT 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 120.4,
-      "ms_libelle": "EBE"
+      "resultat": "concordant",
+      "ms_valeur": 120.4
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 51.776257,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : trésorerie passif, titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 51.8,
-      "ms_libelle": "Dette nette"
+      "resultat": "concordant",
+      "ms_valeur": 51.8
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 189.965478,
+       "unite_source": "DH",
+       "valeur_source": "189.965.477,88",
+       "document": "Promopharm_RFA_2025.pdf",
+       "page": 10,
+       "citation": "Dettes de financement (C) 189.965.477,88 227.569.236,68",
+       "entete_colonnes": "EXERCICE 31/12/2025 | EXERCICE PRECEDENT 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 138.189221,
+       "unite_source": "DH",
+       "valeur_source": "138.189.221,29",
+       "document": "Promopharm_RFA_2025.pdf",
+       "page": 9,
+       "citation": "Trésorerie-Actif 138.189.221,29 100.040.599,80",
+       "entete_colonnes": "EXERCICE 31/12/2025 | EXERCICE PRECEDENT 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -1334,25 +2162,30 @@
      }
     },
     "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "dividende par action non imprimé dans la pièce de la période (montant global seulement, ex. 40 MMAD en 2023)",
+     "valeur_mdh": 30.0,
+     "unite_source": "DH par action",
+     "valeur_source": "30",
+     "document": "Avis_Promopharm_AGO_19_06_26.pdf",
+     "page": 1,
+     "citation": "Distribution de Dividendes brut (30 DHS par action) 30.000.000,00 dirhams",
+     "entete_colonnes": "résultats de l'exercice 2025",
+     "perimetre": "social",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 30.0,
-      "ms_libelle": "Dividende proposé par action (MAD)"
+      "resultat": "absent_ms"
      }
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur : le « niveau d'endettement » du rapport 2025 (page 19, 189 millions de dirhams) est la dette de financement brute, trésorerie non déduite"
     },
     "chiffre_affaires": {
      "valeur_mdh": 979.733875,
@@ -1465,17 +2298,91 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 40.091812,
+     "unite_source": "DH",
+     "valeur_source": "40 091 811,73",
+     "document": "Promopharm_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 46 565 026,94 40 091 811,73",
+     "entete_colonnes": "EXERCICE 30/06/2020 | EXERCICE PRECEDENT 30/06/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "note": "colonne comparative du semestriel 2020 : le dépôt du S1 2019 n'imprime pas l'état des soldes de gestion; année de la colonne précédente mal imprimée par l'émetteur dans le semestriel 2020 (2020 au lieu de 2019) ; corrigée ici, le résultat net de cette colonne est celui du dépôt S1 2019",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -20.813494,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 74.662858,
+       "unite_source": "DH",
+       "valeur_source": "74.662.858,45",
+       "document": "Promopharm_S1_19.pdf",
+       "page": 1,
+       "citation": "TRESORERIE PASSIF 74.662.858,45 49.027.746,43",
+       "entete_colonnes": "EXERCICE 30/06/2019 | EXERCICE PRECEDENT 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 68.476352,
+       "unite_source": "DH",
+       "valeur_source": "68.476.352,00",
+       "document": "Promopharm_S1_19.pdf",
+       "page": 1,
+       "citation": "Trésorerie-Actif 68.476.352,00 26.636.907,67",
+       "entete_colonnes": "EXERCICE 30/06/2019 | EXERCICE PRECEDENT 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 27.0,
+       "unite_source": "DH",
+       "valeur_source": "27.000.000,00",
+       "document": "Promopharm_S1_19.pdf",
+       "page": 1,
+       "citation": "Titres valeurs de placement [H] 27.000.000,00",
+       "entete_colonnes": "EXERCICE 30/06/2019 | EXERCICE PRECEDENT 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -1494,15 +2401,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": 294.584213,
@@ -1540,40 +2447,38 @@
     "resultat_exploitation": {
      "valeur_mdh": 35.544814,
      "unite_source": "DH",
-     "valeur_source": "35 544 814,11",
-     "document": "Promopharm_RFS_juin_2020.pdf",
-     "page": 11,
-     "citation": "RESULTAT D'EXPLOITATION(+ou-) 33 165 628,67 35 544 814,11",
-     "entete_colonnes": null,
+     "valeur_source": "35.544.814,11",
+     "document": "Promopharm_S1_19.pdf",
+     "page": 2,
+     "citation": "RESULTAT D'EXPLOITATION (I-II) 35.747.963,48 -203.149,37 35.544.814,11 16.308.453,69",
+     "entete_colonnes": "propres à l'exercice | concernant les exercices précédents | total de l'exercice | exercice précédent",
      "perimetre": "social",
      "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 35.5,
       "ms_libelle": "Résultat d'exploitation",
       "ms_colonne": "S1 19"
-     },
-     "note": "colonne 30/06/2019 du rapport semestriel 2020"
+     }
     },
     "chiffre_affaires": {
-     "valeur_mdh": 240.034,
-     "unite_source": "KMAD",
-     "valeur_source": "240 034",
-     "document": "Promopharm_RFS_juin_2020.pdf",
-     "page": 5,
-     "citation": "Chiffre D'affaires 256 333 240 034",
-     "entete_colonnes": "000' MAD S1-2020 S1-2019",
+     "valeur_mdh": 240.034481,
+     "unite_source": "DH",
+     "valeur_source": "240.034.480,78",
+     "document": "Promopharm_S1_19.pdf",
+     "page": 2,
+     "citation": "Chiffres d'affaires 240.034.480,78 240.034.480,78 199.491.081,09",
+     "entete_colonnes": "propres à l'exercice | total de l'exercice | exercice précédent",
      "perimetre": "social",
      "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
-     "statut": "lu_dans_document_ulterieur_comparatif",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 240.0,
       "ms_libelle": "Chiffre d'affaires",
       "ms_colonne": "S1 19"
-     },
-     "note": "colonne S1-2019 du rapport semestriel 2020"
+     }
     }
    }
   },
@@ -1610,17 +2515,94 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 46.565027,
+     "unite_source": "DH",
+     "valeur_source": "46 565 026,94",
+     "document": "Promopharm_RFS_juin_2020.pdf",
+     "page": 11,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 46 565 026,94 40 091 811,73",
+     "entete_colonnes": "EXERCICE 30/06/2020 | EXERCICE PRECEDENT 30/06/2019",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
-     }
+      "resultat": "absent_ms"
+     },
+     "note": "année de la colonne précédente mal imprimée par l'émetteur dans le semestriel 2020 (2020 au lieu de 2019) ; corrigée ici, le résultat net de cette colonne est celui du dépôt S1 2019"
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -171.737393,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.339805,
+       "unite_source": "DH",
+       "valeur_source": "339 804,68",
+       "document": "Promopharm_RFS_juin_2020.pdf",
+       "page": 8,
+       "citation": "TRESORERIE PASSIF 339 804,68 2 283,30",
+       "entete_colonnes": "EXERCICE 30/06/2020 | EXERCICE PRECEDENT 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "année de la colonne précédente mal imprimée par l'émetteur dans le semestriel 2020 (2020 au lieu de 2019) ; corrigée ici, le résultat net de cette colonne est celui du dépôt S1 2019"
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 152.077198,
+       "unite_source": "DH",
+       "valeur_source": "152 077 197,50",
+       "document": "Promopharm_RFS_juin_2020.pdf",
+       "page": 7,
+       "citation": "Trésorerie-Actif 152 077 197,50 119 302 279,65",
+       "entete_colonnes": "EXERCICE 30/06/2020 | EXERCICE PRECEDENT 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "année de la colonne précédente mal imprimée par l'émetteur dans le semestriel 2020 (2020 au lieu de 2019) ; corrigée ici, le résultat net de cette colonne est celui du dépôt S1 2019"
+      },
+      "titres_placement": {
+       "valeur_mdh": 20.0,
+       "unite_source": "DH",
+       "valeur_source": "20 000 000,00",
+       "document": "Promopharm_RFS_juin_2020.pdf",
+       "page": 7,
+       "citation": "Titres valeurs de placement [H] 20 000 000,00 29 000 000,00",
+       "entete_colonnes": "EXERCICE 30/06/2020 | EXERCICE PRECEDENT 31/12/2019",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "année de la colonne précédente mal imprimée par l'émetteur dans le semestriel 2020 (2020 au lieu de 2019) ; corrigée ici, le résultat net de cette colonne est celui du dépôt S1 2019"
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -1639,15 +2621,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": 343.581189,
@@ -1754,17 +2736,94 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 57.399519,
+     "unite_source": "DH",
+     "valeur_source": "57 399 519,37",
+     "document": "Promopharm_RFS_21.pdf",
+     "page": 11,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 57 399 519,37 46 565 026,94",
+     "entete_colonnes": "EXERCICE 30/06/2021 | EXERCICE PRECEDENT 30/06/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -171.04325,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : dettes de financement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.000292,
+       "unite_source": "DH",
+       "valeur_source": "292,13",
+       "document": "Promopharm_RFS_21.pdf",
+       "page": 8,
+       "citation": "TRESORERIE PASSIF 292,13 268,35",
+       "entete_colonnes": "EXERCICE 30/06/2021 | EXERCICE PRECEDENT 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 143.041704,
+       "unite_source": "DH",
+       "valeur_source": "143 041 704,39",
+       "document": "Promopharm_RFS_21.pdf",
+       "page": 7,
+       "citation": "Trésorerie-Actif 143 041 704,39 104 109 342,95",
+       "entete_colonnes": "EXERCICE 30/06/2021 | EXERCICE PRECEDENT 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 28.001838,
+       "unite_source": "DH",
+       "valeur_source": "28 001 837,98",
+       "document": "Promopharm_RFS_21.pdf",
+       "page": 7,
+       "citation": "Titres valeurs de placement [H] 28 001 837,98 34 998 592,88",
+       "entete_colonnes": "EXERCICE 30/06/2021 | EXERCICE PRECEDENT 31/12/2020",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -1783,15 +2842,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 299.39,
@@ -1832,17 +2891,35 @@
      "note": "tableau d'évolution du résultat net du rapport semestriel (000' MAD, comptes sociaux)"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 45.751223,
+     "unite_source": "DH",
+     "valeur_source": "45 751 223,22",
+     "document": "Promopharm_RFS_21.pdf",
+     "page": 11,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 45 751 223,22 33 165 628,67",
+     "entete_colonnes": "EXERCICE 30/06/2021 | EXERCICE PRECEDENT 30/06/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 386.218264,
+     "unite_source": "DH",
+     "valeur_source": "386 218 263,97",
+     "document": "Promopharm_RFS_21.pdf",
+     "page": 8,
+     "citation": "Total des capitaux propres (A) 386 218 263,97 384 619 455,28",
+     "entete_colonnes": "EXERCICE 30/06/2021 | EXERCICE PRECEDENT 31/12/2020",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     }
    }
@@ -1880,17 +2957,112 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 74.719878,
+     "unite_source": "DH",
+     "valeur_source": "74 719 877,78",
+     "document": "Promopharm_RFS_juin_2022.pdf",
+     "page": 9,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 74 719 877,78 57 399 519,37",
+     "entete_colonnes": "EXERCICE 30/06/2022 | EXERCICE PRECEDENT 30/06/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -126.197235,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant : 40,1 millions de DH, dividendes votés pas encore payés au 30 juin"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 30.0,
+       "unite_source": "DH",
+       "valeur_source": "30 000 000,00",
+       "document": "Promopharm_RFS_juin_2022.pdf",
+       "page": 7,
+       "citation": "Dettes de financement (C) 30 000 000,00 30 000 000,00",
+       "entete_colonnes": "EXERCICE 30/06/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 12.524686,
+       "unite_source": "DH",
+       "valeur_source": "12 524 686,41",
+       "document": "Promopharm_RFS_juin_2022.pdf",
+       "page": 7,
+       "citation": "TRESORERIE PASSIF 12 524 686,41 0,00",
+       "entete_colonnes": "EXERCICE 30/06/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 99.734402,
+       "unite_source": "DH",
+       "valeur_source": "99 734 402,08",
+       "document": "Promopharm_RFS_juin_2022.pdf",
+       "page": 6,
+       "citation": "Trésorerie-Actif 99 734 402,08 160 117 365,12",
+       "entete_colonnes": "EXERCICE 30/06/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 68.987519,
+       "unite_source": "DH",
+       "valeur_source": "68 987 519,48",
+       "document": "Promopharm_RFS_juin_2022.pdf",
+       "page": 6,
+       "citation": "Titres valeurs de placement [H] 68 987 519,48 74 968 312,86",
+       "entete_colonnes": "EXERCICE 30/06/2022 | EXERCICE PRECEDENT 31/12/2021",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -1909,15 +3081,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 339.903,
@@ -1958,17 +3130,35 @@
      "note": "tableau d'évolution du résultat net du rapport semestriel (000' MAD, comptes sociaux)"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 61.342224,
+     "unite_source": "DH",
+     "valeur_source": "61 342 224,24",
+     "document": "Promopharm_RFS_juin_2022.pdf",
+     "page": 9,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 61 342 224,24 45 751 223,22",
+     "entete_colonnes": "EXERCICE 30/06/2022 | EXERCICE PRECEDENT 30/06/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 418.543657,
+     "unite_source": "DH",
+     "valeur_source": "418 543 656,75",
+     "document": "Promopharm_RFS_juin_2022.pdf",
+     "page": 7,
+     "citation": "Total des capitaux propres (A) 418 543 656,75 423 589 590,55",
+     "entete_colonnes": "EXERCICE 30/06/2022 | EXERCICE PRECEDENT 31/12/2021",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2006,17 +3196,94 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 55.175008,
+     "unite_source": "DH",
+     "valeur_source": "55 175 007,98",
+     "document": "Promopharm_RFS_2023.pdf",
+     "page": 9,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 55 175 007,98 74 719 877,78",
+     "entete_colonnes": "EXERCICE 30/06/2023 | EXERCICE PRECEDENT 30/06/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": -28.965026,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant : 40,1 millions de DH, dividendes votés pas encore payés au 30 juin"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 62.740524,
+       "unite_source": "DH",
+       "valeur_source": "62 740 524,21",
+       "document": "Promopharm_RFS_2023.pdf",
+       "page": 7,
+       "citation": "Dettes de financement (C) 62 740 524,21 67 533 495,69",
+       "entete_colonnes": "EXERCICE 30/06/2023 | EXERCICE PRECEDENT 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 41.764373,
+       "unite_source": "DH",
+       "valeur_source": "41 764 373,22",
+       "document": "Promopharm_RFS_2023.pdf",
+       "page": 7,
+       "citation": "TRESORERIE PASSIF 41 764 373,22 986 869,49",
+       "entete_colonnes": "EXERCICE 30/06/2023 | EXERCICE PRECEDENT 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 133.469923,
+       "unite_source": "DH",
+       "valeur_source": "133 469 922,73",
+       "document": "Promopharm_RFS_2023.pdf",
+       "page": 6,
+       "citation": "Trésorerie-Actif 133 469 922,73 106 300 304,87",
+       "entete_colonnes": "EXERCICE 30/06/2023 | EXERCICE PRECEDENT 31/12/2022",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -2035,15 +3302,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 383.104,
@@ -2084,17 +3351,35 @@
      "note": "tableau d'évolution du résultat net du rapport semestriel (000' MAD, comptes sociaux)"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 42.728914,
+     "unite_source": "DH",
+     "valeur_source": "42 728 914,25",
+     "document": "Promopharm_RFS_2023.pdf",
+     "page": 9,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 42 728 914,25 61 342 224,24",
+     "entete_colonnes": "EXERCICE 30/06/2023 | EXERCICE PRECEDENT 30/06/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 444.264994,
+     "unite_source": "DH",
+     "valeur_source": "444 264 993,53",
+     "document": "Promopharm_RFS_2023.pdf",
+     "page": 7,
+     "citation": "Total des capitaux propres (A) 444 264 993,53 458 867 835,35",
+     "entete_colonnes": "EXERCICE 30/06/2023 | EXERCICE PRECEDENT 31/12/2022",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2132,17 +3417,94 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 56.28234,
+     "unite_source": "DH",
+     "valeur_source": "56 282 339,53",
+     "document": "Rapport financier S1-2024.pdf",
+     "page": 9,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 56 282 339,53 55 175 007,98",
+     "entete_colonnes": "EXERCICE 30/06/2024 | EXERCICE PRECEDENT 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 128.334065,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 189.236202,
+       "unite_source": "DH",
+       "valeur_source": "189 236 202,25",
+       "document": "Rapport financier S1-2024.pdf",
+       "page": 7,
+       "citation": "Dettes de financement (C) 189 236 202,25 104 372 103,39",
+       "entete_colonnes": "EXERCICE 30/06/2024 | EXERCICE PRECEDENT 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 50.989069,
+       "unite_source": "DH",
+       "valeur_source": "50 989 069,02",
+       "document": "Rapport financier S1-2024.pdf",
+       "page": 7,
+       "citation": "TRESORERIE PASSIF 50 989 069,02 26 804 434,31",
+       "entete_colonnes": "EXERCICE 30/06/2024 | EXERCICE PRECEDENT 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 111.891206,
+       "unite_source": "DH",
+       "valeur_source": "111 891 206,15",
+       "document": "Rapport financier S1-2024.pdf",
+       "page": 6,
+       "citation": "Trésorerie-Actif 111 891 206,15 62 741 537,20",
+       "entete_colonnes": "EXERCICE 30/06/2024 | EXERCICE PRECEDENT 31/12/2023",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -2161,15 +3523,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 433.939,
@@ -2210,17 +3572,35 @@
      "note": "tableau d'évolution du résultat net du rapport semestriel (000' MAD, comptes sociaux)"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 44.343789,
+     "unite_source": "DH",
+     "valeur_source": "44 343 788,58",
+     "document": "Rapport financier S1-2024.pdf",
+     "page": 9,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 44 343 788,58 42 728 914,25",
+     "entete_colonnes": "EXERCICE 30/06/2024 | EXERCICE PRECEDENT 30/06/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 499.982688,
+     "unite_source": "DH",
+     "valeur_source": "499 982 687,60",
+     "document": "Rapport financier S1-2024.pdf",
+     "page": 7,
+     "citation": "Total des capitaux propres (A) 499 982 687,60 475 765 782,17",
+     "entete_colonnes": "EXERCICE 30/06/2024 | EXERCICE PRECEDENT 31/12/2023",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2258,17 +3638,112 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 59.931705,
+     "unite_source": "DH",
+     "valeur_source": "59 931 705,49",
+     "document": "Promopharm_RFS_S1_25.pdf",
+     "page": 10,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 59 931 705,49 56 282 339,53",
+     "entete_colonnes": "EXERCICE 30/06/2025 | EXERCICE PRECEDENT 30/06/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 92.856688,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_placement — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant (dividendes à payer au 30 juin, notamment)"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_passif": "trésorerie passif (crédits d'escompte, crédits de trésorerie, banques créditrices)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)",
+      "titres_placement": "titres et valeurs de placement (net)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 210.436736,
+       "unite_source": "DH",
+       "valeur_source": "210 436 735,64",
+       "document": "Promopharm_RFS_S1_25.pdf",
+       "page": 8,
+       "citation": "Dettes de financement (C) 210 436 735,64 227 569 236,68",
+       "entete_colonnes": "EXERCICE 30/06/2025 | EXERCICE PRECEDENT 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_passif": {
+       "valeur_mdh": 33.315519,
+       "unite_source": "DH",
+       "valeur_source": "33 315 518,77",
+       "document": "Promopharm_RFS_S1_25.pdf",
+       "page": 8,
+       "citation": "TRESORERIE PASSIF 33 315 518,77 344 989,34",
+       "entete_colonnes": "EXERCICE 30/06/2025 | EXERCICE PRECEDENT 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 150.884077,
+       "unite_source": "DH",
+       "valeur_source": "150 884 077,24",
+       "document": "Promopharm_RFS_S1_25.pdf",
+       "page": 7,
+       "citation": "Trésorerie-Actif 150 884 077,24 100 040 599,80",
+       "entete_colonnes": "EXERCICE 30/06/2025 | EXERCICE PRECEDENT 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "titres_placement": {
+       "valeur_mdh": 0.01149,
+       "unite_source": "DH",
+       "valeur_source": "11 490,00",
+       "document": "Promopharm_RFS_S1_25.pdf",
+       "page": 7,
+       "citation": "Titres valeurs de placement [H] 11 490,00 17 988 760,05",
+       "entete_colonnes": "EXERCICE 30/06/2025 | EXERCICE PRECEDENT 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -2287,15 +3762,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 464.215,
@@ -2336,19 +3811,36 @@
      "note": "tableau d'évolution du résultat net du rapport semestriel (000' MAD, comptes sociaux)"
     },
     "resultat_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 41.550866,
+     "unite_source": "DH",
+     "valeur_source": "41 550 866,11",
+     "document": "Promopharm_RFS_S1_25.pdf",
+     "page": 10,
+     "citation": "RESULTAT D'EXPLOITATION(+ou-) 41 550 866,11 44 343 788,58",
+     "entete_colonnes": "EXERCICE 30/06/2025 | EXERCICE PRECEDENT 30/06/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 41.6,
-      "ms_libelle": "Résultat d'exploitation"
+      "resultat": "concordant",
+      "ms_valeur": 41.6
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 557.178119,
+     "unite_source": "DH",
+     "valeur_source": "557 178 119,09",
+     "document": "Promopharm_RFS_S1_25.pdf",
+     "page": 8,
+     "citation": "Total des capitaux propres (A) 557 178 119,09 530 925 751,86",
+     "entete_colonnes": "EXERCICE 30/06/2025 | EXERCICE PRECEDENT 31/12/2024",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2386,19 +3878,77 @@
      }
     },
     "ebe": {
-     "valeur_mdh": null,
-     "raison_null": "aucune ligne EBE relevée dans ce lot (l'état des soldes de gestion du dépôt social n'a pas été exploité)",
+     "valeur_mdh": 57.311701,
+     "unite_source": "DH",
+     "valeur_source": "57.311.701,16",
+     "document": "Promopharm_RFS_S1_26.pdf",
+     "page": 10,
+     "citation": "EXCEDENT BRUT D'EXPLOITATION (EBE) 57.311.701,16 59.931.705,49",
+     "entete_colonnes": "EXERCICE 30/06/2026 | EXERCICE PRECEDENT 30/06/2025",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
      "controle_ms": {
-      "resultat": "ms_indique_non_publie"
+      "resultat": "absent_ms"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, composantes de l'endettement (dettes de financement, crédits de trésorerie en passif circulant) non reconstituées",
+     "valeur_mdh": 39.662998,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_de_financement - tresorerie_actif — dettes de financement (C) + trésorerie passif − trésorerie actif − titres et valeurs de placement (net) ; comptes sociaux ; calcul propre au projet ; lignes sans montant (vides ou à zéro) dans la pièce : trésorerie passif, titres et valeurs de placement",
+     "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 39.7,
-      "ms_libelle": "Dette nette"
+      "resultat": "concordant",
+      "ms_valeur": 39.7
+     },
+     "composantes_exclues": [
+      "crédit-bail : hors bilan en comptes sociaux ; état B10 absent des dépôts, seul l'état B9 (engagements hors crédit-bail) est publié",
+      "comptes d'associés du passif circulant : 30,1 millions de DH, dividendes votés pas encore payés au 30 juin"
+     ],
+     "composantes_incluses": {
+      "dettes_de_financement": "dettes de financement (C)",
+      "tresorerie_actif": "trésorerie actif (chèques à encaisser, banques, caisse)"
+     },
+     "composantes": {
+      "dettes_de_financement": {
+       "valeur_mdh": 171.823225,
+       "unite_source": "DH",
+       "valeur_source": "171.823.225,14",
+       "document": "Promopharm_RFS_S1_26.pdf",
+       "page": 8,
+       "citation": "Dettes de financement (C) 171.823.225,14 189.965.477,88",
+       "entete_colonnes": "EXERCICE 30/06/2026 | EXERCICE PRECEDENT 31/12/2025",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 132.160227,
+       "unite_source": "DH",
+       "valeur_source": "132.160.227,44",
+       "document": "Promopharm_RFS_S1_26.pdf",
+       "page": 7,
+       "citation": "Trésorerie-Actif 132.160.227,44 138.189.221,29",
+       "entete_colonnes": "EXERCICE 30/06/2026 | EXERCICE PRECEDENT 31/12/2025",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "conforme"
      }
     },
     "nombre_actions": {
@@ -2417,15 +3967,15 @@
     },
     "ebitda_ajuste": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun EBITDA publié par l'émetteur dans le dépôt de cette période"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "pas de ligne « résultat d'exploitation courant » dans les comptes de l'émetteur (comptes sociaux, normes marocaines)"
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot"
+     "raison_null": "aucun endettement net publié par l'émetteur dans le dépôt de cette période"
     },
     "chiffre_affaires": {
      "valeur_mdh": 507.062237,
@@ -2661,13 +4211,101 @@
    "type": "H1",
    "annee_nom_fichier": 2024,
    "libelle_ammc": "Rapports 1er semestre"
+  },
+  "Promopharm_RFA_2020.pdf": {
+   "fichier": "Promopharm_RFA_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Promopharm_RFA_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/promopharm-rfa-2020",
+   "sha256": "86935759cc20faa82ef6c5eba28fcb548705dea23784ef8bbe57108a39295b7b",
+   "octets": 6227198,
+   "pages": 35,
+   "type": "FY",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Promopharm_RFA_2021.pdf": {
+   "fichier": "Promopharm_RFA_2021.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Promopharm_RFA_2021.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/promopharm-rfa-2021",
+   "sha256": "17b4c81f7ed1fd9987244ac8b167136d27b98803eb90faec6233d36f22d3a05f",
+   "octets": 6717908,
+   "pages": 36,
+   "type": "FY",
+   "annee_nom_fichier": 2021,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Promopharm_RFA_2022.pdf": {
+   "fichier": "Promopharm_RFA_2022.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Promopharm_RFA_2022.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/promopharm-rfa-2022",
+   "sha256": "b0173b73ab7537a04883500dffb5bb85517639a4473354a8b984036a46dc44aa",
+   "octets": 3619313,
+   "pages": 30,
+   "type": "FY",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports annuels"
+  },
+  "Avis_Promopharm_AGO_21_06_23.pdf": {
+   "fichier": "Avis_Promopharm_AGO_21_06_23.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Promopharm_AGO_21_06_23.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2812",
+   "sha256": "bc60b009e74b8f604ab1d134b84c71091d50d765dd2c7cdd043d6a634af65101",
+   "octets": 532749,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Avis de convocation à l'AGO du 21/06/2023"
+  },
+  "Avis_Promopharm_AGO_20_06_24.pdf": {
+   "fichier": "Avis_Promopharm_AGO_20_06_24.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Promopharm_AGO_20_06_24.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2812",
+   "sha256": "761c4d464c81be0b68c3581623740a7785af0ce5d29fbd624d46f3a6e999281d",
+   "octets": 320340,
+   "pages": 2,
+   "type": "FY",
+   "annee_nom_fichier": 2024,
+   "libelle_ammc": "Avis de convocation à l'AGO du 20/06/2024"
+  },
+  "Avis_Promopharm_AGO_20_06_25.pdf": {
+   "fichier": "Avis_Promopharm_AGO_20_06_25.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Promopharm_AGO_20_06_25.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2812",
+   "sha256": "b32bbe76d54edab6444ad8eb0bafb63305d69130020fabf6c49fe10989565484",
+   "octets": 178476,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Avis de convocation à l'AGO du 20/06/2025"
+  },
+  "Avis_Promopharm_AGO_19_06_26.pdf": {
+   "fichier": "Avis_Promopharm_AGO_19_06_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Avis_Promopharm_AGO_19_06_26.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2812",
+   "sha256": "b68d41237d04503d9acf721891e45541d9832df574b8395bc149008813ad93e2",
+   "octets": 305608,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Avis de convocation à l'AGO du 19/06/2026"
+  },
+  "PROMOPHARM_CP_POST_AGO_21_06_2023.pdf": {
+   "fichier": "PROMOPHARM_CP_POST_AGO_21_06_2023.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/PROMOPHARM_CP_POST_AGO_21_06_2023.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/communiques-presse-emetteurs?field_emetteur_target_id_verf=2812",
+   "sha256": "c677443509b5b6f792465429cd0a6d5572756f473eee14112e1d4e53e893eedc",
+   "octets": 96494,
+   "pages": 1,
+   "type": "FY",
+   "annee_nom_fichier": 2023,
+   "libelle_ammc": "Communiqué post AGO du 21/06/2023"
   }
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 50,
+  "remplies": 114,
   "supplementaires_remplis": 0,
-  "ecarts_ms_screener": 0,
-  "note": "Promopharm : comptes SOCIAUX uniquement (aucun compte consolidé déposé), en dirhams exacts, exercice au 31 décembre. FY2020-FY2021 et les états des semestres 2021-2025 en image non relus. FY2025 et S1 2026 lus sur le rendu."
+  "ecarts_ms_screener": 3,
+  "note": "Promopharm : comptes SOCIAUX uniquement (aucun compte consolidé déposé), en dirhams exacts, exercice au 31 décembre. FY2020-FY2022, FY2025 et les états des semestres 2021-2026 lus sur le rendu des pages (images). FY2017 : colonne comparative du rapport 2018 (aucun rapport annuel 2017 dans la liste AMMC). Dette nette : titres et valeurs de placement retranchés, ce que MS Screener ne fait pas."
  }
 }

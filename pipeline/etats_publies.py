@@ -258,6 +258,8 @@ _RAISONS = (
      "Non relevé : les états consolidés du dépôt ne sont pas lisibles en texte, ils n'ont pas été relus."),
     (r"^aucune acquisition d'immobilisations imprimée",
      "Non retenu : le tableau des flux du semestre n'imprime aucune acquisition d'immobilisations et son flux d'investissement est incohérent avec le reste du document."),
+    (r"^aucune distribution dans les comptes",
+     "Non relevé : aucune décision d'affectation lue ; les comptes de l'exercice suivant ne montrent aucune distribution."),
     (r"^dividende par action non imprimé",
      "Non relevé : le document n'imprime pas le dividende par action (montant global seulement)."),
     # lot 13 (MIC, AFM, MGL, DAR)
