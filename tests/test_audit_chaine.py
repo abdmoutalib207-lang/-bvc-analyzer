@@ -163,7 +163,9 @@ def test_l_audit_n_est_pas_vide_de_sens(regenere, entrees):
     matière se lit dans les champs qui restent)."""
     _, data = regenere
     fo, faits, _ = entrees
-    assert A.contestations(fo, faits), "aucune grandeur contestée : le contrôle « contestée » ne teste rien"
+    # Depuis le 24/12/2026 la dette nette est celle que la société publie : aucune contestation
+    # réelle ; le contrôle « contestée » est prouvé plus bas sur un cas fabriqué.
+    assert A.contestations(fo, faits) == {}
     T = data["tickers"]
     assert any(t["note_fond"]["note"] is None for t in T)
     assert any(t["_meta"].get("non_comparable") for t in T)
@@ -275,12 +277,9 @@ def test_garantie_qui_ment(audit, regenere):
     assert "garantie.cours" in audit(sym, ment)
 
 
-def test_grandeur_contestee_utilisee_dans_la_note(audit, regenere, entrees):
-    fo, faits, _ = entrees
-    contestes = A.contestations(fo, faits)
-    sym = _premier(regenere[1], lambda t: t["symbol"] in contestes
-                   and t["note_fond"]["composantes"]["qualite"]["note"] is None
-                   and t["note_fond"]["composantes"]["bilan"]["note"] is None)
+def test_grandeur_contestee_utilisee_dans_la_note(audit, monkeypatch):
+    sym = "MNG"
+    monkeypatch.setattr(A, "contestations", lambda *_: {sym: "grandeur contestée (cas fabriqué)"})
     def utilise(t):
         c = t["note_fond"]["composantes"]
         c["qualite"] = {"note": 8.5, "poids": 0.4, "mesure": "ROIC 20.2 % − WACC 10"}
@@ -289,10 +288,9 @@ def test_grandeur_contestee_utilisee_dans_la_note(audit, regenere, entrees):
     assert "contestee.mesuree" in levees and "contestee.mesure_citee" in levees
 
 
-def test_alerte_sur_grandeur_contestee(audit, regenere, entrees):
-    fo, faits, _ = entrees
-    contestes = A.contestations(fo, faits)
-    sym = sorted(contestes)[0]
+def test_alerte_sur_grandeur_contestee(audit, monkeypatch):
+    sym = "MNG"
+    monkeypatch.setattr(A, "contestations", lambda *_: {sym: "grandeur contestée (cas fabriqué)"})
     def alerte(t):
         t["alertes"]["liste"].append({"niveau": "critique", "theme": "Structure financière",
                                       "raison": "Dette nette très élevée", "valeur": "5.5× l'EBITDA",

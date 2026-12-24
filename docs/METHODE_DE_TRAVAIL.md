@@ -64,19 +64,17 @@ avis de la Bourse) ; elle est ensuite traitée en six étapes, dans cet ordre :
 2. **Comparer à MS Screener APRÈS la lecture**, jamais avant : chaque cellule
    porte son `controle_ms`, et chaque écart son arbitrage pièce en main (quel
    chiffre est juste, et pourquoi).
-3. **Dette nette selon la définition unique** (décision du 20/12/2026) :
-   dettes financières, crédit-bail et location compris, + trésorerie passif
-   − trésorerie actif − titres de placement ; `definition_unique.etat` =
-   « conforme ». Le chiffre de la société, quand elle l'imprime, va à côté
-   dans `dette_nette_publiee`. **En comptes sociaux**, le crédit-bail est hors
-   bilan : ses redevances restant à payer (état B10, non actualisées, intérêts
-   compris) sont **citées à côté de la dette nette, sans y être ajoutées**
-   (décision du 20/12/2026).
+3. **Dette nette : celle que la société publie, jamais la nôtre** (décision du
+   24/12/2026, qui remplace celle du 20/12). `dette_nette_publiee` porte le
+   montant imprimé, son document, sa page, et `definition_emetteur` : les mots
+   de la société sur ce qu'elle y compte (note de bas de page, glossaire,
+   tableau). « Trésorerie nette » seule n'est pas une dette nette. La société
+   n'en publie pas : la case reste vide et le dit. **Aucune soustraction de
+   notre part**, ni sur la fiche, ni dans les ratios.
 4. **Expliquer tout écart de plus de 1 %**, avec MS Screener comme avec le
    chiffre de la société, dans la cellule.
-5. **Régénérer et relire** : `python3 tools/dette_definition_unique.py
-   --ecrire`, `python3 pipeline/etats_publies.py`, puis
-   `python3 tools/revue_fondamentaux.py` ; tests ciblés puis suite complète ;
+5. **Régénérer et relire** : `python3 pipeline/etats_publies.py`, puis
+   `python3 pipeline/ratios_financiers.py` ; tests ciblés puis suite complète ;
    contre-vérification à l'aveugle par `verificateur-finance` (au moins 12
    cellules, graine écrite).
 6. **Livrer une petite PR** par société avec le compte rendu fait / non

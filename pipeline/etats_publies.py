@@ -16,9 +16,9 @@ Les SEULS calculs, étiquetés « calculé » :
   · marge = résultat ÷ chiffre d'affaires (ou PNB) × 100, même période ;
   · variation = période ÷ même période de l'année précédente − 1.
 Jamais sur une base nulle ou négative (« n.s. »), jamais d'interpolation : une
-cellule non lue reste vide, avec sa raison. La dette nette « calculée par BVC
-Analyzer » n'est pas calculée ici : c'est celle du relevé, avec ses composantes
-citées ; la dette nette publiée par l'émetteur est une AUTRE ligne.
+cellule non lue reste vide, avec sa raison. La dette nette est UNIQUEMENT celle
+que la société publie, avec sa définition quand elle la donne (décision d'Abd
+Moutalib du 24/12/2026) : le calcul de contrôle du relevé n'est jamais publié.
 
 ⚠️ CE QUI N'EST PAS RECOPIÉ
 ────────────────────────────
@@ -44,7 +44,7 @@ FORMAT (`etats_publies/1`) — clés courtes, tables factorisées
   statuts    {p|c|k|m: libellé}                p publié · c lu dans un document
              ultérieur (comparatif) · k calculé depuis composantes publiées ·
              m calculé (marge)
-  lignes     [{cle, libelle, groupe, unite, graphique?, calcul?, pendant?}]
+  lignes     [{cle, libelle, groupe, unite, graphique?, calcul?}]
   normes     {code: libellé} — norme comptable de chaque période (registre)
   vues       {annuel|semestriel: {periodes: [{cle, libelle, cloture, norme?}],
               cellules: {<cle de ligne>: [cellule, …]},
@@ -116,8 +116,7 @@ LIGNES = (
     ("marge_nette", G_RES, "Marge nette part du groupe", None, "%", False, False),
     ("interets_minoritaires", G_RES, "Intérêts minoritaires", None, "MDH", False, False),
     ("capitaux_propres_part_groupe", G_BIL, "Capitaux propres part du groupe", None, "MDH", False, True),
-    ("dette_nette_publiee", G_BIL, "Dette nette publiée par l'émetteur", None, "MDH", True, False),
-    ("dette_nette", G_BIL, "Dette nette calculée par BVC Analyzer", None, "MDH", True, False),
+    ("dette_nette_publiee", G_BIL, "Dette nette publiée par la société", None, "MDH", True, False),
     ("flux_exploitation", G_FLUX, "Flux de trésorerie d'exploitation", None, "MDH", False, False),
     ("flux_investissement", G_FLUX, "Flux de trésorerie d'investissement", None, "MDH", False, False),
     ("nombre_actions", G_ACT, "Nombre d'actions", None, "actions", False, False),
@@ -126,10 +125,15 @@ LIGNES = (
 # Marges : (numérateur, dénominateur) — résultat ÷ chiffre d'affaires, rien d'autre.
 MARGES = {"marge_exploitation": ("resultat_exploitation", "chiffre_affaires"),
           "marge_nette": ("resultat_net_part_groupe", "chiffre_affaires")}
-# Les deux dettes nettes se lisent l'une à côté de l'autre.
-PENDANTS = {"dette_nette": "dette_nette_publiee", "dette_nette_publiee": "dette_nette"}
 # Boutons du graphique quand le libellé de ligne est trop long.
-_BOUTON = {"dette_nette_publiee": "Dette nette (émetteur)", "dette_nette": "Dette nette (calcul BVC Analyzer)"}
+_BOUTON = {"dette_nette_publiee": "Dette nette (publiée)"}
+# Grandeurs du relevé gardées pour le contrôle, JAMAIS publiées : notre propre
+# soustraction de la dette nette n'est pas un chiffre de la société (24/12/2026).
+NON_PUBLIEES = {"dette_nette"}
+DETTE_ECARTEE = ("endettement net publié", "endettement publié", "trésorerie nette publiée")
+RAISON_SANS_DETTE = ("La société n'a pas publié de dette nette pour cette période dans les documents lus. "
+                     "BVC Analyzer n'en calcule pas à sa place.")
+R_SANS_DEFINITION = "La société ne détaille pas, dans ce document, ce qu'elle compte dans ce chiffre."
 
 # Raisons de cellule vide : liste FERMÉE. (motif du relevé → texte publié)
 _SANS_OBJET = "Sans objet pour une banque : la dette nette n'y est pas définie."
@@ -201,6 +205,12 @@ _RAISONS = (
      "Non relevé : aucun endettement net publié par l'émetteur n'a été trouvé dans le dépôt de cette période."),
     (r"colonne du semestre à « - »",
      "Non relevé : le document du semestre laisse cette colonne vide (« - »)."),
+    (r"^endettement publié sans le mot net",
+     "Non retenu : la société publie un « endettement » sans dire s'il est net de sa trésorerie. "
+     "BVC Analyzer ne le présente pas comme une dette nette."),
+    (r"^trésorerie nette publiée",
+     "Non retenu : la société publie une « trésorerie nette », pas une dette nette. "
+     "BVC Analyzer ne la transforme pas."),
     (r"^endettement net publié.*se contredisent",
      "Non retenu : l'émetteur publie pour cette date deux chiffres d'endettement ou de trésorerie nette qui se "
      "contredisent, sans en donner la définition."),
@@ -472,7 +482,15 @@ def _reserves(cle: str, c: dict, t: _Tables, ticker: str, cloture: str | None, o
         r.append(R_COMPARATIF)
     if n:
         (r if dit_comparatif else o).append(n[0].upper() + n[1:] + ("" if n.endswith(".") else "."))
-    if c.get("nature"):
+    if cle == "dette_nette_publiee":
+        de = c.get("definition_emetteur")
+        if not de:
+            o.append(R_SANS_DEFINITION)
+        else:      # une définition lue ailleurs que dans la pièce du chiffre le dit
+            ailleurs = "" if de["document"] == c.get("document") else ", d'après un autre de ses documents"
+            o.append(f"Ce que la société y compte{ailleurs} : « {_public(de['texte'], ou)} » "
+                     f"({de['document']}, p. {de['page']}).")
+    elif c.get("nature"):
         n = _public(c["nature"], ou)
         o.append("Nature : " + n + ".")
     if c.get("reserve"):
@@ -528,17 +546,19 @@ def _formule(c: dict) -> tuple[str, dict[str, str]]:
         excl = c.get("composantes_exclues") or []
         if excl:
             txt += ". Non inclus : " + ", ".join(excl)
-        txt += (". Calcul propre à BVC Analyzer, à ne pas confondre avec la dette nette "
-                "publiée par l'émetteur.")
+        txt += ". Addition de lignes publiées par la société, faite par BVC Analyzer."
         return txt, signes
     return brute, {}
 
 
 def _cellule(cle: str, c: dict | None, t: _Tables, ticker: str, cloture: str | None, ou: str,
              unite_ligne: str) -> dict:
+    v = (c or {}).get("valeur_mdh")
+    if v is None and cle == "dette_nette_publiee":
+        rn = (c or {}).get("raison_null") or ""        # chiffre publié mais écarté (contradiction, branche) : dit
+        return {"n": t.txt(raison_publique(rn) if rn.startswith(DETTE_ECARTEE) else RAISON_SANS_DETTE)}
     if c is None:
         return {"n": t.txt(RAISON_ABSENTE)}
-    v = c.get("valeur_mdh")
     if v is None:
         return {"n": t.txt(raison_publique(c.get("raison_null")))}
     if c.get("statut") not in _STATUT_RELEVE:
@@ -594,7 +614,7 @@ def construire(releve: dict) -> dict | None:
     banque = releve.get("archetype") == "bank"
     assureur = releve.get("archetype") == "insurance"
     t = _Tables(releve.get("documents") or {})
-    connues = {l[0] for l in LIGNES}
+    connues = {l[0] for l in LIGNES} | NON_PUBLIEES
     vues, presentes = {}, set()
     normes = normes_du_titre(ticker)
     for k, p in releve["periodes"].items():
@@ -604,7 +624,9 @@ def construire(releve: dict) -> dict | None:
         if inconnues:
             raise ReleveInvalide(f"{ticker} {k} : grandeur(s) inconnue(s) {sorted(inconnues)}, "
                                  "à déclarer dans LIGNES")
-        presentes |= set(p["donnees"])
+        presentes |= set(p["donnees"]) - NON_PUBLIEES
+    if not banque and not assureur:
+        presentes.add("dette_nette_publiee")      # la ligne existe toujours : une absence se dit
     for nom, typ in (("annuel", "annuel"), ("semestriel", "semestriel")):
         pers = sorted(((k, p) for k, p in releve["periodes"].items() if p.get("type") == typ),
                       key=lambda kp: kp[1].get("cloture") or kp[0])
@@ -676,8 +698,6 @@ def construire(releve: dict) -> dict | None:
             l["graphique"] = _BOUTON.get(cle, libelle)
         if cle in MARGES:
             l["calcul"] = {"num": MARGES[cle][0], "den": MARGES[cle][1]}
-        if PENDANTS.get(cle) in vues["annuel"]["cellules"]:
-            l["pendant"] = PENDANTS[cle]
         lignes.append(l)
     lues = [c for v in vues.values() for cs in v["cellules"].values() for c in cs if "u" in c]
     unites = sorted({c["u"] for c in lues})

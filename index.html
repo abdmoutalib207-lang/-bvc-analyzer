@@ -2289,7 +2289,7 @@ const reservePrincipale = r => {
     qualite: "rentabilité non mesurée",
     croissance: "croissance non mesurée",
     valorisation: "valorisation non mesurée (pas de PER)",
-    bilan: "dette non mesurée"
+    bilan: "dette nette non publiée par la société"
   };
   const fin = Object.values(c).find(x => x.note == null && /financière|équivalent bancaire/.test(x.motif || ""));
   if (fin) return "analyse bancaire partielle : coût du risque, qualité des créances et solvabilité non intégrés";
@@ -3386,11 +3386,11 @@ const RedFlags = ({
     style: {
       color: "#8892a4"
     }
-  }, "Non \xE9valuable."), " Aucun ratio de dette ni de rentabilit\xE9 du capital calcul\xE9 sur les comptes publi\xE9s de ce titre : on ne peut ni signaler un risque, ni affirmer qu'il n'y en a pas. Les chiffres saisis \xE0 la main ne sont pas utilis\xE9s.") : n === 0 ? React.createElement("div", null, React.createElement("b", {
+  }, "Non \xE9valuable."), " Aucun ratio de dette ni de rentabilit\xE9 du capital ne peut \xEAtre \xE9tabli sur les comptes publi\xE9s de ce titre (la dette nette n'est retenue que si la soci\xE9t\xE9 la publie) : on ne peut ni signaler un risque, ni affirmer qu'il n'y en a pas. Les chiffres saisis \xE0 la main ne sont pas utilis\xE9s.") : n === 0 ? React.createElement("div", null, React.createElement("b", {
     style: {
       color: "#00e5a0"
     }
-  }, "Aucune alerte"), " sur les crit\xE8res \xE9valu\xE9s parmi : dette nette / EBITDA, rentabilit\xE9 du capital face \xE0 son co\xFBt, marge nette, conversion en tr\xE9sorerie, surchauffe du RSI.") : React.createElement("div", null, L.map((x, k) => React.createElement("div", {
+  }, "Aucune alerte"), " sur les crit\xE8res \xE9valu\xE9s parmi : dette nette publi\xE9e par la soci\xE9t\xE9 / EBITDA, rentabilit\xE9 du capital face \xE0 son co\xFBt, marge nette, conversion en tr\xE9sorerie, surchauffe du RSI.") : React.createElement("div", null, L.map((x, k) => React.createElement("div", {
     key: k,
     style: {
       padding: "6px 0",
@@ -11728,10 +11728,6 @@ const efDetail = (e, vue, cle, i) => {
     reserves: efTextes(e, k.r),
     precisions: efTextes(e, k.o)
   }));
-  if (l.pendant) {
-    const o = v.cellules[l.pendant][i];
-    d.pendant = `${L(l.pendant).libelle}, même période : ${efA(o.v) ? efAvecUnite(o.v, "MDH") : "non relevée"}.`;
-  }
   return d;
 };
 const EfSource = ({
@@ -11937,12 +11933,7 @@ const EtatsFinanciers = ({
       padding: "6px 0",
       minHeight: 28
     }
-  }, "voir la source"), lu.pendant && React.createElement("div", {
-    className: "ef-pendant",
-    style: {
-      color: "#aab4c8"
-    }
-  }, lu.pendant)), React.createElement("svg", {
+  }, "voir la source")), React.createElement("svg", {
     width: "100%",
     height: T + H + (P.some(p => efAxe(p.libelle)[1]) ? 44 : 32),
     role: "group",
@@ -12218,12 +12209,7 @@ const EtatsFinanciers = ({
     style: {
       marginTop: 3
     }
-  }, dt.variation), dt.pendant && React.createElement("div", {
-    style: {
-      marginTop: 3,
-      color: "#aab4c8"
-    }
-  }, dt.pendant), dt.reserves.map((x, i) => React.createElement("div", {
+  }, dt.variation), dt.reserves.map((x, i) => React.createElement("div", {
     key: "r" + i,
     style: {
       marginTop: 5,

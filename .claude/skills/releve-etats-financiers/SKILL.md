@@ -46,7 +46,7 @@ valeur, PUIS seulement comparer.
 | Ordre des colonnes « ancien à gauche » (Managem 2020) | vérifier la colonne sur une valeur connue de la même table |
 | Colonne comparative d'un document ultérieur (retraitement possible) | statut `lu_dans_document_ulterieur_comparatif` ; garder la valeur d'origine si elle est lisible |
 | PDF en image, sans couche texte | le dire dans la cellule ; ne pas déduire |
-| Dette nette | calcul avec `composantes_incluses` / `composantes_exclues` ; `dette_nette_publiee` à côté quand l'émetteur la publie ; jamais affichée seule |
+| Dette nette (décision du 24/12/2026) | JAMAIS calculée par nous : relever dans `dette_nette_publiee` celle que la société imprime (« endettement net », « dette nette »), avec `definition_emetteur` (ses mots, document, page) ou `null` ; « trésorerie nette » seule n'en est pas une ; rien de publié : case vide. Les lignes ci-dessous qui parlent de composantes ou de définition unique décrivent les anciens relevés |
 | Intérêts minoritaires | stockés positifs (convention du README), même si la pièce les imprime en déduction |
 | Nombre d'actions autour d'une opération sur titres | registre `SPLITS` / `HISTORIQUE_ACTIONS` de `bvc_config` (R11) ; réserve dans la cellule |
 | Banque | PNB, RBE ; pas de dette nette |

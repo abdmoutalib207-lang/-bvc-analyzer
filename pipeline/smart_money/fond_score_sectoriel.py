@@ -290,6 +290,10 @@ def _dette_nette_contestee(dn: dict | None, faits: dict) -> str | None:
     """Le motif pour lequel la dette nette des ratios publiés est CONTESTÉE
     (recoupement échoué avec l'endettement net des faits financiers, > 2 %), ou
     None. Règle 9 : tout critère qui la consomme est alors suspendu."""
+    # 24/12/2026 : la dette nette des ratios EST le chiffre publié par la société
+    # (plus aucun calcul propre) — il n'y a plus rien à lui opposer.
+    if (dn or {}).get("origine") == "publié par la société":
+        return None
     en = _fait(faits, "endettement_net")
     if dn is None or en is None or en == 0:
         return None

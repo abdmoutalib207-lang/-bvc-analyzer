@@ -74,42 +74,59 @@ def test_la_note_fondamentale_ne_lit_que_les_trois_ratios_approuves():
 
 import sys
 sys.path.insert(0, str(RACINE / "pipeline"))
-from ratios_financiers import calculer_bilan, est_financier  # noqa: E402
+from ratios_financiers import calculer_bilan, dette_publiee, est_financier  # noqa: E402
 
 FAITS = json.loads((RACINE / "pipeline" / "faits_financiers.json").read_text(encoding="utf-8"))
 
 
-def test_marsa_dette_nette_egale_l_endettement_net_publie():
-    # 1 367,295 − (154,902 + 1 965,022) = −752,629 ; la note 12 du rapport
-    # publie « Endettement net - 752 628 » : concordance au millier près.
-    assert _r("MSA", "dette_nette") == -752.6
-    assert abs(_r("MSA", "dette_nette") - FAITS["MSA"]["faits"]["endettement_net"]["valeur"]) < 0.1
+def test_aucune_dette_nette_calculee_par_nous_n_est_publiee():
+    """Décision d'Abd Moutalib, 24/12/2026 : seule la dette nette déclarée par la
+    société, dans un document officiel, est utilisée. Tous les titres."""
+    n = 0
+    for s, f in FOND.items():
+        rp = (f.get("ratios_publies") or {}) if isinstance(f, dict) else {}
+        assert "dette_nette_elargie" not in rp, s
+        dn = rp.get("dette_nette")
+        if not isinstance(dn, dict):
+            assert "roic" not in rp and "dette_nette_ebitda" not in rp, f"{s} : ratio sans dette nette publiée"
+            continue
+        n += 1
+        c = dette_publiee(s, "FY2025")
+        assert c and dn["origine"] == "publié par la société" and dn["valeur"] == round(c["valeur_mdh"], 1), s
+        assert c["document"] in dn["sources"]["dette_nette"] and f"p. {c['page']}" in dn["sources"]["dette_nette"], s
+    assert n >= 30, n
+
+
+def test_le_fait_endettement_net_dit_le_meme_chiffre_que_le_releve():
+    """Deux registres portent le chiffre de la société : ils ne se contredisent pas."""
+    for s, e in FAITS.items():
+        en = (e.get("faits") or {}).get("endettement_net") if isinstance(e, dict) else None
+        c = dette_publiee(s, "FY2025")
+        if en and c:
+            assert abs(en["valeur"] - c["valeur_mdh"]) <= 1, (s, en["valeur"], c["valeur_mdh"])
 
 
 def test_cosumar_quatre_ratios_a_la_main():
-    # dette nette 23,4 + 1 090,5 − 832,0 = 281,9 (et non une trésorerie nette)
-    assert _r("CSR", "dette_nette") == 281.9
-    # 281,9 ÷ EBE publié 1 668,0 = 0,169
-    assert _r("CSR", "dette_nette_ebitda") == 0.17
-    # t = 384,6 ÷ 1 088,7 = 35,33 % ; 1 145,4 × 0,6467 ÷ (5 641,4 + 281,9) = 12,51 %
-    assert _r("CSR", "roic") == 12.5
+    # dette nette imprimée par Cosumar au 31/12/2025 : 205,8
+    assert _r("CSR", "dette_nette") == 205.8
+    # 205,8 ÷ EBE publié 1 668,0 = 0,123
+    assert _r("CSR", "dette_nette_ebitda") == 0.12
+    # t = 384,6 ÷ 1 088,7 = 35,33 % ; 1 145,4 × 0,6467 ÷ (5 641,4 + 205,8) = 12,67 %
+    assert _r("CSR", "roic") == 12.7
     # 1 551,5 ÷ 704,1 = 220,35 %
     assert _r("CSR", "cash_conversion") == 220.4
 
 
 def test_hps_ebitda_publie_prioritaire():
-    # (452,171904 + 40,0 − 296,133526 − 6,45051 de placements) ÷ 286 = 0,663
+    # dette nette publiée 196 ÷ EBITDA publié 286 = 0,685
     assert FOND["HPS"]["ratios_publies"]["ebitda"]["origine"] == "publié"
-    assert _r("HPS", "dette_nette_ebitda") == 0.66
+    assert _r("HPS", "dette_nette_ebitda") == 0.69
 
 
 def test_une_perte_ne_fabrique_ni_impot_ni_ratio_absurde():
     rp = FOND["SNP"]["ratios_publies"]
-    # RAI −172,788 ≤ 0 → t = 0 ; −133,729 ÷ (487,051 + 815,038) = −10,27 %
-    assert rp["roic"]["valeur"] == -10.3 and rp["roic"]["taux_impot_effectif"] == 0.0
-    # EBITDA −31,751 et résultat net −185,186 : pas de ratio, une raison
-    assert "dette_nette_ebitda" not in rp and "cash_conversion" not in rp
-    assert "négatif" in rp["non_calcules_2025"]["dette_nette_ebitda"]
+    # Son endettement net publié ne dit pas s'il est consolidé : ni ROIC ni dette / EBITDA.
+    assert not {"dette_nette", "roic", "dette_nette_ebitda", "cash_conversion"} & set(rp)
     assert "≤ 0" in rp["non_calcules_2025"]["cash_conversion"]
 
 
@@ -126,15 +143,9 @@ def test_un_doute_declare_empeche_le_calcul():
     # exclusion sur pièce, aucune ici). GAZ l'avait été le 01/10. Le blocage
     # lui-même est testé sur un cas construit, juste dessous.
     rp = FOND["VCNE"]["ratios_publies"]
-    assert rp["dette_nette"]["valeur"] == -368.7 and rp["dette_nette"]["dette_nette_stricte"] == 155.0
+    # Vicenne publie −311 (RFA 2025 p.19) ; −311 ÷ EBITDA publié 264 = −1,18.
+    assert rp["dette_nette"]["valeur"] == -311.0 and rp["dette_nette_ebitda"]["valeur"] == -1.18
     assert rp["ebitda"]["valeur"] == 264.0 and rp["ebitda"]["origine"] == "publié"
-    assert rp["dette_nette_ebitda"]["valeur"] == -1.4 and rp["roic"]["valeur"] == 18.3
-    assert "dette_nette" not in rp.get("non_calcules_2025", {}) and "ebitda" not in rp.get("non_calcules_2025", {})
-    # Le chiffre de la société (trésorerie nette 311 / 315) est rangé en fait depuis la règle
-    # unique du 16/10/2026, et reste CONTESTÉ faute d'explication sur pièce.
-    assert FAITS["VCNE"]["_ecarts_mesures"]["dette_nette"]["rapport"] == -311.0
-    en = FAITS["VCNE"]["faits"]["endettement_net"]
-    assert en["valeur"] == -311.0 and en["page"] == 19 and en["rapprochement"]["etabli"] is False
 
 
 def test_calculer_bilan_sur_un_cas_construit():
@@ -146,7 +157,11 @@ def test_calculer_bilan_sur_un_cas_construit():
         "resultat_avant_impot": fait(40), "impot_resultat": fait(10),
         "capitaux_propres_consolides": fait(200), "flux_tresorerie_exploitation": fait(30),
         "resultat_net_consolide": fait(30)}, "_controles_ratios_2025": {"base": "consolidé"}}
+    # Sans chiffre publié par la société : ni dette nette, ni ratio qui en dépend, même si le bilan est lu.
     r, non = calculer_bilan(e)
+    assert set(r) == {"ebitda", "cash_conversion"} and "BVC Analyzer n'en calcule pas" in non["dette_nette"]
+    pub = {"valeur_mdh": 60, "document": "D", "url": "U", "page": 3, "citation": "Endettement net 60"}
+    r, non = calculer_bilan(e, pub)
     assert r["dette_nette"]["valeur"] == 60
     assert r["ebitda"]["valeur"] == 60 and r["ebitda"]["origine"] == "calculé"
     assert r["dette_nette_ebitda"]["valeur"] == 1.0
@@ -154,7 +169,7 @@ def test_calculer_bilan_sur_un_cas_construit():
     assert r["cash_conversion"]["valeur"] == 100.0
     assert non == {}
     e["_controles_ratios_2025"]["non_calcules"] = {"ebitda": "doute"}
-    r, non = calculer_bilan(e)
+    r, non = calculer_bilan(e, pub)
     assert "ebitda" not in r and non["ebitda"] == "doute"
     assert calculer_bilan({"faits": e["faits"]}) == ({}, {})   # sans contrôles : rien
 
@@ -223,26 +238,22 @@ def test_roe_bancaires_sur_bilans_reboucles():
 # Attendus calculés à la main depuis les états déposés (pages dans
 # pipeline/faits_financiers.json), pas relus dans la sortie du module.
 
-def test_oulmes_quatre_ratios_a_la_main():
-    # dette = 1 657,237 + 657,269 = 2 314,506 ; dette nette = 2 314,506 − 134,320 = 2 180,186
-    assert _r("OUL", "dette_nette") == 2180.2
-    # EBITDA consolidé publié 605,5 (recoupé : 285,335 + 320,124 = 605,459) ; 2 180,186 ÷ 605,5 = 3,60
-    assert _r("OUL", "ebitda") == 605.5 and _r("OUL", "dette_nette_ebitda") == 3.6
-    # RAI dérivé 185,308 − 5,386 = 179,922 ; impôt 76,138 − 12,370 = 63,768 ; t = 35,44 %
-    # 285,335 × 0,6456 ÷ (809,5 + 2 180,186) = 6,16 %
-    assert _r("OUL", "roic") == 6.2
-    # 183,629 ÷ 116,155 = 158,1 %
-    assert _r("OUL", "cash_conversion") == 158.1
-    # la valeur saisie en juin (0,57) est incompatible avec ce bilan et n'a pas été touchée
-    assert FOND["OUL"]["dette_nette_ebitda"] == 0.57
+def test_oulmes_dette_de_la_societe_seule_ne_sert_a_aucun_ratio():
+    rp = FOND["OUL"]["ratios_publies"]
+    # Oulmès n'imprime son endettement net que pour la société seule (1 388,8 à fin
+    # 2025) ; le bilan retenu est consolidé : ni dette nette, ni dette/EBITDA, ni ROIC.
+    assert not {"dette_nette", "dette_nette_ebitda", "roic"} & set(rp)
+    assert {"dette_nette", "dette_nette_ebitda", "roic"} & set(rp["non_calcules_2025"])
+    # EBITDA consolidé publié 605,5 ; 183,629 ÷ 116,155 = 158,1 %
+    assert rp["ebitda"]["valeur"] == 605.5 and rp["cash_conversion"]["valeur"] == 158.1
 
 
 def test_imiter_base_sociale_dite_et_conversion_absente_avec_son_motif():
     rp = FOND["SMI"]["ratios_publies"]
-    # 34,684488 + 0,196120 − 10,957381 = 23,923227 ; ÷ EBE 864,051358 = 0,0277
-    assert rp["dette_nette"]["valeur"] == 23.9 and rp["dette_nette_ebitda"]["valeur"] == 0.03
-    # t = 191,056147 ÷ 588,164741 = 32,48 % ; 615,038858 × 0,67516 ÷ (1 660,223158 + 23,923227) = 24,66 %
-    assert rp["roic"]["valeur"] == 24.7
+    # endettement net publié −539,8 (comptes courants d'associés compris) ; ÷ EBE 864,051358 = −0,62
+    assert rp["dette_nette"]["valeur"] == -539.8 and rp["dette_nette_ebitda"]["valeur"] == -0.62
+    # t = 191,056147 ÷ 588,164741 = 32,48 % ; 615,038858 × 0,67516 ÷ (1 660,223158 − 539,8) = 37,06 %
+    assert rp["roic"]["valeur"] == 37.1
     assert "SOCIAL" in rp["roic"]["base"]
     # pas de tableau des flux de trésorerie dans des comptes sociaux marocains
     assert "cash_conversion" not in rp and "tableau des flux" in rp["non_calcules_2025"]["cash_conversion"]
@@ -252,16 +263,10 @@ def test_un_resultat_net_minuscule_n_est_pas_converti():
     # Lesieur : résultat net de l'ensemble 5 MMAD, arrondi au million → pas de ratio
     rp = FOND["LES"]["ratios_publies"]
     assert "cash_conversion" not in rp and "arrondi" in rp["non_calcules_2025"]["cash_conversion"]
-    # dette retenue 1 + 296 + 176 = 473 (et non les 1 109 du bilan, qui contiennent 634 de dérivés)
-    assert rp["dette_nette"]["valeur"] == 4.0          # 473 − 469
 
 
-def test_mutandis_ecart_avec_la_dette_nette_publiee_est_consigne():
-    # 931,815 + 94,706 + 222,429 − (200,480 + 59,248) = 989,222
-    assert _r("MUT", "dette_nette") == 989.2
-    e = FAITS["MUT"]
-    assert e["faits"]["endettement_net"]["valeur"] == 828.0     # chiffre de la société, non utilisé
-    assert e["_ecarts_mesures"]["dette_nette"]["rapport"] == 828.0 and "161" in e["_ecarts_mesures"]["dette_nette"]["ecart"]
+def test_mutandis_la_dette_nette_est_celle_de_la_societe():
+    assert _r("MUT", "dette_nette") == 828.0           # imprimée ; notre soustraction donnait 989
 
 
 def test_lot_2_chaque_fait_porte_page_unite_et_citation_et_les_controles_passent():
@@ -278,86 +283,16 @@ def test_lot_2_chaque_fait_porte_page_unite_et_citation_et_les_controles_passent
             assert "«" in x.get("note", "") or x.get("composantes"), (s, k)
 
 
-def test_gaz_doute_leve_par_la_note_14_lue_sur_image():
-    # Note 14 (p.133-134, image) : dettes de financement 1 061,912 + 132,631 = 1 194,543
-    # DONT 601,158 de dettes de location ; + banques créditrices 318,011 = 1 512,554 ;
-    # − trésorerie 1 039,041 = 473,513 (la société écrit « trésorerie nette 473 513 »)
-    assert _r("GAZ", "dette_nette") == 473.5
-    # EBITDA publié 1 576,721 = REX 1 166,687 + dotations 410,034 ; 473,513 ÷ 1 576,721 = 0,300
-    assert _r("GAZ", "dette_nette_ebitda") == 0.3
-    # t = 394,403 ÷ 1 067,008 = 36,96 % ; 1 166,687 × 0,6304 ÷ (3 387,010 + 473,513) = 19,05 %
+def test_gaz_ratios_sur_l_endettement_net_publie():
+    # endettement financier net consolidé publié 473,5 ; EBITDA publié 1 576,721 ; 0,300
+    assert _r("GAZ", "dette_nette") == 473.5 and _r("GAZ", "dette_nette_ebitda") == 0.3
+    # t = 394,403 ÷ 1 067,008 = 36,96 % ; 1 166,687 × 0,6304 ÷ (3 387,010 + 473,5) = 19,05 %
     assert _r("GAZ", "roic") == 19.1
     # 804,904 ÷ 750,500 = 107,2 %
     assert _r("GAZ", "cash_conversion") == 107.2
-
-
-# ── Règle des titres de placement — 02/10/2026 (verificateur-finance) ─────
-# Trésorerie = disponibilités + titres de placement ; dette nette « stricte »
-# publiée à côté. Attendus calculés à la main depuis les faits relevés.
-
-def test_les_titres_de_placement_comptent_dans_la_tresorerie():
-    rp = FOND["NEJ"]["ratios_publies"]["dette_nette"]
-    # 636,535 − 92,131 = 544,404 (stricte) ; − 363,226 de placements = 181,178
-    assert rp["valeur"] == 181.2 and rp["dette_nette_stricte"] == 544.4
-    assert FOND["COL"]["ratios_publies"]["dette_nette"]["valeur"] == -119.4
 
 
 def test_capitaux_employes_residuels_pas_de_roic():
     # DAR : 366,807 + (−365,7) ≈ 1,1 MMAD pour 683,177 d'actif : < 10 %
     assert "roic" not in FOND["DAR"]["ratios_publies"]
     assert "roic" in FOND["DAR"]["ratios_publies"]["non_calcules_2025"]
-
-
-def test_chaque_emetteur_ifrs_a_son_traitement_ifrs16_explicite_ou_declare_non_verifie():
-    """13/10/2026 : une définition unique de la dette nette (`_definition_dette_nette`),
-    IFRS 16 traité EXPLICITEMENT — jamais en silence."""
-    ratios = FAITS["_ratios_2025"]
-    assert "IFRS 16" in ratios["_definition_dette_nette"]
-    table = ratios["_ifrs16_par_titre"]
-    ifrs = {t for t, e in FAITS.items() if not t.startswith("_") and isinstance(e, dict)
-            and "IFRS" in (e.get("_controles_ratios_2025") or {}).get("base", "")
-            and (e.get("faits") or {}).get("dettes_financieres")}
-    assert ifrs, "aucun émetteur IFRS : le test ne contrôle plus rien"
-    connus = set(table["inclus"]) | set(table["non_verifie"])
-    assert ifrs <= connus, f"traitement IFRS 16 non dit : {sorted(ifrs - connus)}"
-    assert not set(table["inclus"]) & set(table["non_verifie"])
-    for t, texte in table["inclus"].items():
-        assert re.search(r"\d", texte) and ("p." in texte or "page" in texte), f"{t} : ni montant ni page"
-
-
-# ── Lot « couverture fondamentale » (15/10/2026) : attendus calculés à la main ──
-
-def test_tma_ratios_de_bilan_sur_l_avis_d_ago():
-    # dette nette 514,346 + 373,609 − 1 176,535 = −288,580 ; EBITDA 1 339,712 + 345,774 = 1 685,486
-    assert _r("TMA", "dette_nette") == -288.6 and _r("TMA", "ebitda") == 1685.5
-    # t = 467,785 ÷ 1 257,093 = 37,2 % ; 1 339,712 × 0,6279 ÷ (1 984,665 − 288,580 − 185,890) = 55,7 %
-    assert _r("TMA", "roic") == 55.7
-    assert FOND["TMA"]["ratios_publies"]["roic"]["hors_mises_en_equivalence"] is True
-
-
-def test_balima_dette_financiere_est_l_emprunt_pas_les_cautionnements():
-    # 23 695 760,93 − (22 364 347 + 6 936 131) = −5,60 MMAD ; stricte +1,33
-    rp = FOND["BAL"]["ratios_publies"]["dette_nette"]
-    assert rp["valeur"] == -5.6 and rp["dette_nette_stricte"] == 1.3
-    # les cautionnements sont identiques aux deux clôtures, au centime
-    assert round(30456521.27 - 23695760.93, 2) == round(29260760.34 - 22500000.00, 2) == 6760760.34
-    # 19,917023 × (1 − 5,779411 ÷ 19,429075) ÷ (132,950333 − 5,604717) = 11,0 %
-    assert _r("BAL", "roic") == 11.0
-
-
-def test_roic_hors_mises_en_equivalence_mox_et_unimer():
-    # MOX : 12,518 × (1 − 2,544 ÷ 5,833) ÷ (319,225 + 148,623 − 86,416) = 1,85 %
-    assert _r("MOX", "roic") == 1.9
-    # UNI : −18,037 ÷ (1 224,047 + 757,981 − 681,234) = −1,39 % (t = 0, résultat avant impôt < 0)
-    assert _r("UNI", "roic") == -1.4
-
-
-def test_sans_titres_mis_en_equivalence_la_formule_du_roic_ne_bouge_pas():
-    assert "titres_mis_en_equivalence" not in FAITS["GAZ"]["faits"]
-    assert "hors_mises_en_equivalence" not in FOND["GAZ"]["ratios_publies"]["roic"]
-
-
-def test_alu_dar_reb_restent_sans_roic_avec_leur_motif():
-    for s in ("ALU", "DAR", "REB"):
-        assert "roic" not in FOND[s]["ratios_publies"], s
-        assert "roic" in FOND[s]["ratios_publies"]["non_calcules_2025"], s

@@ -183,17 +183,14 @@ def test_format_francais_et_geometrie_des_barres():
     assert r["b4"]["zero"] == 0 and r["b4"]["barres"][1] == {"y": 0, "h": 80, "neg": True}
 
 
-def test_dette_nette_les_deux_valeurs_nommees_cote_a_cote(details):
-    """IAM 2024 : 22 436 publiée par l'émetteur, 22 463 calculée par nous (relevé)."""
+def test_dette_nette_seulement_celle_de_la_societe(details):
+    """IAM 2024 : 22 436 MDH, chiffre de Maroc Telecom. Notre calcul (22 463) n'existe plus à l'écran."""
     par = {(x["t"], x["vue"], x["cle"], x["i"]): x["d"] for x in details}
     i = [p["cle"] for p in _publie("IAM")["vues"]["annuel"]["periodes"]].index("FY2024")
-    pub, calc = par[("IAM", "annuel", "dette_nette_publiee", i)], par[("IAM", "annuel", "dette_nette", i)]
-    assert pub["titre"] == "Dette nette publiée par l'émetteur · 2024" and pub["valeur"] == "22 436 MDH"
-    assert pub["pendant"] == "Dette nette calculée par BVC Analyzer, même période : 22 463 MDH."
-    assert calc["titre"] == "Dette nette calculée par BVC Analyzer · 2024" and calc["valeur"] == "22 463 MDH"
-    assert calc["pendant"] == "Dette nette publiée par l'émetteur, même période : 22 436 MDH."
-    assert [k["signe"] for k in calc["composantes"]] == ["+", "+", "−"]
-    assert "à ne pas confondre avec la dette nette publiée par l'émetteur" in calc["formule"]
+    pub = par[("IAM", "annuel", "dette_nette_publiee", i)]
+    assert pub["titre"] == "Dette nette publiée par la société · 2024" and pub["valeur"] == "22 436 MDH"
+    assert not any(x["cle"] == "dette_nette" for x in details)
+    assert not any("calculée par BVC Analyzer" in x["d"]["titre"] for x in details)
     # Banque : aucune ligne de dette nette, PNB et RBE nommés.
     titres_atw = {x["d"]["titre"].split(" · ")[0] for x in details if x["t"] == "ATW"}
     assert not any("ette nette" in t for t in titres_atw)
@@ -257,27 +254,6 @@ def test_index_compile_contient_la_carte():
     idx = (RACINE / "index.html").read_text(encoding="utf-8")
     assert "Chiffres relus dans les documents officiels ; rien n'entre dans le Score BVC." in idx
     assert "datasets/etats_publies/index.json?t=" in idx and "EtatsFinanciers" in idx
-
-
-def test_dette_nette_calculee_jamais_seule_dans_la_lecture_du_graphique(details):
-    """Règle (relecture du 11/11/2026) : la dette nette calculée ne s'affiche
-    jamais seule quand l'émetteur publie la sienne. La ligne de lecture du
-    graphique porte l'autre valeur de la même période, ou « non relevée »."""
-    lecture = _entre('<div aria-live="polite" style={{fontSize:11', "<svg")
-    assert "{lu.pendant&&" in lecture and "lu=bi>=0?efDetail(e,vue,g.cle,bi)" in CARTE
-    vus = {"chiffre": 0, "non_relevee": 0}
-    for x in details:
-        if x["cle"] not in ("dette_nette", "dette_nette_publiee") or x["d"]["vide"]:
-            continue
-        if not any(l["cle"] == "dette_nette_publiee" for l in _publie(x["t"])["lignes"]):
-            continue
-        autre = ("Dette nette publiée par l'émetteur" if x["cle"] == "dette_nette"
-                 else "Dette nette calculée par BVC Analyzer")
-        pend = x["d"].get("pendant") or ""
-        assert pend.startswith(autre + ", même période : "), (x["t"], x["vue"], x["i"], pend)
-        assert pend.endswith(" MDH.") or pend.endswith("non relevée."), pend
-        vus["non_relevee" if pend.endswith("non relevée.") else "chiffre"] += 1
-    assert vus["chiffre"] >= 20 and vus["non_relevee"] >= 5, vus
 
 
 def test_perimetre_dit_dans_l_en_tete_du_tableau():

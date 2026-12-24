@@ -87,7 +87,7 @@ def _e(base="calculé", dn=60.0):
 
 def test_b_complet_dette_du_30_06_sur_ebitda_12_mois():
     rb = _rb()
-    periode_bilan(rb, _e(), None)
+    periode_bilan(rb, _e())
     r = rb["dette_nette_ebitda"]
     assert (r["valeur"], r["date"], r["ebitda_12m"]) == (0.5, "2026-06-30", 120.0)   # 60 ÷ (100 + 50 − 30)
     assert r["reserve"] == RESERVE_BFR_30_06 and rb["dette_nette_ebitda_31_12_2025"]["valeur"] == -0.5
@@ -96,18 +96,24 @@ def test_b_complet_dette_du_30_06_sur_ebitda_12_mois():
 def test_b_incomplet_ou_autre_base_garde_le_31_12_avec_motif():
     for e, motif in ((None, "non relevé"), (_e(dn=None), "non relevé"), (_e(base="publié"), "autre base")):
         rb = _rb()
-        periode_bilan(rb, e, None)
+        periode_bilan(rb, e)
         r = rb["dette_nette_ebitda"]
         assert r["valeur"] == -0.5 and r["periode"].startswith("31/12/2025 ÷ exercice 2025") and motif in r["periode"]
 
 
-def test_b_tma_sur_piece():
-    r = FOND["TMA"]["ratios_publies"]["dette_nette_ebitda"]
-    # 326,343 ÷ (1 685,486 + 562,182 − 731,903) = 326,343 ÷ 1 515,765
-    assert (r["valeur"], r["date"], r["ebitda_12m"]) == (0.22, "2026-06-30", 1515.765)
-    from pipeline.smart_money.fond_score import detail_fond_score
-    b = detail_fond_score("TMA", FOND, per_publie=14.6, croissance_sourcee=True)["composantes"]["bilan"]
-    assert b["note"] == 8.5 and "période : 30/06/2026" in b["mesure"] and "saisonnalité" in b["reserve"]
+def test_b_periode_du_30_06_sur_la_dette_nette_publiee():
+    """Tout ratio daté du 30/06/2026 repose sur la dette nette que la société publie à cette date."""
+    from pipeline.ratios_financiers import dette_publiee
+    n = 0
+    for s, f in FOND.items():
+        r = ((f.get("ratios_publies") or {}) if isinstance(f, dict) else {}).get("dette_nette_ebitda") or {}
+        if r.get("date") != "2026-06-30":
+            continue
+        n += 1
+        c = dette_publiee(s, "H1-2026")
+        assert c and r["valeur"] == round(c["valeur_mdh"] / r["ebitda_12m"], 2), s
+        assert c["document"] in r["sources"]["dette_nette_30_06_2026"], s
+    assert n
 
 
 # ── règle h : EBITDA encadré, borne publiée si le palier ne change pas ──
@@ -118,54 +124,24 @@ FAITS = json.loads((RACINE / "pipeline" / "faits_financiers.json").read_text(enc
 
 def test_h_cmt_borne_superieure_sur_piece():
     r = FOND["CMT"]["ratios_publies"]["dette_nette_ebitda"]
-    # 142,868134 ÷ 387,848 = 0,36836 → arrondi VERS LE HAUT : 0,3684 (sous le seuil de 0,5)
-    assert (r["valeur"], r["borne"]) == (0.3684, "supérieure") and r["valeur"] >= 142.868134 / 387.848
+    # dette nette publiée 70 ÷ 387,848 = 0,18048 → arrondi VERS LE HAUT : 0,1805 (sous le seuil de 0,5)
+    assert (r["valeur"], r["borne"]) == (0.1805, "supérieure") and r["valeur"] >= 70 / 387.848
     from pipeline.smart_money.fond_score import detail_fond_score
     d = detail_fond_score("CMT", FOND, per_publie=21.9, croissance_sourcee=True)
     b = d["composantes"]["bilan"]
-    assert b["note"] == 9.0 and "≤ 0.3684" in b["mesure"] and "borne" in b["mesure"] and "valeur)" in b["mesure"]
+    assert b["note"] == 9.0 and "≤ 0.1805" in b["mesure"] and "borne" in b["mesure"] and "valeur)" in b["mesure"]
     assert d["note"] == 8.4    # (8,5×0,4 + 10×0,3 + 5,5×0,2 + 9,0×0,1) ÷ 1
 
 
 def test_h_pas_de_borne_si_le_palier_change():
     import copy
     e = copy.deepcopy(FAITS["CMT"])
-    e["_controles_ratios_2025"]["ebitda_borne_inferieure"]["valeur"] = 100.0   # 142,9 ÷ 100 = 1,43 : 8,5 → 7,0
-    rb, non = calculer_bilan(e)
+    e["_controles_ratios_2025"]["ebitda_borne_inferieure"]["valeur"] = 50.0   # 70 ÷ 50 = 1,4 : 8,5 → 7,0
+    rb, non = calculer_bilan(e, {"valeur_mdh": 70.0})
     assert "dette_nette_ebitda" not in rb and "palier" in non["dette_nette_ebitda"]
 
 
-# ── règle a : dettes d'acquisition, poste nommé du pont ; dette nette élargie hors note ──
 from pipeline.smart_money import fond_score as fg  # noqa: E402
-from pipeline.smart_money.fond_score_sectoriel import _dette_nette_contestee  # noqa: E402
-
-
-def test_a_poste_admis_et_note_sur_la_dette_stricte():
-    assert "dettes_acquisition" in fg.EXPLICATIONS_ECART_DETTE_ADMISES
-    for s, stricte, elargie in (("AKD", 3370.9, 4267.2), ("CMGP", 48.1, 889.5)):
-        r = FOND[s]["ratios_publies"]
-        assert r["dette_nette"]["valeur"] == stricte                      # la note : inchangée
-        assert r["dette_nette_elargie"]["valeur"] == elargie and r["dette_nette_elargie"]["hors_note"] is True
-
-
-def test_a_akd_rapproche_aux_deux_extremes_de_l_arrondi():
-    en = FAITS["AKD"]["faits"]["endettement_net"]
-    assert (en["valeur"], en["page"]) == (4268.0, 1)
-    assert _dette_nette_contestee(FOND["AKD"]["ratios_publies"]["dette_nette"], FAITS["AKD"]) is None
-    import copy
-    f = copy.deepcopy(FAITS["AKD"])
-    f["faits"]["endettement_net"]["rapprochement"]["elements"][0]["incertitude"] = 120.0   # résidu 2,8 % > 2 %
-    assert "contestée" in _dette_nette_contestee(FOND["AKD"]["ratios_publies"]["dette_nette"], f)
-
-
-def test_a_cmgp_conteste_meme_si_le_pont_etait_declare_etabli():
-    import copy
-    en = FAITS["CMGP"]["faits"]["endettement_net"]
-    assert (en["valeur"], en["page"], en["rapprochement"]["elements"][0]["valeur"]) == (949.0, 1, 841.389)
-    f = copy.deepcopy(FAITS["CMGP"])
-    f["faits"]["endettement_net"]["rapprochement"]["etabli"] = True    # 48,1 + 841,389 = 889,5 : résidu 6,3 %
-    for x in (FAITS["CMGP"], f):
-        assert "contestée" in _dette_nette_contestee(FOND["CMGP"]["ratios_publies"]["dette_nette"], x)
 
 
 # ── règle c : éléments exceptionnels — PER sur le publié, croissance retraitée sur montants ──
