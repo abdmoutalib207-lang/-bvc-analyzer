@@ -2921,14 +2921,14 @@
     },
     "flux_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "raison_null": "aucun tableau des flux de trésorerie dans le dépôt semestriel (bilan, compte de résultat et variation des capitaux propres seulement)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
     },
     "flux_investissement": {
      "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "raison_null": "aucun tableau des flux de trésorerie dans le dépôt semestriel (bilan, compte de résultat et variation des capitaux propres seulement)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
@@ -3032,21 +3032,97 @@
      "note": "dépôt du semestre en image : colonne du semestre précédent du dépôt suivant signe imprimé « -201 787 » à l'inverse du signe qui boucle (ensemble − part du groupe = +0.202 MDH) : signe qui boucle retenu"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 18.793357,
+     "unite_source": "DH",
+     "valeur_source": "18 793 357",
+     "document": "AFMA_RFS_juin_2020.pdf",
+     "page": 3,
+     "citation": "Capitaux propres part du groupe 18 793 357 38 649 703",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 18.8,
-      "ms_libelle": "Capitaux propres part du groupe"
+      "resultat": "concordant",
+      "ms_valeur": 18.8
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 34.855894,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "dettes_etablissements_de_credit_non_courantes": {
+       "valeur_mdh": 15.00279,
+       "unite_source": "DH",
+       "valeur_source": "15 002 790",
+       "document": "AFMA_RFS_juin_2020.pdf",
+       "page": 3,
+       "citation": "-Dont dettes envers les établissements de crédit 15 002 790 4 414 280",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "dettes_etablissements_de_credit_courantes": {
+       "valeur_mdh": 38.685228,
+       "unite_source": "DH",
+       "valeur_source": "38 685 228",
+       "document": "AFMA_RFS_juin_2020.pdf",
+       "page": 3,
+       "citation": "-Dont dettes envers les établissements de crédit 38 685 228 42 565 139",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "tresorerie_et_equivalents_actif": {
+       "valeur_mdh": 18.832124,
+       "unite_source": "DH",
+       "valeur_source": "18 832 124",
+       "document": "AFMA_RFS_juin_2020.pdf",
+       "page": 3,
+       "citation": "Trésorerie et équivalent de trésorerie 18 832 124 31 042 486",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "dettes_etablissements_de_credit_non_courantes": "dettes envers les établissements de crédit non courantes",
+      "dettes_etablissements_de_credit_courantes": "dettes envers les établissements de crédit courantes",
+      "tresorerie_et_equivalents_actif": "trésorerie et équivalents (actif) (en déduction)"
+     },
+     "composantes_exclues": [
+      "obligations locatives IFRS 16"
+     ],
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 111.7,
-      "ms_libelle": "Dette nette"
+      "resultat": "ecart",
+      "ms_valeur": 111.7
+     },
+     "arbitrage": "valeur de la pièce retenue : le tiers ajoute les obligations locatives IFRS 16 (recalcul 111.7) ; ligne exclue par notre définition",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     }
    }
@@ -3336,14 +3412,14 @@
     },
     "flux_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "raison_null": "aucun tableau des flux de trésorerie dans le dépôt semestriel (bilan, compte de résultat et variation des capitaux propres seulement)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
     },
     "flux_investissement": {
      "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "raison_null": "aucun tableau des flux de trésorerie dans le dépôt semestriel (bilan, compte de résultat et variation des capitaux propres seulement)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
@@ -3446,21 +3522,97 @@
      "note": "dépôt du semestre en image : colonne du semestre précédent du dépôt suivant signe imprimé « -1 504 589 » à l'inverse du signe qui boucle (ensemble − part du groupe = +1.505 MDH) : signe qui boucle retenu"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 23.895902,
+     "unite_source": "DH",
+     "valeur_source": "23 895 902",
+     "document": "AFMA_S1_22_0.pdf",
+     "page": 1,
+     "citation": "CAPITAUX PROPRES PART DU GROUPE 23 895 902 40 421 769",
+     "entete_colonnes": "30/06/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte)",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 23.9,
-      "ms_libelle": "Capitaux propres part du groupe"
+      "resultat": "concordant",
+      "ms_valeur": 23.9
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "dépôt dont les états de synthèse sont des pages image sans couche texte : non relus dans ce lot",
+     "valeur_mdh": 26.815656,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "dettes_etablissements_de_credit_non_courantes": {
+       "valeur_mdh": 7.971839,
+       "unite_source": "DH",
+       "valeur_source": "7 971 839",
+       "document": "AFMA_S1_22_0.pdf",
+       "page": 1,
+       "citation": "- Dont dettes envers les établissements de crédit 7 971 839 9 903 397",
+       "entete_colonnes": "30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "dettes_etablissements_de_credit_courantes": {
+       "valeur_mdh": 39.413531,
+       "unite_source": "DH",
+       "valeur_source": "39 413 531",
+       "document": "AFMA_S1_22_0.pdf",
+       "page": 1,
+       "citation": "- Dont dettes envers les établissements de crédit 39 413 531 22 583 407",
+       "entete_colonnes": "30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "tresorerie_et_equivalents_actif": {
+       "valeur_mdh": 20.569714,
+       "unite_source": "DH",
+       "valeur_source": "20 569 714",
+       "document": "AFMA_S1_22_0.pdf",
+       "page": 1,
+       "citation": "Trésorerie et équivalent de trésorerie 20 569 714 27 131 937",
+       "entete_colonnes": "30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "dettes_etablissements_de_credit_non_courantes": "dettes envers les établissements de crédit non courantes",
+      "dettes_etablissements_de_credit_courantes": "dettes envers les établissements de crédit courantes",
+      "tresorerie_et_equivalents_actif": "trésorerie et équivalents (actif) (en déduction)"
+     },
+     "composantes_exclues": [
+      "obligations locatives IFRS 16"
+     ],
      "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 109.2,
-      "ms_libelle": "Dette nette"
+      "resultat": "ecart",
+      "ms_valeur": 109.2
+     },
+     "arbitrage": "valeur de la pièce retenue : le tiers ajoute les obligations locatives IFRS 16 (recalcul 109.2) ; ligne exclue par notre définition",
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     }
    }
@@ -4587,13 +4739,35 @@
    "type": "H1",
    "annee_nom_fichier": 2025,
    "libelle_ammc": "Rapports 1er semestre"
+  },
+  "AFMA_RFS_juin_2020.pdf": {
+   "fichier": "AFMA_RFS_juin_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFMA_RFS_juin_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/liste-etats-financiers-emetteurs",
+   "sha256": "1c16765ba79aaeb00743e8024bf0a8a0a4e9abd2de381e57b5deb63c722cc813",
+   "octets": 5777127,
+   "pages": 5,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports 1er semestre"
+  },
+  "AFMA_S1_22_0.pdf": {
+   "fichier": "AFMA_S1_22_0.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/AFMA_S1_22_0.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/liste-etats-financiers-emetteurs",
+   "sha256": "5298e79fd65ad107dc909179c7738f1fee1f1858b22a5a63614fd60393685028",
+   "octets": 3293114,
+   "pages": 4,
+   "type": "H1",
+   "annee_nom_fichier": 2022,
+   "libelle_ammc": "Rapports 1er semestre"
   }
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 150,
+  "remplies": 154,
   "supplementaires_remplis": 17,
-  "ecarts_ms_screener": 15,
-  "note": "AFMA : comptes consolidés (courtage en assurance), exercice au 31/12 ; états en dirhams exacts (en milliers aux semestriels 2024-2026) ; semestres sans tableau des flux."
+  "ecarts_ms_screener": 16,
+  "note": "AFMA : comptes consolidés (courtage en assurance), exercice au 31/12 ; états en dirhams exacts (en milliers aux semestriels 2024-2026) ; semestres sans tableau des flux. ; compléments du lot 13 (24/12/2026), pages image lues sur le rendu"
  }
 }

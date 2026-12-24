@@ -158,6 +158,9 @@ valeur, PUIS seulement comparer.
 | (relevé du 23/12/2026) Dividende absent des rapports de gestion | état C3 des comptes sociaux, « bénéfices distribués par action » : Jet range le dividende dans la colonne de l'exercice auquel il se rapporte, Risma dans celle de l'exercice où il est VERSÉ (« de l'exercice précédent ») ; recouper par les dividendes versés du tableau des flux. Les tableaux de dividendes voisins peuvent être ceux des filiales |
 | (relevé du 23/12/2026) Montant total d'un dividende différent de dividende × actions à la clôture (Jet 2018 : 4,50 × 2 972 380, et non 2 400 000) | augmentation de capital entre la clôture et le paiement : garder les deux nombres, mettre le total en note |
 | (relevé du 23/12/2026) Tiret imprimé pour une composante nulle (Risma 2016, disponibilités « - ») | ne pas créer de composante sans chiffre : la retirer de la formule et l'écrire dans `composantes_exclues` |
+| (lot 13, 24/12) « Aucun tableau des flux » écrit sur la foi du texte extrait, alors que le rapport contient, en pages scannées, les comptes consolidés complets (Afriquia Gaz 2020, 2021) | avant d'écrire une raison définitive, faire la planche-contact des pages sans texte et passer l'OCR sur le mot « flux » ; une page de communiqué en fin de rapport n'est pas le rapport |
+| (lot 13, 24/12) Nombre en dirhams imprimé SANS centimes (HPS, AFMA) lu comme s'il en avait : composante divisée par 100, total juste | le contrôle d'unité du schéma l'attrape ; recalculer chaque composante depuis `valeur_source` |
+| (lot 13, 24/12) « Capitaux propres de l'ensemble » du bilan CMT déjà NET des minoritaires négatifs | part du groupe = capital + primes + réserves + résultat part du groupe ; recouper par ensemble − minoritaires |
 
 ## 3. Contre-vérification (verificateur-finance)
 

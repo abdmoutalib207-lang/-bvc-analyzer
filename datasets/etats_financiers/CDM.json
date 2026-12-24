@@ -1903,7 +1903,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé : ligne « Intérêts minoritaires » imprimée à « - » dans le document (aucun montant)",
+     "raison_null": "aucun intérêt minoritaire : ligne imprimée à « - », résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "non_verifie",
       "ms_valeur": 0.0
@@ -2133,7 +2133,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé : ligne « Intérêts minoritaires » imprimée à « - » dans le document (aucun montant)",
+     "raison_null": "aucun intérêt minoritaire : ligne imprimée à « - », résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "non_verifie",
       "ms_valeur": 0.0
@@ -3396,7 +3396,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé : ligne « Intérêts minoritaires » imprimée à « - » dans le document (aucun montant)",
+     "raison_null": "aucun intérêt minoritaire : ligne imprimée à « - », résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3612,17 +3612,95 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé : ligne « Intérêts minoritaires » imprimée à « - » dans le document (aucun montant)",
+     "raison_null": "aucun intérêt minoritaire : ligne imprimée à « - », résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "non_verifie",
       "ms_valeur": 0.0
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "bilan au 30/06 non lu : dépôt d'origine en image sans texte, comparatif du document suivant à la date de fin d'exercice",
+     "valeur_mdh": 7864.293,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé ; égale à la ligne « Capitaux propres 7 864 293 », part des minoritaires « - »",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "capital_et_reserves_liees": {
+       "valeur_mdh": 4823.451,
+       "unite_source": "KMAD",
+       "valeur_source": "4 823 451",
+       "document": "CDM_S1_25_2.pdf",
+       "page": 4,
+       "citation": "Capital et réserves liées 4 823 451 4 823 451",
+       "entete_colonnes": "30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "reserves_consolidees_part_du_groupe": {
+       "valeur_mdh": 2551.244,
+       "unite_source": "KMAD",
+       "valeur_source": "2 551 244",
+       "document": "CDM_S1_25_2.pdf",
+       "page": 4,
+       "citation": "Réserves consolidées 2 551 244 2 273 030 | Part du groupe 2 551 244 2 273 030",
+       "entete_colonnes": "30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "gains_et_pertes_part_du_groupe": {
+       "valeur_mdh": 44.451,
+       "unite_source": "KMAD",
+       "valeur_source": "44 451",
+       "document": "CDM_S1_25_2.pdf",
+       "page": 4,
+       "citation": "Gains et pertes comptabilisés directement en capitaux propres 44 451 41 423 | Part du groupe 44 451 41 423",
+       "entete_colonnes": "30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "resultat_net_part_du_groupe": {
+       "valeur_mdh": 445.147,
+       "unite_source": "KMAD",
+       "valeur_source": "445 147",
+       "document": "CDM_S1_25_2.pdf",
+       "page": 4,
+       "citation": "Résultat net de l'exercice 445 147 740 949 | Part du groupe 445 147 740 949",
+       "entete_colonnes": "30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "capital_et_reserves_liees": "capital et réserves liées",
+      "reserves_consolidees_part_du_groupe": "réserves consolidées, part du groupe",
+      "gains_et_pertes_part_du_groupe": "gains et pertes comptabilisés directement en capitaux propres, part du groupe",
+      "resultat_net_part_du_groupe": "résultat de l'exercice, part du groupe"
+     },
      "controle_ms": {
-      "resultat": "non_verifie",
+      "resultat": "concordant",
       "ms_valeur": 7864.293
      }
     },
@@ -3631,18 +3709,36 @@
      "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
     },
     "flux_exploitation": {
-     "valeur_mdh": null,
-     "raison_null": "tableau des flux au 30/06 non lu : dépôt d'origine en image sans texte, comparatif du document suivant à la date de fin d'exercice",
+     "valeur_mdh": 383.834,
+     "unite_source": "KMAD",
+     "valeur_source": "383 834",
+     "document": "CDM_S1_25_2.pdf",
+     "page": 4,
+     "citation": "Flux nets de trésorerie généré par l'activité opérationnelle 383 834 1 916 040",
+     "entete_colonnes": "30/06/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte)",
      "controle_ms": {
-      "resultat": "non_verifie",
+      "resultat": "concordant",
       "ms_valeur": 383.834
      }
     },
     "flux_investissement": {
-     "valeur_mdh": null,
-     "raison_null": "tableau des flux au 30/06 non lu : dépôt d'origine en image sans texte, comparatif du document suivant à la date de fin d'exercice",
+     "valeur_mdh": -199.717,
+     "unite_source": "KMAD",
+     "valeur_source": "-199 717",
+     "document": "CDM_S1_25_2.pdf",
+     "page": 4,
+     "citation": "Flux nets de trésorerie lié aux opérations d'investissement -199 717 -372 091",
+     "entete_colonnes": "30/06/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte)",
      "controle_ms": {
-      "resultat": "non_verifie",
+      "resultat": "concordant",
       "ms_valeur": -199.717
      }
     },
@@ -3746,7 +3842,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé : ligne « Intérêts minoritaires » imprimée à « - » dans le document (aucun montant)",
+     "raison_null": "aucun intérêt minoritaire : ligne imprimée à « - », résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "non_verifie",
       "ms_valeur": 0.0
@@ -4043,13 +4139,24 @@
    "type": "H1",
    "annee_nom_fichier": 2026,
    "libelle_ammc": "Rapports 1er semestre"
+  },
+  "CDM_S1_25_2.pdf": {
+   "fichier": "CDM_S1_25_2.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CDM_S1_25_2.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/cdm-rfs-juin-2025",
+   "sha256": "c059e0a960f3dcfdac3ec4954e0cdda1e286139e83ece3f7d197813abfd794b6",
+   "octets": 7423379,
+   "pages": 24,
+   "type": "H1",
+   "annee_nom_fichier": 2025,
+   "libelle_ammc": "Rapports 1er semestre"
   }
  },
  "couverture": {
   "attendues": 198,
-  "remplies": 176,
+  "remplies": 179,
   "supplementaires_remplis": 0,
   "ecarts_ms_screener": 0,
-  "note": "Banque : produit net bancaire (PNB) et résultat brut d'exploitation (RBE), dette nette sans objet. Comptes consolidés IFRS en milliers de dirhams. Le texte extrait du dépôt 2016-2017 est illisible (police encodée) : la page 7 du dépôt 2017 (comptes consolidés 2017 et 2016) est lue sur la page rendue ; l'exercice 2016 y est en colonne comparative. Nombre d'actions et dividende 2017 : avis de réunion et tableau du dépôt 2017. Le semestre 2019 n'a pas de dépôt consolidé propre (lu en colonne comparative du semestre 2020, sans bilan ni flux au 30/06) ; le semestre 2025 est une image sans couche texte (compte de résultat lu en colonne comparative du semestre 2026, bilan, flux et nombre d'actions non lus). Les intérêts minoritaires sont imprimés jusqu'à l'exercice 2023 et au semestre 2023 ; à partir du semestre 2024 la ligne est à « - » (cellules non relevées, part du groupe égale au résultat net). Capitaux propres part du groupe : somme des lignes « part du groupe » du passif consolidé (lignes à « - » omises et dites). Nombre d'actions : total du tableau de répartition du capital, 10 881 214 titres sur toute la période. Dividende par action : colonne de l'exercice du tableau « dividende par action » du dépôt annuel (dividende brut proposé à l'assemblée générale)."
+  "note": "Banque : produit net bancaire (PNB) et résultat brut d'exploitation (RBE), dette nette sans objet. Comptes consolidés IFRS en milliers de dirhams. Le texte extrait du dépôt 2016-2017 est illisible (police encodée) : la page 7 du dépôt 2017 (comptes consolidés 2017 et 2016) est lue sur la page rendue ; l'exercice 2016 y est en colonne comparative. Nombre d'actions et dividende 2017 : avis de réunion et tableau du dépôt 2017. Le semestre 2019 n'a pas de dépôt consolidé propre (lu en colonne comparative du semestre 2020, sans bilan ni flux au 30/06) ; le semestre 2025 est une image sans couche texte (compte de résultat lu en colonne comparative du semestre 2026, bilan, flux et nombre d'actions non lus). Les intérêts minoritaires sont imprimés jusqu'à l'exercice 2023 et au semestre 2023 ; à partir du semestre 2024 la ligne est à « - » (cellules non relevées, part du groupe égale au résultat net). Capitaux propres part du groupe : somme des lignes « part du groupe » du passif consolidé (lignes à « - » omises et dites). Nombre d'actions : total du tableau de répartition du capital, 10 881 214 titres sur toute la période. Dividende par action : colonne de l'exercice du tableau « dividende par action » du dépôt annuel (dividende brut proposé à l'assemblée générale). ; compléments du lot 13 (24/12/2026), pages image lues sur le rendu"
  }
 }

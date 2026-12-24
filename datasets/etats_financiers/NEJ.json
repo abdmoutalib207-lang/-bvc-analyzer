@@ -750,10 +750,61 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, dette nette non calculée sur cette période",
+     "valeur_mdh": -21.159299,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.751887,
+       "unite_source": "DH",
+       "valeur_source": "751 886,68",
+       "document": "Auto_Nejma_RFA_2020.pdf",
+       "page": 25,
+       "citation": "TRESORERIE-PASSIF 751 886,68 121 884 207,17",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 21.911186,
+       "unite_source": "DH",
+       "valeur_source": "21 911 185,77",
+       "document": "Auto_Nejma_RFA_2020.pdf",
+       "page": 24,
+       "citation": "TRESORERIE-ACTIF 21 911 185,77 21 911 185,77 49 482 517,52",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+     },
+     "composantes_exclues": [
+      "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
+      "crédit-bail et location : aucune ligne isolée au bilan social",
+      "titres et valeurs de placement (10 019 764,97 DH) : non déduits, comme pour les périodes consolidées"
+     ],
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -922,10 +973,62 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, dette nette non calculée sur cette période",
+     "valeur_mdh": -34.718058,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 0.0,
+       "unite_source": "DH",
+       "valeur_source": "0,00",
+       "document": "Auto_Nejma_RFA_2021.pdf",
+       "page": 40,
+       "citation": "TOTAL III 0,00 751 886,68",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "total de la trésorerie passif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 34.718058,
+       "unite_source": "DH",
+       "valeur_source": "34 718 058,02",
+       "document": "Auto_Nejma_RFA_2021.pdf",
+       "page": 40,
+       "citation": "Trésorerie - actif 34 718 058,02 34 718 058,02 21 911 185,77",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+     },
+     "composantes_exclues": [
+      "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
+      "crédit-bail et location : aucune ligne isolée au bilan social",
+      "titres et valeurs de placement (427 847 767,48 DH) : non déduits, comme pour les périodes consolidées"
+     ],
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -1096,10 +1199,45 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, dette nette non calculée sur cette période",
+     "valeur_mdh": -40.230345,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 40.230345,
+       "unite_source": "DH",
+       "valeur_source": "40 230 345,28",
+       "document": "Auto_Nejma_RFA_2022.pdf",
+       "page": 41,
+       "citation": "Trésorerie - Actif 40 230 345,28 40 230 345,28 34 718 058,02",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+     },
+     "composantes_exclues": [
+      "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
+      "crédit-bail et location : aucune ligne isolée au bilan social",
+      "trésorerie passif : ligne imprimée sans montant au bilan (aucune)",
+      "titres et valeurs de placement (278 375 309,61 DH) : non déduits, comme pour les périodes consolidées"
+     ],
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -1356,7 +1494,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : aucune ligne de minoritaires aux états consolidés (résultat de l'ensemble = part du groupe)",
+     "raison_null": "aucun intérêt minoritaire : aucune ligne aux états consolidés, résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1601,7 +1739,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : aucune ligne de minoritaires aux états consolidés (résultat de l'ensemble = part du groupe)",
+     "raison_null": "aucun intérêt minoritaire : aucune ligne aux états consolidés, résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1846,7 +1984,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : aucune ligne de minoritaires aux états consolidés (résultat de l'ensemble = part du groupe)",
+     "raison_null": "aucun intérêt minoritaire : aucune ligne aux états consolidés, résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1894,7 +2032,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "image sans texte : le dépôt du S1 2019 est une image, non lu ; le comparatif du dépôt de juin 2020 est lui aussi une image",
+     "raison_null": "image sans texte : dépôt du S1 2019",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -2045,17 +2183,79 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "bilan au 30/06/2020 : le dépôt du S1 2020 est une image sans texte, et le comparatif du dépôt suivant est le bilan de fin d'exercice",
+     "valeur_mdh": 868.759259,
+     "unite_source": "DH",
+     "valeur_source": "868 759 259,00",
+     "document": "Auto_Nejma_RFS_juin_2020.pdf",
+     "page": 4,
+     "citation": "Total des capitaux propres (A) 868 759 259,00 925 859 922,06",
+     "entete_colonnes": "Exercice | Exercice précédent au 31/12/19",
+     "perimetre": "social",
+     "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (page image sans couche texte) ; capitaux propres du bilan SOCIAL : pas de part du groupe, comptes non consolidés",
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, dette nette non calculée sur cette période",
+     "valeur_mdh": 347.669082,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 359.344116,
+       "unite_source": "DH",
+       "valeur_source": "359 344 115,81",
+       "document": "Auto_Nejma_RFS_juin_2020.pdf",
+       "page": 4,
+       "citation": "TRESORERIE-PASSIF 359 344 115,81 121 884 207,17",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 11.675034,
+       "unite_source": "DH",
+       "valeur_source": "11 675 034,25",
+       "document": "Auto_Nejma_RFS_juin_2020.pdf",
+       "page": 3,
+       "citation": "TRESORERIE-ACTIF 11 675 034,25 11 675 034,25 49 482 517,52",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+     },
+     "composantes_exclues": [
+      "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
+      "crédit-bail et location : aucune ligne isolée au bilan social"
+     ],
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2207,10 +2407,60 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, dette nette non calculée sur cette période",
+     "valeur_mdh": 25.810241,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 41.351695,
+       "unite_source": "DH",
+       "valeur_source": "41 351 694,69",
+       "document": "Auto Nejma_RFS_2021.pdf",
+       "page": 4,
+       "citation": "TRESORERIE-PASSIF 41 351 694,69 751 886,68",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 15.541454,
+       "unite_source": "DH",
+       "valeur_source": "15 541 453,63",
+       "document": "Auto Nejma_RFS_2021.pdf",
+       "page": 3,
+       "citation": "TRESORERIE-ACTIF 15 541 453,63 15 541 453,63 21 911 185,77",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+     },
+     "composantes_exclues": [
+      "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
+      "crédit-bail et location : aucune ligne isolée au bilan social"
+     ],
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2362,10 +2612,45 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, dette nette non calculée sur cette période",
+     "valeur_mdh": -29.359382,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "- tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "tresorerie_actif": {
+       "valeur_mdh": 29.359382,
+       "unite_source": "DH",
+       "valeur_source": "29 359 381,80",
+       "document": "Auto_Nejma_RFS_juin_22.pdf",
+       "page": 7,
+       "citation": "TRÉSORERIE-ACTIF 29 359 381,80 29 359 381,80 34 718 058,02",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+     },
+     "composantes_exclues": [
+      "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
+      "crédit-bail et location : aucune ligne isolée au bilan social",
+      "trésorerie passif : ligne imprimée sans montant au bilan (aucune)",
+      "titres et valeurs de placement (324 534 482,39 DH) : non déduits, comme pour les périodes consolidées"
+     ],
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2518,10 +2803,62 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : comptes sociaux, dette nette non calculée sur cette période",
+     "valeur_mdh": -7.671003,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "tresorerie_passif": {
+       "valeur_mdh": 3.914638,
+       "unite_source": "DH",
+       "valeur_source": "3 914 638,37",
+       "document": "Auto_Nejma_RFS_2023.pdf",
+       "page": 8,
+       "citation": "Total III 3 914 638,37",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "note": "total de la trésorerie passif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "tresorerie_actif": {
+       "valeur_mdh": 11.585641,
+       "unite_source": "DH",
+       "valeur_source": "11 585 641,19",
+       "document": "Auto_Nejma_RFS_2023.pdf",
+       "page": 7,
+       "citation": "TRÉSORERIE-ACTIF 11 585 641,19 11 585 641,19 40 230 345,28",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "tresorerie_passif": "trésorerie passif",
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+     },
+     "composantes_exclues": [
+      "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
+      "crédit-bail et location : aucune ligne isolée au bilan social",
+      "titres et valeurs de placement (202 602 416,30 DH) : non déduits, comme pour les périodes consolidées"
+     ],
      "controle_ms": {
-      "resultat": "absent_ms"
+      "resultat": "non_verifie",
+      "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+     },
+     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "definition_unique": {
+      "date": "2026-12-20",
+      "etat": "non_verifiee"
      }
     },
     "flux_exploitation": {
@@ -2760,7 +3097,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : aucune ligne de minoritaires aux états consolidés (résultat de l'ensemble = part du groupe)",
+     "raison_null": "aucun intérêt minoritaire : aucune ligne aux états consolidés, résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -2987,7 +3324,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : aucune ligne de minoritaires aux états consolidés (résultat de l'ensemble = part du groupe)",
+     "raison_null": "aucun intérêt minoritaire : aucune ligne aux états consolidés, résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3216,7 +3553,7 @@
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "non relevé dans ce lot : aucune ligne de minoritaires aux états consolidés (résultat de l'ensemble = part du groupe)",
+     "raison_null": "aucun intérêt minoritaire : aucune ligne aux états consolidés, résultat de l'ensemble égal à la part du groupe",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3393,13 +3730,24 @@
    "type": "H1",
    "annee_nom_fichier": 2023,
    "libelle_ammc": "Rapports 1er semestre 2023"
+  },
+  "Auto_Nejma_RFS_juin_2020.pdf": {
+   "fichier": "Auto_Nejma_RFS_juin_2020.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/Auto_Nejma_RFS_juin_2020.pdf",
+   "page_emetteur_ammc": "https://www.ammc.ma/fr/espace-emetteurs/etats-financiers/auto-nejma-rfs-juin-2020",
+   "sha256": "233df3e1f11253e2fdf9a4a41eb76bc837a42ef719c17562234fd5180e3a716e",
+   "octets": 5290556,
+   "pages": 13,
+   "type": "H1",
+   "annee_nom_fichier": 2020,
+   "libelle_ammc": "Rapports 1er semestre"
   }
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 100,
+  "remplies": 108,
   "supplementaires_remplis": 0,
   "ecarts_ms_screener": 0,
-  "note": "PÉRIMÈTRE PAR PÉRIODE : consolidé (normes marocaines, avis n°5 du CNC, en KMAD) pour FY2023, FY2024, FY2025, S1 2024, S1 2025 et S1 2026 ; SOCIAL (plan comptable marocain, en dirhams exacts) pour FY2016-FY2022 et S1 2020-S1 2023, car Auto Nejma ne publie de comptes consolidés qu'à partir de l'exercice 2023. Une série qui mêle les deux n'est pas comparable : le résultat net social 2025 est de 300,0 MDH contre 324,2 consolidé. Pour les périodes sociales, resultat_net_ensemble est le résultat net social, capitaux_propres_part_groupe est le total des capitaux propres du bilan social (A), il n'y a ni part du groupe, ni minoritaires, ni tableau des flux (« sans objet »), et le chiffre d'affaires est la somme des ventes de marchandises et des ventes de biens et services produits (le CPC social n'imprime pas de total). MASI Screener ne publie que le consolidé 2023+ : aucun contrôle tiers sur les périodes sociales (sauf recoupements de texte : CA S1 2021 « 1 099,9 MDHS », S1 2022 « baisse de 12 % »). FY2017 et FY2019 : colonne comparative des dépôts 2018 et RFA 2020 (statut comparatif, pas de dépôt d'origine dans la liste AMMC) ; S1 2020 : colonne comparative du dépôt de juin 2021 (compte de résultat seul, le comparatif du bilan est celui du 31/12) ; S1 2019 : dépôt en image, non lu. Le consolidé 2022 existe en colonne comparative (et pro forma) du RFA 2023 : non relevé, FY2022 est lu en social dans son dépôt d'origine. Dans le dépôt du S1 2024 les colonnes comparatives du compte de résultat portent un en-tête illisible (deux colonnes « 30 juin 2024 » sans date) : le S1 2023 consolidé n'est pas relevé. ⚠ Le tableau des flux du S1 2026 a ses colonnes inversées par rapport à son en-tête (la colonne « 30/06/2026 » porte le résultat net 146 966 du S1 2025) : la valeur retenue est celle de la 2e colonne, recoupée à MASI Screener (−235,6). Dette nette consolidée = dettes financières + trésorerie-passif − disponibilités ; les titres et valeurs de placement ne sont pas déduits parce que le tableau des flux ne les compte pas dans la trésorerie (92,1 MDH au 31/12/2025 contre 363,2 de titres) ; les obligations de crédit-bail sont comprises dans les dettes financières sans montant isolé dans la note citée. Les dettes calculées concordent avec MASI Screener (FY2023 445,0 ; FY2024 330,0 ; FY2025 544,4 ; S1 2026 1 040,5). Aucune ligne EBE aux états de l'émetteur."
+  "note": "PÉRIMÈTRE PAR PÉRIODE : consolidé (normes marocaines, avis n°5 du CNC, en KMAD) pour FY2023, FY2024, FY2025, S1 2024, S1 2025 et S1 2026 ; SOCIAL (plan comptable marocain, en dirhams exacts) pour FY2016-FY2022 et S1 2020-S1 2023, car Auto Nejma ne publie de comptes consolidés qu'à partir de l'exercice 2023. Une série qui mêle les deux n'est pas comparable : le résultat net social 2025 est de 300,0 MDH contre 324,2 consolidé. Pour les périodes sociales, resultat_net_ensemble est le résultat net social, capitaux_propres_part_groupe est le total des capitaux propres du bilan social (A), il n'y a ni part du groupe, ni minoritaires, ni tableau des flux (« sans objet »), et le chiffre d'affaires est la somme des ventes de marchandises et des ventes de biens et services produits (le CPC social n'imprime pas de total). MASI Screener ne publie que le consolidé 2023+ : aucun contrôle tiers sur les périodes sociales (sauf recoupements de texte : CA S1 2021 « 1 099,9 MDHS », S1 2022 « baisse de 12 % »). FY2017 et FY2019 : colonne comparative des dépôts 2018 et RFA 2020 (statut comparatif, pas de dépôt d'origine dans la liste AMMC) ; S1 2020 : colonne comparative du dépôt de juin 2021 (compte de résultat seul, le comparatif du bilan est celui du 31/12) ; S1 2019 : dépôt en image, non lu. Le consolidé 2022 existe en colonne comparative (et pro forma) du RFA 2023 : non relevé, FY2022 est lu en social dans son dépôt d'origine. Dans le dépôt du S1 2024 les colonnes comparatives du compte de résultat portent un en-tête illisible (deux colonnes « 30 juin 2024 » sans date) : le S1 2023 consolidé n'est pas relevé. ⚠ Le tableau des flux du S1 2026 a ses colonnes inversées par rapport à son en-tête (la colonne « 30/06/2026 » porte le résultat net 146 966 du S1 2025) : la valeur retenue est celle de la 2e colonne, recoupée à MASI Screener (−235,6). Dette nette consolidée = dettes financières + trésorerie-passif − disponibilités ; les titres et valeurs de placement ne sont pas déduits parce que le tableau des flux ne les compte pas dans la trésorerie (92,1 MDH au 31/12/2025 contre 363,2 de titres) ; les obligations de crédit-bail sont comprises dans les dettes financières sans montant isolé dans la note citée. Les dettes calculées concordent avec MASI Screener (FY2023 445,0 ; FY2024 330,0 ; FY2025 544,4 ; S1 2026 1 040,5). Aucune ligne EBE aux états de l'émetteur. ; compléments du lot 13 (24/12/2026), pages image lues sur le rendu"
  }
 }
