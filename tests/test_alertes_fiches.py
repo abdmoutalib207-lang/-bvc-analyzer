@@ -78,8 +78,8 @@ def test_la_reserve_des_commissaires_passe_en_tete():
 def test_etats_financiers_ce_qui_change_la_lecture_reste_une_alerte():
     for x in ("Non comparable à 2024 : la comptabilisation a changé.", "rupture de série : IFRS 17",
               "Signe à relire : le relevé signale un nombre sans signe",
-              "Avant la division du nominal du 27/07/2026 (1 action → 10) : à ajuster avant tout rapprochement",
+              "Le document suivant imprime 12 : changement de méthode. Valeur du dépôt d'origine conservée.",
               "Dette nette comprend des dettes de location non isolées dans la pièce."):
         assert E._est_alerte(x), x
-    for x in (E.R_SOCIAL, E.R_COMPARATIF, E.R_PRESUME, "Page image, lue sur le rendu ; colonne comparative des comptes 2018."):
+    for x in ("Retraité au comparatif du dépôt suivant : 2 843 ; la valeur du dépôt d'origine est conservée.", E.R_SOCIAL, E.R_COMPARATIF, E.R_PRESUME, "Page image, lue sur le rendu ; colonne comparative des comptes 2018."):
         assert not E._est_alerte(x), x
