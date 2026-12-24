@@ -259,8 +259,9 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues ; crédit-bail non chiffré pour cette date (voir réserve)"
+     },
+     "reserve": "crédit-bail et billets de trésorerie non compris : aucun tableau d'endettement relevé pour cette date"
     },
     "flux_exploitation": {
      "valeur_mdh": -74.042386,
@@ -556,9 +557,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 489.405392,
+     "valeur_mdh": 738.685392,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFA_2019_0.pdf p.71). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -608,12 +609,46 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 204.28,
+       "valeur_source": "204,28",
+       "citation": "ENCOURS DE CREDIT BAIL 204,28",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFA_2019_0.pdf",
+       "page": 71,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 45.0,
+       "valeur_source": "45,00",
+       "citation": "BILLET TRESORERIE 45,00",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFA_2019_0.pdf",
+       "page": 71,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -621,15 +656,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 489.4
+      "ms_valeur": 489.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 489,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (249,280 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 489.4
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_Contractors_RFA_2019_0.pdf p.71) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 489.405392,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 489,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (249,280 MDH)"
     },
     "nombre_actions": {
      "valeur_mdh": null,
@@ -650,6 +693,22 @@
      "referentiel": "normes marocaines (CNC) — comptes consolidés",
      "statut": "lu_dans_document_ulterieur_comparatif",
      "note": "bénéfices distribués imprimés dans la même colonne : 14.400.000,00 DH, versés en 2018 (tableau des flux 2018)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 738.69,
+     "valeur_source": "738,69",
+     "citation": "EN (DF - TN - TVP + CB + BT) 738,69",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_Contractors_RFA_2019_0.pdf",
+     "page": 71,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -849,9 +908,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 610.812234,
+     "valeur_mdh": 914.872234,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFA_2019_0.pdf p.71). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -904,12 +963,46 @@
         "resultat": "non_verifie",
         "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 254.06,
+       "valeur_source": "254,06",
+       "citation": "ENCOURS DE CREDIT BAIL 254,06",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFA_2019_0.pdf",
+       "page": 71,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 50.0,
+       "valeur_source": "50,00",
+       "citation": "BILLET TRESORERIE 50,00",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFA_2019_0.pdf",
+       "page": 71,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -917,15 +1010,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 610.8
+      "ms_valeur": 610.8,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 610,800 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (304,060 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 610.8
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_Contractors_RFA_2019_0.pdf p.71) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 610.812234,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 610,800 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (304,060 MDH)"
     },
     "flux_exploitation": {
      "valeur_mdh": -53.737196,
@@ -1005,6 +1106,22 @@
      "referentiel": "normes marocaines (CNC) — comptes consolidés",
      "statut": "lu_dans_document_ulterieur_comparatif",
      "note": "bénéfices distribués imprimés dans la même colonne : 13.375.710,00 DH, versés en 2019 aux 2 972 380 actions existant après l'augmentation de capital de janvier 2019, et non aux 2 400 000 du 31/12/2018",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 914.87,
+     "valeur_source": "914,87",
+     "citation": "EN (DF - TN - TVP + CB + BT) 914,87",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_Contractors_RFA_2019_0.pdf",
+     "page": 71,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1205,9 +1322,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 556.91862,
+     "valeur_mdh": 864.18862,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFA_2019_0.pdf p.71). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -1260,12 +1377,46 @@
         "resultat": "non_verifie",
         "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 226.27,
+       "valeur_source": "226,27",
+       "citation": "ENCOURS DE CREDIT BAIL 226,27",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFA_2019_0.pdf",
+       "page": 71,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 81.0,
+       "valeur_source": "81,00",
+       "citation": "BILLET TRESORERIE 81,00",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFA_2019_0.pdf",
+       "page": 71,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -1273,15 +1424,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 556.9
+      "ms_valeur": 556.9,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 556,900 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (307,270 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 556.9
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.3) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_Contractors_RFA_2019_0.pdf p.71) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 556.91862,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 556,900 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (307,270 MDH)"
     },
     "flux_exploitation": {
      "valeur_mdh": -84.71492,
@@ -1363,6 +1522,22 @@
      "referentiel": "normes marocaines (CNC) — comptes consolidés",
      "statut": "publie",
      "note": "lu sur le rendu de la page (états en image) ; résolution d'affectation du résultat de la société mère",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 864.19,
+     "valeur_source": "864,19",
+     "citation": "EN (DF - TN - TVP + CB + BT) 864,19",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_Contractors_RFA_2019_0.pdf",
+     "page": 71,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1563,9 +1738,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 791.376201,
+     "valeur_mdh": 1017.186201,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_contractors_RFA_2020.pdf p.138). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -1618,29 +1793,53 @@
         "resultat": "non_verifie",
         "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 225.81,
+       "valeur_source": "225,81",
+       "citation": "ENCOURS DE CREDIT BAIL 225,81",
+       "unite_source": "MDH",
+       "document": "Jet_contractors_RFA_2020.pdf",
+       "page": 138,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
       "provisions durables",
-      "subventions d'investissement",
-      "contrats de crédit-bail, tenus hors du bilan : 207,9 millions de DH de redevances restant à payer au 31/12/2020 (58 121 175,18 à moins d'un an, 149 784 480,86 à plus d'un an ; rapport 2020, page 56)"
+      "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 791.4
+      "ms_valeur": 791.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 791,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (225,810 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 791.4
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.44) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, Jet_contractors_RFA_2020.pdf p.138) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 791.376201,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 791,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (225,810 MDH)"
     },
     "flux_exploitation": {
      "valeur_mdh": -202.180143,
@@ -1722,6 +1921,22 @@
      "referentiel": "normes marocaines (CNC) — comptes consolidés",
      "statut": "lu_dans_document_ulterieur_comparatif",
      "note": "le tableau nomme par erreur « résultat net de l'exercice 2021 » le résultat affecté, qui est celui de 2020 ; report à nouveau après affectation (431,602,868.49) égal au report à nouveau antérieur de la résolution suivante",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1017.19,
+     "valeur_source": "1 017,19",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 017,19",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_contractors_RFA_2020.pdf",
+     "page": 138,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -1964,9 +2179,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 766.350712,
+     "valeur_mdh": 972.938129,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_contractors_RFS_juin_22.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -2016,12 +2231,30 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 206.587417,
+       "valeur_source": "206 587 417,43",
+       "citation": "ENCOURS DE CREDIT BAIL 206 587 417,43",
+       "unite_source": "DH",
+       "document": "Jet_contractors_RFS_juin_22.pdf",
+       "page": 18,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       },
+       "note": "tableau en image : lu sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -2029,15 +2262,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 766.4
+      "ms_valeur": 766.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 766,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (206,587 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 766.4
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.40) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, Jet_contractors_RFS_juin_22.pdf p.18) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 766.350712,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 766,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (206,587 MDH)"
     },
     "nombre_actions": {
      "valeur_mdh": 3029522.0,
@@ -2071,6 +2312,23 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 972.93813,
+     "valeur_source": "972 938 129,61",
+     "citation": "EN (DF - TN - TVP + CB + BT) 972 938 129,61",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "DH",
+     "document": "Jet_contractors_RFS_juin_22.pdf",
+     "page": 18,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "tableau en image : lu sur le rendu de la page"
     }
    }
   },
@@ -2274,9 +2532,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 665.496678,
+     "valeur_mdh": 846.106678,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_contractors_RFA_2024.pdf p.35). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -2326,12 +2584,29 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 180.61,
+       "valeur_source": "180,61",
+       "citation": "ENCOURS DE CREDIT BAIL 180,61",
+       "unite_source": "MDH",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 35,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -2339,15 +2614,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 665.5
+      "ms_valeur": 665.5,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 665,500 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (180,610 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 665.5
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.40) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, Jet_contractors_RFA_2024.pdf p.35) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 665.496678,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 665,500 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (180,610 MDH)"
     },
     "nombre_actions": {
      "valeur_mdh": 3029522.0,
@@ -2378,6 +2661,22 @@
      "referentiel": "normes marocaines (CNC) — comptes consolidés",
      "statut": "publie",
      "note": "résolution d'affectation du résultat de la société mère",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 846.11,
+     "valeur_source": "846,11",
+     "citation": "EN (DF - TN - TVP + CB + BT) 846,11",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_contractors_RFA_2024.pdf",
+     "page": 35,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -2584,9 +2883,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 750.360608,
+     "valeur_mdh": 1001.665791,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFA_2025_compressed.pdf p.47). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -2636,12 +2935,46 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 151.305183,
+       "valeur_source": "151 305 182,54",
+       "citation": "ENCOURS DE CREDIT BAIL 151 305 182,54",
+       "unite_source": "DH",
+       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+       "page": 47,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 100.0,
+       "valeur_source": "100 000 000,00",
+       "citation": "BILLET TRESORERIE 100 000 000,00",
+       "unite_source": "DH",
+       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+       "page": 47,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -2649,15 +2982,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 750.4
+      "ms_valeur": 750.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 750,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (251,305 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 750.4
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.46) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_Contractors_RFA_2025_compressed.pdf p.47) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 750.360608,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 750,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (251,305 MDH)"
     },
     "nombre_actions": {
      "valeur_mdh": 3029522.0,
@@ -2691,6 +3032,22 @@
      "controle_ms": {
       "resultat": "absent_ms",
       "ms_brut": "—"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1001.66579,
+     "valeur_source": "1 001 665 790,18",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 001 665 790,18",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "DH",
+     "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+     "page": 47,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2895,9 +3252,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 716.566417,
+     "valeur_mdh": 999.906417,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_contractors_RFA_2024.pdf p.35). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -2947,12 +3304,46 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 179.34,
+       "valeur_source": "179,34",
+       "citation": "ENCOURS DE CREDIT BAIL 179,34",
+       "unite_source": "MDH",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 35,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 104.0,
+       "valeur_source": "104,00",
+       "citation": "BILLET TRESORERIE 104,00",
+       "unite_source": "MDH",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 35,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -2960,15 +3351,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 716.6
+      "ms_valeur": 716.6,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 716,600 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (283,340 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 716.6
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.46) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_contractors_RFA_2024.pdf p.35) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 716.566417,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 716,600 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (283,340 MDH)"
     },
     "nombre_actions": {
      "valeur_mdh": 3029522.0,
@@ -3002,6 +3401,22 @@
      "controle_ms": {
       "resultat": "absent_ms",
       "ms_brut": "—"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 999.9,
+     "valeur_source": "999,90",
+     "citation": "EN (DF - TN - TVP + CB + BT) 999,90",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_contractors_RFA_2024.pdf",
+     "page": 35,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -3183,9 +3598,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1341.280391,
+     "valeur_mdh": 1647.887561,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFA_2025_compressed.pdf p.47). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -3238,12 +3653,29 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 306.60717,
+       "valeur_source": "306 607 169,72",
+       "citation": "ENCOURS DE CREDIT BAIL 306 607 169,72",
+       "unite_source": "DH",
+       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+       "page": 47,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -3251,15 +3683,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1341.3
+      "ms_valeur": 1341.3,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 1 341,300 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (306,607 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 1341.3
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "aucun titre de placement au bilan (p.42) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, Jet_Contractors_RFA_2025_compressed.pdf p.47) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 1341.280391,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 1 341,300 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (306,607 MDH)"
     },
     "nombre_actions": {
      "valeur_mdh": 3029522.0,
@@ -3358,6 +3798,22 @@
      "referentiel": "normes marocaines (CNC) — comptes consolidés",
      "statut": "publie",
      "note": "lu sur le rendu de la page (texte extrait illisible ou signes détachés des montants) ; signes vérifiés par la variation de trésorerie, qui boucle au centime",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1647.887561,
+     "valeur_source": "1 647 887 561,01",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 647 887 561,01",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "DH",
+     "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+     "page": 47,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
      "controle_ms": {
       "resultat": "absent_ms"
      }
@@ -3604,8 +4060,9 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues ; crédit-bail non chiffré pour cette date (voir réserve)"
+     },
+     "reserve": "crédit-bail et billets de trésorerie non compris : aucun tableau d'endettement relevé pour cette date"
     },
     "flux_exploitation": {
      "valeur_mdh": -93.321618,
@@ -3872,9 +4329,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 618.993887,
+     "valeur_mdh": 915.135822,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_contractors_RFS_juin_2020.pdf p.33). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -3924,12 +4381,48 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 235.341935,
+       "valeur_source": "235 341 934,62",
+       "citation": "ENCOURS DE CREDIT BAIL 235 341 934,62",
+       "unite_source": "DH",
+       "document": "Jet_contractors_RFS_juin_2020.pdf",
+       "page": 33,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       },
+       "note": "tableau en image : lu sur le rendu de la page"
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 60.8,
+       "valeur_source": "60 800 000,00",
+       "citation": "BILLET TRESORERIE 60 800 000,00",
+       "unite_source": "DH",
+       "document": "Jet_contractors_RFS_juin_2020.pdf",
+       "page": 33,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       },
+       "note": "tableau en image : lu sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -3944,8 +4437,10 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.25) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_contractors_RFS_juin_2020.pdf p.33) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 618.993887,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3968,6 +4463,23 @@
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 915.135821,
+     "valeur_source": "915 135 821,18",
+     "citation": "EN (DF - TN - TVP + CB + BT) 915 135 821,18",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "DH",
+     "document": "Jet_contractors_RFS_juin_2020.pdf",
+     "page": 33,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "tableau en image : lu sur le rendu de la page"
     }
    }
   },
@@ -4154,9 +4666,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 980.017609,
+     "valeur_mdh": 1204.885106,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (JET_CONTRACTORS_RFS_2021.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -4206,12 +4718,29 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 224.867497,
+       "valeur_source": "224 867 496,57",
+       "citation": "ENCOURS DE CREDIT BAIL 224 867 496,57",
+       "unite_source": "DH",
+       "document": "JET_CONTRACTORS_RFS_2021.pdf",
+       "page": 18,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -4226,8 +4755,10 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.11) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, JET_CONTRACTORS_RFS_2021.pdf p.18) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 980.017609,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4249,6 +4780,22 @@
      "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1204.885105,
+     "valeur_source": "1 204 885 105,25",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 204 885 105,25",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "DH",
+     "document": "JET_CONTRACTORS_RFS_2021.pdf",
+     "page": 18,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -4419,9 +4966,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 882.651528,
+     "valeur_mdh": 1061.371886,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_contractors_RFS_juin_22.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -4474,12 +5021,30 @@
         "resultat": "non_verifie",
         "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 178.720358,
+       "valeur_source": "178 720 357,92",
+       "citation": "ENCOURS DE CREDIT BAIL 178 720 357,92",
+       "unite_source": "DH",
+       "document": "Jet_contractors_RFS_juin_22.pdf",
+       "page": 18,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       },
+       "note": "tableau en image : lu sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -4493,8 +5058,10 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.14) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, Jet_contractors_RFS_juin_22.pdf p.18) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 882.651528,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet"
     },
     "flux_exploitation": {
      "valeur_mdh": -107.761514,
@@ -4576,6 +5143,23 @@
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1061.371885,
+     "valeur_source": "1 061 371 885,12",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 061 371 885,12",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "DH",
+     "document": "Jet_contractors_RFS_juin_22.pdf",
+     "page": 18,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "tableau en image : lu sur le rendu de la page"
     }
    }
   },
@@ -4762,9 +5346,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 767.02993,
+     "valeur_mdh": 1041.26993,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_contractors_RFS_S1_23.pdf p.33). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -4814,12 +5398,46 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 174.24,
+       "valeur_source": "174,24",
+       "citation": "ENCOURS DE CREDIT BAIL 174,24",
+       "unite_source": "MDH",
+       "document": "Jet_contractors_RFS_S1_23.pdf",
+       "page": 33,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 100.0,
+       "valeur_source": "100",
+       "citation": "BILLET TRESORERIE 100",
+       "unite_source": "MDH",
+       "document": "Jet_contractors_RFS_S1_23.pdf",
+       "page": 33,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -4834,8 +5452,10 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.25) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_contractors_RFS_S1_23.pdf p.33) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 767.02993,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4857,6 +5477,22 @@
      "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1041.27,
+     "valeur_source": "1 041,27",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 041,27",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_contractors_RFS_S1_23.pdf",
+     "page": 33,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -5013,9 +5649,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 675.103912,
+     "valeur_mdh": 865.253912,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail + billets_de_tresorerie — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFS_juin_24.pdf p.19). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -5065,12 +5701,48 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 130.15,
+       "valeur_source": "130,15",
+       "citation": "ENCOURS DE CREDIT BAIL 130,15",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFS_juin_24.pdf",
+       "page": 19,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       },
+       "note": "tableau en image : lu sur le rendu de la page"
+      },
+      "billets_de_tresorerie": {
+       "valeur_mdh": 60.0,
+       "valeur_source": "60,00",
+       "citation": "BILLET TRESORERIE 60,00",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFS_juin_24.pdf",
+       "page": 19,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       },
+       "note": "tableau en image : lu sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)",
+      "billets_de_tresorerie": "billets de trésorerie émis (rangés par la société dans ses autres créanciers)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -5085,8 +5757,10 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.14) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail et billets de trésorerie compris (tableau de l'émetteur, Jet_Contractors_RFS_juin_24.pdf p.19) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 675.103912,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet"
     },
     "flux_exploitation": {
      "valeur_mdh": 129.376779,
@@ -5175,6 +5849,23 @@
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 865.26,
+     "valeur_source": "865,26",
+     "citation": "EN (DF - TN - TVP + CB + BT) 865,26",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_Contractors_RFS_juin_24.pdf",
+     "page": 19,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "tableau en image : lu sur le rendu de la page"
     }
    }
   },
@@ -5330,9 +6021,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1386.794109,
+     "valeur_mdh": 1540.784109,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFS_S1_25.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -5382,12 +6073,30 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 153.99,
+       "valeur_source": "153,99",
+       "citation": "ENCOURS DE CREDIT BAIL 153,99",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFS_S1_25.pdf",
+       "page": 18,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       },
+       "note": "tableau en image : lu sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -5402,8 +6111,10 @@
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.14) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, Jet_Contractors_RFS_S1_25.pdf p.18) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 1386.794109,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet"
     },
     "flux_exploitation": {
      "valeur_mdh": -475.620126,
@@ -5494,6 +6205,23 @@
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1540.78,
+     "valeur_source": "1 540,78",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 540,78",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_Contractors_RFS_S1_25.pdf",
+     "page": 18,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "note": "tableau en image : lu sur le rendu de la page"
     }
    }
   },
@@ -5649,9 +6377,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1576.369964,
+     "valeur_mdh": 1887.689964,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "formule": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet + encours_credit_bail — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et billets de trésorerie ajoutés, lus dans le tableau d'endettement net de l'émetteur (Jet_Contractors_RFS_S1_26_0.pdf p.15). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -5701,12 +6429,29 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "encours_credit_bail": {
+       "valeur_mdh": 311.32,
+       "valeur_source": "311,32",
+       "citation": "ENCOURS DE CREDIT BAIL 311,32",
+       "unite_source": "MDH",
+       "document": "Jet_Contractors_RFS_S1_26_0.pdf",
+       "page": 15,
+       "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante du tableau d'endettement de l'émetteur, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement (C) du bilan consolidé (emprunts obligataires et autres dettes de financement)",
       "tresorerie_passif": "trésorerie passif (crédits d'escompte, de trésorerie, banques créditrices)",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "encours_credit_bail": "encours de crédit-bail (tableau d'endettement de l'émetteur)"
      },
      "composantes_exclues": [
       "clients créditeurs, avances et acomptes et autres dettes du passif circulant",
@@ -5714,15 +6459,23 @@
       "subventions d'investissement"
      ],
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1576.4
+      "ms_valeur": 1576.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 1 576,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (311,320 MDH)",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 1576.4
+      }
      },
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "conforme",
       "verifie_le": "2026-12-24",
-      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.11) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
-     }
+      "preuve": "crédit-bail compris (tableau de l'émetteur, Jet_Contractors_RFS_S1_26_0.pdf p.15) ; aucun titre de placement au bilan ; résultat égal à l'endettement net publié par la société"
+     },
+     "valeur_avant_alignement": 1576.369964,
+     "formule_avant_alignement": "+ dettes de financement (C) + trésorerie passif − trésorerie actif ; aucun titre et valeur de placement (H) au bilan ; calcul propre au projet",
+     "arbitrage": "écart de définition : le tiers donne 1 576,400 MDH, sans l'encours de crédit-bail ni les billets de trésorerie que la société compte dans son endettement net (311,320 MDH)"
     },
     "flux_exploitation": {
      "valeur_mdh": -173.50678,
@@ -5812,6 +6565,22 @@
      "raison_null": "sans objet : semestre (un dividende se propose au titre d'un exercice)",
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1887.69,
+     "valeur_source": "1 887,69",
+     "citation": "EN (DF - TN - TVP + CB + BT) 1 887,69",
+     "nature": "endettement net publié par l'émetteur : dettes de financement − trésorerie nette − titres de placement + crédit-bail + billets de trésorerie",
+     "unite_source": "MDH",
+     "document": "Jet_Contractors_RFS_S1_26_0.pdf",
+     "page": 15,
+     "entete_colonnes": "tableau « Endettement net » consolidé de l'émetteur",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }

@@ -29,7 +29,7 @@ Une case vide est acceptée si la société n'a pas publié le chiffre, s'il est
 | CFGB | CFG Bank | conforme | 104 | 13 | 0 | 30/06/2026 | — |
 | CIH | CIH Bank | conforme | 104 | 13 | 0 | 3 035 714 actions émises contre argent le 28/07/2026, après le dernier bilan relevé (30/06/2026) : ce produit n'est pas encore dans les fonds propres publiés | — |
 | CIM | Ciments du Maroc | conforme | 117 | 0 | 0 | 30/06/2026 | — |
-| CMGP | CMGP Group | conforme | 37 | 80 | 0 | 31/12/2025 | — |
+| CMGP | CMGP Group | conforme | 39 | 78 | 0 | 31/12/2025 | — |
 | CMT | Minière Touissit | conforme | 117 | 0 | 0 | 30/06/2026 | — |
 | COL | Colorado | conforme | 89 | 28 | 0 | 30/06/2026 | — |
 | CSR | Cosumar | conforme | 117 | 0 | 0 | 30/06/2026 | — |

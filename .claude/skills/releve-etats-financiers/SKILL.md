@@ -167,6 +167,8 @@ valeur, PUIS seulement comparer.
 | (lot 14) Dépôts et cautionnements de locataires rangés dans « Emprunts et dettes financières » (Balima) | la note dit « exclusivement des cautionnements » : ce n'est pas une dette financière ; ne garder que l'emprunt chiffré |
 | (lot 14) Dérivés de couverture inscrits dans les dettes financières (Managem, Cosumar) | les retirer quand la pièce les chiffre, et porter à côté l'endettement publié par la société |
 | (lot 14) Crédit-bail « compris » ou « en plus » ? Akdital : compris (note 4.5, total = ligne du bilan) ; SGTM, T2S : ligne à part | additionner la note et comparer au bilan avant d'ajouter quoi que ce soit |
+| (lot 14) Comptes marocains : encours de crédit-bail et billets de trésorerie HORS des lignes « dettes de financement » et « trésorerie passif » (Jet Contractors : jusqu'à 307 MDH de crédit-bail et 104 MDH de billets, rangés dans « autres créanciers ») | chercher le tableau « Endettement net » du rapport de gestion consolidé (« En (DF − TN − TVP + CB + BT) ») et vérifier que notre dette nette retombe sur son total ; le tableau SOCIAL est souvent sur la page voisine |
+| (lot 14) Rapport semestriel absent de l'AMMC (CMGP S1 2026) alors que le communiqué de résultats y est | ouvrir la liste des communiqués avant d'écrire « document introuvable » ; relever les seules lignes imprimées, avec la réserve « arrondi au million, communiqué » |
 
 ## 3. Contre-vérification (verificateur-finance)
 
