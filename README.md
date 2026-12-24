@@ -57,10 +57,11 @@ Les fondamentaux publiés sur chaque fiche sont d'abord **calculés sur les
 comptes déposés à l'AMMC**, chaque chiffre avec sa page. Ils sont publiés comme
 données ; seul le ROE entre dans le Score BVC :
 
-- **ROIC, dette nette / EBITDA, conversion de trésorerie** — calculés sur les
+- **Dette nette / EBITDA, conversion de trésorerie** — calculés sur les
   comptes 2025 (66 sociétés) ; les alertes affichées lisent la même valeur ;
-- **PER** — cours du jour ÷ bénéfice par action sur douze mois glissants
-  (exercice 2025 + semestre 2026 − semestre 2025), pour 64 sociétés ;
+- **PER** — cours du jour ÷ bénéfice par action du dernier exercice publié ;
+  celui sur douze mois glissants (exercice 2025 + semestre 2026 − semestre 2025)
+  est écrit en second ;
 - **croissance** — celle des comptes semestriels, quand ils ont été lus.
 
 La saisie manuelle de juin n'est plus lue que faute de chiffre publié, et elle

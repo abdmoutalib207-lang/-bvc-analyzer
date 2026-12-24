@@ -106,7 +106,7 @@ G_RES, G_BIL, G_FLUX, G_ACT = "Compte de résultat", "Bilan", "Flux de trésorer
 # (clé, groupe, libellé, libellé banque, unité, bouton du graphique, variation ?)
 LIGNES = (
     ("chiffre_affaires", G_RES, "Chiffre d'affaires", "Produit net bancaire (PNB)", "MDH", True, True),
-    ("ebitda_ajuste", G_RES, "EBITDA ajusté (indicateur de gestion, non audité)", None, "MDH", False, True),
+    ("ebitda_ajuste", G_RES, "EBITDA publié par la société (indicateur de gestion)", None, "MDH", False, True),
     ("ebe", G_RES, "EBE (ligne des états de synthèse)", "Résultat brut d'exploitation (RBE)", "MDH", False, True),
     ("resultat_exploitation_courant", G_RES, "Résultat d'exploitation courant", None, "MDH", False, True),
     ("resultat_exploitation", G_RES, "Résultat d'exploitation", None, "MDH", True, True),
@@ -175,7 +175,7 @@ _RAISONS = (
      "Non relevé : donné comme non publié par un relevé tiers, non reconfirmé par nous dans le document."),
     (r"^EBE comptable",
      "Aucune ligne « EBE » lue dans les états de synthèse ; quand l'émetteur publie un indicateur "
-     "de gestion, il figure à la ligne « EBITDA ajusté »."),
+     "de gestion, il figure à la ligne « EBITDA publié par la société »."),
     (r"^EBITDA/EBE publié non lu dans ce lot",
      "Non relevé : aucun EBITDA ou EBE publié par l'émetteur n'a été lu pour cette période."),
     (r"^ligne « Dette nette » du tableau consolidé non retrouvée",
@@ -196,7 +196,7 @@ _RAISONS = (
     # de la ligne qu'elle concerne, et « non lu » ne devient jamais « absent ».
     (r"^(EBE : aucune ligne|aucune ligne.*EBE)",
      "Aucune ligne « EBE » dans les états consolidés de l'émetteur ; quand il publie un indicateur "
-     "de gestion, il figure à la ligne « EBITDA ajusté »."),
+     "de gestion, il figure à la ligne « EBITDA publié par la société »."),
     (r"^pas de ligne « résultat d'exploitation courant »",
      "Aucune ligne « résultat d'exploitation courant » dans les comptes consolidés de l'émetteur "
      "(présentation aux normes marocaines)."),

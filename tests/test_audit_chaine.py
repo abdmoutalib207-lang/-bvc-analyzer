@@ -388,20 +388,20 @@ def test_le_terminal_ne_lit_que_les_champs_publies():
     assert _erreurs_affichage(SRC) == []
 
 
-def test_les_cinq_composants_sont_trouves_et_lisent_leur_champ():
+def test_les_quatre_composants_sont_trouves_et_lisent_leur_champ():
     """06/11/2026 : `PourquoiNote` (décomposition de la note v5.3) et
     `PastilleNote` (palier v5.3) ont quitté l'écran avec la note v5.3 ;
-    `PastilleBVC` (tranche du Score BVC) et `MesuresBancaires` (sous-mesures
-    bancaires en données) les remplacent dans la liste auditée."""
+    `PastilleBVC` (tranche du Score BVC) les remplace dans la liste auditée. 24/12/2026 : les
+    mesures bancaires calculées cèdent la place aux indicateurs imprimés par les banques."""
     for nom in A.COMPOSANTS_AFFICHAGE:
         assert A._corps(SRC, nom), nom
-    assert "r.note_fond" in A._corps(SRC, "reservePrincipale") and "r.note_fond" in A._corps(SRC, "MesuresBancaires")
+    assert "r.note_fond" in A._corps(SRC, "reservePrincipale")
     assert "r.score_bvc" in A._corps(SRC, "PastilleBVC")
     assert "PourquoiNote" not in A.COMPOSANTS_AFFICHAGE and "PastilleNote" not in A.COMPOSANTS_AFFICHAGE
 
 
 def test_un_composant_qui_lit_une_seconde_source_est_refuse():
-    corps = A._corps(SRC, "MesuresBancaires")
+    corps = A._corps(SRC, "reservePrincipale")
     faux = SRC.replace(corps, corps.replace("r.note_fond", "r.note_fond_metier", 1))
     assert any(i["controle"] == "affichage.seconde_source" for i in _erreurs_affichage(faux))
 

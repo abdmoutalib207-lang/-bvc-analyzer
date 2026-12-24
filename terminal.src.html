@@ -442,17 +442,14 @@ const {useState,useEffect,useMemo,useCallback,useRef} = React;
 
 // ── LIBELLÉS DES TITRES (76) — aucun chiffre ─────────────────────────────────
 // ⚠️ 07/10/2026 : champs `sig` et `sigBvc` retirés de cette table. Le terminal
-// n'affiche plus de mot d'action ; ces libellés figés de juin n'étaient plus
-// lus nulle part (la couleur se lit sur la note). Valeurs dans l'historique git.
+// n'affiche plus de mot d'action.
 // ⚠️ 22/10/2026 (audit du 22/10, lot A) : cette table portait encore cours,
 // variation, PER, P/B, rendement, bear/base/bull, upside, RSI, notes… figés
 // en juin. Mesuré dans le navigateur, data.json en échec (HTTP 503 ou
 // connexion refusée) : le classement listait ses 76 titres avec ces cours
 // (CMT 4350, SMI 6350, IAM 94.81) comme s'ils étaient du jour. Elle ne garde
 // plus que des LIBELLÉS — symbole, nom, secteur — et rien ne s'affiche tant
-// que data.json n'a pas chargé (voir `etatDonnees` dans App). Quand data.json
-// charge, seuls `bvc` et `delta` survivaient à la fusion, lus nulle part.
-// Chiffres d'origine dans l'historique git.
+// que data.json n'a pas chargé (voir `etatDonnees` dans App).
 const STATIC = [
   {symbol:"CMT", name:"Minière Touissit", sector:"Mines"},
   {symbol:"SMI", name:"Société Métallurgique d'Imiter", sector:"Mines"},
@@ -960,14 +957,8 @@ async function fetchMASI(){
 // un RSI qui monte vers 70. Sur les 58 titres en hausse ce jour-là, la note
 // v5.3 a baissé pour 9 ; le Score BVC a baissé pour 8 et monté pour 45.
 //
-// ⚠️ LE MOTEUR A SUIVI LE 06/11/2026 (lot 2) : `v53`, `sig`, `score_fond`,
-// `score_tech`, `poids`, `bonus`, `setup`, `verdict_plafonne` et
-// `score_version` ne sont plus publiés dans data.json, et loadData ne les
-// transporte plus. L'historique de la note v5.3 reste dans
-// pipeline/score_history.json et dans l'historique git. Les vues de pondération (OFFICIEL, 70/30…) recalculaient la
-// note v5.3 : elles partent avec elle, comme les mentions qui n'existaient
-// que pour elle (« non comparable », « couverture partielle », plafond
-// d'illiquidité).
+// Les champs v5.3 ne sont plus publiés (lot 2, 06/11/2026) ; leur historique est
+// dans pipeline/score_history.json et dans git.
 //
 // ⚠️ LES TRANCHES sont celles du backtest (`TRANCHES` de
 // pipeline/backtest_score_descriptif.py) : [0, 40) · [40, 60) · [60, 75) ·
@@ -1207,7 +1198,12 @@ const perNS=(pe,bpa)=>pe!=null&&isFinite(pe)?(pe>PER_MAX_NS?`PER de ${Math.round
 const perTxt=(pe,bpa)=>perNS(pe,bpa)?"n.s.":fmt(pe,1);
 // 19/12/2026 (Sanlam) : un PER ou un P/B « n.s. » DÉCLARÉ par le relevé des
 // comptes (`comptes_s1.ratios_ns`, comptes d'avant une fusion), avec son motif.
-const perNSr=r=>r.comptes_s1?.ratios_ns?.pe||perNS(r.pe,r.bpa_12m??r.bpa);
+// 24/12/2026 : le PER affiché porte sur le dernier exercice publié ; celui sur
+// douze mois (notre addition de deux semestres) vient en second, `pe_12m`.
+const bpaPER=r=>/^exercice/.test(r.pe_base||"")?r.bpa:(r.bpa_12m??r.bpa);
+const libPER=r=>/^12/.test(r.pe_base||"")?"PER 12 mois":/^exercice/.test(r.pe_base||"")?"PER 2025":"PER";
+const per12=r=>/^exercice/.test(r.pe_base||"")&&r.pe_12m_base?`12 mois : ${perTxt(r.pe_12m,r.bpa_12m)}`:null;
+const perNSr=r=>r.comptes_s1?.ratios_ns?.pe||perNS(r.pe,bpaPER(r));
 const perTxtR=r=>perNSr(r)?"n.s.":fmt(r.pe,1);
 const pbNSr=r=>r.comptes_s1?.ratios_ns?.pb||null;
 // ⚠️ UNE SEULE VERSION POUR TOUTES LES FENÊTRES — 09/11/2026. data.json
@@ -1338,7 +1334,7 @@ const GLOSSAIRE={
   date_ancienne:{g:"signes",terme:"⚠ jj/mm",def:"Le cours affiché date de ce jour-là et non de la dernière séance : le titre n'a pas été coté, ou pas relevé, depuis."},
   hist:{g:"signes",terme:"~hist",def:"Historique insuffisant : moins de 15 séances cotées, donc RSI et moyennes mobiles absents, jamais estimés."},
   opa:{g:"signes",terme:"OPA",def:"Offre publique sur les actions de la société, établie sur pièce (visa AMMC, avis de la Bourse) ; prix et période sur la fiche, le Score BVC n'en tient pas compte."},
-  per:{g:"ratios",terme:"PER",def:"Cours divisé par le bénéfice par action réalisé (12 mois glissants ou dernier exercice) ; il ne se compare qu'à celui des sociétés du même secteur."},
+  per:{g:"ratios",terme:"PER",def:"Cours divisé par le bénéfice par action réalisé (dernier exercice publié ; celui sur 12 mois glissants est donné en second) ; il ne se compare qu'à celui des sociétés du même secteur."},
   pb:{g:"ratios",terme:"P/B",def:"Cours divisé par les fonds propres part du groupe par action, relevés dans les derniers comptes : le prix en bourse rapporté à la valeur comptable."},
   roe:{g:"ratios",terme:"ROE",def:"Résultat net part du groupe divisé par les fonds propres, tirés des comptes déposés ; « sans objet » pour un métier où ce rapport ne décrit rien."},
   marge_nette:{g:"ratios",terme:"Marge nette",def:"Résultat net part du groupe divisé par le chiffre d'affaires de la même période, en pourcentage."},
@@ -1510,9 +1506,9 @@ const SOURCES_FOND={faits_ammc:"faits financiers relevés page par page dans les
 const explRatio=(cle,r,price)=>{const src=x=>SOURCES_FOND[x]||x||"source non précisée";const m=r._meta||{};
   if((cle==="pe"||cle==="pb")&&r.comptes_s1?.ratios_ns?.[cle])return r.comptes_s1.ratios_ns[cle];
   if((cle==="pe"||cle==="pb")&&r[cle]==null&&r.ratios_devise?.ratios)return `Comptes publiés en ${r.ratios_devise.devise} : pas de ${cle==="pe"?"PER":"P/B"} en dirhams. Voir juste en dessous, « ratios calculés en ${r.ratios_devise.devise} », au taux BCT daté.`;
-  if(cle==="pe"&&perNS(r.pe,r.bpa_12m??r.bpa))return `${perNS(r.pe,r.bpa_12m??r.bpa)}.${r.pe!=null?`\nCalcul : ${px(price)} DH ÷ BPA ${fmt(r.bpa_12m??r.bpa)} DH${r.pe_base?` (${r.pe_base})`:""} = ${fmt(r.pe,1)}.`:""}`;
+  if(cle==="pe"&&perNS(r.pe,bpaPER(r)))return `${perNS(r.pe,bpaPER(r))}.${r.pe!=null?`\nCalcul : ${px(price)} DH ÷ BPA ${fmt(bpaPER(r))} DH${r.pe_base?` (${r.pe_base})`:""} = ${fmt(r.pe,1)}.`:""}`;
   if(cle==="pe")return r.pe==null?"Pas de PER : pas de bénéfice par action positif tiré des comptes.":
-    `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(r.bpa_12m??r.bpa)} DH${r.pe_base?` (${r.pe_base})`:""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.pe_annuel!=null?` Exercice 2025 seul : ${fmt(r.pe_annuel,1)}.`:""}${r.pe_capitalisation!=null&&r.pe_capitalisation!==r.pe?`\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation,1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).`:""}${r.bpa_reserve?`\n⚠ ${r.bpa_reserve}`:""}`;
+    `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(bpaPER(r))} DH${r.pe_base?` (${r.pe_base})`:""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${per12(r)?`\nSur 12 mois glissants (BPA ${fmt(r.bpa_12m)} DH, ${r.pe_12m_base.replace(/(\d{4})-(\d{2})-(\d{2})/,"$3/$2/$1")}) : ${perTxt(r.pe_12m,r.bpa_12m)}. Calculé par BVC Analyzer : exercice + dernier semestre − même semestre de l'an passé.`:""}${r.pe_capitalisation!=null&&r.pe_capitalisation!==(r.pe_12m??r.pe)?`\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation,1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).`:""}${r.bpa_reserve?`\n⚠ ${r.bpa_reserve}`:""}`;
   if(cle==="pb")return r.pb==null?`Pas de P/B : ${m.pb_motif||"fonds propres non relevés sur pièce"}.`:
     `P/B = cours ÷ fonds propres part du groupe par action${m.pb_fonds_propres_au?` (fonds propres au ${m.pb_fonds_propres_au.split("-").reverse().join("/")}, les plus récents relevés sur pièce)`:""}.\nSource : ${src(m.pb_source)}.${m.pb_reserve?`\n⚠ ${m.pb_reserve}`:""}`;
   // 19/11/2026 (audit Manus) : un 0 relevé sur pièce n'est pas « déjà versé ».
@@ -1539,7 +1535,9 @@ const reservePrincipale=r=>{const m=meta(r),nf=r.note_fond||{};const c=nf.compos
   const MANQUE={qualite:"rentabilité non mesurée",croissance:"croissance non mesurée",valorisation:"valorisation non mesurée (pas de PER)",bilan:"dette nette non publiée par la société"};
   const fin=Object.values(c).find(x=>x.note==null&&/financière|équivalent bancaire/.test(x.motif||""));
   if(fin)return "analyse bancaire partielle : coût du risque, qualité des créances et solvabilité non intégrés";
-  const manque=Object.entries(c).find(([,x])=>x.note==null);
+  /* Un ROE publié mesure la rentabilité : pas de réserve (24/12/2026). */
+  const rp=r.ratios_publies||{},roe=[rp.roe_12m,rp.roe_2025].some(x=>x&&x.valeur!=null);
+  const manque=Object.entries(c).find(([k,x])=>x.note==null&&!(k==="qualite"&&roe));
   if(manque)return MANQUE[manque[0]]||`${manque[0]} non mesurée`;
   return null;};
 /* 19/11/2026 (fiche en trois étages) : la ligne « Liquidité : … échangés par
@@ -1628,24 +1626,9 @@ const DetailConfiance=({r})=>{const m=meta(r);const g=m.garanties;
     {m.conf<g.filter(x=>x.ok).length&&<div style={{color:"#ff8f00",marginTop:6}}>Fiabilité plafonnée en dessous du nombre de garanties remplies (société sans comptes, identité à vérifier, données incomplètes ou titre peu liquide).</div>}
     <div style={{color:"#8892a4",marginTop:6}}>Ce score contrôle les DONNÉES (cours, comptes, historique, liquidité). Il ne dit rien du titre ni de son risque : 5/5 ne veut pas dire « sûr ».</div>
   </Repli>;};
-/* Grille bancaire (20/10/2026) : solvabilité, coût du risque, couverture
-   Bucket 3, coefficient d'exploitation — chacune avec sa valeur, sa période,
-   son calcul et sa pièce, lues dans note_fond.composantes[*].sous_mesures.
-   ⚠️ 06/11/2026 : affichées en DONNÉES. La note sur 10 que le moteur en tire
-   pour la v5.3 n'est plus écrite (le terminal n'affiche plus la v5.3). */
-const SousMesures=({liste})=>{if(!Array.isArray(liste)||!liste.length)return null;
-  return <span style={{display:"block",marginTop:3}}>{liste.map(s=>{
-    const src=[...new Set(Object.values(s.sources||{}).filter(Boolean))];
-    return <span key={s.nom} style={{display:"block",padding:"2px 0 2px 8px",borderLeft:"2px solid #2a3550",marginTop:2}}>
-      <span style={{color:"#c8d3e8"}}>{s.libelle} <b>{fmt(s.valeur,2)} %</b></span>
-      {s.periode&&<span style={{display:"block",color:"#8892a4"}}>Période : {s.periode}</span>}
-      {s.formule&&<span style={{display:"block",color:"#8892a4",overflowWrap:"anywhere"}}>Calcul : {s.formule}</span>}
-      {src.length>0&&<span style={{display:"block",color:"#8892a4",overflowWrap:"anywhere"}}>Source : {src.join(" ; ")}</span>}
-    </span>;})}</span>;};
-const MesuresBancaires=({r})=>{const c=((r.note_fond||{}).composantes)||{};
-  const l=Object.values(c).flatMap(x=>Array.isArray(x.sous_mesures)?x.sous_mesures:[]);
-  if(!l.length)return null;
-  return <Repli titre="Mesures bancaires (comptes publiés)"><SousMesures liste={l}/></Repli>;};
+/* Banques, assurances, sociétés de financement : ni marge nette, ni dette nette
+   (24/12/2026) — produit net bancaire et primes ne sont pas un chiffre d'affaires. */
+const estFinanciere=r=>/^(Banque|Assurance|Finance)/.test(r.sector||"");
 /* Indicateur de confiance ●●●○○ — jamais masqué (spécification CLAUDE.md). */
 const Confiance=({r,sz=11})=>{const {conf}=meta(r);
   const col=conf<=1?"#ff4f5a":conf<=2?"#ff8f00":conf<=3?"#ffd740":"#00e5a0";
@@ -1951,12 +1934,12 @@ const RedFlags=({alertes})=>{
       {ouvert&&(
         <div style={{flexBasis:"100%",background:"#0a1220",border:`1px solid ${c}33`,borderRadius:6,padding:"10px 12px",fontSize:11,lineHeight:1.6,color:"#c8d3e8",marginTop:4}}>
           {!a.evaluable?(
-            <div><b style={{color:"#8892a4"}}>Non évaluable.</b> Aucun ratio de dette ni de rentabilité du capital
+            <div><b style={{color:"#8892a4"}}>Non évaluable.</b> Aucun ratio de dette ni de trésorerie
               ne peut être établi sur les comptes publiés de ce titre (la dette nette n'est retenue que si la société la publie) : on ne peut ni signaler un risque, ni affirmer qu'il n'y en a pas.
               Les chiffres saisis à la main ne sont pas utilisés.</div>
           ):n===0?(
             <div><b style={{color:"#00e5a0"}}>Aucune alerte</b> sur les critères évalués parmi : dette nette publiée par la société / EBITDA,
-              rentabilité du capital face à son coût, marge nette, conversion en trésorerie, surchauffe du RSI.</div>
+              marge nette, conversion en trésorerie, surchauffe du RSI.</div>
           ):(
             <div>
               {L.map((x,k)=>(
@@ -3690,7 +3673,7 @@ const Ranking=({rows,sort,setSort,setSel,setTab,fav=[],toggleFav=()=>{},isWatchl
           // l'a produit, et un score sans sa formule est ininterprétable. Une
           // valeur absente s'écrit vide, jamais 0 ; l'état dit pourquoi.
           const cols=["TICKER BVC","CODE INTERNE","NOM","SECTEUR","PRIX","VAR%","PE","DIV%","RSI_JOUR","DATE_RSI","SCORE_BVC","SEMAINE_SCORE_BVC","ETAT_SCORE_BVC","COUVERTURE_PCT","TRANCHE","VERSION_SCORE_BVC"];
-          const rows_csv=sorted.map(r=>{const s=r.score_bvc||{};const v=valeurBVC(r);return [tk(r),r.symbol,r.name||"",r.sector||"",r.price||"",r.chg||"",(perNS(r.pe,r.bpa_12m??r.bpa)?"n.s.":r.pe?.toFixed(1)||""),r.div?.toFixed(2)||"",r.rsi?.toFixed(1)||"",meta(r).asof||"",v==null?"":String(v),(s.semaine||{}).fin||"",s.etat||"non publié",s.couverture_pct??"",trancheTexte(r),s.version||""];});
+          const rows_csv=sorted.map(r=>{const s=r.score_bvc||{};const v=valeurBVC(r);return [tk(r),r.symbol,r.name||"",r.sector||"",r.price||"",r.chg||"",(perNS(r.pe,bpaPER(r))?"n.s.":r.pe?.toFixed(1)||""),r.div?.toFixed(2)||"",r.rsi?.toFixed(1)||"",meta(r).asof||"",v==null?"":String(v),(s.semaine||{}).fin||"",s.etat||"non publié",s.couverture_pct??"",trancheTexte(r),s.version||""];});
           const csv="﻿"+[cols,...rows_csv].map(r=>r.join(";")).join("\n");
           const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
           const url=URL.createObjectURL(blob);
@@ -3917,10 +3900,9 @@ const Ranking=({rows,sort,setSort,setSel,setTab,fav=[],toggleFav=()=>{},isWatchl
 
 // ── CLASSEMENT PAR PER — 03/11/2026, demande d'Abd Moutalib ─────────────────
 // Lecture seule de data.json : aucun calcul de note, aucun seuil du moteur.
-// Champs lus : `pe` (le PER publié : cours ÷ BPA 12 mois glissants quand les
-// comptes semestriels ont été lus, exercice 2025 sinon), `pe_base` (laquelle
-// des deux), `bpa_12m` ou `bpa` (le BPA QUI A SERVI, choisi d'après
-// `pe_base`), `pe_annuel` et `pe_capitalisation` (affichés en regard),
+// Champs lus : `pe` (le PER publié : cours ÷ BPA du dernier exercice publié,
+// 24/12/2026), `pe_base` (sa période), `bpa` ou `bpa_12m` (le BPA QUI A SERVI,
+// choisi d'après `pe_base`), `pe_12m` (affiché en second),
 // `bpa_reserve`, `sector`, `price`, `_meta.prix_asof|stale|suspendu|
 // comptes_absents`.
 // ⚠️ LE MOTEUR NE PUBLIE JAMAIS DE PER NÉGATIF : `_per()` rend None sur une
@@ -4012,7 +3994,7 @@ const ClassementPER=({rows,setSel,setTab})=>{
         <span style={{fontSize:11,color:"#8892a4"}}>{vus.length} classé{vus.length>1?"s":""} · {nc.length} non classé{nc.length>1?"s":""}{secteur!=="ALL"?` · ${secteur}`:""}</span>
       </div>
       <div className="per-aide" style={{fontSize:11.5,color:"#c8d3e8",lineHeight:1.5,background:"#0d1829",border:"1px solid #1a2540",borderLeft:"3px solid #4db8ff",borderRadius:6,padding:"8px 12px",marginBottom:10,maxWidth:900}}>
-        <b>PER = cours ÷ bénéfice par action (BPA)</b>, réalisé et non prévisionnel : sur 12 mois glissants quand les comptes semestriels ont été lus, sur l'exercice 2025 sinon (colonne « base »).
+        <b>PER = cours ÷ bénéfice par action (BPA)</b>, réalisé et non prévisionnel : sur le dernier exercice publié par la société. Le PER sur 12 mois glissants, calculé avec les comptes du semestre, est écrit en second.
         {" "}<b style={{color:"#4db8ff"}}>Un PER ne se compare qu'à celui de son secteur</b> : une banque, une minière et une foncière n'ont ni la même croissance, ni le même risque, ni la même comptabilité. La médiane du secteur est calculée sur les PER classés dont le cours date de moins de sept jours avant la dernière séance cotée{seance?` (${jjmmaaaa(seance)})`:""}, à partir de {minSecteur} titres ; un PER sur un cours plus ancien reste classé, daté ⚠, mais hors médiane.
         {" "}Un PER bas décrit le prix payé pour le bénéfice passé ; il ne dit rien de l'évolution du titre.
         {" "}<span style={{color:"#8892a4"}}>Non classés : perte (pas de PER), PER absent, PER au-delà de {seuil} (BPA quasi nul), comptes absents, cotation suspendue.</span>
@@ -4060,12 +4042,12 @@ const ClassementPER=({rows,setSel,setTab})=>{
                 <td style={{padding:"8px 8px",textAlign:"right",whiteSpace:"nowrap"}}>
                   <div style={{fontSize:15,fontWeight:700,color:"#e8eef8",fontVariantNumeric:"tabular-nums"}}>{nf(l.pe)}
                     {r.bpa_reserve&&<span title={`Réserve sur le BPA : ${r.bpa_reserve}`} style={{fontSize:10,color:"#ff8f00",marginLeft:3,cursor:"help"}}>⚠</span>}</div>
-                  {r.pe_capitalisation!=null&&r.pe_capitalisation!==l.pe&&<div title="Capitalisation ÷ résultat 12 mois (nombre d'actions actuel) ; le PER ci-dessus porte sur le nombre moyen pondéré de la période (IAS 33)" style={{fontSize:9.5,color:"#8892a4",cursor:"help"}}>cap. {nf(r.pe_capitalisation)}</div>}
+                  {per12(r)&&<div className="per-mobile" style={{fontSize:9.5,color:"#8892a4"}}>{per12(r)}</div>}
                   <div className="per-mobile" style={{fontSize:9.5,color:"#8892a4"}}>BPA {nf(l.bpa,2)}</div>
                   <div className="per-mobile" style={{fontSize:9.5,color:"#6b7a99"}}>{l.base&&l.base.startsWith("12")?"12 mois":l.base||"—"}</div>
                 </td>
                 <td className="per-base" style={{padding:"8px 8px",fontSize:11,color:"#8892a4",whiteSpace:"nowrap"}}>{baseCourte(l.base)}
-                  {l.base&&l.base.startsWith("12")&&r.pe_annuel!=null&&<div style={{fontSize:9.5,color:"#8892a4"}}>exercice 2025 : {nf(r.pe_annuel)}</div>}</td>
+                  {per12(r)&&<div style={{fontSize:9.5,color:"#8892a4"}}>{per12(r)}</div>}</td>
                 <td className="per-bpa" style={{padding:"8px 8px",fontSize:12,color:"#c8d3e8",textAlign:"right",fontVariantNumeric:"tabular-nums"}}>{nf(l.bpa,2)}</td>
                 <td style={{padding:"8px 8px",textAlign:"right",whiteSpace:"nowrap"}}>
                   <div style={{fontSize:12.5,color:"#c8d3e8",fontWeight:600,fontVariantNumeric:"tabular-nums"}}>{nf(l.cours,2)}</div>
@@ -4097,7 +4079,7 @@ const ClassementPER=({rows,setSel,setTab})=>{
         {!nc.length&&<div style={{fontSize:11,color:"#8892a4"}}>Aucun.</div>}
       </div>
       <div style={{marginTop:10,fontSize:10.5,color:"#6b7a99",lineHeight:1.6}}>
-        Source : data.json (PER, base, BPA et cours publiés par le moteur ; médiane calculée à l'écran). « cap. » : capitalisation ÷ résultat 12 mois, quand il diffère du PER par action. ⚠ près d'une date : cours antérieur à la dernière séance cotée. Clic → fiche du titre.
+        Source : data.json (PER, base, BPA et cours publiés par le moteur ; médiane calculée à l'écran). ⚠ près d'une date : cours antérieur à la dernière séance cotée. Clic → fiche du titre.
       </div>
     </div>
   );
@@ -5495,6 +5477,37 @@ const ContexteAssurance=()=>{
     </div>);
 };
 
+// ── INDICATEURS DU MÉTIER — 24/12/2026 (lot 2) ──────────────────────────────
+// Chaque société est lue avec les indicateurs que SON métier publie : banque,
+// assurance, immobilier, BTP, santé… Chiffres IMPRIMÉS par la société, aucun
+// calcul ici ; chaque valeur ouvre son document à la page. Hors Score BVC.
+let IM_P=null;
+const chargerIndicateurs=()=>IM_P||(IM_P=fetch("datasets/indicateurs_metier.json?t="+vpub())
+  .then(x=>x.ok?x.json():null).then(j=>{if(!j)IM_P=null;return j;}).catch(()=>{IM_P=null;return null;}));
+const IndicateursMetier=({sym})=>{
+  const [d,setD]=useState(null);
+  useEffect(()=>{let vivant=true;chargerIndicateurs().then(j=>{if(vivant)setD(j);});return()=>{vivant=false;};},[]);
+  const L=((d||{}).titres||{})[sym];
+  if(!L||!L.length)return null;
+  const P=["2025","S1 2026"].filter(p=>L.some(e=>e.periode===p));
+  const noms=[...new Set(L.map(e=>e.libelle))];
+  return(
+    <div className="carte fiche-indicateurs" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,margin:"10px 0"}}>
+      <div style={EF_TITRE}>Indicateurs du métier <span style={{color:"#00e5a0"}}>publiés par la société</span></div>
+      <table style={{width:"100%",borderCollapse:"collapse",fontSize:12,fontVariantNumeric:"tabular-nums",marginTop:6}}>
+        <thead><tr>{["",...P].map((t,i)=><th key={i} scope="col" style={{color:"#8892a4",fontWeight:400,fontSize:11,textAlign:i?"right":"left",padding:"0 0 5px 6px"}}>{t}</th>)}</tr></thead>
+        <tbody>{noms.map(n=>{const E=P.map(p=>L.find(e=>e.libelle===n&&e.periode===p));const pr=[...new Set(E.filter(e=>e&&e.precision).map(e=>e.precision))];
+          return <tr key={n} style={{borderTop:"1px solid #1a2540"}}>
+            <th scope="row" style={{textAlign:"left",fontWeight:400,color:"#c8d3e8",padding:"7px 0",lineHeight:1.35}}>{n}{pr.map(x=><div key={x} style={{fontSize:10,color:"#8892a4"}}>{x}</div>)}</th>
+            {E.map((e,i)=><td key={i} style={{textAlign:"right",padding:"7px 0 7px 6px",lineHeight:1.35,color:"#8892a4"}}>{e
+              ?<a href={`${e.url}#page=${e.page}`} target="_blank" rel="noopener noreferrer" title={`« ${e.libelle_emetteur} » — ${e.document}, p. ${e.page}`} style={{color:i===P.length-1?"#e8eef8":"#c8d3e8",textDecoration:"none",borderBottom:"1px dotted #4db8ff"}}>{e.texte}</a>
+              :"—"}</td>)}
+          </tr>;})}</tbody>
+      </table>
+      <div style={{fontSize:11,color:"#8892a4",marginTop:8,lineHeight:1.5}}>Chiffres recopiés des documents de la société : touchez une valeur pour ouvrir le document. « — » : non trouvé dans les documents lus. Rien n'entre dans le Score BVC.</div>
+    </div>);
+};
+
 // ── TICKER NEWS (inline dans Detail) ─────────────────────────────────────────
 const TickerNews=({sym})=>{
   const [articles,setArticles]=useState([]);
@@ -5549,7 +5562,7 @@ const DateScore=({s})=>{if(!s)return null;const w=s.semaine||{};
    2025 ») est rendu tel quel : un exercice ne finit pas toujours le 31/12. */
 const arreteComptes=r=>{const b=String((r&&r.pe_base)||"");const iso=/\d{4}-\d{2}-\d{2}/.exec(b);
   return iso?{d:iso[0]}:b?{texte:b}:null;};
-const DatePER=({r})=>{if(r.pe==null&&!perNS(r.pe,r.bpa_12m??r.bpa))return null;const a=arreteComptes(r);
+const DatePER=({r})=>{if(r.pe==null&&!perNS(r.pe,bpaPER(r)))return null;const a=arreteComptes(r);
   return <div>{a&&a.texte
     ?<span className="date-chiffre" data-date="comptes" style={{fontSize:11,color:"#8892a4",lineHeight:1.35}}><Terme id="date_arrete">comptes</Terme> : {a.texte}</span>
     :<DateChiffre quoi="comptes" d={a&&a.d}/>}</div>;};
@@ -5560,8 +5573,8 @@ const DatePER=({r})=>{if(r.pe==null&&!perNS(r.pe,r.bpa_12m??r.bpa))return null;c
    toute la largeur, et non dans une case de 100 px. Le PER porte la date
    d'arrêté de ses comptes ; rendement et capitalisation sont au cours de la
    séance, daté juste au-dessus. */
-const TroisChiffres=({r,price})=>{const [ex,setEx]=useState(null);const bpa=r.bpa_12m??r.bpa;
-  const cases=[["pe",r.pe_base&&r.pe_base.startsWith("12")?"PER 12 mois":"PER",perTxtR(r),!!perNSr(r)],
+const TroisChiffres=({r,price})=>{const [ex,setEx]=useState(null);
+  const cases=[["pe",libPER(r),perTxtR(r),!!perNSr(r)],
     ["div","Rendement du dividende",divFiche(r.div),false],["cap","Capitalisation",r.cap?fmtM(r.cap):"—",false]];
   const texte=ex?explRatio(ex,r,price):null;
   return <div className="trois-chiffres" style={{marginTop:8}}>
@@ -5572,7 +5585,8 @@ const TroisChiffres=({r,price})=>{const [ex,setEx]=useState(null);const bpa=r.bp
             onClick={()=>setEx(x=>x===cle?null:cle)}
             style={{marginLeft:2,border:"none",background:"none",color:ex===cle?"#4db8ff":"#8892a4",fontSize:12,padding:"0 4px",minWidth:24,minHeight:24,cursor:"pointer",verticalAlign:"middle"}}>ⓘ</button>}</div>
           <div style={{fontSize:15,fontWeight:700,color:ns||val==="—"?"#8892a4":"#e8eef8",fontVariantNumeric:"tabular-nums",lineHeight:1.3}}>{lex(val,cle==="pe"&&ns?perNSr(r):undefined)}</div>
-          {cle==="pe"&&<DatePER r={r}/>}
+          {cle==="pe"&&!per12(r)&&<DatePER r={r}/>}
+          {cle==="pe"&&per12(r)&&<div className="per-12m" style={{fontSize:11,color:"#8892a4",lineHeight:1.35}}>{per12(r)}</div>}
           {cle==="pe"&&r.pe_exception&&<div title={`Motif : ${r.pe_exception.motif||"—"} Réserve : ${r.pe_exception.reserve||"—"}`} style={{fontSize:10,color:"#ff8f00",lineHeight:1.3}}>exception : {r.pe_exception.base}</div>}
         </div>);})}
     </div>
@@ -5875,7 +5889,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                 </div>
               </a>;})()}
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
-              {[[r.pe_base&&r.pe_base.startsWith("12")?"PER 12 mois":"PE Ratio",perTxtR(r),perNSr(r)?"#8892a4":"#c8d3e8","pe"],["P/Book",pbNSr(r)?"n.s.":(r.pb!=null?fmt(r.pb):"—"),pbNSr(r)?"#8892a4":"#c8d3e8","pb"],["Dividende",divFiche(r.div),"#c8d3e8","div"],["Cap. Boursière",r.cap?fmtM(r.cap):"—","#4db8ff","cap"]].map(([k,v,c,ratio])=>(
+              {[[libPER(r),perTxtR(r),perNSr(r)?"#8892a4":"#c8d3e8","pe"],["P/Book",pbNSr(r)?"n.s.":(r.pb!=null?fmt(r.pb):"—"),pbNSr(r)?"#8892a4":"#c8d3e8","pb"],["Dividende",divFiche(r.div),"#c8d3e8","div"],["Cap. Boursière",r.cap?fmtM(r.cap):"—","#4db8ff","cap"]].map(([k,v,c,ratio])=>(
                 <div key={k} style={{background:"#0a1220",borderRadius:4,padding:"6px 8px"}}>
                   <div style={{fontSize:8,color:"#8892a4",marginBottom:2,textTransform:"uppercase"}}><Terme id={{pe:"per",pb:"pb",div:"rendement",cap:"capitalisation"}[ratio]}>{k}</Terme><InfoCellule texte={explRatio(ratio,r,price)}/></div>
                   <div style={{fontSize:13,color:c,fontWeight:700}}>{lex(v,ratio==="pe"?perNSr(r)||undefined:ratio==="pb"?pbNSr(r)||undefined:undefined)}</div>
@@ -5883,11 +5897,10 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                       date d'arrêté de ses comptes, le P/B celle de ses fonds propres. */}
                   {ratio==="pe"&&<DatePER r={r}/>}
                   {ratio==="pb"&&r.pb!=null&&meta(r).pb_fonds_propres_au&&<div><DateChiffre quoi="comptes" libelle="fonds propres au" d={meta(r).pb_fonds_propres_au}/></div>}
-                  {/* ⚠️ 29/09 : le PER affiché porte sur douze mois glissants quand
-                      les comptes semestriels ont été lus. L'annuel reste visible :
+                  {/* 24/12/2026 : l'exercice publié d'abord, les douze mois en second —
                       l'écart entre les deux EST l'information (Managem 63 → 30). */}
-                  {ratio==="pe"&&r.pe_base?.startsWith("12")&&r.pe_annuel!=null&&
-                    <div title={`PER sur ${r.pe_base} ; exercice 2025 seul : ${r.pe_annuel}`} style={{fontSize:9,color:"#8892a4",marginTop:1}}>exercice 2025 : {perTxt(r.pe_annuel,r.bpa)}</div>}
+                  {ratio==="pe"&&per12(r)&&
+                    <div className="per-12m" style={{fontSize:10,color:"#8892a4",marginTop:1}}>{per12(r)}</div>}
                   {/* ⚠️ 09/11/2026 : EXCEPTION DÉCLARÉE à la règle c. Le PER 12 mois lit
                       le résultat PUBLIÉ ; un titre qui y déroge (`pe_exception`, lu tel
                       quel dans data.json — Risma : hors éléments non courants) le dit
@@ -5904,7 +5917,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                       qu'un titre. */}
                   {(()=>{const e=(r.rang_secteur||{})[ratio];
                     if(!e) return null;
-                    if(ratio==="pe"&&perNS(r.pe,r.bpa_12m??r.bpa)) return null;   // PER n.s. : pas de rang (19/11)
+                    if(ratio==="pe"&&perNS(r.pe,bpaPER(r))) return null;   // PER n.s. : pas de rang (19/11)
                     if(ratio==="div"&&+r.div===0) return null;   // aucun dividende : « −100 % vs secteur » ne dit rien de plus (19/11)
                     // ⚠️ 19/11/2026 (lot 1.4) : le rang était vert « pas cher » ou
                     // orange « cher » — un jugement que l'écart ne porte pas. Il
@@ -5937,7 +5950,6 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               <RedFlags alertes={r.alertes}/>
             </div>
             <ResumeNote r={r}/>
-            <MesuresBancaires r={r}/>
           </div>
 
           {/* ⚠️ RENTABILITÉ SUR COMPTES PUBLIÉS — 30/09/2026. Calculée par
@@ -5952,7 +5964,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               <div style={{fontSize:9,color:"#8892a4"}}>dépôts AMMC · calculé le {(r.ratios_publies.calcule_le||"").split("-").reverse().join("/")}</div>
             </div>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:7}}>
-              {[["ROE 2025","roe_2025"],["ROE 12 mois","roe_12m"],["Marge nette S1 2026","marge_nette_s1_2026"]].map(([k,cle])=>{
+              {[["ROE 2025","roe_2025"],["ROE 12 mois","roe_12m"],...(estFinanciere(r)?[]:[["Marge nette S1 2026","marge_nette_s1_2026"]])].map(([k,cle])=>{
                 const x=r.ratios_publies[cle];
                 /* ROE sans objet pour ce métier : « sans objet », la raison au survol
                    et au toucher, jamais le chiffre brut (AFM 103,2 %). */
@@ -5971,6 +5983,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               <div title={r.ratios_publies.reserve_cac.source} style={{marginTop:7,padding:"6px 8px",borderRadius:4,background:"rgba(255,143,0,.08)",border:"1px solid rgba(255,143,0,.3)",fontSize:10,color:"#ffb74d",lineHeight:1.4,cursor:"help"}}>
                 <b>⚠ Réserve des commissaires aux comptes</b> — {r.ratios_publies.reserve_cac.texte}
               </div>)}
+          <IndicateursMetier sym={r.symbol||r.ticker}/>
           </div>)}
           </section>
         </div>
@@ -6174,7 +6187,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                 ...(roeCalc?[]:[["ROE 2025",roeSansObjet(r)?"sans objet":r.fwd.roe_25!=null?`${fmt(r.fwd.roe_25,1)}%`:"—",
                   roeSansObjet(r)?"#8892a4":r.fwd.roe_25>=0?"#c8d3e8":"#ff4f5a",
                   roeSansObjet(r)?`ROE sans objet : ${roeSansObjet(r)}`:null]]),
-                ["Marge nette 2025",r.fwd.marge_nette_25!=null?`${fmt(r.fwd.marge_nette_25,1)}%`:"—",r.fwd.marge_nette_25>=0?"#c8d3e8":"#ff4f5a"]];
+                ...(estFinanciere(r)?[]:[["Marge nette 2025",r.fwd.marge_nette_25!=null?`${fmt(r.fwd.marge_nette_25,1)}%`:"—",r.fwd.marge_nette_25>=0?"#c8d3e8":"#ff4f5a"]])];
               return(<>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
               {cases.map(([k,v,c,so])=>{
@@ -6379,7 +6392,7 @@ const Guide=({setTab})=>{
             </dl>
           </div>))}
       </section>
-      <L titre="Classement par PER">PER = cours ÷ bénéfice par action, réalisé (12 mois glissants ou exercice 2025, selon la colonne « base »). <T>Un PER ne se compare qu'à celui de son secteur</T> : la médiane du secteur est donnée à côté, à partir de 4 PER classés. Une perte, un PER absent ou au-delà de 100 (BPA quasi nul), des comptes absents ou une cotation suspendue : le titre n'est pas classé, il est listé à part avec son motif. Un PER bas ne dit rien de l'évolution du titre. <a onClick={()=>setTab&&setTab("per")} style={{color:"#4db8ff",cursor:"pointer",textDecoration:"underline"}}>Ouvrir le classement</a></L>
+      <L titre="Classement par PER">PER = cours ÷ bénéfice par action, réalisé, sur le dernier exercice publié ; celui sur 12 mois glissants est écrit en second. <T>Un PER ne se compare qu'à celui de son secteur</T> : la médiane du secteur est donnée à côté, à partir de 4 PER classés. Une perte, un PER absent ou au-delà de 100 (BPA quasi nul), des comptes absents ou une cotation suspendue : le titre n'est pas classé, il est listé à part avec son motif. Un PER bas ne dit rien de l'évolution du titre. <a onClick={()=>setTab&&setTab("per")} style={{color:"#4db8ff",cursor:"pointer",textDecoration:"underline"}}>Ouvrir le classement</a></L>
       <L titre="Fiabilité des données ●●●○○">Un point par garantie : prix de la dernière séance · fondamentaux réels · historique ≥ 15 séances échangées · comptes déposés à l'AMMC et relevés · liquidité ≥ 100 000 DH par séance. Titre peu liquide : 2/5 au plus.</L>
       <L titre="« X % gagnants (IC) · n cas » — fiche, Signaux techniques">Sur n cas passés à la BVC où le même signal est apparu, X % ont battu le MASI 60 séances après ; IC = fourchette plausible. Plus n est grand, plus c'est solide. Une fréquence passée, pas une promesse.</L>
       <L titre="S/R — supports et résistances du graphique">Tirés de la fenêtre affichée : un creux est un plus-bas sous lequel aucune des 3 séances échangées voisines, de chaque côté, ne descend — un sommet, l'inverse ; creux et sommets à moins de 1,2 % l'un de l'autre font un seul niveau, car un même prix peut avoir été l'un puis l'autre. Il faut au moins 10 séances échangées dans la fenêtre. <T>Contact</T> : un épisode — une ou plusieurs séances échangées consécutives dont la fourchette plus-bas–plus-haut passe à moins de 1,2 % du niveau ; une séance sans échange au milieu ne le coupe pas. La même tolérance de 1,2 % sert à regrouper les points et à compter les contacts, pour tous les titres. <T>Niveaux retenus</T> : les plus touchés de toute la fenêtre, et non les plus proches du cours — au plus 3 au-dessus du dernier cours et 3 au niveau ou en dessous, à partir de 2 contacts ; à égalité, le contact le plus récent, puis le plus proche du cours. <T>Proche du cours</T> : de chaque côté, s'y ajoute au plus un niveau non retenu — le plus proche du cours parmi ceux qui ont au moins 2 contacts, respectent l'écart minimal avec les niveaux affichés et se trouvent à moins de 2 ATR(14) de la dernière clôture. Il est tracé comme les autres et marqué « proche » dans la légende : un niveau moins touché réapparaît quand le cours s'en approche. Au plus 4 niveaux de chaque côté. <T>Écart minimal</T> : deux niveaux tracés sont distants d'au moins 1 ATR(14) relatif du titre — la moyenne des 14 dernières étendues séance (plus-haut − plus-bas, élargi à la clôture précédente) rapportée à la dernière clôture — et jamais de moins de 2,4 % (deux fois la tolérance : en deçà, deux niveaux se partageraient leurs contacts). Un niveau trop proche d'un niveau mieux classé est écarté, pas fusionné. La valeur du titre est écrite sous la légende. <T>Le mot suit la position</T> : au-dessus de la dernière clôture, Résistance ; au niveau ou en dessous, Support. <T>Par-dessus, par-dessous</T> : la clôture de la séance échangée qui précède le contact dit d'où le cours arrive — par-dessus, il joue le rôle de support ; par-dessous, de résistance. <T>Tenu</T> : un support abordé par-dessus dont la clôture de fin d'épisode reste au niveau ou au-dessus (une résistance : abordée par-dessous, clôture au niveau ou en dessous). Un contact venu de l'autre côté n'est ni tenu ni cassé : il est compté à part. <T>Inversion</T> : quand les contacts passent d'un rôle à l'autre une seule fois, la légende l'écrit — « résistance jusqu'au 12/06 (2), support depuis (3, tenu 2) » : le dernier contact dans l'ancien rôle est daté, et chaque rôle porte son nombre de contacts. Quand les rôles ont alterné plusieurs fois, elle ne nomme aucun rôle : elle donne la période des contacts et les comptes par-dessus et par-dessous — « 20 contacts du 12/11/25 au 12/10/26 : 12 par-dessus (tenu 8) · 8 par-dessous ». « Sens inconnu » : contact au début de la fenêtre, ou clôture précédente pile au niveau. <T>Séances écartées</T> : volume nul — le titre n'a pas échangé, ou la bougie a été refaite depuis la seule clôture — et bougie du jour reconstituée depuis le dernier cours. Aucun plus-haut ni plus-bas n'y a été atteint ou mesuré : elles fabriqueraient des creux. Elles restent dessinées. Des séances passées, comptées et datées ; pas un niveau annoncé.</L>
@@ -6792,7 +6805,7 @@ function App(){
         d.tickers.forEach(t=>{m[t.symbol]={
           price:t.price,chg:t.chg,vol:t.vol||0,open:t.open,close:t.close,
           name:t.name,sector:t.sector,code_bvc:t.code_bvc,_meta:t._meta,
-          pe:t.pe,pe_annuel:t.pe_annuel,pe_capitalisation:t.pe_capitalisation,bpa_reserve:t.bpa_reserve,pe_exception:t.pe_exception,bpa:t.bpa,bpa_12m:t.bpa_12m,div_dh:t.div_dh,pe_base:t.pe_base,pb:t.pb,div:t.div,cap:t.cap,fwd:t.fwd,
+          pe:t.pe,pe_annuel:t.pe_annuel,pe_12m:t.pe_12m,pe_12m_base:t.pe_12m_base,pe_capitalisation:t.pe_capitalisation,bpa_reserve:t.bpa_reserve,pe_exception:t.pe_exception,bpa:t.bpa,bpa_12m:t.bpa_12m,div_dh:t.div_dh,pe_base:t.pe_base,pb:t.pb,div:t.div,cap:t.cap,fwd:t.fwd,
           h90:t.h90,l90:t.l90,ma200:t.ma200,h52w:t.h52w,l52w:t.l52w,
           rsi:t.rsi,ma20:t.ma20,ma50:t.ma50,
           macd:t.macd,macd_signal:t.macd_signal,macd_hist:t.macd_hist,

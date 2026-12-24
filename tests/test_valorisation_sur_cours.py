@@ -25,6 +25,8 @@ def test_rendement_et_per_publies_sont_ceux_du_cours():
         p = t.get("price")
         if t.get("div") is not None and t.get("div_dh") is not None and p:
             assert abs(t["div"] - round(t["div_dh"] / p * 100, 2)) <= 0.01, t["symbol"]
-        b = t.get("bpa_12m") if t.get("bpa_12m") is not None else t.get("bpa")
+        # 24/12/2026 : `pe_base` dit sur quelle période porte `pe` (exercice, ou douze mois à défaut)
+        exercice = str(t.get("pe_base") or "").startswith("exercice")
+        b = t.get("bpa") if exercice or t.get("bpa_12m") is None else t.get("bpa_12m")
         if t.get("pe") is not None and b and b > 0 and p:
             assert abs(t["pe"] - round(p / b, 1)) <= 0.1, t["symbol"]

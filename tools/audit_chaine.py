@@ -417,15 +417,6 @@ def controler_alertes(sym, t, f, contestes) -> list:
             if "dette nette / EBITDA" not in mes:
                 out.append(_inc(sym, "alerte.vs_note", ERREUR,
                                 "alerte de dette alors que la note ne mesure pas la dette/EBITDA", a.get("valeur"), mes or comp.get("bilan")))
-        if a.get("raison", "").startswith("La rentabilité du capital"):
-            if sym in contestes:
-                out.append(_inc(sym, "contestee.alerte", ERREUR, "alerte de ROIC sur une grandeur contestée", a.get("valeur")))
-            mes = (comp.get("qualite") or {}).get("mesure") or ""
-            if not mes.startswith("ROIC") or not _egal(_premier_nombre(mes), v, 1e-9):
-                out.append(_inc(sym, "alerte.vs_note", ERREUR, "ROIC de l'alerte ≠ celui de la note", a.get("valeur"), mes))
-            from pipeline.smart_money.fond_score import WACC_REF
-            if _premier_nombre(a.get("seuil")) != WACC_REF:
-                out.append(_inc(sym, "alerte.vs_note", ERREUR, "WACC de l'alerte ≠ WACC_REF de la note", a.get("seuil"), WACC_REF))
     return out
 
 
@@ -491,8 +482,9 @@ def controler_arithmetique(sym, t, bpa_sym) -> list:
     p = _num(t.get("price"))
     b = _num(t.get("bpa"))
     b12 = _num(t.get("bpa_12m"))
-    base = b12 if b12 is not None else b
-    for champ, bpa_ref in (("pe", base), ("pe_annuel", b)):
+    # 24/12/2026 : `pe` porte sur l'exercice ; `pe_base` dit la période.
+    base = b if str(t.get("pe_base") or "").startswith("exercice") else (b12 if b12 is not None else b)
+    for champ, bpa_ref in (("pe", base), ("pe_annuel", b), ("pe_12m", b12)):
         v = _num(t.get(champ))
         if v is None:
             continue
@@ -551,13 +543,12 @@ def controler_arithmetique(sym, t, bpa_sym) -> list:
 # ⚠️ 06/11/2026 — le terminal n'affiche plus la note v5.3 (décision d'Abd
 # Moutalib) : le score unique est le Score BVC (`score_bvc`). « Pourquoi cette
 # note ? » et la pastille de palier v5.3 sont retirés ; la pastille de tranche
-# (PastilleBVC) et les mesures bancaires en données (MesuresBancaires) les
-# remplacent. Seul ce qui est vérifié À L'ÉCRAN suit l'écran ; les champs
+# (PastilleBVC) les remplace. Seul ce qui est vérifié À L'ÉCRAN suit l'écran ; les champs
 # v5.3 ne sont plus publiés depuis le lot 2, et un composant qui les relirait
 # reste refusé ci-dessous.
-COMPOSANTS_AFFICHAGE = ("reservePrincipale", "ResumeNote", "DetailConfiance", "PastilleBVC", "MesuresBancaires")
+COMPOSANTS_AFFICHAGE = ("reservePrincipale", "ResumeNote", "DetailConfiance", "PastilleBVC")
 # Les seuls champs de la fiche `r` que ces composants peuvent lire.
-CHAMPS_AUTORISES = {"note_fond", "alertes", "_meta", "score_bvc", "risque"}
+CHAMPS_AUTORISES = {"note_fond", "alertes", "_meta", "score_bvc", "risque", "ratios_publies"}
 # Ce qui ne doit JAMAIS alimenter ces composants : une seconde source, ou la
 # note v5.3 que le terminal n'affiche plus.
 SECONDES_SOURCES = ("note_fond_metier", "STATIC", "SENTIMENT", "FOND_SCORES", "computeDisplayScore",
@@ -594,7 +585,7 @@ def auditer_affichage(src: str, bvc_config=None, score_bvc=None) -> list:
         if hors:
             out.append(_inc(T, "affichage.champ_hors_liste", ERREUR,
                             f"{nom} lit des champs hors de la liste publiée : {', '.join(hors)}", hors))
-    for nom, champ in (("reservePrincipale", "note_fond"), ("MesuresBancaires", "note_fond"),
+    for nom, champ in (("reservePrincipale", "note_fond"),
                        ("ResumeNote", "alertes"), ("DetailConfiance", "garanties"),
                        ("PastilleBVC", "score_bvc")):
         corps = _corps(src, nom) or ""

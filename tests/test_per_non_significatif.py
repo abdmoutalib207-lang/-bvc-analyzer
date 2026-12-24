@@ -22,7 +22,7 @@ def test_une_seule_regle_pour_tous_les_ecrans():
     # 19/12/2026 : classement et fiche passent par perTxtR, qui reste perNS
     # sauf « n.s. » déclaré par le relevé des comptes (Sanlam, avant fusion).
     assert ECRAN.count("perTxtR(r)") >= 2                          # classement + fiche
-    assert "const perNSr=r=>r.comptes_s1?.ratios_ns?.pe||perNS(r.pe,r.bpa_12m??r.bpa);" in ECRAN
+    assert "const perNSr=r=>r.comptes_s1?.ratios_ns?.pe||perNS(r.pe,bpaPER(r));" in ECRAN
     assert 'const perTxtR=r=>perNSr(r)?"n.s.":fmt(r.pe,1);' in ECRAN
     assert 'r.pe?.toFixed(1)||"—"' not in ECRAN                    # plus d'affichage brut
 
@@ -44,7 +44,7 @@ def test_le_rang_sectoriel_ecarte_un_per_non_significatif():
     assert rs._valeur({"pe": 251.9}, "pe") is None
     assert rs._valeur({"pe": 100.0}, "pe") == 100.0      # contrôle : le seuil est inclus
     assert rs._valeur({"pb": 251.9}, "pb") == 251.9      # contrôle : seul le PER est concerné
-    assert 'if(ratio==="pe"&&perNS(r.pe,r.bpa_12m??r.bpa)) return null;' in ECRAN
+    assert 'if(ratio==="pe"&&perNS(r.pe,bpaPER(r))) return null;' in ECRAN
 
 
 def test_les_trois_seuils_sont_le_meme_nombre():
