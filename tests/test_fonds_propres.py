@@ -290,7 +290,8 @@ def _bilan_du_dossier(ticker, au):
         return None
     for per in json.loads(p.read_text(encoding="utf-8"))["periodes"].values():
         if per["cloture"] == au:
-            return (per["donnees"].get("capitaux_propres_part_groupe") or {}).get("valeur_mdh")
+            from pipeline.fonds_propres_ratio import fonds_propres_pour_ratio
+            return fonds_propres_pour_ratio(per["donnees"]).get("valeur_mdh")
     return None
 
 

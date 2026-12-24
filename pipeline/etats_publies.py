@@ -116,6 +116,7 @@ LIGNES = (
     ("marge_nette", G_RES, "Marge nette part du groupe", None, "%", False, False),
     ("interets_minoritaires", G_RES, "Intérêts minoritaires", None, "MDH", False, False),
     ("capitaux_propres_part_groupe", G_BIL, "Capitaux propres part du groupe", None, "MDH", False, True),
+    ("capitaux_propres_ensemble", G_BIL, "Capitaux propres de l'ensemble (minoritaires compris)", None, "MDH", False, True),
     ("dette_nette_publiee", G_BIL, "Dette nette publiée par la société", None, "MDH", True, False),
     ("flux_exploitation", G_FLUX, "Flux de trésorerie d'exploitation", None, "MDH", False, False),
     ("flux_investissement", G_FLUX, "Flux de trésorerie d'investissement", None, "MDH", False, False),
@@ -129,7 +130,9 @@ MARGES = {"marge_exploitation": ("resultat_exploitation", "chiffre_affaires"),
 _BOUTON = {"dette_nette_publiee": "Dette nette (publiée)"}
 # Grandeurs du relevé gardées pour le contrôle, JAMAIS publiées : notre propre
 # soustraction de la dette nette n'est pas un chiffre de la société (24/12/2026).
-NON_PUBLIEES = {"dette_nette"}
+# `capitaux_propres_pg_somme` : notre addition des lignes du bilan, gardée pour
+# le contrôle et pour les ratios des titres dont la part du groupe n'est pas imprimée.
+NON_PUBLIEES = {"dette_nette", "capitaux_propres_pg_somme"}
 DETTE_ECARTEE = ("endettement net publié", "endettement publié", "trésorerie nette publiée")
 RAISON_SANS_DETTE = ("La société n'a pas publié de dette nette pour cette période dans les documents lus. "
                      "BVC Analyzer n'en calcule pas à sa place.")
@@ -142,6 +145,22 @@ _SANS_OBJET_ASSURANCE = ("Sans objet pour un assureur : ni EBE, ni EBITDA, ni de
 # Archétype « insurance » : libellé de la ligne de chiffre d'affaires (primes émises ou chiffre d'affaires publié).
 LIBELLES_ASSURANCE = {"chiffre_affaires": "Primes émises / chiffre d'affaires publié par l'émetteur"}
 _RAISONS = (
+    # 24/12/2026 : seul un total IMPRIMÉ est publié, nos additions sont retirées
+    (r"^part du groupe non imprimée",
+     "La société n'imprime que le total des capitaux propres, minoritaires compris : voir la ligne "
+     "« Capitaux propres de l'ensemble ». BVC Analyzer ne calcule pas la part du groupe à sa place."),
+    (r"^part du groupe imprimée pour cette période",
+     "La société imprime la part du groupe pour cette période : voir la ligne « Capitaux propres part du groupe »."),
+    (r"^total de l’ensemble non imprimé", "Le document lu n'imprime pas ce total."),
+    (r"^seul total imprimé : capitaux propres et assimilés, dettes subordonnées",
+     "Non retenu : le seul total imprimé comprend aussi les dettes subordonnées."),
+    (r"^seul total imprimé : capitaux propres et assimilés, provisions",
+     "Non retenu : le seul total imprimé comprend aussi les provisions réglementées."),
+    (r"^total « résultat opérationnel » non imprimé",
+     "La société n'imprime pas ce total pour cette période : elle imprime le résultat opérationnel courant, "
+     "affiché à sa ligne, et les autres produits et charges opérationnels."),
+    (r"^solde du flux non imprimé",
+     "La société imprime les emplois et les ressources dans deux colonnes, sans le solde."),
     (r"^sans objet pour une banque", _SANS_OBJET),
     (r"^non relevé dans ce lot",
      "Non relevé dans ce lot : cette ligne n'a pas encore été lue dans les documents "

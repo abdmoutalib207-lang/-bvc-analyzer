@@ -21,8 +21,8 @@ def moteur():
 
 
 def _dernier_bilan(d):
-    c = [(p["cloture"], p["donnees"]["capitaux_propres_part_groupe"].get("valeur_mdh"))
-         for p in d["periodes"].values() if p["donnees"].get("capitaux_propres_part_groupe")]
+    from pipeline.fonds_propres_ratio import fonds_propres_pour_ratio
+    c = [(p["cloture"], fonds_propres_pour_ratio(p["donnees"]).get("valeur_mdh")) for p in d["periodes"].values()]
     c = [x for x in c if x[1] is not None]
     return max(c) if c else None
 

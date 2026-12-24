@@ -108,6 +108,75 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 31994.818,
+     "unite_source": "KMAD",
+     "valeur_source": "31 994 818",
+     "document": "BCP_conso_2016.pdf",
+     "page": 7,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31.12.2016 1 822 547 18 675 253 9 992 837 1 504 182 31 994 818 9 376 106 41 370 924",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 28779.485
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 16415.804,
+     "unite_source": "KMAD",
+     "valeur_source": "16 415 804",
+     "document": "BCP_conso_2016.pdf",
+     "page": 7,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 16 415 804 -1 732 972",
+     "entete_colonnes": "31/12/16 31/12/15",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 16415.804
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -5971.43,
+     "unite_source": "KMAD",
+     "valeur_source": "-5 971 430",
+     "document": "BCP_conso_2016.pdf",
+     "page": 7,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -5 971 430 -1 047 387",
+     "entete_colonnes": "31/12/16 31/12/15",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -5971.43
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 28779.485,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -172,57 +241,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 28779.485
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 16415.804,
-     "unite_source": "KMAD",
-     "valeur_source": "16 415 804",
-     "document": "BCP_conso_2016.pdf",
-     "page": 7,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 16 415 804 -1 732 972",
-     "entete_colonnes": "31/12/16 31/12/15",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 16415.804
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -5971.43,
-     "unite_source": "KMAD",
-     "valeur_source": "-5 971 430",
-     "document": "BCP_conso_2016.pdf",
-     "page": 7,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -5 971 430 -1 047 387",
-     "entete_colonnes": "31/12/16 31/12/15",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -5971.43
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie"
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -327,6 +347,85 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 33231.091,
+     "unite_source": "KMAD",
+     "valeur_source": "33 231 091",
+     "document": "BCP_conso_2017.pdf",
+     "page": 8,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31-12-2017 1 822 547 19 537 956 - 10 943 910 926 679 33 231 091 10 252 485 43 483 573",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 29574.9
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -3359.546,
+     "unite_source": "KMAD",
+     "valeur_source": "-3 359 546",
+     "document": "BCP_conso_2017.pdf",
+     "page": 8,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -3 359 546 16 415 804",
+     "entete_colonnes": "31/12/17 31/12/16",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -3359.546
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -1544.629,
+     "unite_source": "KMAD",
+     "valeur_source": "-1 544 629",
+     "document": "BCP_conso_2017.pdf",
+     "page": 8,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -1 544 629 -5 971 430",
+     "entete_colonnes": "31/12/17 31/12/16",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1544.629
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": 6.5,
+     "unite_source": "DH par action",
+     "valeur_source": "6,5",
+     "document": "BCP_conso_2017.pdf",
+     "page": 1,
+     "citation": "distribuer un dividende ordinaire de 1 184 655 264,00 dirhams, soit 6,5 dirhams par action",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres / dividende de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "dividende de la société mère",
+     "statut": "publie",
+     "note": "Dividende ordinaire proposé à l'assemblée générale ordinaire du 16 mai 2018, tel qu'écrit dans l'avis de réunion joint au dépôt.",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 29574.9,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -391,67 +490,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 29574.9
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": -3359.546,
-     "unite_source": "KMAD",
-     "valeur_source": "-3 359 546",
-     "document": "BCP_conso_2017.pdf",
-     "page": 8,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -3 359 546 16 415 804",
-     "entete_colonnes": "31/12/17 31/12/16",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -3359.546
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -1544.629,
-     "unite_source": "KMAD",
-     "valeur_source": "-1 544 629",
-     "document": "BCP_conso_2017.pdf",
-     "page": 8,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -1 544 629 -5 971 430",
-     "entete_colonnes": "31/12/17 31/12/16",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -1544.629
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie"
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": 6.5,
-     "unite_source": "DH par action",
-     "valeur_source": "6,5",
-     "document": "BCP_conso_2017.pdf",
-     "page": 1,
-     "citation": "distribuer un dividende ordinaire de 1 184 655 264,00 dirhams, soit 6,5 dirhams par action",
-     "entete_colonnes": null,
-     "perimetre": "sans_objet (titres / dividende de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "dividende de la société mère",
-     "statut": "publie",
-     "note": "Dividende ordinaire proposé à l'assemblée générale ordinaire du 16 mai 2018, tel qu'écrit dans l'avis de réunion joint au dépôt.",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -556,6 +596,75 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 31622.628,
+     "unite_source": "KMAD",
+     "valeur_source": "31 622 628",
+     "document": "BCP_conso_2018_0.pdf",
+     "page": 9,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2018 1 822 547 20 507 111 9 351 422 156 938 -215 390 31 622 628 9 795 698 41 418 326",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 28393.334
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -4057.22,
+     "unite_source": "KMAD",
+     "valeur_source": "-4 057 220",
+     "document": "BCP_conso_2018_0.pdf",
+     "page": 9,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -4 057 220 -3 359 546",
+     "entete_colonnes": "31/12/18 31/12/17",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -4057.22
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -41.505,
+     "unite_source": "KMAD",
+     "valeur_source": "-41 505",
+     "document": "BCP_conso_2018_0.pdf",
+     "page": 9,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -41 505 -1 544 629",
+     "entete_colonnes": "31/12/18 31/12/17",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -41.505
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 28393.334,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -620,57 +729,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 28393.334
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": -4057.22,
-     "unite_source": "KMAD",
-     "valeur_source": "-4 057 220",
-     "document": "BCP_conso_2018_0.pdf",
-     "page": 9,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -4 057 220 -3 359 546",
-     "entete_colonnes": "31/12/18 31/12/17",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -4057.22
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -41.505,
-     "unite_source": "KMAD",
-     "valeur_source": "-41 505",
-     "document": "BCP_conso_2018_0.pdf",
-     "page": 9,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -41 505 -1 544 629",
-     "entete_colonnes": "31/12/18 31/12/17",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -41.505
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie"
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie"
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -775,6 +835,86 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 38092.83,
+     "unite_source": "KMAD",
+     "valeur_source": "38 092 830",
+     "document": "BCP_RFS_21.pdf",
+     "page": 13,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2019 2 022 547 26 284 669 9 669 093 494 603 -378 082 38 092 830 8 911 233 47 004 063",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 34665.555
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -4514.814,
+     "unite_source": "KMAD",
+     "valeur_source": "-4 514 814",
+     "document": "BCP_RFA_2020.pdf",
+     "page": 18,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 6 257 421 -4 514 814",
+     "entete_colonnes": "31/12/20 31/12/19",
+     "perimetre": "consolide_presume",
+     "referentiel": "IFRS",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -4514.814
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 3187.106,
+     "unite_source": "KMAD",
+     "valeur_source": "3 187 106",
+     "document": "BCP_RFA_2020.pdf",
+     "page": 18,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement 1 594 525 3 187 106",
+     "entete_colonnes": "31/12/20 31/12/19",
+     "perimetre": "consolide_presume",
+     "referentiel": "IFRS",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 3187.106
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 202254656.0,
+     "unite_source": "actions",
+     "valeur_source": "202 254 656",
+     "document": "BCP_RFA_2020.pdf",
+     "page": 63,
+     "citation": "Total 202 254 656 202 254 656",
+     "entete_colonnes": "Exercice actuel | exercice précédent",
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 34665.555,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -839,68 +979,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 34665.555
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": -4514.814,
-     "unite_source": "KMAD",
-     "valeur_source": "-4 514 814",
-     "document": "BCP_RFA_2020.pdf",
-     "page": 18,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 6 257 421 -4 514 814",
-     "entete_colonnes": "31/12/20 31/12/19",
-     "perimetre": "consolide_presume",
-     "referentiel": "IFRS",
-     "statut": "lu_dans_document_ulterieur_comparatif",
-     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -4514.814
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": 3187.106,
-     "unite_source": "KMAD",
-     "valeur_source": "3 187 106",
-     "document": "BCP_RFA_2020.pdf",
-     "page": 18,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement 1 594 525 3 187 106",
-     "entete_colonnes": "31/12/20 31/12/19",
-     "perimetre": "consolide_presume",
-     "referentiel": "IFRS",
-     "statut": "lu_dans_document_ulterieur_comparatif",
-     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 3187.106
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 202254656.0,
-     "unite_source": "actions",
-     "valeur_source": "202 254 656",
-     "document": "BCP_RFA_2020.pdf",
-     "page": 63,
-     "citation": "Total 202 254 656 202 254 656",
-     "entete_colonnes": "Exercice actuel | exercice précédent",
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "lu_dans_document_ulterieur_comparatif",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -1005,71 +1085,23 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 32588.958,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
-     "composantes": {
-      "capital_et_reserves_liees": {
-       "valeur_mdh": 28193.802,
-       "unite_source": "KMAD",
-       "valeur_source": "28 193 802",
-       "document": "BCP_RFA_2020.pdf",
-       "page": 16,
-       "citation": "Capital et réserves liées 28 193 802 28 307 216",
-       "entete_colonnes": "31/12/20 31/12/19",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      },
-      "reserves_consolidees_part_du_groupe": {
-       "valeur_mdh": 3178.798,
-       "unite_source": "KMAD",
-       "valeur_source": "3 178 798",
-       "document": "BCP_RFA_2020.pdf",
-       "page": 16,
-       "citation": "Part du groupe 3 178 798 3 242 565",
-       "entete_colonnes": "31/12/20 31/12/19",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      },
-      "gains_et_pertes_part_du_groupe": {
-       "valeur_mdh": -12.809,
-       "unite_source": "KMAD",
-       "valeur_source": "-12 809",
-       "document": "BCP_RFA_2020.pdf",
-       "page": 16,
-       "citation": "Part du groupe -12 809 116 521",
-       "entete_colonnes": "31/12/20 31/12/19",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      },
-      "resultat_net_part_du_groupe": {
-       "valeur_mdh": 1229.167,
-       "unite_source": "KMAD",
-       "valeur_source": "1 229 167",
-       "document": "BCP_RFA_2020.pdf",
-       "page": 16,
-       "citation": "Part du groupe 1 229 167 2 999 253",
-       "entete_colonnes": "31/12/20 31/12/19",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      }
-     },
-     "composantes_incluses": {
-      "capital_et_reserves_liees": "capital et réserves liées",
-      "reserves_consolidees_part_du_groupe": "réserves consolidées, part du groupe",
-      "gains_et_pertes_part_du_groupe": "gains et pertes comptabilisés directement en capitaux propres, part du groupe",
-      "resultat_net_part_du_groupe": "résultat de l'exercice, part du groupe"
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "note": "Fonds spéciaux de garantie (« Subventions, fonds publics affectés et fonds spéciaux de garantie »), classés hors capitaux propres au bilan : 4 250 512 KMAD.",
+     "valeur_mdh": 36839.471,
+     "unite_source": "KMAD",
+     "valeur_source": "36 839 471",
+     "document": "BCP_RFS_21.pdf",
+     "page": 13,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2020 2 022 547 26 171 255 8 658 478 464 067 -476 876 36 839 471 10 633 724 47 473 195",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "lu_dans_document_ulterieur_comparatif",
      "controle_ms": {
-      "resultat": "concordant",
+      "resultat": "ecart",
       "ms_valeur": 32588.958
-     }
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
     },
     "dette_nette": {
      "valeur_mdh": null,
@@ -1134,6 +1166,74 @@
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 32588.958,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
+     "composantes": {
+      "capital_et_reserves_liees": {
+       "valeur_mdh": 28193.802,
+       "unite_source": "KMAD",
+       "valeur_source": "28 193 802",
+       "document": "BCP_RFA_2020.pdf",
+       "page": 16,
+       "citation": "Capital et réserves liées 28 193 802 28 307 216",
+       "entete_colonnes": "31/12/20 31/12/19",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "reserves_consolidees_part_du_groupe": {
+       "valeur_mdh": 3178.798,
+       "unite_source": "KMAD",
+       "valeur_source": "3 178 798",
+       "document": "BCP_RFA_2020.pdf",
+       "page": 16,
+       "citation": "Part du groupe 3 178 798 3 242 565",
+       "entete_colonnes": "31/12/20 31/12/19",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "gains_et_pertes_part_du_groupe": {
+       "valeur_mdh": -12.809,
+       "unite_source": "KMAD",
+       "valeur_source": "-12 809",
+       "document": "BCP_RFA_2020.pdf",
+       "page": 16,
+       "citation": "Part du groupe -12 809 116 521",
+       "entete_colonnes": "31/12/20 31/12/19",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "resultat_net_part_du_groupe": {
+       "valeur_mdh": 1229.167,
+       "unite_source": "KMAD",
+       "valeur_source": "1 229 167",
+       "document": "BCP_RFA_2020.pdf",
+       "page": 16,
+       "citation": "Part du groupe 1 229 167 2 999 253",
+       "entete_colonnes": "31/12/20 31/12/19",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      }
+     },
+     "composantes_incluses": {
+      "capital_et_reserves_liees": "capital et réserves liées",
+      "reserves_consolidees_part_du_groupe": "réserves consolidées, part du groupe",
+      "gains_et_pertes_part_du_groupe": "gains et pertes comptabilisés directement en capitaux propres, part du groupe",
+      "resultat_net_part_du_groupe": "résultat de l'exercice, part du groupe"
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "note": "Fonds spéciaux de garantie (« Subventions, fonds publics affectés et fonds spéciaux de garantie »), classés hors capitaux propres au bilan : 4 250 512 KMAD.",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 32588.958
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -1238,71 +1338,23 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 32654.249,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
-     "composantes": {
-      "capital_et_reserves_liees": {
-       "valeur_mdh": 28909.705,
-       "unite_source": "KMAD",
-       "valeur_source": "28 909 705",
-       "document": "BCP_RFA_2021.pdf",
-       "page": 17,
-       "citation": "Capital et réserves liées 28 909 705 28 193 802",
-       "entete_colonnes": "31/12/21 31/12/20",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      },
-      "reserves_consolidees_part_du_groupe": {
-       "valeur_mdh": 2320.566,
-       "unite_source": "KMAD",
-       "valeur_source": "2 320 566",
-       "document": "BCP_RFA_2021.pdf",
-       "page": 17,
-       "citation": "Part du groupe 2 320 566 3 178 798",
-       "entete_colonnes": "31/12/21 31/12/20",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      },
-      "gains_et_pertes_part_du_groupe": {
-       "valeur_mdh": -340.64,
-       "unite_source": "KMAD",
-       "valeur_source": "-340 640",
-       "document": "BCP_RFA_2021.pdf",
-       "page": 17,
-       "citation": "Part du groupe -340 640 -12 809",
-       "entete_colonnes": "31/12/21 31/12/20",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      },
-      "resultat_net_part_du_groupe": {
-       "valeur_mdh": 1764.618,
-       "unite_source": "KMAD",
-       "valeur_source": "1 764 618",
-       "document": "BCP_RFA_2021.pdf",
-       "page": 17,
-       "citation": "Part du groupe 1 764 618 1 229 167",
-       "entete_colonnes": "31/12/21 31/12/20",
-       "perimetre": "consolide",
-       "referentiel": "IFRS",
-       "statut": "publie"
-      }
-     },
-     "composantes_incluses": {
-      "capital_et_reserves_liees": "capital et réserves liées",
-      "reserves_consolidees_part_du_groupe": "réserves consolidées, part du groupe",
-      "gains_et_pertes_part_du_groupe": "gains et pertes comptabilisés directement en capitaux propres, part du groupe",
-      "resultat_net_part_du_groupe": "résultat de l'exercice, part du groupe"
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "note": "Fonds spéciaux de garantie (« Subventions, fonds publics affectés et fonds spéciaux de garantie »), classés hors capitaux propres au bilan : 4 216 883 KMAD.",
+     "valeur_mdh": 36872.008,
+     "unite_source": "KMAD",
+     "valeur_source": "36 872 008",
+     "document": "BCP_RFA_2023_1.pdf",
+     "page": 31,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2021 2 033 125 26 876 580 8 303 067 120 909 -461 673 36 872 008 14 941 597 51 813 605",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "lu_dans_document_ulterieur_comparatif",
      "controle_ms": {
-      "resultat": "concordant",
+      "resultat": "ecart",
       "ms_valeur": 32654.249
-     }
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
     },
     "dette_nette": {
      "valeur_mdh": null,
@@ -1376,6 +1428,74 @@
       "resultat": "concordant",
       "ms_valeur": 8.5
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 32654.249,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
+     "composantes": {
+      "capital_et_reserves_liees": {
+       "valeur_mdh": 28909.705,
+       "unite_source": "KMAD",
+       "valeur_source": "28 909 705",
+       "document": "BCP_RFA_2021.pdf",
+       "page": 17,
+       "citation": "Capital et réserves liées 28 909 705 28 193 802",
+       "entete_colonnes": "31/12/21 31/12/20",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "reserves_consolidees_part_du_groupe": {
+       "valeur_mdh": 2320.566,
+       "unite_source": "KMAD",
+       "valeur_source": "2 320 566",
+       "document": "BCP_RFA_2021.pdf",
+       "page": 17,
+       "citation": "Part du groupe 2 320 566 3 178 798",
+       "entete_colonnes": "31/12/21 31/12/20",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "gains_et_pertes_part_du_groupe": {
+       "valeur_mdh": -340.64,
+       "unite_source": "KMAD",
+       "valeur_source": "-340 640",
+       "document": "BCP_RFA_2021.pdf",
+       "page": 17,
+       "citation": "Part du groupe -340 640 -12 809",
+       "entete_colonnes": "31/12/21 31/12/20",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      },
+      "resultat_net_part_du_groupe": {
+       "valeur_mdh": 1764.618,
+       "unite_source": "KMAD",
+       "valeur_source": "1 764 618",
+       "document": "BCP_RFA_2021.pdf",
+       "page": 17,
+       "citation": "Part du groupe 1 764 618 1 229 167",
+       "entete_colonnes": "31/12/21 31/12/20",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie"
+      }
+     },
+     "composantes_incluses": {
+      "capital_et_reserves_liees": "capital et réserves liées",
+      "reserves_consolidees_part_du_groupe": "réserves consolidées, part du groupe",
+      "gains_et_pertes_part_du_groupe": "gains et pertes comptabilisés directement en capitaux propres, part du groupe",
+      "resultat_net_part_du_groupe": "résultat de l'exercice, part du groupe"
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "note": "Fonds spéciaux de garantie (« Subventions, fonds publics affectés et fonds spéciaux de garantie »), classés hors capitaux propres au bilan : 4 216 883 KMAD.",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 32654.249
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -1486,6 +1606,87 @@
      "note": "Retraité au comparatif du dépôt suivant (BCP_RFA_2023_1.pdf, page 30) : 762,104 MDH ; la valeur du dépôt d'origine est conservée"
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 36728.18,
+     "unite_source": "KMAD",
+     "valeur_source": "36 728 180",
+     "document": "BCP_RFA_2023_1.pdf",
+     "page": 31,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2022 R 2 033 125 27 403 440 7 992 254 91 743 -792 382 36 728 180 19 338 553 56 066 733",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 32957.549
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 2401.025,
+     "unite_source": "KMAD",
+     "valeur_source": "2 401 025",
+     "document": "BCP RFA 2022.pdf",
+     "page": 18,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 401 025 923 271",
+     "entete_colonnes": "31/12/22 31/12/21",
+     "perimetre": "consolide_presume",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2401.025
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -10417.882,
+     "unite_source": "KMAD",
+     "valeur_source": "-10 417 882",
+     "document": "BCP RFA 2022.pdf",
+     "page": 18,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -10 417 882 30 017",
+     "entete_colonnes": "31/12/22 31/12/21",
+     "perimetre": "consolide_presume",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -10417.882
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP RFA 2022.pdf",
+     "page": 62,
+     "citation": "Total 203 312 473 203 312 473",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 32957.549,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -1550,69 +1751,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 32957.549
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 2401.025,
-     "unite_source": "KMAD",
-     "valeur_source": "2 401 025",
-     "document": "BCP RFA 2022.pdf",
-     "page": 18,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 401 025 923 271",
-     "entete_colonnes": "31/12/22 31/12/21",
-     "perimetre": "consolide_presume",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 2401.025
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -10417.882,
-     "unite_source": "KMAD",
-     "valeur_source": "-10 417 882",
-     "document": "BCP RFA 2022.pdf",
-     "page": 18,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -10 417 882 30 017",
-     "entete_colonnes": "31/12/22 31/12/21",
-     "perimetre": "consolide_presume",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -10417.882
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP RFA 2022.pdf",
-     "page": 62,
-     "citation": "Total 203 312 473 203 312 473",
-     "entete_colonnes": null,
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie"
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -1717,6 +1857,85 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 38676.326,
+     "unite_source": "KMAD",
+     "valeur_source": "38 676 326",
+     "document": "BCP_RFA_2023_1.pdf",
+     "page": 31,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2023 2 033 125 27 898 069 9 245 406 271 315 -771 589 38 676 326 19 653 479 58 329 805",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 34905.759
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -7955.057,
+     "unite_source": "KMAD",
+     "valeur_source": "-7 955 057",
+     "document": "BCP_RFA_2023_1.pdf",
+     "page": 30,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -7 955 057 2 401 025",
+     "entete_colonnes": "31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -7955.057
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 1894.167,
+     "unite_source": "KMAD",
+     "valeur_source": "1 894 167",
+     "document": "BCP_RFA_2023_1.pdf",
+     "page": 30,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement 1 894 167 -10 417 882",
+     "entete_colonnes": "31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1894.167
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_RFA_2023_1.pdf",
+     "page": 54,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": "31/12/23 31/12/22",
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 34905.759,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -1781,67 +2000,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 34905.759
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": -7955.057,
-     "unite_source": "KMAD",
-     "valeur_source": "-7 955 057",
-     "document": "BCP_RFA_2023_1.pdf",
-     "page": 30,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -7 955 057 2 401 025",
-     "entete_colonnes": "31/12/2023 31/12/2022",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -7955.057
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": 1894.167,
-     "unite_source": "KMAD",
-     "valeur_source": "1 894 167",
-     "document": "BCP_RFA_2023_1.pdf",
-     "page": 30,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement 1 894 167 -10 417 882",
-     "entete_colonnes": "31/12/2023 31/12/2022",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1894.167
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_RFA_2023_1.pdf",
-     "page": 54,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": "31/12/23 31/12/22",
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -1946,6 +2106,87 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 41068.956,
+     "unite_source": "KMAD",
+     "valeur_source": "41 068 956",
+     "document": "BCP_RFA_2024.pdf",
+     "page": 32,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2024 2 033 125 28 405 142 11 240 781 162 993 -773 085 41 068 956 20 123 462 61 192 418",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 37043.849
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 7952.07,
+     "unite_source": "KMAD",
+     "valeur_source": "7 952 070",
+     "document": "BCP_RFA_2024.pdf",
+     "page": 33,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 7 952 070 -7 955 057",
+     "entete_colonnes": "31/12/2024 31/12/2023",
+     "perimetre": "consolide_presume",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 7952.07
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -544.643,
+     "unite_source": "KMAD",
+     "valeur_source": "-544 643",
+     "document": "BCP_RFA_2024.pdf",
+     "page": 33,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -544 643 1 894 167",
+     "entete_colonnes": "31/12/2024 31/12/2023",
+     "perimetre": "consolide_presume",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -544.643
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_RFA_2024.pdf",
+     "page": 55,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": "31/12/2024 31/12/2023",
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie"
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 37043.849,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -2010,69 +2251,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 37043.849
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 7952.07,
-     "unite_source": "KMAD",
-     "valeur_source": "7 952 070",
-     "document": "BCP_RFA_2024.pdf",
-     "page": 33,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 7 952 070 -7 955 057",
-     "entete_colonnes": "31/12/2024 31/12/2023",
-     "perimetre": "consolide_presume",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 7952.07
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -544.643,
-     "unite_source": "KMAD",
-     "valeur_source": "-544 643",
-     "document": "BCP_RFA_2024.pdf",
-     "page": 33,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -544 643 1 894 167",
-     "entete_colonnes": "31/12/2024 31/12/2023",
-     "perimetre": "consolide_presume",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "referentiel_source": "intitulé du document (comptes consolidés aux normes IFRS), non rappelé sur la page citée",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -544.643
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_RFA_2024.pdf",
-     "page": 55,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": "31/12/2024 31/12/2023",
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie"
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -2177,6 +2357,86 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 41452.033,
+     "unite_source": "KMAD",
+     "valeur_source": "41 452 033",
+     "document": "BCP_RFA_2025_compressed.pdf",
+     "page": 32,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 31/12/2025 2 033 125 29 170 028 11 208 428 34 890 -994 438 41 452 033 20 981 040 62 433 073",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 36974.989
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 10337.451,
+     "unite_source": "KMAD",
+     "valeur_source": "10 337 451",
+     "document": "BCP_RFA_2025_compressed.pdf",
+     "page": 33,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 10 337 451 7 952 070",
+     "entete_colonnes": "31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 10337.451
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -588.257,
+     "unite_source": "KMAD",
+     "valeur_source": "-588 257",
+     "document": "BCP_RFA_2025_compressed.pdf",
+     "page": 33,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -588 257 -544 643",
+     "entete_colonnes": "31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -588.257
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_RFA_2025_compressed.pdf",
+     "page": 66,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "ms_valeur": 11.0
+     }
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 36974.989,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -2241,68 +2501,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 36974.989
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 10337.451,
-     "unite_source": "KMAD",
-     "valeur_source": "10 337 451",
-     "document": "BCP_RFA_2025_compressed.pdf",
-     "page": 33,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 10 337 451 7 952 070",
-     "entete_colonnes": "31/12/2025 31/12/2024",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 10337.451
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -588.257,
-     "unite_source": "KMAD",
-     "valeur_source": "-588 257",
-     "document": "BCP_RFA_2025_compressed.pdf",
-     "page": 33,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -588 257 -544 643",
-     "entete_colonnes": "31/12/2025 31/12/2024",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -588.257
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_RFA_2025_compressed.pdf",
-     "page": 66,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": null,
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "non relevé : aucun dividende par action n'est imprimé dans le document de la période",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "ms_valeur": 11.0
-     }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -2407,6 +2607,70 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 36539.2,
+     "unite_source": "KMAD",
+     "valeur_source": "36 539 200",
+     "document": "BCP_conso_S1_19.pdf",
+     "page": 10,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2019 2 022 547 26 284 669 8 305 778 171 241 -245 035 36 539 200 8 071 148 44 610 348",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie"
+     },
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -1104.271,
+     "unite_source": "KMAD",
+     "valeur_source": "-1 104 271",
+     "document": "BCP_conso_S1_19.pdf",
+     "page": 10,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -1 104 271 -496 686",
+     "entete_colonnes": "30/06/19 30/06/18",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1104.271
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 269.661,
+     "unite_source": "KMAD",
+     "valeur_source": "269 661",
+     "document": "BCP_conso_S1_19.pdf",
+     "page": 10,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement 269 661 498 327",
+     "entete_colonnes": "30/06/19 30/06/18",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 269.661
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": null,
+     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 33307.918,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -2470,54 +2734,8 @@
      "note": "Fonds spéciaux de garantie (« Subventions, fonds publics affectés et fonds spéciaux de garantie »), classés hors capitaux propres au bilan : 3 231 282 KMAD. Le tableau de variation des capitaux propres du même dépôt imprime 36 539 200 KMAD part du groupe, soit 3 231 282 KMAD de plus que le total retenu (somme des lignes du bilan).",
      "controle_ms": {
       "resultat": "absent_ms"
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": -1104.271,
-     "unite_source": "KMAD",
-     "valeur_source": "-1 104 271",
-     "document": "BCP_conso_S1_19.pdf",
-     "page": 10,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -1 104 271 -496 686",
-     "entete_colonnes": "30/06/19 30/06/18",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -1104.271
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": 269.661,
-     "unite_source": "KMAD",
-     "valeur_source": "269 661",
-     "document": "BCP_conso_S1_19.pdf",
-     "page": 10,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement 269 661 498 327",
-     "entete_colonnes": "30/06/19 30/06/18",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 269.661
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": null,
-     "raison_null": "nombre d'actions non imprimé dans le document (capital seul, nominal non cité)",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -2622,6 +2840,82 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 38541.575,
+     "unite_source": "KMAD",
+     "valeur_source": "38 541 575",
+     "document": "BCP_RFS_juin_2020_0.pdf",
+     "page": 17,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2020 2 022 547 27 789 292 8 465 304 644 589 -380 157 38 541 575 8 044 693 46 586 268",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 34106.02
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 1787.971,
+     "unite_source": "KMAD",
+     "valeur_source": "1 787 971",
+     "document": "BCP_RFS_juin_2020_0.pdf",
+     "page": 17,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 1 787 971 -1 104 271",
+     "entete_colonnes": "30/06/20 30/06/19",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1787.971
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 829.307,
+     "unite_source": "KMAD",
+     "valeur_source": "829 307",
+     "document": "BCP_RFS_juin_2020_0.pdf",
+     "page": 17,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement 829 307 269 661",
+     "entete_colonnes": "30/06/20 30/06/19",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 829.307
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 202254656.0,
+     "unite_source": "actions",
+     "valeur_source": "202 254 656",
+     "document": "BCP_RFS_juin_2020_0.pdf",
+     "page": 36,
+     "citation": "Total 202 254 656 202 254 656",
+     "entete_colonnes": "30/06/20 30/06/19",
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 202254656.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 34106.02,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -2686,64 +2980,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 34106.02
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 1787.971,
-     "unite_source": "KMAD",
-     "valeur_source": "1 787 971",
-     "document": "BCP_RFS_juin_2020_0.pdf",
-     "page": 17,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 1 787 971 -1 104 271",
-     "entete_colonnes": "30/06/20 30/06/19",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1787.971
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": 829.307,
-     "unite_source": "KMAD",
-     "valeur_source": "829 307",
-     "document": "BCP_RFS_juin_2020_0.pdf",
-     "page": 17,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement 829 307 269 661",
-     "entete_colonnes": "30/06/20 30/06/19",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 829.307
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 202254656.0,
-     "unite_source": "actions",
-     "valeur_source": "202 254 656",
-     "document": "BCP_RFS_juin_2020_0.pdf",
-     "page": 36,
-     "citation": "Total 202 254 656 202 254 656",
-     "entete_colonnes": "30/06/20 30/06/19",
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 202254656.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -2848,6 +3086,82 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 36746.545,
+     "unite_source": "KMAD",
+     "valeur_source": "36 746 545",
+     "document": "BCP_RFS_21.pdf",
+     "page": 13,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2021 2 022 547 26 608 952 8 345 921 204 954 -435 829 36 746 545 13 615 027 50 361 572",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 32426.36
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 2071.686,
+     "unite_source": "KMAD",
+     "valeur_source": "2 071 686",
+     "document": "BCP_RFS_21.pdf",
+     "page": 13,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 071 686 2 110 096",
+     "entete_colonnes": "30/06/21 30/06/20",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2071.686
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 981.92,
+     "unite_source": "KMAD",
+     "valeur_source": "981 920",
+     "document": "BCP_RFS_21.pdf",
+     "page": 13,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement 981 920 507 182",
+     "entete_colonnes": "30/06/21 30/06/20",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 981.92
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 202254656.0,
+     "unite_source": "actions",
+     "valeur_source": "202 254 656",
+     "document": "BCP_RFS_21.pdf",
+     "page": 35,
+     "citation": "Total 202 254 656 202 254 656",
+     "entete_colonnes": "30/06/21 30/06/20",
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 202254656.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 32426.36,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -2912,64 +3226,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 32426.36
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 2071.686,
-     "unite_source": "KMAD",
-     "valeur_source": "2 071 686",
-     "document": "BCP_RFS_21.pdf",
-     "page": 13,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 071 686 2 110 096",
-     "entete_colonnes": "30/06/21 30/06/20",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 2071.686
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": 981.92,
-     "unite_source": "KMAD",
-     "valeur_source": "981 920",
-     "document": "BCP_RFS_21.pdf",
-     "page": 13,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement 981 920 507 182",
-     "entete_colonnes": "30/06/21 30/06/20",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 981.92
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 202254656.0,
-     "unite_source": "actions",
-     "valeur_source": "202 254 656",
-     "document": "BCP_RFS_21.pdf",
-     "page": 35,
-     "citation": "Total 202 254 656 202 254 656",
-     "entete_colonnes": "30/06/21 30/06/20",
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 202254656.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -3074,6 +3332,82 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 36541.374,
+     "unite_source": "KMAD",
+     "valeur_source": "36 541 374",
+     "document": "BCP_S1_22_0.pdf",
+     "page": 13,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2022 2 033 125 27 403 440 7 585 601 56 558 -537 350 36 541 374 15 886 770 52 428 144",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 32317.489
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -1270.042,
+     "unite_source": "KMAD",
+     "valeur_source": "-1 270 042",
+     "document": "BCP_S1_22_0.pdf",
+     "page": 13,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -1 270 042 2 071 686",
+     "entete_colonnes": "30/06/22 30/06/21",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1270.042
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -1393.799,
+     "unite_source": "KMAD",
+     "valeur_source": "-1 393 799",
+     "document": "BCP_S1_22_0.pdf",
+     "page": 13,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -1 393 799 981 920",
+     "entete_colonnes": "30/06/22 30/06/21",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1393.799
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_S1_22_0.pdf",
+     "page": 34,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": "30/06/22 30/06/21",
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 32317.489,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -3138,64 +3472,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 32317.489
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": -1270.042,
-     "unite_source": "KMAD",
-     "valeur_source": "-1 270 042",
-     "document": "BCP_S1_22_0.pdf",
-     "page": 13,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -1 270 042 2 071 686",
-     "entete_colonnes": "30/06/22 30/06/21",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -1270.042
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -1393.799,
-     "unite_source": "KMAD",
-     "valeur_source": "-1 393 799",
-     "document": "BCP_S1_22_0.pdf",
-     "page": 13,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -1 393 799 981 920",
-     "entete_colonnes": "30/06/22 30/06/21",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -1393.799
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_S1_22_0.pdf",
-     "page": 34,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": "30/06/22 30/06/21",
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -3306,6 +3584,82 @@
      "note": "Retraité au comparatif du dépôt suivant (BCP_RFS_juin_2024.pdf, page 11) : 440,729 MDH ; la valeur du dépôt d'origine est conservée"
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 37165.884,
+     "unite_source": "KMAD",
+     "valeur_source": "37 165 884",
+     "document": "BCP_S1_23_0.PDF",
+     "page": 13,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2023 2 033 125 27 898 069 8 032 127 -102 080 -695 357 37 165 884 20 009 300 57 175 184",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 33392.049
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": -1139.095,
+     "unite_source": "KMAD",
+     "valeur_source": "-1 139 095",
+     "document": "BCP_S1_23_0.PDF",
+     "page": 13,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -1 139 095 -1 270 042",
+     "entete_colonnes": "30/06/23 30/06/22",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -1139.095
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 1928.383,
+     "unite_source": "KMAD",
+     "valeur_source": "1 928 383",
+     "document": "BCP_S1_23_0.PDF",
+     "page": 13,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement 1 928 383 -1 393 799",
+     "entete_colonnes": "30/06/23 30/06/22",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1928.383
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_S1_23_0.PDF",
+     "page": 35,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": "30/06/23 30/06/22",
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 33392.049,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -3370,64 +3724,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 33392.049
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": -1139.095,
-     "unite_source": "KMAD",
-     "valeur_source": "-1 139 095",
-     "document": "BCP_S1_23_0.PDF",
-     "page": 13,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle -1 139 095 -1 270 042",
-     "entete_colonnes": "30/06/23 30/06/22",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -1139.095
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": 1928.383,
-     "unite_source": "KMAD",
-     "valeur_source": "1 928 383",
-     "document": "BCP_S1_23_0.PDF",
-     "page": 13,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement 1 928 383 -1 393 799",
-     "entete_colonnes": "30/06/23 30/06/22",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1928.383
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_S1_23_0.PDF",
-     "page": 35,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": "30/06/23 30/06/22",
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -3532,6 +3830,82 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 39313.345,
+     "unite_source": "KMAD",
+     "valeur_source": "39 313 345",
+     "document": "BCP_RFS_juin_2024.pdf",
+     "page": 12,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2024 2 033 125 28 405 142 9 508 608 102 064 -735 594 39 313 345 20 136 422 59 449 767",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 35318.357
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 2435.325,
+     "unite_source": "KMAD",
+     "valeur_source": "2 435 325",
+     "document": "BCP_RFS_juin_2024.pdf",
+     "page": 12,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 435 325 -1 139 095",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2435.325
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": 140.331,
+     "unite_source": "KMAD",
+     "valeur_source": "140 331",
+     "document": "BCP_RFS_juin_2024.pdf",
+     "page": 12,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement 140 331 1 928 383",
+     "entete_colonnes": "30/06/2024 30/06/2023",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 140.331
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_RFS_juin_2024.pdf",
+     "page": 34,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 35318.357,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -3596,64 +3970,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 35318.357
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 2435.325,
-     "unite_source": "KMAD",
-     "valeur_source": "2 435 325",
-     "document": "BCP_RFS_juin_2024.pdf",
-     "page": 12,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 435 325 -1 139 095",
-     "entete_colonnes": "30/06/2024 30/06/2023",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 2435.325
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": 140.331,
-     "unite_source": "KMAD",
-     "valeur_source": "140 331",
-     "document": "BCP_RFS_juin_2024.pdf",
-     "page": 12,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement 140 331 1 928 383",
-     "entete_colonnes": "30/06/2024 30/06/2023",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 140.331
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_RFS_juin_2024.pdf",
-     "page": 34,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": null,
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -3758,6 +4076,82 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 41859.357,
+     "unite_source": "KMAD",
+     "valeur_source": "41 859 357",
+     "document": "BCP_S1_25_0.pdf",
+     "page": 12,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2025 2 033 125 29 170 028 11 251 858 159 277 -754 931 41 859 357 20 643 446 62 502 803",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 37576.235
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 9528.192,
+     "unite_source": "KMAD",
+     "valeur_source": "9 528 192",
+     "document": "BCP_S1_25_0.pdf",
+     "page": 12,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 9 528 192 2 435 325",
+     "entete_colonnes": "30/06/2025 30/06/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 9528.192
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -468.265,
+     "unite_source": "KMAD",
+     "valeur_source": "-468 265",
+     "document": "BCP_S1_25_0.pdf",
+     "page": 12,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -468 265 140 331",
+     "entete_colonnes": "30/06/2025 30/06/2024",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -468.265
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_S1_25_0.pdf",
+     "page": 34,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 37576.235,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -3822,64 +4216,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 37576.235
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 9528.192,
-     "unite_source": "KMAD",
-     "valeur_source": "9 528 192",
-     "document": "BCP_S1_25_0.pdf",
-     "page": 12,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 9 528 192 2 435 325",
-     "entete_colonnes": "30/06/2025 30/06/2024",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 9528.192
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -468.265,
-     "unite_source": "KMAD",
-     "valeur_source": "-468 265",
-     "document": "BCP_S1_25_0.pdf",
-     "page": 12,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -468 265 140 331",
-     "entete_colonnes": "30/06/2025 30/06/2024",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -468.265
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_S1_25_0.pdf",
-     "page": 34,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": null,
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   },
@@ -3984,6 +4322,82 @@
      }
     },
     "capitaux_propres_part_groupe": {
+     "valeur_mdh": 42533.918,
+     "unite_source": "KMAD",
+     "valeur_source": "42 533 918",
+     "document": "BCP_S1_26_0.pdf",
+     "page": 12,
+     "citation": "[tableau de variation, colonne « Capitaux propres part Groupe »] Capitaux propres clôture 30/06/2026 2 033 125 30 164 173 12 151 961 -413 567 -1 401 774 42 533 918 21 052 214 63 586 132",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "ecart",
+      "ms_valeur": 38050.661
+     },
+     "arbitrage": "le tiers additionne les lignes du bilan, sans les fonds spéciaux de garantie ; la banque imprime ce total part du groupe au tableau de variation",
+     "base_differente_des_ratios": true,
+     "note": "Comprend les fonds spéciaux de garantie, que la banque classe hors capitaux propres dans son bilan. Le P/B et le ROE de la fiche sont calculés sans ces fonds."
+    },
+    "dette_nette": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
+    },
+    "flux_exploitation": {
+     "valeur_mdh": 2326.232,
+     "unite_source": "KMAD",
+     "valeur_source": "2 326 232",
+     "document": "BCP_S1_26_0.pdf",
+     "page": 12,
+     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 326 232 9 528 192",
+     "entete_colonnes": "30/06/2026 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 2326.232
+     }
+    },
+    "flux_investissement": {
+     "valeur_mdh": -435.107,
+     "unite_source": "KMAD",
+     "valeur_source": "-435 107",
+     "document": "BCP_S1_26_0.pdf",
+     "page": 12,
+     "citation": "Flux net de trésorerie lié aux opérations d’investissement -435 107 -468 265",
+     "entete_colonnes": "30/06/2026 30/06/2025",
+     "perimetre": "consolide",
+     "referentiel": "IFRS",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": -435.107
+     }
+    },
+    "nombre_actions": {
+     "valeur_mdh": 203312473.0,
+     "unite_source": "actions",
+     "valeur_source": "203 312 473",
+     "document": "BCP_S1_26_0.pdf",
+     "page": 37,
+     "citation": "TOTAL 203 312 473 203 312 473",
+     "entete_colonnes": null,
+     "perimetre": "sans_objet (titres de la société mère)",
+     "referentiel": "IFRS",
+     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 203312473.0
+     }
+    },
+    "dividende_par_action_propose": {
+     "valeur_mdh": null,
+     "raison_null": "sans objet : semestre"
+    },
+    "capitaux_propres_pg_somme": {
      "valeur_mdh": 38050.661,
      "mode": "calcul_sur_composantes_publiees",
      "formule": "+ capital_et_reserves_liees + reserves_consolidees_part_du_groupe + gains_et_pertes_part_du_groupe + resultat_net_part_du_groupe — total « part du groupe » non imprimé au bilan : somme des quatre lignes « part du groupe » du passif consolidé (capital et réserves liées, réserves consolidées, gains et pertes latents, résultat de l'exercice).",
@@ -4048,64 +4462,8 @@
      "controle_ms": {
       "resultat": "concordant",
       "ms_valeur": 38050.661
-     }
-    },
-    "dette_nette": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet pour une banque (dette nette non définie ; non calculée)"
-    },
-    "flux_exploitation": {
-     "valeur_mdh": 2326.232,
-     "unite_source": "KMAD",
-     "valeur_source": "2 326 232",
-     "document": "BCP_S1_26_0.pdf",
-     "page": 12,
-     "citation": "Flux net de trésorerie généré par l’activité opérationnelle 2 326 232 9 528 192",
-     "entete_colonnes": "30/06/2026 30/06/2025",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 2326.232
-     }
-    },
-    "flux_investissement": {
-     "valeur_mdh": -435.107,
-     "unite_source": "KMAD",
-     "valeur_source": "-435 107",
-     "document": "BCP_S1_26_0.pdf",
-     "page": 12,
-     "citation": "Flux net de trésorerie lié aux opérations d’investissement -435 107 -468 265",
-     "entete_colonnes": "30/06/2026 30/06/2025",
-     "perimetre": "consolide",
-     "referentiel": "IFRS",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": -435.107
-     }
-    },
-    "nombre_actions": {
-     "valeur_mdh": 203312473.0,
-     "unite_source": "actions",
-     "valeur_source": "203 312 473",
-     "document": "BCP_S1_26_0.pdf",
-     "page": 37,
-     "citation": "TOTAL 203 312 473 203 312 473",
-     "entete_colonnes": null,
-     "perimetre": "sans_objet (titres de la société mère)",
-     "referentiel": "IFRS",
-     "referentiel_source": "comptes consolidés aux normes IFRS ; titres de la société mère",
-     "statut": "publie",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 203312473.0
-     }
-    },
-    "dividende_par_action_propose": {
-     "valeur_mdh": null,
-     "raison_null": "sans objet : semestre"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
     }
    }
   }

@@ -125,7 +125,8 @@ def test_controle_negatif_bouclage():
 # ── (c) pont du report à nouveau ─────────────────────────────────────────────────────────────
 
 def _composante(doc, per, nom):
-    c = doc["periodes"][per]["donnees"].get("capitaux_propres_part_groupe") or {}
+    x = doc["periodes"][per]["donnees"]
+    c = x.get("capitaux_propres_pg_somme") or x.get("capitaux_propres_part_groupe") or {}
     comp = (c.get("composantes") or {}).get(nom)
     return comp["valeur_mdh"] if comp else None
 
