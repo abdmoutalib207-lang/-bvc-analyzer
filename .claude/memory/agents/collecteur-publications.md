@@ -48,3 +48,14 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
   trois jours ouvrés qui précèdent (10-11/03, 17-18/05, 16/08/2027), chercher la
   date officielle et, si elle a bougé, proposer la correction par PR. Chaque
   décembre, chercher l'avis « Publication jours fériés » de l'année suivante.
+
+## 24/12/2026
+
+- Avis de la Bourse : dernier lu 154 ; 155, 156 et 157 répondent 404 (pas encore
+  publiés). Reprendre à 155.
+- « Avis d'augmentation du capital » de Bank of Africa (AMMC, 18/12) : la même
+  attribution gratuite 1 pour 43 que l'avis AV-2026-136, déjà au registre. → Règle :
+  comparer le nombre d'actions nouvelles au registre avant de proposer une ligne.
+- Cartier Saada, avis modificatif de l'AGM du 09/01/2027 : réduction de capital
+  (37 pour 72) et changement d'exercice social (1er février – 31 janvier). Ce sont
+  des PROJETS de résolution : rien au registre avant le communiqué post-AGM.
