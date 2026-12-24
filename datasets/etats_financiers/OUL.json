@@ -197,24 +197,30 @@
      "reserve": "dépôt « situation provisoire » : attestation d'examen limité des commissaires aux comptes du 15/03/2017 (comptes consolidés provisoires de l'exercice clos le 31/12/2016) ; les valeurs 2016 reprises dans le dépôt de l'exercice 2017 sont identiques"
     },
     "dette_nette": {
-     "valeur_mdh": 495.965,
+     "valeur_mdh": 495.907,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_conso_S2_16.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 496.0,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 16"
+      "ms_colonne": "Déc. 16",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 496.0,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 16"
+      }
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -267,13 +273,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_conso_S2_16.pdf",
+       "page": 1,
+       "citation": "Titres et valeurs de placement 58",
+       "entete_colonnes": "31-déc-16 31-déc-15 (en milliers de dirhams)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 495.965,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 75.0,
@@ -466,24 +492,30 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 768.585,
+     "valeur_mdh": 768.527,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmès_consolidés_2017_0_0.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 768.6,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 17"
+      "ms_colonne": "Déc. 17",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 768.6,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 17"
+      }
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -533,13 +565,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmès_consolidés_2017_0_0.pdf",
+       "page": 1,
+       "citation": "Valeurs Mobilières de Placement 58 58",
+       "entete_colonnes": "ACTIF 31/12/2017 31/12/2016 Nature (en milliers de dirhams) 31/12/2017 31/12/2016",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 768.585,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -724,21 +775,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1140.431,
+     "valeur_mdh": 1140.373,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_conso_2018.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -788,13 +839,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_conso_2018.pdf",
+       "page": 1,
+       "citation": "Valeurs Mobilières de Placement 58 58",
+       "entete_colonnes": "ACTIF 31/12/2018 31/12/2017 PASSIF 31/12/2018 31/12/2017",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1140.431,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -987,21 +1057,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1286.525,
+     "valeur_mdh": 1286.467,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_RFA_2019.pdf p.39). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -1051,13 +1121,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_RFA_2019.pdf",
+       "page": 39,
+       "citation": "Valeurs Mobilières de Placement 58 58",
+       "entete_colonnes": "HORS OPÉRATIONS DE CRÉDIT-BAIL ACTIF 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1286.525,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1212,21 +1301,21 @@
      "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
     },
     "dette_nette": {
-     "valeur_mdh": 1246.636,
+     "valeur_mdh": 1216.579,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (30,057 MDH, Oulmes_RFA 2020_1.pdf p.43). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -1279,13 +1368,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 30.057,
+       "unite_source": "KMAD",
+       "valeur_source": "30 057",
+       "document": "Oulmes_RFA 2020_1.pdf",
+       "page": 43,
+       "citation": "Titres et valeurs de placement 30 057",
+       "entete_colonnes": "31/12/2020 31/12/2019 (en milliers de dirhams)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1246.636,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 241.082,
@@ -1508,21 +1617,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1069.671,
+     "valeur_mdh": 1069.613,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_RFA_2021.pdf p.67). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -1572,13 +1681,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_RFA_2021.pdf",
+       "page": 67,
+       "citation": "Valeurs Mobilières de Placement 58 30 057",
+       "entete_colonnes": "ACTIF 31/12/2021 31/12/2020 (en milliers de dirhams) 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1069.671,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 12.0,
@@ -1771,21 +1899,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1140.752,
+     "valeur_mdh": 1140.694,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmès_RFA_2022.pdf p.79). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -1835,13 +1963,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmès_RFA_2022.pdf",
+       "page": 79,
+       "citation": "Valeurs Mobilières de Placement 58 58",
+       "entete_colonnes": "ACTIF 31/12/2022 31/12/2021 (en milliers de dirhams) 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1140.752,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 16.5,
@@ -2034,21 +2181,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1335.085,
+     "valeur_mdh": 1334.195,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,890 MDH, Oulmes_RFA_2023.pdf p.56). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -2098,13 +2245,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.89,
+       "unite_source": "KMAD",
+       "valeur_source": "890",
+       "document": "Oulmes_RFA_2023.pdf",
+       "page": 56,
+       "citation": "Valeurs Mobilières de Placement 890 58",
+       "entete_colonnes": "ACTIF 31/12/2023 31/12/2022 (en milliers de dirhams) 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1335.085,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 22.0,
@@ -2297,21 +2463,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1711.461,
+     "valeur_mdh": 1710.601,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,860 MDH, OULMES_RFA_2024.pdf p.72). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -2361,13 +2527,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.86,
+       "unite_source": "KMAD",
+       "valeur_source": "860",
+       "document": "OULMES_RFA_2024.pdf",
+       "page": 72,
+       "citation": "Valeurs Mobilières de Placement 860 890",
+       "entete_colonnes": "ACTIF 31/12/2024 31/12/2023 (en milliers de dirhams) 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1711.461,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 23.0,
@@ -2560,21 +2745,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2180.186,
+     "valeur_mdh": 2179.309,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,877 MDH, Oulmes_RFA_2025.pdf p.76). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -2624,13 +2809,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.877,
+       "unite_source": "KMAD",
+       "valeur_source": "877",
+       "document": "Oulmes_RFA_2025.pdf",
+       "page": 76,
+       "citation": "Valeurs Mobilières de Placement 877 860",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024 (en milliers de dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2180.186,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 40.15,
@@ -2802,21 +3006,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1252.459,
+     "valeur_mdh": 1252.401,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_conso_S1_19.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -2866,13 +3070,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_conso_S1_19.pdf",
+       "page": 2,
+       "citation": "Valeurs mobilières de placement 58 58",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1252.459,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -3234,21 +3457,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1167.034,
+     "valeur_mdh": 1166.976,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, LEMO_RFS_2021_0.pdf p.14). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -3298,13 +3521,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "LEMO_RFS_2021_0.pdf",
+       "page": 14,
+       "citation": "Valeurs Mobilières de Placement 58 30 057",
+       "entete_colonnes": "ACTIF 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1167.034,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -3484,21 +3726,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1069.919,
+     "valeur_mdh": 1069.861,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_RFS_juin_2022.pdf p.15). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -3548,13 +3790,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_RFS_juin_2022.pdf",
+       "page": 15,
+       "citation": "Valeurs Mobilières de Placement 58 58",
+       "entete_colonnes": "ACTIF 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1069.919,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -3691,21 +3952,21 @@
      "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
     },
     "dette_nette": {
-     "valeur_mdh": 1448.346,
+     "valeur_mdh": 1448.288,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_RFS_2023.pdf p.14). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -3758,13 +4019,32 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_RFS_2023.pdf",
+       "page": 14,
+       "citation": "Valeurs Mobilières de Placement 58 58",
+       "entete_colonnes": "30/06/2023 31/12/2022 (en milliers de dirhams)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1448.346,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": 660.554,
@@ -3994,21 +4274,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1572.644,
+     "valeur_mdh": 1571.771,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,873 MDH, Oulmes_RFS_juin_24.pdf p.14). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -4058,13 +4338,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.873,
+       "unite_source": "KMAD",
+       "valeur_source": "873",
+       "document": "Oulmes_RFS_juin_24.pdf",
+       "page": 14,
+       "citation": "Valeurs Mobilières de Placement 873 890",
+       "entete_colonnes": "ACTIF 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1572.644,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -4243,21 +4542,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2120.841,
+     "valeur_mdh": 2120.783,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,058 MDH, Oulmes_RFS_S1_25.pdf p.14). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -4307,13 +4606,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.058,
+       "unite_source": "KMAD",
+       "valeur_source": "58",
+       "document": "Oulmes_RFS_S1_25.pdf",
+       "page": 14,
+       "citation": "Valeurs Mobilières de Placement 58 860",
+       "entete_colonnes": "ACTIF 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2120.841,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -4495,21 +4813,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2153.404,
+     "valeur_mdh": 2152.529,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,875 MDH, Oulmes_RFS_Juin_26.pdf p.14). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "valeurs mobilières de placement",
       "dettes de crédit-bail (non chiffrées)"
      ],
      "composantes_incluses": {
       "emprunts_et_dettes_financieres": "emprunts et dettes financieres",
       "tresorerie_passif": "tresorerie passif",
-      "disponibilites": "disponibilites (en déduction)"
+      "disponibilites": "disponibilites (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_et_dettes_financieres": {
@@ -4559,13 +4877,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.875,
+       "unite_source": "KMAD",
+       "valeur_source": "875",
+       "document": "Oulmes_RFS_Juin_26.pdf",
+       "page": 14,
+       "citation": "Valeurs Mobilières de Placement 875 877",
+       "entete_colonnes": "ACTIF 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "CNC (avis n°5 du 26/05/2005, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2153.404,
+     "formule_avant_alignement": "+ emprunts_et_dettes_financieres + tresorerie_passif - disponibilites — Dettes financières non courantes (« Emprunts et dettes financières », seule ligne d'endettement du bilan consolidé) + trésorerie passif − disponibilités ; titres de placement (« valeurs mobilières de placement ») non retranchés : le tableau des flux ne les compte pas dans la trésorerie nette. Aucune note des dettes financières dans les états de synthèse consolidés déposés ; retraitement des biens en crédit-bail évoqué à la note de méthodes sans montant (formulation conditionnelle) : rien n'est retiré. Définition identique sur toutes les périodes. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,

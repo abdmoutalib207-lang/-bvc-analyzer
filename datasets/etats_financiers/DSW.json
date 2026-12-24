@@ -197,24 +197,31 @@
      "note": "lu sur le rendu de la page (aucune couche texte : page image ou presse), chiffre relu à l'écran ; publication légale (L'Economiste du 17/03/2017) des comptes consolidés 2016"
     },
     "dette_nette": {
-     "valeur_mdh": 235.984476,
+     "valeur_mdh": 235.612394,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-207.185 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,372 MDH, DISWAY_conso_2016.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 236.0,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 16"
+      "ms_colonne": "Déc. 16",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 236,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,372 MDH, DISWAY_conso_2016.pdf p.2)) ; 235,984 avant, 235,612 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 236.0,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 16"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 0.372 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -267,13 +274,34 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte : page image ou presse), chiffre relu à l'écran ; publication légale (L'Economiste du 17/03/2017) des comptes consolidés 2016"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.372082,
+       "unite_source": "DH",
+       "valeur_source": "372 082,50",
+       "document": "DISWAY_conso_2016.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 372 082,50",
+       "entete_colonnes": "31/12/2016 31/12/2015 (En Dirhams)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 0.372 MDH au bilan « Titres et valeurs de placement 372 082,50 » (DISWAY_conso_2016.pdf p.2) ; en les retranchant la dette nette serait de 235.612 MDH au lieu de 235.984 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 235.984476,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-207.185 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 236,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,372 MDH, DISWAY_conso_2016.pdf p.2)) ; 235,984 avant, 235,612 après"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 23.0,
@@ -510,24 +538,31 @@
      "note": "lu sur le rendu de la page (aucune couche texte : page image ou presse), chiffre relu à l'écran ; colonne 31/12/2017 du dépôt consolidé 2018 (aucun dépôt annuel de l'exercice 2017 dans la liste AMMC de l'émetteur)"
     },
     "dette_nette": {
-     "valeur_mdh": 181.580387,
+     "valeur_mdh": 180.44562,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-129.526 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (1,135 MDH, Disway_conso_2018.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 181.6,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 17"
+      "ms_colonne": "Déc. 17",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 181,600 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (1,135 MDH, Disway_conso_2018.pdf p.2)) ; 181,580 avant, 180,446 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 181.6,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 17"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 1.135 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -580,13 +615,34 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte : page image ou presse), chiffre relu à l'écran ; colonne 31/12/2017 du dépôt consolidé 2018 (aucun dépôt annuel de l'exercice 2017 dans la liste AMMC de l'émetteur)"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 1.134767,
+       "unite_source": "DH",
+       "valeur_source": "1 134 767,40",
+       "document": "Disway_conso_2018.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 1 134 767,40",
+       "entete_colonnes": "31/12/2018 31/12/2017 (En Dirhams)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 1.135 MDH au bilan « Titres et valeurs de placement 1 134 767,40 » (Disway_conso_2018.pdf p.2) ; en les retranchant la dette nette serait de 180.446 MDH au lieu de 181.580 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 181.580387,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-129.526 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 181,600 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (1,135 MDH, Disway_conso_2018.pdf p.2)) ; 181,580 avant, 180,446 après"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -815,24 +871,31 @@
      "note": "lu sur le rendu de la page (aucune couche texte : page image ou presse), chiffre relu à l'écran ; publication légale des comptes consolidés 2018 (communication financière, AG du 08/05/2019)"
     },
     "dette_nette": {
-     "valeur_mdh": 162.246892,
+     "valeur_mdh": 161.870005,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-126.676 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,377 MDH, Disway_conso_2018.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 162.2,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 18"
+      "ms_colonne": "Déc. 18",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 162,200 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,377 MDH, Disway_conso_2018.pdf p.2)) ; 162,247 avant, 161,870 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 162.2,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 18"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 0.377 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -885,13 +948,34 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte : page image ou presse), chiffre relu à l'écran ; publication légale des comptes consolidés 2018"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.376887,
+       "unite_source": "DH",
+       "valeur_source": "376 887,11",
+       "document": "Disway_conso_2018.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 376 887,11",
+       "entete_colonnes": "31/12/2018 31/12/2017 (En Dirhams)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 0.377 MDH au bilan « Titres et valeurs de placement 376 887,11 » (Disway_conso_2018.pdf p.2) ; en les retranchant la dette nette serait de 161.870 MDH au lieu de 162.247 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 162.246892,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-126.676 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 162,200 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,377 MDH, Disway_conso_2018.pdf p.2)) ; 162,247 avant, 161,870 après"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 15.0,
@@ -1118,24 +1202,31 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 108.049866,
+     "valeur_mdh": 107.672633,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-58.922 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,377 MDH, Disway_RFA_2019.pdf p.15). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 108.0,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 19"
+      "ms_colonne": "Déc. 19",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 108,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,377 MDH, Disway_RFA_2019.pdf p.15)) ; 108,050 avant, 107,673 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 108.0,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 19"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 0.377 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -1185,13 +1276,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.377233,
+       "unite_source": "DH",
+       "valeur_source": "377 233,21",
+       "document": "Disway_RFA_2019.pdf",
+       "page": 15,
+       "citation": "Titres et valeurs de placement 377 233,21 376 887,11",
+       "entete_colonnes": "ACTIF 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 0.377 MDH au bilan « Titres et valeurs de placement 377 233,21 » (Disway_RFA_2019.pdf p.15) ; en les retranchant la dette nette serait de 107.673 MDH au lieu de 108.050 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 108.049866,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-58.922 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 108,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,377 MDH, Disway_RFA_2019.pdf p.15)) ; 108,050 avant, 107,673 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1885762.0,
@@ -1435,24 +1546,31 @@
      "note": "lu sur le rendu de la page du RFA 2020 (page image) ; valeur identique à la colonne 31/12/2020 du comparatif du RFA 2021 (p.15-17), qui a servi à la transcription du texte"
     },
     "dette_nette": {
-     "valeur_mdh": 7.717452,
+     "valeur_mdh": -87.659228,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (23.401 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (95,377 MDH, Disway_RFA_2020.pdf p.15). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 7.7,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 20"
+      "ms_colonne": "Déc. 20",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 7,700 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (95,377 MDH, Disway_RFA_2020.pdf p.15)) ; 7,717 avant, -87,659 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 7.7,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 20"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 95.377 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -1505,13 +1623,34 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page du RFA 2020 (page image) ; valeur identique à la colonne 31/12/2020 du comparatif du RFA 2021 (p.15-17), qui a servi à la transcription du texte"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 95.37668,
+       "unite_source": "DH",
+       "valeur_source": "95 376 680,29",
+       "document": "Disway_RFA_2020.pdf",
+       "page": 15,
+       "citation": "Titres et valeurs de placement 95 376 680,29",
+       "entete_colonnes": "31/12/2020 31/12/2019 (En Dirhams)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 95.377 MDH au bilan « Titres et valeurs de placement 95 376 680,29 » (Disway_RFA_2020.pdf p.15) ; en les retranchant la dette nette serait de -87.659 MDH au lieu de 7.717 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 7.717452,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (23.401 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 7,700 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (95,377 MDH, Disway_RFA_2020.pdf p.15)) ; 7,717 avant, -87,659 après"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 35.0,
@@ -1746,24 +1885,31 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -12.488947,
+     "valeur_mdh": -29.021289,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (29.410 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (16,532 MDH, Disway_RFA_2021.pdf p.15). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": -12.5,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 21"
+      "ms_colonne": "Déc. 21",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne -12,500 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (16,532 MDH, Disway_RFA_2021.pdf p.15)) ; -12,489 avant, -29,021 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": -12.5,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 21"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 16.532 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -1813,13 +1959,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 16.532342,
+       "unite_source": "DH",
+       "valeur_source": "16 532 342,13",
+       "document": "Disway_RFA_2021.pdf",
+       "page": 15,
+       "citation": "Titres et valeurs de placement 16 532 342,13 95 376 680,29",
+       "entete_colonnes": "ACTIF 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 16.532 MDH au bilan « Titres et valeurs de placement 16 532 342,13 » (Disway_RFA_2021.pdf p.15) ; en les retranchant la dette nette serait de -29.021 MDH au lieu de -12.489 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": -12.488947,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (29.410 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne -12,500 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (16,532 MDH, Disway_RFA_2021.pdf p.15)) ; -12,489 avant, -29,021 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1885762.0,
@@ -2074,24 +2240,31 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 353.979288,
+     "valeur_mdh": 353.602115,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-254.621 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,377 MDH, Disway_RFA_2022.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 354.0,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 22"
+      "ms_colonne": "Déc. 22",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 354,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,377 MDH, Disway_RFA_2022.pdf p.18)) ; 353,979 avant, 353,602 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 354.0,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 22"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 0.377 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -2141,13 +2314,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.377173,
+       "unite_source": "DH",
+       "valeur_source": "377 172,71",
+       "document": "Disway_RFA_2022.pdf",
+       "page": 18,
+       "citation": "Titres et valeurs de placement 377 172,71 16 532 342,13",
+       "entete_colonnes": "ACTIF 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 0.377 MDH au bilan « Titres et valeurs de placement 377 172,71 » (Disway_RFA_2022.pdf p.18) ; en les retranchant la dette nette serait de 353.602 MDH au lieu de 353.979 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 353.979288,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-254.621 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 354,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,377 MDH, Disway_RFA_2022.pdf p.18)) ; 353,979 avant, 353,602 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1885762.0,
@@ -2370,24 +2563,31 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 275.936054,
+     "valeur_mdh": 259.695691,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-192.225 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (16,240 MDH, Disway_RFA_2023.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 275.9,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 23"
+      "ms_colonne": "Déc. 23",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 275,900 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (16,240 MDH, Disway_RFA_2023.pdf p.18)) ; 275,936 avant, 259,696 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 275.9,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 23"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 16.240 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -2437,13 +2637,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 16.240363,
+       "unite_source": "DH",
+       "valeur_source": "16 240 363,02",
+       "document": "Disway_RFA_2023.pdf",
+       "page": 18,
+       "citation": "Titres et valeurs de placement 16 240 363,02 377 172,71",
+       "entete_colonnes": "ACTIF 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 16.240 MDH au bilan « Titres et valeurs de placement 16 240 363,02 » (Disway_RFA_2023.pdf p.18) ; en les retranchant la dette nette serait de 259.696 MDH au lieu de 275.936 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 275.936054,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-192.225 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 275,900 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (16,240 MDH, Disway_RFA_2023.pdf p.18)) ; 275,936 avant, 259,696 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1885762.0,
@@ -2666,24 +2886,31 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 255.493258,
+     "valeur_mdh": 207.52897,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-186.213 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (47,964 MDH, Disway_RFA_2024.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 255.5,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 24"
+      "ms_colonne": "Déc. 24",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 255,500 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (47,964 MDH, Disway_RFA_2024.pdf p.18)) ; 255,493 avant, 207,529 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 255.5,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 24"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 47.964 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -2733,13 +2960,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 47.964288,
+       "unite_source": "DH",
+       "valeur_source": "47 964 288,40",
+       "document": "Disway_RFA_2024.pdf",
+       "page": 18,
+       "citation": "Titres et valeurs de placement 47 964 288,40 16 240 363,02",
+       "entete_colonnes": "ACTIF 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 47.964 MDH au bilan « Titres et valeurs de placement 47 964 288,40 » (Disway_RFA_2024.pdf p.18) ; en les retranchant la dette nette serait de 207.529 MDH au lieu de 255.493 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 255.493258,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-186.213 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 255,500 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (47,964 MDH, Disway_RFA_2024.pdf p.18)) ; 255,493 avant, 207,529 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1885762.0,
@@ -2962,24 +3209,31 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 237.343998,
+     "valeur_mdh": 208.580612,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-175.820 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (28,763 MDH, Disway_RFA_2025.pdf p.18). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 237.3,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 25"
+      "ms_colonne": "Déc. 25",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 237,300 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (28,763 MDH, Disway_RFA_2025.pdf p.18)) ; 237,344 avant, 208,581 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 237.3,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 25"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 28.763 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -3029,13 +3283,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 28.763386,
+       "unite_source": "DH",
+       "valeur_source": "28 763 385,60",
+       "document": "Disway_RFA_2025.pdf",
+       "page": 18,
+       "citation": "Titres et valeurs de placement 28 763 385,60 47 964 288,40",
+       "entete_colonnes": "ACTIF 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 28.763 MDH au bilan « Titres et valeurs de placement 28 763 385,60 » (Disway_RFA_2025.pdf p.18) ; en les retranchant la dette nette serait de 208.581 MDH au lieu de 237.344 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 237.343998,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-175.820 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 237,300 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (28,763 MDH, Disway_RFA_2025.pdf p.18)) ; 237,344 avant, 208,581 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1885762.0,
@@ -3251,21 +3525,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 176.785857,
+     "valeur_mdh": 176.40879,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-144.219 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,377 MDH, Disway_RFS_2019.pdf p.8). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 0.377 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -3315,13 +3589,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.377067,
+       "unite_source": "DH",
+       "valeur_source": "377 066,52",
+       "document": "Disway_RFS_2019.pdf",
+       "page": 8,
+       "citation": "Titres et valeurs de placement 377 066,52 376 887,11",
+       "entete_colonnes": "ACTIF 30/06/2019 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 0.377 MDH au bilan « Titres et valeurs de placement 377 066,52 » (Disway_RFS_2019.pdf p.8) ; en les retranchant la dette nette serait de 176.409 MDH au lieu de 176.786 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 176.785857,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-144.219 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3532,21 +3825,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 21.626931,
+     "valeur_mdh": 21.249752,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (22.059 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,377 MDH, Disway_RFS_S1_20_0 (1).pdf p.8). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 0.377 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -3596,13 +3889,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.377179,
+       "unite_source": "DH",
+       "valeur_source": "377 179,15",
+       "document": "Disway_RFS_S1_20_0 (1).pdf",
+       "page": 8,
+       "citation": "Titres et valeurs de placement 377 179,15 377 233,21",
+       "entete_colonnes": "ACTIF 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 0.377 MDH au bilan « Titres et valeurs de placement 377 179,15 » (Disway_RFS_S1_20_0 (1).pdf p.8) ; en les retranchant la dette nette serait de 21.250 MDH au lieu de 21.627 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 21.626931,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (22.059 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3815,21 +4127,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 9.844686,
+     "valeur_mdh": -76.122534,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (13.105 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (85,967 MDH, Disway_RFS_juin_21.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 85.967 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -3879,13 +4191,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 85.96722,
+       "unite_source": "DH",
+       "valeur_source": "85 967 220,31",
+       "document": "Disway_RFS_juin_21.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 85 967 220,31 95 376 680,29",
+       "entete_colonnes": "ACTIF 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 85.967 MDH au bilan « Titres et valeurs de placement 85 967 220,31 » (Disway_RFS_juin_21.pdf p.10) ; en les retranchant la dette nette serait de -76.123 MDH au lieu de 9.845 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 9.844686,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (13.105 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4099,21 +4430,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 268.804652,
+     "valeur_mdh": 251.995111,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-257.432 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (16,810 MDH, Disway_RFS_juin_2022.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 16.810 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -4163,13 +4494,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 16.809541,
+       "unite_source": "DH",
+       "valeur_source": "16 809 541,14",
+       "document": "Disway_RFS_juin_2022.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 16 809 541,14 16 532 342,13",
+       "entete_colonnes": "ACTIF 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 16.810 MDH au bilan « Titres et valeurs de placement 16 809 541,14 » (Disway_RFS_juin_2022.pdf p.10) ; en les retranchant la dette nette serait de 251.995 MDH au lieu de 268.805 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 268.804652,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-257.432 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4383,21 +4733,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 270.19461,
+     "valeur_mdh": 263.360492,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-178.408 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (6,834 MDH, Disway_RFS_S1_23.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 6.834 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -4450,13 +4800,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte : page image ou presse), chiffre relu à l'écran ; "
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 6.834118,
+       "unite_source": "DH",
+       "valeur_source": "6 834 117,81",
+       "document": "Disway_RFS_S1_23.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 6 834 117,81",
+       "entete_colonnes": "30/06/2023 31/12/2022 (En Dirhams) ; compte de produits et charges : 30/06/2023 30/06/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 6.834 MDH au bilan « Titres et valeurs de placement 6 834 117,81 » (Disway_RFS_S1_23.pdf p.10) ; en les retranchant la dette nette serait de 263.360 MDH au lieu de 270.195 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 270.19461,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-178.408 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4669,21 +5039,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 133.002942,
+     "valeur_mdh": 113.936784,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-56.115 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (19,066 MDH, Disway_RFS_juin_2024.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 19.066 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -4733,13 +5103,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 19.066158,
+       "unite_source": "DH",
+       "valeur_source": "19 066 157,88",
+       "document": "Disway_RFS_juin_2024.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 19 066 157,88 16 240 363,02",
+       "entete_colonnes": "ACTIF 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 19.066 MDH au bilan « Titres et valeurs de placement 19 066 157,88 » (Disway_RFS_juin_2024.pdf p.10) ; en les retranchant la dette nette serait de 113.937 MDH au lieu de 133.003 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 133.002942,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-56.115 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -4941,21 +5330,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 235.720853,
+     "valeur_mdh": 207.441748,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-172.229 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (28,279 MDH, Disway_RFS_S1_25.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 28.279 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -5005,13 +5394,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 28.279105,
+       "unite_source": "DH",
+       "valeur_source": "28 279 105,00",
+       "document": "Disway_RFS_S1_25.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 28 279 105,00 47 964 288,40",
+       "entete_colonnes": "ACTIF 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 28.279 MDH au bilan « Titres et valeurs de placement 28 279 105,00 » (Disway_RFS_S1_25.pdf p.10) ; en les retranchant la dette nette serait de 207.442 MDH au lieu de 235.721 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 235.720853,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-172.229 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -5213,24 +5621,31 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 378.553865,
+     "valeur_mdh": 340.156273,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-313.576 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (38,398 MDH, Disway_RFS_S1_26.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 378.6,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "S1 26"
+      "ms_colonne": "S1 26",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 378,600 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (38,398 MDH, Disway_RFS_S1_26.pdf p.10)) ; 378,554 avant, 340,156 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 378.6,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "S1 26"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 38.398 MDH au bilan (non comptés en trésorerie par le tableau des flux)",
       "contrats de crédit-bail (aucun retraitement en dette dans les comptes consolidés)"
      ],
      "composantes_incluses": {
       "emprunts_dettes_financieres": "emprunts et dettes financières",
       "tresorerie_passif": "trésorerie-passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "emprunts_dettes_financieres": {
@@ -5280,13 +5695,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 38.397592,
+       "unite_source": "DH",
+       "valeur_source": "38 397 591,58",
+       "document": "Disway_RFS_S1_26.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 38 397 591,58 28 763 385,60",
+       "entete_colonnes": "ACTIF 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, règles et pratiques comptables applicables au Maroc)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "titres et valeurs de placement non retranchés : 38.398 MDH au bilan « Titres et valeurs de placement 38 397 591,58 » (Disway_RFS_S1_26.pdf p.10) ; en les retranchant la dette nette serait de 340.156 MDH au lieu de 378.554 ; le tableau des flux de trésorerie ne les compte pas. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 378.553865,
+     "formule_avant_alignement": "+ emprunts_dettes_financieres + tresorerie_passif - disponibilites — dettes financières + trésorerie-passif − disponibilités (bilan consolidé). Titres et valeurs de placement non retranchés : la trésorerie de clôture du tableau des flux (-313.576 MDH) = disponibilités − trésorerie-passif, elle ne les compte pas. Aucun retraitement de crédit-bail dans les comptes consolidés (règles de consolidation, RFA 2025 p.24-25 : aucune dette de location citée ; les redevances de crédit-bail ne sont citées qu'aux comptes sociaux). Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 378,600 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (38,398 MDH, Disway_RFS_S1_26.pdf p.10)) ; 378,554 avant, 340,156 après"
     },
     "ebe": {
      "valeur_mdh": null,

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -93,3 +94,39 @@ def test_un_ecart_ms_qui_subsiste_n_est_pas_declare_concordant():
     assert dn["valeur_mdh"] == pytest.approx(30.0)
     assert dn["controle_ms"]["resultat"] == "non_verifie"
     assert re.search(r"comparaison à refaire", dn["controle_ms"]["note"])
+
+
+# ── lot 14 (24/12/2026) : les titres de placement imprimés au bilan sont retranchés PARTOUT ─────────
+_PLACEMENT = re.compile(r"titres? (?:et valeurs )?de placement|valeurs mobili[èe]res de placement", re.I)
+
+
+def placements_non_retranches(doc: dict) -> list[str]:
+    """Périodes « appliquee » ou « conforme » qui laissent un placement chiffré hors du calcul."""
+    out = []
+    for per, p in doc["periodes"].items():
+        c = (p.get("donnees") or {}).get("dette_nette") or {}
+        if (c.get("definition_unique") or {}).get("etat") not in ("appliquee", "conforme"):
+            continue
+        for x in c.get("composantes_exclues") or []:
+            if _PLACEMENT.search(str(x)) and re.search(r"[1-9]", re.sub(r"\(.*?\)", "", str(x))):
+                out.append(f"{per} : {x}")
+    return out
+
+
+@pytest.mark.parametrize("chemin", [Path(c) for c in DOSSIERS], ids=lambda c: c.stem)
+def test_aucun_placement_chiffre_laisse_hors_de_la_dette_nette(chemin):
+    assert placements_non_retranches(json.loads(chemin.read_text(encoding="utf-8"))) == []
+
+
+def test_le_controle_des_placements_voit_une_exclusion():
+    d = {"periodes": {"FY2025": {"donnees": {"dette_nette": {"definition_unique": {"etat": "conforme"},
+         "composantes_exclues": ["Titres et valeurs de placement 125 104 584,03"]}}}}}
+    assert placements_non_retranches(d)
+
+
+def test_toutes_les_dettes_calculees_sont_verifiees():
+    """Plus aucune dette nette publiée avec la mention « pas encore vérifiée »."""
+    reste = [(c.stem, per) for c in map(Path, DOSSIERS)
+             for per, p in json.loads(c.read_text(encoding="utf-8"))["periodes"].items()
+             if (((p.get("donnees") or {}).get("dette_nette") or {}).get("definition_unique") or {}).get("etat") == "non_verifiee"]
+    assert reste == []

@@ -253,10 +253,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      }
     },
     "dividende_par_action_propose": {
@@ -514,10 +515,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.1) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      }
     },
     "dividende_par_action_propose": {
@@ -781,7 +783,9 @@
      "definition_unique": {
       "date": "2026-12-20",
       "etat": "appliquee",
-      "reintegre_mdh": 1.051829
+      "reintegre_mdh": 1.051829,
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
      "note": "crédit-bail et location compris (1,1 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
      "arbitrage_avant_definition_unique": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce"
@@ -985,23 +989,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 15.936933,
+     "valeur_mdh": 88.21893,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (66,221 + 6,061 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 88.2,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 19"
+      "ms_colonne": "Déc. 19",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 88.2,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 19"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -1048,14 +1057,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 66.221396,
+       "unite_source": "DH",
+       "valeur_source": "66 221 396",
+       "document": "AFMA_RFA_2019_0.pdf",
+       "page": 2,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 66 221 396",
+       "entete_colonnes": "PASSIF CONSOLIDE EN DIRHAM 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 6.060601,
+       "unite_source": "DH",
+       "valeur_source": "6 060 601",
+       "document": "AFMA_RFA_2019_0.pdf",
+       "page": 2,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 6 060 601",
+       "entete_colonnes": "PASSIF CONSOLIDE EN DIRHAM 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 15.936933,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 45.254289,
@@ -1294,23 +1335,28 @@
      "note": "libellé « = Flux net de trésorerie liés aux opérations d'investissement » imprimé sur deux lignes, de part et d'autre du montant"
     },
     "dette_nette": {
-     "valeur_mdh": -9.262382,
+     "valeur_mdh": 71.877972,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (73,362 + 7,778 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 71.9,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 20"
+      "ms_colonne": "Déc. 20",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 71.9,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 20"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -1357,14 +1403,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 73.362437,
+       "unite_source": "DH",
+       "valeur_source": "73 362 437",
+       "document": "AFMA_RFA_2020.pdf",
+       "page": 11,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 73 362 437 66 221 396",
+       "entete_colonnes": "PASSIF CONSOLIDE EN DIRHAM 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 7.777917,
+       "unite_source": "DH",
+       "valeur_source": "7 777 917",
+       "document": "AFMA_RFA_2020.pdf",
+       "page": 11,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 7 777 917 6 060 601",
+       "entete_colonnes": "PASSIF CONSOLIDE EN DIRHAM 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.11) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": -9.262382,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 47.0,
@@ -1566,23 +1644,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 5.354867,
+     "valeur_mdh": 84.519744,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (70,776 + 8,389 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 84.5,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 21"
+      "ms_colonne": "Déc. 21",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 84.5,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 21"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -1629,14 +1712,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 70.776129,
+       "unite_source": "DH",
+       "valeur_source": "70 776 129",
+       "document": "AFMA_RFA_2021.pdf",
+       "page": 56,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 (*) 70 776 129 73 362 437",
+       "entete_colonnes": "31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 8.388748,
+       "unite_source": "DH",
+       "valeur_source": "8 388 748",
+       "document": "AFMA_RFA_2021.pdf",
+       "page": 56,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 8 388 748 7 777 917",
+       "entete_colonnes": "31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.55) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 5.354867,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 54.0,
@@ -1838,23 +1953,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 43.519137,
+     "valeur_mdh": 136.517879,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (82,917 + 10,082 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 136.5,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 22"
+      "ms_colonne": "Déc. 22",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 136.5,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 22"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -1901,14 +2021,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 82.916983,
+       "unite_source": "DH",
+       "valeur_source": "82 916 983",
+       "document": "AFMA RFA 2022.pdf",
+       "page": 52,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 (*) 82 916 983 70 776 129",
+       "entete_colonnes": "En MAD 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 10.081759,
+       "unite_source": "DH",
+       "valeur_source": "10 081 759",
+       "document": "AFMA RFA 2022.pdf",
+       "page": 52,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 10 081 759 8 388 748",
+       "entete_colonnes": "En MAD 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.51) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 43.519137,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 55.0,
@@ -2110,23 +2262,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 44.255018,
+     "valeur_mdh": 129.707041,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (74,413 + 11,039 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 129.7,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 23"
+      "ms_colonne": "Déc. 23",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 129.7,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 23"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -2173,14 +2330,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 74.413115,
+       "unite_source": "DH",
+       "valeur_source": "74 413 115",
+       "document": "Afma_RFA_2023.pdf",
+       "page": 51,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 (*) 74 413 115 82 916 983",
+       "entete_colonnes": "En MAD 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 11.038908,
+       "unite_source": "DH",
+       "valeur_source": "11 038 908",
+       "document": "Afma_RFA_2023.pdf",
+       "page": 51,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 11 038 908 10 081 759",
+       "entete_colonnes": "En MAD 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.50) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 44.255018,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 55.0,
@@ -2391,23 +2580,28 @@
      "note": "libellés décalés d'une ligne dans le dépôt : le total d'investissement est imprimé sur la ligne « Capital » (le montant 7 709 900 de la ligne « = Flux net … investissement » est celui des dividendes reçus) ; recoupé au comparatif du RFA 2025 p.58 (« (12 361 237) ») et à la variation de trésorerie 20 443 978 = 52 436 820 − 12 361 237 − 19 598 614 − 32 992"
     },
     "dette_nette": {
-     "valeur_mdh": 20.547019,
+     "valeur_mdh": 122.20573,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (88,585 + 13,074 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 122.2,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 24"
+      "ms_colonne": "Déc. 24",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 122.2,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 24"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -2454,14 +2648,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 88.585143,
+       "unite_source": "DH",
+       "valeur_source": "88 585 143",
+       "document": "AFMA_RFA_2024.pdf",
+       "page": 55,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 (*) 88 585 143 74 413 115",
+       "entete_colonnes": "31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 13.073568,
+       "unite_source": "DH",
+       "valeur_source": "13 073 568",
+       "document": "AFMA_RFA_2024.pdf",
+       "page": 55,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 13 073 568 11 038 908",
+       "entete_colonnes": "31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.54) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 20.547019,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 60.0,
@@ -2671,23 +2897,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 44.147454,
+     "valeur_mdh": 137.561824,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (79,006 + 14,408 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 137.6,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 25"
+      "ms_colonne": "Déc. 25",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 137.6,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 25"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -2734,14 +2965,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 79.006353,
+       "unite_source": "DH",
+       "valeur_source": "79 006 353",
+       "document": "Afma_RFA_2025.pdf",
+       "page": 56,
+       "citation": "- Obligations locatives IFRS 16 (*) 79 006 353 88 585 143",
+       "entete_colonnes": "PASSIF CONSOLIDÉ (en MAD) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 14.408017,
+       "unite_source": "DH",
+       "valeur_source": "14 408 017",
+       "document": "Afma_RFA_2025.pdf",
+       "page": 56,
+       "citation": "- Dont obligations locatives courantes IFRS 16 14 408 017 13 073 568",
+       "entete_colonnes": "PASSIF CONSOLIDÉ (en MAD) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.55) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 44.147454,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 62.0,
@@ -3049,9 +3312,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 34.855894,
+     "valeur_mdh": 111.668797,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (70,155 + 6,658 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -3104,26 +3367,65 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 70.154684,
+       "unite_source": "DH",
+       "valeur_source": "70 154 684",
+       "document": "AFMA_RFS_juin_2020.pdf",
+       "page": 3,
+       "citation": "Dont obligations locatives 70 154 684",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image : lue sur le rendu de la page"
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 6.658219,
+       "unite_source": "DH",
+       "valeur_source": "6 658 219",
+       "document": "AFMA_RFS_juin_2020.pdf",
+       "page": 3,
+       "citation": "Dont obligations locatives 6 658 219",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image : lue sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes envers les établissements de crédit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes envers les établissements de crédit courantes",
-      "tresorerie_et_equivalents_actif": "trésorerie et équivalents (actif) (en déduction)"
+      "tresorerie_et_equivalents_actif": "trésorerie et équivalents (actif) (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 111.7
+      "ms_valeur": 111.7,
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 111.7
+      }
      },
-     "arbitrage": "valeur de la pièce retenue : le tiers ajoute les obligations locatives IFRS 16 (recalcul 111.7) ; ligne exclue par notre définition",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.3) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 34.855894,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -3296,20 +3598,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 21.034493,
+     "valeur_mdh": 101.908635,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (72,447 + 8,427 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -3356,13 +3657,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 72.446761,
+       "unite_source": "DH",
+       "valeur_source": "72 446 761",
+       "document": "AFMA_RFS_2021.pdf",
+       "page": 1,
+       "citation": "- Dont obligations locatives non courantes IFRS 16 72 446 761 73 362 437",
+       "entete_colonnes": "ACTIF CONSOLIDÉ (en MAD) 30/06/2021 31/12/2020 PASSIF CONSOLIDÉ (en MAD) 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 8.427381,
+       "unite_source": "DH",
+       "valeur_source": "8 427 381",
+       "document": "AFMA_RFS_2021.pdf",
+       "page": 1,
+       "citation": "- Dont obligations locatives non courantes IFRS 16 8 427 381 7 777 917",
+       "entete_colonnes": "ACTIF CONSOLIDÉ (en MAD) 30/06/2021 31/12/2020 PASSIF CONSOLIDÉ (en MAD) 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.1) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 21.034493,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -3539,9 +3873,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 26.815656,
+     "valeur_mdh": 109.227567,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (73,690 + 8,721 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -3594,26 +3928,65 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 73.69049,
+       "unite_source": "DH",
+       "valeur_source": "73 690 490",
+       "document": "AFMA_S1_22_0.pdf",
+       "page": 1,
+       "citation": "Dont obligations locatives 73 690 490",
+       "entete_colonnes": "30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image : lue sur le rendu de la page"
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 8.721421,
+       "unite_source": "DH",
+       "valeur_source": "8 721 421",
+       "document": "AFMA_S1_22_0.pdf",
+       "page": 1,
+       "citation": "Dont obligations locatives 8 721 421",
+       "entete_colonnes": "30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": null,
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image : lue sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes envers les établissements de crédit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes envers les établissements de crédit courantes",
-      "tresorerie_et_equivalents_actif": "trésorerie et équivalents (actif) (en déduction)"
+      "tresorerie_et_equivalents_actif": "trésorerie et équivalents (actif) (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "controle_ms": {
-      "resultat": "ecart",
-      "ms_valeur": 109.2
+      "ms_valeur": 109.2,
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 109.2
+      }
      },
-     "arbitrage": "valeur de la pièce retenue : le tiers ajoute les obligations locatives IFRS 16 (recalcul 109.2) ; ligne exclue par notre définition",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.1) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 26.815656,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -3784,23 +4157,28 @@
      "note": "libellé imprimé « CAPITAUX PROPORES PART DU GROUPE » (coquille)"
     },
     "dette_nette": {
-     "valeur_mdh": 41.910144,
+     "valeur_mdh": 133.21982,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (78,953 + 12,357 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 133.2,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "S1 23"
+      "ms_colonne": "S1 23",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 133.2,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "S1 23"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -3847,14 +4225,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 78.952778,
+       "unite_source": "DH",
+       "valeur_source": "78 952 778",
+       "document": "Afma_S1_23_0.pdf",
+       "page": 1,
+       "citation": "-Dont obligations locatives non courantes - IFRS 16 78 952 778 82 916 983",
+       "entete_colonnes": "ACTIF CONSOLIDE (en MAD) 30/06/2023 31/12/2022 PASSIF CONSOLIDE (en MAD) 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 12.356898,
+       "unite_source": "DH",
+       "valeur_source": "12 356 898",
+       "document": "Afma_S1_23_0.pdf",
+       "page": 1,
+       "citation": "-Dont obligations locatives courantes - IFRS 16 12 356 898 10 081 759",
+       "entete_colonnes": "Groupe AFMA (en MAD) 30/06/2023 30/06/2022 TOTAL PASSIFS NON COURANTS 100 258 691 105 131 682",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.1) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 41.910144,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -4027,23 +4437,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 30.712,
+     "valeur_mdh": 137.366,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (94,595 + 12,059 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 137.4,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "S1 24"
+      "ms_colonne": "S1 24",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 137.4,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "S1 24"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -4090,14 +4505,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 94.595,
+       "unite_source": "KMAD",
+       "valeur_source": "94 595",
+       "document": "Afma_S1_24_0.pdf",
+       "page": 2,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 94 595 74 413",
+       "entete_colonnes": "ACTIF CONSOLIDÉ EN KDH 30/06/2024 31/12/2023 PASSIF CONSOLIDÉ EN KDH 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 12.059,
+       "unite_source": "KMAD",
+       "valeur_source": "12 059",
+       "document": "Afma_S1_24_0.pdf",
+       "page": 2,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 12 059 11 039",
+       "entete_colonnes": "CPC CONSOLIDÉ EN KDH 30/06/2024 30/06/2023 Provisions courantes 361 361",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 30.712,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -4269,23 +4716,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 4.183,
+     "valeur_mdh": 101.511,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (84,063 + 13,265 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 101.5,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "S1 25"
+      "ms_colonne": "S1 25",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 101.5,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "S1 25"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -4332,14 +4784,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 84.063,
+       "unite_source": "KMAD",
+       "valeur_source": "84 063",
+       "document": "Afma_S1_25_1.pdf",
+       "page": 2,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 84 063 88 585",
+       "entete_colonnes": "ACTIF CONSOLIDÉ / KMAD 30/06/2025 31/12/2024 PASSIF CONSOLIDÉ / KMAD 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 13.265,
+       "unite_source": "KMAD",
+       "valeur_source": "13 265",
+       "document": "Afma_S1_25_1.pdf",
+       "page": 2,
+       "citation": "-Dont obligations locatives non courantes IFRS 16 13 265 13 074",
+       "entete_colonnes": "ETAT DU RESULTAT GLOBAL CONSOLIDÉ / KMAD 30/06/2025 30/06/2024 Provisions courantes 361 361",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 4.183,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -4510,23 +4994,28 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -30.905,
+     "valeur_mdh": 56.206,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif + obligations_locatives_non_courantes + obligations_locatives_courantes — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (73,746 + 13,365 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 56.2,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "S1 26"
+      "ms_colonne": "S1 26",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 56.2,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "S1 26"
+      }
      },
-     "composantes_exclues": [
-      "obligations locatives IFRS 16"
-     ],
      "composantes_incluses": {
       "dettes_etablissements_de_credit_non_courantes": "dettes etablissements de credit non courantes",
       "dettes_etablissements_de_credit_courantes": "dettes etablissements de credit courantes",
-      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)"
+      "tresorerie_et_equivalents_actif": "tresorerie et equivalents actif (en déduction)",
+      "obligations_locatives_non_courantes": "obligations locatives non courantes (IFRS 16)",
+      "obligations_locatives_courantes": "obligations locatives courantes (IFRS 16)"
      },
      "composantes": {
       "dettes_etablissements_de_credit_non_courantes": {
@@ -4573,14 +5062,46 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "obligations_locatives_non_courantes": {
+       "valeur_mdh": 73.746,
+       "unite_source": "KMAD",
+       "valeur_source": "73 746",
+       "document": "AFMA_S1_26_0.pdf",
+       "page": 2,
+       "citation": "- Dont obligations locatives non courantes IFRS 16 73 746 79 006",
+       "entete_colonnes": "ACTIF CONSOLIDÉ ( en KDH) 30/06/2026 31/12/2025 PASSIF CONSOLIDÉ (en KDH) 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "obligations_locatives_courantes": {
+       "valeur_mdh": 13.365,
+       "unite_source": "KMAD",
+       "valeur_source": "13 365",
+       "document": "AFMA_S1_26_0.pdf",
+       "page": 2,
+       "citation": "- Dont obligations locatives non courantes IFRS 16 13 365 14 408",
+       "entete_colonnes": "CPC CONSOLIDÉ 30/06/2026 30/06/2025 TOTAL DES PASSIFS NON COURANTS 104 678 112 474",
+       "perimetre": "consolide",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = dettes envers les établissements de crédit (non courantes + courantes, concours bancaires compris) − trésorerie ; les obligations locatives IFRS 16 et, quand la note les chiffre, les dettes de crédit-bail ne sont pas comptées. MASI Screener les compte : écart = ces dettes de location (FY2025 : 44,147 + 82,810 de passifs locatifs IFRS 16 + 10,605 de dettes de crédit-bail, note 7 du RFA 2025, p.64 = 137,562 ; aux semestriels, écart = obligations locatives IFRS 16 du bilan, ex. S1 2026 : −30,905 + 73,746 + 13,365 = 56,206). Définition du tiers, pas une erreur de la pièce",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": -30.905,
+     "formule_avant_alignement": "+ dettes_etablissements_de_credit_non_courantes + dettes_etablissements_de_credit_courantes - tresorerie_et_equivalents_actif — dettes envers les établissements de crédit non courantes + dettes envers les établissements de crédit courantes (concours bancaires compris) − trésorerie et équivalents de trésorerie (actif) ; les obligations locatives IFRS 16, isolées au bilan, ne sont pas comprises Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   }

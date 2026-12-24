@@ -62,7 +62,11 @@ def ecart_dette(dossier: dict, fiche: dict) -> tuple | None:
     a, b = r.get("valeur"), c.get("valeur_mdh")
     if a is None or b is None or r.get("date") != "2025-12-31":
         return None
-    return (a, b) if abs(a - b) > max(TOLERANCE_DETTE * abs(b), 0.1) else None
+    # Une pièce imprimée en millions arrondit chaque ligne à 0,5 près : l'écart permis est celui de ses lignes.
+    comp = (c.get("composantes") or {}).values()
+    arrondi = sum(0.5 for z in comp if z.get("unite_source") in ("MMAD", "MDH")
+                  and float(z.get("valeur_mdh") or 0).is_integer())
+    return (a, b) if abs(a - b) > max(TOLERANCE_DETTE * abs(b), 0.1, arrondi) else None
 
 
 def tableau() -> list[dict]:

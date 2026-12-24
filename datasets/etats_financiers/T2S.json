@@ -936,9 +936,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 496.049,
+     "valeur_mdh": 546.854,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de crédit-bail et de location RETIRÉES (isolées par l'émetteur, p.49 et p.239) ; calcul propre au projet, l'endettement net publié est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif + dettes_credit_bail_et_location — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (50,805 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -988,27 +988,50 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "dettes_credit_bail_et_location": {
+       "valeur_mdh": 50.805,
+       "unite_source": "KMAD",
+       "valeur_source": "50 805",
+       "document": "T2S_IPO_DR_010_2026.pdf",
+       "page": 239,
+       "citation": "(+) Dettes de crédit-bail (Leasing) (1) 50 805 48 504 57 511 -4,5%",
+       "entete_colonnes": "En KMAD 2023 2024 2025 Var. 23-24 Var. 24-25",
+       "perimetre": "consolide",
+       "referentiel": "IFRS (comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "« Dettes de financement » (long terme + court terme, hors contrats de location) du tableau de l'endettement net",
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "dettes_credit_bail_et_location": "dettes de crédit-bail et de location"
      },
      "composantes_exclues": [
-      "dettes de crédit-bail et de location (« Dettes de crédit-bail (Leasing) » 50 805 KMAD, p.239, chiffrées par le tableau III.4 p.49 : « Dettes financières relatives à des actifs loués » à plus et à moins d'un an) : retirées",
       "autres passifs, provisions"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 546.9,
-      "arbitrage": "le tiers retient la dette brute avec les dettes de location (et sans retrancher les titres de placement de 2025) ; le projet retire les dettes de location, isolées p.239, et retranche les OPCVM comptés en trésorerie : écart = dettes de crédit-bail"
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 546.9,
+       "arbitrage": "le tiers retient la dette brute avec les dettes de location (et sans retrancher les titres de placement de 2025) ; le projet retire les dettes de location, isolées p.239, et retranche les OPCVM comptés en trésorerie : écart = dettes de crédit-bail"
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement nuls dans le tableau de l'émetteur ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 496.049,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de crédit-bail et de location RETIRÉES (isolées par l'émetteur, p.49 et p.239) ; calcul propre au projet, l'endettement net publié est à la ligne dette_nette_publiee"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -1220,9 +1243,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 504.695,
+     "valeur_mdh": 553.199,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de crédit-bail et de location RETIRÉES (isolées par l'émetteur, p.49 et p.239) ; calcul propre au projet, l'endettement net publié est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif + dettes_credit_bail_et_location — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (48,504 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -1272,27 +1295,50 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "dettes_credit_bail_et_location": {
+       "valeur_mdh": 48.504,
+       "unite_source": "KMAD",
+       "valeur_source": "48 504",
+       "document": "T2S_IPO_DR_010_2026.pdf",
+       "page": 239,
+       "citation": "(+) Dettes de crédit-bail (Leasing) (1) 50 805 48 504 57 511 -4,5% 18,6%",
+       "entete_colonnes": "En KMAD 2023 2024 2025 Var. 23-24 Var. 24-25",
+       "perimetre": "consolide",
+       "referentiel": "IFRS (comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "« Dettes de financement » (long terme + court terme, hors contrats de location) du tableau de l'endettement net",
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "dettes_credit_bail_et_location": "dettes de crédit-bail et de location"
      },
      "composantes_exclues": [
-      "dettes de crédit-bail et de location (« Dettes de crédit-bail (Leasing) » 48 504 KMAD, p.239, chiffrées par le tableau III.4 p.49 : « Dettes financières relatives à des actifs loués » à plus et à moins d'un an) : retirées",
       "autres passifs, provisions"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 553.2,
-      "arbitrage": "le tiers retient la dette brute avec les dettes de location (et sans retrancher les titres de placement de 2025) ; le projet retire les dettes de location, isolées p.239, et retranche les OPCVM comptés en trésorerie : écart = dettes de crédit-bail"
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 553.2,
+       "arbitrage": "le tiers retient la dette brute avec les dettes de location (et sans retrancher les titres de placement de 2025) ; le projet retire les dettes de location, isolées p.239, et retranche les OPCVM comptés en trésorerie : écart = dettes de crédit-bail"
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement nuls dans le tableau de l'émetteur ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 504.695,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de crédit-bail et de location RETIRÉES (isolées par l'émetteur, p.49 et p.239) ; calcul propre au projet, l'endettement net publié est à la ligne dette_nette_publiee"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -1504,9 +1550,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 164.834,
+     "valeur_mdh": 222.345,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — dettes de crédit-bail et de location RETIRÉES (isolées par l'émetteur, p.49 et p.239) ; calcul propre au projet, l'endettement net publié est à la ligne dette_nette_publiee",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement + dettes_credit_bail_et_location — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (57,511 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -1572,29 +1618,54 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "dettes_credit_bail_et_location": {
+       "valeur_mdh": 57.511,
+       "unite_source": "KMAD",
+       "valeur_source": "57 511",
+       "document": "T2S_IPO_DR_010_2026.pdf",
+       "page": 239,
+       "citation": "(+) Dettes de crédit-bail (Leasing) (1) 50 805 48 504 57 511 -4,5% 18,6%",
+       "entete_colonnes": "En KMAD 2023 2024 2025 Var. 23-24 Var. 24-25",
+       "perimetre": "consolide",
+       "referentiel": "IFRS (comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "« Dettes de financement » (long terme + court terme, hors contrats de location) du tableau de l'endettement net",
       "tresorerie_passif": "trésorerie passif",
       "tresorerie_actif": "trésorerie actif (en déduction)",
-      "titres_et_valeurs_de_placement": "titres et valeurs de placement : 113 797 KMAD d'OPCVM et SICAV, comptés dans la trésorerie de clôture du tableau des flux (note ** p.241 « incluant le poste Titres et valeurs de placement »)"
+      "titres_et_valeurs_de_placement": "titres et valeurs de placement : 113 797 KMAD d'OPCVM et SICAV, comptés dans la trésorerie de clôture du tableau des flux (note ** p.241 « incluant le poste Titres et valeurs de placement »)",
+      "dettes_credit_bail_et_location": "dettes de crédit-bail et de location"
      },
      "composantes_exclues": [
-      "dettes de crédit-bail et de location (« Dettes de crédit-bail (Leasing) » 57 511 KMAD, p.239, chiffrées par le tableau III.4 p.49 : « Dettes financières relatives à des actifs loués » à plus et à moins d'un an) : retirées",
       "autres passifs, provisions",
       "instruments dérivés à la juste valeur de 6 095 KMAD (non inclus dans l'endettement net publié, note 102 p.239)"
      ],
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": 336.1,
-      "arbitrage": "le tiers retient la dette brute avec les dettes de location (et sans retrancher les titres de placement de 2025) ; le projet retire les dettes de location, isolées p.239, et retranche les OPCVM comptés en trésorerie : écart = dettes de crédit-bail + titres de placement"
+      "resultat": "ecart",
+      "arbitrage": "écart de -113,755 MDH avec le tiers, dont la formule n'est pas publiée ; l'écart valait -171,266 MDH avant l'alignement (dettes de location et de crédit-bail ajoutées (57,511 MDH, lues sur la pièce)). Chaque montant est lu dans la pièce, la pièce prévaut",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": 336.1,
+       "arbitrage": "le tiers retient la dette brute avec les dettes de location (et sans retrancher les titres de placement de 2025) ; le projet retire les dettes de location, isolées p.239, et retranche les OPCVM comptés en trésorerie : écart = dettes de crédit-bail + titres de placement"
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement déjà retranchés ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 164.834,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_et_valeurs_de_placement — dettes de crédit-bail et de location RETIRÉES (isolées par l'émetteur, p.49 et p.239) ; calcul propre au projet, l'endettement net publié est à la ligne dette_nette_publiee",
+     "arbitrage": "écart de -113,755 MDH avec le tiers, dont la formule n'est pas publiée ; l'écart valait -171,266 MDH avant l'alignement (dettes de location et de crédit-bail ajoutées (57,511 MDH, lues sur la pièce)). Chaque montant est lu dans la pièce, la pièce prévaut"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -2648,9 +2719,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 794.306,
+     "valeur_mdh": 781.262,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_plus_un_an + dettes_financieres_moins_un_an + tresorerie_passif - tresorerie_actif — dettes de location NON ISOLÉES : le rapport semestriel ne contient aucune note de ventilation des dettes (tableau « analyse de l'endettement financier » p.16 seul), les dettes de location (40,4 MDH non courantes à fin 2025, 17,1 MDH courantes) sont donc comprises ; titres de placement (13,0 MDH) NON retranchés : le tableau des flux de ce semestre ne les compte pas dans la trésorerie de clôture (−345 122 = 31 635 − 376 757) ; calcul propre au projet ; RUPTURE : IFRS 16 et crédit-bail sont inclus au S1 2026 (aucune note) alors qu'ils sont retirés en FY2023-FY2025 ; une identification des dettes de location par égalité de montants donnerait 729,733 MDH et n'est pas retenue (déduction, pas lecture)",
+     "formule": "+ dettes_financieres_plus_un_an + dettes_financieres_moins_un_an + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (13,044 MDH, T2S_Group_RFS_S1_26.pdf p.16). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_financieres_plus_un_an": {
@@ -2716,16 +2787,32 @@
         "resultat": "non_verifie",
         "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 13.044,
+       "unite_source": "KMAD",
+       "valeur_source": "13 044",
+       "document": "T2S_Group_RFS_S1_26.pdf",
+       "page": 16,
+       "citation": "TITRES DE PLACEMENT ET AUTRES INSTRUMENTS -119 892 -13 044",
+       "entete_colonnes": "EN KMAD 30/06/2025 30/06/2026",
+       "perimetre": "consolide",
+       "referentiel": "IFRS (comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "dettes_financieres_plus_un_an": "dettes financières à plus d'un an du tableau d'analyse de l'endettement (comprend les « autres passifs non courants » de 45 525 KMAD)",
       "dettes_financieres_moins_un_an": "dettes financières à moins d'un an",
       "tresorerie_passif": "trésorerie / concours bancaires passif",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_de_placement": "Titres de placement et autres instruments (en déduction)"
      },
      "composantes_exclues": [
-      "titres de placement et autres instruments (13 044 KMAD) : non comptés dans la trésorerie du tableau des flux",
       "autres actifs financiers courants (45 207 KMAD)"
      ],
      "note_dettes": {
@@ -2734,14 +2821,23 @@
       "citation": "DETTES FINANCIÈRES À PLUS D’UN AN 521 882 430 136"
      },
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 794.3
+      "ms_valeur": 794.3,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 794,300 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (13,044 MDH, T2S_Group_RFS_S1_26.pdf p.16)) ; 794,306 avant, 781,262 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 794.3
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 794.306,
+     "formule_avant_alignement": "+ dettes_financieres_plus_un_an + dettes_financieres_moins_un_an + tresorerie_passif - tresorerie_actif — dettes de location NON ISOLÉES : le rapport semestriel ne contient aucune note de ventilation des dettes (tableau « analyse de l'endettement financier » p.16 seul), les dettes de location (40,4 MDH non courantes à fin 2025, 17,1 MDH courantes) sont donc comprises ; titres de placement (13,0 MDH) NON retranchés : le tableau des flux de ce semestre ne les compte pas dans la trésorerie de clôture (−345 122 = 31 635 − 376 757) ; calcul propre au projet ; RUPTURE : IFRS 16 et crédit-bail sont inclus au S1 2026 (aucune note) alors qu'ils sont retirés en FY2023-FY2025 ; une identification des dettes de location par égalité de montants donnerait 729,733 MDH et n'est pas retenue (déduction, pas lecture)",
+     "arbitrage": "écart de définition : le tiers donne 794,300 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (13,044 MDH, T2S_Group_RFS_S1_26.pdf p.16)) ; 794,306 avant, 781,262 après"
     },
     "ebe": {
      "valeur_mdh": null,

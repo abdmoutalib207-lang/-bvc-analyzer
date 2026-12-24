@@ -620,23 +620,21 @@
      "reserve": "Nombre d'actions d'avant le fractionnement du second semestre 2025 (cinq actions nouvelles pour une ancienne, selon le rapport semestriel de juin 2026, p.15) et d'avant l'augmentation de capital qui a porté le capital de 300 à 1 200 MMAD : 3 000 000 contre 60 000 000 aujourd'hui, donc non comparable au nombre actuel ni à un cours postérieur. Ce fractionnement n'est pas inscrit au registre des opérations sur titres du projet : à ajuster avant tout rapprochement"
     },
     "dette_nette": {
-     "valeur_mdh": -453.725,
+     "valeur_mdh": 497.387,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ autres_dettes_de_financement + emprunts_obligataires + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement — INCLUS : dettes de financement hors crédit-bail, trésorerie-passif, moins trésorerie-actif et valeurs mobilières de placement ; NON INCLUS : dettes de crédit-bail. Calcul propre au projet.",
+     "formule": "+ autres_dettes_de_financement + emprunts_obligataires + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement + dettes_financieres_credit_bail — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (951,112 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "dettes financières de crédit-bail : 951,112 MDH (note 6.3, page 91)"
-     ],
      "composantes_incluses": {
       "autres_dettes_de_financement": "dettes de financement autres que le crédit-bail",
       "tresorerie_passif": "trésorerie-passif (concours bancaires)",
       "tresorerie_actif": "trésorerie-actif",
       "valeurs_mobilieres_de_placement": "valeurs mobilières de placement (comptées dans la trésorerie de clôture du tableau des flux)",
-      "emprunts_obligataires": "emprunts obligataires"
+      "emprunts_obligataires": "emprunts obligataires",
+      "dettes_financieres_credit_bail": "dettes financières de crédit-bail"
      },
      "composantes": {
       "autres_dettes_de_financement": {
@@ -718,13 +716,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "dettes_financieres_credit_bail": {
+       "valeur_mdh": 951.112,
+       "unite_source": "KMAD",
+       "valeur_source": "951 112",
+       "document": "SGTM_RFA_2025.pdf",
+       "page": 91,
+       "citation": "Dettes financières de crédit-bail 1 094 645 951 112",
+       "entete_colonnes": "(en KDH) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, avis n° 5)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement déjà retranchés ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": -453.725,
+     "formule_avant_alignement": "+ autres_dettes_de_financement + emprunts_obligataires + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement — INCLUS : dettes de financement hors crédit-bail, trésorerie-passif, moins trésorerie-actif et valeurs mobilières de placement ; NON INCLUS : dettes de crédit-bail. Calcul propre au projet."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -890,22 +907,20 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -1179.15,
+     "valeur_mdh": -84.505,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement — INCLUS : dettes de financement hors crédit-bail, trésorerie-passif, moins trésorerie-actif et valeurs mobilières de placement ; NON INCLUS : dettes de crédit-bail. Calcul propre au projet.",
+     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement + dettes_financieres_credit_bail — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (1 094,645 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "dettes financières de crédit-bail : 1 094,645 MDH (note 6.3, page 91)"
-     ],
      "composantes_incluses": {
       "autres_dettes_de_financement": "dettes de financement autres que le crédit-bail",
       "tresorerie_passif": "trésorerie-passif (concours bancaires)",
       "tresorerie_actif": "trésorerie-actif",
-      "valeurs_mobilieres_de_placement": "valeurs mobilières de placement (comptées dans la trésorerie de clôture du tableau des flux)"
+      "valeurs_mobilieres_de_placement": "valeurs mobilières de placement (comptées dans la trésorerie de clôture du tableau des flux)",
+      "dettes_financieres_credit_bail": "dettes financières de crédit-bail"
      },
      "composantes": {
       "autres_dettes_de_financement": {
@@ -971,13 +986,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "dettes_financieres_credit_bail": {
+       "valeur_mdh": 1094.645,
+       "unite_source": "KMAD",
+       "valeur_source": "1 094 645",
+       "document": "SGTM_RFA_2025.pdf",
+       "page": 91,
+       "citation": "Dettes financières de crédit-bail 1 094 645 951 112",
+       "entete_colonnes": "(en KDH) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, avis n° 5)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement déjà retranchés ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": -1179.15,
+     "formule_avant_alignement": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement — INCLUS : dettes de financement hors crédit-bail, trésorerie-passif, moins trésorerie-actif et valeurs mobilières de placement ; NON INCLUS : dettes de crédit-bail. Calcul propre au projet."
     },
     "dette_nette_publiee": {
      "valeur_mdh": 156.0,
@@ -1604,22 +1638,20 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 326.888,
+     "valeur_mdh": 1455.752,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement — INCLUS : dettes de financement hors crédit-bail, trésorerie-passif, moins trésorerie-actif et valeurs mobilières de placement ; NON INCLUS : dettes de crédit-bail. Calcul propre au projet.",
+     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement + dettes_financieres_credit_bail — DÉFINITION UNIQUE (2026-12-20) : dettes de location et de crédit-bail ajoutées (1 128,864 MDH, lues sur la pièce). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [
-      "dettes financières de crédit-bail : 1 128,864 MDH (note 6.3, page 14)"
-     ],
      "composantes_incluses": {
       "autres_dettes_de_financement": "dettes de financement autres que le crédit-bail",
       "tresorerie_passif": "trésorerie-passif (concours bancaires)",
       "tresorerie_actif": "trésorerie-actif",
-      "valeurs_mobilieres_de_placement": "valeurs mobilières de placement"
+      "valeurs_mobilieres_de_placement": "valeurs mobilières de placement",
+      "dettes_financieres_credit_bail": "dettes financières de crédit-bail"
      },
      "composantes": {
       "autres_dettes_de_financement": {
@@ -1685,13 +1717,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "dettes_financieres_credit_bail": {
+       "valeur_mdh": 1128.864,
+       "unite_source": "KMAD",
+       "valeur_source": "1 128 864",
+       "document": "SGTM_RFS_S1_26.pdf",
+       "page": 14,
+       "citation": "Dettes financières de crédit-bail 1 128 864 1 094 645",
+       "entete_colonnes": "En KDH 30 juin 2026 31 décembre 2025",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC, avis n° 5)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement déjà retranchés ; dettes de location ou de crédit-bail comprises, chiffrées par la pièce"
+     },
+     "valeur_avant_alignement": 326.888,
+     "formule_avant_alignement": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - valeurs_mobilieres_de_placement — INCLUS : dettes de financement hors crédit-bail, trésorerie-passif, moins trésorerie-actif et valeurs mobilières de placement ; NON INCLUS : dettes de crédit-bail. Calcul propre au projet."
     },
     "nombre_actions": {
      "valeur_mdh": null,

@@ -98,9 +98,9 @@ def test_cosumar_quatre_ratios_a_la_main():
 
 
 def test_hps_ebitda_publie_prioritaire():
-    # (452,171904 + 40,0 − 296,133526) ÷ 286 = 0,685
+    # (452,171904 + 40,0 − 296,133526 − 6,45051 de placements) ÷ 286 = 0,663
     assert FOND["HPS"]["ratios_publies"]["ebitda"]["origine"] == "publié"
-    assert _r("HPS", "dette_nette_ebitda") == 0.69
+    assert _r("HPS", "dette_nette_ebitda") == 0.66
 
 
 def test_une_perte_ne_fabrique_ni_impot_ni_ratio_absurde():

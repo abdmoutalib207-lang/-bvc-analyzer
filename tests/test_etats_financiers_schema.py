@@ -135,10 +135,11 @@ def test_schema(chemin):
 # Troisième récidive (lot 6b : GAZ, TMA, TQA) : une formule disait « dettes de location non isolées »
 # alors que la note des dettes de financement les isolait. Une formule qui porte « non isolé(e)s » doit
 # citer la note de dettes lue (`note_dettes` : document, page, citation), sinon elle écrit une absence
-# qu'elle n'a pas constatée. CMT, CSR et TGCC (lots 2 et 4) portent encore cette mention sans citation :
+# qu'elle n'a pas constatée. CMT et CSR (lots 2 et 4) portent encore cette mention sans citation :
 # dette connue, déclarée en xfail strict (le test passera au vert, et le xfail devra sauter, quand ces
 # titres seront relus).
-DETTE_A_RELIRE = {"CMT", "CSR", "TGCC"}
+# TGCC relu le 24/12/2026 : ses rapports semestriels ne contiennent aucune ligne de crédit-bail.
+DETTE_A_RELIRE = {"CMT", "CSR"}
 
 
 def _titres_dette():

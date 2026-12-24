@@ -575,14 +575,13 @@
     "dette_nette": {
      "valeur_mdh": 251.972604,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie-passif, moins trésorerie-actif ; NON INCLUS : titres et valeurs de placement (le tableau des flux ne les compte pas dans la trésorerie), encours de crédit-bail (non porté au bilan consolidé). Calcul propre au projet.",
+     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement + trésorerie passif − trésorerie actif ; titres et valeurs de placement nuls au 31/12/2024 (bilan p.57), rien à retrancher. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : nuls au 31/12/2024 (bilan, page 57)",
       "encours de crédit-bail : non porté au bilan consolidé, non chiffré dans les états consolidés"
      ],
      "composantes_incluses": {
@@ -640,10 +639,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.57) ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      }
     },
     "ebe": {
@@ -829,22 +829,22 @@
      "note": "dividende proposé au titre de 2025, soumis à l'approbation de l'assemblée générale du 25 mai 2026 ; le tableau de variation du rapport de juin 2026 (p.18) porte 86 617 116 DH de dividendes versés, contre 86 584 694 DH de distribution proposée au rapport de gestion (p.39)"
     },
     "dette_nette": {
-     "valeur_mdh": 154.972255,
+     "valeur_mdh": -368.716523,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie-passif, moins trésorerie-actif ; NON INCLUS : titres et valeurs de placement (le tableau des flux ne les compte pas dans la trésorerie), encours de crédit-bail (non porté au bilan consolidé). Calcul propre au projet.",
+     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (523,689 MDH, Vicenne_RFA_2025.pdf p.57). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 523,689 MDH (bilan, page 57), non comptés dans la trésorerie de clôture du tableau des flux",
       "encours de crédit-bail : non porté au bilan consolidé, non chiffré dans les états consolidés"
      ],
      "composantes_incluses": {
       "autres_dettes_de_financement": "autres dettes de financement (dettes de financement du bilan consolidé)",
       "tresorerie_passif": "trésorerie-passif (crédits de trésorerie et soldes créditeurs de banques)",
-      "tresorerie_actif": "trésorerie-actif"
+      "tresorerie_actif": "trésorerie-actif",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "autres_dettes_de_financement": {
@@ -894,13 +894,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 523.688778,
+       "unite_source": "DH",
+       "valeur_source": "523.688.778",
+       "document": "Vicenne_RFA_2025.pdf",
+       "page": 57,
+       "citation": "Titres Et Valeurs De Placement-[H] 523.688.778 0 523.688.778",
+       "entete_colonnes": "EXERCICE EXERCICE PRECEDENT",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 154.972255,
+     "formule_avant_alignement": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie-passif, moins trésorerie-actif ; NON INCLUS : titres et valeurs de placement (le tableau des flux ne les compte pas dans la trésorerie), encours de crédit-bail (non porté au bilan consolidé). Calcul propre au projet."
     },
     "dette_nette_publiee": {
      "valeur_mdh": null,
@@ -1528,22 +1547,22 @@
      "note": "page sans couche texte (image) : valeur lue sur la page rendue"
     },
     "dette_nette": {
-     "valeur_mdh": 225.928664,
+     "valeur_mdh": 137.540992,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie-passif, moins trésorerie-actif ; NON INCLUS : titres et valeurs de placement (le tableau des flux ne les compte pas dans la trésorerie), encours de crédit-bail (non porté au bilan consolidé). Calcul propre au projet.",
+     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (88,388 MDH, Vicenne_RFS_S1_25.pdf p.14). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 88,388 MDH (bilan, page 14), non comptés dans la trésorerie du tableau des flux",
       "encours de crédit-bail : non porté au bilan consolidé, non chiffré dans les états consolidés"
      ],
      "composantes_incluses": {
       "autres_dettes_de_financement": "autres dettes de financement (dettes de financement du bilan consolidé)",
       "tresorerie_passif": "trésorerie-passif (crédits de trésorerie et soldes créditeurs de banques)",
-      "tresorerie_actif": "trésorerie-actif"
+      "tresorerie_actif": "trésorerie-actif",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "autres_dettes_de_financement": {
@@ -1596,13 +1615,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "page sans couche texte (image) : valeur lue sur la page rendue"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 88.387672,
+       "unite_source": "DH",
+       "valeur_source": "88.387.672",
+       "document": "Vicenne_RFS_S1_25.pdf",
+       "page": 14,
+       "citation": "Titres et valeurs de placement 88.387.672",
+       "entete_colonnes": "BILAN - ACTIF en DH EXERCICE EXERCICE PRÉCÉDENT",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 225.928664,
+     "formule_avant_alignement": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie-passif, moins trésorerie-actif ; NON INCLUS : titres et valeurs de placement (le tableau des flux ne les compte pas dans la trésorerie), encours de crédit-bail (non porté au bilan consolidé). Calcul propre au projet."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -1786,22 +1825,22 @@
      "nature": "dette nette du rapport d'activité, « hors encours leasing » (négative : trésorerie nette) ; définition et composantes non données, non recoupée avec les composantes du bilan"
     },
     "dette_nette": {
-     "valeur_mdh": 227.452203,
+     "valeur_mdh": -240.067256,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie-passif, moins trésorerie-actif ; NON INCLUS : titres et valeurs de placement (le tableau des flux ne les compte pas dans la trésorerie), encours de crédit-bail (non porté au bilan consolidé). Calcul propre au projet.",
+     "formule": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (467,519 MDH, Vicenne_RFS_S1_26_0.pdf p.14). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement : 467,519 MDH (bilan, page 14), non comptés dans la trésorerie de clôture du tableau des flux (page 17)",
       "encours de crédit-bail : non porté au bilan consolidé, non chiffré dans les états consolidés"
      ],
      "composantes_incluses": {
       "autres_dettes_de_financement": "autres dettes de financement (dettes de financement du bilan consolidé)",
       "tresorerie_passif": "trésorerie-passif (crédits de trésorerie et soldes créditeurs de banques)",
-      "tresorerie_actif": "trésorerie-actif"
+      "tresorerie_actif": "trésorerie-actif",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "autres_dettes_de_financement": {
@@ -1851,13 +1890,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 467.519459,
+       "unite_source": "DH",
+       "valeur_source": "467.519.459,00",
+       "document": "Vicenne_RFS_S1_26_0.pdf",
+       "page": 14,
+       "citation": "Titres et valeurs de placement→[H] 467.519.459,00 467.519.459,00 523.688.778,",
+       "entete_colonnes": "BILAN - ACTIF",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 227.452203,
+     "formule_avant_alignement": "+ autres_dettes_de_financement + tresorerie_passif - tresorerie_actif — INCLUS : dettes de financement, trésorerie-passif, moins trésorerie-actif ; NON INCLUS : titres et valeurs de placement (le tableau des flux ne les compte pas dans la trésorerie), encours de crédit-bail (non porté au bilan consolidé). Calcul propre au projet."
     },
     "ebe": {
      "valeur_mdh": null,

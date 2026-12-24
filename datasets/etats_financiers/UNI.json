@@ -671,21 +671,21 @@
      "note": "états consolidés 2020 du rapport 2020 en image (non relus) ; valeur de la colonne 31-12-2020 du rapport 2021"
     },
     "dette_nette": {
-     "valeur_mdh": 692.031,
+     "valeur_mdh": 673.154,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (18,877 MDH, Unimer_RFA_2021.pdf p.38). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -738,13 +738,32 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "états consolidés 2020 du rapport 2020 en image (non relus) ; valeur de la colonne 31-12-2020 du rapport 2021"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 18.877,
+       "unite_source": "KMAD",
+       "valeur_source": "18.877",
+       "document": "Unimer_RFA_2021.pdf",
+       "page": 38,
+       "citation": "Valeurs mobilières de placement 1.3.g 134 18.877",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 692.031,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -914,21 +933,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 800.026,
+     "valeur_mdh": 799.892,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFA_2021.pdf p.38). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -978,13 +997,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFA_2021.pdf",
+       "page": 38,
+       "citation": "Valeurs mobilières de placement 1.3.g 134 18.877",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 800.026,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1159,24 +1197,30 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 876.692,
+     "valeur_mdh": 876.558,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFA_2022.pdf p.28). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 876.5,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 22"
+      "ms_colonne": "Déc. 22",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 876.5,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 22"
+      }
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -1226,13 +1270,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFA_2022.pdf",
+       "page": 28,
+       "citation": "Titres et valeurs de placement 1.3.g 134 134",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 876.692,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 1.0,
@@ -1430,24 +1493,30 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 868.072,
+     "valeur_mdh": 867.938,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFA_2023.pdf p.29). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 867.9,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 23"
+      "ms_colonne": "Déc. 23",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 867.9,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 23"
+      }
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -1497,13 +1566,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFA_2023.pdf",
+       "page": 29,
+       "citation": "Titres et valeurs de placement 1.3.g 134 134",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 868.072,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 1.0,
@@ -1704,24 +1792,30 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 805.83,
+     "valeur_mdh": 805.643,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,187 MDH, UNIMER_RFA_2024.pdf p.29). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 805.7,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 24"
+      "ms_colonne": "Déc. 24",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 805.7,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 24"
+      }
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -1771,13 +1865,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.187,
+       "unite_source": "KMAD",
+       "valeur_source": "187",
+       "document": "UNIMER_RFA_2024.pdf",
+       "page": 29,
+       "citation": "Titres et valeurs de placement 1.3.g 187 134",
+       "entete_colonnes": "ACTIF Notes 31-Dec-24 31-Dec-23 ACTIF Notes 31-Dec-24 31-Dec-23",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 805.83,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -1964,24 +2077,30 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 758.115,
+     "valeur_mdh": 757.981,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFA_2025.pdf p.33). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 758.0,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 25"
+      "ms_colonne": "Déc. 25",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 758.0,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 25"
+      }
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -2031,13 +2150,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFA_2025.pdf",
+       "page": 33,
+       "citation": "Titres et valeurs de placement 1.3.g 134 187",
+       "entete_colonnes": "ACTIF Notes 31-Dec-25 31-Dec-24 ACTIF Notes 31-Dec-25 31-Dec-24",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 758.115,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -2364,21 +2502,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 745.026,
+     "valeur_mdh": 744.887,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,139 MDH, Unimer_RFS_juin_2020.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -2428,13 +2566,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.139,
+       "unite_source": "KMAD",
+       "valeur_source": "139",
+       "document": "Unimer_RFS_juin_2020.pdf",
+       "page": 2,
+       "citation": "Valeurs mobilières de placement 139 139 de",
+       "entete_colonnes": "ACTIF 30 Juin 2020 31 Décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 745.026,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -2556,9 +2713,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 750.959,
+     "valeur_mdh": 750.825,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé. Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFS_juin_21.pdf p.19). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -2611,24 +2768,42 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFS_juin_21.pdf",
+       "page": 19,
+       "citation": "Titres et valeurs de placement 134",
+       "entete_colonnes": "30 juin 2021 | 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
-     "composantes_exclues": [
-      "titres et valeurs de placement"
-     ],
      "controle_ms": {
       "resultat": "absent_ms"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 750.959,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé. Calcul propre au projet, l'émetteur ne publie pas de dette nette."
     },
     "flux_exploitation": {
      "valeur_mdh": -39.492,
@@ -2808,21 +2983,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 856.779,
+     "valeur_mdh": 856.645,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFS_juin_2022.pdf p.24). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -2872,13 +3047,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFS_juin_2022.pdf",
+       "page": 24,
+       "citation": "Valeurs mobilières de placement 134 134",
+       "entete_colonnes": "ACTIF 30-juin-22 31-déc.-21 PASSIF 30-juin-22 31-déc.-21",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 856.779,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": -68.70078,
@@ -3024,9 +3218,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 927.685,
+     "valeur_mdh": 927.551,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé. Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFS_2023.pdf p.24). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -3079,24 +3273,42 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFS_2023.pdf",
+       "page": 24,
+       "citation": "Titres et valeurs de placement 134",
+       "entete_colonnes": "30 juin 2023 | 31 décembre 2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
-     "composantes_exclues": [
-      "titres et valeurs de placement"
-     ],
      "controle_ms": {
       "resultat": "absent_ms"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 927.685,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé. Calcul propre au projet, l'émetteur ne publie pas de dette nette."
     },
     "flux_exploitation": {
      "valeur_mdh": -30.741,
@@ -3266,9 +3478,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 804.345,
+     "valeur_mdh": 804.211,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé. Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFS_juin_24.pdf p.24). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "dettes_de_financement": {
@@ -3321,24 +3533,42 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFS_juin_24.pdf",
+       "page": 24,
+       "citation": "Titres et valeurs de placement 134",
+       "entete_colonnes": "30 juin 2024 | 31 décembre 2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (en déduction)"
+      "tresorerie_actif": "trésorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
-     "composantes_exclues": [
-      "titres et valeurs de placement"
-     ],
      "controle_ms": {
       "resultat": "absent_ms"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 804.345,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé. Calcul propre au projet, l'émetteur ne publie pas de dette nette."
     },
     "flux_exploitation": {
      "valeur_mdh": 97.971,
@@ -3547,21 +3777,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 725.24,
+     "valeur_mdh": 725.106,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFS_S1_25.pdf p.23). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -3611,13 +3841,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFS_S1_25.pdf",
+       "page": 23,
+       "citation": "Valeurs mobilières de placement 1.3.g 134 187",
+       "entete_colonnes": "ACTIF Notes 30-juin-25 31-Dec-24",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 725.24,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -3780,21 +4029,21 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 687.53,
+     "valeur_mdh": 687.396,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,134 MDH, Unimer_RFS_S1_26.pdf p.25). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "trésorerie actif",
-      "titres et valeurs de placement"
+      "trésorerie actif"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -3844,13 +4093,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.134,
+       "unite_source": "KMAD",
+       "valeur_source": "134",
+       "document": "Unimer_RFS_S1_26.pdf",
+       "page": 25,
+       "citation": "Valeurs mobilières de placement 1.3.g 134 134",
+       "entete_colonnes": "ACTIF Notes 30-juin-26 31-Déc-25 Notes 30-Jun-26 30-Jun-25",
+       "perimetre": "consolide",
+       "referentiel": "CNC (comptes consolidés, normes marocaines)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 687.53,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — Dettes de financement (bilan consolidé) + trésorerie passif − trésorerie actif ; titres et valeurs de placement (134 à 187 KMAD) non retranchés. Aucune ligne de dette de location au bilan consolidé ; les contrats de crédit-bail sont traités selon la méthode préconisée (note 1.3.c.6 du rapport, aucun montant consolidé chiffré dans la ligne des dettes de financement relevée) : rien n'est retiré. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,

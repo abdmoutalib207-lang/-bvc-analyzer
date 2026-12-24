@@ -123,7 +123,7 @@
     "dette_nette": {
      "valeur_mdh": 3724.4,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 1988.4,
@@ -198,10 +198,11 @@
       "comptes courants d'associés",
       "placements / TVP"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage »)"
      }
     },
     "flux_exploitation": {
@@ -392,9 +393,9 @@
      "note": "pièce d'origine de la période non retrouvée par la recherche automatique : valeur lue dans un document ultérieur (colonne comparative)"
     },
     "dette_nette": {
-     "valeur_mdh": 2207.6,
+     "valeur_mdh": 2121.6,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 2276.4,
@@ -453,31 +454,56 @@
        },
        "note": "pièce d'origine de la période non retrouvée par la recherche automatique : valeur lue dans un document ultérieur (colonne comparative)",
        "unite_note": "rapport jeton/valeur différent de 1, 10^3 ou 10^6 : unité à relire"
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 86.0,
+       "unite_source": "MMAD",
+       "valeur_source": "86,0",
+       "document": "Managem_conso_S2_18.pdf",
+       "page": 2,
+       "citation": "Instruments financiers dérivés 26,8 86,0",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 2207.6
+      "ms_valeur": 2207.6,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 2 207,600 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 2 207,600 avant, 2 121,600 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2207.6
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 2207.6,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 2 207,600 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 2 207,600 avant, 2 121,600 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 1787.0,
@@ -718,9 +744,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2683.2,
+     "valeur_mdh": 2652.3,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 1565.0,
@@ -775,31 +801,73 @@
         "ms_document": "Rapport financier annuel 2019",
         "ms_page": 79
        }
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 4.1,
+       "unite_source": "MMAD",
+       "valeur_source": "4,1",
+       "document": "Managem_conso_S2_18.pdf",
+       "page": 2,
+       "citation": "Instruments financiers dérivés 4,1",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 26.8,
+       "unite_source": "MMAD",
+       "valeur_source": "26,8",
+       "document": "Managem_conso_S2_18.pdf",
+       "page": 2,
+       "citation": "Instruments financiers dérivés 26,8 86,0",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 2683.2
+      "ms_valeur": 2683.2,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 2 683,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 2 683,200 avant, 2 652,300 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2683.2
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 2683.2,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 2 683,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 2 683,200 avant, 2 652,300 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 1665.2,
@@ -1041,9 +1109,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 4454.9,
+     "valeur_mdh": 4444.6,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 2590.0,
@@ -1101,31 +1169,56 @@
         "ms_page": 79
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 10.3,
+       "unite_source": "MMAD",
+       "valeur_source": "10,3",
+       "document": "Managem_RFA_2019.pdf",
+       "page": 80,
+       "citation": "Instruments financiers dérivés 10,3 26,8",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 4454.9
+      "ms_valeur": 4454.9,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 4 454,900 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 454,900 avant, 4 444,600 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 4454.9
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.79) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 4454.9,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 4 454,900 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 454,900 avant, 4 444,600 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 1038.4,
@@ -1366,9 +1459,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 5739.4,
+     "valeur_mdh": 5286.4,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 3443.9,
@@ -1426,31 +1519,73 @@
         "ms_page": 138
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 449.6,
+       "unite_source": "MMAD",
+       "valeur_source": "449,6",
+       "document": "Managem_RFA_2020.pdf",
+       "page": 139,
+       "citation": "Instruments financiers dérivés 449,6",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 3.4,
+       "unite_source": "MMAD",
+       "valeur_source": "3,4",
+       "document": "Managem_RFA_2020.pdf",
+       "page": 139,
+       "citation": "Instruments financiers dérivés 3,4 10,3",
+       "entete_colonnes": "PASSIF 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 5739.4
+      "ms_valeur": 5739.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 5 739,400 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 5 739,400 avant, 5 286,400 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 5739.4
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.138) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 5739.4,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 5 739,400 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 5 739,400 avant, 5 286,400 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 1766.6,
@@ -1689,9 +1824,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 4241.5,
+     "valeur_mdh": 4026.5,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5425.8,
@@ -1749,31 +1884,73 @@
         "ms_page": 80
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 205.1,
+       "unite_source": "MMAD",
+       "valeur_source": "205,1",
+       "document": "Managem_RFA_2021.pdf",
+       "page": 80,
+       "citation": "Instruments financiers dérivés 205,1 449,6",
+       "entete_colonnes": "COMPTE DE RÉSULTAT CONSOLIDÉ Exercice Clos le 31.12.2021 ÉTAT DE LA SITUATION FINANCIÈRE Exercice Clos le 31.12.2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 9.9,
+       "unite_source": "MMAD",
+       "valeur_source": "9,9",
+       "document": "Managem_RFA_2021.pdf",
+       "page": 80,
+       "citation": "Instruments financiers dérivés 9,9 3,4",
+       "entete_colonnes": "COMPTE DE RÉSULTAT CONSOLIDÉ Exercice Clos le 31.12.2021 ÉTAT DE LA SITUATION FINANCIÈRE Exercice Clos le 31.12.2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 4241.5
+      "ms_valeur": 4241.5,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 4 241,500 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 241,500 avant, 4 026,500 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 4241.5
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.80) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 4241.5,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 4 241,500 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 241,500 avant, 4 026,500 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 3044.0,
@@ -2006,9 +2183,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 3844.7,
+     "valeur_mdh": 3609.2,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5440.2,
@@ -2066,31 +2243,73 @@
         "ms_page": 94
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 209.2,
+       "unite_source": "MMAD",
+       "valeur_source": "209,2",
+       "document": "Managem_RFA_2022.pdf",
+       "page": 94,
+       "citation": "Instruments financiers dérivés 209,2 205,1",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 26.3,
+       "unite_source": "MMAD",
+       "valeur_source": "26,3",
+       "document": "Managem_RFA_2022.pdf",
+       "page": 94,
+       "citation": "Instruments financiers dérivés 26,3 9,9",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 3844.7
+      "ms_valeur": 3844.7,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 3 844,700 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 3 844,700 avant, 3 609,200 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 3844.7
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.94) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 3844.7,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 3 844,700 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 3 844,700 avant, 3 609,200 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 2514.9,
@@ -2194,6 +2413,22 @@
       "arbitrage": "ms-screener donne un EBE dérivé (non publié tel quel) ; la valeur retenue est la ligne EBITDA/EBE imprimée par l'émetteur"
      },
      "nature": "indicateur de gestion publié dans le rapport de gestion/d'activité (EBITDA, parfois « ajusté », ou EBE de gestion), non audité ; ce n'est pas une ligne des états de synthèse"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 4346.5,
+     "unite_source": "MMAD",
+     "valeur_source": "4346,5",
+     "document": "Managem_RFA_2022.pdf",
+     "page": 77,
+     "citation": "L’endettement financier** se consolide à 4346,5 MDH à fin 2022 contre 4345,0 MDH à fin 2021",
+     "entete_colonnes": "texte du rapport de gestion",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement publié par l'émetteur (sa définition, instruments de couverture et comptes courants d'associés compris ; non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
     }
    }
   },
@@ -2320,9 +2555,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 7101.6,
+     "valeur_mdh": 6855.1,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 6832.1,
@@ -2380,31 +2615,73 @@
         "ms_page": 84
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 244.7,
+       "unite_source": "MMAD",
+       "valeur_source": "244,7",
+       "document": "Managem_RFA_2023.pdf",
+       "page": 84,
+       "citation": "Instruments financiers dérivés 26 244,7 209,2",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 1.8,
+       "unite_source": "MMAD",
+       "valeur_source": "1,8",
+       "document": "Managem_RFA_2023.pdf",
+       "page": 84,
+       "citation": "Instruments financiers dérivés 26 1,8 26,3",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 7101.6
+      "ms_valeur": 7101.6,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 7 101,600 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 7 101,600 avant, 6 855,100 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 7101.6
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.84) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 7101.6,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 7 101,600 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 7 101,600 avant, 6 855,100 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 2432.1,
@@ -2509,6 +2786,22 @@
       "arbitrage": "ms-screener donne un EBE dérivé (non publié tel quel) ; la valeur retenue est la ligne EBITDA/EBE imprimée par l'émetteur"
      },
      "nature": "indicateur de gestion publié dans le rapport de gestion/d'activité (EBITDA, parfois « ajusté », ou EBE de gestion), non audité ; ce n'est pas une ligne des états de synthèse"
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 7587.7,
+     "unite_source": "MMAD",
+     "valeur_source": "7 587,7",
+     "document": "Managem_RFA_2023.pdf",
+     "page": 65,
+     "citation": "L’endettement financier** se consolide à 7 587,7 MMAD à fin 2023 contre 4 346,5 MMAD à fin 2022",
+     "entete_colonnes": "texte du rapport de gestion",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement publié par l'émetteur (sa définition, instruments de couverture et comptes courants d'associés compris ; non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
     }
    }
   },
@@ -2640,9 +2933,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 10390.8,
+     "valeur_mdh": 9810.4,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 7951.6,
@@ -2700,31 +2993,73 @@
         "ms_page": 82
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 560.7,
+       "unite_source": "MMAD",
+       "valeur_source": "560,7",
+       "document": "Managem_RFA_2024.pdf",
+       "page": 82,
+       "citation": "Instruments financiers dérivés 26 560,7 244,7",
+       "entete_colonnes": "PASSIF (En millions de dirhams) Note 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 19.7,
+       "unite_source": "MMAD",
+       "valeur_source": "19,7",
+       "document": "Managem_RFA_2024.pdf",
+       "page": 82,
+       "citation": "Instruments financiers dérivés 26 19,7 1,8",
+       "entete_colonnes": "PASSIF (En millions de dirhams) Note 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 10390.8
+      "ms_valeur": 10390.8,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 10 390,800 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 10 390,800 avant, 9 810,400 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 10390.8
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.82) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 10390.8,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 10 390,800 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 10 390,800 avant, 9 810,400 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 3121.9,
@@ -2817,6 +3152,22 @@
       "ms_valeur": 2621.2,
       "ms_document": "Rapport financier annuel 2024",
       "ms_page": null
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 10271.8,
+     "unite_source": "MMAD",
+     "valeur_source": "10 271.8",
+     "document": "Managem_RFA_2024.pdf",
+     "page": 64,
+     "citation": "L’endettement financier** affiche 10 271.8 MDH à fin Décembre 2024 contre 7587.7 MDH à fin 2023",
+     "entete_colonnes": "texte du rapport de gestion",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement publié par l'émetteur (sa définition, instruments de couverture et comptes courants d'associés compris ; non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2949,9 +3300,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 12641.1,
+     "valeur_mdh": 10933.2,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 10544.2,
@@ -3009,31 +3360,56 @@
         "ms_page": 86
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 1707.9,
+       "unite_source": "MMAD",
+       "valeur_source": "1 707,9",
+       "document": "Managem_RFA_2025.pdf",
+       "page": 86,
+       "citation": "Instruments dérivés de couverture 26 1 707,9 560,7",
+       "entete_colonnes": "Résultat net des activités abandonnées 0,0 0,0 PASSIF (En millions de dirhams) Note 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 12641.1
+      "ms_valeur": 12641.1,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 12 641,100 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 12 641,100 avant, 10 933,200 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 12641.1
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.86) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 12641.1,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 12 641,100 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 12 641,100 avant, 10 933,200 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 5483.0,
@@ -3127,6 +3503,22 @@
       "ms_valeur": 6009.6,
       "ms_document": "Rapport financier annuel 2025",
       "ms_page": null
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 12674.0,
+     "unite_source": "MMAD",
+     "valeur_source": "12 674",
+     "document": "Managem_RFA_2025.pdf",
+     "page": 68,
+     "citation": "Endettement (*) 12 674 10 272 2 403",
+     "entete_colonnes": "texte du rapport de gestion",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement publié par l'émetteur (sa définition, instruments de couverture et comptes courants d'associés compris ; non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -3258,7 +3650,7 @@
     "dette_nette": {
      "valeur_mdh": 3633.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 2371.0,
@@ -3312,10 +3704,11 @@
       "placements / TVP",
       "actifs financiers à la juste valeur par résultat (268,8) non déduits"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.2) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
      },
      "note": "comprend 156 MDH de droits d'usage (IFRS 16, première application en 2019) ; actifs financiers disponibles à la vente (258) non déduits",
      "controle_ms": {
@@ -3526,9 +3919,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 4865.0,
+     "valeur_mdh": 4576.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 3229.0,
@@ -3586,31 +3979,73 @@
         "ms_page": 1
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 286.0,
+       "unite_source": "MMAD",
+       "valeur_source": "286",
+       "document": "Manage_RFS_juin_2020.pdf",
+       "page": 15,
+       "citation": "Instruments financiers dérivés 286",
+       "entete_colonnes": "PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 3.0,
+       "unite_source": "MMAD",
+       "valeur_source": "3",
+       "document": "Manage_RFS_juin_2020.pdf",
+       "page": 15,
+       "citation": "Instruments financiers dérivés 3 10",
+       "entete_colonnes": "PASSIF 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 4865.0
+      "ms_valeur": 4865.0,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 4 865,000 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 865,000 avant, 4 576,000 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 4865.0
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.14) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 4865.0,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 4 865,000 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 865,000 avant, 4 576,000 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 823.0,
@@ -3817,9 +4252,9 @@
      "unite_note": "rapport jeton/valeur différent de 1, 10^3 ou 10^6 : unité à relire"
     },
     "dette_nette": {
-     "valeur_mdh": 5656.4,
+     "valeur_mdh": 5455.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 4120.8,
@@ -3880,31 +4315,73 @@
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce",
        "unite_note": "rapport jeton/valeur différent de 1, 10^3 ou 10^6 : unité à relire"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 197.3,
+       "unite_source": "MMAD",
+       "valeur_source": "197,3",
+       "document": "MANAGEM_RFS_JUIN_2021.pdf",
+       "page": 15,
+       "citation": "Instruments financiers dérivés 197,3 449,6",
+       "entete_colonnes": "PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 4.1,
+       "unite_source": "MMAD",
+       "valeur_source": "4,1",
+       "document": "MANAGEM_RFS_JUIN_2021.pdf",
+       "page": 15,
+       "citation": "Instruments financiers dérivés 4,1 3,4",
+       "entete_colonnes": "PASSIF 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 5656.4
+      "ms_valeur": 5656.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 5 656,400 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 5 656,400 avant, 5 455,000 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 5656.4
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.14) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 5656.4,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 5 656,400 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 5 656,400 avant, 5 455,000 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 281.85,
@@ -4106,9 +4583,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 4158.2,
+     "valeur_mdh": 3944.6,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5930.4,
@@ -4166,31 +4643,73 @@
         "ms_page": 2
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 204.8,
+       "unite_source": "MMAD",
+       "valeur_source": "204,8",
+       "document": "Managem_RFS_juin_22.pdf",
+       "page": 11,
+       "citation": "Instruments financiers dérivés 204,8 205,1",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 8.8,
+       "unite_source": "MMAD",
+       "valeur_source": "8,8",
+       "document": "Managem_RFS_juin_22.pdf",
+       "page": 11,
+       "citation": "Instruments financiers dérivés 8,8 9,9",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 4158.2
+      "ms_valeur": 4158.2,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 4 158,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 158,200 avant, 3 944,600 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 4158.2
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.11) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 4158.2,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 4 158,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 4 158,200 avant, 3 944,600 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 1233.1,
@@ -4406,9 +4925,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 6035.2,
+     "valeur_mdh": 5869.8,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 7142.2,
@@ -4466,31 +4985,73 @@
         "ms_page": 2
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 165.3,
+       "unite_source": "MMAD",
+       "valeur_source": "165,3",
+       "document": "Managem_RFS_S1_23.pdf",
+       "page": 12,
+       "citation": "Instruments financiers dérivés 165,3 209,2",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 0.1,
+       "unite_source": "MMAD",
+       "valeur_source": "0,1",
+       "document": "Managem_RFS_S1_23.pdf",
+       "page": 12,
+       "citation": "Instruments financiers dérivés 0,1 26,3",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 6035.2
+      "ms_valeur": 6035.2,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 6 035,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 6 035,200 avant, 5 869,800 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 6035.2
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.11) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 6035.2,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 6 035,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 6 035,200 avant, 5 869,800 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 1417.5,
@@ -4695,9 +5256,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 7598.2,
+     "valeur_mdh": 7172.6,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 5743.2,
@@ -4755,31 +5316,73 @@
         "ms_page": 2
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 385.5,
+       "unite_source": "MMAD",
+       "valeur_source": "385,5",
+       "document": "Managem -S1-2024.pdf",
+       "page": 12,
+       "citation": "Instruments financiers dérivés 385,5 244,7",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 40.1,
+       "unite_source": "MMAD",
+       "valeur_source": "40,1",
+       "document": "Managem -S1-2024.pdf",
+       "page": 12,
+       "citation": "Instruments financiers dérivés 40,1 1,8",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 7598.2
+      "ms_valeur": 7598.2,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 7 598,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 7 598,200 avant, 7 172,600 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 7598.2
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.11) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 7598.2,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 7 598,200 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 7 598,200 avant, 7 172,600 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 988.4,
@@ -4981,9 +5584,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 14570.3,
+     "valeur_mdh": 13529.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP, actifs financiers à la juste valeur par résultat (268,8) non déduits. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 9842.4,
@@ -5041,32 +5644,74 @@
         "ms_page": 2
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 669.9,
+       "unite_source": "MMAD",
+       "valeur_source": "669,9",
+       "document": "Managem_RFS_S1_25.pdf",
+       "page": 12,
+       "citation": "Instruments financiers dérivés 669,9 560,7",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 371.4,
+       "unite_source": "MMAD",
+       "valeur_source": "371,4",
+       "document": "Managem_RFS_S1_25.pdf",
+       "page": 12,
+       "citation": "Instruments financiers dérivés 371,4 19,7",
+       "entete_colonnes": "PASSIF (En millions de dirhams) 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 14570.3
+      "ms_valeur": 14570.3,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 14 570,300 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 14 570,300 avant, 13 529,000 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 14570.3
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
-      "placements / TVP",
       "actifs financiers à la juste valeur par résultat (268,8) non déduits"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.11) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
+     },
+     "valeur_avant_alignement": 14570.3,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP, actifs financiers à la juste valeur par résultat (268,8) non déduits. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 14 570,300 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 14 570,300 avant, 13 529,000 après"
     },
     "flux_exploitation": {
      "valeur_mdh": -277.8,
@@ -5278,9 +5923,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 9951.0,
+     "valeur_mdh": 9037.0,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie - derives_dans_dettes_non_courantes - derives_dans_dettes_courantes — DÉFINITION UNIQUE (2026-12-20) : instruments dérivés de couverture retirés des lignes de dettes. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres_nc": {
        "valeur_mdh": 9931.0,
@@ -5317,6 +5962,38 @@
        "perimetre": "consolide",
        "referentiel": "IFRS",
        "statut": "publie"
+      },
+      "derives_dans_dettes_non_courantes": {
+       "valeur_mdh": 713.0,
+       "unite_source": "MMAD",
+       "valeur_source": "713",
+       "document": "Managem_RFS_S1_26.pdf",
+       "page": 12,
+       "citation": "Instruments dérivés de couverture 713 1 708",
+       "entete_colonnes": "30/06/2026 | 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "derives_dans_dettes_courantes": {
+       "valeur_mdh": 201.0,
+       "unite_source": "MMAD",
+       "valeur_source": "201",
+       "document": "Managem_RFS_S1_26.pdf",
+       "page": 12,
+       "citation": "Instruments dérivés de couverture 201",
+       "entete_colonnes": "30/06/2026 | 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -5325,25 +6002,35 @@
      "composantes_incluses": {
       "dettes_financieres_nc": "dettes financières non courantes",
       "dettes_financieres_c": "dettes financières courantes",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "derives_dans_dettes_non_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)",
+      "derives_dans_dettes_courantes": "instruments dérivés de couverture inscrits dans cette ligne de dettes (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement",
       "trésorerie passive",
       "comptes courants d'associés",
-      "placements / TVP",
       "actifs financiers à la juste valeur par résultat (268,8) non déduits"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "aucune ligne de titres de placement au bilan (p.11) ; dettes de location comprises (« Dont Dettes liées aux contrats à droit d'usage ») ; instruments dérivés de couverture exclus, comme dans les ratios publiés"
      },
      "note": "comprend 914 MDH d'instruments dérivés de couverture (713 non courants, 201 courants) et 78 MDH de droits d'usage, p.12 ; actifs financiers à la juste valeur (206, p.11) non déduits",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 9951.0
-     }
+      "ms_valeur": 9951.0,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 9 951,000 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 9 951,000 avant, 9 037,000 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 9951.0
+      }
+     },
+     "valeur_avant_alignement": 9951.0,
+     "formule_avant_alignement": "+ dettes_financieres_nc + dettes_financieres_c - tresorerie — INCLUS : dettes financières non courantes, dettes financières courantes, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes de financement, trésorerie passive, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 9 951,000 MDH, soit le même calcul sans l'alignement (instruments dérivés de couverture retirés des lignes de dettes) ; 9 951,000 avant, 9 037,000 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 4827.0,
