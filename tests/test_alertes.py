@@ -23,28 +23,27 @@ def _pub(**ratios):
 
 def test_chaque_alerte_porte_sa_raison_son_chiffre_et_son_seuil(ud):
     fiche = {"source": "Zonebourse", "date_maj": "2026-06-18",
-             "ratios_publies": dict(_pub(dette_nette_ebitda=4.8, roic=8, cash_conversion=40),
+             "ratios_publies": dict(_pub(dette_nette_ebitda=4.8, cash_conversion=39),
                                     calcule_le="2026-09-30")}
     a = ud.detecter_alertes(fiche, sym="X")
     assert a["evaluable"] and a["date"] == "2026-09-30"
     assert "comptes publiés" in a["source"] and "Zonebourse" not in a["source"]
     assert [x["raison"] for x in a["liste"]] == [
-        "Dette nette élevée", "La rentabilité du capital est inférieure à son coût"]
+        "Dette nette élevée", "Le bénéfice se convertit mal en trésorerie"]
     assert a["liste"][0]["valeur"] == "4.8× l'EBITDA"
-    assert a["liste"][1]["valeur"] == "ROIC 8 %" and "10 %" in a["liste"][1]["seuil"]
+    assert a["liste"][1]["valeur"] == "39 %" and "40 %" in a["liste"][1]["seuil"]
     assert a["non_evalues"] == ["marge nette"]
 
 
 def test_cas_adh_la_dette_saisie_ne_declenche_plus_rien(ud):
     """ADH : saisie 4,8× (Zonebourse), aucun dette/EBITDA calculé sur comptes.
-    Calculés : ROIC 2,7 (< 10 → alerte), conversion −1,3 (< 40 → alerte),
+    Calculés : conversion −1,3 (< 40 → alerte), ROIC 2,7 (retiré le 24/12/2026),
     marge S1 21,2 (pas d'alerte). Attendus à la main."""
     fiche = {"dette_nette_ebitda": 4.8, "roic": 8, "marge_nette": 22, "cash_conversion": 40,
              "source": "Zonebourse / Boursenews", "date_maj": "2026-09-29",
              "ratios_publies": _pub(roic=2.7, cash_conversion=-1.3, marge_nette_s1_2026=21.2)}
     a = ud.detecter_alertes(fiche, sym="ADH")
     assert [x["raison"] for x in a["liste"]] == [
-        "La rentabilité du capital est inférieure à son coût",
         "Le bénéfice se convertit mal en trésorerie"]
     assert not any("EBITDA" in x["valeur"] for x in a["liste"])
     assert a["non_evalues"] == ["dette nette / EBITDA"]
@@ -57,17 +56,17 @@ def test_une_saisie_seule_n_est_pas_evaluable(ud):
     assert a["evaluable"] is False and a["liste"] == []
 
 
-def test_rds_cumule_les_quatre_alertes_sur_comptes(ud):
+def test_rds_cumule_les_trois_alertes_sur_comptes(ud):
     fiche = {"ratios_publies": _pub(dette_nette_ebitda=33.0, roic=4,
                                     marge_nette_s1_2026=0.85, cash_conversion=30)}
     a = ud.detecter_alertes(fiche, sym="X")
-    assert [x["niveau"] for x in a["liste"]] == ["critique", "élevé", "moyen", "moyen"]
-    assert a["liste"][2]["valeur"] == "0.85 % (S1 2026)"
+    assert [x["niveau"] for x in a["liste"]] == ["critique", "moyen", "moyen"]
+    assert a["liste"][1]["valeur"] == "0.85 % (S1 2026)"
     assert a["non_evalues"] == []
 
 
 def test_la_marge_saisie_n_est_pas_lue(ud):
-    fiche = {"marge_nette": 0.85, "ratios_publies": _pub(roic=15)}
+    fiche = {"marge_nette": 0.85, "ratios_publies": _pub(cash_conversion=90)}
     a = ud.detecter_alertes(fiche, sym="X")
     assert a["liste"] == [] and "marge nette" in a["non_evalues"]
 
@@ -86,7 +85,7 @@ def test_sans_fondamentaux_c_est_non_evaluable_et_pas_zero(ud):
 
 
 def test_rsi_en_surchauffe(ud):
-    a = ud.detecter_alertes({"ratios_publies": _pub(roic=15)}, rsi=85.2, sym="X")
+    a = ud.detecter_alertes({"ratios_publies": _pub(cash_conversion=90)}, rsi=85.2, sym="X")
     assert [x["theme"] for x in a["liste"]] == ["Technique"]
 
 
@@ -101,18 +100,16 @@ def test_le_terminal_n_affiche_plus_le_nombre_fige():
 def test_l_alerte_lit_le_ratio_des_comptes_publies(ud):
     """Audit externe du 01/10 : ADI affichait « dette critique 5,5× » (saisie)
     pendant que sa note lisait 2,26× (comptes 2025). Attendus à la main :
-    2,26 < 3 → aucune alerte de dette ; ROIC 9,4 < WACC 10 → alerte."""
+    2,26 < 3 → aucune alerte de dette. Un ROIC resté dans le fichier ne déclenche
+    plus rien : aucune société ne le publie (retiré le 24/12/2026)."""
     fiche = {"dette_nette_ebitda": 5.5, "roic": 13, "wacc": 10, "cash_conversion": 80,
              "source": "IDBourse — vérifié 16/05/2026", "date_maj": "2026-09-29",
              "ratios_publies": {
                  "dette_nette_ebitda": {"valeur": 2.26, "date": "2025-12-31"},
                  "roic": {"valeur": 9.4, "date": "2025-12-31"}}}
     a = ud.detecter_alertes(fiche, sym="ADI")
-    assert [x["raison"] for x in a["liste"]] == [
-        "La rentabilité du capital est inférieure à son coût"]
-    assert a["liste"][0]["valeur"] == "ROIC 9.4 %"
-    assert a["liste"][0]["source"] == "calculé sur les comptes publiés"
-    assert a["liste"][0]["date"] == "2025-12-31"
+    assert a["evaluable"] and a["liste"] == []
+    assert not any("ROIC" in x for x in a["non_evalues"])
     # cash_conversion saisi à 80, non calculé : non évalué, pas « sain ».
     assert "conversion en trésorerie" in a["non_evalues"]
 

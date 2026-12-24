@@ -1642,7 +1642,10 @@ const fmt = (n, d = 2) => n == null || !isFinite(n) ? "—" : (+n).toLocaleStrin
 const PER_MAX_NS = 100;
 const perNS = (pe, bpa) => pe != null && isFinite(pe) ? pe > PER_MAX_NS ? `PER de ${Math.round(pe)}x : non significatif (au-delà de ${PER_MAX_NS}x, bénéfice quasi nul face au cours)` : pe <= 0 ? "Résultat négatif ou nul : PER non significatif" : null : bpa != null && isFinite(bpa) && bpa <= 0 ? "Perte : un résultat négatif n'a pas de PER (non significatif)" : null;
 const perTxt = (pe, bpa) => perNS(pe, bpa) ? "n.s." : fmt(pe, 1);
-const perNSr = r => r.comptes_s1?.ratios_ns?.pe || perNS(r.pe, r.bpa_12m ?? r.bpa);
+const bpaPER = r => /^exercice/.test(r.pe_base || "") ? r.bpa : r.bpa_12m ?? r.bpa;
+const libPER = r => /^12/.test(r.pe_base || "") ? "PER 12 mois" : /^exercice/.test(r.pe_base || "") ? "PER 2025" : "PER";
+const per12 = r => /^exercice/.test(r.pe_base || "") && r.pe_12m_base ? `12 mois : ${perTxt(r.pe_12m, r.bpa_12m)}` : null;
+const perNSr = r => r.comptes_s1?.ratios_ns?.pe || perNS(r.pe, bpaPER(r));
 const perTxtR = r => perNSr(r) ? "n.s." : fmt(r.pe, 1);
 const pbNSr = r => r.comptes_s1?.ratios_ns?.pb || null;
 let VERSION_PUB = "";
@@ -1795,7 +1798,7 @@ const GLOSSAIRE = {
   per: {
     g: "ratios",
     terme: "PER",
-    def: "Cours divisé par le bénéfice par action réalisé (12 mois glissants ou dernier exercice) ; il ne se compare qu'à celui des sociétés du même secteur."
+    def: "Cours divisé par le bénéfice par action réalisé (dernier exercice publié ; celui sur 12 mois glissants est donné en second) ; il ne se compare qu'à celui des sociétés du même secteur."
   },
   pb: {
     g: "ratios",
@@ -2264,8 +2267,8 @@ const explRatio = (cle, r, price) => {
   const m = r._meta || {};
   if ((cle === "pe" || cle === "pb") && r.comptes_s1?.ratios_ns?.[cle]) return r.comptes_s1.ratios_ns[cle];
   if ((cle === "pe" || cle === "pb") && r[cle] == null && r.ratios_devise?.ratios) return `Comptes publiés en ${r.ratios_devise.devise} : pas de ${cle === "pe" ? "PER" : "P/B"} en dirhams. Voir juste en dessous, « ratios calculés en ${r.ratios_devise.devise} », au taux BCT daté.`;
-  if (cle === "pe" && perNS(r.pe, r.bpa_12m ?? r.bpa)) return `${perNS(r.pe, r.bpa_12m ?? r.bpa)}.${r.pe != null ? `\nCalcul : ${px(price)} DH ÷ BPA ${fmt(r.bpa_12m ?? r.bpa)} DH${r.pe_base ? ` (${r.pe_base})` : ""} = ${fmt(r.pe, 1)}.` : ""}`;
-  if (cle === "pe") return r.pe == null ? "Pas de PER : pas de bénéfice par action positif tiré des comptes." : `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(r.bpa_12m ?? r.bpa)} DH${r.pe_base ? ` (${r.pe_base})` : ""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.pe_annuel != null ? ` Exercice 2025 seul : ${fmt(r.pe_annuel, 1)}.` : ""}${r.pe_capitalisation != null && r.pe_capitalisation !== r.pe ? `\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation, 1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).` : ""}${r.bpa_reserve ? `\n⚠ ${r.bpa_reserve}` : ""}`;
+  if (cle === "pe" && perNS(r.pe, bpaPER(r))) return `${perNS(r.pe, bpaPER(r))}.${r.pe != null ? `\nCalcul : ${px(price)} DH ÷ BPA ${fmt(bpaPER(r))} DH${r.pe_base ? ` (${r.pe_base})` : ""} = ${fmt(r.pe, 1)}.` : ""}`;
+  if (cle === "pe") return r.pe == null ? "Pas de PER : pas de bénéfice par action positif tiré des comptes." : `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(bpaPER(r))} DH${r.pe_base ? ` (${r.pe_base})` : ""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${per12(r) ? `\nSur 12 mois glissants (BPA ${fmt(r.bpa_12m)} DH, ${r.pe_12m_base.replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1")}) : ${perTxt(r.pe_12m, r.bpa_12m)}. Calculé par BVC Analyzer : exercice + dernier semestre − même semestre de l'an passé.` : ""}${r.pe_capitalisation != null && r.pe_capitalisation !== (r.pe_12m ?? r.pe) ? `\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation, 1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).` : ""}${r.bpa_reserve ? `\n⚠ ${r.bpa_reserve}` : ""}`;
   if (cle === "pb") return r.pb == null ? `Pas de P/B : ${m.pb_motif || "fonds propres non relevés sur pièce"}.` : `P/B = cours ÷ fonds propres part du groupe par action${m.pb_fonds_propres_au ? ` (fonds propres au ${m.pb_fonds_propres_au.split("-").reverse().join("/")}, les plus récents relevés sur pièce)` : ""}.\nSource : ${src(m.pb_source)}.${m.pb_reserve ? `\n⚠ ${m.pb_reserve}` : ""}`;
   if (cle === "div" && r.div === 0) return "Aucun dividende au titre du dernier exercice (avis ou communiqué d'assemblée déposé à l'AMMC, relevé sur pièce).";
   if (cle === "div") return r.div == null ? m.div_motif || "Dividende inconnu : aucun versement relevé sur pièce." : `Rendement = dernier dividende ÷ cours.\n${r.div_dh != null ? `${fmt(r.div_dh)} DH ÷ ${px(price)} DH.\n` : ""}Réserve : dividende déjà versé, il peut ne pas être reconduit.`;
@@ -2293,7 +2296,9 @@ const reservePrincipale = r => {
   };
   const fin = Object.values(c).find(x => x.note == null && /financière|équivalent bancaire/.test(x.motif || ""));
   if (fin) return "analyse bancaire partielle : coût du risque, qualité des créances et solvabilité non intégrés";
-  const manque = Object.entries(c).find(([, x]) => x.note == null);
+  const rp = r.ratios_publies || {},
+    roe = [rp.roe_12m, rp.roe_2025].some(x => x && x.valeur != null);
+  const manque = Object.entries(c).find(([k, x]) => x.note == null && !(k === "qualite" && roe));
   if (manque) return MANQUE[manque[0]] || `${manque[0]} non mesurée`;
   return null;
 };
@@ -2535,61 +2540,7 @@ const DetailConfiance = ({
     }
   }, "Ce score contr\xF4le les DONN\xC9ES (cours, comptes, historique, liquidit\xE9). Il ne dit rien du titre ni de son risque : 5/5 ne veut pas dire \xAB s\xFBr \xBB."));
 };
-const SousMesures = ({
-  liste
-}) => {
-  if (!Array.isArray(liste) || !liste.length) return null;
-  return React.createElement("span", {
-    style: {
-      display: "block",
-      marginTop: 3
-    }
-  }, liste.map(s => {
-    const src = [...new Set(Object.values(s.sources || {}).filter(Boolean))];
-    return React.createElement("span", {
-      key: s.nom,
-      style: {
-        display: "block",
-        padding: "2px 0 2px 8px",
-        borderLeft: "2px solid #2a3550",
-        marginTop: 2
-      }
-    }, React.createElement("span", {
-      style: {
-        color: "#c8d3e8"
-      }
-    }, s.libelle, " ", React.createElement("b", null, fmt(s.valeur, 2), " %")), s.periode && React.createElement("span", {
-      style: {
-        display: "block",
-        color: "#8892a4"
-      }
-    }, "P\xE9riode : ", s.periode), s.formule && React.createElement("span", {
-      style: {
-        display: "block",
-        color: "#8892a4",
-        overflowWrap: "anywhere"
-      }
-    }, "Calcul : ", s.formule), src.length > 0 && React.createElement("span", {
-      style: {
-        display: "block",
-        color: "#8892a4",
-        overflowWrap: "anywhere"
-      }
-    }, "Source : ", src.join(" ; ")));
-  }));
-};
-const MesuresBancaires = ({
-  r
-}) => {
-  const c = (r.note_fond || {}).composantes || {};
-  const l = Object.values(c).flatMap(x => Array.isArray(x.sous_mesures) ? x.sous_mesures : []);
-  if (!l.length) return null;
-  return React.createElement(Repli, {
-    titre: "Mesures bancaires (comptes publi\xE9s)"
-  }, React.createElement(SousMesures, {
-    liste: l
-  }));
-};
+const estFinanciere = r => /^(Banque|Assurance|Finance)/.test(r.sector || "");
 const Confiance = ({
   r,
   sz = 11
@@ -3386,11 +3337,11 @@ const RedFlags = ({
     style: {
       color: "#8892a4"
     }
-  }, "Non \xE9valuable."), " Aucun ratio de dette ni de rentabilit\xE9 du capital ne peut \xEAtre \xE9tabli sur les comptes publi\xE9s de ce titre (la dette nette n'est retenue que si la soci\xE9t\xE9 la publie) : on ne peut ni signaler un risque, ni affirmer qu'il n'y en a pas. Les chiffres saisis \xE0 la main ne sont pas utilis\xE9s.") : n === 0 ? React.createElement("div", null, React.createElement("b", {
+  }, "Non \xE9valuable."), " Aucun ratio de dette ni de tr\xE9sorerie ne peut \xEAtre \xE9tabli sur les comptes publi\xE9s de ce titre (la dette nette n'est retenue que si la soci\xE9t\xE9 la publie) : on ne peut ni signaler un risque, ni affirmer qu'il n'y en a pas. Les chiffres saisis \xE0 la main ne sont pas utilis\xE9s.") : n === 0 ? React.createElement("div", null, React.createElement("b", {
     style: {
       color: "#00e5a0"
     }
-  }, "Aucune alerte"), " sur les crit\xE8res \xE9valu\xE9s parmi : dette nette publi\xE9e par la soci\xE9t\xE9 / EBITDA, rentabilit\xE9 du capital face \xE0 son co\xFBt, marge nette, conversion en tr\xE9sorerie, surchauffe du RSI.") : React.createElement("div", null, L.map((x, k) => React.createElement("div", {
+  }, "Aucune alerte"), " sur les crit\xE8res \xE9valu\xE9s parmi : dette nette publi\xE9e par la soci\xE9t\xE9 / EBITDA, marge nette, conversion en tr\xE9sorerie, surchauffe du RSI.") : React.createElement("div", null, L.map((x, k) => React.createElement("div", {
     key: k,
     style: {
       padding: "6px 0",
@@ -7117,7 +7068,7 @@ const Ranking = ({
       const rows_csv = sorted.map(r => {
         const s = r.score_bvc || {};
         const v = valeurBVC(r);
-        return [tk(r), r.symbol, r.name || "", r.sector || "", r.price || "", r.chg || "", perNS(r.pe, r.bpa_12m ?? r.bpa) ? "n.s." : r.pe?.toFixed(1) || "", r.div?.toFixed(2) || "", r.rsi?.toFixed(1) || "", meta(r).asof || "", v == null ? "" : String(v), (s.semaine || {}).fin || "", s.etat || "non publié", s.couverture_pct ?? "", trancheTexte(r), s.version || ""];
+        return [tk(r), r.symbol, r.name || "", r.sector || "", r.price || "", r.chg || "", perNS(r.pe, bpaPER(r)) ? "n.s." : r.pe?.toFixed(1) || "", r.div?.toFixed(2) || "", r.rsi?.toFixed(1) || "", meta(r).asof || "", v == null ? "" : String(v), (s.semaine || {}).fin || "", s.etat || "non publié", s.couverture_pct ?? "", trancheTexte(r), s.version || ""];
       });
       const csv = "﻿" + [cols, ...rows_csv].map(r => r.join(";")).join("\n");
       const blob = new Blob([csv], {
@@ -7941,7 +7892,7 @@ const ClassementPER = ({
       marginBottom: 10,
       maxWidth: 900
     }
-  }, React.createElement("b", null, "PER = cours \xF7 b\xE9n\xE9fice par action (BPA)"), ", r\xE9alis\xE9 et non pr\xE9visionnel : sur 12 mois glissants quand les comptes semestriels ont \xE9t\xE9 lus, sur l'exercice 2025 sinon (colonne \xAB base \xBB).", " ", React.createElement("b", {
+  }, React.createElement("b", null, "PER = cours \xF7 b\xE9n\xE9fice par action (BPA)"), ", r\xE9alis\xE9 et non pr\xE9visionnel : sur le dernier exercice publi\xE9 par la soci\xE9t\xE9. Le PER sur 12 mois glissants, calcul\xE9 avec les comptes du semestre, est \xE9crit en second.", " ", React.createElement("b", {
     style: {
       color: "#4db8ff"
     }
@@ -8139,14 +8090,13 @@ const ClassementPER = ({
         marginLeft: 3,
         cursor: "help"
       }
-    }, "\u26A0")), r.pe_capitalisation != null && r.pe_capitalisation !== l.pe && React.createElement("div", {
-      title: "Capitalisation \xF7 r\xE9sultat 12 mois (nombre d'actions actuel) ; le PER ci-dessus porte sur le nombre moyen pond\xE9r\xE9 de la p\xE9riode (IAS 33)",
+    }, "\u26A0")), per12(r) && React.createElement("div", {
+      className: "per-mobile",
       style: {
         fontSize: 9.5,
-        color: "#8892a4",
-        cursor: "help"
+        color: "#8892a4"
       }
-    }, "cap. ", nf(r.pe_capitalisation)), React.createElement("div", {
+    }, per12(r)), React.createElement("div", {
       className: "per-mobile",
       style: {
         fontSize: 9.5,
@@ -8166,12 +8116,12 @@ const ClassementPER = ({
         color: "#8892a4",
         whiteSpace: "nowrap"
       }
-    }, baseCourte(l.base), l.base && l.base.startsWith("12") && r.pe_annuel != null && React.createElement("div", {
+    }, baseCourte(l.base), per12(r) && React.createElement("div", {
       style: {
         fontSize: 9.5,
         color: "#8892a4"
       }
-    }, "exercice 2025 : ", nf(r.pe_annuel))), React.createElement("td", {
+    }, per12(r))), React.createElement("td", {
       className: "per-bpa",
       style: {
         padding: "8px 8px",
@@ -8311,7 +8261,7 @@ const ClassementPER = ({
       color: "#6b7a99",
       lineHeight: 1.6
     }
-  }, "Source : data.json (PER, base, BPA et cours publi\xE9s par le moteur ; m\xE9diane calcul\xE9e \xE0 l'\xE9cran). \xAB cap. \xBB : capitalisation \xF7 r\xE9sultat 12 mois, quand il diff\xE8re du PER par action. \u26A0 pr\xE8s d'une date : cours ant\xE9rieur \xE0 la derni\xE8re s\xE9ance cot\xE9e. Clic \u2192 fiche du titre."));
+  }, "Source : data.json (PER, base, BPA et cours publi\xE9s par le moteur ; m\xE9diane calcul\xE9e \xE0 l'\xE9cran). \u26A0 pr\xE8s d'une date : cours ant\xE9rieur \xE0 la derni\xE8re s\xE9ance cot\xE9e. Clic \u2192 fiche du titre."));
 };
 const nfr = (x, d = 2) => x == null || !isFinite(x) ? "—" : (+x).toLocaleString("fr-FR", {
   minimumFractionDigits: d,
@@ -12380,6 +12330,115 @@ const ContexteAssurance = () => {
     }
   }, "site de l'ACAPS"), ". Rien n'entre dans le Score BVC."));
 };
+let IM_P = null;
+const chargerIndicateurs = () => IM_P || (IM_P = fetch("datasets/indicateurs_metier.json?t=" + vpub()).then(x => x.ok ? x.json() : null).then(j => {
+  if (!j) IM_P = null;
+  return j;
+}).catch(() => {
+  IM_P = null;
+  return null;
+}));
+const IndicateursMetier = ({
+  sym
+}) => {
+  const [d, setD] = useState(null);
+  useEffect(() => {
+    let vivant = true;
+    chargerIndicateurs().then(j => {
+      if (vivant) setD(j);
+    });
+    return () => {
+      vivant = false;
+    };
+  }, []);
+  const L = ((d || {}).titres || {})[sym];
+  if (!L || !L.length) return null;
+  const P = ["2025", "S1 2026"].filter(p => L.some(e => e.periode === p));
+  const noms = [...new Set(L.map(e => e.libelle))];
+  return React.createElement("div", {
+    className: "carte fiche-indicateurs",
+    style: {
+      background: "#0d1829",
+      border: "1px solid #1a2540",
+      borderRadius: 8,
+      padding: 12,
+      margin: "10px 0"
+    }
+  }, React.createElement("div", {
+    style: EF_TITRE
+  }, "Indicateurs du m\xE9tier ", React.createElement("span", {
+    style: {
+      color: "#00e5a0"
+    }
+  }, "publi\xE9s par la soci\xE9t\xE9")), React.createElement("table", {
+    style: {
+      width: "100%",
+      borderCollapse: "collapse",
+      fontSize: 12,
+      fontVariantNumeric: "tabular-nums",
+      marginTop: 6
+    }
+  }, React.createElement("thead", null, React.createElement("tr", null, ["", ...P].map((t, i) => React.createElement("th", {
+    key: i,
+    scope: "col",
+    style: {
+      color: "#8892a4",
+      fontWeight: 400,
+      fontSize: 11,
+      textAlign: i ? "right" : "left",
+      padding: "0 0 5px 6px"
+    }
+  }, t)))), React.createElement("tbody", null, noms.map(n => {
+    const E = P.map(p => L.find(e => e.libelle === n && e.periode === p));
+    const pr = [...new Set(E.filter(e => e && e.precision).map(e => e.precision))];
+    return React.createElement("tr", {
+      key: n,
+      style: {
+        borderTop: "1px solid #1a2540"
+      }
+    }, React.createElement("th", {
+      scope: "row",
+      style: {
+        textAlign: "left",
+        fontWeight: 400,
+        color: "#c8d3e8",
+        padding: "7px 0",
+        lineHeight: 1.35
+      }
+    }, n, pr.map(x => React.createElement("div", {
+      key: x,
+      style: {
+        fontSize: 10,
+        color: "#8892a4"
+      }
+    }, x))), E.map((e, i) => React.createElement("td", {
+      key: i,
+      style: {
+        textAlign: "right",
+        padding: "7px 0 7px 6px",
+        lineHeight: 1.35,
+        color: "#8892a4"
+      }
+    }, e ? React.createElement("a", {
+      href: `${e.url}#page=${e.page}`,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      title: `« ${e.libelle_emetteur} » — ${e.document}, p. ${e.page}`,
+      style: {
+        color: i === P.length - 1 ? "#e8eef8" : "#c8d3e8",
+        textDecoration: "none",
+        borderBottom: "1px dotted #4db8ff"
+      }
+    }, e.texte) : "—")));
+  }))), React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: "#8892a4",
+      marginTop: 8,
+      lineHeight: 1.5
+    }
+  }, "Chiffres recopi\xE9s des documents de la soci\xE9t\xE9 : touchez une valeur pour ouvrir le document. \xAB \u2014 \xBB : non trouv\xE9 dans les documents lus. Rien n'entre dans le Score BVC."));
+};
 const TickerNews = ({
   sym
 }) => {
@@ -12536,7 +12595,7 @@ const arreteComptes = r => {
 const DatePER = ({
   r
 }) => {
-  if (r.pe == null && !perNS(r.pe, r.bpa_12m ?? r.bpa)) return null;
+  if (r.pe == null && !perNS(r.pe, bpaPER(r))) return null;
   const a = arreteComptes(r);
   return React.createElement("div", null, a && a.texte ? React.createElement("span", {
     className: "date-chiffre",
@@ -12558,8 +12617,7 @@ const TroisChiffres = ({
   price
 }) => {
   const [ex, setEx] = useState(null);
-  const bpa = r.bpa_12m ?? r.bpa;
-  const cases = [["pe", r.pe_base && r.pe_base.startsWith("12") ? "PER 12 mois" : "PER", perTxtR(r), !!perNSr(r)], ["div", "Rendement du dividende", divFiche(r.div), false], ["cap", "Capitalisation", r.cap ? fmtM(r.cap) : "—", false]];
+  const cases = [["pe", libPER(r), perTxtR(r), !!perNSr(r)], ["div", "Rendement du dividende", divFiche(r.div), false], ["cap", "Capitalisation", r.cap ? fmtM(r.cap) : "—", false]];
   const texte = ex ? explRatio(ex, r, price) : null;
   return React.createElement("div", {
     className: "trois-chiffres",
@@ -12621,9 +12679,16 @@ const TroisChiffres = ({
         fontVariantNumeric: "tabular-nums",
         lineHeight: 1.3
       }
-    }, lex(val, cle === "pe" && ns ? perNSr(r) : undefined)), cle === "pe" && React.createElement(DatePER, {
+    }, lex(val, cle === "pe" && ns ? perNSr(r) : undefined)), cle === "pe" && !per12(r) && React.createElement(DatePER, {
       r: r
-    }), cle === "pe" && r.pe_exception && React.createElement("div", {
+    }), cle === "pe" && per12(r) && React.createElement("div", {
+      className: "per-12m",
+      style: {
+        fontSize: 11,
+        color: "#8892a4",
+        lineHeight: 1.35
+      }
+    }, per12(r)), cle === "pe" && r.pe_exception && React.createElement("div", {
       title: `Motif : ${r.pe_exception.motif || "—"} Réserve : ${r.pe_exception.reserve || "—"}`,
       style: {
         fontSize: 10,
@@ -13366,7 +13431,7 @@ const Detail = ({
       gridTemplateColumns: "1fr 1fr",
       gap: 7
     }
-  }, [[r.pe_base && r.pe_base.startsWith("12") ? "PER 12 mois" : "PE Ratio", perTxtR(r), perNSr(r) ? "#8892a4" : "#c8d3e8", "pe"], ["P/Book", pbNSr(r) ? "n.s." : r.pb != null ? fmt(r.pb) : "—", pbNSr(r) ? "#8892a4" : "#c8d3e8", "pb"], ["Dividende", divFiche(r.div), "#c8d3e8", "div"], ["Cap. Boursière", r.cap ? fmtM(r.cap) : "—", "#4db8ff", "cap"]].map(([k, v, c, ratio]) => React.createElement("div", {
+  }, [[libPER(r), perTxtR(r), perNSr(r) ? "#8892a4" : "#c8d3e8", "pe"], ["P/Book", pbNSr(r) ? "n.s." : r.pb != null ? fmt(r.pb) : "—", pbNSr(r) ? "#8892a4" : "#c8d3e8", "pb"], ["Dividende", divFiche(r.div), "#c8d3e8", "div"], ["Cap. Boursière", r.cap ? fmtM(r.cap) : "—", "#4db8ff", "cap"]].map(([k, v, c, ratio]) => React.createElement("div", {
     key: k,
     style: {
       background: "#0a1220",
@@ -13401,14 +13466,14 @@ const Detail = ({
     quoi: "comptes",
     libelle: "fonds propres au",
     d: meta(r).pb_fonds_propres_au
-  })), ratio === "pe" && r.pe_base?.startsWith("12") && r.pe_annuel != null && React.createElement("div", {
-    title: `PER sur ${r.pe_base} ; exercice 2025 seul : ${r.pe_annuel}`,
+  })), ratio === "pe" && per12(r) && React.createElement("div", {
+    className: "per-12m",
     style: {
-      fontSize: 9,
+      fontSize: 10,
       color: "#8892a4",
       marginTop: 1
     }
-  }, "exercice 2025 : ", perTxt(r.pe_annuel, r.bpa)), ratio === "pe" && r.pe_exception && React.createElement("div", {
+  }, per12(r)), ratio === "pe" && r.pe_exception && React.createElement("div", {
     title: `Exception déclarée : résultat 12 mois ${r.pe_exception.base} (${r.pe_exception.formule}) au lieu du résultat publié${r.pe_exception.rnpg_12m_publie != null ? ` (${fmt(r.pe_exception.rnpg_12m_publie, 1)} MDH)` : ""}. Motif : ${r.pe_exception.motif || "—"} Réserve : ${r.pe_exception.reserve || "—"}`,
     style: {
       fontSize: 9,
@@ -13419,7 +13484,7 @@ const Detail = ({
   }, "exception : ", r.pe_exception.base), (() => {
     const e = (r.rang_secteur || {})[ratio];
     if (!e) return null;
-    if (ratio === "pe" && perNS(r.pe, r.bpa_12m ?? r.bpa)) return null;
+    if (ratio === "pe" && perNS(r.pe, bpaPER(r))) return null;
     if (ratio === "div" && +r.div === 0) return null;
     return React.createElement("div", {
       title: `Médiane ${e.secteur} : ${e.mediane_secteur}`,
@@ -13465,8 +13530,6 @@ const Detail = ({
     alertes: r.alertes
   })), React.createElement(ResumeNote, {
     r: r
-  }), React.createElement(MesuresBancaires, {
-    r: r
   })), r.ratios_publies && React.createElement("div", {
     className: "carte",
     style: {
@@ -13507,7 +13570,7 @@ const Detail = ({
       gridTemplateColumns: "1fr 1fr 1fr",
       gap: 7
     }
-  }, [["ROE 2025", "roe_2025"], ["ROE 12 mois", "roe_12m"], ["Marge nette S1 2026", "marge_nette_s1_2026"]].map(([k, cle]) => {
+  }, [["ROE 2025", "roe_2025"], ["ROE 12 mois", "roe_12m"], ...(estFinanciere(r) ? [] : [["Marge nette S1 2026", "marge_nette_s1_2026"]])].map(([k, cle]) => {
     const x = r.ratios_publies[cle];
     const so = cle.startsWith("roe_") ? roeSansObjet(r) : null;
     const titre = so ? `ROE sans objet : ${so}` : x ? `${x.formule}${x.denominateur ? ` — dénominateur : ${x.denominateur}` : ""}\nComptes au ${x.date.split("-").reverse().join("/")}\n${Object.values(x.sources || {}).filter(Boolean).join("\n")}` : "Terme manquant dans les comptes relevés : non calculé";
@@ -13565,7 +13628,9 @@ const Detail = ({
       lineHeight: 1.4,
       cursor: "help"
     }
-  }, React.createElement("b", null, "\u26A0 R\xE9serve des commissaires aux comptes"), " \u2014 ", r.ratios_publies.reserve_cac.texte)))), React.createElement("section", {
+  }, React.createElement("b", null, "\u26A0 R\xE9serve des commissaires aux comptes"), " \u2014 ", r.ratios_publies.reserve_cac.texte), React.createElement(IndicateursMetier, {
+    sym: r.symbol || r.ticker
+  })))), React.createElement("section", {
     className: "fiche-centre etage etage-detail",
     "data-etage": "detail",
     "aria-label": "D\xE9tail",
@@ -14056,7 +14121,7 @@ const Detail = ({
   }, "export IDBourse DATA+ du ", r.fwd.asof ? r.fwd.asof.split("-").reverse().join("/") : "—", ", non v\xE9rifi\xE9")), (() => {
     const roeCalc = r.ratios_publies && r.ratios_publies.roe_2025 && r.ratios_publies.roe_2025.valeur != null;
     const dateExport = r.fwd.asof ? r.fwd.asof.split("-").reverse().join("/") : "date inconnue";
-    const cases = [["PER 2026e", fmt(r.fwd.per_26e, 1), "#c8d3e8"], ["PER 2027e", fmt(r.fwd.per_27e, 1), "#c8d3e8"], ["Rendement 2026e", r.fwd.dy_26e != null ? `${fmt(r.fwd.dy_26e, 1)}%` : "—", "#c8d3e8"], ["Rendement 2027e", r.fwd.dy_27e != null ? `${fmt(r.fwd.dy_27e, 1)}%` : "—", "#c8d3e8"], ...(roeCalc ? [] : [["ROE 2025", roeSansObjet(r) ? "sans objet" : r.fwd.roe_25 != null ? `${fmt(r.fwd.roe_25, 1)}%` : "—", roeSansObjet(r) ? "#8892a4" : r.fwd.roe_25 >= 0 ? "#c8d3e8" : "#ff4f5a", roeSansObjet(r) ? `ROE sans objet : ${roeSansObjet(r)}` : null]]), ["Marge nette 2025", r.fwd.marge_nette_25 != null ? `${fmt(r.fwd.marge_nette_25, 1)}%` : "—", r.fwd.marge_nette_25 >= 0 ? "#c8d3e8" : "#ff4f5a"]];
+    const cases = [["PER 2026e", fmt(r.fwd.per_26e, 1), "#c8d3e8"], ["PER 2027e", fmt(r.fwd.per_27e, 1), "#c8d3e8"], ["Rendement 2026e", r.fwd.dy_26e != null ? `${fmt(r.fwd.dy_26e, 1)}%` : "—", "#c8d3e8"], ["Rendement 2027e", r.fwd.dy_27e != null ? `${fmt(r.fwd.dy_27e, 1)}%` : "—", "#c8d3e8"], ...(roeCalc ? [] : [["ROE 2025", roeSansObjet(r) ? "sans objet" : r.fwd.roe_25 != null ? `${fmt(r.fwd.roe_25, 1)}%` : "—", roeSansObjet(r) ? "#8892a4" : r.fwd.roe_25 >= 0 ? "#c8d3e8" : "#ff4f5a", roeSansObjet(r) ? `ROE sans objet : ${roeSansObjet(r)}` : null]]), ...(estFinanciere(r) ? [] : [["Marge nette 2025", r.fwd.marge_nette_25 != null ? `${fmt(r.fwd.marge_nette_25, 1)}%` : "—", r.fwd.marge_nette_25 >= 0 ? "#c8d3e8" : "#ff4f5a"]])];
     return React.createElement(React.Fragment, null, React.createElement("div", {
       style: {
         display: "grid",
@@ -14630,7 +14695,7 @@ const Guide = ({
     }
   }, x.def))))))), React.createElement(L, {
     titre: "Classement par PER"
-  }, "PER = cours \xF7 b\xE9n\xE9fice par action, r\xE9alis\xE9 (12 mois glissants ou exercice 2025, selon la colonne \xAB base \xBB). ", React.createElement(T, null, "Un PER ne se compare qu'\xE0 celui de son secteur"), " : la m\xE9diane du secteur est donn\xE9e \xE0 c\xF4t\xE9, \xE0 partir de 4 PER class\xE9s. Une perte, un PER absent ou au-del\xE0 de 100 (BPA quasi nul), des comptes absents ou une cotation suspendue : le titre n'est pas class\xE9, il est list\xE9 \xE0 part avec son motif. Un PER bas ne dit rien de l'\xE9volution du titre. ", React.createElement("a", {
+  }, "PER = cours \xF7 b\xE9n\xE9fice par action, r\xE9alis\xE9, sur le dernier exercice publi\xE9 ; celui sur 12 mois glissants est \xE9crit en second. ", React.createElement(T, null, "Un PER ne se compare qu'\xE0 celui de son secteur"), " : la m\xE9diane du secteur est donn\xE9e \xE0 c\xF4t\xE9, \xE0 partir de 4 PER class\xE9s. Une perte, un PER absent ou au-del\xE0 de 100 (BPA quasi nul), des comptes absents ou une cotation suspendue : le titre n'est pas class\xE9, il est list\xE9 \xE0 part avec son motif. Un PER bas ne dit rien de l'\xE9volution du titre. ", React.createElement("a", {
     onClick: () => setTab && setTab("per"),
     style: {
       color: "#4db8ff",
@@ -15351,6 +15416,8 @@ function App() {
             _meta: t._meta,
             pe: t.pe,
             pe_annuel: t.pe_annuel,
+            pe_12m: t.pe_12m,
+            pe_12m_base: t.pe_12m_base,
             pe_capitalisation: t.pe_capitalisation,
             bpa_reserve: t.bpa_reserve,
             pe_exception: t.pe_exception,

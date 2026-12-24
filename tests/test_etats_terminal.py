@@ -202,7 +202,7 @@ def test_dette_nette_seulement_celle_de_la_societe(details):
 def test_textes_de_la_carte():
     assert PIED in CARTE
     assert "non relevé" in CARTE and "jamais estimée" in CARTE
-    assert "EBE" not in CARTE, "le libellé vient du fichier : « EBITDA ajusté (indicateur de gestion, non audité) »"
+    assert "EBE" not in CARTE, "le libellé vient du fichier : « EBITDA publié par la société (indicateur de gestion) »"
     for mot in ("ACHETER", "VENDRE", "ÉVITER", "acheter", "vendre", "renforcer", "alléger", "va monter",
                 "va baisser", "objectif de cours", "prévision", "devrait", "potentiel", "ms-screener"):
         assert mot not in CARTE[CARTE.index("let ETATS_IDX"):], mot      # le code, sans son en-tête

@@ -307,7 +307,7 @@ def test_libelles_ebitda_dette_nette_et_banque():
     for t in TITRES:
         lib = {l["cle"]: l["libelle"] for l in _publie(t)["lignes"]}
         if "ebitda_ajuste" in lib:
-            assert lib["ebitda_ajuste"] == "EBITDA ajusté (indicateur de gestion, non audité)"
+            assert lib["ebitda_ajuste"] == "EBITDA publié par la société (indicateur de gestion)"
         assert "dette_nette" not in lib, t
         if "dette_nette_publiee" in lib:
             assert lib["dette_nette_publiee"] == "Dette nette publiée par la société"

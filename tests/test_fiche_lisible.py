@@ -13,7 +13,7 @@ def test_les_replis_sont_au_toucher_et_dans_la_fiche():
     # 06/11/2026 : « Pourquoi cette note ? » (décomposition de la note v5.3)
     # quitte la fiche avec la note v5.3 ; la composition du Score BVC et les
     # mesures bancaires, en données, la remplacent.
-    for x in ("<ScoreBVC s={r.score_bvc} conf={meta(r).conf} sansValeur/>", "<MesuresBancaires r={r}/>",
+    for x in ("<ScoreBVC s={r.score_bvc} conf={meta(r).conf} sansValeur/>", "<IndicateursMetier sym={r.symbol||r.ticker}/>",
               "<DetailConfiance r={r}/>", "heureCours(r)", "<details className=\"repli\""):
         assert x in SRC, x
     assert "note_fond:t.note_fond" in SRC          # le champ traverse la fusion

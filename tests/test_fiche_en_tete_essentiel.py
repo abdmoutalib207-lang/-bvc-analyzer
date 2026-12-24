@@ -122,6 +122,14 @@ def _reserves(rows):
     return json.loads(r.stdout)
 
 
+def test_un_roe_publie_vaut_mesure_de_rentabilite():
+    """24/12/2026 : sans ROIC, 33 fiches auraient dit « Rentabilité non mesurée » avec leur ROE à l'écran."""
+    nf = {"composantes": {"qualite": {"note": None, "motif": "x"}}}
+    m = {"_meta": {"confidence": 5}, "note_fond": nf}
+    avec, sans = _reserves([{**m, "ratios_publies": {"roe_2025": {"valeur": 12.5}}}, m])
+    assert avec is None and sans["texte"] == "Rentabilité non mesurée"
+
+
 def test_ordre_des_reserves():
     pb, bpa = "fonds propres sans la levée", "BPA sur le nombre d'actions actuel"
     rows = [

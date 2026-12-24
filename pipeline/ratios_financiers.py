@@ -110,17 +110,16 @@ def calculer(t: dict, faits: dict | None) -> dict:
     return out
 
 
-# ── Ratios de bilan 2025 (dette nette, EBITDA, ROIC, conversion) ─────────
+# ── Ratios de bilan 2025 (dette nette, EBITDA, conversion) ───────────────
 #
 #   dette nette        = celle que la SOCIÉTÉ publie, jamais une soustraction
 #                        de notre part (décision du 24/12/2026)
 #   EBITDA             = EBE / EBITDA PUBLIÉ par la société, jamais notre
 #                        addition (24/12/2026)
 #   dette nette/EBITDA = seulement si EBITDA > 0
-#   ROIC               = REX × (1 − t) ÷ (capitaux propres totaux + dette nette)
-#                        t = impôt ÷ résultat avant impôt ; si ce dernier est
-#                        ≤ 0 il n'y a pas d'impôt sur une perte : t = 0, et le
-#                        libellé le dit
+#   ROIC               : RETIRÉ le 24/12/2026 (lot 2, accord d'Abd Moutalib).
+#                        Aucune société ne le publie, et il se comparait à un
+#                        coût du capital de 10 % identique pour tous.
 #   conversion         = flux de trésorerie d'exploitation ÷ résultat net
 #                        consolidé, seulement si ce résultat est > 0
 #
@@ -177,9 +176,12 @@ def dette_publiee(sym: str, periode: str) -> dict | None:
 
 
 def ebitda_publie(sym: str, periode: str) -> dict | None:
-    """L'EBITDA (ou EBE) consolidé publié par la société, lu au dossier."""
-    c = _cellule_publiee(sym, periode, "ebitda_ajuste")
-    return c if c and c.get("statut") == "publie" and c.get("perimetre") == "consolide" else None
+    """L'EBITDA consolidé publié par la société, à défaut l'EBE de ses comptes consolidés, lu au dossier."""
+    for cle in ("ebitda_ajuste", "ebe"):
+        c = _cellule_publiee(sym, periode, cle)
+        if c and c.get("statut") == "publie" and c.get("perimetre") == "consolide":
+            return c
+    return None
 
 
 def _src_publiee(c: dict) -> str:
@@ -204,7 +206,7 @@ def calculer_bilan(entree: dict | None, publiee: dict | None = None, ebitda_publ
     # sourcée ; le refus ne dépend plus d'une saisie dans `non_calcules`.
     dev = entree.get("devise")
     if dev and dev != "MAD":
-        for k in ("dette_nette", "ebitda", "dette_nette_ebitda", "roic", "cash_conversion"):
+        for k in ("dette_nette", "ebitda", "dette_nette_ebitda", "cash_conversion"):
             refus.setdefault(k, f"comptes tenus en {dev} : aucune conversion en MAD sourcée")
     out, non = {}, {}
     mm = "MMAD"
@@ -221,8 +223,8 @@ def calculer_bilan(entree: dict | None, publiee: dict | None = None, ebitda_publ
     # par l'émetteur ». Chaque société a sa définition ; la même soustraction
     # appliquée à toutes donnait 48 à CMGP quand elle publie 949. Le chiffre
     # vient du relevé `dette_nette_publiee` (document, page, citation). Une
-    # société qui n'en publie pas n'a ni dette nette, ni dette nette / EBITDA,
-    # ni ROIC : la raison est écrite, rien n'est reconstitué.
+    # société qui n'en publie pas n'a ni dette nette, ni dette nette / EBITDA :
+    # la raison est écrite, rien n'est reconstitué.
     dn = None
     if "dette_nette" in refus and not publiee:
         non["dette_nette"] = refus["dette_nette"]
@@ -240,7 +242,7 @@ def calculer_bilan(entree: dict | None, publiee: dict | None = None, ebitda_publ
     rex_k = "resultat_exploitation_etats" if _v(f, "resultat_exploitation_etats") is not None else "resultat_exploitation"
     rex = _v(f, rex_k)
     eb = None
-    if "ebitda" in refus:
+    if "ebitda" in refus and not ebitda_publie:
         non["ebitda"] = refus["ebitda"]
     elif _v(f, "excedent_brut_exploitation") is not None:
         eb = _v(f, "excedent_brut_exploitation")
@@ -269,58 +271,6 @@ def calculer_bilan(entree: dict | None, publiee: dict | None = None, ebitda_publ
             non["dette_nette_ebitda"] = f"EBITDA négatif ou nul ({eb}) : ratio sans signification"
     else:
         non["dette_nette_ebitda"] = "dette nette ou EBITDA non calculé"
-
-    # ROIC
-    rai, imp, cp = _v(f, "resultat_avant_impot"), _v(f, "impot_resultat"), _v(f, "capitaux_propres_consolides")
-    if "roic" in refus:
-        non["roic"] = refus["roic"]
-    elif None in (rex, rai, imp, cp) or dn is None:
-        non["roic"] = "un terme manque (résultat d'exploitation, résultat avant impôt, impôt, capitaux propres consolidés ou dette nette)"
-    else:
-        if rai > 0:
-            t = imp / rai
-            lib_t = f"t = {imp} ÷ {rai} = {round(t * 100, 1)} %"
-        else:
-            t = 0.0
-            lib_t = f"t = 0 (résultat avant impôt {rai} ≤ 0 : pas d'impôt sur une perte)"
-        ce = cp + dn
-        # ⚠️ TITRES MIS EN ÉQUIVALENCE — 15/10/2026. Le résultat d'exploitation
-        # EXCLUT la quote-part des sociétés mises en équivalence (elle est sous
-        # le résultat avant impôt), alors que leurs titres sont dans le bilan,
-        # donc dans les capitaux propres + dette nette. Les laisser au
-        # dénominateur rapporte un résultat qui n'a pas ces titres à un capital
-        # qui les contient (MOX : 86,4 sur 468 de capitaux employés, UNI : 681,2
-        # sur 1 982). Quand le fait `titres_mis_en_equivalence` est relevé, il
-        # est RETRANCHÉ des capitaux employés et le ratio le dit
-        # (« ROIC des sociétés intégrées »). Sans le fait, formule inchangée :
-        # les ROIC déjà publiés ne bougent pas.
-        mee = _v(f, "titres_mis_en_equivalence")
-        if mee:
-            ce -= mee
-        ta = _v(f, "total_actif")
-        if not 0 <= t < 1:
-            non["roic"] = f"taux effectif hors de [0, 100 %[ ({round(t * 100, 1)} %)"
-        elif ce <= 0:
-            non["roic"] = f"capitaux employés ≤ 0 ({round(ce, 1)})"
-        # ⚠️ Capitaux employés inférieurs à 10 % du total actif : le ratio
-        # rapporte un résultat à une base résiduelle et n'a plus de sens (DAR :
-        # 1,1 MMAD pour 683 d'actif). Seuil CHOISI, pas mesuré — 02/10/2026,
-        # proposé par verificateur-finance, retenu par défaut.
-        elif ta and ce < 0.10 * ta:
-            non["roic"] = (f"capitaux employés {round(ce, 1)} < 10 % du total actif ({ta}) : "
-                           "base résiduelle, ratio sans signification")
-        else:
-            formule = f"{rex} × (1 − t) ÷ ({cp} + {round(dn, 3)}" + (f" − {mee} de titres mis en équivalence" if mee else "") + f") ; {lib_t}"
-            sources = {"resultat_exploitation": _src(entree, f, rex_k),
-                       "impot": _src(entree, f, "impot_resultat"),
-                       "resultat_avant_impot": _src(entree, f, "resultat_avant_impot"),
-                       "capitaux_propres": _src(entree, f, "capitaux_propres_consolides"),
-                       "dette_nette": "ratios_publies.dette_nette"}
-            if mee:
-                sources["titres_mis_en_equivalence"] = _src(entree, f, "titres_mis_en_equivalence")
-            out["roic"] = base(round(rex * (1 - t) / ce * 100, 1), formule, sources,
-                               unite="%", taux_impot_effectif=round(t * 100, 1),
-                               **({"hors_mises_en_equivalence": True} if mee else {}))
 
     # conversion en trésorerie
     cfo, rn = _v(f, "flux_tresorerie_exploitation"), _v(f, "resultat_net_consolide")
@@ -529,8 +479,11 @@ def recalculer(s1: dict, faits: dict, fond: dict, verifies: dict, bavard: bool =
             r[k] = {**v, "verifie": "verificateur-finance, 02/10/2026"}
         fiche = fond.get(sym) if isinstance(fond.get(sym), dict) else None
         if fiche is not None and est_financier(fiche):
+            # 24/12/2026 : pas de marge nette pour une banque ou un assureur — produit net
+            # bancaire et primes ne sont pas un chiffre d'affaires.
+            r.pop("marge_nette_s1_2026", None)
             r["ratios_bilan_2025"] = {"sans_objet": SANS_OBJET_FINANCIER, "secteur": fiche.get("secteur"),
-                                      "ratios": ["dette_nette", "ebitda", "dette_nette_ebitda", "roic", "cash_conversion"]}
+                                      "ratios": ["dette_nette", "ebitda", "dette_nette_ebitda", "cash_conversion"]}
             r.update(calculer_bancaire(((faits.get(GRILLE_BANCAIRE) or {}).get("titres") or {}).get(sym)))
             nf += 1
         else:

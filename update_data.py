@@ -4133,7 +4133,7 @@ def detecter_alertes(fiche: dict | None, rsi=None, sym: str = "") -> dict:
     ⚠️ « NON ÉVALUABLE » N'EST PAS « AUCUNE ALERTE ». Sans fondamentaux, on
     ne sait pas — un zéro se lirait « aucun risque ».
 
-    ⚠️ MÊME VALEUR QUE LA NOTE — 01/10/2026. ROIC, dette nette / EBITDA et
+    ⚠️ MÊME VALEUR QUE LA NOTE — 01/10/2026. Dette nette / EBITDA et
     conversion de trésorerie passent par `ratio_effectif()`, la porte unique
     que lit aussi `compute_fond_score()`. Avant, la note lisait les comptes
     publiés et l'alerte la saisie : « dette critique 5,5× » pour ADI dont la
@@ -4159,17 +4159,15 @@ def detecter_alertes(fiche: dict | None, rsi=None, sym: str = "") -> dict:
         e = ratio_effectif(f, sym, k)
         return e if e and e.get("origine") == "comptes publiés" else None
 
-    eff = {k: _pub(k) for k in ("roic", "dette_nette_ebitda", "cash_conversion")}
+    eff = {k: _pub(k) for k in ("dette_nette_ebitda", "cash_conversion")}
     marge_v = _publie(f, sym, "marge_nette_s1_2026")
     marge_x = (f.get("ratios_publies") or {}).get("marge_nette_s1_2026") if marge_v is not None else None
-    # 24/12/2026 : sans dette nette publiée par la société, ni dette/EBITDA ni ROIC.
-    # Une alerte sur la marge ou la trésorerie ne dépend pas de la dette : elle
-    # reste affichée, et ce qui manque est listé dans `non_evalues`. Sans aucune
-    # des deux, on dit « non évaluable », jamais « aucune alerte ».
-    cash_v = eff["cash_conversion"]["valeur"] if eff["cash_conversion"] else None
-    hors_dette = ((marge_v is not None and 0 < marge_v < SEUIL_MARGE_FAIBLE)
-                  or (cash_v is not None and cash_v < SEUIL_CASH_CONVERSION))
-    if eff["roic"] is None and eff["dette_nette_ebitda"] is None and not hors_dette:
+    # 24/12/2026 : ROIC retiré (lot 2) — aucune société ne le publie, et il se
+    # comparait à un coût du capital de 10 % identique pour toutes. Sans dette
+    # nette / EBITDA ni conversion en trésorerie, on dit « non évaluable »,
+    # jamais « aucune alerte » ; une marge faible reste signalée seule.
+    marge_faible = marge_v is not None and 0 < marge_v < SEUIL_MARGE_FAIBLE
+    if eff["dette_nette_ebitda"] is None and eff["cash_conversion"] is None and not marge_faible:
         return {"evaluable": False, "liste": [], "source": None, "date": None,
                 "non_evalues": []}
     source = "ratios calculés sur les comptes publiés (dépôts AMMC)"
@@ -4182,16 +4180,13 @@ def detecter_alertes(fiche: dict | None, rsi=None, sym: str = "") -> dict:
         return {"source": "calculé sur les comptes publiés", "date": eff[k].get("date")}
 
     non_evalues = [lib for k, lib in (("dette_nette_ebitda", "dette nette / EBITDA"),
-                                      ("roic", "rentabilité du capital (ROIC)"),
                                       ("cash_conversion", "conversion en trésorerie"))
                    if eff[k] is None]
     if marge_v is None:
         non_evalues.append("marge nette")
 
     liste = []
-    # WACC : la référence unique de la note (lot 4, 02/10/2026), plus la saisie.
-    from pipeline.smart_money.fond_score import WACC_REF
-    dette, roic, wacc = _e("dette_nette_ebitda"), _e("roic"), WACC_REF
+    dette = _e("dette_nette_ebitda")
     marge, cash = marge_v, _e("cash_conversion")
     if dette is not None and dette > SEUIL_DETTE_CRITIQUE:
         liste.append({"niveau": "critique", "theme": "Structure financière",
@@ -4203,11 +4198,6 @@ def detecter_alertes(fiche: dict | None, rsi=None, sym: str = "") -> dict:
                       "raison": "Dette nette élevée", "valeur": f"{dette:g}× l'EBITDA",
                       "seuil": f"alerte au-delà de {SEUIL_DETTE_ELEVEE:g}×",
                       **_prov("dette_nette_ebitda")})
-    if roic is not None and wacc is not None and roic < wacc:
-        liste.append({"niveau": "élevé", "theme": "Rentabilité",
-                      "raison": "La rentabilité du capital est inférieure à son coût",
-                      "valeur": f"ROIC {roic:g} %", "seuil": f"coût du capital (WACC) {wacc:g} %",
-                      **_prov("roic")})
     if marge is not None and 0 < marge < SEUIL_MARGE_FAIBLE:
         liste.append({"niveau": "moyen", "theme": "Rentabilité",
                       "raison": "Marge nette faible", "valeur": f"{marge:g} % (S1 2026)",
@@ -4226,6 +4216,16 @@ def detecter_alertes(fiche: dict | None, rsi=None, sym: str = "") -> dict:
                       "source": "calculé sur nos chandelles"})
     return {"evaluable": True, "liste": liste, "source": source, "date": date,
             "non_evalues": non_evalues}
+
+
+def _bpa_affiche(b: dict | None) -> tuple[float | None, str | None]:
+    """(BPA du PER affiché, sa période) : le dernier exercice publié, sinon les douze mois."""
+    b = b or {}
+    if b.get("bpa") is not None:
+        return b["bpa"], "exercice 2025"
+    if b.get("bpa_12m") is not None:
+        return b["bpa_12m"], "12 mois au " + b["fin_12m"]
+    return None, None
 
 
 def masi_veille(asof, valeur, seances=None) -> dict:
@@ -5499,28 +5499,22 @@ def run(dry_run=False, push=False, token=""):
             # recopier la clôture ferait croire à une séance sans amplitude.
             "open":   round(opn, 2) if opn is not None else None,
             "close":  round(price, 2),
-            # ⚠️ PER SUR DOUZE MOIS GLISSANTS quand les comptes semestriels ont
-            # été lus (29/09/2026, `pipeline/resultats_semestriels.py`), annuel
-            # sinon. Le semestre ne remplace pas l'exercice, il le décale : un
-            # PER annuel décrit une période qui, pour Managem, contenait un
-            # bénéfice dix fois plus faible que celui d'aujourd'hui. Le PER
-            # annuel reste publié à côté, et `pe_base` dit lequel est affiché.
+            # ⚠️ LE PER AFFICHÉ EST CELUI DU DERNIER EXERCICE PUBLIÉ — 24/12/2026,
+            # accord d'Abd Moutalib : cours ÷ bénéfice par action de l'exercice,
+            # un résultat que la société a publié tel quel. Le PER sur douze mois
+            # glissants (exercice + semestre − semestre précédent, 29/09/2026)
+            # est notre addition : il reste publié en second, `pe_12m`.
+            # `pe_base` dit toujours sur quelle période porte `pe`.
             #
-            # ⚠️ UNE PERTE SUR DOUZE MOIS N'A PAS DE PER — 01/10/2026. Le BPA
-            # 12 mois négatif rendait None, et `or fd.get("pe")` allait chercher
-            # le PER de la table figée : LES affichait « PER 12 mois 16,5 »
-            # avec un BPA de −1,85 (idem STR, SNP, INV). Depuis le 02/10/2026,
-            # la table ne sert plus du tout : sans BPA lu dans les comptes, pas
-            # de PER — un PER figé ne suit pas le cours.
-            "pe":     (_per(price, (BPA_DATA.get(ticker) or {}).get("bpa_12m"))
-                       if (BPA_DATA.get(ticker) or {}).get("bpa_12m") is not None else
-                       _per(price, (BPA_DATA.get(ticker) or {}).get("bpa"))
-                       if (BPA_DATA.get(ticker) or {}).get("bpa") is not None else
-                       None),
+            # ⚠️ UNE PERTE N'A PAS DE PER — 01/10/2026 : `_per` rend None sur un
+            # BPA négatif, et rien ne vient prendre sa place (ni les douze mois,
+            # ni une table figée).
+            "pe":     _per(price, _bpa_affiche(BPA_DATA.get(ticker))[0]),
             "pe_annuel": _per(price, (BPA_DATA.get(ticker) or {}).get("bpa")),
-            "pe_base": ("12 mois au " + BPA_DATA[ticker]["fin_12m"]
-                        if (BPA_DATA.get(ticker) or {}).get("bpa_12m") else
-                        "exercice 2025" if (BPA_DATA.get(ticker) or {}).get("bpa") else None),
+            "pe_base": _bpa_affiche(BPA_DATA.get(ticker))[1],
+            "pe_12m": _per(price, (BPA_DATA.get(ticker) or {}).get("bpa_12m")),
+            "pe_12m_base": ("12 mois au " + BPA_DATA[ticker]["fin_12m"]
+                            if (BPA_DATA.get(ticker) or {}).get("bpa_12m") is not None else None),
             "bpa":    BPA_DATA[ticker]["bpa"] if ticker in BPA_DATA else None,
             "bpa_12m": (BPA_DATA.get(ticker) or {}).get("bpa_12m"),
             # ⚠️ RÈGLE e — 20/10/2026 — IAS 33.19-20 et 33.64 : le PER ci-dessus

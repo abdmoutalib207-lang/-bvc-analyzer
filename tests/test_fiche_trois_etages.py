@@ -75,7 +75,7 @@ def test_chaque_bloc_est_a_son_etage():
                  'className="score-bvc-tete"', "<DateScore ", "<Confiance r={r}", "<DetailConfiance r={r}/>",
                  "<TroisChiffres "],
         "comprendre": ["<ScoreBVC ", "echange_median_dh", ">Fondamentaux", "<SourcesRatios r={r}/>",
-                       "<ResumeNote r={r}/>", "<RedFlags ", "<MesuresBancaires r={r}/>", "r.ratios_publies&&("],
+                       "<ResumeNote r={r}/>", "<RedFlags ", "<IndicateursMetier ", "r.ratios_publies&&("],
         "detail": ["<StockChart r={r}/>", "<RSIGauge ", "r.niveaux", "<RisqueMesure ", "<DernierSemestre ",
                    "<EtatsFinanciers sym={sym}/>", "<ASavoir ", "r.fwd&&(", "Scénarios Prix",
                    "<SignauxTechniques r={r}/>", "<TickerNews sym={sym}/>"],

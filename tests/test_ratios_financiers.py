@@ -106,13 +106,11 @@ def test_le_fait_endettement_net_dit_le_meme_chiffre_que_le_releve():
             assert abs(en["valeur"] - c["valeur_mdh"]) <= 1, (s, en["valeur"], c["valeur_mdh"])
 
 
-def test_cosumar_quatre_ratios_a_la_main():
+def test_cosumar_trois_ratios_a_la_main():
     # dette nette imprimée par Cosumar au 31/12/2025 : 205,8
     assert _r("CSR", "dette_nette") == 205.8
     # 205,8 ÷ EBE publié 1 668,0 = 0,123
     assert _r("CSR", "dette_nette_ebitda") == 0.12
-    # t = 384,6 ÷ 1 088,7 = 35,33 % ; 1 145,4 × 0,6467 ÷ (5 641,4 + 205,8) = 12,67 %
-    assert _r("CSR", "roic") == 12.7
     # 1 551,5 ÷ 704,1 = 220,35 %
     assert _r("CSR", "cash_conversion") == 220.4
 
@@ -165,15 +163,18 @@ def test_calculer_bilan_sur_un_cas_construit():
     assert r["dette_nette"]["valeur"] == 60
     # résultat d'exploitation 50 + amortissements 10 : jamais additionnés (24/12/2026)
     assert "ebitda" not in r and "dette_nette_ebitda" not in r
-    assert r["roic"]["valeur"] == 14.4          # 50 × 0,75 ÷ 260 = 14,42 %
+    assert "roic" not in r and "roic" not in non        # retiré le 24/12/2026
     assert r["cash_conversion"]["valeur"] == 100.0
     assert set(non) == {"ebitda", "dette_nette_ebitda"}
     eb = {"valeur_mdh": 60, "document": "D", "url": "U", "page": 4, "citation": "EBITDA 60"}
     r, non = calculer_bilan(e, pub, eb)
     assert r["ebitda"]["origine"] == "publié" and r["dette_nette_ebitda"]["valeur"] == 1.0 and non == {}
     e["_controles_ratios_2025"]["non_calcules"] = {"ebitda": "doute"}
-    r, non = calculer_bilan(e, pub, eb)
+    r, non = calculer_bilan(e, pub)
     assert "ebitda" not in r and non["ebitda"] == "doute"
+    # un doute sur NOTRE addition ne masque pas l'EBITDA imprimé par la société
+    r, non = calculer_bilan(e, pub, eb)
+    assert r["ebitda"]["valeur"] == 60 and "ebitda" not in non
     assert calculer_bilan({"faits": e["faits"]}) == ({}, {})   # sans contrôles : rien
 
 
@@ -244,9 +245,9 @@ def test_roe_bancaires_sur_bilans_reboucles():
 def test_oulmes_dette_de_la_societe_seule_ne_sert_a_aucun_ratio():
     rp = FOND["OUL"]["ratios_publies"]
     # Oulmès n'imprime son endettement net que pour la société seule (1 388,8 à fin
-    # 2025) ; le bilan retenu est consolidé : ni dette nette, ni dette/EBITDA, ni ROIC.
-    assert not {"dette_nette", "dette_nette_ebitda", "roic"} & set(rp)
-    assert {"dette_nette", "dette_nette_ebitda", "roic"} & set(rp["non_calcules_2025"])
+    # 2025) ; le bilan retenu est consolidé : ni dette nette, ni dette/EBITDA.
+    assert not {"dette_nette", "dette_nette_ebitda"} & set(rp)
+    assert {"dette_nette", "dette_nette_ebitda"} & set(rp["non_calcules_2025"])
     # EBITDA consolidé publié 605,5 ; 183,629 ÷ 116,155 = 158,1 %
     assert rp["ebitda"]["valeur"] == 605.5 and rp["cash_conversion"]["valeur"] == 158.1
 
@@ -255,9 +256,7 @@ def test_imiter_base_sociale_dite_et_conversion_absente_avec_son_motif():
     rp = FOND["SMI"]["ratios_publies"]
     # endettement net publié −539,8 (comptes courants d'associés compris) ; ÷ EBE 864,051358 = −0,62
     assert rp["dette_nette"]["valeur"] == -539.8 and rp["dette_nette_ebitda"]["valeur"] == -0.62
-    # t = 191,056147 ÷ 588,164741 = 32,48 % ; 615,038858 × 0,67516 ÷ (1 660,223158 − 539,8) = 37,06 %
-    assert rp["roic"]["valeur"] == 37.1
-    assert "SOCIAL" in rp["roic"]["base"]
+    assert "SOCIAL" in rp["dette_nette_ebitda"]["base"]
     # pas de tableau des flux de trésorerie dans des comptes sociaux marocains
     assert "cash_conversion" not in rp and "tableau des flux" in rp["non_calcules_2025"]["cash_conversion"]
 
@@ -289,13 +288,26 @@ def test_lot_2_chaque_fait_porte_page_unite_et_citation_et_les_controles_passent
 def test_gaz_ratios_sur_l_endettement_net_publie():
     # endettement financier net consolidé publié 473,5 ; EBITDA publié 1 576,721 ; 0,300
     assert _r("GAZ", "dette_nette") == 473.5 and _r("GAZ", "dette_nette_ebitda") == 0.3
-    # t = 394,403 ÷ 1 067,008 = 36,96 % ; 1 166,687 × 0,6304 ÷ (3 387,010 + 473,5) = 19,05 %
-    assert _r("GAZ", "roic") == 19.1
     # 804,904 ÷ 750,500 = 107,2 %
     assert _r("GAZ", "cash_conversion") == 107.2
 
 
-def test_capitaux_employes_residuels_pas_de_roic():
-    # DAR : 366,807 + (−365,7) ≈ 1,1 MMAD pour 683,177 d'actif : < 10 %
-    assert "roic" not in FOND["DAR"]["ratios_publies"]
-    assert "roic" in FOND["DAR"]["ratios_publies"]["non_calcules_2025"]
+def test_aucun_roic_sur_aucun_titre():
+    """24/12/2026 : aucune société ne publie de ROIC, et le nôtre se comparait à un coût du
+    capital de 10 % identique pour toutes. Ni valeur, ni alerte, ni mention à l'écran."""
+    for t, f in FOND.items():
+        rp = (f.get("ratios_publies") or {}) if isinstance(f, dict) else {}
+        assert "roic" not in rp and "roic" not in (rp.get("non_calcules_2025") or {}), t
+    ecran = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+    assert "ROIC" not in ecran and "WACC" not in ecran
+
+
+def test_pas_de_marge_nette_pour_une_financiere():
+    from pipeline.ratios_financiers import est_financier
+    vus = 0
+    for t, f in FOND.items():
+        if isinstance(f, dict) and est_financier(f):
+            vus += 1
+            assert "marge_nette_s1_2026" not in (f.get("ratios_publies") or {}), t
+    assert vus >= 15
+
