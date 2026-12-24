@@ -130,6 +130,7 @@ def test_chaque_case_dit_valeur_statut_source_ou_raison(details):
         else:
             assert c["s"] == "m" and "÷" in d["calcul"] and "× 100 =" in d["calcul"], ou
         assert d["reserves"] == [e["textes"][j] for j in c.get("r", [])], ou
+        assert d["precisions"][:len(c.get("o", []))] == [e["textes"][j] for j in c.get("o", [])], ou   # une note reste lisible
         # une réserve se voit dans le tableau même
         if c.get("r") or c["s"] == "c":
             assert x["marque"] and x["marque"][0] in ("°", "⚠"), ou
@@ -165,13 +166,13 @@ def test_format_francais_et_geometrie_des_barres():
   a:efNombre(36699,'MDH'),b:efNombre(-437.128,'MDH'),c:efNombre(4.9,'%'),d:efNombre(null,'MDH'),e:efNombre(13.5,'DH'),
   f:efCase(879095340,'actions'),g:efAvecUnite(879095340,'actions'),h:efAvecUnite(-8819,'MDH'),i:efAvecUnite(16.5,'%'),
   v1:efVar(3.2),v2:efVar(-47.8),v3:efVar(0),v4:efVar('ns'),v5:efVar(undefined),k1:efCourt(36699),k2:efCourt(-437.1),
-  m1:efMarque({s:'c',r:[1]}),m2:efMarque({s:'p',r:[2]}),m3:efMarque({s:'k'}),m4:efMarque({s:'p'}),m5:efMarque({n:3}),
+  m1:efMarque({s:'c'}),m6:efMarque({s:'c',r:[1]}),m2:efMarque({s:'p',r:[2]}),m3:efMarque({s:'k'}),m4:efMarque({s:'p'}),m5:efMarque({n:3}),
   b1:efBarres([{v:100},{n:0},{v:50}],100),b2:efBarres([{v:100},{v:-50}],90),b3:efBarres([{n:0},{n:1}],100),b4:efBarres([{v:-20},{v:-80}],80)}));""")
     assert (r["a"], r["b"], r["c"], r["d"], r["e"]) == ("36 699", "−437,1", "4,9 %", "—", "13,50")
     assert (r["f"], r["g"], r["h"], r["i"]) == ("879,10", "879 095 340 actions", "−8 819 MDH", "16,5 %")
     assert (r["v1"], r["v2"], r["v3"], r["v4"], r["v5"]) == ("+3,2 %", "−47,8 %", "0,0 %", "n.s.", None)
     assert (r["k1"], r["k2"]) == ("36,7 Md", "−437")
-    assert r["m1"][0] == "°" and r["m2"][0] == "⚠" and r["m3"][0] == "∑" and r["m4"] is None and r["m5"] is None
+    assert r["m1"][0] == "°" and r["m6"][0] == "⚠" and r["m2"][0] == "⚠" and r["m3"][0] == "∑" and r["m4"] is None and r["m5"] is None
     # Barres : zéro dans le cadre, période non relevée = pas de barre, négatif sous la ligne.
     b1 = r["b1"]
     assert b1["zero"] == 100 and b1["barres"][1] is None and b1["dernier"] == 2

@@ -59,8 +59,11 @@ def test_adi_chiffres_recopies_et_reserves_affichees():
     s = b["sources"][0]
     assert s["document"] == "ADI_S1_26.pdf" and s["url"] == S1["titres"]["ADI"]["url"]
     assert s["pages"] == S1["titres"]["ADI"]["pages"]
-    # ⚠️ les réserves : conclusion « sous réserve » ET reprises d'exploitation
-    textes = " ".join(r["texte"] for r in b["reserves"])
+    # ⚠️ deux alertes, celle des commissaires aux comptes en tête…
+    assert [r["champ"] for r in b["reserves"]] == ["base", "ca_libelle"]
+    assert b["reserves"][0]["libelle"] == "Réserve des commissaires aux comptes"
+    # … et le texte entier du relevé dans les notes : « sous réserve » ET reprises
+    textes = " ".join(r["texte"] for r in b["precisions"])
     assert "« sous réserve »" in textes and "REPRISES d'exploitation de 210,3" in textes
 
 
@@ -182,7 +185,7 @@ def test_aucun_nom_de_champ_entre_accents_graves_dans_la_fiche():
     texte = json.dumps(calcul, ensure_ascii=False)
     assert "`" not in texte
     assert F.CHAMP_INCONNU not in texte, "nom de champ à ajouter à CHAMPS_LISIBLES"
-    ris = {r["libelle"]: r["texte"] for r in calcul["RIS"]["comptes_s1"]["reserves"]}
+    ris = {r["libelle"]: r["texte"] for r in calcul["RIS"]["comptes_s1"]["precisions"]}
     assert ris["Base retenue"].endswith("voir l'exception sous le PER")
 
 

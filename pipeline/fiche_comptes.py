@@ -41,6 +41,7 @@ chiffres publiés et leurs rapports, rien sur ce que le cours « va » faire.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -53,6 +54,7 @@ if str(RACINE) not in sys.path:          # lancé en script : bvc_config est à 
 import bvc_config as C  # noqa: E402
 JEU_S1 = RACINE / "datasets" / "resultats_s1_2026.json"
 JEU_EBITDA = RACINE / "datasets" / "bilan_ebitda_s1_2026.json"
+ALERTES = RACINE / "pipeline" / "alertes_fiches.json"
 JEU_EXERCICE = RACINE / "datasets" / "exercice_2025_rectifie.json"
 
 PERIODE = "S1 2026 contre S1 2025"
@@ -142,6 +144,14 @@ def charger(racine: Path | None = None) -> dict:
     return {"s1": s1, "ebitda": eb.get("titres", eb), "exercice": ex.get("titres", {})}
 
 
+def charger_alertes(chemin: Path | None = None) -> dict:
+    """Le classement alertes / notes ; vide s'il manque (tout reste réserve)."""
+    try:
+        return _lire(chemin or ALERTES)
+    except (OSError, ValueError):
+        return {}
+
+
 def nombre_fr(x, d: int = 0) -> str:
     """« 1 418,7 » — séparateur de milliers espace, virgule décimale."""
     if x is None:
@@ -185,6 +195,25 @@ def _est_reserve(champ: str, texte: str) -> bool:
     return any(m in t for m in _MOTS_RESERVE)
 
 
+def empreinte_notes(items: list) -> str:
+    """Empreinte des textes d'un relevé : change dès qu'un de ces textes change."""
+    brut = json.dumps([[x["champ"], x["texte"]] for x in items], ensure_ascii=False)
+    return hashlib.sha256(brut.encode("utf-8")).hexdigest()[:16]
+
+
+def _separer_alertes(ticker: str, reserves: list, precisions: list, alertes: dict) -> tuple[list, list]:
+    """(alertes, notes) : une alerte est une information sur la SOCIÉTÉ, écrite
+    en une phrase dans `pipeline/alertes_fiches.json` ; les textes du relevé
+    (base, lecture des colonnes…) passent entiers dans les notes de méthode.
+
+    ⚠️ Rien ne se cache tout seul : un relevé sans classement, ou dont un texte
+    a changé depuis, garde toutes ses réserves à l'écran."""
+    c = (alertes.get("titres") or {}).get(ticker)
+    if not reserves or not c or c.get("empreinte") != empreinte_notes(reserves):
+        return reserves, precisions
+    return [dict(x) for x in c["alertes"]], reserves + precisions
+
+
 def _libelle_ca(ticker: str, ca_libelle: str | None) -> str:
     """Le libellé COURT de la première ligne, déduit de la ligne relevée."""
     t = (ca_libelle or "").lower()
@@ -224,7 +253,8 @@ def _motif_non_releve(ticker: str, ecartes: dict, exercice: dict) -> tuple[str |
 
 def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
                ebitda: dict | None = None, exercice: dict | None = None,
-               fin_periode: str = "2026-06-30", cle_releve: str = "titres") -> dict:
+               fin_periode: str = "2026-06-30", cle_releve: str = "titres",
+               alertes: dict | None = None) -> dict:
     """Le bloc « Dernier semestre » d'un titre.
 
     `releve` est l'entrée de `resultats_s1_2026.json › titres › ticker` (ou None),
@@ -329,6 +359,9 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
     if "⚠" in pages:
         reserves.append({"champ": "pages", "libelle": "Avertissement porté par le relevé",
                          "texte": pages[pages.index("⚠"):]})
+
+    reserves, precisions = _separer_alertes(ticker, reserves, precisions,
+                                            charger_alertes() if alertes is None else alertes)
 
     bloc = {"etat": "releve", "periode": PERIODE, "fin_periode": fin_periode, "unite": "MDH",
             "lignes": lignes, "sources": sources, "reserves": reserves, "precisions": precisions,

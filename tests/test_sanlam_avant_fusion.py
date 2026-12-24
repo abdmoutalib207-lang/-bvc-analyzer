@@ -57,7 +57,7 @@ def test_bloc_releve_avec_mention_en_tete():
     b = _bloc()
     assert b["etat"] == "releve"
     assert b["reserves"][0]["champ"] == "perimetre_avant_fusion"
-    assert b["reserves"][0]["texte"].startswith("Sanlam seul, avant fusion du 02/07/2026")
+    assert b["reserves"][0]["texte"].startswith("Sanlam seul, avant la fusion du 02/07/2026")
     assert b["sources"][0]["releve"].endswith("› _avant_fusion › SAF")
     rn = next(l for l in b["lignes"] if l["cle"] == "rnpg")
     assert (rn["s1_2025"], rn["s1_2026"]) == (1177.155, -88.608)

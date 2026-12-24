@@ -179,8 +179,8 @@ def test_detail_replie_sur_telephone_ouvert_sur_ordinateur():
 
 
 def test_un_pli_replie_dit_ce_qu_il_cache():
-    # Réserves du dernier semestre : comptées dans le titre du pli.
-    assert "réserve" in _entre("const resumeSemestre=", "const Detail=")
+    # Alertes du dernier semestre : comptées dans le titre du pli.
+    assert "alerte" in _entre("const resumeSemestre=", "const Detail=")
     assert 'resume={resumeSemestre(r.comptes_s1)}' in DETAIL_ETAGE
     # Le prévisionnel garde « non vérifié » dans son titre replié.
     i = DETAIL_ETAGE.index('<Pli titre="Prévisionnel IDBourse DATA+"')

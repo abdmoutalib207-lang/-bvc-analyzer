@@ -438,6 +438,23 @@ def _source(c: dict, t: _Tables, ou: str) -> dict:
     return out
 
 
+# Ce qui change la lecture du CHIFFRE : série non comparable, montant incomplet,
+# signe, unité ou périmètre non établis, pièce qui se contredit.
+_ALERTE = re.compile(
+    r"non comparable|pas comparable|rupture de série|à relire|à ajuster avant|non isolée?s dans la pièce"
+    r"|n'est pas chiffrée|non publiée ;|non compris|d'avant (?:la|le|l')|avant la division par"
+    r"|changement de méthode|republie|retraité (?:rétroactivement|à |au |dans |en IFRS)|retraitée dans"
+    r"|reprend 20|reprend le semestre|ne boucle pas|écart non expliqué|deux encours|déduction, pas une lecture"
+    r"|différent de celui de|le capital a augmenté|augmentation de capital en|sort du périmètre"
+    r"|inclut depuis|imprime une trésorerie|incompatible|erroné|définition différente"
+    r"|rupture de définition|hors comptes courants d'associés|non audités|comptes consolidés provisoires"
+    r"|avant applic|non les primes émises|retraitement\)|\(retraité\)", re.I)
+
+
+def _est_alerte(texte: str) -> bool:
+    return bool(_ALERTE.search(texte))
+
+
 def _reserves(cle: str, c: dict, t: _Tables, ticker: str, cloture: str | None, ou: str) -> dict:
     """{"r": réserves, "o": précisions} — indices de textes ; clés absentes si vides.
 
@@ -490,6 +507,11 @@ def _reserves(cle: str, c: dict, t: _Tables, ticker: str, cloture: str | None, o
                 quoi = f"la division du nominal du {d[2]}/{d[1]}/{d[0]} (1 action → {s['ratio']}"
             r.append(f"Avant {quoi}, registre des opérations sur titres) : "
                      "à ajuster avant tout rapprochement avec un cours postérieur.")
+    # Une réserve affichée est une ALERTE : elle change la lecture du chiffre.
+    # Où et comment il a été lu (colonne comparative, page image, comptes
+    # sociaux…) est une note de méthode : gardée entière, sans orange.
+    o = [x for x in r if not _est_alerte(x)] + o
+    r = [x for x in r if _est_alerte(x)]
     return {k: [t.txt(x) for x in xs] for k, xs in (("r", r), ("o", o)) if xs}
 
 
