@@ -37,6 +37,8 @@ document, page, ligne citée. ms-screener ne sert que de **repère** (quel docum
   "couverture": { "remplies", "attendues", "ecarts" } }
 ```
 
+**24/12/2026 — plus aucune addition publiée.** Une cellule affichée est un chiffre imprimé par la société. `capitaux_propres_ensemble` : total minoritaires compris, relevé quand la part du groupe n'est pas imprimée. `capitaux_propres_pg_somme` : notre ancienne addition des lignes du bilan, trace interne pour le contrôle et pour les ratios (`pipeline/fonds_propres_ratio.py`), jamais publiée.
+
 Champs supplémentaires (hors des 12 métriques) : `resultat_exploitation_courant` (ligne « Résultat d'exploitation courant », avant éléments non courants ; `resultat_exploitation` est la ligne « Résultat d'exploitation » / « Résultat des activités opérationnelles » APRÈS non courant), `ebitda_ajuste` (indicateur de gestion non audité publié au rapport de gestion — EBITDA parfois « ajusté » d'IAM, EBE de gestion d'ADI et de Managem « * » ; `ebe` ne contient que l'EBE des états de synthèse, donc `null` pour ces titres), `dette_nette_publiee` (endettement net tel que l'émetteur l'écrit, quand il le publie ; `dette_nette` reste le calcul du projet sur composantes citées, avec `composantes_incluses` / `composantes_exclues`).
 
 Métriques : `chiffre_affaires` (PNB pour une banque), `ebe` (RBE pour une banque), `resultat_exploitation`,

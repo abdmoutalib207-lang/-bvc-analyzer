@@ -176,6 +176,8 @@ valeur, PUIS seulement comparer.
 | (24/12) « Endettement » sans « net », « trésorerie nette », « excédent de trésorerie » | ce n'est pas une dette nette, sauf si l'émetteur définit le mot comme net de trésorerie (Managem, SMI : note « (*) … diminué de la trésorerie actif ») ; « excédent financier » se stocke en négatif avec une note |
 | (24/12) Signe moins dans un graphique (Marsa Maroc S1 2022 : « -954 ») | peut n'être qu'une convention de dessin : trancher par le texte |
 | (24/12) Montant du semestre égal à celui de la clôture précédente (Lesieur S1 2023 : -1 094) | erreur probable de l'émetteur : garder l'imprimé, poser une réserve |
+| (24/12/2026) Total absent du bilan (part du groupe, primes émises, minoritaires) : tentation d'additionner les lignes | chercher le total au tableau de variation des capitaux propres, à l'état des soldes de gestion, au communiqué ; introuvable = cellule vide avec raison, **jamais une addition publiée** |
+| (24/12/2026) « Part du groupe » du tableau de variation qui ne vaut pas la somme du bilan (BCP : fonds spéciaux de garantie compris) | publier le total imprimé, dire en note ce qu'il comprend ; la base des ratios est dite à part |
 
 ## 3. Contre-vérification (verificateur-finance)
 

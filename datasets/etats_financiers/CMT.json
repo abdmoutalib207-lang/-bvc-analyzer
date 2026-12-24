@@ -126,48 +126,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 606.776006,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capitaux_propres_de_l_ensemble": {
-       "valeur_mdh": 606.716266,
-       "unite_source": "DH",
-       "valeur_source": "606 716 265,60",
-       "document": "CMT_conso_2016.pdf",
-       "page": 1,
-       "citation": "Capitaux propres de l'ensemble 606 716 265,60 668 621 124,44",
-       "entete_colonnes": "PASSIF Au 31 décembre 2016 Au 31 décembre 2015 31/12/2015 Accroissement périmètre poste et sorties 31/12/2016",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "interets_minoritaires_bilan": {
-       "valeur_mdh": -0.05974,
-       "unite_source": "DH",
-       "valeur_source": "(59 740,07)",
-       "document": "CMT_conso_2016.pdf",
-       "page": 1,
-       "citation": "Intérêts minoritaires (59 740,07) (53 620,07)",
-       "entete_colonnes": "PASSIF Au 31 décembre 2016 Au 31 décembre 2015 31/12/2015 Accroissement périmètre poste et sorties 31/12/2016",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 74.039155,
@@ -277,6 +237,67 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 606.776006,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capitaux_propres_de_l_ensemble": {
+       "valeur_mdh": 606.716266,
+       "unite_source": "DH",
+       "valeur_source": "606 716 265,60",
+       "document": "CMT_conso_2016.pdf",
+       "page": 1,
+       "citation": "Capitaux propres de l'ensemble 606 716 265,60 668 621 124,44",
+       "entete_colonnes": "PASSIF Au 31 décembre 2016 Au 31 décembre 2015 31/12/2015 Accroissement périmètre poste et sorties 31/12/2016",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "interets_minoritaires_bilan": {
+       "valeur_mdh": -0.05974,
+       "unite_source": "DH",
+       "valeur_source": "(59 740,07)",
+       "document": "CMT_conso_2016.pdf",
+       "page": 1,
+       "citation": "Intérêts minoritaires (59 740,07) (53 620,07)",
+       "entete_colonnes": "PASSIF Au 31 décembre 2016 Au 31 décembre 2015 31/12/2015 Accroissement périmètre poste et sorties 31/12/2016",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 606.716266,
+     "unite_source": "DH",
+     "valeur_source": "606 716 265,60",
+     "document": "CMT_conso_2016.pdf",
+     "page": 1,
+     "citation": "Capitaux propres de l'ensemble 606 716 265,60 668 621 124,44",
+     "entete_colonnes": "PASSIF Au 31 décembre 2016 Au 31 décembre 2015 31/12/2015 Accroissement périmètre poste et sorties 31/12/2016",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     }
     }
    }
   },
@@ -403,49 +424,8 @@
      "note": "la mise en page sépare le montant de son libellé ; rattaché à la ligne par le total des trois flux = variation de trésorerie ; comparatif d'un document ultérieur (CMT_conso_2018.pdf), peut-être retraité"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 690.697284,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capitaux_propres_de_l_ensemble": {
-       "valeur_mdh": 690.631387,
-       "unite_source": "DH",
-       "valeur_source": "690 631 386,69",
-       "document": "CMT_conso_2018.pdf",
-       "page": 1,
-       "citation": "Capitaux propres de l'ensemble 712 053 824,18 690 631 386,69",
-       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "interets_minoritaires_bilan": {
-       "valeur_mdh": -0.065897,
-       "unite_source": "DH",
-       "valeur_source": "(65 897,47)",
-       "document": "CMT_conso_2018.pdf",
-       "page": 1,
-       "citation": "Intérêts minoritaires (72 054,87) (65 897,47)",
-       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     },
-     "note": "comparatif d'un document ultérieur (CMT_conso_2018.pdf), peut-être retraité"
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 3.895768,
@@ -574,6 +554,68 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 690.697284,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capitaux_propres_de_l_ensemble": {
+       "valeur_mdh": 690.631387,
+       "unite_source": "DH",
+       "valeur_source": "690 631 386,69",
+       "document": "CMT_conso_2018.pdf",
+       "page": 1,
+       "citation": "Capitaux propres de l'ensemble 712 053 824,18 690 631 386,69",
+       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "interets_minoritaires_bilan": {
+       "valeur_mdh": -0.065897,
+       "unite_source": "DH",
+       "valeur_source": "(65 897,47)",
+       "document": "CMT_conso_2018.pdf",
+       "page": 1,
+       "citation": "Intérêts minoritaires (72 054,87) (65 897,47)",
+       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "note": "comparatif d'un document ultérieur (CMT_conso_2018.pdf), peut-être retraité",
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 690.631387,
+     "unite_source": "DH",
+     "valeur_source": "690 631 386,69",
+     "document": "CMT_conso_2018.pdf",
+     "page": 1,
+     "citation": "Capitaux propres de l'ensemble 712 053 824,18 690 631 386,69",
+     "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     }
     }
    }
   },
@@ -697,48 +739,8 @@
      "note": "la mise en page sépare le montant de son libellé ; rattaché à la ligne par le total des trois flux = variation de trésorerie"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 712.125879,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capitaux_propres_de_l_ensemble": {
-       "valeur_mdh": 712.053824,
-       "unite_source": "DH",
-       "valeur_source": "712 053 824,18",
-       "document": "CMT_conso_2018.pdf",
-       "page": 1,
-       "citation": "Capitaux propres de l'ensemble 712 053 824,18 690 631 386,69",
-       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "interets_minoritaires_bilan": {
-       "valeur_mdh": -0.072055,
-       "unite_source": "DH",
-       "valeur_source": "(72 054,87)",
-       "document": "CMT_conso_2018.pdf",
-       "page": 1,
-       "citation": "Intérêts minoritaires (72 054,87) (65 897,47)",
-       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -92.266961,
@@ -848,6 +850,67 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 712.125879,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capitaux_propres_de_l_ensemble": {
+       "valeur_mdh": 712.053824,
+       "unite_source": "DH",
+       "valeur_source": "712 053 824,18",
+       "document": "CMT_conso_2018.pdf",
+       "page": 1,
+       "citation": "Capitaux propres de l'ensemble 712 053 824,18 690 631 386,69",
+       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "interets_minoritaires_bilan": {
+       "valeur_mdh": -0.072055,
+       "unite_source": "DH",
+       "valeur_source": "(72 054,87)",
+       "document": "CMT_conso_2018.pdf",
+       "page": 1,
+       "citation": "Intérêts minoritaires (72 054,87) (65 897,47)",
+       "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 712.053824,
+     "unite_source": "DH",
+     "valeur_source": "712 053 824,18",
+     "document": "CMT_conso_2018.pdf",
+     "page": 1,
+     "citation": "Capitaux propres de l'ensemble 712 053 824,18 690 631 386,69",
+     "entete_colonnes": "PASSIF Au 31 décembre 2018 Au 31 décembre 2017 31/12/2017 Accroissement Retrait du périmètre poste sorties 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     }
     }
    }
   },
@@ -969,81 +1032,8 @@
      "note": "part des minoritaires = résultat net de l'ensemble − part du groupe (négative : quote-part de perte)"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 610.619149,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capital": {
-       "valeur_mdh": 168.1233,
-       "unite_source": "DH",
-       "valeur_source": "168 123 300,00",
-       "document": "CMT_RFA_2019.pdf",
-       "page": 9,
-       "citation": "Capital 168 123 300,00 168 123 300,00",
-       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "primes": {
-       "valeur_mdh": 225.666999,
-       "unite_source": "DH",
-       "valeur_source": "225 666 999,00",
-       "document": "CMT_RFA_2019.pdf",
-       "page": 9,
-       "citation": "Primes 225 666 999,00 225 666 999,00",
-       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "reserves_consolidees": {
-       "valeur_mdh": 32.52597,
-       "unite_source": "DH",
-       "valeur_source": "32 525 970,05",
-       "document": "CMT_RFA_2019.pdf",
-       "page": 9,
-       "citation": "Réserves consolidées 32 525 970,05 117 015 054,15",
-       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "resultat_net_part_groupe": {
-       "valeur_mdh": 184.30288,
-       "unite_source": "DH",
-       "valeur_source": "184 302 879,79",
-       "document": "CMT_RFA_2019.pdf",
-       "page": 9,
-       "citation": "Résultat net part Groupe 184 302 879,79 201 320 525,89",
-       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     },
-     "note": "contrôle : capitaux propres de l'ensemble 610 540 517 56 − intérêts minoritaires (78 631 27) = 610 619 149.00 DH"
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 52.364186,
@@ -1170,6 +1160,97 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 610.619149,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capital": {
+       "valeur_mdh": 168.1233,
+       "unite_source": "DH",
+       "valeur_source": "168 123 300,00",
+       "document": "CMT_RFA_2019.pdf",
+       "page": 9,
+       "citation": "Capital 168 123 300,00 168 123 300,00",
+       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "primes": {
+       "valeur_mdh": 225.666999,
+       "unite_source": "DH",
+       "valeur_source": "225 666 999,00",
+       "document": "CMT_RFA_2019.pdf",
+       "page": 9,
+       "citation": "Primes 225 666 999,00 225 666 999,00",
+       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "reserves_consolidees": {
+       "valeur_mdh": 32.52597,
+       "unite_source": "DH",
+       "valeur_source": "32 525 970,05",
+       "document": "CMT_RFA_2019.pdf",
+       "page": 9,
+       "citation": "Réserves consolidées 32 525 970,05 117 015 054,15",
+       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_part_groupe": {
+       "valeur_mdh": 184.30288,
+       "unite_source": "DH",
+       "valeur_source": "184 302 879,79",
+       "document": "CMT_RFA_2019.pdf",
+       "page": 9,
+       "citation": "Résultat net part Groupe 184 302 879,79 201 320 525,89",
+       "entete_colonnes": "ACTIF Au 31 décembre 2019 Au 31 décembre 2018 PASSIF Au 31 décembre 2019 Au 31 décembre 2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "note": "contrôle : capitaux propres de l'ensemble 610 540 517 56 − intérêts minoritaires (78 631 27) = 610 619 149.00 DH",
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 610.540518,
+     "unite_source": "DH",
+     "valeur_source": "610 540 517,56",
+     "document": "CMT_RFA_2019.pdf",
+     "page": 9,
+     "citation": "Tableau de variation des capitaux propres consolidés, situation à la clôture, « Total des capitaux propres » 610 540 517,56",
+     "perimetre": "consolide",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie"
+     }
     }
    }
   },
@@ -1291,81 +1372,8 @@
      "note": "part des minoritaires = résultat net de l'ensemble − part du groupe (négative : quote-part de perte)"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 655.178726,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capital": {
-       "valeur_mdh": 168.1233,
-       "unite_source": "DH",
-       "valeur_source": "168 123 300,00",
-       "document": "CMT_RFA_2020_0.pdf",
-       "page": 12,
-       "citation": "Capital 168 123 300,00 168 123 300,00",
-       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "primes": {
-       "valeur_mdh": 225.666999,
-       "unite_source": "DH",
-       "valeur_source": "225 666 999,00",
-       "document": "CMT_RFA_2020_0.pdf",
-       "page": 12,
-       "citation": "Primes 225 666 999,00 225 666 999,00",
-       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "reserves_consolidees": {
-       "valeur_mdh": 216.82885,
-       "unite_source": "DH",
-       "valeur_source": "216 828 849,83",
-       "document": "CMT_RFA_2020_0.pdf",
-       "page": 12,
-       "citation": "Réserves consolidées 216 828 849,83 32 525 970,05",
-       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "resultat_net_part_groupe": {
-       "valeur_mdh": 44.559577,
-       "unite_source": "DH",
-       "valeur_source": "44 559 576,69",
-       "document": "CMT_RFA_2020_0.pdf",
-       "page": 12,
-       "citation": "Résultat net part Groupe 44 559 576,69 184 302 879,79",
-       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     },
-     "note": "contrôle : capitaux propres de l'ensemble 655 093 936 85 − intérêts minoritaires (84 788 67) = 655 178 726.00 DH"
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 31.169075,
@@ -1475,6 +1483,97 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 655.178726,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capital": {
+       "valeur_mdh": 168.1233,
+       "unite_source": "DH",
+       "valeur_source": "168 123 300,00",
+       "document": "CMT_RFA_2020_0.pdf",
+       "page": 12,
+       "citation": "Capital 168 123 300,00 168 123 300,00",
+       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "primes": {
+       "valeur_mdh": 225.666999,
+       "unite_source": "DH",
+       "valeur_source": "225 666 999,00",
+       "document": "CMT_RFA_2020_0.pdf",
+       "page": 12,
+       "citation": "Primes 225 666 999,00 225 666 999,00",
+       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "reserves_consolidees": {
+       "valeur_mdh": 216.82885,
+       "unite_source": "DH",
+       "valeur_source": "216 828 849,83",
+       "document": "CMT_RFA_2020_0.pdf",
+       "page": 12,
+       "citation": "Réserves consolidées 216 828 849,83 32 525 970,05",
+       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_part_groupe": {
+       "valeur_mdh": 44.559577,
+       "unite_source": "DH",
+       "valeur_source": "44 559 576,69",
+       "document": "CMT_RFA_2020_0.pdf",
+       "page": 12,
+       "citation": "Résultat net part Groupe 44 559 576,69 184 302 879,79",
+       "entete_colonnes": "ACTIF Au 31 décembre 2020 Au 31 décembre 2019 PASSIF Au 31 décembre 2020 Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "note": "contrôle : capitaux propres de l'ensemble 655 093 936 85 − intérêts minoritaires (84 788 67) = 655 178 726.00 DH",
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 655.093937,
+     "unite_source": "DH",
+     "valeur_source": "655 093 936,85",
+     "document": "CMT_RFA_2020_0.pdf",
+     "page": 12,
+     "citation": "Tableau de variation des capitaux propres consolidés, situation à la clôture, « Total des capitaux propres » 655 093 936,85",
+     "perimetre": "consolide",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie"
+     }
     }
    }
   },
@@ -1597,80 +1696,18 @@
     },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": 603.714602,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
-     "statut": "calcule_depuis_composantes_publiees",
+     "unite_source": "DH",
+     "valeur_source": "603 714 602",
+     "document": "CMT RFA 2022.pdf",
+     "page": 51,
+     "citation": "Capitaux propres (Part du groupe) 695 595 223 603 714 602 (colonnes 31/12/2022 | 31/12/2021)",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
      "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capital": {
-       "valeur_mdh": 168.1233,
-       "unite_source": "DH",
-       "valeur_source": "168 123 300,00",
-       "document": "CMT_RFA_2021.pdf",
-       "page": 57,
-       "citation": "Capital 168 123 300,00 168 123 300,00",
-       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "primes": {
-       "valeur_mdh": 225.666999,
-       "unite_source": "DH",
-       "valeur_source": "225 666 999,00",
-       "document": "CMT_RFA_2021.pdf",
-       "page": 57,
-       "citation": "Primes 225 666 999,00 225 666 999,00",
-       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "reserves_consolidees": {
-       "valeur_mdh": 57.695715,
-       "unite_source": "DH",
-       "valeur_source": "57 695 715,35",
-       "document": "CMT_RFA_2021.pdf",
-       "page": 57,
-       "citation": "Réserves consolidées 57 695 715,35 216 828 849,83",
-       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "resultat_net_part_groupe": {
-       "valeur_mdh": 152.228588,
-       "unite_source": "DH",
-       "valeur_source": "152 228 587,66",
-       "document": "CMT_RFA_2021.pdf",
-       "page": 57,
-       "citation": "Résultat net part Groupe 152 228 587,66 44 559 576,69",
-       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     },
-     "note": "contrôle : capitaux propres de l'ensemble 603 623 655 94 − intérêts minoritaires (90 946 07) = 603 714 602.00 DH"
+      "resultat": "non_verifie"
+     }
     },
     "dette_nette": {
      "valeur_mdh": 169.436506,
@@ -1811,6 +1848,97 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 603.714602,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capital": {
+       "valeur_mdh": 168.1233,
+       "unite_source": "DH",
+       "valeur_source": "168 123 300,00",
+       "document": "CMT_RFA_2021.pdf",
+       "page": 57,
+       "citation": "Capital 168 123 300,00 168 123 300,00",
+       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "primes": {
+       "valeur_mdh": 225.666999,
+       "unite_source": "DH",
+       "valeur_source": "225 666 999,00",
+       "document": "CMT_RFA_2021.pdf",
+       "page": 57,
+       "citation": "Primes 225 666 999,00 225 666 999,00",
+       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "reserves_consolidees": {
+       "valeur_mdh": 57.695715,
+       "unite_source": "DH",
+       "valeur_source": "57 695 715,35",
+       "document": "CMT_RFA_2021.pdf",
+       "page": 57,
+       "citation": "Réserves consolidées 57 695 715,35 216 828 849,83",
+       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_part_groupe": {
+       "valeur_mdh": 152.228588,
+       "unite_source": "DH",
+       "valeur_source": "152 228 587,66",
+       "document": "CMT_RFA_2021.pdf",
+       "page": 57,
+       "citation": "Résultat net part Groupe 152 228 587,66 44 559 576,69",
+       "entete_colonnes": "ACTIF Au 31 décembre 2021 Au 31 décembre 2020 Passif Au 31 décembre 2021 Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "note": "contrôle : capitaux propres de l'ensemble 603 623 655 94 − intérêts minoritaires (90 946 07) = 603 714 602.00 DH",
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 603.623656,
+     "unite_source": "DH",
+     "valeur_source": "603 623 656",
+     "document": "CMT RFA 2022.pdf",
+     "perimetre": "consolide",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "non_verifie"
+     },
+     "page": 51,
+     "citation": "Total des capitaux propres 695 497 939 603 623 656"
     }
    }
   },
@@ -2074,6 +2202,10 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   },
@@ -2319,6 +2451,10 @@
       "resultat": "absent_ms"
      },
      "note": "Le communiqué T2 2024 réimprime 386 pour fin 2023."
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   },
@@ -2578,6 +2714,10 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   },
@@ -2835,6 +2975,10 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   },
@@ -2924,48 +3068,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 517.523813,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capitaux_propres_de_l_ensemble": {
-       "valeur_mdh": 517.448242,
-       "unite_source": "DH",
-       "valeur_source": "517 448 241,54",
-       "document": "CMT_conso_S1_19.pdf",
-       "page": 1,
-       "citation": "Capitaux propres de l'ensemble 517 448 241,54 712 053 824,18",
-       "entete_colonnes": "PASSIF Au 30 Juin 2019 Au 31 décembre 2018 Nombre d'actions 1 681 233,00 1 681 233,00",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "interets_minoritaires_bilan": {
-       "valeur_mdh": -0.075571,
-       "unite_source": "DH",
-       "valeur_source": "(75 571,27)",
-       "document": "CMT_conso_S1_19.pdf",
-       "page": 1,
-       "citation": "Intérêts minoritaires (75 571,27) (72 054,87)",
-       "entete_colonnes": "PASSIF Au 30 Juin 2019 Au 31 décembre 2018 Nombre d'actions 1 681 233,00 1 681 233,00",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -134.779201,
@@ -3100,6 +3204,67 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 517.523813,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_de_l_ensemble - interets_minoritaires_bilan — capitaux propres de l'ensemble − intérêts minoritaires du bilan (négatifs : ils s'ajoutent) ; le bilan consolidé n'imprime pas de total « part du groupe ». Calcul propre au projet.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capitaux_propres_de_l_ensemble": {
+       "valeur_mdh": 517.448242,
+       "unite_source": "DH",
+       "valeur_source": "517 448 241,54",
+       "document": "CMT_conso_S1_19.pdf",
+       "page": 1,
+       "citation": "Capitaux propres de l'ensemble 517 448 241,54 712 053 824,18",
+       "entete_colonnes": "PASSIF Au 30 Juin 2019 Au 31 décembre 2018 Nombre d'actions 1 681 233,00 1 681 233,00",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "interets_minoritaires_bilan": {
+       "valeur_mdh": -0.075571,
+       "unite_source": "DH",
+       "valeur_source": "(75 571,27)",
+       "document": "CMT_conso_S1_19.pdf",
+       "page": 1,
+       "citation": "Intérêts minoritaires (75 571,27) (72 054,87)",
+       "entete_colonnes": "PASSIF Au 30 Juin 2019 Au 31 décembre 2018 Nombre d'actions 1 681 233,00 1 681 233,00",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 517.448242,
+     "unite_source": "DH",
+     "valeur_source": "517 448 241,54",
+     "document": "CMT_conso_S1_19.pdf",
+     "page": 1,
+     "citation": "Capitaux propres de l'ensemble 517 448 241,54 712 053 824,18",
+     "entete_colonnes": "PASSIF Au 30 Juin 2019 Au 31 décembre 2018 Nombre d'actions 1 681 233,00 1 681 233,00",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     }
     }
    }
   },
@@ -3196,89 +3361,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 652.202489,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "capital": {
-       "valeur_mdh": 168.1233,
-       "unite_source": "DH",
-       "valeur_source": "168 123 300,00",
-       "document": "CMT_RFS_juin_2020.pdf",
-       "page": 7,
-       "citation": "Capital 168 123 300,00 168 123 300,00",
-       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      },
-      "primes": {
-       "valeur_mdh": 225.666999,
-       "unite_source": "DH",
-       "valeur_source": "225 666 999,00",
-       "document": "CMT_RFS_juin_2020.pdf",
-       "page": 7,
-       "citation": "Primes 225 666 999,00 225 666 999,00",
-       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      },
-      "reserves_consolidees": {
-       "valeur_mdh": 216.82885,
-       "unite_source": "DH",
-       "valeur_source": "216 828 849,83",
-       "document": "CMT_RFS_juin_2020.pdf",
-       "page": 7,
-       "citation": "Réserves consolidées 216 828 849,83 32 525 970,05",
-       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      },
-      "resultat_net_part_groupe": {
-       "valeur_mdh": 41.58334,
-       "unite_source": "DH",
-       "valeur_source": "41 583 340,48",
-       "document": "CMT_RFS_juin_2020.pdf",
-       "page": 7,
-       "citation": "Résultat net part Groupe 41 583 340,48 184 302 879,79",
-       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "capital": "capital",
-      "primes": "primes",
-      "reserves_consolidees": "réserves consolidées",
-      "resultat_net_part_groupe": "résultat net part du groupe"
-     },
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 71.227864,
@@ -3431,6 +3515,105 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "image sans texte : le dépôt semestriel de la période n'a de texte que pour les comptes sociaux ; les tableaux consolidés sont des images, non lus dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 652.202489,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "capital": {
+       "valeur_mdh": 168.1233,
+       "unite_source": "DH",
+       "valeur_source": "168 123 300,00",
+       "document": "CMT_RFS_juin_2020.pdf",
+       "page": 7,
+       "citation": "Capital 168 123 300,00 168 123 300,00",
+       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "primes": {
+       "valeur_mdh": 225.666999,
+       "unite_source": "DH",
+       "valeur_source": "225 666 999,00",
+       "document": "CMT_RFS_juin_2020.pdf",
+       "page": 7,
+       "citation": "Primes 225 666 999,00 225 666 999,00",
+       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "reserves_consolidees": {
+       "valeur_mdh": 216.82885,
+       "unite_source": "DH",
+       "valeur_source": "216 828 849,83",
+       "document": "CMT_RFS_juin_2020.pdf",
+       "page": 7,
+       "citation": "Réserves consolidées 216 828 849,83 32 525 970,05",
+       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "resultat_net_part_groupe": {
+       "valeur_mdh": 41.58334,
+       "unite_source": "DH",
+       "valeur_source": "41 583 340,48",
+       "document": "CMT_RFS_juin_2020.pdf",
+       "page": 7,
+       "citation": "Résultat net part Groupe 41 583 340,48 184 302 879,79",
+       "entete_colonnes": "PASSIF Au 30 Juin 2020 | Au 31 décembre 2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "capital": "capital",
+      "primes": "primes",
+      "reserves_consolidees": "réserves consolidées",
+      "resultat_net_part_groupe": "résultat net part du groupe"
+     },
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 652.12078,
+     "valeur_source": "652 120 780,45",
+     "document": "CMT_RFS_juin_2020.pdf",
+     "page": 7,
+     "citation": "Capitaux propres de l'ensemble 652 120 780,45 610 540 517,56 (page image)",
+     "perimetre": "consolide",
+     "statut": "publie",
+     "unite_source": "DH",
+     "controle_ms": {
+      "resultat": "non_verifie"
+     }
     }
    }
   },
@@ -3583,89 +3766,8 @@
      "raison_null": "pas de ligne « résultat d'exploitation courant » dans les états consolidés (le compte de résultat consolidé ne présente pas de sous-total courant)"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 506.549356,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "capital": {
-       "valeur_mdh": 168.1233,
-       "unite_source": "DH",
-       "valeur_source": "168 123 300,00",
-       "document": "CMT_RFS_juin_2021.pdf",
-       "page": 8,
-       "citation": "Capital 168 123 300,00 168 123 300,00",
-       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      },
-      "primes": {
-       "valeur_mdh": 225.666999,
-       "unite_source": "DH",
-       "valeur_source": "225 666 999,00",
-       "document": "CMT_RFS_juin_2021.pdf",
-       "page": 8,
-       "citation": "Primes 225 666 999,00 225 666 999,00",
-       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      },
-      "reserves_consolidees": {
-       "valeur_mdh": 58.337634,
-       "unite_source": "DH",
-       "valeur_source": "58 337 634,03",
-       "document": "CMT_RFS_juin_2021.pdf",
-       "page": 8,
-       "citation": "Réserves consolidées 58 337 634,03 216 828 849,83",
-       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      },
-      "resultat_net_part_groupe": {
-       "valeur_mdh": 54.421423,
-       "unite_source": "DH",
-       "valeur_source": "54 421 422,90",
-       "document": "CMT_RFS_juin_2021.pdf",
-       "page": 8,
-       "citation": "Résultat net part Groupe 54 421 422,90 44 559 576,69",
-       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (page image sans couche texte)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "capital": "capital",
-      "primes": "primes",
-      "reserves_consolidees": "réserves consolidées",
-      "resultat_net_part_groupe": "résultat net part du groupe"
-     },
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 0.677602,
@@ -3770,6 +3872,105 @@
     "ebitda_ajuste": {
      "valeur_mdh": null,
      "raison_null": "non relevé dans ce lot"
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 506.549356,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "capital": {
+       "valeur_mdh": 168.1233,
+       "unite_source": "DH",
+       "valeur_source": "168 123 300,00",
+       "document": "CMT_RFS_juin_2021.pdf",
+       "page": 8,
+       "citation": "Capital 168 123 300,00 168 123 300,00",
+       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "primes": {
+       "valeur_mdh": 225.666999,
+       "unite_source": "DH",
+       "valeur_source": "225 666 999,00",
+       "document": "CMT_RFS_juin_2021.pdf",
+       "page": 8,
+       "citation": "Primes 225 666 999,00 225 666 999,00",
+       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "reserves_consolidees": {
+       "valeur_mdh": 58.337634,
+       "unite_source": "DH",
+       "valeur_source": "58 337 634,03",
+       "document": "CMT_RFS_juin_2021.pdf",
+       "page": 8,
+       "citation": "Réserves consolidées 58 337 634,03 216 828 849,83",
+       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      },
+      "resultat_net_part_groupe": {
+       "valeur_mdh": 54.421423,
+       "unite_source": "DH",
+       "valeur_source": "54 421 422,90",
+       "document": "CMT_RFS_juin_2021.pdf",
+       "page": 8,
+       "citation": "Résultat net part Groupe 54 421 422,90 44 559 576,69",
+       "entete_colonnes": "PASSIF Au 30 Juin 2021 | Au 31 décembre 2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (page image sans couche texte)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "lecture directe de la pièce, aucune valeur tierce consultée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "capital": "capital",
+      "primes": "primes",
+      "reserves_consolidees": "réserves consolidées",
+      "resultat_net_part_groupe": "résultat net part du groupe"
+     },
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 506.46147,
+     "valeur_source": "506 461 469,87",
+     "document": "CMT_RFS_juin_2021.pdf",
+     "page": 8,
+     "citation": "Capitaux propres de l'ensemble 506 461 469,87 655 093 936,85 (page image)",
+     "perimetre": "consolide",
+     "statut": "publie",
+     "unite_source": "DH",
+     "controle_ms": {
+      "resultat": "non_verifie"
+     }
     }
    }
   },
@@ -3891,81 +4092,8 @@
      "note": "part des minoritaires = résultat net de l'ensemble − part du groupe (négative : quote-part de perte)"
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 530.326908,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-     },
-     "composantes": {
-      "capital": {
-       "valeur_mdh": 168.1233,
-       "unite_source": "DH",
-       "valeur_source": "168 123 300,00",
-       "document": "CMT_RFS_juin_22.pdf",
-       "page": 22,
-       "citation": "Capital 168 123 300,00 168 123 300,00",
-       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "primes": {
-       "valeur_mdh": 225.666999,
-       "unite_source": "DH",
-       "valeur_source": "225 666 999,00",
-       "document": "CMT_RFS_juin_22.pdf",
-       "page": 22,
-       "citation": "Primes 225 666 999,00 225 666 999,00",
-       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "reserves_consolidees": {
-       "valeur_mdh": 62.062306,
-       "unite_source": "DH",
-       "valeur_source": "62 062 305,80",
-       "document": "CMT_RFS_juin_22.pdf",
-       "page": 22,
-       "citation": "Réserves consolidées 62 062 305,80 57 695 715,35",
-       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      },
-      "resultat_net_part_groupe": {
-       "valeur_mdh": 74.474303,
-       "unite_source": "DH",
-       "valeur_source": "74 474 302,69",
-       "document": "CMT_RFS_juin_22.pdf",
-       "page": 22,
-       "citation": "Résultat net part Groupe 74 474 302,69 152 228 587,66",
-       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
-       }
-      }
-     },
-     "note": "contrôle : capitaux propres de l'ensemble 530 232 684 02 − intérêts minoritaires (94 223 47) = 530 326 907.00 DH"
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 71.18521,
@@ -4094,6 +4222,97 @@
       "resultat": "absent_ms"
      },
      "note": "Le tableau n'écrit pas le périmètre ; son chiffre d'affaires est le consolidé."
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 530.326908,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capital + primes + reserves_consolidees + resultat_net_part_groupe — somme des quatre lignes du bilan consolidé (le bilan n'imprime pas de total « part du groupe », seulement « capitaux propres de l'ensemble »). Calcul propre au projet : contrôlé par capitaux propres de l'ensemble − intérêts minoritaires.",
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "composantes": {
+      "capital": {
+       "valeur_mdh": 168.1233,
+       "unite_source": "DH",
+       "valeur_source": "168 123 300,00",
+       "document": "CMT_RFS_juin_22.pdf",
+       "page": 22,
+       "citation": "Capital 168 123 300,00 168 123 300,00",
+       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "primes": {
+       "valeur_mdh": 225.666999,
+       "unite_source": "DH",
+       "valeur_source": "225 666 999,00",
+       "document": "CMT_RFS_juin_22.pdf",
+       "page": 22,
+       "citation": "Primes 225 666 999,00 225 666 999,00",
+       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "reserves_consolidees": {
+       "valeur_mdh": 62.062306,
+       "unite_source": "DH",
+       "valeur_source": "62 062 305,80",
+       "document": "CMT_RFS_juin_22.pdf",
+       "page": 22,
+       "citation": "Réserves consolidées 62 062 305,80 57 695 715,35",
+       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      },
+      "resultat_net_part_groupe": {
+       "valeur_mdh": 74.474303,
+       "unite_source": "DH",
+       "valeur_source": "74 474 302,69",
+       "document": "CMT_RFS_juin_22.pdf",
+       "page": 22,
+       "citation": "Résultat net part Groupe 74 474 302,69 152 228 587,66",
+       "entete_colonnes": "PASSIF 30 juin 2022 31 décembre 2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+       }
+      }
+     },
+     "note": "contrôle : capitaux propres de l'ensemble 530 232 684 02 − intérêts minoritaires (94 223 47) = 530 326 907.00 DH",
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 530.232684,
+     "unite_source": "DH",
+     "valeur_source": "530 232 684,02",
+     "document": "CMT_RFS_juin_22.pdf",
+     "page": 25,
+     "citation": "Tableau de variation des capitaux propres consolidés, situation à la clôture, « Total des capitaux propres » 530 232 684,02",
+     "perimetre": "consolide",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie"
+     }
     }
    }
   },
@@ -4345,6 +4564,10 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   },
@@ -4577,6 +4800,10 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   },
@@ -4809,6 +5036,10 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   },
@@ -5042,6 +5273,10 @@
       "resultat": "absent_ms"
      },
      "note": "Signe négatif = excédent de trésorerie."
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "part du groupe imprimée pour cette période"
     }
    }
   }
@@ -5293,7 +5528,7 @@
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 177,
+  "remplies": 168,
   "supplementaires_remplis": 0,
   "ecarts_ms_screener": 0,
   "note": "Dette nette : définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris quand la pièce les chiffre, moins trésorerie et titres de placement) ; les phrases qui suivent et décrivent une autre formule sont l'historique d'avant cette date. Comptes consolidés en normes marocaines (CNC, avis n°5), en dirhams. FY2016-FY2018 et S1 2019 : pages uniques à mise en page croisée, jetons rattachés par l'arithmétique des flux. FY2017 : lu dans la colonne comparative du dépôt 2018 (pas de dépôt annuel 2017 dans la liste AMMC). S1 2020 : dépôt dont les tableaux consolidés sont des images, non lues. S1 2021 : compte de résultat et flux lus dans la colonne comparative du dépôt de juin 2022 ; le bilan au 30/06/2021 est une image. Le bilan consolidé ne présente pas de total « part du groupe » jusqu'à 2021 : somme de lignes ou capitaux propres de l'ensemble moins minoritaires, dite calculée. Dette nette : dettes financières (et trésorerie passif quand le bilan l'isole) moins disponibilités, hors valeurs mobilières de placement ; crédit-bail retraité non isolé dans les notes consolidées. Dividende : lu pour 2021, 2024 et 2025 seulement. Aucune valeur tierce consultée. ; compléments du lot 13 (24/12/2026), pages image lues sur le rendu"

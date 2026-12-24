@@ -2696,6 +2696,7 @@ def _charger_cp_dossiers(dossier: Path | None = None) -> dict:
     dans nos dossiers (Risma 2,75 au lieu de 1,98 après son augmentation de
     capital). Seuls les dossiers tenus en dirhams entrent ici : Ennakl publie
     en dinars, ses ratios vivent dans `ratios_devise`."""
+    from pipeline.fonds_propres_ratio import fonds_propres_pour_ratio
     out = {}
     for f in sorted((dossier or Path(__file__).parent / "datasets" / "etats_financiers").glob("*.json")):
         try:
@@ -2705,7 +2706,7 @@ def _charger_cp_dossiers(dossier: Path | None = None) -> dict:
         if d.get("unite", "MDH") != "MDH" or d.get("devise", "MAD") != "MAD":
             continue
         for p in (d.get("periodes") or {}).values():
-            c = (p.get("donnees") or {}).get("capitaux_propres_part_groupe") or {}
+            c = fonds_propres_pour_ratio(p.get("donnees") or {})
             v = c.get("valeur_mdh")
             if not isinstance(v, (int, float)) or isinstance(v, bool) or not p.get("cloture"):
                 continue

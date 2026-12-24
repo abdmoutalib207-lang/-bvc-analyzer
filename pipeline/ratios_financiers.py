@@ -114,10 +114,8 @@ def calculer(t: dict, faits: dict | None) -> dict:
 #
 #   dette nette        = celle que la SOCIÉTÉ publie, jamais une soustraction
 #                        de notre part (décision du 24/12/2026)
-#   EBITDA             = EBE / EBITDA PUBLIÉ par la société s'il l'est,
-#                        sinon résultat d'exploitation + dotations aux
-#                        AMORTISSEMENTS d'exploitation (jamais un total mêlé
-#                        de provisions : faute de ligne, pas d'EBITDA)
+#   EBITDA             = EBE / EBITDA PUBLIÉ par la société, jamais notre
+#                        addition (24/12/2026)
 #   dette nette/EBITDA = seulement si EBITDA > 0
 #   ROIC               = REX × (1 − t) ÷ (capitaux propres totaux + dette nette)
 #                        t = impôt ÷ résultat avant impôt ; si ce dernier est
@@ -155,28 +153,40 @@ def _src(entree: dict, f: dict, k: str) -> str:
 
 ETATS = RACINE / "datasets" / "etats_financiers"
 ORIGINE_EMETTEUR = "publié par la société"
+SANS_EBITDA_PUBLIE = "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas"
 SANS_DETTE_PUBLIEE = "la société n'a pas publié de dette nette pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas"
 
 
-def dette_publiee(sym: str, periode: str) -> dict | None:
-    """La dette nette que la SOCIÉTÉ publie pour `periode` (FY2025, H1-2026), avec sa pièce, ou None."""
+def _cellule_publiee(sym: str, periode: str, cle: str) -> dict | None:
+    """La cellule `cle` que la SOCIÉTÉ publie pour `periode` (FY2025, H1-2026), avec sa pièce, ou None."""
     p = ETATS / f"{sym}.json"
     if not p.exists():
         return None
     d = json.loads(p.read_text(encoding="utf-8"))
     if d.get("devise") not in (None, "MAD"):
         return None
-    c = (((d["periodes"].get(periode) or {}).get("donnees") or {}).get("dette_nette_publiee")) or {}
+    c = (((d["periodes"].get(periode) or {}).get("donnees") or {}).get(cle)) or {}
     if c.get("valeur_mdh") is None or c.get("autre_perimetre"):      # base différente des autres termes du ratio
         return None
     return {**c, "url": ((d.get("documents") or {}).get(c.get("document")) or {}).get("url")}
+
+
+def dette_publiee(sym: str, periode: str) -> dict | None:
+    """La dette nette publiée par la société."""
+    return _cellule_publiee(sym, periode, "dette_nette_publiee")
+
+
+def ebitda_publie(sym: str, periode: str) -> dict | None:
+    """L'EBITDA (ou EBE) consolidé publié par la société, lu au dossier."""
+    c = _cellule_publiee(sym, periode, "ebitda_ajuste")
+    return c if c and c.get("statut") == "publie" and c.get("perimetre") == "consolide" else None
 
 
 def _src_publiee(c: dict) -> str:
     return f"{c.get('document')} — {c.get('url')}, p. {c.get('page')} — « {c.get('citation')} »"
 
 
-def calculer_bilan(entree: dict | None, publiee: dict | None = None) -> tuple[dict, dict]:
+def calculer_bilan(entree: dict | None, publiee: dict | None = None, ebitda_publie: dict | None = None) -> tuple[dict, dict]:
     """(ratios, non_calcules) d'un émetteur non financier. Pure.
 
     Lit uniquement `faits_financiers.json`. Un terme absent, ou déclaré
@@ -223,7 +233,10 @@ def calculer_bilan(entree: dict | None, publiee: dict | None = None) -> tuple[di
     else:
         non["dette_nette"] = SANS_DETTE_PUBLIEE
 
-    # EBITDA
+    # ⚠️ EBITDA : CELUI DE LA SOCIÉTÉ, JAMAIS LE NÔTRE — 24/12/2026, même règle.
+    # « résultat d'exploitation + amortissements » était notre addition ; elle est
+    # retirée (LHM, TMA, NEJ, DHO, DSW, FNB, ZLD, SNP n'en publient pas pour le
+    # groupe ; Ciments du Maroc publie 2 250, repris de son communiqué).
     rex_k = "resultat_exploitation_etats" if _v(f, "resultat_exploitation_etats") is not None else "resultat_exploitation"
     rex = _v(f, rex_k)
     eb = None
@@ -234,43 +247,17 @@ def calculer_bilan(entree: dict | None, publiee: dict | None = None) -> tuple[di
         out["ebitda"] = base(round(eb, 1), f"EBE/EBITDA publié par la société : {eb} ({mm})",
                              {"ebitda": _src(entree, f, "excedent_brut_exploitation")}, unite=mm, origine="publié",
                              valeur_exacte=eb)
-    elif rex is not None and _v(f, "dotations_amortissements_exploitation") is not None:
-        d = _v(f, "dotations_amortissements_exploitation")
-        eb = round(rex + d, 3)
-        out["ebitda"] = base(round(eb, 1), f"{rex} + {d} ({mm}) — résultat d'exploitation + dotations aux amortissements",
-                             {"resultat_exploitation": _src(entree, f, rex_k),
-                              "amortissements": _src(entree, f, "dotations_amortissements_exploitation")},
-                             unite=mm, origine="calculé", valeur_exacte=eb)
+    elif ebitda_publie:
+        eb = ebitda_publie["valeur_mdh"]
+        out["ebitda"] = base(round(eb, 1), f"EBE/EBITDA publié par la société : {eb} ({mm})",
+                             {"ebitda": _src_publiee(ebitda_publie)}, unite=mm, origine="publié", valeur_exacte=eb)
     else:
-        non["ebitda"] = "ni EBE publié, ni dotations aux amortissements isolées"
+        non["ebitda"] = SANS_EBITDA_PUBLIE
 
     # dette nette / EBITDA
-    # ⚠️ RÈGLE h — 20/10/2026 — EBITDA ENCADRÉ (analyse de sensibilité). Quand
-    # l'EBITDA n'est pas calculable mais qu'une BORNE INFÉRIEURE est démontrée
-    # sur pièce (`_controles_ratios_2025.ebitda_borne_inferieure` : par exemple
-    # EBITDA ≥ résultat d'exploitation, les amortissements étant ≥ 0), le
-    # ratio est encadré : 0 < dette nette / EBITDA ≤ dette nette ÷ borne. On ne
-    # publie la BORNE que si le palier de la grille de bilan est le MÊME sur tout
-    # l'intervalle — alors la note est la même quelle que soit la vraie valeur.
-    # La borne est arrondie VERS LE HAUT (une borne supérieure arrondie vers le
-    # bas n'en serait plus une). La mesure dit « borne », jamais « valeur ».
-    borne_eb = (ctrl.get("ebitda_borne_inferieure") or {}).get("valeur")
-    if "dette_nette_ebitda" not in refus and eb is None and borne_eb and borne_eb > 0 \
-            and dn is not None and dn > 0:
-        import math
-        from pipeline.smart_money.fond_score import _grille_bilan
-        sup = math.ceil(dn / borne_eb * 10000) / 10000
-        if _grille_bilan(1e-9, None) == _grille_bilan(sup, None):
-            out["dette_nette_ebitda"] = base(sup, f"0 < {round(dn, 3)} ÷ EBITDA ≤ {round(dn, 3)} ÷ {borne_eb}", {
-                "dette_nette": "ratios_publies.dette_nette",
-                "ebitda_borne_inferieure": f"{entree.get('document')} — {entree.get('url')}, p. "
-                                           f"{ctrl['ebitda_borne_inferieure'].get('page')} — "
-                                           f"{ctrl['ebitda_borne_inferieure'].get('fondement')}"},
-                borne="supérieure", intervalle=[0, sup])
-        else:
-            non["dette_nette_ebitda"] = (f"EBITDA non calculé ; borne ≤ {sup:g} démontrée mais le palier de la "
-                                         "grille change sur l'intervalle : pas de note")
-    elif "dette_nette_ebitda" in refus:
+    # La « règle h » du 20/10 (EBITDA encadré par une borne, CMT) est retirée le
+    # 24/12/2026 : une borne est notre estimation, pas un chiffre de la société.
+    if "dette_nette_ebitda" in refus:
         # Numérateur non établi (ex. STR : arriérés fiscaux et sociaux hors
         # dette financière, dettes « en cours de vérification ») — 02/10/2026.
         non["dette_nette_ebitda"] = refus["dette_nette_ebitda"]
@@ -547,7 +534,7 @@ def recalculer(s1: dict, faits: dict, fond: dict, verifies: dict, bavard: bool =
             r.update(calculer_bancaire(((faits.get(GRILLE_BANCAIRE) or {}).get("titres") or {}).get(sym)))
             nf += 1
         else:
-            rb, non = calculer_bilan(faits.get(sym), dette_publiee(sym, "FY2025"))
+            rb, non = calculer_bilan(faits.get(sym), dette_publiee(sym, "FY2025"), ebitda_publie(sym, "FY2025"))
             periode_bilan(rb, _avec_dette_publiee(bilan_s1.get(sym), dette_publiee(sym, "H1-2026")))   # règle b, 20/10/2026
             for v in rb.values():
                 if isinstance(v, dict):

@@ -159,17 +159,20 @@ def test_calculer_bilan_sur_un_cas_construit():
         "resultat_net_consolide": fait(30)}, "_controles_ratios_2025": {"base": "consolidé"}}
     # Sans chiffre publié par la société : ni dette nette, ni ratio qui en dépend, même si le bilan est lu.
     r, non = calculer_bilan(e)
-    assert set(r) == {"ebitda", "cash_conversion"} and "BVC Analyzer n'en calcule pas" in non["dette_nette"]
+    assert set(r) == {"cash_conversion"} and "n'en calcule pas" in non["ebitda"] and "BVC Analyzer n'en calcule pas" in non["dette_nette"]
     pub = {"valeur_mdh": 60, "document": "D", "url": "U", "page": 3, "citation": "Endettement net 60"}
     r, non = calculer_bilan(e, pub)
     assert r["dette_nette"]["valeur"] == 60
-    assert r["ebitda"]["valeur"] == 60 and r["ebitda"]["origine"] == "calculé"
-    assert r["dette_nette_ebitda"]["valeur"] == 1.0
+    # résultat d'exploitation 50 + amortissements 10 : jamais additionnés (24/12/2026)
+    assert "ebitda" not in r and "dette_nette_ebitda" not in r
     assert r["roic"]["valeur"] == 14.4          # 50 × 0,75 ÷ 260 = 14,42 %
     assert r["cash_conversion"]["valeur"] == 100.0
-    assert non == {}
+    assert set(non) == {"ebitda", "dette_nette_ebitda"}
+    eb = {"valeur_mdh": 60, "document": "D", "url": "U", "page": 4, "citation": "EBITDA 60"}
+    r, non = calculer_bilan(e, pub, eb)
+    assert r["ebitda"]["origine"] == "publié" and r["dette_nette_ebitda"]["valeur"] == 1.0 and non == {}
     e["_controles_ratios_2025"]["non_calcules"] = {"ebitda": "doute"}
-    r, non = calculer_bilan(e, pub)
+    r, non = calculer_bilan(e, pub, eb)
     assert "ebitda" not in r and non["ebitda"] == "doute"
     assert calculer_bilan({"faits": e["faits"]}) == ({}, {})   # sans contrôles : rien
 

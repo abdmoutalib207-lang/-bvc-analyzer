@@ -96,7 +96,7 @@
         "unite": "%"
       },
       "non_calcules_2025": {
-        "ebitda": "ni EBE publié, ni dotations aux amortissements isolées",
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
         "dette_nette_ebitda": "dette nette ou EBITDA non calculé"
       },
       "calcule_le": "2026-09-30"
@@ -1707,22 +1707,6 @@
         "unite": "MMAD",
         "origine": "publié par la société"
       },
-      "dette_nette_ebitda": {
-        "valeur": 0.1805,
-        "date": "2025-12-31",
-        "formule": "0 < 70 ÷ EBITDA ≤ 70 ÷ 387.848",
-        "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda_borne_inferieure": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/CMT_RFA_2025.pdf, p. 58 — EBITDA = résultat d'exploitation + dotations aux amortissements ; les amortissements sont ≥ 0, donc EBITDA ≥ résultat d'exploitation consolidé « après dotations aux amortissements » 387,848 MMAD (RFA 2025 p.58). La valeur exacte reste inconnue : la seule dotation publiée (38,412) mêle provisions et dépréciations."
-        },
-        "base": "consolidé, 31/12/2025",
-        "borne": "supérieure",
-        "intervalle": [
-          0,
-          0.1805
-        ],
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
-      },
       "roic": {
         "valeur": 24.8,
         "date": "2025-12-31",
@@ -1750,7 +1734,8 @@
         "unite": "%"
       },
       "non_calcules_2025": {
-        "ebitda": "ni EBE publié, ni dotations aux amortissements isolées"
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "dette_nette_ebitda": "dette nette ou EBITDA non calculé"
       },
       "calcule_le": "2026-09-30"
     }
@@ -2784,29 +2769,6 @@
         "unite": "MMAD",
         "origine": "publié par la société"
       },
-      "ebitda": {
-        "valeur": 4291.1,
-        "date": "2025-12-31",
-        "formule": "3596.538 + 694.584 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/LafargeHolcim_RFA_2025.pdf, p. 74",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/LafargeHolcim_RFA_2025.pdf, p. 80"
-        },
-        "base": "consolidé IFRS, 31/12/2025",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
-      "dette_nette_ebitda": {
-        "valeur": 0.78,
-        "date": "2025-12-31",
-        "formule": "3367 ÷ 4291.122",
-        "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
-        },
-        "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
-      },
       "roic": {
         "valeur": 14.6,
         "date": "2025-12-31",
@@ -2832,6 +2794,10 @@
         },
         "base": "consolidé IFRS, 31/12/2025",
         "unite": "%"
+      },
+      "non_calcules_2025": {
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "dette_nette_ebitda": "dette nette ou EBITDA non calculé"
       },
       "calcule_le": "2026-09-30"
     }
@@ -5072,33 +5038,6 @@
         "unite": "MMAD",
         "origine": "publié par la société"
       },
-      "ebitda": {
-        "valeur": 1685.5,
-        "date": "2025-12-31",
-        "formule": "1339.712 + 345.774 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Avis d'AGO du 03/06/2026 (comptes consolidés IFRS au 31/12/2025, publiés par l'émetteur) — pas de rapport financier annuel 2025 au catalogue AMMC — https://www.ammc.ma/sites/default/files/Total_2025_avis_AGO_03_06_26_0.pdf, p. 6",
-          "amortissements": "Avis d'AGO du 03/06/2026 (comptes consolidés IFRS au 31/12/2025, publiés par l'émetteur) — pas de rapport financier annuel 2025 au catalogue AMMC — https://www.ammc.ma/sites/default/files/Total_2025_avis_AGO_03_06_26_0.pdf, p. 6"
-        },
-        "base": "consolidé IFRS, 31/12/2025 (en KMAD, avis d'AGO du 03/06/2026 p.6 — pas de rapport financier annuel 2025 au catalogue AMMC, pas de tableau des flux ni de notes)",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
-      "dette_nette_ebitda": {
-        "valeur": -0.19,
-        "date": "2026-06-30",
-        "formule": "-290.632 ÷ (1685.486 + 562.182 − 731.903)",
-        "sources": {
-          "dette_nette_30_06_2026": "CP_Total_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_Total_T2_26.pdf, p. 1 — « - 290 632 - 177 653 - 290 632 - 177 653 - 408 322 »",
-          "ebitda_exercice_2025": "ratios_publies.ebitda",
-          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Total_Maroc_S1_26.pdf, p. 4 — 435.138 + 127.044 (MMAD) — résultat opérationnel + dotations aux amortissements",
-          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Total_Maroc_S1_26.pdf, p. 4 — 569.961 + 161.942 (MMAD) — même lignes, colonne Juin 2025"
-        },
-        "base": "consolidé IFRS, 31/12/2025 (en KMAD, avis d'AGO du 03/06/2026 p.6 — pas de rapport financier annuel 2025 au catalogue AMMC, pas de tableau des flux ni de notes)",
-        "ebitda_12m": 1515.765,
-        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
-        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
-      },
       "roic": {
         "valeur": 60.5,
         "date": "2025-12-31",
@@ -5116,17 +5055,9 @@
         "taux_impot_effectif": 37.2,
         "hors_mises_en_equivalence": true
       },
-      "dette_nette_ebitda_31_12_2025": {
-        "valeur": -0.24,
-        "date": "2025-12-31",
-        "formule": "-408.322 ÷ 1685.486",
-        "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
-        },
-        "base": "consolidé IFRS, 31/12/2025 (en KMAD, avis d'AGO du 03/06/2026 p.6 — pas de rapport financier annuel 2025 au catalogue AMMC, pas de tableau des flux ni de notes)"
-      },
       "non_calcules_2025": {
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "dette_nette_ebitda": "dette nette ou EBITDA non calculé",
         "cash_conversion": "flux de trésorerie d'exploitation ou résultat net consolidé non relevé"
       },
       "calcule_le": "2026-09-30"
@@ -5200,16 +5131,15 @@
         }
       },
       "ebitda": {
-        "valeur": 2248.7,
+        "valeur": 2250.0,
         "date": "2025-12-31",
-        "formule": "2031.78 + 216.918 (MMAD) — résultat d'exploitation + dotations aux amortissements",
+        "formule": "EBE/EBITDA publié par la société : 2250.0 (MMAD)",
         "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Cimar_RFA_2025.pdf, p. 60",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Cimar_RFA_2025.pdf, p. 64"
+          "ebitda": "CP_Cimar_2025.pdf — https://www.ammc.ma/sites/default/files/CP_Cimar_2025.pdf, p. 1 — « Excédent brut d’exploitation 2 250 1 779 »"
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
         "unite": "MMAD",
-        "origine": "calculé"
+        "origine": "publié"
       },
       "non_calcules_2025": {
         "dette_nette": "la société n'a pas publié de dette nette pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
@@ -5531,20 +5461,9 @@
           "comptes": "https://www.ammc.ma/sites/default/files/Auto_Nejma_S1_26.pdf"
         }
       },
-      "ebitda": {
-        "valeur": 570.7,
-        "date": "2025-12-31",
-        "formule": "533.038 + 37.618 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Auto_Nejma_RFA_2025.pdf, p. 105",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Auto_Nejma_RFA_2025.pdf, p. 106"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
       "non_calcules_2025": {
         "dette_nette": "la société n'a pas publié de dette nette pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
         "dette_nette_ebitda": "dette nette ou EBITDA non calculé",
         "roic": "un terme manque (résultat d'exploitation, résultat avant impôt, impôt, capitaux propres consolidés ou dette nette)",
         "cash_conversion": "le flux d'exploitation publié (−3,839 MMAD) contient l'ACHAT de titres de placement : la « variation du BFR » du tableau (−363,886) = variation des postes d'exploitation par les bilans (−97,829) + hausse des titres de placement (−266,060), car la trésorerie du tableau (92,130) exclut ces titres. Le ratio publié (−1,2 %) serait faux ; sans cet effet le flux serait d'environ +262,2 MMAD (80,9 % du résultat net), reconstruction non publiée. Non calculé."
@@ -5708,29 +5627,6 @@
         "unite": "MMAD",
         "origine": "publié par la société"
       },
-      "ebitda": {
-        "valeur": 558.7,
-        "date": "2025-12-31",
-        "formule": "453.894108 + 104.78442 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/DHO_RFA_2025.pdf, p. 12",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/DHO_RFA_2025.pdf, p. 20"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
-      "dette_nette_ebitda": {
-        "valeur": -0.8,
-        "date": "2025-12-31",
-        "formule": "-446 ÷ 558.679",
-        "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
-      },
       "roic": {
         "valeur": 15.1,
         "date": "2025-12-31",
@@ -5756,6 +5652,10 @@
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
         "unite": "%"
+      },
+      "non_calcules_2025": {
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "dette_nette_ebitda": "dette nette ou EBITDA non calculé"
       },
       "calcule_le": "2026-09-30"
     }
@@ -5925,29 +5825,6 @@
         "unite": "MMAD",
         "origine": "publié par la société"
       },
-      "ebitda": {
-        "valeur": 121.3,
-        "date": "2025-12-31",
-        "formule": "107.526426 + 13.804592 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Disway_RFA_2025.pdf, p. 19",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Disway_RFA_2025.pdf, p. 21"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
-      "dette_nette_ebitda": {
-        "valeur": 1.72,
-        "date": "2025-12-31",
-        "formule": "209 ÷ 121.331",
-        "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
-      },
       "roic": {
         "valeur": 9.3,
         "date": "2025-12-31",
@@ -5973,6 +5850,10 @@
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
         "unite": "%"
+      },
+      "non_calcules_2025": {
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "dette_nette_ebitda": "dette nette ou EBITDA non calculé"
       },
       "calcule_le": "2026-09-30"
     }
@@ -6702,29 +6583,6 @@
         "unite": "MMAD",
         "origine": "publié par la société"
       },
-      "ebitda": {
-        "valeur": 41.5,
-        "date": "2025-12-31",
-        "formule": "32.031 + 9.479 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Fenie_Brossette_RFA_2025.pdf, p. 48",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Fenie_Brossette_RFA_2025.pdf, p. 48"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025 — périmètre : Fenie Brossette Maroc + Côte d'Ivoire, Mauritanie, Sénégal (100 %, intégration globale, p.51)",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
-      "dette_nette_ebitda": {
-        "valeur": 1.42,
-        "date": "2025-12-31",
-        "formule": "59 ÷ 41.51",
-        "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025 — périmètre : Fenie Brossette Maroc + Côte d'Ivoire, Mauritanie, Sénégal (100 %, intégration globale, p.51)",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
-      },
       "roic": {
         "valeur": 10.2,
         "date": "2025-12-31",
@@ -6750,6 +6608,10 @@
         },
         "base": "consolidé (normes marocaines), 31/12/2025 — périmètre : Fenie Brossette Maroc + Côte d'Ivoire, Mauritanie, Sénégal (100 %, intégration globale, p.51)",
         "unite": "%"
+      },
+      "non_calcules_2025": {
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "dette_nette_ebitda": "dette nette ou EBITDA non calculé"
       },
       "calcule_le": "2026-09-30"
     }
@@ -7170,18 +7032,6 @@
           "comptes": "https://www.ammc.ma/sites/default/files/Zellidja_S1_26.pdf"
         }
       },
-      "ebitda": {
-        "valeur": 38.5,
-        "date": "2025-12-31",
-        "formule": "28.868 + 9.599 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Zellidja_RFA_2025.pdf, p. 8",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/Zellidja_RFA_2025.pdf, p. 9"
-        },
-        "base": "consolidé (normes marocaines, CNC avis n°5), 31/12/2025",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
       "cash_conversion": {
         "valeur": 34.7,
         "date": "2025-12-31",
@@ -7195,6 +7045,7 @@
       },
       "non_calcules_2025": {
         "dette_nette": "la société n'a pas publié de dette nette pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
         "dette_nette_ebitda": "dette nette ou EBITDA non calculé",
         "roic": "un terme manque (résultat d'exploitation, résultat avant impôt, impôt, capitaux propres consolidés ou dette nette)"
       },
@@ -7399,20 +7250,9 @@
           "comptes": "https://www.ammc.ma/sites/default/files/SNEP_S1_26.pdf"
         }
       },
-      "ebitda": {
-        "valeur": -31.8,
-        "date": "2025-12-31",
-        "formule": "-133.729 + 101.978 (MMAD) — résultat d'exploitation + dotations aux amortissements",
-        "sources": {
-          "resultat_exploitation": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/SNEP_RFA_2025.pdf, p. 51",
-          "amortissements": "Rapport Financier Annuel 2025 — https://www.ammc.ma/sites/default/files/SNEP_RFA_2025.pdf, p. 51"
-        },
-        "base": "consolidé (normes marocaines), 31/12/2025",
-        "unite": "MMAD",
-        "origine": "calculé"
-      },
       "non_calcules_2025": {
         "dette_nette": "la société n'a pas publié de dette nette pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
+        "ebitda": "la société n'a pas publié d'EBITDA (ou EBE) du groupe pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas",
         "dette_nette_ebitda": "dette nette ou EBITDA non calculé",
         "roic": "un terme manque (résultat d'exploitation, résultat avant impôt, impôt, capitaux propres consolidés ou dette nette)",
         "cash_conversion": "résultat net ≤ 0 (-185.186) : ratio sans signification"

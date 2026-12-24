@@ -82,12 +82,17 @@ def test_base_negative_pas_de_pourcentage_mais_un_motif():
 
 
 def test_ebitda_releve_avec_sa_propre_source():
-    b = _bloc("TMA")
+    b = _bloc("T2S")
     e = _ligne(b, "ebitda")
-    assert (e["s1_2025"], e["s1_2026"]) == (731.903, 562.182)
+    assert (e["s1_2025"], e["s1_2026"]) == (254.078, 248.512) and e["libelle"] == "EBITDA publié"
     src = b["sources"][e["source"]]
-    assert src["releve"].startswith(F.SOURCE_EBITDA) and src["pages"] == "p.4"
+    assert src["releve"].startswith(F.SOURCE_EBITDA) and src["pages"].startswith("p.")
     assert _ligne(b, "marge_ebitda")["unite"] == "%"
+
+
+def test_aucun_ebitda_additionne_par_nous():
+    """TotalEnergies ne publie pas d'EBITDA : résultat opérationnel + dotations n'est pas affiché (24/12/2026)."""
+    assert not [x for x in _bloc("TMA")["lignes"] if "ebitda" in x["cle"]]
 
 
 def test_reserve_cac_structuree_en_tete_avec_sa_source():

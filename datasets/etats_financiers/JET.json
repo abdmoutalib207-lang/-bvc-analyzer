@@ -114,74 +114,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 417.635803,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 422.190751,
-       "unite_source": "DH",
-       "valeur_source": "422 190 750,94",
-       "document": "JET_contractors_conso_2016.pdf",
-       "page": 1,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 422 190 750,94 400 734 107,26",
-       "entete_colonnes": "EXERCICE 2016 | EXERCICE 2015",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 0.571418,
-       "unite_source": "DH",
-       "valeur_source": "571 417,80",
-       "document": "JET_contractors_conso_2016.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe hors resultat 571 417,80",
-       "entete_colonnes": "EXERCICE 2016 | EXERCICE 2015",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 3.98353,
-       "unite_source": "DH",
-       "valeur_source": "3 983 529,93",
-       "document": "JET_contractors_conso_2016.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe / resultat 3 983 529,93 -565 364,89",
-       "entete_colonnes": "EXERCICE 2016 | EXERCICE 2015",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 417.6
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 508.34421,
@@ -353,6 +287,94 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 417.635803,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 422.190751,
+       "unite_source": "DH",
+       "valeur_source": "422 190 750,94",
+       "document": "JET_contractors_conso_2016.pdf",
+       "page": 1,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 422 190 750,94 400 734 107,26",
+       "entete_colonnes": "EXERCICE 2016 | EXERCICE 2015",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 0.571418,
+       "unite_source": "DH",
+       "valeur_source": "571 417,80",
+       "document": "JET_contractors_conso_2016.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe hors resultat 571 417,80",
+       "entete_colonnes": "EXERCICE 2016 | EXERCICE 2015",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 3.98353,
+       "unite_source": "DH",
+       "valeur_source": "3 983 529,93",
+       "document": "JET_contractors_conso_2016.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe / resultat 3 983 529,93 -565 364,89",
+       "entete_colonnes": "EXERCICE 2016 | EXERCICE 2015",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 417.6
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 422.190751,
+     "unite_source": "DH",
+     "valeur_source": "422 190 750,94",
+     "document": "JET_contractors_conso_2016.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 422 190 750,94 400 734 107,26",
+     "entete_colonnes": "EXERCICE 2016 | EXERCICE 2015",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -490,71 +512,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 512.964605,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 520.22027,
-       "unite_source": "DH",
-       "valeur_source": "520 220 270,20",
-       "document": "Rapports consolides 2017.pdf",
-       "page": 1,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 520 220 270,20 422 190 750,94",
-       "entete_colonnes": "2017 2016",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 3.285732,
-       "unite_source": "DH",
-       "valeur_source": "3 285 731,88",
-       "document": "Rapports consolides 2017.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe hors resultat 2017 3 285 731,88 571 417,80",
-       "entete_colonnes": "EXERCICE 2017 EXERCICE 2016 QUOTE PART DES SOCIETES INCLUSES PAR MISE EN EQUIVALENCE - 3 451,00 - 2 008,50 - 2 008,50",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 3.969933,
-       "unite_source": "DH",
-       "valeur_source": "3 969 932,83",
-       "document": "Rapports consolides 2017.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe / resultat 2017 3 969 932,83 3 983 529,93",
-       "entete_colonnes": "EXERCICE 2017 EXERCICE 2016 QUOTE PART DES SOCIETES INCLUSES PAR MISE EN EQUIVALENCE - 3 451,00 - 2 008,50 - 2 008,50",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 513.0
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 738.685392,
@@ -718,6 +677,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 512.964605,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 520.22027,
+       "unite_source": "DH",
+       "valeur_source": "520 220 270,20",
+       "document": "Rapports consolides 2017.pdf",
+       "page": 1,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 520 220 270,20 422 190 750,94",
+       "entete_colonnes": "2017 2016",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 3.285732,
+       "unite_source": "DH",
+       "valeur_source": "3 285 731,88",
+       "document": "Rapports consolides 2017.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe hors resultat 2017 3 285 731,88 571 417,80",
+       "entete_colonnes": "EXERCICE 2017 EXERCICE 2016 QUOTE PART DES SOCIETES INCLUSES PAR MISE EN EQUIVALENCE - 3 451,00 - 2 008,50 - 2 008,50",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 3.969933,
+       "unite_source": "DH",
+       "valeur_source": "3 969 932,83",
+       "document": "Rapports consolides 2017.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe / resultat 2017 3 969 932,83 3 983 529,93",
+       "entete_colonnes": "EXERCICE 2017 EXERCICE 2016 QUOTE PART DES SOCIETES INCLUSES PAR MISE EN EQUIVALENCE - 3 451,00 - 2 008,50 - 2 008,50",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 513.0
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 520.22027,
+     "unite_source": "DH",
+     "valeur_source": "520 220 270,20",
+     "document": "Rapports consolides 2017.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 520 220 270,20 422 190 750,94",
+     "entete_colonnes": "2017 2016",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -844,74 +887,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 625.392811,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 632.314779,
-       "unite_source": "DH",
-       "valeur_source": "632 314 779,36",
-       "document": "Jet_contractors_conso_2018.pdf",
-       "page": 1,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 632 314 779,36 520 220 270,20 529 221 611,59",
-       "entete_colonnes": "EXERCICE 2018 | EXERCICE 2017 | EXERCICE 2017 PROFORMA",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 2.830093,
-       "unite_source": "DH",
-       "valeur_source": "2 830 092,69",
-       "document": "Jet_contractors_conso_2018.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe hors resultat 2 830 092,69",
-       "entete_colonnes": "EXERCICE 2018 | EXERCICE 2017 | EXERCICE 2017 PROFORMA",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 4.091875,
-       "unite_source": "DH",
-       "valeur_source": "4 091 874,54",
-       "document": "Jet_contractors_conso_2018.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe / resultat 4 091 874,54 3 969 932,83 3 749 676,64",
-       "entete_colonnes": "EXERCICE 2018 | EXERCICE 2017 | EXERCICE 2017 PROFORMA",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 625.4
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 914.872234,
@@ -1137,6 +1114,94 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 625.392811,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 632.314779,
+       "unite_source": "DH",
+       "valeur_source": "632 314 779,36",
+       "document": "Jet_contractors_conso_2018.pdf",
+       "page": 1,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 632 314 779,36 520 220 270,20 529 221 611,59",
+       "entete_colonnes": "EXERCICE 2018 | EXERCICE 2017 | EXERCICE 2017 PROFORMA",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 2.830093,
+       "unite_source": "DH",
+       "valeur_source": "2 830 092,69",
+       "document": "Jet_contractors_conso_2018.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe hors resultat 2 830 092,69",
+       "entete_colonnes": "EXERCICE 2018 | EXERCICE 2017 | EXERCICE 2017 PROFORMA",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 4.091875,
+       "unite_source": "DH",
+       "valeur_source": "4 091 874,54",
+       "document": "Jet_contractors_conso_2018.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe / resultat 4 091 874,54 3 969 932,83 3 749 676,64",
+       "entete_colonnes": "EXERCICE 2018 | EXERCICE 2017 | EXERCICE 2017 PROFORMA",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 625.4
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 632.314779,
+     "unite_source": "DH",
+     "valeur_source": "632 314 779,36",
+     "document": "Jet_contractors_conso_2018.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 632 314 779,36 520 220 270,20 529 221 611,59",
+     "entete_colonnes": "EXERCICE 2018 | EXERCICE 2017 | EXERCICE 2017 PROFORMA",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -1264,74 +1329,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 931.326797,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 938.042739,
-       "unite_source": "DH",
-       "valeur_source": "938.042.739,17",
-       "document": "Jet_contractors_2019_0.pdf",
-       "page": 3,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 938.042.739,17 632.314.779,36",
-       "entete_colonnes": "EXERCICE 2019 | EXERCICE 2018",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 2.177544,
-       "unite_source": "DH",
-       "valeur_source": "2.177.543,84",
-       "document": "Jet_contractors_2019_0.pdf",
-       "page": 3,
-       "citation": "Interet hors groupe hors resultat 2.177.543,84",
-       "entete_colonnes": "EXERCICE 2019 | EXERCICE 2018",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 4.538398,
-       "unite_source": "DH",
-       "valeur_source": "4.538.397,67",
-       "document": "Jet_contractors_2019_0.pdf",
-       "page": 3,
-       "citation": "Interet hors groupe / resultat 4.538.397,67",
-       "entete_colonnes": "EXERCICE 2019 | EXERCICE 2018",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 931.3
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 864.18862,
@@ -1559,6 +1558,94 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 931.326797,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 938.042739,
+       "unite_source": "DH",
+       "valeur_source": "938.042.739,17",
+       "document": "Jet_contractors_2019_0.pdf",
+       "page": 3,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 938.042.739,17 632.314.779,36",
+       "entete_colonnes": "EXERCICE 2019 | EXERCICE 2018",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 2.177544,
+       "unite_source": "DH",
+       "valeur_source": "2.177.543,84",
+       "document": "Jet_contractors_2019_0.pdf",
+       "page": 3,
+       "citation": "Interet hors groupe hors resultat 2.177.543,84",
+       "entete_colonnes": "EXERCICE 2019 | EXERCICE 2018",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 4.538398,
+       "unite_source": "DH",
+       "valeur_source": "4.538.397,67",
+       "document": "Jet_contractors_2019_0.pdf",
+       "page": 3,
+       "citation": "Interet hors groupe / resultat 4.538.397,67",
+       "entete_colonnes": "EXERCICE 2019 | EXERCICE 2018",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 931.3
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 938.042739,
+     "unite_source": "DH",
+     "valeur_source": "938.042.739,17",
+     "document": "Jet_contractors_2019_0.pdf",
+     "page": 3,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 938.042.739,17 632.314.779,36",
+     "entete_colonnes": "EXERCICE 2019 | EXERCICE 2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -1686,74 +1773,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 930.608134,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 939.995993,
-       "unite_source": "DH",
-       "valeur_source": "939,995,992.52",
-       "document": "Jet_contractors_RFA_2020.pdf",
-       "page": 45,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 939,995,992.52 938,042,739.17",
-       "entete_colonnes": "EXERCICE 2020 | EXERCICE 2019",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 6.715943,
-       "unite_source": "DH",
-       "valeur_source": "6,715,943.44",
-       "document": "Jet_contractors_RFA_2020.pdf",
-       "page": 45,
-       "citation": "* Interet hors groupe hors resultat 2020 6,715,943.44 2,177,543.84",
-       "entete_colonnes": "EXERCICE 2020 | EXERCICE 2019",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 2.671916,
-       "unite_source": "DH",
-       "valeur_source": "2,671,915.92",
-       "document": "Jet_contractors_RFA_2020.pdf",
-       "page": 45,
-       "citation": "* Interet hors groupe / resultat 2020 2,671,915.92 4,538,397.67",
-       "entete_colonnes": "EXERCICE 2020 | EXERCICE 2019",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 930.6
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1017.186201,
@@ -1964,6 +1985,94 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 930.608134,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 939.995993,
+       "unite_source": "DH",
+       "valeur_source": "939,995,992.52",
+       "document": "Jet_contractors_RFA_2020.pdf",
+       "page": 45,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 939,995,992.52 938,042,739.17",
+       "entete_colonnes": "EXERCICE 2020 | EXERCICE 2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 6.715943,
+       "unite_source": "DH",
+       "valeur_source": "6,715,943.44",
+       "document": "Jet_contractors_RFA_2020.pdf",
+       "page": 45,
+       "citation": "* Interet hors groupe hors resultat 2020 6,715,943.44 2,177,543.84",
+       "entete_colonnes": "EXERCICE 2020 | EXERCICE 2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 2.671916,
+       "unite_source": "DH",
+       "valeur_source": "2,671,915.92",
+       "document": "Jet_contractors_RFA_2020.pdf",
+       "page": 45,
+       "citation": "* Interet hors groupe / resultat 2020 2,671,915.92 4,538,397.67",
+       "entete_colonnes": "EXERCICE 2020 | EXERCICE 2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 930.6
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 939.995993,
+     "unite_source": "DH",
+     "valeur_source": "939,995,992.52",
+     "document": "Jet_contractors_RFA_2020.pdf",
+     "page": 45,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 939,995,992.52 938,042,739.17",
+     "entete_colonnes": "EXERCICE 2020 | EXERCICE 2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -2136,71 +2245,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 963.562128,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 974.907655,
-       "unite_source": "DH",
-       "valeur_source": "974 907 654,64",
-       "document": "Jet-Contractors-RFA-2022.pdf",
-       "page": 41,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 996 706 755,41 974 907 654,64",
-       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 9.387859,
-       "unite_source": "DH",
-       "valeur_source": "9 387 859,35",
-       "document": "Jet-Contractors-RFA-2022.pdf",
-       "page": 41,
-       "citation": "Interet hors groupe hors resultat 2022 9 840 067,78 9 387 859,35",
-       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 1.957668,
-       "unite_source": "DH",
-       "valeur_source": "1 957 667,91",
-       "document": "Jet-Contractors-RFA-2022.pdf",
-       "page": 41,
-       "citation": "Interet hors groupe / resultat 2022 1 880 628,74 1 957 667,91",
-       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 963.6
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 972.938129,
@@ -2358,6 +2404,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 963.562128,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 974.907655,
+       "unite_source": "DH",
+       "valeur_source": "974 907 654,64",
+       "document": "Jet-Contractors-RFA-2022.pdf",
+       "page": 41,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 996 706 755,41 974 907 654,64",
+       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 9.387859,
+       "unite_source": "DH",
+       "valeur_source": "9 387 859,35",
+       "document": "Jet-Contractors-RFA-2022.pdf",
+       "page": 41,
+       "citation": "Interet hors groupe hors resultat 2022 9 840 067,78 9 387 859,35",
+       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 1.957668,
+       "unite_source": "DH",
+       "valeur_source": "1 957 667,91",
+       "document": "Jet-Contractors-RFA-2022.pdf",
+       "page": 41,
+       "citation": "Interet hors groupe / resultat 2022 1 880 628,74 1 957 667,91",
+       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 963.6
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 974.907655,
+     "unite_source": "DH",
+     "valeur_source": "974 907 654,64",
+     "document": "Jet-Contractors-RFA-2022.pdf",
+     "page": 41,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 996 706 755,41 974 907 654,64",
+     "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -2494,71 +2624,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 984.986058,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 996.706755,
-       "unite_source": "DH",
-       "valeur_source": "996 706 755,41",
-       "document": "Jet-Contractors-RFA-2022.pdf",
-       "page": 41,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 996 706 755,41 974 907 654,64",
-       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 9.840068,
-       "unite_source": "DH",
-       "valeur_source": "9 840 067,78",
-       "document": "Jet-Contractors-RFA-2022.pdf",
-       "page": 41,
-       "citation": "Interet hors groupe hors resultat 2022 9 840 067,78 9 387 859,35",
-       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 1.880629,
-       "unite_source": "DH",
-       "valeur_source": "1 880 628,74",
-       "document": "Jet-Contractors-RFA-2022.pdf",
-       "page": 41,
-       "citation": "Interet hors groupe / resultat 2022 1 880 628,74 1 957 667,91",
-       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 985.0
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 846.106678,
@@ -2717,6 +2784,90 @@
       "resultat": "absent_ms"
      },
      "note": "Montant retraité : ensuite : 872,08 (rapport annuel 2023 p. 39), 846,11 (rapport annuel 2024 p. 35)."
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 984.986058,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 996.706755,
+       "unite_source": "DH",
+       "valeur_source": "996 706 755,41",
+       "document": "Jet-Contractors-RFA-2022.pdf",
+       "page": 41,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 996 706 755,41 974 907 654,64",
+       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 9.840068,
+       "unite_source": "DH",
+       "valeur_source": "9 840 067,78",
+       "document": "Jet-Contractors-RFA-2022.pdf",
+       "page": 41,
+       "citation": "Interet hors groupe hors resultat 2022 9 840 067,78 9 387 859,35",
+       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 1.880629,
+       "unite_source": "DH",
+       "valeur_source": "1 880 628,74",
+       "document": "Jet-Contractors-RFA-2022.pdf",
+       "page": 41,
+       "citation": "Interet hors groupe / resultat 2022 1 880 628,74 1 957 667,91",
+       "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 985.0
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 996.706755,
+     "unite_source": "DH",
+     "valeur_source": "996 706 755,41",
+     "document": "Jet-Contractors-RFA-2022.pdf",
+     "page": 41,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 996 706 755,41 974 907 654,64",
+     "entete_colonnes": "* Résultat net de l’exercice (2) 24 834 249,01 10 811 415,41",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -2853,71 +3004,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1053.958014,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 1069.55463,
-       "unite_source": "DH",
-       "valeur_source": "1 069 554 629,62",
-       "document": "Jet_contractors_RFA_2024.pdf",
-       "page": 46,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 178 918 998,23 1 069 554 629,62 1 067 969 990,48",
-       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 11.432894,
-       "unite_source": "DH",
-       "valeur_source": "11 432 893,72",
-       "document": "Jet_contractors_RFA_2024.pdf",
-       "page": 46,
-       "citation": "Interet hors groupe hors resultat 2024 17 423 794,79 11 432 893,72",
-       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 4.163722,
-       "unite_source": "DH",
-       "valeur_source": "4 163 722,04",
-       "document": "Jet_contractors_RFA_2024.pdf",
-       "page": 46,
-       "citation": "Interet hors groupe / resultat 2024 3 320 136,93 4 163 722,04",
-       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1054.0
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1001.665791,
@@ -3092,6 +3180,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1053.958014,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 1069.55463,
+       "unite_source": "DH",
+       "valeur_source": "1 069 554 629,62",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 46,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 178 918 998,23 1 069 554 629,62 1 067 969 990,48",
+       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 11.432894,
+       "unite_source": "DH",
+       "valeur_source": "11 432 893,72",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 46,
+       "citation": "Interet hors groupe hors resultat 2024 17 423 794,79 11 432 893,72",
+       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 4.163722,
+       "unite_source": "DH",
+       "valeur_source": "4 163 722,04",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 46,
+       "citation": "Interet hors groupe / resultat 2024 3 320 136,93 4 163 722,04",
+       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1054.0
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1069.55463,
+     "unite_source": "DH",
+     "valeur_source": "1 069 554 629,62",
+     "document": "Jet_contractors_RFA_2024.pdf",
+     "page": 46,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 178 918 998,23 1 069 554 629,62 1 067 969 990,48",
+     "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -3228,71 +3400,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1158.175066,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 1178.918998,
-       "unite_source": "DH",
-       "valeur_source": "1 178 918 998,23",
-       "document": "Jet_contractors_RFA_2024.pdf",
-       "page": 46,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 178 918 998,23 1 069 554 629,62 1 067 969 990,48",
-       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 17.423795,
-       "unite_source": "DH",
-       "valeur_source": "17 423 794,79",
-       "document": "Jet_contractors_RFA_2024.pdf",
-       "page": 46,
-       "citation": "Interet hors groupe hors resultat 2024 17 423 794,79 11 432 893,72",
-       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 3.320137,
-       "unite_source": "DH",
-       "valeur_source": "3 320 136,93",
-       "document": "Jet_contractors_RFA_2024.pdf",
-       "page": 46,
-       "citation": "Interet hors groupe / resultat 2024 3 320 136,93 4 163 722,04",
-       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1158.2
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 999.906417,
@@ -3469,6 +3578,90 @@
       "resultat": "absent_ms"
      },
      "note": "Le rapport annuel 2025 p. 47 donne 997 059 922,92."
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1158.175066,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 1178.918998,
+       "unite_source": "DH",
+       "valeur_source": "1 178 918 998,23",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 46,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 178 918 998,23 1 069 554 629,62 1 067 969 990,48",
+       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 17.423795,
+       "unite_source": "DH",
+       "valeur_source": "17 423 794,79",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 46,
+       "citation": "Interet hors groupe hors resultat 2024 17 423 794,79 11 432 893,72",
+       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 3.320137,
+       "unite_source": "DH",
+       "valeur_source": "3 320 136,93",
+       "document": "Jet_contractors_RFA_2024.pdf",
+       "page": 46,
+       "citation": "Interet hors groupe / resultat 2024 3 320 136,93 4 163 722,04",
+       "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1158.2
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1178.918998,
+     "unite_source": "DH",
+     "valeur_source": "1 178 918 998,23",
+     "document": "Jet_contractors_RFA_2024.pdf",
+     "page": 46,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 178 918 998,23 1 069 554 629,62 1 067 969 990,48",
+     "entete_colonnes": "* Charges à Répartir sur Plusieurs Exercices 670 809,04 1 402 797,97 1 402 797,97 dont Versé . . .",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -3579,74 +3772,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1317.416418,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 1355.341436,
-       "unite_source": "DH",
-       "valeur_source": "1 355 341 435,94",
-       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
-       "page": 61,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 355 341 435,94 1 178 918 998,23",
-       "entete_colonnes": "COMPTES CONSOLIDÉS 2025 : EXERCICE 2025 | EXERCICE 2024",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "RFA 2025 en pages à couches superposées : jetons relus dans le texte de la page ; colonne 2025 (la colonne de droite est 2024)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 35.538061,
-       "unite_source": "DH",
-       "valeur_source": "35 538 061,47",
-       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
-       "page": 61,
-       "citation": "Intérêt hors groupe hors résultat 2025 35 538 061,47 17 423 794,79",
-       "entete_colonnes": "COMPTES CONSOLIDÉS 2025 : EXERCICE 2025 | EXERCICE 2024",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "RFA 2025 en pages à couches superposées : jetons relus dans le texte de la page ; colonne 2025 (la colonne de droite est 2024)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 2.386957,
-       "unite_source": "DH",
-       "valeur_source": "2 386 956,65",
-       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
-       "page": 61,
-       "citation": "Intérêt hors groupe / résultat 2025 2 386 956,65 3 320 136,93",
-       "entete_colonnes": "COMPTES CONSOLIDÉS 2025 : EXERCICE 2025 | EXERCICE 2024",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "RFA 2025 en pages à couches superposées : jetons relus dans le texte de la page ; colonne 2025 (la colonne de droite est 2024)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1317.4
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1647.887561,
@@ -3874,6 +4001,94 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1317.416418,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 1355.341436,
+       "unite_source": "DH",
+       "valeur_source": "1 355 341 435,94",
+       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+       "page": 61,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 355 341 435,94 1 178 918 998,23",
+       "entete_colonnes": "COMPTES CONSOLIDÉS 2025 : EXERCICE 2025 | EXERCICE 2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "RFA 2025 en pages à couches superposées : jetons relus dans le texte de la page ; colonne 2025 (la colonne de droite est 2024)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 35.538061,
+       "unite_source": "DH",
+       "valeur_source": "35 538 061,47",
+       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+       "page": 61,
+       "citation": "Intérêt hors groupe hors résultat 2025 35 538 061,47 17 423 794,79",
+       "entete_colonnes": "COMPTES CONSOLIDÉS 2025 : EXERCICE 2025 | EXERCICE 2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "RFA 2025 en pages à couches superposées : jetons relus dans le texte de la page ; colonne 2025 (la colonne de droite est 2024)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 2.386957,
+       "unite_source": "DH",
+       "valeur_source": "2 386 956,65",
+       "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+       "page": 61,
+       "citation": "Intérêt hors groupe / résultat 2025 2 386 956,65 3 320 136,93",
+       "entete_colonnes": "COMPTES CONSOLIDÉS 2025 : EXERCICE 2025 | EXERCICE 2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "RFA 2025 en pages à couches superposées : jetons relus dans le texte de la page ; colonne 2025 (la colonne de droite est 2024)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1317.4
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1355.341436,
+     "unite_source": "DH",
+     "valeur_source": "1 355 341 435,94",
+     "document": "Jet_Contractors_RFA_2025_compressed.pdf",
+     "page": 61,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 355 341 435,94 1 178 918 998,23",
+     "entete_colonnes": "COMPTES CONSOLIDÉS 2025 : EXERCICE 2025 | EXERCICE 2024",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "note": "RFA 2025 en pages à couches superposées : jetons relus dans le texte de la page ; colonne 2025 (la colonne de droite est 2024)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -3974,73 +4189,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 890.778422,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 894.443903,
-       "unite_source": "DH",
-       "valeur_source": "894 443 902,60",
-       "document": "Jet_contractors_conso_S1_19_0.pdf",
-       "page": 1,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 894 443 902,60 632 314 779,36",
-       "entete_colonnes": "30/06/2019 | 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 2.177544,
-       "unite_source": "DH",
-       "valeur_source": "2 177 543,84",
-       "document": "Jet_contractors_conso_S1_19_0.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe hors resultat 2 177 543,84",
-       "entete_colonnes": "30/06/2019 | 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 1.487937,
-       "unite_source": "DH",
-       "valeur_source": "1 487 936,59",
-       "document": "Jet_contractors_conso_S1_19_0.pdf",
-       "page": 1,
-       "citation": "Interet hors groupe / resultat 1 487 936,59",
-       "entete_colonnes": "30/06/2019 | 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 529.912587,
@@ -4200,6 +4350,93 @@
      "controle_ms": {
       "resultat": "ms_indique_non_publie"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 890.778422,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 894.443903,
+       "unite_source": "DH",
+       "valeur_source": "894 443 902,60",
+       "document": "Jet_contractors_conso_S1_19_0.pdf",
+       "page": 1,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 894 443 902,60 632 314 779,36",
+       "entete_colonnes": "30/06/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 2.177544,
+       "unite_source": "DH",
+       "valeur_source": "2 177 543,84",
+       "document": "Jet_contractors_conso_S1_19_0.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe hors resultat 2 177 543,84",
+       "entete_colonnes": "30/06/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 1.487937,
+       "unite_source": "DH",
+       "valeur_source": "1 487 936,59",
+       "document": "Jet_contractors_conso_S1_19_0.pdf",
+       "page": 1,
+       "citation": "Interet hors groupe / resultat 1 487 936,59",
+       "entete_colonnes": "30/06/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 894.443903,
+     "unite_source": "DH",
+     "valeur_source": "894 443 902,60",
+     "document": "Jet_contractors_conso_S1_19_0.pdf",
+     "page": 1,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 894 443 902,60 632 314 779,36",
+     "entete_colonnes": "30/06/2019 | 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -4319,71 +4556,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 951.220084,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 957.37689,
-       "unite_source": "DH",
-       "valeur_source": "957 376 890,33",
-       "document": "Jet_contractors_RFS_juin_2020.pdf",
-       "page": 26,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 957 376 890,33 938 042 739,17",
-       "entete_colonnes": "30/06/2020 31/12/2019",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 6.715943,
-       "unite_source": "DH",
-       "valeur_source": "6 715 943,44",
-       "document": "Jet_contractors_RFS_juin_2020.pdf",
-       "page": 26,
-       "citation": "Interet hors groupe hors resultat S1 2020 6 715 943,44 2 177 543,84",
-       "entete_colonnes": "30/06/2020 31/12/2019",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": -0.559137,
-       "unite_source": "DH",
-       "valeur_source": "-559 136,56",
-       "document": "Jet_contractors_RFS_juin_2020.pdf",
-       "page": 26,
-       "citation": "Interet hors groupe / resultat S1 2020 - 559 136,56 4 538 397,67",
-       "entete_colonnes": "30/06/2020 31/12/2019",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie",
-      "ms_brut": "n.p."
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 915.135822,
@@ -4542,6 +4716,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 951.220084,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 957.37689,
+       "unite_source": "DH",
+       "valeur_source": "957 376 890,33",
+       "document": "Jet_contractors_RFS_juin_2020.pdf",
+       "page": 26,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 957 376 890,33 938 042 739,17",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 6.715943,
+       "unite_source": "DH",
+       "valeur_source": "6 715 943,44",
+       "document": "Jet_contractors_RFS_juin_2020.pdf",
+       "page": 26,
+       "citation": "Interet hors groupe hors resultat S1 2020 6 715 943,44 2 177 543,84",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": -0.559137,
+       "unite_source": "DH",
+       "valeur_source": "-559 136,56",
+       "document": "Jet_contractors_RFS_juin_2020.pdf",
+       "page": 26,
+       "citation": "Interet hors groupe / resultat S1 2020 - 559 136,56 4 538 397,67",
+       "entete_colonnes": "30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 957.37689,
+     "unite_source": "DH",
+     "valeur_source": "957 376 890,33",
+     "document": "Jet_contractors_RFS_juin_2020.pdf",
+     "page": 26,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 957 376 890,33 938 042 739,17",
+     "entete_colonnes": "30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -4661,71 +4919,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 899.074168,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 908.761868,
-       "unite_source": "DH",
-       "valeur_source": "908 761 867,83",
-       "document": "JET_CONTRACTORS_RFS_2021.pdf",
-       "page": 12,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 908 761 867,83 939 995 992,52 * Achats Consommés de Matières et Fournitures (2)",
-       "entete_colonnes": "FONDS PROPRES: Nature EXERCICE S1 2021 EXERCICE S1 2020 EXERCICE 2020",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 9.329406,
-       "unite_source": "DH",
-       "valeur_source": "9 329 406,05",
-       "document": "JET_CONTRACTORS_RFS_2021.pdf",
-       "page": 12,
-       "citation": "Intérêt hors groupe hors résultat S1 2021 9 329 406,05 6 715 943,44 II -CHARGES D’EXPLOITATION:",
-       "entete_colonnes": "FONDS PROPRES: Nature EXERCICE S1 2021 EXERCICE S1 2020 EXERCICE 2020",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 0.358294,
-       "unite_source": "DH",
-       "valeur_source": "358 293,75",
-       "document": "JET_CONTRACTORS_RFS_2021.pdf",
-       "page": 12,
-       "citation": "Intérêt hors groupe / résultat S1 2021 358 293,75 2 671 915,92 * Achats Revendus de Marchandises (2",
-       "entete_colonnes": "FONDS PROPRES: Nature EXERCICE S1 2021 EXERCICE S1 2020 EXERCICE 2020",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie",
-      "ms_brut": "n.p."
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1204.885106,
@@ -4865,6 +5060,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 899.074168,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 908.761868,
+       "unite_source": "DH",
+       "valeur_source": "908 761 867,83",
+       "document": "JET_CONTRACTORS_RFS_2021.pdf",
+       "page": 12,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 908 761 867,83 939 995 992,52 * Achats Consommés de Matières et Fournitures (2)",
+       "entete_colonnes": "FONDS PROPRES: Nature EXERCICE S1 2021 EXERCICE S1 2020 EXERCICE 2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 9.329406,
+       "unite_source": "DH",
+       "valeur_source": "9 329 406,05",
+       "document": "JET_CONTRACTORS_RFS_2021.pdf",
+       "page": 12,
+       "citation": "Intérêt hors groupe hors résultat S1 2021 9 329 406,05 6 715 943,44 II -CHARGES D’EXPLOITATION:",
+       "entete_colonnes": "FONDS PROPRES: Nature EXERCICE S1 2021 EXERCICE S1 2020 EXERCICE 2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 0.358294,
+       "unite_source": "DH",
+       "valeur_source": "358 293,75",
+       "document": "JET_CONTRACTORS_RFS_2021.pdf",
+       "page": 12,
+       "citation": "Intérêt hors groupe / résultat S1 2021 358 293,75 2 671 915,92 * Achats Revendus de Marchandises (2",
+       "entete_colonnes": "FONDS PROPRES: Nature EXERCICE S1 2021 EXERCICE S1 2020 EXERCICE 2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 908.761868,
+     "unite_source": "DH",
+     "valeur_source": "908 761 867,83",
+     "document": "JET_CONTRACTORS_RFS_2021.pdf",
+     "page": 12,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 908 761 867,83 939 995 992,52 * Achats Consommés de Matières et Fournitures (2)",
+     "entete_colonnes": "FONDS PROPRES: Nature EXERCICE S1 2021 EXERCICE S1 2020 EXERCICE 2020",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -4965,73 +5244,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 973.856006,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 986.211183,
-       "unite_source": "DH",
-       "valeur_source": "986 211 183,05",
-       "document": "Jet_contractors_RFS_juin_22.pdf",
-       "page": 14,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A) 986 211 183,05 974 907 654,64",
-       "entete_colonnes": "EXERCICE S1 2022 | EXERCICE 2021",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 11.345527,
-       "unite_source": "DH",
-       "valeur_source": "11 345 527,26",
-       "document": "Jet_contractors_RFS_juin_22.pdf",
-       "page": 14,
-       "citation": "* Intérêt hors groupe hors résultat S1 2022 11 345 527,26 9 387 859,35",
-       "entete_colonnes": "EXERCICE S1 2022 | EXERCICE 2021",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 1.00965,
-       "unite_source": "DH",
-       "valeur_source": "1 009 650,09",
-       "document": "Jet_contractors_RFS_juin_22.pdf",
-       "page": 14,
-       "citation": "* Intérêt hors groupe / résultat S1 2022 1 009 650,09 1 957 667,91",
-       "entete_colonnes": "EXERCICE S1 2022 | EXERCICE 2021",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "note": "lu sur le rendu de la page (états en image)",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "absent_ms"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1061.371886,
@@ -5233,6 +5447,93 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 973.856006,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 986.211183,
+       "unite_source": "DH",
+       "valeur_source": "986 211 183,05",
+       "document": "Jet_contractors_RFS_juin_22.pdf",
+       "page": 14,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A) 986 211 183,05 974 907 654,64",
+       "entete_colonnes": "EXERCICE S1 2022 | EXERCICE 2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 11.345527,
+       "unite_source": "DH",
+       "valeur_source": "11 345 527,26",
+       "document": "Jet_contractors_RFS_juin_22.pdf",
+       "page": 14,
+       "citation": "* Intérêt hors groupe hors résultat S1 2022 11 345 527,26 9 387 859,35",
+       "entete_colonnes": "EXERCICE S1 2022 | EXERCICE 2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 1.00965,
+       "unite_source": "DH",
+       "valeur_source": "1 009 650,09",
+       "document": "Jet_contractors_RFS_juin_22.pdf",
+       "page": 14,
+       "citation": "* Intérêt hors groupe / résultat S1 2022 1 009 650,09 1 957 667,91",
+       "entete_colonnes": "EXERCICE S1 2022 | EXERCICE 2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "note": "lu sur le rendu de la page (états en image)",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 986.211183,
+     "unite_source": "DH",
+     "valeur_source": "986 211 183,05",
+     "document": "Jet_contractors_RFS_juin_22.pdf",
+     "page": 14,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A) 986 211 183,05 974 907 654,64",
+     "entete_colonnes": "EXERCICE S1 2022 | EXERCICE 2021",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "note": "lu sur le rendu de la page (états en image)",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -5352,71 +5653,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1009.749407,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 1023.308532,
-       "unite_source": "DH",
-       "valeur_source": "1 023 308 532,37",
-       "document": "Jet_contractors_RFS_S1_23.pdf",
-       "page": 26,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 023 308 532,37 996 706 755,41",
-       "entete_colonnes": "* Résultat net de l'exercice (2) 24 483 763,90 24 834 249,01",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 11.368694,
-       "unite_source": "DH",
-       "valeur_source": "11 368 693,72",
-       "document": "Jet_contractors_RFS_S1_23.pdf",
-       "page": 26,
-       "citation": "Interet hors groupe hors resultat S1 2023 11 368 693,72 9 840 067,78",
-       "entete_colonnes": "* Résultat net de l'exercice (2) 24 483 763,90 24 834 249,01",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 2.190431,
-       "unite_source": "DH",
-       "valeur_source": "2 190 430,65",
-       "document": "Jet_contractors_RFS_S1_23.pdf",
-       "page": 26,
-       "citation": "Interet hors groupe / resultat S1 2023 2 190 430,65 1 880 628,74",
-       "entete_colonnes": "* Résultat net de l'exercice (2) 24 483 763,90 24 834 249,01",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie",
-      "ms_brut": "n.p."
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1041.26993,
@@ -5573,6 +5811,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1009.749407,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 1023.308532,
+       "unite_source": "DH",
+       "valeur_source": "1 023 308 532,37",
+       "document": "Jet_contractors_RFS_S1_23.pdf",
+       "page": 26,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 023 308 532,37 996 706 755,41",
+       "entete_colonnes": "* Résultat net de l'exercice (2) 24 483 763,90 24 834 249,01",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 11.368694,
+       "unite_source": "DH",
+       "valeur_source": "11 368 693,72",
+       "document": "Jet_contractors_RFS_S1_23.pdf",
+       "page": 26,
+       "citation": "Interet hors groupe hors resultat S1 2023 11 368 693,72 9 840 067,78",
+       "entete_colonnes": "* Résultat net de l'exercice (2) 24 483 763,90 24 834 249,01",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 2.190431,
+       "unite_source": "DH",
+       "valeur_source": "2 190 430,65",
+       "document": "Jet_contractors_RFS_S1_23.pdf",
+       "page": 26,
+       "citation": "Interet hors groupe / resultat S1 2023 2 190 430,65 1 880 628,74",
+       "entete_colonnes": "* Résultat net de l'exercice (2) 24 483 763,90 24 834 249,01",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1023.308532,
+     "unite_source": "DH",
+     "valeur_source": "1 023 308 532,37",
+     "document": "Jet_contractors_RFS_S1_23.pdf",
+     "page": 26,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 023 308 532,37 996 706 755,41",
+     "entete_colonnes": "* Résultat net de l'exercice (2) 24 483 763,90 24 834 249,01",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -5661,71 +5983,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1123.770039,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 1139.844373,
-       "unite_source": "DH",
-       "valeur_source": "1 139 844 373,08",
-       "document": "Jet_Contractors_RFS_juin_24.pdf",
-       "page": 15,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): - 1 139 844 373,08 F- - 1 069 554 629,62 F- * Autres Charges d'Exploitation",
-       "entete_colonnes": "* Résultat net de l'exercice (2) - 89 212 406,77 €- - 68 924 795,09 F-",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 11.87876,
-       "unite_source": "DH",
-       "valeur_source": "11 878 759,68",
-       "document": "Jet_Contractors_RFS_juin_24.pdf",
-       "page": 15,
-       "citation": "Interet hors groupe hors resultat S1 2024 - 11 878 759,68 €- - 11 432 893,72 F- N *",
-       "entete_colonnes": "* Résultat net de l'exercice (2) - 89 212 406,77 €- - 68 924 795,09 F-",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 4.195574,
-       "unite_source": "DH",
-       "valeur_source": "4 195 573,98",
-       "document": "Jet_Contractors_RFS_juin_24.pdf",
-       "page": 15,
-       "citation": "Interet hors groupe / resultat S1 2024 - 4 195 573,98 €- - 4 163 722,04 F-",
-       "entete_colonnes": "* Résultat net de l'exercice (2) - 89 212 406,77 €- - 68 924 795,09 F-",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie",
-      "ms_brut": "n.p."
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 865.253912,
@@ -5950,6 +6209,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1123.770039,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 1139.844373,
+       "unite_source": "DH",
+       "valeur_source": "1 139 844 373,08",
+       "document": "Jet_Contractors_RFS_juin_24.pdf",
+       "page": 15,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): - 1 139 844 373,08 F- - 1 069 554 629,62 F- * Autres Charges d'Exploitation",
+       "entete_colonnes": "* Résultat net de l'exercice (2) - 89 212 406,77 €- - 68 924 795,09 F-",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 11.87876,
+       "unite_source": "DH",
+       "valeur_source": "11 878 759,68",
+       "document": "Jet_Contractors_RFS_juin_24.pdf",
+       "page": 15,
+       "citation": "Interet hors groupe hors resultat S1 2024 - 11 878 759,68 €- - 11 432 893,72 F- N *",
+       "entete_colonnes": "* Résultat net de l'exercice (2) - 89 212 406,77 €- - 68 924 795,09 F-",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 4.195574,
+       "unite_source": "DH",
+       "valeur_source": "4 195 573,98",
+       "document": "Jet_Contractors_RFS_juin_24.pdf",
+       "page": 15,
+       "citation": "Interet hors groupe / resultat S1 2024 - 4 195 573,98 €- - 4 163 722,04 F-",
+       "entete_colonnes": "* Résultat net de l'exercice (2) - 89 212 406,77 €- - 68 924 795,09 F-",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1139.844373,
+     "unite_source": "DH",
+     "valeur_source": "1 139 844 373,08",
+     "document": "Jet_Contractors_RFS_juin_24.pdf",
+     "page": 15,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): - 1 139 844 373,08 F- - 1 069 554 629,62 F- * Autres Charges d'Exploitation",
+     "entete_colonnes": "* Résultat net de l'exercice (2) - 89 212 406,77 €- - 68 924 795,09 F-",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -6038,71 +6381,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1237.262214,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 1254.173065,
-       "unite_source": "DH",
-       "valeur_source": "1 254 173 064,52",
-       "document": "Jet_Contractors_RFS_S1_25.pdf",
-       "page": 15,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): - 1 254 173 064,52 F- - 1 178 918 998,23 F- * Autres Charges d'Expl",
-       "entete_colonnes": null,
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 14.455697,
-       "unite_source": "DH",
-       "valeur_source": "14 455 697,13",
-       "document": "Jet_Contractors_RFS_S1_25.pdf",
-       "page": 15,
-       "citation": "Interet hors groupe hors resultat S1 2025 - 14 455 697,13 €- - 17 423 794,79 F- O * Autres Charges Externes",
-       "entete_colonnes": null,
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 2.455154,
-       "unite_source": "DH",
-       "valeur_source": "2 455 153,67",
-       "document": "Jet_Contractors_RFS_S1_25.pdf",
-       "page": 15,
-       "citation": "Interet hors groupe / resultat S1 2025 - 2 455 153,67 €- - 3 320 136,93 F-",
-       "entete_colonnes": null,
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "ms_indique_non_publie",
-      "ms_brut": "n.p."
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1540.784109,
@@ -6311,6 +6591,90 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1237.262214,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 1254.173065,
+       "unite_source": "DH",
+       "valeur_source": "1 254 173 064,52",
+       "document": "Jet_Contractors_RFS_S1_25.pdf",
+       "page": 15,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): - 1 254 173 064,52 F- - 1 178 918 998,23 F- * Autres Charges d'Expl",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 14.455697,
+       "unite_source": "DH",
+       "valeur_source": "14 455 697,13",
+       "document": "Jet_Contractors_RFS_S1_25.pdf",
+       "page": 15,
+       "citation": "Interet hors groupe hors resultat S1 2025 - 14 455 697,13 €- - 17 423 794,79 F- O * Autres Charges Externes",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 2.455154,
+       "unite_source": "DH",
+       "valeur_source": "2 455 153,67",
+       "document": "Jet_Contractors_RFS_S1_25.pdf",
+       "page": 15,
+       "citation": "Interet hors groupe / resultat S1 2025 - 2 455 153,67 €- - 3 320 136,93 F-",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "ms_indique_non_publie",
+      "ms_brut": "n.p."
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1254.173065,
+     "unite_source": "DH",
+     "valeur_source": "1 254 173 064,52",
+     "document": "Jet_Contractors_RFS_S1_25.pdf",
+     "page": 15,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): - 1 254 173 064,52 F- - 1 178 918 998,23 F- * Autres Charges d'Expl",
+     "entete_colonnes": null,
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+     }
     }
    }
   },
@@ -6399,71 +6763,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1342.739914,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
-     "statut": "calcule_depuis_composantes_publiees",
-     "composantes": {
-      "total_capitaux_propres": {
-       "valeur_mdh": 1389.481232,
-       "unite_source": "DH",
-       "valeur_source": "1 389 481 231,63",
-       "document": "Jet_Contractors_RFS_S1_26_0.pdf",
-       "page": 12,
-       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 389 481 231,63 1 355 341 435,94 Total II:",
-       "entete_colonnes": "EXERCICE S1 2026 EXERCICE 2025 EXERCICE S1 2026 EXERCICE S1 2025 EXERCICE 2025",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_hors_resultat": {
-       "valeur_mdh": 34.653669,
-       "unite_source": "DH",
-       "valeur_source": "34 653 668,81",
-       "document": "Jet_Contractors_RFS_S1_26_0.pdf",
-       "page": 12,
-       "citation": "Intérêt hors groupe hors résultat S1 2026 34 653 668,81 35 538 061,47",
-       "entete_colonnes": "EXERCICE S1 2026 EXERCICE 2025 EXERCICE S1 2026 EXERCICE S1 2025 EXERCICE 2025",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      },
-      "interets_hors_groupe_resultat": {
-       "valeur_mdh": 12.087649,
-       "unite_source": "DH",
-       "valeur_source": "12 087 648,54",
-       "document": "Jet_Contractors_RFS_S1_26_0.pdf",
-       "page": 12,
-       "citation": "Intérêt hors groupe / résultat S1 2026 12 087 648,54 2 386 956,65",
-       "entete_colonnes": "EXERCICE S1 2026 EXERCICE 2025 EXERCICE S1 2026 EXERCICE S1 2025 EXERCICE 2025",
-       "perimetre": "consolide",
-       "referentiel": "normes marocaines (CNC) — comptes consolidés",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
-       }
-      }
-     },
-     "composantes_incluses": {
-      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
-      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
-      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
-     },
-     "composantes_exclues": [],
-     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
-     "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1342.7
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1887.689964,
@@ -6676,6 +6977,90 @@
      },
      "controle_ms": {
       "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1342.739914,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "total des capitaux propres (A) − intérêts hors groupe hors résultat − intérêts hors groupe / résultat (bilan consolidé passif)",
+     "statut": "calcule_depuis_composantes_publiees",
+     "composantes": {
+      "total_capitaux_propres": {
+       "valeur_mdh": 1389.481232,
+       "unite_source": "DH",
+       "valeur_source": "1 389 481 231,63",
+       "document": "Jet_Contractors_RFS_S1_26_0.pdf",
+       "page": 12,
+       "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 389 481 231,63 1 355 341 435,94 Total II:",
+       "entete_colonnes": "EXERCICE S1 2026 EXERCICE 2025 EXERCICE S1 2026 EXERCICE S1 2025 EXERCICE 2025",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_hors_resultat": {
+       "valeur_mdh": 34.653669,
+       "unite_source": "DH",
+       "valeur_source": "34 653 668,81",
+       "document": "Jet_Contractors_RFS_S1_26_0.pdf",
+       "page": 12,
+       "citation": "Intérêt hors groupe hors résultat S1 2026 34 653 668,81 35 538 061,47",
+       "entete_colonnes": "EXERCICE S1 2026 EXERCICE 2025 EXERCICE S1 2026 EXERCICE S1 2025 EXERCICE 2025",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      },
+      "interets_hors_groupe_resultat": {
+       "valeur_mdh": 12.087649,
+       "unite_source": "DH",
+       "valeur_source": "12 087 648,54",
+       "document": "Jet_Contractors_RFS_S1_26_0.pdf",
+       "page": 12,
+       "citation": "Intérêt hors groupe / résultat S1 2026 12 087 648,54 2 386 956,65",
+       "entete_colonnes": "EXERCICE S1 2026 EXERCICE 2025 EXERCICE S1 2026 EXERCICE S1 2025 EXERCICE 2025",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines (CNC) — comptes consolidés",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
+      }
+     },
+     "composantes_incluses": {
+      "total_capitaux_propres": "TOTAL DES CAPITAUX PROPRES (A) (minoritaires compris)",
+      "interets_hors_groupe_hors_resultat": "intérêts hors groupe hors résultat (en déduction)",
+      "interets_hors_groupe_resultat": "intérêts hors groupe / résultat (en déduction)"
+     },
+     "composantes_exclues": [],
+     "note": "le bilan consolidé n'imprime pas de total « part du groupe » : total des capitaux propres moins les deux lignes d'intérêts hors groupe",
+     "controle_ms": {
+      "resultat": "concordant",
+      "ms_valeur": 1342.7
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1389.481232,
+     "unite_source": "DH",
+     "valeur_source": "1 389 481 231,63",
+     "document": "Jet_Contractors_RFS_S1_26_0.pdf",
+     "page": 12,
+     "citation": "TOTAL DES CAPITAUX PROPRES (A): 1 389 481 231,63 1 355 341 435,94 Total II:",
+     "entete_colonnes": "EXERCICE S1 2026 EXERCICE 2025 EXERCICE S1 2026 EXERCICE S1 2025 EXERCICE 2025",
+     "perimetre": "consolide",
+     "referentiel": "normes marocaines (CNC) — comptes consolidés",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
      }
     }
    }
@@ -6916,7 +7301,7 @@
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 190,
+  "remplies": 172,
   "supplementaires_remplis": 0,
   "ecarts_ms_screener": 0,
   "note": "Dette nette : définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris quand la pièce les chiffre, moins trésorerie et titres de placement) ; les phrases qui suivent et décrivent une autre formule sont l'historique d'avant cette date. Comptes consolidés de Jet Contractors (BTP) en normes marocaines (CNC, modèle normal), en dirhams exacts (DH). RNPG = ligne « Résultat Part du Groupe » (ou « Résultat net de l'exercice » du bilan), minoritaires = « Résultat Part des Intérêts Minoritaires ». Colonnes : le RFA 2024 imprime trois colonnes (2024, 2023, 2023 PROFORMA) et le dépôt 2018 trois (2018, 2017, 2017 PROFORMA) : jamais la proforma ; les S1 impriment « S1 N, S1 N-1, exercice N-1 ». FY2016, FY2018, FY2019, FY2020, S1 2019, S1 2022 et les flux de FY2021, S1 2024, S1 2025, FY2025, S1 2026 : lus sur le rendu des pages (images ou texte superposé), chaque tableau de flux bouclant avec la variation de trésorerie. FY2021 (hors flux) et FY2023 sont des colonnes comparatives (RFA 2022, RFA 2024). FY2025 (hors flux) : RFA en texte superposé, jetons relus dans le texte de page. Capitaux propres part du groupe = total des capitaux propres (A) − intérêts hors groupe ; dette nette = dettes de financement (C) + trésorerie passif − trésorerie actif, crédit-bail hors bilan. EBE = « Excédent brut d'exploitation » de l'état des soldes de gestion consolidé, publié pour les seuls exercices. Nombre d'actions : 2 400 000 (2018), 2 972 380 (2019-2020), 3 029 522 depuis 2021 (nominal 50 DH), ne jamais étendre en arrière. Dividendes : ceux de la société mère. Flux 2017 : colonne décalée d'une ligne, total d'exploitation 40 974 318,40 imprimé sur la ligne d'en-tête des flux d'investissement (boucle au centime, et confirmé par la colonne 2017 du dépôt 2018)."

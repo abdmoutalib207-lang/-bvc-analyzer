@@ -279,7 +279,9 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
         lignes.append({"cle": "ca", "libelle": lib_ca, "unite": "MDH", "s1_2025": ca25, "s1_2026": ca26,
                        "variation_pct": v, "variation_motif": m, "source": 0})
 
-    eb = ebitda or {}
+    # 24/12/2026 : seul un EBITDA publié par la société s'affiche ; notre addition
+    # « résultat opérationnel + dotations » (TotalEnergies) est retirée.
+    eb = ebitda if (ebitda or {}).get("base_ebitda") == "publié" else {}
     e25 = (eb.get("ebitda_s1_2025") or {}).get("valeur")
     e26 = (eb.get("ebitda_s1_2026") or {}).get("valeur")
     if e25 is not None or e26 is not None:
@@ -290,9 +292,7 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
                         "releve": f"{SOURCE_EBITDA} › titres › {ticker}",
                         "formule": (eb.get("ebitda_s1_2026") or {}).get("formule")})
         v, m = _variation_pct(e25, e26)
-        lib = ("EBITDA publié" if eb.get("base_ebitda") == "publié"
-               else "EBITDA (résultat opérationnel + dotations)")
-        lignes.append({"cle": "ebitda", "libelle": lib, "unite": "MDH", "s1_2025": e25, "s1_2026": e26,
+        lignes.append({"cle": "ebitda", "libelle": "EBITDA publié", "unite": "MDH", "s1_2025": e25, "s1_2026": e26,
                        "variation_pct": v, "variation_motif": m, "source": len(sources) - 1})
 
     r25, r26 = releve.get("rnpg_s1_2025"), releve.get("rnpg_s1_2026")

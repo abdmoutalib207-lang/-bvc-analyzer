@@ -47,8 +47,9 @@ def bilan_titre(dossier: dict) -> dict:
             c = p["donnees"].get(k) or {}
             if c.get("valeur_mdh") is not None:
                 remplies += 1
-            elif k == "dette_nette_publiee" and dossier.get("recherche_dette_publiee"):
-                definitives += 1          # cherchée dans les documents, la société n'en publie pas
+            elif k == "dette_nette_publiee" and (dossier.get("archetype") in ("bank", "insurance")
+                                                 or dossier.get("recherche_dette_publiee")):
+                definitives += 1          # sans objet pour une banque ou un assureur ; cherchée dans les documents, la société n'en publie pas
             elif a_reprendre(c.get("raison_null")):
                 reprendre.append((nom, k))
             else:

@@ -143,7 +143,7 @@ def test_chaque_valeur_a_document_page_citation(t):
             assert c["s"] in ("p", "c"), ou
             source(c, ou)
             assert c.get("u") or docs[c["d"]].get("un"), f"{ou} : unité imprimée"
-    assert n > (60 if t == "SMI" else 40 if t in ("CMGP", "T2S", "PPM", "AGM", "DTT", "REB", "LBG", "NRJ", "LPH", "WTC") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # LBG : Retail Holding, introduit en décembre 2026, trois exercices et deux semestres dans le prospectus ; NRJ, LPH, WTC : introduits en novembre et décembre 2026, même cas ; T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; DTT : introduit en bourse en juillet 2022, cinq exercices et six semestres, comptes sociaux ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025 ; REB : société de participations sans chiffre d'affaires, comptes sociaux ; AGM (lot 12) : états consolidés en pages image lus pour FY2019-FY2022 seulement, communiqués pour le reste
+    assert n > (60 if t == "SMI" else 40 if t in ("CMGP", "T2S", "PPM", "AGM", "DTT", "REB", "LBG", "NRJ", "LPH", "WTC", "SLM") else 20 if t in ("CASH", "SGTM", "VCNE") else 100), "le lot porte plus de cent valeurs par titre"   # LBG : Retail Holding, introduit en décembre 2026, trois exercices et deux semestres dans le prospectus ; NRJ, LPH, WTC : introduits en novembre et décembre 2026, même cas ; SLM : comptes sociaux depuis 2019, additions retirées le 24/12/2026 ; T2S : introduit en bourse en juillet 2026, trois exercices et deux semestres ; DTT : introduit en bourse en juillet 2022, cinq exercices et six semestres, comptes sociaux ; SMI : comptes sociaux, moins de lignes ; CMGP : introduit en bourse en 2025, quatre périodes seulement ; CASH, SGTM : introduits en décembre 2025, deux exercices et deux semestres seulement ; VCNE : juillet 2025 ; REB : société de participations sans chiffre d'affaires, comptes sociaux ; AGM (lot 12) : états consolidés en pages image lus pour FY2019-FY2022 seulement, communiqués pour le reste
 
 
 # ── 4. fidélité au relevé, cellule par cellule ──────────────────────────────
@@ -205,7 +205,7 @@ def test_fidelite_au_releve_cellule_par_cellule(t):
     # Rien d'oublié : toute cellule du relevé est publiée, sauf une ligne « sans objet » partout.
     for k, p in rel["periodes"].items():
         for cle, d in p["donnees"].items():
-            if (k, cle) in vus or cle == "dette_nette":    # notre ancien calcul : trace interne, jamais publiée
+            if (k, cle) in vus or cle in ("dette_nette", "capitaux_propres_pg_somme"):    # nos calculs : trace interne, jamais publiée
                 continue
             assert cle not in lignes and d.get("valeur_mdh") is None \
                 and d["raison_null"].startswith("sans objet"), f"{t} {k} {cle} : cellule du relevé non publiée"
@@ -422,3 +422,28 @@ def test_exercice_court_sans_variation():
     # les semestres de six mois gardent leur variation
     s = _publie("LPH")["vues"]["semestriel"]["cellules"]["chiffre_affaires"]
     assert "g" in s[-1]
+
+
+# ── 24/12/2026 : plus aucune addition faite par nous dans les états publiés ─────────────────────
+
+@pytest.mark.parametrize("t", TITRES)
+def test_aucune_addition_de_bvc_analyzer_n_est_publiee(t):
+    """« Il ne faut pas inventer des chiffres » : un chiffre affiché est imprimé par la société.
+    Seules les marges (rapport de deux chiffres imprimés) sont calculées."""
+    calcules = [(per["cle"], cle) for _v, cle, _i, per, c in _cellules(_publie(t)) if c.get("s") == "k"]
+    assert not calcules, (t, calcules)
+
+
+def test_la_somme_interne_ne_sort_jamais():
+    for t in TITRES:
+        assert "capitaux_propres_pg_somme" not in {l["cle"] for l in _publie(t)["lignes"]}, t
+
+
+def test_fonds_propres_pour_ratio():
+    from pipeline.fonds_propres_ratio import fonds_propres_pour_ratio as f
+    somme, imprime = {"valeur_mdh": 90.0}, {"valeur_mdh": 100.0}
+    assert f({"capitaux_propres_part_groupe": imprime, "capitaux_propres_pg_somme": somme}) is imprime
+    assert f({"capitaux_propres_part_groupe": {"valeur_mdh": None}, "capitaux_propres_pg_somme": somme}) is somme
+    autre = {**imprime, "base_differente_des_ratios": True}
+    assert f({"capitaux_propres_part_groupe": autre, "capitaux_propres_pg_somme": somme}) is somme
+    assert f({}) == {}

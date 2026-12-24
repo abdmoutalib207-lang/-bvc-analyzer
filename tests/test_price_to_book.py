@@ -202,10 +202,11 @@ def test_les_nombres_d_actions_de_l_operateur_declares_sont_les_seuls(faits):
 def _bilan_cite_au_dossier(ticker, au):
     """Le dossier porte-t-il, à la date `au`, des fonds propres avec document et page ?"""
     p = RACINE / "datasets" / "etats_financiers" / f"{ticker}.json"
+    from pipeline.fonds_propres_ratio import fonds_propres_pour_ratio
     if not au or not p.exists():
         return False
     for per in json.loads(p.read_text(encoding="utf-8"))["periodes"].values():
-        c = (per.get("donnees") or {}).get("capitaux_propres_part_groupe") or {}
+        c = fonds_propres_pour_ratio(per.get("donnees") or {})
         if per.get("cloture") == au and c.get("valeur_mdh") is not None:
             pieces = [c] if c.get("document") else list((c.get("composantes") or {}).values())
             return any(x.get("document") and x.get("page") for x in pieces)

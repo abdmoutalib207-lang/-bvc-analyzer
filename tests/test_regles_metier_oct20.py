@@ -122,23 +122,15 @@ from pipeline.ratios_financiers import calculer_bilan  # noqa: E402
 FAITS = json.loads((RACINE / "pipeline" / "faits_financiers.json").read_text(encoding="utf-8"))
 
 
-def test_h_cmt_borne_superieure_sur_piece():
-    r = FOND["CMT"]["ratios_publies"]["dette_nette_ebitda"]
-    # dette nette publiée 70 ÷ 387,848 = 0,18048 → arrondi VERS LE HAUT : 0,1805 (sous le seuil de 0,5)
-    assert (r["valeur"], r["borne"]) == (0.1805, "supérieure") and r["valeur"] >= 70 / 387.848
-    from pipeline.smart_money.fond_score import detail_fond_score
-    d = detail_fond_score("CMT", FOND, per_publie=21.9, croissance_sourcee=True)
-    b = d["composantes"]["bilan"]
-    assert b["note"] == 9.0 and "≤ 0.1805" in b["mesure"] and "borne" in b["mesure"] and "valeur)" in b["mesure"]
-    assert d["note"] == 8.4    # (8,5×0,4 + 10×0,3 + 5,5×0,2 + 9,0×0,1) ÷ 1
-
-
-def test_h_pas_de_borne_si_le_palier_change():
-    import copy
-    e = copy.deepcopy(FAITS["CMT"])
-    e["_controles_ratios_2025"]["ebitda_borne_inferieure"]["valeur"] = 50.0   # 70 ÷ 50 = 1,4 : 8,5 → 7,0
-    rb, non = calculer_bilan(e, {"valeur_mdh": 70.0})
-    assert "dette_nette_ebitda" not in rb and "palier" in non["dette_nette_ebitda"]
+def test_h_retiree_aucune_borne_a_la_place_d_un_ebitda_publie():
+    """Règle h retirée le 24/12/2026 : Minière Touissit ne publie pas d'EBITDA du groupe,
+    aucun ratio dette nette / EBITDA n'est estimé à sa place."""
+    rp = FOND["CMT"]["ratios_publies"]
+    assert rp["dette_nette"]["valeur"] == 70.0
+    assert "ebitda" not in rp and "dette_nette_ebitda" not in rp
+    assert "n'en calcule pas" in rp["non_calcules_2025"]["ebitda"]
+    rb, _ = calculer_bilan(FAITS["CMT"], {"valeur_mdh": 70.0, "document": "D", "url": "U", "page": 1, "citation": "c"})
+    assert not any("borne" in v for v in rb.values() if isinstance(v, dict))
 
 
 from pipeline.smart_money import fond_score as fg  # noqa: E402

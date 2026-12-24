@@ -122,6 +122,10 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "dépôt AMMC (Marsa_conso_2016.pdf) = image sans texte, non lu ; aucun comparatif textuel disponible"
     }
    }
   },
@@ -240,6 +244,10 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "dépôt AMMC (Marsa_conso_2017.pdf) = image sans texte, non lu ; aucun comparatif textuel disponible"
     }
    }
   },
@@ -336,48 +344,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 2311.589,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2309.379,
-       "unite_source": "KMAD",
-       "valeur_source": "2.309.379",
-       "document": "Marsa_RFA_2019_0.pdf",
-       "page": 34,
-       "citation": "Capitaux propres de l'ensemble consolidé 2.588.341 2.309.379",
-       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": -2.21,
-       "unite_source": "KMAD",
-       "valeur_source": "-2.210",
-       "document": "Marsa_RFA_2019_0.pdf",
-       "page": 34,
-       "citation": "Intérêts minoritaires 287.763 -2.210",
-       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "lu_dans_document_ulterieur_comparatif",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -188.174205,
@@ -556,6 +524,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 2311.589,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2309.379,
+       "unite_source": "KMAD",
+       "valeur_source": "2.309.379",
+       "document": "Marsa_RFA_2019_0.pdf",
+       "page": 34,
+       "citation": "Capitaux propres de l'ensemble consolidé 2.588.341 2.309.379",
+       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": -2.21,
+       "unite_source": "KMAD",
+       "valeur_source": "-2.210",
+       "document": "Marsa_RFA_2019_0.pdf",
+       "page": 34,
+       "citation": "Intérêts minoritaires 287.763 -2.210",
+       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2309.379,
+     "unite_source": "KMAD",
+     "valeur_source": "2.309.379",
+     "document": "Marsa_RFA_2019_0.pdf",
+     "page": 34,
+     "citation": "Capitaux propres de l'ensemble consolidé 2.588.341 2.309.379",
+     "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "lu_dans_document_ulterieur_comparatif",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -652,48 +681,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 2300.578,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2588.341,
-       "unite_source": "KMAD",
-       "valeur_source": "2.588.341",
-       "document": "Marsa_RFA_2019_0.pdf",
-       "page": 34,
-       "citation": "Capitaux propres de l'ensemble consolidé 2.588.341 2.309.379",
-       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 287.763,
-       "unite_source": "KMAD",
-       "valeur_source": "287.763",
-       "document": "Marsa_RFA_2019_0.pdf",
-       "page": 34,
-       "citation": "Intérêts minoritaires 287.763 -2.210",
-       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -214.63059,
@@ -882,6 +871,67 @@
       "resultat": "absent_ms"
      },
      "note": "Indicateurs non audités."
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 2300.578,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2588.341,
+       "unite_source": "KMAD",
+       "valeur_source": "2.588.341",
+       "document": "Marsa_RFA_2019_0.pdf",
+       "page": 34,
+       "citation": "Capitaux propres de l'ensemble consolidé 2.588.341 2.309.379",
+       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 287.763,
+       "unite_source": "KMAD",
+       "valeur_source": "287.763",
+       "document": "Marsa_RFA_2019_0.pdf",
+       "page": 34,
+       "citation": "Intérêts minoritaires 287.763 -2.210",
+       "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2588.341,
+     "unite_source": "KMAD",
+     "valeur_source": "2.588.341",
+     "document": "Marsa_RFA_2019_0.pdf",
+     "page": 34,
+     "citation": "Capitaux propres de l'ensemble consolidé 2.588.341 2.309.379",
+     "entete_colonnes": "Actif 31/12/2019 31/12/2018 Passif 31/12/2019 31/12/2018",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -987,48 +1037,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1880.517,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2141.266,
-       "unite_source": "KMAD",
-       "valeur_source": "2.141.266",
-       "document": "Marsa_Maroc_RFA_2020_0.pdf",
-       "page": 82,
-       "citation": "Capitaux propres de l’ensemble consolidé 2.141.266 2.588.341",
-       "entete_colonnes": "Passif 31/12/2020 31/12/2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 260.749,
-       "unite_source": "KMAD",
-       "valeur_source": "260.749",
-       "document": "Marsa_Maroc_RFA_2020_0.pdf",
-       "page": 82,
-       "citation": "Intérêts minoritaires 260.749 287.763",
-       "entete_colonnes": "Passif 31/12/2020 31/12/2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 756.515,
@@ -1216,6 +1226,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1880.517,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2141.266,
+       "unite_source": "KMAD",
+       "valeur_source": "2.141.266",
+       "document": "Marsa_Maroc_RFA_2020_0.pdf",
+       "page": 82,
+       "citation": "Capitaux propres de l’ensemble consolidé 2.141.266 2.588.341",
+       "entete_colonnes": "Passif 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 260.749,
+       "unite_source": "KMAD",
+       "valeur_source": "260.749",
+       "document": "Marsa_Maroc_RFA_2020_0.pdf",
+       "page": 82,
+       "citation": "Intérêts minoritaires 260.749 287.763",
+       "entete_colonnes": "Passif 31/12/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2141.266,
+     "unite_source": "KMAD",
+     "valeur_source": "2.141.266",
+     "document": "Marsa_Maroc_RFA_2020_0.pdf",
+     "page": 82,
+     "citation": "Capitaux propres de l’ensemble consolidé 2.141.266 2.588.341",
+     "entete_colonnes": "Passif 31/12/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -1321,48 +1392,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1959.714,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2301.505,
-       "unite_source": "KMAD",
-       "valeur_source": "2 301 505",
-       "document": "Marsa_Maroc_RFA_2021.pdf",
-       "page": 72,
-       "citation": "Capitaux propres de l'ensemble consolidé 2 301 505 2 141 266",
-       "entete_colonnes": "Passif 31/12/2021 31/12/2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 341.791,
-       "unite_source": "KMAD",
-       "valeur_source": "341 791",
-       "document": "Marsa_Maroc_RFA_2021.pdf",
-       "page": 72,
-       "citation": "Intérêts minoritaires 341 791 260 749",
-       "entete_colonnes": "Passif 31/12/2021 31/12/2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1027.628,
@@ -1551,6 +1582,67 @@
       "resultat": "absent_ms"
      },
      "note": "rapport annuel 2022 p. 96 : 1 027 628 KMAD en comparatif."
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1959.714,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2301.505,
+       "unite_source": "KMAD",
+       "valeur_source": "2 301 505",
+       "document": "Marsa_Maroc_RFA_2021.pdf",
+       "page": 72,
+       "citation": "Capitaux propres de l'ensemble consolidé 2 301 505 2 141 266",
+       "entete_colonnes": "Passif 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 341.791,
+       "unite_source": "KMAD",
+       "valeur_source": "341 791",
+       "document": "Marsa_Maroc_RFA_2021.pdf",
+       "page": 72,
+       "citation": "Intérêts minoritaires 341 791 260 749",
+       "entete_colonnes": "Passif 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2301.505,
+     "unite_source": "KMAD",
+     "valeur_source": "2 301 505",
+     "document": "Marsa_Maroc_RFA_2021.pdf",
+     "page": 72,
+     "citation": "Capitaux propres de l'ensemble consolidé 2 301 505 2 141 266",
+     "entete_colonnes": "Passif 31/12/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -1647,48 +1739,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 2248.059,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2685.46,
-       "unite_source": "KMAD",
-       "valeur_source": "2 685 460",
-       "document": "Marsa_Maroc_RFA_2022.pdf",
-       "page": 92,
-       "citation": "Capitaux propres de l'ensemble consolidé 2 685 460 2 301 505",
-       "entete_colonnes": "Actif 31/12/2022 31/12/2021",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 437.401,
-       "unite_source": "KMAD",
-       "valeur_source": "437 401",
-       "document": "Marsa_Maroc_RFA_2022.pdf",
-       "page": 92,
-       "citation": "Intérêts minoritaires 437 401 341 791",
-       "entete_colonnes": "Actif 31/12/2022 31/12/2021",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 342.148,
@@ -1851,6 +1903,67 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 2248.059,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2685.46,
+       "unite_source": "KMAD",
+       "valeur_source": "2 685 460",
+       "document": "Marsa_Maroc_RFA_2022.pdf",
+       "page": 92,
+       "citation": "Capitaux propres de l'ensemble consolidé 2 685 460 2 301 505",
+       "entete_colonnes": "Actif 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 437.401,
+       "unite_source": "KMAD",
+       "valeur_source": "437 401",
+       "document": "Marsa_Maroc_RFA_2022.pdf",
+       "page": 92,
+       "citation": "Intérêts minoritaires 437 401 341 791",
+       "entete_colonnes": "Actif 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2685.46,
+     "unite_source": "KMAD",
+     "valeur_source": "2 685 460",
+     "document": "Marsa_Maroc_RFA_2022.pdf",
+     "page": 92,
+     "citation": "Capitaux propres de l'ensemble consolidé 2 685 460 2 301 505",
+     "entete_colonnes": "Actif 31/12/2022 31/12/2021",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -1947,48 +2060,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 2513.128,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2983.274,
-       "unite_source": "KMAD",
-       "valeur_source": "2 983 274",
-       "document": "Marsa_Maroc_RFA_2023.pdf",
-       "page": 106,
-       "citation": "Capitaux propres de l'ensemble consolidé 2 983 274 2 685 460",
-       "entete_colonnes": "Actif 31/12/2023 31/12/2022",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 470.146,
-       "unite_source": "KMAD",
-       "valeur_source": "470 146",
-       "document": "Marsa_Maroc_RFA_2023.pdf",
-       "page": 106,
-       "citation": "Intérêts minoritaires 470 146 437 401",
-       "entete_colonnes": "Actif 31/12/2023 31/12/2022",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 24.383,
@@ -2150,6 +2223,67 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 2513.128,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2983.274,
+       "unite_source": "KMAD",
+       "valeur_source": "2 983 274",
+       "document": "Marsa_Maroc_RFA_2023.pdf",
+       "page": 106,
+       "citation": "Capitaux propres de l'ensemble consolidé 2 983 274 2 685 460",
+       "entete_colonnes": "Actif 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 470.146,
+       "unite_source": "KMAD",
+       "valeur_source": "470 146",
+       "document": "Marsa_Maroc_RFA_2023.pdf",
+       "page": 106,
+       "citation": "Intérêts minoritaires 470 146 437 401",
+       "entete_colonnes": "Actif 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2983.274,
+     "unite_source": "KMAD",
+     "valeur_source": "2 983 274",
+     "document": "Marsa_Maroc_RFA_2023.pdf",
+     "page": 106,
+     "citation": "Capitaux propres de l'ensemble consolidé 2 983 274 2 685 460",
+     "entete_colonnes": "Actif 31/12/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -2246,48 +2380,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 3156.643,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 3665.891,
-       "unite_source": "KMAD",
-       "valeur_source": "3 665 891",
-       "document": "Marsa_Maroc_RFA_2024.pdf",
-       "page": 110,
-       "citation": "Capitaux propres de l'ensemble consolidé 3 665 891 2 983 274",
-       "entete_colonnes": "Passif 31/12/2024 31/12/2023",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 509.248,
-       "unite_source": "KMAD",
-       "valeur_source": "509 248",
-       "document": "Marsa_Maroc_RFA_2024.pdf",
-       "page": 110,
-       "citation": "Intérêts minoritaires 509 248 470 146",
-       "entete_colonnes": "Passif 31/12/2024 31/12/2023",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -791.645,
@@ -2467,6 +2561,67 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 3156.643,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 3665.891,
+       "unite_source": "KMAD",
+       "valeur_source": "3 665 891",
+       "document": "Marsa_Maroc_RFA_2024.pdf",
+       "page": 110,
+       "citation": "Capitaux propres de l'ensemble consolidé 3 665 891 2 983 274",
+       "entete_colonnes": "Passif 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 509.248,
+       "unite_source": "KMAD",
+       "valeur_source": "509 248",
+       "document": "Marsa_Maroc_RFA_2024.pdf",
+       "page": 110,
+       "citation": "Intérêts minoritaires 509 248 470 146",
+       "entete_colonnes": "Passif 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 3665.891,
+     "unite_source": "KMAD",
+     "valeur_source": "3 665 891",
+     "document": "Marsa_Maroc_RFA_2024.pdf",
+     "page": 110,
+     "citation": "Capitaux propres de l'ensemble consolidé 3 665 891 2 983 274",
+     "entete_colonnes": "Passif 31/12/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -2563,48 +2718,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 4048.149,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 4599.248,
-       "unite_source": "KMAD",
-       "valeur_source": "4.599.248",
-       "document": "Marsa_RFA_2025.pdf",
-       "page": 121,
-       "citation": "Capitaux propres de l'ensemble consolidé 4.599.248 3.665.891",
-       "entete_colonnes": "Passif (En milliers de Dirhams) 31/12/2025 31/12/2024",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 551.099,
-       "unite_source": "KMAD",
-       "valeur_source": "551.099",
-       "document": "Marsa_RFA_2025.pdf",
-       "page": 121,
-       "citation": "Intérêts minoritaires 551.099 509.248",
-       "entete_colonnes": "Passif (En milliers de Dirhams) 31/12/2025 31/12/2024",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -752.629,
@@ -2788,6 +2903,67 @@
       "document": "Marsa_Maroc_RFA_2022.pdf",
       "page": 96
      },
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 4048.149,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 4599.248,
+       "unite_source": "KMAD",
+       "valeur_source": "4.599.248",
+       "document": "Marsa_RFA_2025.pdf",
+       "page": 121,
+       "citation": "Capitaux propres de l'ensemble consolidé 4.599.248 3.665.891",
+       "entete_colonnes": "Passif (En milliers de Dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 551.099,
+       "unite_source": "KMAD",
+       "valeur_source": "551.099",
+       "document": "Marsa_RFA_2025.pdf",
+       "page": 121,
+       "citation": "Intérêts minoritaires 551.099 509.248",
+       "entete_colonnes": "Passif (En milliers de Dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 4599.248,
+     "unite_source": "KMAD",
+     "valeur_source": "4.599.248",
+     "document": "Marsa_RFA_2025.pdf",
+     "page": 121,
+     "citation": "Capitaux propres de l'ensemble consolidé 4.599.248 3.665.891",
+     "entete_colonnes": "Passif (En milliers de Dirhams) 31/12/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
@@ -2988,6 +3164,10 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": null,
+     "raison_null": "bilan au 30/06/2019 non relevé : le dépôt S1 2019 est une image sans texte et le S1 2020 ne compare qu'au 31/12/2019"
     }
    }
   },
@@ -3084,48 +3264,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1661.928,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 1938.207,
-       "unite_source": "KMAD",
-       "valeur_source": "1 938 207",
-       "document": "Marsa_Maroc_RFS_S1_20.pdf",
-       "page": 22,
-       "citation": "Capitaux propres de l'ensemble consolidé 1 938 207 2 588 341",
-       "entete_colonnes": "Passif 30/06/2020 31/12/2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 276.279,
-       "unite_source": "KMAD",
-       "valeur_source": "276 279",
-       "document": "Marsa_Maroc_RFS_S1_20.pdf",
-       "page": 22,
-       "citation": "Intérêts minoritaires 276 279 287 763",
-       "entete_colonnes": "Passif 30/06/2020 31/12/2019",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -65.172,
@@ -3303,6 +3443,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1661.928,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 1938.207,
+       "unite_source": "KMAD",
+       "valeur_source": "1 938 207",
+       "document": "Marsa_Maroc_RFS_S1_20.pdf",
+       "page": 22,
+       "citation": "Capitaux propres de l'ensemble consolidé 1 938 207 2 588 341",
+       "entete_colonnes": "Passif 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 276.279,
+       "unite_source": "KMAD",
+       "valeur_source": "276 279",
+       "document": "Marsa_Maroc_RFS_S1_20.pdf",
+       "page": 22,
+       "citation": "Intérêts minoritaires 276 279 287 763",
+       "entete_colonnes": "Passif 30/06/2020 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1938.207,
+     "unite_source": "KMAD",
+     "valeur_source": "1 938 207",
+     "document": "Marsa_Maroc_RFS_S1_20.pdf",
+     "page": 22,
+     "citation": "Capitaux propres de l'ensemble consolidé 1 938 207 2 588 341",
+     "entete_colonnes": "Passif 30/06/2020 31/12/2019",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -3399,48 +3600,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1551.004,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 1836.173,
-       "unite_source": "KMAD",
-       "valeur_source": "1 836 173",
-       "document": "Marsa_RFS_juin_2021.pdf",
-       "page": 24,
-       "citation": "Capitaux propres de l'ensemble consolidé 1 836 173 2 141 266",
-       "entete_colonnes": "Passif 30/06/2021 31/12/2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 285.169,
-       "unite_source": "KMAD",
-       "valeur_source": "285 169",
-       "document": "Marsa_RFS_juin_2021.pdf",
-       "page": 24,
-       "citation": "Intérêts minoritaires 285 169 260 749",
-       "entete_colonnes": "Passif 30/06/2021 31/12/2020",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 1251.335,
@@ -3618,6 +3779,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1551.004,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 1836.173,
+       "unite_source": "KMAD",
+       "valeur_source": "1 836 173",
+       "document": "Marsa_RFS_juin_2021.pdf",
+       "page": 24,
+       "citation": "Capitaux propres de l'ensemble consolidé 1 836 173 2 141 266",
+       "entete_colonnes": "Passif 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 285.169,
+       "unite_source": "KMAD",
+       "valeur_source": "285 169",
+       "document": "Marsa_RFS_juin_2021.pdf",
+       "page": 24,
+       "citation": "Intérêts minoritaires 285 169 260 749",
+       "entete_colonnes": "Passif 30/06/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 1836.173,
+     "unite_source": "KMAD",
+     "valeur_source": "1 836 173",
+     "document": "Marsa_RFS_juin_2021.pdf",
+     "page": 24,
+     "citation": "Capitaux propres de l'ensemble consolidé 1 836 173 2 141 266",
+     "entete_colonnes": "Passif 30/06/2021 31/12/2020",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -3714,48 +3936,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 1815.156,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2197.626,
-       "unite_source": "KMAD",
-       "valeur_source": "2 197 626",
-       "document": "Marsa_RFS_S1_22.pdf",
-       "page": 22,
-       "citation": "Capitaux propres de l'ensemble consolidé 2 301 505 2 197 626",
-       "entete_colonnes": "Actif 31/12/2021 30/06/2022 Passif 31/12/2021 30/06/2022",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 382.47,
-       "unite_source": "KMAD",
-       "valeur_source": "382 470",
-       "document": "Marsa_RFS_S1_22.pdf",
-       "page": 22,
-       "citation": "Intérêts minoritaires 341 791 382 470",
-       "entete_colonnes": "Actif 31/12/2021 30/06/2022 Passif 31/12/2021 30/06/2022",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 954.374,
@@ -3916,6 +4098,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 1815.156,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2197.626,
+       "unite_source": "KMAD",
+       "valeur_source": "2 197 626",
+       "document": "Marsa_RFS_S1_22.pdf",
+       "page": 22,
+       "citation": "Capitaux propres de l'ensemble consolidé 2 301 505 2 197 626",
+       "entete_colonnes": "Actif 31/12/2021 30/06/2022 Passif 31/12/2021 30/06/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 382.47,
+       "unite_source": "KMAD",
+       "valeur_source": "382 470",
+       "document": "Marsa_RFS_S1_22.pdf",
+       "page": 22,
+       "citation": "Intérêts minoritaires 341 791 382 470",
+       "entete_colonnes": "Actif 31/12/2021 30/06/2022 Passif 31/12/2021 30/06/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2197.626,
+     "unite_source": "KMAD",
+     "valeur_source": "2 197 626",
+     "document": "Marsa_RFS_S1_22.pdf",
+     "page": 22,
+     "citation": "Capitaux propres de l'ensemble consolidé 2 301 505 2 197 626",
+     "entete_colonnes": "Actif 31/12/2021 30/06/2022 Passif 31/12/2021 30/06/2022",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -4012,48 +4255,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 2093.879,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2496.929,
-       "unite_source": "KMAD",
-       "valeur_source": "2.496.929",
-       "document": "Marsa_Maroc_RFS_S1_23.pdf",
-       "page": 23,
-       "citation": "Capitaux propres de l'ensemble consolidé 2.496.929 2.685.460",
-       "entete_colonnes": "Actif 30/06/2023 31/12/2022 Passif 30/06/2023 31/12/2022",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 403.05,
-       "unite_source": "KMAD",
-       "valeur_source": "403.050",
-       "document": "Marsa_Maroc_RFS_S1_23.pdf",
-       "page": 23,
-       "citation": "Intérêts minoritaires 403.050 437.401",
-       "entete_colonnes": "Actif 30/06/2023 31/12/2022 Passif 30/06/2023 31/12/2022",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": 105.318,
@@ -4231,6 +4434,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 2093.879,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2496.929,
+       "unite_source": "KMAD",
+       "valeur_source": "2.496.929",
+       "document": "Marsa_Maroc_RFS_S1_23.pdf",
+       "page": 23,
+       "citation": "Capitaux propres de l'ensemble consolidé 2.496.929 2.685.460",
+       "entete_colonnes": "Actif 30/06/2023 31/12/2022 Passif 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 403.05,
+       "unite_source": "KMAD",
+       "valeur_source": "403.050",
+       "document": "Marsa_Maroc_RFS_S1_23.pdf",
+       "page": 23,
+       "citation": "Intérêts minoritaires 403.050 437.401",
+       "entete_colonnes": "Actif 30/06/2023 31/12/2022 Passif 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2496.929,
+     "unite_source": "KMAD",
+     "valeur_source": "2.496.929",
+     "document": "Marsa_Maroc_RFS_S1_23.pdf",
+     "page": 23,
+     "citation": "Capitaux propres de l'ensemble consolidé 2.496.929 2.685.460",
+     "entete_colonnes": "Actif 30/06/2023 31/12/2022 Passif 30/06/2023 31/12/2022",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -4327,48 +4591,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 2515.51,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 2951.266,
-       "unite_source": "KMAD",
-       "valeur_source": "2 951 266",
-       "document": "Marsa_Maroc_RFS_juin_24_0.pdf",
-       "page": 25,
-       "citation": "Capitaux propres de l'ensemble consolidé 2 951 266 2 983 274",
-       "entete_colonnes": "Actif 30/06/2024 31/12/2023 Passif 30/06/2024 31/12/2023",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 435.756,
-       "unite_source": "KMAD",
-       "valeur_source": "435 756",
-       "document": "Marsa_Maroc_RFS_juin_24_0.pdf",
-       "page": 25,
-       "citation": "Intérêts minoritaires 435 756 470 146",
-       "entete_colonnes": "Actif 30/06/2024 31/12/2023 Passif 30/06/2024 31/12/2023",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -646.588,
@@ -4529,6 +4753,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 2515.51,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 2951.266,
+       "unite_source": "KMAD",
+       "valeur_source": "2 951 266",
+       "document": "Marsa_Maroc_RFS_juin_24_0.pdf",
+       "page": 25,
+       "citation": "Capitaux propres de l'ensemble consolidé 2 951 266 2 983 274",
+       "entete_colonnes": "Actif 30/06/2024 31/12/2023 Passif 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 435.756,
+       "unite_source": "KMAD",
+       "valeur_source": "435 756",
+       "document": "Marsa_Maroc_RFS_juin_24_0.pdf",
+       "page": 25,
+       "citation": "Intérêts minoritaires 435 756 470 146",
+       "entete_colonnes": "Actif 30/06/2024 31/12/2023 Passif 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 2951.266,
+     "unite_source": "KMAD",
+     "valeur_source": "2 951 266",
+     "document": "Marsa_Maroc_RFS_juin_24_0.pdf",
+     "page": 25,
+     "citation": "Capitaux propres de l'ensemble consolidé 2 951 266 2 983 274",
+     "entete_colonnes": "Actif 30/06/2024 31/12/2023 Passif 30/06/2024 31/12/2023",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -4625,48 +4910,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 3232.504,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 3683.592,
-       "unite_source": "KMAD",
-       "valeur_source": "3.683.592",
-       "document": "Marsa_Maroc_RFS_S1_25.pdf",
-       "page": 26,
-       "citation": "Capitaux propres de l'ensemble consolidé 3.683.592 3.665.891",
-       "entete_colonnes": "Actif 30/06/2025 31/12/2024 Passif 30/06/2025 31/12/2024",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 451.088,
-       "unite_source": "KMAD",
-       "valeur_source": "451.088",
-       "document": "Marsa_Maroc_RFS_S1_25.pdf",
-       "page": 26,
-       "citation": "Intérêts minoritaires 451.088 509.248",
-       "entete_colonnes": "Actif 30/06/2025 31/12/2024 Passif 30/06/2025 31/12/2024",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -491.881,
@@ -4844,6 +5089,67 @@
      "controle_ms": {
       "resultat": "absent_ms"
      }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 3232.504,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 3683.592,
+       "unite_source": "KMAD",
+       "valeur_source": "3.683.592",
+       "document": "Marsa_Maroc_RFS_S1_25.pdf",
+       "page": 26,
+       "citation": "Capitaux propres de l'ensemble consolidé 3.683.592 3.665.891",
+       "entete_colonnes": "Actif 30/06/2025 31/12/2024 Passif 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 451.088,
+       "unite_source": "KMAD",
+       "valeur_source": "451.088",
+       "document": "Marsa_Maroc_RFS_S1_25.pdf",
+       "page": 26,
+       "citation": "Intérêts minoritaires 451.088 509.248",
+       "entete_colonnes": "Actif 30/06/2025 31/12/2024 Passif 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 3683.592,
+     "unite_source": "KMAD",
+     "valeur_source": "3.683.592",
+     "document": "Marsa_Maroc_RFS_S1_25.pdf",
+     "page": 26,
+     "citation": "Capitaux propres de l'ensemble consolidé 3.683.592 3.665.891",
+     "entete_colonnes": "Actif 30/06/2025 31/12/2024 Passif 30/06/2025 31/12/2024",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+     }
     }
    }
   },
@@ -4940,48 +5246,8 @@
      }
     },
     "capitaux_propres_part_groupe": {
-     "valeur_mdh": 4110.853,
-     "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
-     "composantes": {
-      "capitaux_propres_ensemble": {
-       "valeur_mdh": 4559.758,
-       "unite_source": "KMAD",
-       "valeur_source": "4.559.758",
-       "document": "Marsa_RFS_S1_26.pdf",
-       "page": 31,
-       "citation": "Capitaux propres de l'ensemble consolidé 4.559.758 4.599.248",
-       "entete_colonnes": "Actif 30/06/2026 31/12/2025 Passif 30/06/2026 31/12/2025",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      },
-      "interets_minoritaires": {
-       "valeur_mdh": 448.905,
-       "unite_source": "KMAD",
-       "valeur_source": "448.905",
-       "document": "Marsa_RFS_S1_26.pdf",
-       "page": 31,
-       "citation": "Intérêts minoritaires 448.905 551.099",
-       "entete_colonnes": "Actif 30/06/2026 31/12/2025 Passif 30/06/2026 31/12/2025",
-       "perimetre": "consolide",
-       "referentiel": "Normes marocaines (CNC)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie",
-        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
-       }
-      }
-     },
-     "statut": "calcule_depuis_composantes_publiees",
-     "controle_ms": {
-      "resultat": "non_verifie",
-      "note": "ms-screener inaccessible depuis ce poste"
-     }
+     "valeur_mdh": null,
+     "raison_null": "part du groupe non imprimée : la société n'imprime que le total de l'ensemble, minoritaires compris"
     },
     "dette_nette": {
      "valeur_mdh": -1138.375,
@@ -5158,6 +5424,67 @@
      },
      "controle_ms": {
       "resultat": "absent_ms"
+     }
+    },
+    "capitaux_propres_pg_somme": {
+     "valeur_mdh": 4110.853,
+     "mode": "calcul_sur_composantes_publiees",
+     "formule": "+ capitaux_propres_ensemble - interets_minoritaires — aucun total « part du groupe » imprimé au bilan consolidé ; capitaux propres de l'ensemble moins intérêts minoritaires. INCLUS : capitaux propres de l'ensemble, intérêts minoritaires.",
+     "composantes": {
+      "capitaux_propres_ensemble": {
+       "valeur_mdh": 4559.758,
+       "unite_source": "KMAD",
+       "valeur_source": "4.559.758",
+       "document": "Marsa_RFS_S1_26.pdf",
+       "page": 31,
+       "citation": "Capitaux propres de l'ensemble consolidé 4.559.758 4.599.248",
+       "entete_colonnes": "Actif 30/06/2026 31/12/2025 Passif 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      },
+      "interets_minoritaires": {
+       "valeur_mdh": 448.905,
+       "unite_source": "KMAD",
+       "valeur_source": "448.905",
+       "document": "Marsa_RFS_S1_26.pdf",
+       "page": 31,
+       "citation": "Intérêts minoritaires 448.905 551.099",
+       "entete_colonnes": "Actif 30/06/2026 31/12/2025 Passif 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
+       }
+      }
+     },
+     "statut": "calcule_depuis_composantes_publiees",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste"
+     },
+     "nature": "somme des lignes du bilan faite par BVC Analyzer : contrôle interne et ratios, jamais publiée comme un chiffre de la société"
+    },
+    "capitaux_propres_ensemble": {
+     "valeur_mdh": 4559.758,
+     "unite_source": "KMAD",
+     "valeur_source": "4.559.758",
+     "document": "Marsa_RFS_S1_26.pdf",
+     "page": 31,
+     "citation": "Capitaux propres de l'ensemble consolidé 4.559.758 4.599.248",
+     "entete_colonnes": "Actif 30/06/2026 31/12/2025 Passif 30/06/2026 31/12/2025",
+     "perimetre": "consolide",
+     "referentiel": "Normes marocaines (CNC)",
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
      }
     }
    }
@@ -5349,7 +5676,7 @@
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 150,
+  "remplies": 135,
   "supplementaires_remplis": 5,
   "ecarts_ms_screener": 0,
   "note": "attendues = 12 métriques demandées × 18 périodes ; supplémentaires = resultat_exploitation_courant, ebitda_ajuste, dette_nette_publiee. ms-screener n'a pas pu être consulté (HTTP 000) : aucun contrôle tiers n'a été fait, controle_ms = non_verifie partout. Comptes consolidés en normes marocaines (CNC), en KMAD. FY2016-2017 : dépôts AMMC en image sans texte, non lus. FY2018 : colonne comparative du RFA 2019. S1 2019 : CPC et flux en comparatif du S1 2020 ; pas de bilan au 30/06/2019. Colonnes d'ordre croissant au S1 2022 (lues par l'en-tête)."

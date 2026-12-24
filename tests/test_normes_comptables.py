@@ -44,6 +44,9 @@ def test_chaque_periode_chiffree_a_sa_norme(chemin):
             assert lue in (None, fam), f"{t} {p} {k} : dossier {c['referentiel']!r}, registre {n}"
             if c.get("perimetre") is None:          # somme calculée : le périmètre est sur ses composantes
                 continue
+            if c.get("autre_perimetre"):            # Atlanta : total imprimé au social seulement, dit dans la note
+                assert c.get("note"), f"{t} {p} {k} : autre périmètre sans note"
+                continue
             social = c["perimetre"] == "social"
             assert social == n.endswith("_SOCIAL"), f"{t} {p} {k} : périmètre {c.get('perimetre')}, registre {n}"
 
