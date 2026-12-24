@@ -283,6 +283,17 @@ def test_aucun_fait_ne_confond_la_part_du_groupe_avec_l_ensemble(faits):
             f"minoritaires — {cite.group(1)[:70]!r}")
 
 
+def _bilan_du_dossier(ticker, au):
+    """Fonds propres part du groupe (MDH) à la date `au`, lus au dossier — ou None."""
+    p = RACINE / "datasets" / "etats_financiers" / f"{ticker}.json"
+    if not p.exists():
+        return None
+    for per in json.loads(p.read_text(encoding="utf-8"))["periodes"].values():
+        if per["cloture"] == au:
+            return (per["donnees"].get("capitaux_propres_part_groupe") or {}).get("valeur_mdh")
+    return None
+
+
 def test_le_pb_publie_se_recoupe_avec_la_capitalisation(publie, faits):
     """Contrôle par une grandeur que le calcul n'utilise PAS.
 
@@ -321,9 +332,19 @@ def test_le_pb_publie_se_recoupe_avec_la_capitalisation(publie, faits):
     for t, e in s1.items():
         if t in cp and e.get("capitaux_propres_pg_30_06_2026") and e.get("source_capitaux_propres"):
             cp[t] = float(e["capitaux_propres_pg_30_06_2026"])
+    # 24/12/2026 : le moteur lit aussi le dernier bilan du dossier d'états
+    # financiers. Le témoin prend le bilan DE LA DATE PUBLIÉE avec le P/B
+    # (`_meta.pb_fonds_propres_au`) : ni transition à gérer, ni témoin en retard
+    # d'un bilan (Risma : 1,98 au 30/06/2026 contre 2,75 au 31/12/2025).
     ecarts = []
     for x in publie["tickers"]:
         t, pb, cap = x["symbol"], x.get("pb"), x.get("cap")
+        au = (x.get("_meta") or {}).get("pb_fonds_propres_au")
+        releve_s1 = (s1.get(t) or {}).get("capitaux_propres_pg_30_06_2026") if au == "2026-06-30" else None
+        if au and au != "2025-12-31" and releve_s1 is None:
+            v = _bilan_du_dossier(t, au)
+            assert v is not None, f"{t} : P/B publié sur un bilan du {au} introuvable au dossier"
+            cp[t] = v
         if pb is None or not cap or t not in cp:
             continue
         temoin = cap / cp[t]                    # capitalisation et fonds propres, en MMAD
