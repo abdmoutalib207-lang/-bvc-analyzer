@@ -177,23 +177,29 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -14.940098,
+     "valeur_mdh": -137.753525,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ tresorerie_passif - tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé avec montant) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (122 813 426,95 DH : « TITRES ET VAL .DE PLACEM. (H) 122 813 426,95 122 813 426,95 89 793 850,98 », Dari_2016.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (122,813 MDH, Dari_2016.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -137.8,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 16"
+      "ms_colonne": "Déc. 16",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": -137.8,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 16"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_passif": {
@@ -228,14 +234,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 122.813427,
+       "unite_source": "DH",
+       "valeur_source": "122 813 426,95",
+       "document": "Dari_2016.pdf",
+       "page": 2,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 122 813 426,95 122 813 426,95 89 793 850,98",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = trésorerie passif + dettes de financement − trésorerie actif, titres et valeurs de placement NON retranchés (comptes sociaux, aucun tableau des flux de trésorerie qui les compte en trésorerie) ; MASI Screener les retranche : écart = titres et valeurs de placement (FY2016 : −14,940 − 122,813 = −137,753 ; FY2017 : −24,680 − 177,609 = −202,289). Définition du tiers",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -14.940098,
+     "formule_avant_alignement": "+ tresorerie_passif - tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé avec montant) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (122 813 426,95 DH : « TITRES ET VAL .DE PLACEM. (H) 122 813 426,95 122 813 426,95 89 793 850,98 », Dari_2016.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -431,23 +455,29 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -24.679831,
+     "valeur_mdh": -202.28908,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ tresorerie_passif - tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé avec montant) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (177 609 248,51 DH : « TITRES ET VAL .DE PLACEM. (H) 177 609 248,51 177 609 248,51 122 813 426,95 », Dari_social_2017_0.pdf p.1) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (177,609 MDH, Dari_social_2017_0.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -202.3,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 17"
+      "ms_colonne": "Déc. 17",
+      "resultat": "concordant",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": -202.3,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 17"
+      }
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_passif": {
@@ -482,14 +512,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 177.609249,
+       "unite_source": "DH",
+       "valeur_source": "177 609 248,51",
+       "document": "Dari_social_2017_0.pdf",
+       "page": 1,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 177 609 248,51 177 609 248,51",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "arbitrage": "dette nette du projet = trésorerie passif + dettes de financement − trésorerie actif, titres et valeurs de placement NON retranchés (comptes sociaux, aucun tableau des flux de trésorerie qui les compte en trésorerie) ; MASI Screener les retranche : écart = titres et valeurs de placement (FY2016 : −14,940 − 122,813 = −137,753 ; FY2017 : −24,680 − 177,609 = −202,289). Définition du tiers",
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -24.679831,
+     "formule_avant_alignement": "+ tresorerie_passif - tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé avec montant) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (177 609 248,51 DH : « TITRES ET VAL .DE PLACEM. (H) 177 609 248,51 177 609 248,51 122 813 426,95 », Dari_social_2017_0.pdf p.1) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -635,19 +683,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -36.245748,
+     "valeur_mdh": -221.358505,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (185 112 756,90 DH : « TITRES ET VAL .DE PLACEM. (H) 185 112 756,90 185 112 756,90 177 609 248,51 », Dari_S2_18.pdf p.1) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (185,113 MDH, Dari_S2_18.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -665,13 +713,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 185.112757,
+       "unite_source": "DH",
+       "valeur_source": "185 112 756,90",
+       "document": "Dari_S2_18.pdf",
+       "page": 1,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 185 112 756,90 185 112 756,90 177 609 248,51 .",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -36.245748,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (185 112 756,90 DH : « TITRES ET VAL .DE PLACEM. (H) 185 112 756,90 185 112 756,90 177 609 248,51 », Dari_S2_18.pdf p.1) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": 95.217591,
@@ -842,19 +909,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -42.555888,
+     "valeur_mdh": -297.64274,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (255 086 852,22 DH : « Titres valeurs de placement→[H] 255 086 852,22 255 086 852,22 185 112 756,90 », Dari_RFA_2019.pdf p.16) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (255,087 MDH, Dari_RFA_2019.pdf p.16). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -872,13 +939,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 255.086852,
+       "unite_source": "DH",
+       "valeur_source": "255 086 852,22",
+       "document": "Dari_RFA_2019.pdf",
+       "page": 16,
+       "citation": "Titres valeurs de placement→[H] 255 086 852,22 255 086 852,22 185 112 756,90",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -42.555888,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (255 086 852,22 DH : « Titres valeurs de placement→[H] 255 086 852,22 255 086 852,22 185 112 756,90 », Dari_RFA_2019.pdf p.16) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": 113.254763,
@@ -1045,19 +1131,19 @@
      "note": "dépôts de l'exercice 2020 en image : colonne « exercice précédent » du communiqué de résultats 2021 ; chiffres du communiqué annuel 2020 (p.1, texte) concordants : CA 652,3, résultat d'exploitation 96,1, résultat net 58,9 MMAD"
     },
     "dette_nette": {
-     "valeur_mdh": -41.426562,
+     "valeur_mdh": -341.002548,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (299 575 986,22 DH : « TITRES ET VAL .DE PLACEM. (H) 345 017 250,02 345 017 250,02 299 575 986,22 », Dari_2021.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (299,576 MDH, Dari_2021.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -1075,13 +1161,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 299.575986,
+       "unite_source": "DH",
+       "valeur_source": "299 575 986,22",
+       "document": "Dari_2021.pdf",
+       "page": 2,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 345 017 250,02 345 017 250,02 299 575 986,22",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -41.426562,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (299 575 986,22 DH : « TITRES ET VAL .DE PLACEM. (H) 345 017 250,02 345 017 250,02 299 575 986,22 », Dari_2021.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -1220,19 +1325,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -20.022757,
+     "valeur_mdh": -365.040007,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (345 017 250,02 DH : « TITRES ET VAL .DE PLACEM. (H) 345 017 250,02 345 017 250,02 299 575 986,22 », Dari_2021.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (345,017 MDH, Dari_2021.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -1250,13 +1355,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 345.01725,
+       "unite_source": "DH",
+       "valeur_source": "345 017 250,02",
+       "document": "Dari_2021.pdf",
+       "page": 2,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 345 017 250,02 345 017 250,02 299 575 986,22",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -20.022757,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (345 017 250,02 DH : « TITRES ET VAL .DE PLACEM. (H) 345 017 250,02 345 017 250,02 299 575 986,22 », Dari_2021.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": 97.419254,
@@ -1443,19 +1567,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -25.996652,
+     "valeur_mdh": -197.438548,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (171.441.895,66 DH : « TITRES ET VAL .DE PLACEM. (H) 171.441.895,66 171.441.895,66 345.017.250,02 », DariCouspate RFA 2022.pdf p.10) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (171,442 MDH, DariCouspate RFA 2022.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -1473,13 +1597,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 171.441896,
+       "unite_source": "DH",
+       "valeur_source": "171.441.895,66",
+       "document": "DariCouspate RFA 2022.pdf",
+       "page": 10,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 171.441.895,66 171.441.895,66 345.017.2",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -25.996652,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (171.441.895,66 DH : « TITRES ET VAL .DE PLACEM. (H) 171.441.895,66 171.441.895,66 345.017.250,02 », DariCouspate RFA 2022.pdf p.10) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -1649,19 +1792,19 @@
      "arbitrage": "la série reste en comptes SOCIAUX (certifiés sur dix exercices) : choix entre deux bases publiées. MASI Screener lit les comptes CONSOLIDÉS : comptes consolidés AUDITÉS 2024 (Dari_Couspate_2024_CP_RFA_2024.pdf, communiqué du 30/04/2025, p.2) : chiffre d'affaires 858 916 922, résultat d'exploitation 70 653 767, résultat net 43 660 239, capitaux propres 354 210 236 DH, exactement les valeurs du tiers ; comparatif 2023 : résultat d'exploitation 43 528 592, résultat net 32 821 122, capitaux propres 344 910 258. Aucune valeur du tiers n'a été recopiée"
     },
     "dette_nette": {
-     "valeur_mdh": -22.291736,
+     "valeur_mdh": -245.221929,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (222 930 192,89 DH : « Titres valeurs de placement [H] 222 930 192,89 », Dari_couspate_2023.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (222,930 MDH, Dari_couspate_2023.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -1680,13 +1823,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 222.930193,
+       "unite_source": "DH",
+       "valeur_source": "222 930 192,89",
+       "document": "Dari_couspate_2023.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 222 930 192,89",
+       "entete_colonnes": "BILAN ACTIF : exercice (brut, amortissements et provisions, net) | exercice précédent (net)",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -22.291736,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (222 930 192,89 DH : « Titres valeurs de placement [H] 222 930 192,89 », Dari_couspate_2023.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -1852,19 +2015,19 @@
      "arbitrage": "la série reste en comptes SOCIAUX (certifiés sur dix exercices) : choix entre deux bases publiées. MASI Screener lit les comptes CONSOLIDÉS : comptes consolidés AUDITÉS 2024 (Dari_Couspate_2024_CP_RFA_2024.pdf, communiqué du 30/04/2025, p.2) : chiffre d'affaires 858 916 922, résultat d'exploitation 70 653 767, résultat net 43 660 239, capitaux propres 354 210 236 DH, exactement les valeurs du tiers ; comparatif 2023 : résultat d'exploitation 43 528 592, résultat net 32 821 122, capitaux propres 344 910 258. Aucune valeur du tiers n'a été recopiée"
     },
     "dette_nette": {
-     "valeur_mdh": -6.009106,
+     "valeur_mdh": -282.051595,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (276 042 489,42 DH : « Titres valeurs de placement [H] 322 389 226,18 322 389 226,18 276 042 489,42 », CP_Dari_couspate_2025.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (276,042 MDH, CP_Dari_couspate_2025.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -1882,13 +2045,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 276.042489,
+       "unite_source": "DH",
+       "valeur_source": "276.042.489,42",
+       "document": "CP_Dari_couspate_2025.pdf",
+       "page": 2,
+       "citation": "Titres valeurs de placement [H] 322 389 226,18 322 389 226,18 276 042 489,42",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -6.009106,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (276 042 489,42 DH : « Titres valeurs de placement [H] 322 389 226,18 322 389 226,18 276 042 489,42 », CP_Dari_couspate_2025.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -2039,19 +2221,19 @@
      "arbitrage": "la série reste en comptes SOCIAUX (certifiés sur dix exercices) : choix entre deux bases publiées. MASI Screener lit les comptes CONSOLIDÉS : FY2025 : résultat consolidé 52 395 027,81 et capitaux propres consolidés 366 807 324,08 (communiqué 2025, p.3, attestation d'examen limité), soit les 52,4 et 366,8 du tiers ; le chiffre d'affaires et le résultat d'exploitation consolidés (818,4 et 73,4 chez le tiers) ne sont pas relus, les états consolidés de ce communiqué étant en image. Aucune valeur du tiers n'a été recopiée"
     },
     "dette_nette": {
-     "valeur_mdh": -38.39581,
+     "valeur_mdh": -360.785036,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (322 389 226,18 DH : « Titres valeurs de placement [H] 322 389 226,18 322 389 226,18 276 042 489,42 », CP_Dari_couspate_2025.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (322,389 MDH, CP_Dari_couspate_2025.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -2069,13 +2251,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 322.389226,
+       "unite_source": "DH",
+       "valeur_source": "322.389.226,18",
+       "document": "CP_Dari_couspate_2025.pdf",
+       "page": 2,
+       "citation": "Titres valeurs de placement [H] 322 389 226,18 322 389 226,18 276 042 489,42",
+       "entete_colonnes": "bilan actif : exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -38.39581,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (322 389 226,18 DH : « Titres valeurs de placement [H] 322 389 226,18 322 389 226,18 276 042 489,42 », CP_Dari_couspate_2025.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -2209,19 +2410,19 @@
      "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
     },
     "dette_nette": {
-     "valeur_mdh": -40.472856,
+     "valeur_mdh": -275.559697,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (235 086 841,50 DH : « TITRES ET VALEURS DE PLACEMENT (H) 235 086 841,50 », Dari_S1_19.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (235,087 MDH, Dari_S1_19.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -2240,13 +2441,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 235.086841,
+       "unite_source": "DH",
+       "valeur_source": "235 086 841,50",
+       "document": "Dari_S1_19.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 235 086 841,50",
+       "entete_colonnes": "BILAN ACTIF : 30/06/2019 (brut, amortissements, net) | 31/12/2018",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -40.472856,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (235 086 841,50 DH : « TITRES ET VALEURS DE PLACEMENT (H) 235 086 841,50 », Dari_S1_19.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -2383,19 +2604,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -41.58805,
+     "valeur_mdh": -336.67473,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (295 086 679,97 DH : « TITRES ET VAL .DE PLACEM. (H) 295 086 679,97 295 086 679,97 255 086 852,22 », Dari_Couspate_S1_20.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (295,087 MDH, Dari_Couspate_S1_20.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -2413,13 +2634,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 295.08668,
+       "unite_source": "DH",
+       "valeur_source": "295 086 679,97",
+       "document": "Dari_Couspate_S1_20.pdf",
+       "page": 2,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 295 086 679,97 295 086 679,97",
+       "entete_colonnes": "bilan actif : situation au 30/06 (brut, amortissements, net) | exercice précédent au 31/12",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -41.58805,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (295 086 679,97 DH : « TITRES ET VAL .DE PLACEM. (H) 295 086 679,97 295 086 679,97 255 086 852,22 », Dari_Couspate_S1_20.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -2549,19 +2789,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -30.628576,
+     "valeur_mdh": -355.70313,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (325 074 554,13 DH : « TITRES ET VAL .DE PLACEM. (H) 325 074 554,13 325 074 554,13 299 575 986,22 », EF-S1-2021.pdf p.1) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (325,075 MDH, EF-S1-2021.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -2579,13 +2819,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 325.074554,
+       "unite_source": "DH",
+       "valeur_source": "325 074 554,13",
+       "document": "EF-S1-2021.pdf",
+       "page": 1,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 325 074 554,13 325 074 554,13 2",
+       "entete_colonnes": "bilan actif : situation au 30/06 (brut, amortissements, net) | exercice précédent au 31/12",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -30.628576,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (325 074 554,13 DH : « TITRES ET VAL .DE PLACEM. (H) 325 074 554,13 325 074 554,13 299 575 986,22 », EF-S1-2021.pdf p.1) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -2715,19 +2974,19 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -90.351227,
+     "valeur_mdh": -296.139607,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (205 788 379,54 DH : « TITRES ET VAL .DE PLACEM. (H) 205 788 379,54 205 788 379,54 345 017 250,02 », Dari_S1_22.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (205,788 MDH, Dari_S1_22.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -2745,13 +3004,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 205.78838,
+       "unite_source": "DH",
+       "valeur_source": "205 788 379,54",
+       "document": "Dari_S1_22.pdf",
+       "page": 2,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 205 788 379,54 205 788 379,54 345 017 250,02 .",
+       "entete_colonnes": "bilan actif : situation au 30/06 (brut, amortissements, net) | exercice précédent au 31/12",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -90.351227,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (205 788 379,54 DH : « TITRES ET VAL .DE PLACEM. (H) 205 788 379,54 205 788 379,54 345 017 250,02 », Dari_S1_22.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -2885,19 +3163,19 @@
      "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
     },
     "dette_nette": {
-     "valeur_mdh": -35.401341,
+     "valeur_mdh": -213.191527,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (177 790 185,94 DH : « TITRES ET VAL. DE PLACEM. (H) 177 790 185,94 », Dari_S1_23.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (177,790 MDH, Dari_S1_23.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -2916,13 +3194,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 177.790186,
+       "unite_source": "DH",
+       "valeur_source": "177.790.185,94",
+       "document": "Dari_S1_23.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 177.790.185,94",
+       "entete_colonnes": "BILAN ACTIF : 30/06 (brut, amortissements, net) | 31/12 précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -35.401341,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (177 790 185,94 DH : « TITRES ET VAL. DE PLACEM. (H) 177 790 185,94 », Dari_S1_23.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -3056,19 +3354,19 @@
      "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
     },
     "dette_nette": {
-     "valeur_mdh": -39.529855,
+     "valeur_mdh": -292.749052,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (253 219 197,40 DH : « TITRES ET VAL. DE PLACEM. (H) 253 219 197,40 », Dari_Couspate_S1_24.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (253,219 MDH, Dari_Couspate_S1_24.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -3087,13 +3385,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 253.219197,
+       "unite_source": "DH",
+       "valeur_source": "253.219.197,40",
+       "document": "Dari_Couspate_S1_24.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 253.219.197,40",
+       "entete_colonnes": "BILAN ACTIF : 30/06 (brut, amortissements, net) | 31/12 précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -39.529855,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (253 219 197,40 DH : « TITRES ET VAL. DE PLACEM. (H) 253 219 197,40 », Dari_Couspate_S1_24.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -3228,19 +3546,19 @@
      "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
     },
     "dette_nette": {
-     "valeur_mdh": -59.637614,
+     "valeur_mdh": -311.791065,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (252 153 451,35 DH : « TITRES ET VAL. DE PLACEM. (H) 252 153 451,35 », Dari_S1_25.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (252,153 MDH, Dari_S1_25.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "tresorerie_actif": {
@@ -3259,13 +3577,33 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 252.153451,
+       "unite_source": "DH",
+       "valeur_source": "252 153 451,35",
+       "document": "Dari_S1_25.pdf",
+       "page": 2,
+       "citation": "Titres et valeurs de placement 252 153 451,35",
+       "entete_colonnes": "BILAN ACTIF : 30/06 (brut, amortissements, net) | 31/12 précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "page en image ou police encodée : lue sur le rendu de la page"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -59.637614,
+     "formule_avant_alignement": "- tresorerie_actif — dettes de financement (poste imprimé sans montant : total I du passif = capitaux propres + capitaux propres assimilés + provisions durables) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (252 153 451,35 DH : « TITRES ET VAL. DE PLACEM. (H) 252 153 451,35 », Dari_S1_25.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   },
@@ -3400,20 +3738,20 @@
      "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
     },
     "dette_nette": {
-     "valeur_mdh": 90.354197,
+     "valeur_mdh": -172.444456,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement - tresorerie_actif — dettes de financement (poste imprimé avec montant : 112 285 978,22, apparu au S1 2026 avec l'acquisition des actifs des Grandes Semouleries du Maroc ; aucune note de dettes dans la pièce) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (262 798 653,16 DH : « TITRES ET VAL. DE PLACEM. (H) 262 798 653,16 », Dari_Couspate_S1_26.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (262,799 MDH, Dari_Couspate_S1_26.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement",
       "crédit-bail (aucun poste)"
      ],
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -3449,13 +3787,34 @@
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        },
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 262.798653,
+       "unite_source": "DH",
+       "valeur_source": "262.798.653,16",
+       "document": "Dari_Couspate_S1_26.pdf",
+       "page": 2,
+       "citation": "TITRES ET VAL .DE PLACEM. (H) 262.798.653,16 262.798.653,16 322.389.226,18",
+       "entete_colonnes": "BILAN ACTIF : 30/06/2026 (brut, amortissements, net) | 31/12/2025",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       },
+       "note": "libellé espacé dans le texte extrait : lu sur le rendu de la page"
       }
      },
-     "reserve": "rupture de série : une dette de financement de 112,3 MDH apparaît au 30/06/2026 (aucune aux dates précédentes) ; titres et valeurs de placement non retranchés (voir la formule). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "reserve": "rupture de série : une dette de financement de 112,3 MDH apparaît au 30/06/2026 (aucune aux dates précédentes)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": 90.354197,
+     "formule_avant_alignement": "+ dettes_de_financement - tresorerie_actif — dettes de financement (poste imprimé avec montant : 112 285 978,22, apparu au S1 2026 avec l'acquisition des actifs des Grandes Semouleries du Maroc ; aucune note de dettes dans la pièce) + trésorerie passif (poste imprimé sans montant : total général du passif = total I + total II) − trésorerie actif (total III de l'actif). Les titres et valeurs de placement (262 798 653,16 DH : « TITRES ET VAL. DE PLACEM. (H) 262 798 653,16 », Dari_Couspate_S1_26.pdf p.2) ne sont pas retranchés : comptes sociaux, sans tableau des flux de trésorerie qui les compte en trésorerie ; la trésorerie nette du tableau de financement de l'émetteur les exclut aussi (RFA 2022 p.15 : 25 996 651,88 = trésorerie actif) ; en les retranchant, Dari est économiquement en trésorerie nette positive ; crédit-bail : aucune dette de crédit-bail au bilan social Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     }
    }
   }

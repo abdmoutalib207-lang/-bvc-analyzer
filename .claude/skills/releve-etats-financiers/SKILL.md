@@ -161,6 +161,14 @@ valeur, PUIS seulement comparer.
 | (lot 13, 24/12) « Aucun tableau des flux » écrit sur la foi du texte extrait, alors que le rapport contient, en pages scannées, les comptes consolidés complets (Afriquia Gaz 2020, 2021) | avant d'écrire une raison définitive, faire la planche-contact des pages sans texte et passer l'OCR sur le mot « flux » ; une page de communiqué en fin de rapport n'est pas le rapport |
 | (lot 13, 24/12) Nombre en dirhams imprimé SANS centimes (HPS, AFMA) lu comme s'il en avait : composante divisée par 100, total juste | le contrôle d'unité du schéma l'attrape ; recalculer chaque composante depuis `valeur_source` |
 | (lot 13, 24/12) « Capitaux propres de l'ensemble » du bilan CMT déjà NET des minoritaires négatifs | part du groupe = capital + primes + réserves + résultat part du groupe ; recouper par ensemble − minoritaires |
+| (lot 14) Titres de placement oubliés : 209 dettes nettes sur 600 ne les retranchaient pas alors que le bilan les imprime | lire « Titres et valeurs de placement » dans l'actif CIRCULANT de chaque bilan, même quand le tableau des flux ne les compte pas ; une ligne vide se dit « vide », pas « non publiée » |
+| (lot 14) Un seul montant imprimé sur la ligne : c'est parfois la colonne N−1 (CMT 2023, Managem 2017) | rendre la page, ou refaire le total de l'actif circulant |
+| (lot 14) « Actifs financiers courants » : placements en TVP chez CMGP (note 29), disponibilités chez Risma, autre chose ailleurs | ouvrir la note avant de déduire |
+| (lot 14) Dépôts et cautionnements de locataires rangés dans « Emprunts et dettes financières » (Balima) | la note dit « exclusivement des cautionnements » : ce n'est pas une dette financière ; ne garder que l'emprunt chiffré |
+| (lot 14) Dérivés de couverture inscrits dans les dettes financières (Managem, Cosumar) | les retirer quand la pièce les chiffre, et porter à côté l'endettement publié par la société |
+| (lot 14) Crédit-bail « compris » ou « en plus » ? Akdital : compris (note 4.5, total = ligne du bilan) ; SGTM, T2S : ligne à part | additionner la note et comparer au bilan avant d'ajouter quoi que ce soit |
+| (lot 14) Comptes marocains : encours de crédit-bail et billets de trésorerie HORS des lignes « dettes de financement » et « trésorerie passif » (Jet Contractors : jusqu'à 307 MDH de crédit-bail et 104 MDH de billets, rangés dans « autres créanciers ») | chercher le tableau « Endettement net » du rapport de gestion consolidé (« En (DF − TN − TVP + CB + BT) ») et vérifier que notre dette nette retombe sur son total ; le tableau SOCIAL est souvent sur la page voisine |
+| (lot 14) Rapport semestriel absent de l'AMMC (CMGP S1 2026) alors que le communiqué de résultats y est | ouvrir la liste des communiqués avant d'écrire « document introuvable » ; relever les seules lignes imprimées, avec la réserve « arrondi au million, communiqué » |
 
 ## 3. Contre-vérification (verificateur-finance)
 

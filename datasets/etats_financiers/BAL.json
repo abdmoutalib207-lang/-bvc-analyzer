@@ -921,19 +921,27 @@
      "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
     },
     "dette_nette": {
-     "valeur_mdh": -46.677557,
+     "valeur_mdh": -53.653501,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": -46.7,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 19"
+      "ms_colonne": "Déc. 19",
+      "resultat": "ecart",
+      "arbitrage": "le tiers donne -46,700 MDH ; -46,678 avant le retrait des cautionnements des locataires, -53,654 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": -46.7,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 19"
+      }
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -985,13 +993,35 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 6.975944,
+       "unite_source": "DH",
+       "valeur_source": "6 975 944",
+       "document": "BALIMA_RFA_2020_0.pdf",
+       "page": 40,
+       "citation": "Emprunts et dettes financières 6 975 944",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (BALIMA_RFA_2020_0.pdf p.44)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite BALIMA_RFA_2020_0.pdf p.44) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés"
+     "note": "lue sur le rendu de la page ; colonne comparative du rapport 2020 : les premiers comptes consolidés déposés",
+     "valeur_avant_alignement": -46.677557,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "arbitrage": "le tiers donne -46,700 MDH ; -46,678 avant le retrait des cautionnements des locataires, -53,654 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1182,20 +1212,28 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -43.756196,
+     "valeur_mdh": -50.734125,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -43.7,
       "ms_libelle": "Dette nette",
       "ms_colonne": "Déc. 20",
-      "arbitrage": "arrondi du tiers (somme de lignes arrondies)"
+      "resultat": "ecart",
+      "arbitrage": "le tiers donne -43,700 MDH ; -43,756 avant le retrait des cautionnements des locataires, -50,734 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": -43.7,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 20",
+       "arbitrage": "arrondi du tiers (somme de lignes arrondies)"
+      }
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -1247,13 +1285,35 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 6.977929,
+       "unite_source": "DH",
+       "valeur_source": "6 977 929",
+       "document": "BALIMA_RFA_2020_0.pdf",
+       "page": 40,
+       "citation": "Emprunts et dettes financières 6 977 929",
+       "entete_colonnes": "31/12/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (BALIMA_RFA_2020_0.pdf p.44)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite BALIMA_RFA_2020_0.pdf p.44) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -43.756196,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "arbitrage": "le tiers donne -43,700 MDH ; -43,756 avant le retrait des cautionnements des locataires, -50,734 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut"
     },
     "flux_exploitation": {
      "valeur_mdh": 12.627375,
@@ -1490,20 +1550,28 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -44.042529,
+     "valeur_mdh": -51.17444,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "ecart",
       "ms_valeur": -44.1,
       "ms_libelle": "Dette nette",
       "ms_colonne": "Déc. 21",
-      "arbitrage": "arrondi du tiers (somme de lignes arrondies)"
+      "resultat": "ecart",
+      "arbitrage": "le tiers donne -44,100 MDH ; -44,043 avant le retrait des cautionnements des locataires, -51,174 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut",
+      "avant_alignement": {
+       "resultat": "ecart",
+       "ms_valeur": -44.1,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 21",
+       "arbitrage": "arrondi du tiers (somme de lignes arrondies)"
+      }
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -1555,13 +1623,35 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 7.131911,
+       "unite_source": "DH",
+       "valeur_source": "7 131 911",
+       "document": "Balima_RFA_2021.pdf",
+       "page": 40,
+       "citation": "Emprunts et dettes financières 7 131 911",
+       "entete_colonnes": "31/12/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFA_2021.pdf p.44)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFA_2021.pdf p.44) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -44.042529,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "arbitrage": "le tiers donne -44,100 MDH ; -44,043 avant le retrait des cautionnements des locataires, -51,174 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut"
     },
     "flux_exploitation": {
      "valeur_mdh": 11.81383,
@@ -1798,19 +1888,27 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -58.603068,
+     "valeur_mdh": -65.560614,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": -58.6,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 22"
+      "ms_colonne": "Déc. 22",
+      "resultat": "ecart",
+      "arbitrage": "le tiers donne -58,600 MDH ; -58,603 avant le retrait des cautionnements des locataires, -65,561 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": -58.6,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 22"
+      }
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -1862,13 +1960,35 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 6.957546,
+       "unite_source": "DH",
+       "valeur_source": "6 957 546",
+       "document": "Balima_RFA_2022.pdf",
+       "page": 41,
+       "citation": "Emprunts et dettes financières 6 957 546",
+       "entete_colonnes": "31/12/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFA_2022.pdf p.45)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFA_2022.pdf p.45) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -58.603068,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "arbitrage": "le tiers donne -58,600 MDH ; -58,603 avant le retrait des cautionnements des locataires, -65,561 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut"
     },
     "flux_exploitation": {
      "valeur_mdh": -7.621078,
@@ -2106,19 +2226,27 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -34.670151,
+     "valeur_mdh": -41.988297,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": -34.7,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 23"
+      "ms_colonne": "Déc. 23",
+      "resultat": "ecart",
+      "arbitrage": "le tiers donne -34,700 MDH ; -34,670 avant le retrait des cautionnements des locataires, -41,988 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": -34.7,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 23"
+      }
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -2170,13 +2298,35 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 7.318146,
+       "unite_source": "DH",
+       "valeur_source": "7 318 146",
+       "document": "Balima_RFA_2023.pdf",
+       "page": 38,
+       "citation": "Emprunts et dettes financières 7 318 146",
+       "entete_colonnes": "31/12/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFA_2023.pdf p.42)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFA_2023.pdf p.42) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -34.670151,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "arbitrage": "le tiers donne -34,700 MDH ; -34,670 avant le retrait des cautionnements des locataires, -41,988 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut"
     },
     "flux_exploitation": {
      "valeur_mdh": 25.547497,
@@ -2414,19 +2564,27 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -10.232631,
+     "valeur_mdh": -17.010391,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": -10.2,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 24"
+      "ms_colonne": "Déc. 24",
+      "resultat": "ecart",
+      "arbitrage": "le tiers donne -10,200 MDH ; -10,233 avant le retrait des cautionnements des locataires, -17,010 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": -10.2,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 24"
+      }
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -2478,13 +2636,35 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 6.77776,
+       "unite_source": "DH",
+       "valeur_source": "6 777 760",
+       "document": "Balima_RFA_2024.pdf",
+       "page": 36,
+       "citation": "Emprunts et dettes financières 6 777 760",
+       "entete_colonnes": "31/12/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFA_2024.pdf p.40)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFA_2024.pdf p.40) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -10.232631,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "arbitrage": "le tiers donne -10,200 MDH ; -10,233 avant le retrait des cautionnements des locataires, -17,010 après. La note de l'émetteur dit la nature de ces dépôts : la pièce prévaut"
     },
     "flux_exploitation": {
      "valeur_mdh": 54.107178,
@@ -2707,36 +2887,22 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": 1.188043,
+     "valeur_mdh": -5.604717,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ emprunt_bancaire - tresorerie_actif - titres_placement — emprunt bancaire − disponibilités − titres de placement ; les cautionnements des locataires, remboursables en fin de bail, ne sont pas une dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
-     "composantes_exclues": [],
+     "composantes_exclues": [
+      "cautionnements des locataires : 6,793 MDH, compris dans « Emprunts et dettes financières 30 488 521 » (Balima_RFA_2025_0.pdf p.44 ; nature dite p.47)"
+     ],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "emprunt_bancaire": "emprunt auprès d’un établissement de crédit",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
      "composantes": {
-      "dettes": {
-       "valeur_mdh": 30.488521,
-       "unite_source": "DH",
-       "valeur_source": "30 488 521",
-       "document": "Balima_RFA_2025_0.pdf",
-       "page": 44,
-       "citation": "Emprunts et dettes financières 30 488 521",
-       "entete_colonnes": "31/12/2025 | 31/12/2024",
-       "perimetre": "consolide",
-       "referentiel": "CNC (normes marocaines, comptes consolidés)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie"
-       },
-       "note": "lue sur le rendu de la page"
-      },
       "tresorerie_actif": {
        "valeur_mdh": 22.364347,
        "unite_source": "DH",
@@ -2768,13 +2934,50 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "emprunt_bancaire": {
+       "valeur_mdh": 23.695761,
+       "unite_source": "DH",
+       "valeur_source": "23 695 760,93",
+       "document": "Balima_RFA_2025_0.pdf",
+       "page": 15,
+       "citation": "AUGMENTATION DES DETTES DE FINANCEMENT (D) 23 695 760,93",
+       "entete_colonnes": "31/12/2025 | 31/12/2024",
+       "perimetre": "social",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "emprunt tiré en 2025 par la société mère (celui de 2024, 22 500 000,00, est remboursé la même année, même page) ; les autres dettes de financement sont les cautionnements des locataires (p.47)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "emprunt bancaire seul, chiffré par la pièce ; cautionnements des locataires exclus ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "ligne_bilan_dettes": {
+      "valeur_mdh": 30.488521,
+      "unite_source": "DH",
+      "valeur_source": "30 488 521",
+      "document": "Balima_RFA_2025_0.pdf",
+      "page": 44,
+      "citation": "Emprunts et dettes financières 30 488 521",
+      "entete_colonnes": "31/12/2025 | 31/12/2024",
+      "perimetre": "consolide",
+      "referentiel": "CNC (normes marocaines, comptes consolidés)",
+      "statut": "publie",
+      "controle_ms": {
+       "resultat": "non_verifie"
+      },
+      "note": "lue sur le rendu de la page"
+     },
+     "valeur_avant_alignement": 1.188043,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur."
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -3301,16 +3504,17 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -47.832805,
+     "valeur_mdh": -54.86476,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -3362,13 +3566,34 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 7.031955,
+       "unite_source": "DH",
+       "valeur_source": "7 031 955",
+       "document": "Balima_RFS_juin_21.pdf",
+       "page": 20,
+       "citation": "Emprunts et dettes financières 7 031 955",
+       "entete_colonnes": "30/06/2021 | 30/06/2020 (bilan : 31/12/2020)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFS_juin_21.pdf p.24)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFS_juin_21.pdf p.24) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -47.832805,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur."
     },
     "flux_exploitation": {
      "valeur_mdh": 5.599251,
@@ -3557,16 +3782,17 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -59.678961,
+     "valeur_mdh": -66.541907,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -3618,13 +3844,34 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 6.862946,
+       "unite_source": "DH",
+       "valeur_source": "6 862 946",
+       "document": "Balima_RFS_juin_22.pdf",
+       "page": 17,
+       "citation": "Emprunts et dettes financières 6 862 946",
+       "entete_colonnes": "30/06/2022 | 30/06/2021 (bilan : 31/12/2021)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFS_juin_22.pdf p.24)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFS_juin_22.pdf p.24) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -59.678961,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur."
     },
     "flux_exploitation": {
      "valeur_mdh": -9.574105,
@@ -3813,16 +4060,17 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -45.576972,
+     "valeur_mdh": -52.574818,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -3874,13 +4122,34 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 6.997846,
+       "unite_source": "DH",
+       "valeur_source": "6 997 846",
+       "document": "Balima_RFS_2023.pdf",
+       "page": 18,
+       "citation": "Emprunts et dettes financières 6 997 846",
+       "entete_colonnes": "30/06/2023 | 30/06/2022 (bilan : 31/12/2022)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFS_2023.pdf p.23)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFS_2023.pdf p.23) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -45.576972,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur."
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -4023,16 +4292,17 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -27.93404,
+     "valeur_mdh": -35.180686,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -4084,13 +4354,34 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 7.246646,
+       "unite_source": "DH",
+       "valeur_source": "7 246 646",
+       "document": "BALIMA_RFS_2024.pdf",
+       "page": 14,
+       "citation": "Emprunts et dettes financières 7 246 646",
+       "entete_colonnes": "30/06/2024 | 30/06/2023 (bilan : 31/12/2023)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (BALIMA_RFS_2024.pdf p.17)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite BALIMA_RFS_2024.pdf p.17) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -27.93404,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur."
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -4233,16 +4524,17 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -3.771898,
+     "valeur_mdh": -10.559788,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ dettes - cautionnements_locataires - tresorerie_actif - titres_placement — la ligne « Emprunts et dettes financières » est faite exclusivement des cautionnements des locataires : aucune dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
      "composantes_exclues": [],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "dettes": "emprunts et dettes financières (ligne du bilan)",
+      "cautionnements_locataires": "cautionnements des locataires compris dans cette ligne (en déduction)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
@@ -4294,13 +4586,34 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "cautionnements_locataires": {
+       "valeur_mdh": 6.78789,
+       "unite_source": "DH",
+       "valeur_source": "6 787 890",
+       "document": "Balima_RFS_S1_25.pdf",
+       "page": 14,
+       "citation": "Emprunts et dettes financières 6 787 890",
+       "entete_colonnes": "30/06/2025 | 30/06/2024 (bilan : 31/12/2024)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "« Autres dettes de financement : Il s'agit exclusivement des cautionnements déposés par les locataires » (Balima_RFS_S1_25.pdf p.17)"
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "cautionnements des locataires retirés (nature dite Balima_RFS_S1_25.pdf p.17) ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "valeur_avant_alignement": -3.771898,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur."
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -4443,36 +4756,23 @@
      "note": "lue sur le rendu de la page"
     },
     "dette_nette": {
-     "valeur_mdh": -1.957396,
+     "valeur_mdh": -8.750156,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur.",
+     "formule": "+ emprunt_bancaire + emprunt_tire_au_semestre - tresorerie_actif - titres_placement — emprunt bancaire − disponibilités − titres de placement ; les cautionnements des locataires, remboursables en fin de bail, ne sont pas une dette financière. Négatif = trésorerie nette. Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "absent_ms"
      },
-     "composantes_exclues": [],
+     "composantes_exclues": [
+      "cautionnements des locataires : 6,793 MDH, compris dans « Emprunts et dettes financières 33 446 707 » (Balima_RFS_S1_26.pdf p.13 ; nature dite p.17)"
+     ],
      "composantes_incluses": {
-      "dettes": "emprunts et dettes financières",
+      "emprunt_bancaire": "emprunt auprès d’un établissement de crédit",
+      "emprunt_tire_au_semestre": "tirages du semestre (tableau des flux consolidé)",
       "tresorerie_actif": "disponibilités (en déduction)",
       "titres_placement": "titres et valeurs de placement (en déduction)"
      },
      "composantes": {
-      "dettes": {
-       "valeur_mdh": 33.446707,
-       "unite_source": "DH",
-       "valeur_source": "33 446 707",
-       "document": "Balima_RFS_S1_26.pdf",
-       "page": 13,
-       "citation": "Emprunts et dettes financières 33 446 707",
-       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
-       "perimetre": "consolide",
-       "referentiel": "CNC (normes marocaines, comptes consolidés)",
-       "statut": "publie",
-       "controle_ms": {
-        "resultat": "non_verifie"
-       },
-       "note": "lue sur le rendu de la page"
-      },
       "tresorerie_actif": {
        "valeur_mdh": 3.159797,
        "unite_source": "DH",
@@ -4504,13 +4804,66 @@
         "resultat": "non_verifie"
        },
        "note": "lue sur le rendu de la page"
+      },
+      "emprunt_bancaire": {
+       "valeur_mdh": 23.695761,
+       "unite_source": "DH",
+       "valeur_source": "23 695 760,93",
+       "document": "Balima_RFA_2025_0.pdf",
+       "page": 15,
+       "citation": "AUGMENTATION DES DETTES DE FINANCEMENT (D) 23 695 760,93",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "social",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       },
+       "note": "emprunt tiré en 2025 par la société mère (celui de 2024, 22 500 000,00, est remboursé la même année, même page) ; les autres dettes de financement sont les cautionnements des locataires (p.47)"
+      },
+      "emprunt_tire_au_semestre": {
+       "valeur_mdh": 2.958186,
+       "unite_source": "DH",
+       "valeur_source": "2 958 185.62",
+       "document": "Balima_RFS_S1_26.pdf",
+       "page": 15,
+       "citation": "Emissions d'emprunts 2 958 185.62",
+       "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, comptes consolidés)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante lue sur la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "conforme"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "emprunt bancaire seul, chiffré par la pièce ; cautionnements des locataires exclus ; titres de placement retranchés ; aucune dette de location imprimée"
      },
-     "note": "lue sur le rendu de la page"
+     "note": "lue sur le rendu de la page",
+     "ligne_bilan_dettes": {
+      "valeur_mdh": 33.446707,
+      "unite_source": "DH",
+      "valeur_source": "33 446 707",
+      "document": "Balima_RFS_S1_26.pdf",
+      "page": 13,
+      "citation": "Emprunts et dettes financières 33 446 707",
+      "entete_colonnes": "30/06/2026 | 30/06/2025 (bilan : 31/12/2025)",
+      "perimetre": "consolide",
+      "referentiel": "CNC (normes marocaines, comptes consolidés)",
+      "statut": "publie",
+      "controle_ms": {
+       "resultat": "non_verifie"
+      },
+      "note": "lue sur le rendu de la page"
+     },
+     "valeur_avant_alignement": -1.957396,
+     "formule_avant_alignement": "+ dettes - tresorerie_actif - titres_placement — emprunts et dettes financières (dont les cautions versées par les locataires) − disponibilités − titres et valeurs de placement du bilan consolidé. Négatif = trésorerie nette. Calcul propre au projet, pas une dette nette publiée par l'émetteur."
     },
     "flux_exploitation": {
      "valeur_mdh": 11.715912,
@@ -4881,6 +5234,6 @@
   "remplies": 136,
   "supplementaires_remplis": 0,
   "ecarts_ms_screener": 5,
-  "note": "PÉRIMÈTRE PAR PÉRIODE : comptes SOCIAUX (société seule) pour FY2016-FY2018 et S1 2019, seuls déposés ; comptes CONSOLIDÉS (normes marocaines) à partir de FY2019 et du S1 2020. FY2019 et S1 2020 consolidés : colonnes comparatives des documents suivants. Le chiffre d'affaires consolidé vient du rapport de gestion à partir de 2023 (le compte consolidé n'imprime plus que les produits d'exploitation, variation des stocks comprise). Trésorerie nette positive sur presque toute la période (dette nette négative)."
+  "note": "Dette nette : définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris quand la pièce les chiffre, moins trésorerie et titres de placement) ; les phrases qui suivent et décrivent une autre formule sont l'historique d'avant cette date. PÉRIMÈTRE PAR PÉRIODE : comptes SOCIAUX (société seule) pour FY2016-FY2018 et S1 2019, seuls déposés ; comptes CONSOLIDÉS (normes marocaines) à partir de FY2019 et du S1 2020. FY2019 et S1 2020 consolidés : colonnes comparatives des documents suivants. Le chiffre d'affaires consolidé vient du rapport de gestion à partir de 2023 (le compte consolidé n'imprime plus que les produits d'exploitation, variation des stocks comprise). Trésorerie nette positive sur presque toute la période (dette nette négative)."
  }
 }

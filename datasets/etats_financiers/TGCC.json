@@ -629,9 +629,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 890.793,
+     "valeur_mdh": 818.793,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (72,000 MDH, TGCC_RFA_2021.pdf p.60). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 320.29,
@@ -680,6 +680,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 72.0,
+       "unite_source": "KMAD",
+       "valeur_source": "72 000",
+       "document": "TGCC_RFA_2021.pdf",
+       "page": 60,
+       "citation": "Titres de placement 63 000 72 000",
+       "entete_colonnes": "(En kdh) 31/12/2021 31/12/2020 (En kdh) 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -687,14 +703,12 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      },
-     "composantes_exclues": [
-      "titres de placement"
-     ],
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+      "dettes_credit_bail_retirees": "dettes credit bail retirees",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
@@ -717,10 +731,14 @@
      "valeur_avant_definition_unique": 796.162,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 94.631
+      "etat": "conforme",
+      "reintegre_mdh": 94.631,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (94,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (94,6 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 890.793,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 60.917,
@@ -924,9 +942,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 449.666,
+     "valeur_mdh": 386.666,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (63,000 MDH, TGCC_RFA_2021.pdf p.60). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 223.344,
@@ -975,6 +993,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 63.0,
+       "unite_source": "KMAD",
+       "valeur_source": "63 000",
+       "document": "TGCC_RFA_2021.pdf",
+       "page": 60,
+       "citation": "Titres de placement 63 000 72 000",
+       "entete_colonnes": "(En kdh) 31/12/2021 31/12/2020 (En kdh) 31/12/2021 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -982,14 +1016,12 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      },
-     "composantes_exclues": [
-      "titres de placement"
-     ],
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+      "dettes_credit_bail_retirees": "dettes credit bail retirees",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
@@ -1012,10 +1044,14 @@
      "valeur_avant_definition_unique": 321.265,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 128.401
+      "etat": "conforme",
+      "reintegre_mdh": 128.401,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (128,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (128,4 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 449.666,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 379.179,
@@ -1219,9 +1255,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 680.855,
+     "valeur_mdh": 667.355,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (13,500 MDH, TGCC_RFA_2022.pdf p.57). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 216.84,
@@ -1270,6 +1306,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 13.5,
+       "unite_source": "KMAD",
+       "valeur_source": "13 500",
+       "document": "TGCC_RFA_2022.pdf",
+       "page": 57,
+       "citation": "Titres de placement 13 500 63 000",
+       "entete_colonnes": "(En kdh) 31/12/2022 31/12/2021 (En kdh) 31/12/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -1277,14 +1329,12 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      },
-     "composantes_exclues": [
-      "titres de placement"
-     ],
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+      "dettes_credit_bail_retirees": "dettes credit bail retirees",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
@@ -1307,10 +1357,14 @@
      "valeur_avant_definition_unique": 544.205,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 136.65
+      "etat": "conforme",
+      "reintegre_mdh": 136.65,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (136,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (136,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 680.855,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 35.295,
@@ -1514,9 +1568,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1012.802,
+     "valeur_mdh": 1000.714,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (12,088 MDH, TGCC_RFA_2023.pdf p.64). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 347.842,
@@ -1565,6 +1619,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 12.088,
+       "unite_source": "KMAD",
+       "valeur_source": "12 088",
+       "document": "TGCC_RFA_2023.pdf",
+       "page": 64,
+       "citation": "Titres de placement 12 088 13 500",
+       "entete_colonnes": "(En kdh) 31/12/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -1572,14 +1642,12 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      },
-     "composantes_exclues": [
-      "titres de placement"
-     ],
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+      "dettes_credit_bail_retirees": "dettes credit bail retirees",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
@@ -1602,10 +1670,14 @@
      "valeur_avant_definition_unique": 872.504,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 140.298
+      "etat": "conforme",
+      "reintegre_mdh": 140.298,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (140,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (140,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 1012.802,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 248.492,
@@ -1809,9 +1881,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 794.042,
+     "valeur_mdh": 673.097,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (120,945 MDH, TGCC_RFA_2024.pdf p.77). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 807.838,
@@ -1860,6 +1932,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 120.945,
+       "unite_source": "KMAD",
+       "valeur_source": "120 945",
+       "document": "TGCC_RFA_2024.pdf",
+       "page": 77,
+       "citation": "Titres de placement 120 945 12 088",
+       "entete_colonnes": "(En kdh) 31/12/2024 31/12/2023 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -1867,14 +1955,12 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      },
-     "composantes_exclues": [
-      "titres de placement"
-     ],
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+      "dettes_credit_bail_retirees": "dettes credit bail retirees",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
@@ -1897,10 +1983,14 @@
      "valeur_avant_definition_unique": 485.882,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 308.16
+      "etat": "conforme",
+      "reintegre_mdh": 308.16,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (308,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (308,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 794.042,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 764.063,
@@ -2121,9 +2211,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 782.753,
+     "valeur_mdh": 553.234,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (229,519 MDH, TGCC_RFA_2025.pdf p.96). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 1200.954,
@@ -2172,6 +2262,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 229.519,
+       "unite_source": "KMAD",
+       "valeur_source": "229 519",
+       "document": "TGCC_RFA_2025.pdf",
+       "page": 96,
+       "citation": "Titres de placement 229 519 120 945",
+       "entete_colonnes": "(En milliers de dirhams) 31/12/2025 31/12/2024 COMPTE DE PRODUITS ET CHARGES (en milliers de dirhams) 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -2179,14 +2285,12 @@
       "resultat": "non_verifie",
       "note": "ms-screener inaccessible depuis ce poste"
      },
-     "composantes_exclues": [
-      "titres de placement"
-     ],
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
       "tresorerie_actif": "tresorerie actif",
-      "dettes_credit_bail_retirees": "dettes credit bail retirees"
+      "dettes_credit_bail_retirees": "dettes credit bail retirees",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "composantes_reintegrees": {
       "dettes_credit_bail_retirees": {
@@ -2209,10 +2313,14 @@
      "valeur_avant_definition_unique": 11.523,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 771.23
+      "etat": "conforme",
+      "reintegre_mdh": 771.23,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (771,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (771,2 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 782.753,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_credit_bail_retirees), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 1737.231,
@@ -2860,9 +2968,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 938.44,
+     "valeur_mdh": 924.67,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (13,770 MDH, TGCC_RFS_juin_22.pdf p.12). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 210.411,
@@ -2911,6 +3019,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 13.77,
+       "unite_source": "KMAD",
+       "valeur_source": "13 770",
+       "document": "TGCC_RFS_juin_22.pdf",
+       "page": 12,
+       "citation": "Titres de placement 13 770 63 000",
+       "entete_colonnes": "ACTIF (EN MILLIERS DE DIRHAMS) 30/06/2022 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -2919,19 +3043,23 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif"
+      "tresorerie_actif": "tresorerie actif",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 938.44,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": -483.237,
@@ -3116,9 +3244,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 774.948,
+     "valeur_mdh": 767.86,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (7,088 MDH, TGCC_RFS_ 2023.pdf p.12). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 286.181,
@@ -3167,6 +3295,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 7.088,
+       "unite_source": "KMAD",
+       "valeur_source": "7 088",
+       "document": "TGCC_RFS_ 2023.pdf",
+       "page": 12,
+       "citation": "Titres de placement 7 088 13 500",
+       "entete_colonnes": "ACTIF (EN MILLIERS DE DIRHAMS) 30/06/2023 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -3175,19 +3319,23 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif"
+      "tresorerie_actif": "tresorerie actif",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 774.948,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 94.955,
@@ -3372,9 +3520,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1290.901,
+     "valeur_mdh": 1183.679,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (107,222 MDH, TGCC_RFS_juin_24.pdf p.13). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 342.407,
@@ -3423,6 +3571,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 107.222,
+       "unite_source": "KMAD",
+       "valeur_source": "107 222",
+       "document": "TGCC_RFS_juin_24.pdf",
+       "page": 13,
+       "citation": "Titres de placement 107 222 12 088",
+       "entete_colonnes": "ACTIF (en milliers de dirhams) 30/06/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -3431,19 +3595,23 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif"
+      "tresorerie_actif": "tresorerie actif",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1290.901,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": -103.315,
@@ -3637,9 +3805,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 3193.143,
+     "valeur_mdh": 2990.319,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (202,824 MDH, TGCC_RFS_S1_25.pdf p.13). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 3312.23,
@@ -3688,6 +3856,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 202.824,
+       "unite_source": "KMAD",
+       "valeur_source": "202 824",
+       "document": "TGCC_RFS_S1_25.pdf",
+       "page": 13,
+       "citation": "Titres de placement 202 824 120 945 521 082",
+       "entete_colonnes": "ACTIF (en milliers de dirhams) 30/06/2025 31/12/2024 31/12/2024 PROFORMA",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -3696,19 +3880,23 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif"
+      "tresorerie_actif": "tresorerie actif",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 3193.143,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 885.673,
@@ -3902,9 +4090,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2933.298,
+     "valeur_mdh": 2111.543,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (821,755 MDH, TGCC_RFS_S1_26.pdf p.13). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_et_emprunts": {
        "valeur_mdh": 1289.481,
@@ -3953,6 +4141,22 @@
         "resultat": "non_verifie",
         "note": "ms-screener inaccessible depuis ce poste (HTTP 000) ; aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 821.755,
+       "unite_source": "KMAD",
+       "valeur_source": "821 755",
+       "document": "TGCC_RFS_S1_26.pdf",
+       "page": 13,
+       "citation": "Titres de placement 821 755 229 519",
+       "entete_colonnes": "ACTIF (en milliers de dirhams) 30/06/2026 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "Normes marocaines (CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
@@ -3961,19 +4165,23 @@
       "note": "ms-screener inaccessible depuis ce poste"
      },
      "composantes_exclues": [
-      "titres de placement",
       "dettes de location / crédit-bail non isolées dans la pièce"
      ],
-     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel). Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
+     "reserve": "comprend des dettes de crédit-bail retraitées en consolidation, non isolées dans la pièce (aucune mention de crédit-bail dans le rapport semestriel)",
      "composantes_incluses": {
       "dettes_et_emprunts": "dettes et emprunts",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif"
+      "tresorerie_actif": "tresorerie actif",
+      "titres_de_placement": "Titres de placement (en déduction)"
      },
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2933.298,
+     "formule_avant_alignement": "+ dettes_et_emprunts + tresorerie_passif - tresorerie_actif — INCLUS : dettes et emprunts (hors provisions durables), trésorerie passif (concours bancaires), trésorerie actif, dettes de crédit-bail retirées quand la note les chiffre ; NON INCLUS : titres de placement (retranchés dans la dette nette que publie l'émetteur, voir dette_nette_publiee), dettes de financement non isolées. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": -1556.512,

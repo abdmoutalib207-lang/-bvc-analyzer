@@ -750,9 +750,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -21.159299,
+     "valeur_mdh": -31.179064,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (10,020 MDH, Auto_Nejma_RFA_2020.pdf p.24). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "tresorerie_passif": {
@@ -786,26 +786,45 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 10.019765,
+       "unite_source": "DH",
+       "valeur_source": "10 019 764,97",
+       "document": "Auto_Nejma_RFA_2020.pdf",
+       "page": 24,
+       "citation": "TITRES VALEURS DE PLACEMENT ( H) 10 019 764,97 10 019 764,97",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
-      "crédit-bail et location : aucune ligne isolée au bilan social",
-      "titres et valeurs de placement (10 019 764,97 DH) : non déduits, comme pour les périodes consolidées"
+      "crédit-bail et location : aucune ligne isolée au bilan social"
      ],
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -21.159299,
+     "formule_avant_alignement": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -973,9 +992,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -34.718058,
+     "valeur_mdh": -462.565825,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (427,848 MDH, Auto_Nejma_RFA_2021.pdf p.40). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "tresorerie_passif": {
@@ -1010,26 +1029,45 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 427.847767,
+       "unite_source": "DH",
+       "valeur_source": "427 847 767,48",
+       "document": "Auto_Nejma_RFA_2021.pdf",
+       "page": 40,
+       "citation": "Titres et valeurs de placement (H) 427 847 767,48 427 847 767,48 10 019 764,97",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
-      "crédit-bail et location : aucune ligne isolée au bilan social",
-      "titres et valeurs de placement (427 847 767,48 DH) : non déduits, comme pour les périodes consolidées"
+      "crédit-bail et location : aucune ligne isolée au bilan social"
      ],
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -34.718058,
+     "formule_avant_alignement": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1199,9 +1237,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -40.230345,
+     "valeur_mdh": -318.605655,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (278,375 MDH, Auto_Nejma_RFA_2022.pdf p.41). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "tresorerie_actif": {
@@ -1219,26 +1257,45 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 278.37531,
+       "unite_source": "DH",
+       "valeur_source": "278 375 309,61",
+       "document": "Auto_Nejma_RFA_2022.pdf",
+       "page": 41,
+       "citation": "Titres et valeurs de placement (H) 278 375 309,61 278 375 309,61 427 847 767,48",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
-      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
       "crédit-bail et location : aucune ligne isolée au bilan social",
-      "trésorerie passif : ligne imprimée sans montant au bilan (aucune)",
-      "titres et valeurs de placement (278 375 309,61 DH) : non déduits, comme pour les périodes consolidées"
+      "trésorerie passif : ligne imprimée sans montant au bilan (aucune)"
      ],
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -40.230345,
+     "formule_avant_alignement": "- tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -1373,9 +1430,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 445.037,
+     "valeur_mdh": 436.12,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (8,917 MDH, Auto_Nejma_RFA_2023.pdf p.53). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres": {
        "valeur_mdh": 206.656,
@@ -1424,16 +1481,32 @@
         "resultat": "non_verifie",
         "note": "composante de bilan"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 8.917,
+       "unite_source": "KMAD",
+       "valeur_source": "8 917",
+       "document": "Auto_Nejma_RFA_2023.pdf",
+       "page": 53,
+       "citation": "Titres et valeurs de placement 8 917 203 375 278 3",
+       "entete_colonnes": "(En KMAD) 31 décembre 2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, avis n°5 du CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
      "composantes_incluses": {
       "dettes_financieres": "dettes financières (bilan consolidé)",
       "tresorerie_passif": "trésorerie - passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement (non comptés dans la trésorerie du tableau des flux)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "note_dettes": {
@@ -1442,14 +1515,23 @@
       "citation": "– Les dettes financières liées au retraitement de crédit-bail chez AUTO NEJMA."
      },
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 445.0
+      "ms_valeur": 445.0,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 445,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (8,917 MDH, Auto_Nejma_RFA_2023.pdf p.53)) ; 445,037 avant, 436,120 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 445.0
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 445.037,
+     "formule_avant_alignement": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "arbitrage": "écart de définition : le tiers donne 445,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (8,917 MDH, Auto_Nejma_RFA_2023.pdf p.53)) ; 445,037 avant, 436,120 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1023264.0,
@@ -1618,9 +1700,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 329.955,
+     "valeur_mdh": 232.789,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (97,166 MDH, Auto_Nejma_RFA_2024_0.pdf p.104). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres": {
        "valeur_mdh": 148.034,
@@ -1669,16 +1751,32 @@
         "resultat": "non_verifie",
         "note": "composante de bilan"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 97.166,
+       "unite_source": "KMAD",
+       "valeur_source": "97.166",
+       "document": "Auto_Nejma_RFA_2024_0.pdf",
+       "page": 104,
+       "citation": "Titres et valeurs de placement 97.166 8.917",
+       "entete_colonnes": "ACTIF (En KMAD) 31-déc-2024 31-déc-2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, avis n°5 du CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
      "composantes_incluses": {
       "dettes_financieres": "dettes financières (bilan consolidé)",
       "tresorerie_passif": "trésorerie - passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement (non comptés dans la trésorerie du tableau des flux)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "note_dettes": {
@@ -1687,14 +1785,23 @@
       "citation": "– Les dettes financières résultant de l’intégration des obligations liées au crédit-bail chez AUTO NEJMA."
      },
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 330.0
+      "ms_valeur": 330.0,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 330,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (97,166 MDH, Auto_Nejma_RFA_2024_0.pdf p.104)) ; 329,955 avant, 232,789 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 330.0
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 329.955,
+     "formule_avant_alignement": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "arbitrage": "écart de définition : le tiers donne 330,000 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (97,166 MDH, Auto_Nejma_RFA_2024_0.pdf p.104)) ; 329,955 avant, 232,789 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1023264.0,
@@ -1863,9 +1970,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 544.404,
+     "valeur_mdh": 181.178,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (363,226 MDH, Auto_Nejma_RFA_2025.pdf p.104). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres": {
        "valeur_mdh": 636.534,
@@ -1914,16 +2021,32 @@
         "resultat": "non_verifie",
         "note": "composante de bilan"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 363.226,
+       "unite_source": "KMAD",
+       "valeur_source": "363.226",
+       "document": "Auto_Nejma_RFA_2025.pdf",
+       "page": 104,
+       "citation": "Titres et valeurs de placement 363.226 97.166 8.917",
+       "entete_colonnes": "ACTIF (En KMAD) 31/12/2025 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, avis n°5 du CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
      "composantes_incluses": {
       "dettes_financieres": "dettes financières (bilan consolidé)",
       "tresorerie_passif": "trésorerie - passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement (non comptés dans la trésorerie du tableau des flux)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "note_dettes": {
@@ -1932,14 +2055,23 @@
       "citation": "– Les dettes financières résultant de l’intégration des obligations liées au crédit-bail chez AUTO NEJMA."
      },
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 544.4
+      "ms_valeur": 544.4,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 544,400 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (363,226 MDH, Auto_Nejma_RFA_2025.pdf p.104)) ; 544,404 avant, 181,178 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 544.4
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 544.404,
+     "formule_avant_alignement": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "arbitrage": "écart de définition : le tiers donne 544,400 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (363,226 MDH, Auto_Nejma_RFA_2025.pdf p.104)) ; 544,404 avant, 181,178 après"
     },
     "nombre_actions": {
      "valeur_mdh": 1023264.0,
@@ -2252,10 +2384,11 @@
       "resultat": "non_verifie",
       "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.3) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "flux_exploitation": {
@@ -2457,10 +2590,11 @@
       "resultat": "non_verifie",
       "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.3) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "flux_exploitation": {
@@ -2612,9 +2746,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -29.359382,
+     "valeur_mdh": -353.893864,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "- tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "formule": "- tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (324,534 MDH, Auto_Nejma_RFS_juin_22.pdf p.7). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "tresorerie_actif": {
@@ -2632,26 +2766,45 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 324.534482,
+       "unite_source": "DH",
+       "valeur_source": "324 534 482,39",
+       "document": "Auto_Nejma_RFS_juin_22.pdf",
+       "page": 7,
+       "citation": "TITRES VALEURS DE PLACEMENT ( H) 324 534 482,39 324 534 482,39",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
-      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
       "crédit-bail et location : aucune ligne isolée au bilan social",
-      "trésorerie passif : ligne imprimée sans montant au bilan (aucune)",
-      "titres et valeurs de placement (324 534 482,39 DH) : non déduits, comme pour les périodes consolidées"
+      "trésorerie passif : ligne imprimée sans montant au bilan (aucune)"
      ],
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -29.359382,
+     "formule_avant_alignement": "- tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -2803,9 +2956,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -7.671003,
+     "valeur_mdh": -210.273419,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette",
+     "formule": "+ tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (202,602 MDH, Auto_Nejma_RFS_2023.pdf p.7). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "composantes": {
       "tresorerie_passif": {
@@ -2840,26 +2993,45 @@
         "resultat": "non_verifie",
         "note": "lecture directe de la pièce, aucune valeur tierce consultée"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 202.602416,
+       "unite_source": "DH",
+       "valeur_source": "202 602 416,30",
+       "document": "Auto_Nejma_RFS_2023.pdf",
+       "page": 7,
+       "citation": "TITRES VALEURS DE PLACEMENT (H) 202 602 416,30 202 602 416,30",
+       "entete_colonnes": "Exercice | Exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_incluses": {
       "tresorerie_passif": "trésorerie passif",
-      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)"
+      "tresorerie_actif": "trésorerie actif (colonne « net ») (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes de financement : ligne imprimée sans montant au bilan social (aucune)",
-      "crédit-bail et location : aucune ligne isolée au bilan social",
-      "titres et valeurs de placement (202 602 416,30 DH) : non déduits, comme pour les périodes consolidées"
+      "crédit-bail et location : aucune ligne isolée au bilan social"
      ],
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "lecture directe de la pièce, aucune valeur tierce consultée"
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": -7.671003,
+     "formule_avant_alignement": "+ tresorerie_passif - tresorerie_actif — comptes SOCIAUX (premiers comptes consolidés : 2023) ; les titres et valeurs de placement ne sont pas déduits ; calcul propre au projet, l'émetteur ne publie pas de dette nette"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
@@ -3009,9 +3181,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 400.609,
+     "valeur_mdh": 370.609,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (30,000 MDH, AutoNejma_RFS_juin_24.pdf p.12). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres": {
        "valeur_mdh": 177.726,
@@ -3060,16 +3232,32 @@
         "resultat": "non_verifie",
         "note": "composante de bilan"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 30.0,
+       "unite_source": "KMAD",
+       "valeur_source": "30 000",
+       "document": "AutoNejma_RFS_juin_24.pdf",
+       "page": 12,
+       "citation": "Titres et valeurs de placement 9-3.6 30 000 8 917",
+       "entete_colonnes": "ACTIF (En KMAD) Notes 30-juin-2024 31-déc-2023",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, avis n°5 du CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
      "composantes_incluses": {
       "dettes_financieres": "dettes financières (bilan consolidé)",
       "tresorerie_passif": "trésorerie - passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement (non comptés dans la trésorerie du tableau des flux)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "note_dettes": {
@@ -3081,11 +3269,14 @@
       "resultat": "ms_indique_non_publie",
       "ms_brut": "n.p."
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 400.609,
+     "formule_avant_alignement": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3236,9 +3427,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 660.98,
+     "valeur_mdh": 232.29,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (428,690 MDH, Auto_Nejma_RFS_S1_25.pdf p.13). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres": {
        "valeur_mdh": 675.182,
@@ -3287,16 +3478,32 @@
         "resultat": "non_verifie",
         "note": "composante de bilan"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 428.69,
+       "unite_source": "KMAD",
+       "valeur_source": "428.690",
+       "document": "Auto_Nejma_RFS_S1_25.pdf",
+       "page": 13,
+       "citation": "Titres et valeurs de placement 428.690 97.166",
+       "entete_colonnes": "ACTIF (En KDH) 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, avis n°5 du CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
      "composantes_incluses": {
       "dettes_financieres": "dettes financières (bilan consolidé)",
       "tresorerie_passif": "trésorerie - passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement (non comptés dans la trésorerie du tableau des flux)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "note_dettes": {
@@ -3308,11 +3515,14 @@
       "resultat": "ms_indique_non_publie",
       "ms_brut": "n.p."
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 660.98,
+     "formule_avant_alignement": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3465,9 +3675,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1040.537,
+     "valeur_mdh": 951.2,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "formule": "+ dettes_financieres + tresorerie_passif - disponibilites - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (89,337 MDH, Auto_Nejma_RFS_S1_26.pdf p.11). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financieres": {
        "valeur_mdh": 573.439,
@@ -3516,16 +3726,32 @@
         "resultat": "non_verifie",
         "note": "composante de bilan"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 89.337,
+       "unite_source": "KMAD",
+       "valeur_source": "89 337",
+       "document": "Auto_Nejma_RFS_S1_26.pdf",
+       "page": 11,
+       "citation": "Titres et valeurs de placement 89 337 428 690 363 226",
+       "entete_colonnes": "COMPTE DE RESULTAT (En KDH) 30/06/2026 30/06/2025 31/12/2025",
+       "perimetre": "consolide",
+       "referentiel": "CNC (normes marocaines, avis n°5 du CNC)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "statut": "calcule_depuis_composantes_publiees",
      "composantes_incluses": {
       "dettes_financieres": "dettes financières (bilan consolidé)",
       "tresorerie_passif": "trésorerie - passif",
-      "disponibilites": "disponibilités (en déduction)"
+      "disponibilites": "disponibilités (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
-      "titres et valeurs de placement (non comptés dans la trésorerie du tableau des flux)",
       "provisions, fournisseurs, autres créditeurs"
      ],
      "note_dettes": {
@@ -3534,14 +3760,23 @@
       "citation": "• Les dettes financières résultant de l’intégration des obligations liées au"
      },
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1040.5
+      "ms_valeur": 1040.5,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 1 040,500 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (89,337 MDH, Auto_Nejma_RFS_S1_26.pdf p.11)) ; 1 040,537 avant, 951,200 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 1040.5
+      }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1040.537,
+     "formule_avant_alignement": "+ dettes_financieres + tresorerie_passif - disponibilites — INCLUS : « Dettes financières » du bilan consolidé (emprunt obligataire / emprunts bancaires et dettes résultant du retraitement du crédit-bail), « Trésorerie - passif » (découverts, spots), moins les « Disponibilités » ; NON DÉDUITS : les titres et valeurs de placement, que le tableau des flux ne compte pas dans la trésorerie (trésorerie nette de clôture = disponibilités - trésorerie passif) ; CRÉDIT-BAIL : les obligations de crédit-bail sont retraitées et comprises dans les dettes financières, la note des dettes citée (note_dettes) n'en donne aucun montant isolé : rien n'est retranché (aucun montant publié). Calcul propre au projet, l'émetteur ne publie pas de dette nette.",
+     "arbitrage": "écart de définition : le tiers donne 1 040,500 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (89,337 MDH, Auto_Nejma_RFS_S1_26.pdf p.11)) ; 1 040,537 avant, 951,200 après"
     },
     "ebe": {
      "valeur_mdh": null,
@@ -3748,6 +3983,6 @@
   "remplies": 108,
   "supplementaires_remplis": 0,
   "ecarts_ms_screener": 0,
-  "note": "PÉRIMÈTRE PAR PÉRIODE : consolidé (normes marocaines, avis n°5 du CNC, en KMAD) pour FY2023, FY2024, FY2025, S1 2024, S1 2025 et S1 2026 ; SOCIAL (plan comptable marocain, en dirhams exacts) pour FY2016-FY2022 et S1 2020-S1 2023, car Auto Nejma ne publie de comptes consolidés qu'à partir de l'exercice 2023. Une série qui mêle les deux n'est pas comparable : le résultat net social 2025 est de 300,0 MDH contre 324,2 consolidé. Pour les périodes sociales, resultat_net_ensemble est le résultat net social, capitaux_propres_part_groupe est le total des capitaux propres du bilan social (A), il n'y a ni part du groupe, ni minoritaires, ni tableau des flux (« sans objet »), et le chiffre d'affaires est la somme des ventes de marchandises et des ventes de biens et services produits (le CPC social n'imprime pas de total). MASI Screener ne publie que le consolidé 2023+ : aucun contrôle tiers sur les périodes sociales (sauf recoupements de texte : CA S1 2021 « 1 099,9 MDHS », S1 2022 « baisse de 12 % »). FY2017 et FY2019 : colonne comparative des dépôts 2018 et RFA 2020 (statut comparatif, pas de dépôt d'origine dans la liste AMMC) ; S1 2020 : colonne comparative du dépôt de juin 2021 (compte de résultat seul, le comparatif du bilan est celui du 31/12) ; S1 2019 : dépôt en image, non lu. Le consolidé 2022 existe en colonne comparative (et pro forma) du RFA 2023 : non relevé, FY2022 est lu en social dans son dépôt d'origine. Dans le dépôt du S1 2024 les colonnes comparatives du compte de résultat portent un en-tête illisible (deux colonnes « 30 juin 2024 » sans date) : le S1 2023 consolidé n'est pas relevé. ⚠ Le tableau des flux du S1 2026 a ses colonnes inversées par rapport à son en-tête (la colonne « 30/06/2026 » porte le résultat net 146 966 du S1 2025) : la valeur retenue est celle de la 2e colonne, recoupée à MASI Screener (−235,6). Dette nette consolidée = dettes financières + trésorerie-passif − disponibilités ; les titres et valeurs de placement ne sont pas déduits parce que le tableau des flux ne les compte pas dans la trésorerie (92,1 MDH au 31/12/2025 contre 363,2 de titres) ; les obligations de crédit-bail sont comprises dans les dettes financières sans montant isolé dans la note citée. Les dettes calculées concordent avec MASI Screener (FY2023 445,0 ; FY2024 330,0 ; FY2025 544,4 ; S1 2026 1 040,5). Aucune ligne EBE aux états de l'émetteur. ; compléments du lot 13 (24/12/2026), pages image lues sur le rendu"
+  "note": "Dette nette : définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris quand la pièce les chiffre, moins trésorerie et titres de placement) ; les phrases qui suivent et décrivent une autre formule sont l'historique d'avant cette date. PÉRIMÈTRE PAR PÉRIODE : consolidé (normes marocaines, avis n°5 du CNC, en KMAD) pour FY2023, FY2024, FY2025, S1 2024, S1 2025 et S1 2026 ; SOCIAL (plan comptable marocain, en dirhams exacts) pour FY2016-FY2022 et S1 2020-S1 2023, car Auto Nejma ne publie de comptes consolidés qu'à partir de l'exercice 2023. Une série qui mêle les deux n'est pas comparable : le résultat net social 2025 est de 300,0 MDH contre 324,2 consolidé. Pour les périodes sociales, resultat_net_ensemble est le résultat net social, capitaux_propres_part_groupe est le total des capitaux propres du bilan social (A), il n'y a ni part du groupe, ni minoritaires, ni tableau des flux (« sans objet »), et le chiffre d'affaires est la somme des ventes de marchandises et des ventes de biens et services produits (le CPC social n'imprime pas de total). MASI Screener ne publie que le consolidé 2023+ : aucun contrôle tiers sur les périodes sociales (sauf recoupements de texte : CA S1 2021 « 1 099,9 MDHS », S1 2022 « baisse de 12 % »). FY2017 et FY2019 : colonne comparative des dépôts 2018 et RFA 2020 (statut comparatif, pas de dépôt d'origine dans la liste AMMC) ; S1 2020 : colonne comparative du dépôt de juin 2021 (compte de résultat seul, le comparatif du bilan est celui du 31/12) ; S1 2019 : dépôt en image, non lu. Le consolidé 2022 existe en colonne comparative (et pro forma) du RFA 2023 : non relevé, FY2022 est lu en social dans son dépôt d'origine. Dans le dépôt du S1 2024 les colonnes comparatives du compte de résultat portent un en-tête illisible (deux colonnes « 30 juin 2024 » sans date) : le S1 2023 consolidé n'est pas relevé. ⚠ Le tableau des flux du S1 2026 a ses colonnes inversées par rapport à son en-tête (la colonne « 30/06/2026 » porte le résultat net 146 966 du S1 2025) : la valeur retenue est celle de la 2e colonne, recoupée à MASI Screener (−235,6). Dette nette consolidée = dettes financières + trésorerie-passif − disponibilités ; les titres et valeurs de placement ne sont pas déduits parce que le tableau des flux ne les compte pas dans la trésorerie (92,1 MDH au 31/12/2025 contre 363,2 de titres) ; les obligations de crédit-bail sont comprises dans les dettes financières sans montant isolé dans la note citée. Les dettes calculées concordent avec MASI Screener (FY2023 445,0 ; FY2024 330,0 ; FY2025 544,4 ; S1 2026 1 040,5). Aucune ligne EBE aux états de l'émetteur. ; compléments du lot 13 (24/12/2026), pages image lues sur le rendu"
  }
 }

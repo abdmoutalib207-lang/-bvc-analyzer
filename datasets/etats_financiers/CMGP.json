@@ -628,9 +628,9 @@
      "note": "comparatif d'un document ultérieur (CMGP_RFA_2024.pdf), peut-être retraité"
     },
     "dette_nette": {
-     "valeur_mdh": 601.221242,
+     "valeur_mdh": 567.781443,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_financement_non_courantes, dettes_de_location_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (33,440 MDH, CMGP_RFA_2024.pdf p.65). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
@@ -640,7 +640,8 @@
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dettes_financieres_courantes": "dettes financières courantes hors concours bancaires",
       "concours_bancaires": "concours bancaires",
-      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie"
+      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie",
+      "titres_de_placement": "Actifs financiers courants (note 29 : « Placements en TVP courants ») (en déduction)"
      },
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -706,10 +707,25 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 33.439799,
+       "unite_source": "DH",
+       "valeur_source": "33 439 799",
+       "document": "CMGP_RFA_2024.pdf",
+       "page": 65,
+       "citation": "Actifs financiers courants N.29 3 964 084 33 439 799",
+       "entete_colonnes": "BILAN PASSIF / ACTIF (en MAD) Notes 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette comprend la part à moins d'un an des dettes de location, non isolée dans la pièce",
-     "note": "comparatif d'un document ultérieur (CMGP_RFA_2024.pdf), peut-être retraité. crédit-bail et location compris (56,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "note": "comparatif d'un document ultérieur (CMGP_RFA_2024.pdf), peut-être retraité ; crédit-bail et location compris (56,7 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
      "composantes_reintegrees": {
       "dettes_de_location_financement_non_courantes": {
        "valeur_mdh": 50.240242,
@@ -747,9 +763,13 @@
      "valeur_avant_definition_unique": 544.55172,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 56.669522
-     }
+      "etat": "conforme",
+      "reintegre_mdh": 56.669522,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
+     },
+     "valeur_avant_alignement": 601.221242,
+     "formule_avant_alignement": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location_financement_non_courantes, dettes_de_location_non_courantes), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet."
     },
     "dette_nette_publiee": {
      "valeur_mdh": 568.0,
@@ -951,9 +971,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 154.210633,
+     "valeur_mdh": 150.246549,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (3,964 MDH, CMGP_RFA_2024.pdf p.65). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
@@ -963,7 +983,8 @@
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dettes_financieres_courantes": "dettes financières courantes hors concours bancaires",
       "concours_bancaires": "concours bancaires",
-      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie"
+      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie",
+      "titres_de_placement": "Actifs financiers courants (note 29 : « Placements en TVP courants ») (en déduction)"
      },
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -1029,6 +1050,22 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 3.964084,
+       "unite_source": "DH",
+       "valeur_source": "3 964 084",
+       "document": "CMGP_RFA_2024.pdf",
+       "page": 65,
+       "citation": "Actifs financiers courants N.29 3 964 084 33 439 799",
+       "entete_colonnes": "BILAN PASSIF / ACTIF (en MAD) Notes 31/12/2024 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_reintegrees": {
@@ -1052,10 +1089,14 @@
      "valeur_avant_definition_unique": 110.908593,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 43.30204
+      "etat": "conforme",
+      "reintegre_mdh": 43.30204,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (43,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (43,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 154.210633,
+     "formule_avant_alignement": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet."
     },
     "dette_nette_publiee": {
      "valeur_mdh": 150.0,
@@ -1271,9 +1312,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 54.087304,
+     "valeur_mdh": 48.107625,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (5,980 MDH, CMGP_RFA_2025.pdf p.68). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
@@ -1283,7 +1324,8 @@
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dettes_financieres_courantes": "dettes financières courantes hors concours bancaires",
       "concours_bancaires": "concours bancaires",
-      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie"
+      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie",
+      "titres_de_placement": "Actifs financiers courants (note 29 : « Placements en TVP courants ») (en déduction)"
      },
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -1349,6 +1391,22 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 5.979679,
+       "unite_source": "DH",
+       "valeur_source": "5 979 679",
+       "document": "CMGP_RFA_2025.pdf",
+       "page": 68,
+       "citation": "Actifs financiers courants N.29 5 979 679 3 964 084",
+       "entete_colonnes": "BILAN PASSIF / ACTIF (en MAD) Notes 31/12/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "composantes_reintegrees": {
@@ -1372,10 +1430,14 @@
      "valeur_avant_definition_unique": 15.792402,
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "appliquee",
-      "reintegre_mdh": 38.294902
+      "etat": "conforme",
+      "reintegre_mdh": 38.294902,
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; crédit-bail et location réintégrés (montants relevés sur pièce)"
      },
-     "note": "crédit-bail et location compris (38,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés"
+     "note": "crédit-bail et location compris (38,3 MDH réintégrés, montants relevés sur pièce), définition unique du 20/12/2026, la même que celle des ratios publiés",
+     "valeur_avant_alignement": 54.087304,
+     "formule_avant_alignement": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — DÉFINITION UNIQUE (2026-12-20) : crédit-bail et location RÉINTÉGRÉS (dettes_de_location), comme dans les ratios publiés. Formule d'origine : INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie et moins les dettes de location chiffrées en note 34 ; NON INCLUS : dettes de location, retirées des dettes financières. Calcul propre au projet."
     },
     "nombre_actions": {
      "valeur_mdh": 17000900.0,
@@ -1402,8 +1464,20 @@
      "raison_null": "non relevé dans ce lot"
     },
     "dette_nette_publiee": {
-     "valeur_mdh": null,
-     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
+     "valeur_mdh": 949.0,
+     "unite_source": "MDH",
+     "valeur_source": "949",
+     "document": "CP_CMGP_S1_26.pdf",
+     "page": 1,
+     "citation": "Endettement net² 1 083 949 +14,1% 975 +11,1%",
+     "entete_colonnes": "S1 2026 | 31/12/2025 | variation | proforma",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement net publié par l'émetteur (sa définition, non recalculée), contrats de leasing compris",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
     }
    }
   },
@@ -2032,20 +2106,20 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": -14.239516,
+     "valeur_mdh": -24.654427,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie ; NON INCLUS : néant (le dépôt semestriel ne détaille pas les dettes de location). Calcul propre au projet.",
+     "formule": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (10,415 MDH, CMGP_RFS_S1_25.pdf p.16). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
       "resultat": "non_verifie",
       "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
      },
-     "composantes_exclues": [],
      "composantes_incluses": {
       "dettes_financieres_non_courantes": "dettes financières non courantes",
       "dettes_financieres_courantes": "dettes financières courantes hors concours bancaires",
       "concours_bancaires": "concours bancaires",
-      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie"
+      "tresorerie_et_equivalents": "trésorerie et équivalents de trésorerie",
+      "titres_de_placement": "Actifs financiers courants (note 29 : « Placements en TVP courants ») (en déduction)"
      },
      "composantes": {
       "dettes_financieres_non_courantes": {
@@ -2111,13 +2185,32 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 10.414911,
+       "unite_source": "DH",
+       "valeur_source": "10 414 911",
+       "document": "CMGP_RFS_S1_25.pdf",
+       "page": 16,
+       "citation": "Actifs financiers courants 10 414 911 3 964 084",
+       "entete_colonnes": "PASSIF / ACTIF 30/06/2025 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "IFRS",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette comprend des dettes de location non isolées dans la pièce. Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": -14.239516,
+     "formule_avant_alignement": "+ dettes_financieres_non_courantes + dettes_financieres_courantes + concours_bancaires - tresorerie_et_equivalents — INCLUS : dettes financières non courantes et courantes, concours bancaires, moins trésorerie ; NON INCLUS : néant (le dépôt semestriel ne détaille pas les dettes de location). Calcul propre au projet."
     },
     "ebe": {
      "valeur_mdh": null,
@@ -2146,8 +2239,21 @@
    "cloture": "2026-06-30",
    "donnees": {
     "chiffre_affaires": {
-     "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "valeur_mdh": 1588.0,
+     "valeur_source": "1 588",
+     "page": 1,
+     "citation": "Chiffre d’affaires 1 588 1 121 +41,7%",
+     "entete_colonnes": "S1 2026 | S1 2025",
+     "reserve": "arrondi au million : lu dans le communiqué du 29/09/2026, le rapport semestriel n'est pas déposé à l'AMMC au 24/12/2026",
+     "unite_source": "MDH",
+     "document": "CP_CMGP_S1_26.pdf",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     }
     },
     "ebe": {
      "valeur_mdh": null,
@@ -2155,55 +2261,94 @@
     },
     "resultat_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "resultat_net_ensemble": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "resultat_net_part_groupe": {
-     "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "valeur_mdh": 130.0,
+     "valeur_source": "130",
+     "page": 2,
+     "citation": "Le résultat net part du Groupe atteint 130 M MAD, contre 97 M MAD",
+     "entete_colonnes": null,
+     "reserve": "arrondi au million : lu dans le communiqué du 29/09/2026, le rapport semestriel n'est pas déposé à l'AMMC au 24/12/2026",
+     "unite_source": "MDH",
+     "document": "CP_CMGP_S1_26.pdf",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     }
     },
     "interets_minoritaires": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "capitaux_propres_part_groupe": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "dette_nette": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "flux_exploitation": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "flux_investissement": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "nombre_actions": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
      "raison_null": "sans objet : semestre"
     },
     "ebitda_ajuste": {
-     "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "valeur_mdh": 269.0,
+     "valeur_source": "269",
+     "page": 1,
+     "citation": "EBITDA 269 178 +50,8%",
+     "entete_colonnes": "S1 2026 | S1 2025",
+     "reserve": "arrondi au million : lu dans le communiqué du 29/09/2026, le rapport semestriel n'est pas déposé à l'AMMC au 24/12/2026",
+     "unite_source": "MDH",
+     "document": "CP_CMGP_S1_26.pdf",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "controle_ms": {
+      "resultat": "non_verifie",
+      "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
+     },
+     "nature": "EBITDA publié par l'émetteur dans son communiqué (sa définition), indicateur non audité"
     },
     "resultat_exploitation_courant": {
      "valeur_mdh": null,
-     "raison_null": "document introuvable : aucun dépôt AMMC du premier semestre 2026 sur la fiche de l'émetteur"
+     "raison_null": "document introuvable : rapport du premier semestre 2026 non déposé à l'AMMC au 24/12/2026 ; le communiqué du 29/09/2026 ne donne pas cette ligne"
     },
     "dette_nette_publiee": {
-     "valeur_mdh": null,
-     "raison_null": "aucun endettement net publié lu dans le dépôt de cette période"
+     "valeur_mdh": 1083.0,
+     "unite_source": "MDH",
+     "valeur_source": "1 083",
+     "document": "CP_CMGP_S1_26.pdf",
+     "page": 1,
+     "citation": "Endettement net² 1 083 949 +14,1% 975 +11,1%",
+     "entete_colonnes": "S1 2026 | 31/12/2025 | variation | proforma",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement net publié par l'émetteur (sa définition, non recalculée), contrats de leasing compris",
+     "controle_ms": {
+      "resultat": "absent_ms"
+     }
     }
    }
   }
@@ -2241,13 +2386,23 @@
    "type": "H1",
    "annee_nom_fichier": 2025,
    "libelle_ammc": "Rapports 1er semestre"
+  },
+  "CP_CMGP_S1_26.pdf": {
+   "fichier": "CP_CMGP_S1_26.pdf",
+   "url": "https://www.ammc.ma/sites/default/files/CP_CMGP_S1_26.pdf",
+   "sha256": "2cc45ca9e9ed78cf8ea16e91e3db0645d10c8781a85db054a33fa6de0634d31b",
+   "octets": 585034,
+   "pages": 2,
+   "type": "communique",
+   "annee_nom_fichier": 2026,
+   "libelle_ammc": "Communiqué de presse"
   }
  },
  "couverture": {
   "attendues": 216,
-  "remplies": 40,
+  "remplies": 42,
   "supplementaires_remplis": 12,
   "ecarts_ms_screener": 0,
-  "note": "Comptes consolidés IFRS en dirhams (MAD). Société introduite en bourse en 2025 : seuls le rapport 2024 (dont les comptes consolidés), le rapport 2025 et le semestriel de juin 2025 sont déposés ; FY2023 et S1 2024 sont lus dans les colonnes comparatives de ces dépôts. Dividende par action non relevé : le rapport donne un dividende global (107,1 MDH pour 2024) sans montant par action sur la ligne lue. EBITDA : ligne imprimée dans l'état du résultat consolidé, classée en EBITDA (pas d'EBE). Dette nette : dettes financières + concours bancaires − trésorerie, dettes de location retirées quand la note 34 les chiffre ; la note 34 ne ventile pas la part à moins d'un an des dettes de location de 2023, et le dépôt semestriel n'a pas de note. Aucune valeur tierce consultée."
+  "note": "Dette nette : définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris quand la pièce les chiffre, moins trésorerie et titres de placement) ; les phrases qui suivent et décrivent une autre formule sont l'historique d'avant cette date. Comptes consolidés IFRS en dirhams (MAD). Société introduite en bourse en 2025 : seuls le rapport 2024 (dont les comptes consolidés), le rapport 2025 et le semestriel de juin 2025 sont déposés ; FY2023 et S1 2024 sont lus dans les colonnes comparatives de ces dépôts. Dividende par action non relevé : le rapport donne un dividende global (107,1 MDH pour 2024) sans montant par action sur la ligne lue. EBITDA : ligne imprimée dans l'état du résultat consolidé, classée en EBITDA (pas d'EBE). Dette nette : dettes financières + concours bancaires − trésorerie, dettes de location retirées quand la note 34 les chiffre ; la note 34 ne ventile pas la part à moins d'un an des dettes de location de 2023, et le dépôt semestriel n'a pas de note. Aucune valeur tierce consultée."
  }
 }

@@ -142,7 +142,7 @@ from pipeline.smart_money.fond_score_sectoriel import _dette_nette_contestee  # 
 
 def test_a_poste_admis_et_note_sur_la_dette_stricte():
     assert "dettes_acquisition" in fg.EXPLICATIONS_ECART_DETTE_ADMISES
-    for s, stricte, elargie in (("AKD", 3370.9, 4267.2), ("CMGP", 54.1, 895.5)):
+    for s, stricte, elargie in (("AKD", 3370.9, 4267.2), ("CMGP", 48.1, 889.5)):
         r = FOND[s]["ratios_publies"]
         assert r["dette_nette"]["valeur"] == stricte                      # la note : inchangée
         assert r["dette_nette_elargie"]["valeur"] == elargie and r["dette_nette_elargie"]["hors_note"] is True
@@ -163,7 +163,7 @@ def test_a_cmgp_conteste_meme_si_le_pont_etait_declare_etabli():
     en = FAITS["CMGP"]["faits"]["endettement_net"]
     assert (en["valeur"], en["page"], en["rapprochement"]["elements"][0]["valeur"]) == (949.0, 1, 841.389)
     f = copy.deepcopy(FAITS["CMGP"])
-    f["faits"]["endettement_net"]["rapprochement"]["etabli"] = True    # 54,1 + 841,389 = 895,5 : résidu 5,6 %
+    f["faits"]["endettement_net"]["rapprochement"]["etabli"] = True    # 48,1 + 841,389 = 889,5 : résidu 6,3 %
     for x in (FAITS["CMGP"], f):
         assert "contestée" in _dette_nette_contestee(FOND["CMGP"]["ratios_publies"]["dette_nette"], x)
 

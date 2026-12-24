@@ -142,9 +142,9 @@
      "note": "pièce d'origine de la période non retrouvée par la recherche automatique : valeur lue dans un document ultérieur (colonne comparative)"
     },
     "dette_nette": {
-     "valeur_mdh": 5950.599,
+     "valeur_mdh": 5949.734,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,865 MDH, ADI_consolide_S2_2017.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 4129.933,
@@ -205,31 +205,56 @@
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce",
        "note": "pièce d'origine de la période non retrouvée par la recherche automatique : valeur lue dans un document ultérieur (colonne comparative)"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.865,
+       "unite_source": "KMAD",
+       "valeur_source": "865",
+       "document": "ADI_consolide_S2_2017.pdf",
+       "page": 1,
+       "citation": "Titres et valeurs de placement 880 865",
+       "entete_colonnes": "ACTIF 31-déc.-2017 31-déc.-2016 PASSIF 31-déc.-2017 31-déc.-2016",
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "lu_dans_document_ulterieur_comparatif",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 5950.599
+      "ms_valeur": 5950.599,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 5 950,599 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,865 MDH, ADI_consolide_S2_2017.pdf p.1)) ; 5 950,599 avant, 5 949,734 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 5950.599
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 5950.599,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 5 950,599 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,865 MDH, ADI_consolide_S2_2017.pdf p.1)) ; 5 950,599 avant, 5 949,734 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 1675.932,
@@ -426,9 +451,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 4078.791,
+     "valeur_mdh": 4077.911,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP, obligations remboursables en actions (ORA, 996,6 MDH) exclues. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,880 MDH, ADI_consolide_S2_2017.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2652.89,
@@ -486,32 +511,57 @@
         "ms_page": 1
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.88,
+       "unite_source": "KMAD",
+       "valeur_source": "880",
+       "document": "ADI_consolide_S2_2017.pdf",
+       "page": 1,
+       "citation": "Titres et valeurs de placement 880 865",
+       "entete_colonnes": "ACTIF 31-déc.-2017 31-déc.-2016 PASSIF 31-déc.-2017 31-déc.-2016",
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 4078.791
+      "ms_valeur": 4078.791,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 4 078,791 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,880 MDH, ADI_consolide_S2_2017.pdf p.1)) ; 4 078,791 avant, 4 077,911 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 4078.791
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
       "comptes courants d'associés",
-      "placements / TVP",
       "obligations remboursables en actions (ORA, 996,6 MDH) exclues"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 4078.791,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP, obligations remboursables en actions (ORA, 996,6 MDH) exclues. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 4 078,791 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (0,880 MDH, ADI_consolide_S2_2017.pdf p.1)) ; 4 078,791 avant, 4 077,911 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 2075.047,
@@ -706,9 +756,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 2289.499,
+     "valeur_mdh": 2289.406,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,093 MDH, ADI_conso_2018.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1761.917,
@@ -766,31 +816,54 @@
         "ms_page": 70
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.093,
+       "unite_source": "KMAD",
+       "valeur_source": "93",
+       "document": "ADI_conso_2018.pdf",
+       "page": 1,
+       "citation": "Titres et valeurs de placement 5.2.10 93 880",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
+      "ms_valeur": 2289.499,
       "resultat": "concordant",
-      "ms_valeur": 2289.499
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2289.499
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2289.499,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 1948.623,
@@ -981,9 +1054,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 2114.605,
+     "valeur_mdh": 2114.514,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,091 MDH, ADI_RFA_2019_0.pdf p.70). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1506.276,
@@ -1041,31 +1114,54 @@
         "ms_page": 70
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.091,
+       "unite_source": "KMAD",
+       "valeur_source": "91",
+       "document": "ADI_RFA_2019_0.pdf",
+       "page": 70,
+       "citation": "Titres et valeurs de placement 5.1.2.7 91 93",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
+      "ms_valeur": 2114.605,
       "resultat": "concordant",
-      "ms_valeur": 2114.605
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2114.605
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2114.605,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 678.744,
@@ -1283,9 +1379,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 2400.689,
+     "valeur_mdh": 2373.773,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (26,916 MDH, ADI_RFA_2020.pdf p.8). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2159.582,
@@ -1343,31 +1439,56 @@
         "ms_page": 8
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 26.916,
+       "unite_source": "KMAD",
+       "valeur_source": "26 916",
+       "document": "ADI_RFA_2020.pdf",
+       "page": 8,
+       "citation": "Titres et valeurs de placement 5.1.2.7 26 916 91",
+       "entete_colonnes": "ACTIF Notes 31-déc-20 31-déc-19 COMPTE DE PRODUITS ET DE CHARGES Notes 2020 2019",
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 2400.689
+      "ms_valeur": 2400.689,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 2 400,689 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (26,916 MDH, ADI_RFA_2020.pdf p.8)) ; 2 400,689 avant, 2 373,773 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2400.689
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2400.689,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 2 400,689 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (26,916 MDH, ADI_RFA_2020.pdf p.8)) ; 2 400,689 avant, 2 373,773 après"
     },
     "flux_exploitation": {
      "valeur_mdh": -481.883,
@@ -1574,9 +1695,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 2300.889,
+     "valeur_mdh": 2300.829,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,060 MDH, ADI_RFA_2021.pdf p.8). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2262.481,
@@ -1634,31 +1755,54 @@
         "ms_page": 8
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.06,
+       "unite_source": "KMAD",
+       "valeur_source": "60",
+       "document": "ADI_RFA_2021.pdf",
+       "page": 8,
+       "citation": "Titres et valeurs de placement 5.1.2.7 60 26.916",
+       "entete_colonnes": "ACTIF Notes 31-déc-21 31-déc-20 COMPTE DE PRODUITS ET DE CHARGES Notes 2021 2020",
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
+      "ms_valeur": 2300.889,
       "resultat": "concordant",
-      "ms_valeur": 2300.889
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2300.889
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2300.889,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 579.392,
@@ -1865,9 +2009,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 2165.676,
+     "valeur_mdh": 2165.61,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,066 MDH, ADI_RFA_2022_0.pdf p.19). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2007.466,
@@ -1925,31 +2069,54 @@
         "ms_page": 19
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.066,
+       "unite_source": "KMAD",
+       "valeur_source": "66",
+       "document": "ADI_RFA_2022_0.pdf",
+       "page": 19,
+       "citation": "Titres et valeurs de placement 5.2.10 66 60",
+       "entete_colonnes": "ACTIF Notes 31-dec-2022 31-dec-2021 COMPTE DE PRODUITS ET DE CHARGES Notes 31-dec-2022 31-dec-2021",
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
+      "ms_valeur": 2165.676,
       "resultat": "concordant",
-      "ms_valeur": 2165.676
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2165.676
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 2165.676,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 316.822,
@@ -2023,6 +2190,22 @@
       "ms_valeur": 345.675,
       "ms_document": "Rapport financier annuel 2022",
       "ms_page": null
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 2128.0,
+     "unite_source": "MDH",
+     "valeur_source": "2.128",
+     "document": "ADI_RFA_2025.pdf",
+     "page": 17,
+     "citation": "ENDETTEMENT NET 2.128 1.713 1.136 1.303",
+     "entete_colonnes": "2022 | 2023 | 2024 | 2025",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement net publié par l'émetteur (sa définition, non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2156,9 +2339,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 1979.138,
+     "valeur_mdh": 1713.503,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (265,635 MDH, ADI_RFA_2023.pdf p.12). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1945.718,
@@ -2216,31 +2399,56 @@
         "ms_page": 12
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 265.635,
+       "unite_source": "KMAD",
+       "valeur_source": "265.635",
+       "document": "ADI_RFA_2023.pdf",
+       "page": 12,
+       "citation": "Titres et valeurs de placement 5.2.10 265.635 66",
+       "entete_colonnes": "ACTIF Notes 31-dec-2023 31-dec-2022",
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1979.138
+      "ms_valeur": 1979.138,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 1 979,138 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (265,635 MDH, ADI_RFA_2023.pdf p.12)) ; 1 979,138 avant, 1 713,503 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 1979.138
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1979.138,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 1 979,138 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (265,635 MDH, ADI_RFA_2023.pdf p.12)) ; 1 979,138 avant, 1 713,503 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 732.087,
@@ -2314,6 +2522,22 @@
       "ms_valeur": 444.969,
       "ms_document": "Rapport financier annuel 2023",
       "ms_page": null
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1713.0,
+     "unite_source": "MDH",
+     "valeur_source": "1.713",
+     "document": "ADI_RFA_2025.pdf",
+     "page": 17,
+     "citation": "ENDETTEMENT NET 2.128 1.713 1.136 1.303",
+     "entete_colonnes": "2022 | 2023 | 2024 | 2025",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement net publié par l'émetteur (sa définition, non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2447,9 +2671,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 1161.543,
+     "valeur_mdh": 1136.417,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (25,126 MDH, ADI_RFA_2024.pdf p.12). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1681.143,
@@ -2507,31 +2731,56 @@
         "ms_page": 12
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 25.126,
+       "unite_source": "KMAD",
+       "valeur_source": "25.126",
+       "document": "ADI_RFA_2024.pdf",
+       "page": 12,
+       "citation": "Titres et valeurs de placement 5.2.10 25.126 265.635",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "CNC_CONSOLIDATED",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1161.543
+      "ms_valeur": 1161.543,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 1 161,543 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (25,126 MDH, ADI_RFA_2024.pdf p.12)) ; 1 161,543 avant, 1 136,417 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 1161.543
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1161.543,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 1 161,543 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (25,126 MDH, ADI_RFA_2024.pdf p.12)) ; 1 161,543 avant, 1 136,417 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 789.177,
@@ -2605,6 +2854,22 @@
       "ms_valeur": 610.691,
       "ms_document": "Rapport financier annuel 2024",
       "ms_page": null
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1136.0,
+     "unite_source": "MDH",
+     "valeur_source": "1.136",
+     "document": "ADI_RFA_2025.pdf",
+     "page": 17,
+     "citation": "ENDETTEMENT NET 2.128 1.713 1.136 1.303",
+     "entete_colonnes": "2022 | 2023 | 2024 | 2025",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement net publié par l'émetteur (sa définition, non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -2738,9 +3003,9 @@
      "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
     },
     "dette_nette": {
-     "valeur_mdh": 1785.905,
+     "valeur_mdh": 1361.489,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (424,416 MDH, ADI_RFA_2025.pdf p.21). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1980.718,
@@ -2798,31 +3063,56 @@
         "ms_page": 21
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 424.416,
+       "unite_source": "KMAD",
+       "valeur_source": "424.416",
+       "document": "ADI_RFA_2025.pdf",
+       "page": 21,
+       "citation": "Titres et valeurs de placement 5.2.10 424.416 25.126",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "PCGI_2025",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1785.905
+      "ms_valeur": 1785.905,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 1 785,905 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (424,416 MDH, ADI_RFA_2025.pdf p.21)) ; 1 785,905 avant, 1 361,489 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 1785.905
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1785.905,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 1 785,905 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (424,416 MDH, ADI_RFA_2025.pdf p.21)) ; 1 785,905 avant, 1 361,489 après"
     },
     "flux_exploitation": {
      "valeur_mdh": -22.844,
@@ -2896,6 +3186,22 @@
       "ms_valeur": 614.625,
       "ms_document": "Rapport financier annuel 2025",
       "ms_page": null
+     }
+    },
+    "dette_nette_publiee": {
+     "valeur_mdh": 1303.0,
+     "unite_source": "MDH",
+     "valeur_source": "1.303",
+     "document": "ADI_RFA_2025.pdf",
+     "page": 17,
+     "citation": "ENDETTEMENT NET 2.128 1.713 1.136 1.303",
+     "entete_colonnes": "2022 | 2023 | 2024 | 2025",
+     "perimetre": "consolide",
+     "referentiel": null,
+     "statut": "publie",
+     "nature": "endettement net publié par l'émetteur (sa définition, non recalculée)",
+     "controle_ms": {
+      "resultat": "absent_ms"
      }
     }
    }
@@ -3026,9 +3332,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2178.868,
+     "valeur_mdh": 2178.779,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,089 MDH, ADI_conso_S1_19.pdf p.1). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1622.623,
@@ -3065,6 +3371,22 @@
        "perimetre": "consolide",
        "referentiel": "normes marocaines",
        "statut": "publie"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.089,
+       "unite_source": "KMAD",
+       "valeur_source": "89",
+       "document": "ADI_conso_S1_19.pdf",
+       "page": 1,
+       "citation": "Titres et valeurs de placement 89 93",
+       "entete_colonnes": "30/06/2019 | 31/12/2018",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -3073,22 +3395,25 @@
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      },
      "controle_ms": {
       "resultat": "absent_ms"
-     }
+     },
+     "valeur_avant_alignement": 2178.868,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 677.964,
@@ -3271,9 +3596,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2502.735,
+     "valeur_mdh": 2502.675,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (0,060 MDH, ADI_RFS_S1_20.pdf p.26). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2250.373,
@@ -3310,6 +3635,22 @@
        "perimetre": "consolide",
        "referentiel": "normes marocaines",
        "statut": "publie"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 0.06,
+       "unite_source": "KMAD",
+       "valeur_source": "60",
+       "document": "ADI_RFS_S1_20.pdf",
+       "page": 26,
+       "citation": "Titres et valeurs de placement 60 91",
+       "entete_colonnes": "30/06/2020 | 31/12/2019",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -3318,22 +3659,25 @@
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      },
      "controle_ms": {
       "resultat": "absent_ms"
-     }
+     },
+     "valeur_avant_alignement": 2502.735,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": -638.965,
@@ -3516,9 +3860,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2362.382,
+     "valeur_mdh": 2320.11,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (42,272 MDH, ADI_RFS_juin_2021.pdf p.28). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2237.577,
@@ -3555,6 +3899,22 @@
        "perimetre": "consolide",
        "referentiel": "normes marocaines",
        "statut": "publie"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 42.272,
+       "unite_source": "KMAD",
+       "valeur_source": "42 272",
+       "document": "ADI_RFS_juin_2021.pdf",
+       "page": 28,
+       "citation": "Titres et valeurs de placement 42 272 26 916",
+       "entete_colonnes": "30/06/2021 | 31/12/2020",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -3563,23 +3923,25 @@
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      },
-     "note": "titres et valeurs de placement (42,272 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
-     }
+     },
+     "valeur_avant_alignement": 2362.382,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 85.034,
@@ -3762,9 +4124,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2277.069,
+     "valeur_mdh": 2258.762,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (18,307 MDH, ADI_RFS_juin_22.pdf p.13). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 2194.06,
@@ -3801,6 +4163,22 @@
        "perimetre": "consolide",
        "referentiel": "normes marocaines",
        "statut": "publie"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 18.307,
+       "unite_source": "KMAD",
+       "valeur_source": "18.307",
+       "document": "ADI_RFS_juin_22.pdf",
+       "page": 13,
+       "citation": "Titres et valeurs de placement 18.307 60",
+       "entete_colonnes": "30/06/2022 | 31/12/2021",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -3809,23 +4187,25 @@
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      },
-     "note": "titres et valeurs de placement (18,307 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
-     }
+     },
+     "valeur_avant_alignement": 2277.069,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 130.116,
@@ -4008,9 +4388,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2230.558,
+     "valeur_mdh": 2172.007,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (58,551 MDH, ADI_RFS_ 2023.pdf p.24). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1993.613,
@@ -4047,6 +4427,22 @@
        "perimetre": "consolide",
        "referentiel": "normes marocaines",
        "statut": "publie"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 58.551,
+       "unite_source": "KMAD",
+       "valeur_source": "58.551",
+       "document": "ADI_RFS_ 2023.pdf",
+       "page": 24,
+       "citation": "Titres et valeurs de placement 8-14 58.551 66",
+       "entete_colonnes": "30/06/2023 | 31/12/2022",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -4055,23 +4451,25 @@
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      },
-     "note": "titres et valeurs de placement (58,551 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
-     }
+     },
+     "valeur_avant_alignement": 2230.558,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 87.99,
@@ -4254,9 +4652,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1643.808,
+     "valeur_mdh": 1376.792,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (267,016 MDH, ADI_RFS_juin_24.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1660.225,
@@ -4293,6 +4691,22 @@
        "perimetre": "consolide",
        "referentiel": "normes marocaines",
        "statut": "publie"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 267.016,
+       "unite_source": "KMAD",
+       "valeur_source": "267 016",
+       "document": "ADI_RFS_juin_24.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 6.7 - 6. 267,016 265,635",
+       "entete_colonnes": "30/06/2024 | 31/12/2023",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -4301,23 +4715,25 @@
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      },
-     "note": "titres et valeurs de placement (267,016 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
-     }
+     },
+     "valeur_avant_alignement": 1643.808,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 446.054,
@@ -4501,9 +4917,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1163.798,
+     "valeur_mdh": 937.63,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (226,168 MDH, ADI_RFS_S1_25.pdf p.10). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1406.827,
@@ -4540,6 +4956,22 @@
        "perimetre": "consolide",
        "referentiel": "normes marocaines",
        "statut": "publie"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 226.168,
+       "unite_source": "KMAD",
+       "valeur_source": "226.168",
+       "document": "ADI_RFS_S1_25.pdf",
+       "page": 10,
+       "citation": "Titres et valeurs de placement 7-12 226.168 25.126",
+       "entete_colonnes": "30/06/2025 | 31/12/2024",
+       "perimetre": "consolide",
+       "referentiel": "normes marocaines",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
@@ -4548,23 +4980,25 @@
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
      },
-     "note": "titres et valeurs de placement (226,168 MDH) non déduits",
      "controle_ms": {
       "resultat": "absent_ms"
-     }
+     },
+     "valeur_avant_alignement": 1163.798,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe)."
     },
     "flux_exploitation": {
      "valeur_mdh": 321.01,
@@ -4768,9 +5202,9 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 1628.081,
+     "valeur_mdh": 1363.629,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_financement + tresorerie_passif - tresorerie - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (264,452 MDH, ADI_RFS_S1_2026.pdf p.11). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "composantes": {
       "dettes_financement": {
        "valeur_mdh": 1659.282,
@@ -4828,31 +5262,56 @@
         "ms_page": 11
        },
        "referentiel_source": "ms-screener (régime comptable par exercice), non relu dans la pièce"
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 264.452,
+       "unite_source": "KMAD",
+       "valeur_source": "264.452",
+       "document": "ADI_RFS_S1_2026.pdf",
+       "page": 11,
+       "citation": "Titres et valeurs de placement 1.7 264.452 424.416",
+       "entete_colonnes": null,
+       "perimetre": "consolide",
+       "referentiel": "PCGI_2025",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
      "perimetre": "consolide",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
-      "ms_valeur": 1628.081
+      "ms_valeur": 1628.081,
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 1 628,081 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (264,452 MDH, ADI_RFS_S1_2026.pdf p.11)) ; 1 628,081 avant, 1 363,629 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 1628.081
+      }
      },
      "unite_source": "MDH (valeur calculée ; unités des composantes ci-dessous)",
      "composantes_incluses": {
       "dettes_financement": "dettes de financement",
       "tresorerie_passif": "trésorerie passive",
-      "tresorerie": "trésorerie et équivalents"
+      "tresorerie": "trésorerie et équivalents",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes_exclues": [
       "dettes financières non courantes",
       "dettes financières courantes",
-      "comptes courants d'associés",
-      "placements / TVP"
+      "comptes courants d'associés"
      ],
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; aucune dette de location ou de crédit-bail imprimée à part des lignes de dettes retenues"
+     },
+     "valeur_avant_alignement": 1628.081,
+     "formule_avant_alignement": "+ dettes_financement + tresorerie_passif - tresorerie — INCLUS : dettes de financement, trésorerie passive, trésorerie et équivalents (dettes de location comprises quand l'émetteur les y inscrit) ; NON INCLUS : dettes financières non courantes, dettes financières courantes, comptes courants d'associés, placements / TVP. Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 1 628,081 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (264,452 MDH, ADI_RFS_S1_2026.pdf p.11)) ; 1 628,081 avant, 1 363,629 après"
     },
     "flux_exploitation": {
      "valeur_mdh": 537.938,
@@ -5118,6 +5577,6 @@
   "remplies": 169,
   "supplementaires_remplis": 3,
   "ecarts_ms_screener": 1,
-  "note": "attendues = 12 métriques demandées × 18 périodes (dette nette sans objet pour ATW) ; supplémentaires = resultat_exploitation_courant, ebitda_ajuste, dette_nette_publiee"
+  "note": "Dette nette : définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris quand la pièce les chiffre, moins trésorerie et titres de placement) ; les phrases qui suivent et décrivent une autre formule sont l'historique d'avant cette date. attendues = 12 métriques demandées × 18 périodes (dette nette sans objet pour ATW) ; supplémentaires = resultat_exploitation_courant, ebitda_ajuste, dette_nette_publiee"
  }
 }

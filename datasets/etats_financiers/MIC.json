@@ -205,10 +205,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -414,10 +415,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "ebe": {
@@ -637,10 +639,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "ebe": {
@@ -791,15 +794,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 21.656246,
+     "valeur_mdh": -8.106559,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (29,763 MDH, Microdata_2019_0.pdf p.2). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 21.7,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 19"
+      "ms_colonne": "Déc. 19",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 21,700 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (29,763 MDH, Microdata_2019_0.pdf p.2)) ; 21,656 avant, -8,107 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 21.7,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 19"
+      }
      },
      "composantes_exclues": [
       "biens en crédit-bail (hors bilan, comptes sociaux)",
@@ -808,7 +818,8 @@
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -858,13 +869,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 29.762805,
+       "unite_source": "DH",
+       "valeur_source": "29 762 804,66",
+       "document": "Microdata_2019_0.pdf",
+       "page": 2,
+       "citation": "TITRES ET VALEURS DE PLACEMENT (H) 29 762 804,66 29 762 804,66",
+       "entete_colonnes": "bilan actif : exercice au 31/12/2019 (brut, amortissements, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": 21.656246,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 21,700 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (29,763 MDH, Microdata_2019_0.pdf p.2)) ; 21,656 avant, -8,107 après"
     },
     "ebe": {
      "valeur_mdh": 91.612954,
@@ -1042,15 +1073,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 2.088424,
+     "valeur_mdh": -9.933508,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (12,022 MDH, Microdata_RFA_2020.pdf p.39). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 2.1,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "Déc. 20"
+      "ms_colonne": "Déc. 20",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 2,100 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (12,022 MDH, Microdata_RFA_2020.pdf p.39)) ; 2,088 avant, -9,934 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 2.1,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "Déc. 20"
+      }
      },
      "composantes_exclues": [
       "biens en crédit-bail (hors bilan, comptes sociaux)",
@@ -1059,7 +1097,8 @@
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -1109,13 +1148,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 12.021932,
+       "unite_source": "DH",
+       "valeur_source": "12 021 931,70",
+       "document": "Microdata_RFA_2020.pdf",
+       "page": 39,
+       "citation": "TITRES ET VALEURS DE PLACEMENT (H) 12 021 931,70 12 021 931,70 29 762 804,66",
+       "entete_colonnes": "Exercice (brut, amortissements et provisions, net) | exercice précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": 2.088424,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 2,100 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (12,022 MDH, Microdata_RFA_2020.pdf p.39)) ; 2,088 avant, -9,934 après"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": 33.0,
@@ -1343,10 +1402,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.40) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -1575,10 +1635,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.45) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -1807,10 +1868,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.45) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -2042,10 +2104,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.44) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -2285,10 +2348,11 @@
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.44) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -2499,10 +2563,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "ebe": {
@@ -2666,15 +2731,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 56.39405,
+     "valeur_mdh": -28.399421,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (84,793 MDH, Microdata_RFS_2020.pdf p.11). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 56.4,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "S1 20"
+      "ms_colonne": "S1 20",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 56,400 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (84,793 MDH, Microdata_RFS_2020.pdf p.11)) ; 56,394 avant, -28,399 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 56.4,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "S1 20"
+      }
      },
      "composantes_exclues": [
       "biens en crédit-bail (hors bilan, comptes sociaux)",
@@ -2683,7 +2755,8 @@
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -2733,13 +2806,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 84.793471,
+       "unite_source": "DH",
+       "valeur_source": "84 793 471,19",
+       "document": "Microdata_RFS_2020.pdf",
+       "page": 11,
+       "citation": "TITRES ET VALEURS DE PLACEMENT (H) 84 793 471,19 84 793 471,19 29 762",
+       "entete_colonnes": "bilan actif : semestre au 30/06 (brut, amortissements, net) | exercice au 31/12 précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": 56.39405,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 56,400 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (84,793 MDH, Microdata_RFS_2020.pdf p.11)) ; 56,394 avant, -28,399 après"
     },
     "dividende_par_action_propose": {
      "valeur_mdh": null,
@@ -2955,10 +3048,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.11) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -3088,15 +3182,22 @@
      }
     },
     "dette_nette": {
-     "valeur_mdh": 142.638449,
+     "valeur_mdh": 116.560053,
      "mode": "calcul_sur_composantes_publiees",
-     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "formule": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif - titres_de_placement — DÉFINITION UNIQUE (2026-12-20) : titres de placement retranchés (26,078 MDH, Microdata_RFS_juin_2022.pdf p.8). Chaque montant est lu dans le document cité ; seule la soustraction est propre au projet",
      "statut": "calcule_depuis_composantes_publiees",
      "controle_ms": {
-      "resultat": "concordant",
       "ms_valeur": 142.6,
       "ms_libelle": "Dette nette",
-      "ms_colonne": "S1 22"
+      "ms_colonne": "S1 22",
+      "resultat": "ecart",
+      "arbitrage": "écart de définition : le tiers donne 142,600 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (26,078 MDH, Microdata_RFS_juin_2022.pdf p.8)) ; 142,638 avant, 116,560 après",
+      "avant_alignement": {
+       "resultat": "concordant",
+       "ms_valeur": 142.6,
+       "ms_libelle": "Dette nette",
+       "ms_colonne": "S1 22"
+      }
      },
      "composantes_exclues": [
       "biens en crédit-bail (hors bilan, comptes sociaux)",
@@ -3105,7 +3206,8 @@
      "composantes_incluses": {
       "dettes_de_financement": "dettes de financement",
       "tresorerie_passif": "tresorerie passif",
-      "tresorerie_actif": "tresorerie actif (en déduction)"
+      "tresorerie_actif": "tresorerie actif (en déduction)",
+      "titres_de_placement": "Titres et valeurs de placement (en déduction)"
      },
      "composantes": {
       "dettes_de_financement": {
@@ -3155,13 +3257,33 @@
         "resultat": "non_verifie",
         "note": "aucune valeur tierce consultée pour cette cellule ; lecture directe de la pièce"
        }
+      },
+      "titres_de_placement": {
+       "valeur_mdh": 26.078396,
+       "unite_source": "DH",
+       "valeur_source": "26 078 396,30",
+       "document": "Microdata_RFS_juin_2022.pdf",
+       "page": 8,
+       "citation": "TITRES ET VALEURS DE PLACEMENT ( h ) 26 078 396,30 0,00 26 078 396,30 0,00",
+       "entete_colonnes": "bilan actif : semestre au 30/06 (brut, amortissements, net) | exercice au 31/12 précédent",
+       "perimetre": "social",
+       "referentiel": "CNC (comptes sociaux, plan comptable marocain)",
+       "statut": "publie",
+       "controle_ms": {
+        "resultat": "non_verifie",
+        "note": "composante de bilan ou de note : lecture directe de la pièce, aucune valeur tierce comparée"
+       }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
-     }
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "titres de placement lus au bilan et retranchés ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
+     },
+     "valeur_avant_alignement": 142.638449,
+     "formule_avant_alignement": "+ dettes_de_financement + tresorerie_passif - tresorerie_actif — dettes de financement (poste « Autres dettes de financement » du bilan passif ; nature non détaillée dans la pièce) + trésorerie passif (crédits de trésorerie) − trésorerie actif (total III de l'actif). Les biens en crédit-bail ne figurent pas au bilan social (tableau B10 « biens en crédit-bail » en annexe) : rien n'est retiré ni ajouté. Aucun titre de placement au bilan (poste « titres et valeurs de placement » vide ou nul) Calcul propre au projet : ne pas confondre avec la dette nette publiée par l'émetteur (voir dette_nette_publiee quand elle existe).",
+     "arbitrage": "écart de définition : le tiers donne 142,600 MDH, soit le même calcul sans l'alignement (titres de placement retranchés (26,078 MDH, Microdata_RFS_juin_2022.pdf p.8)) ; 142,638 avant, 116,560 après"
     },
     "chiffre_affaires": {
      "valeur_mdh": 443.879299,
@@ -3381,10 +3503,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.1) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "ebe": {
@@ -3596,10 +3719,11 @@
        }
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.8) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "chiffre_affaires": {
@@ -3825,10 +3949,11 @@
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.8) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
@@ -4038,10 +4163,11 @@
        "note": "lu sur le rendu de la page (aucune couche texte exploitable : image ou texte brouillé), chiffre relu à l'écran"
       }
      },
-     "reserve": "Dette nette calculée selon la formule propre à ce dossier : pas encore vérifiée contre la définition unique du 20/12/2026 (dettes financières, crédit-bail et location compris, + trésorerie passif − trésorerie actif − titres de placement)",
      "definition_unique": {
       "date": "2026-12-20",
-      "etat": "non_verifiee"
+      "etat": "conforme",
+      "verifie_le": "2026-12-24",
+      "preuve": "ligne des titres de placement imprimée sans montant ou nulle (p.10) ; comptes sociaux : le crédit-bail est hors bilan, ses redevances ne sont pas ajoutées"
      }
     },
     "dividende_par_action_propose": {
