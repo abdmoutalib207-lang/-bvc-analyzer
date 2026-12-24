@@ -178,20 +178,19 @@ def test_tgcc_augmentation_de_capital_constatee_le_24_07_2025():
     assert bvc_config.actions_ponderees("TGCC", "2025-01-01", "2025-06-30", 34674332)["nombre"] == 31639850
 
 
-def test_b4_sans_releve_s1_le_31_12_reste(moteur):
-    s1 = json.loads((RACINE / "datasets" / "resultats_s1_2026.json").read_text(encoding="utf-8"))["titres"]
-    for t, e in moteur.FAITS_DATA.items():
-        if t.startswith("_") or not isinstance(e, dict):
-            continue
-        if (e.get("faits") or {}).get("capitaux_propres_part_groupe") and \
-                not (s1.get(t) or {}).get("capitaux_propres_pg_30_06_2026"):
-            assert moteur._fonds_propres_pb(t)["date"].endswith("-12-31"), t
-            return
-    pytest.skip("aucun titre au seul 31/12")
+def test_b4_sans_releve_s1_le_dossier_donne_le_dernier_bilan(moteur):
+    """⚠️ Ce test exigeait que le 31/12 reste quand le relevé S1 manquait. Le
+    24/12/2026 (commande d'Abd Moutalib), le dossier d'états financiers donne le
+    dernier bilan relevé : Cosumar passe de 5 633,8 (31/12) à 5 021,8 (30/06)."""
+    fp = moteur._fonds_propres_pb("CSR")
+    assert fp["date"] == "2026-06-30" and fp["valeur"] == pytest.approx(5021.8, abs=0.1)
+    assert "Cosumar_RFS_S1_26.pdf, p. " in fp["source"]
 
 
 def test_b4_le_30_06_ne_cree_pas_de_pb(moteur):
-    # CDM : fonds propres S1 relevés, aucun pour l'exercice → pas de P/B créé.
+    # CDM : 745 285 actions émises le 23/07, après le bilan du 30/06 → pas de P/B
+    # (décision D5 en attente), et la raison est publiée.
+    assert "23/07/2026" in moteur._motif_pb_absent("CDM")
     assert moteur._pb_sourcé("CDM", 100.0) is None
 
 

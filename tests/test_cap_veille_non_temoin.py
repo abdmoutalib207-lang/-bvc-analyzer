@@ -20,6 +20,21 @@ import update_data as ud  # noqa: E402
 ATTENDU = (2494, "calculee_actions_introduction")
 
 
+@pytest.fixture(autouse=True)
+def nrj_absente_de_la_liste_officielle(monkeypatch):
+    """⚠️ 24/12/2026 : la liste officielle rafraîchie porte désormais NRJ
+    (13 125 000, le nombre d'introduction). Ces tests décrivent le cas d'AVANT :
+    une introduction que la liste ne connaît pas encore (Watec, ce jour-là)."""
+    vrai = ud._actions_bourse
+    monkeypatch.setattr(ud, "_actions_bourse", lambda t: None if t == "NRJ" else vrai(t))
+
+
+def test_la_liste_officielle_confirme_le_nombre_d_introduction():
+    releve = json.loads((RACINE / "datasets" / "bourse_emetteurs.json").read_text(encoding="utf-8"))
+    n = {x["code"]: x["nombre_titres"] for x in releve["enregistrements"]}
+    assert (n["NRJ"], n["LPH"]) == (13_125_000, 17_315_725)
+
+
 def test_nrj_source_du_jour_sans_capitalisation():
     assert ud._actions_introduction("NRJ") == 13_125_000
     assert ud._capitalisation("NRJ", 190.0, 2366, "cdg", cloture_veille=171.55,
