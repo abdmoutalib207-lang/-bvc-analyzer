@@ -17,7 +17,7 @@ import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
-from bvc_config import INTRODUCTIONS, VALEURS_RADIEES  # noqa: E402
+from bvc_config import INTRODUCTIONS, VALEURS_RADIEES, titres_attendus  # noqa: E402
 FICHIER = RACINE / "datasets" / "previsions_emetteurs.json"
 REGLE = "estimation future publiée par la société — jamais fondue dans les chiffres réalisés, hors note"
 META = {"releve_le", "agent"}
@@ -60,7 +60,11 @@ def test_titres_connus_et_couverture_complete():
     # sont des archives. Tout autre titre absent de data.json est refusé.
     # Une introduction inscrite d'avance (Watec, 24/12/2026) n'est publiée qu'à
     # partir de sa première séance : attendue, pas inconnue.
-    a_venir = {t for t, e in INTRODUCTIONS.items() if e["date"] > jour_publie}
+    # Et le jour venu, tant qu'elle n'a pas encore coté : même règle que partout
+    # (`titres_attendus`, cinq jours au plus). Le 24/12/2026, ce test seul
+    # l'ignorait et a bloqué la publication des 82 autres titres.
+    a_venir = {t for t, e in INTRODUCTIONS.items()
+               if e["date"] > jour_publie or t not in titres_attendus(connus, jour_publie)}
     assert set(titres) <= connus | set(VALEURS_RADIEES) | a_venir, set(titres) - connus
     assert connus <= set(titres), f"titres absents : {sorted(connus - set(titres))}"
 
