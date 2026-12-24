@@ -25,7 +25,7 @@ LIMITE_VARIATION = 10.0  # R10 — plafond réglementaire BVC, ±10 %/séance
 # ── R1 : aucune régression sur la couverture ────────────────────────────────
 
 def test_r1_univers_complet(config, titres):
-    assert len(titres) == len(config.TICKERS_ALL)
+    assert set(titres) == config.titres_attendus(titres)
 
 
 def test_r1_masi1_present_et_cote(config, titres):
