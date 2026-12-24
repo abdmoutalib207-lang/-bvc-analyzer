@@ -351,7 +351,8 @@ def test_le_pb_publie_se_recoupe_avec_la_capitalisation(publie, faits):
         # 27/10/2026 (accord R8, IAS 32) : le moteur rapporte les fonds propres
         # aux actions EN CIRCULATION. Le témoin retire la même part, lue au
         # rapport (autodétenues ÷ actions du rapport), pas dans le moteur.
-        fa = faits[t].get("faits") or {}
+        # (titre sans fiche dans faits_financiers.json : son bilan vient du dossier)
+        fa = (faits.get(t) or {}).get("faits") or {}
         auto = (fa.get("actions_autodetenues") or {}).get("valeur")
         na = (fa.get("nombre_actions_existant") or fa.get("nombre_actions_au_rapport") or {}).get("valeur")
         # 28/10/2026 : seulement pour les titres sous accord nominatif (ATW),

@@ -199,6 +199,27 @@ def test_les_nombres_d_actions_de_l_operateur_declares_sont_les_seuls(faits):
                 f"{t} : nombre de l'opérateur non déclaré (origine + motif)")
 
 
+def _bilan_cite_au_dossier(ticker, au):
+    """Le dossier porte-t-il, à la date `au`, des fonds propres avec document et page ?"""
+    p = RACINE / "datasets" / "etats_financiers" / f"{ticker}.json"
+    if not au or not p.exists():
+        return False
+    for per in json.loads(p.read_text(encoding="utf-8"))["periodes"].values():
+        c = (per.get("donnees") or {}).get("capitaux_propres_part_groupe") or {}
+        if per.get("cloture") == au and c.get("valeur_mdh") is not None:
+            pieces = [c] if c.get("document") else list((c.get("composantes") or {}).values())
+            return any(x.get("document") and x.get("page") for x in pieces)
+    return False
+
+
+def test_un_bilan_absent_ou_d_une_autre_date_ne_couvre_pas_un_pb():
+    """Contrôle négatif de la voie ajoutée le 24/12/2026."""
+    assert _bilan_cite_au_dossier("AGM", "2026-06-30")
+    assert not _bilan_cite_au_dossier("AGM", "2031-06-30")
+    assert not _bilan_cite_au_dossier("AGM", None)
+    assert not _bilan_cite_au_dossier("INEXISTANT", "2026-06-30")
+
+
 def test_tout_pb_publie_remonte_a_un_fait_source(faits):
     """Aucun P/BOOK à l'écran qui ne se retrouve dans un rapport déposé.
 
@@ -206,11 +227,17 @@ def test_tout_pb_publie_remonte_a_un_fait_source(faits):
     lecteur : le premier dit que nos faits sont vérifiables, celui-ci dit
     qu'aucun chiffre publié ne vient d'ailleurs. Réintroduire une constante
     dans FOND_DATA le ferait tomber.
+
+    24/12/2026 : le fait peut aussi être le bilan du dossier d'états financiers,
+    à condition qu'il porte la date publiée avec le P/B, un document et une page
+    (Agma, Maghreb Oxygène, MED Paper : aucune fiche dans faits_financiers.json).
     """
     d = json.loads(chemin_data_json().read_text(encoding="utf-8"))
     avec = set(_emetteurs_avec_fonds_propres(faits))
     orphelins = sorted(t["symbol"] for t in d["tickers"]
-                       if t.get("pb") is not None and t["symbol"] not in avec)
+                       if t.get("pb") is not None and t["symbol"] not in avec
+                       and not _bilan_cite_au_dossier(
+                           t["symbol"], (t.get("_meta") or {}).get("pb_fonds_propres_au")))
     assert not orphelins, f"P/BOOK publié sans fait sourcé : {orphelins}"
 
 
