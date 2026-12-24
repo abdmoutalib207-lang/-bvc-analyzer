@@ -11672,6 +11672,19 @@ const efColonnes = (C, n) => {
     L: C - k * W
   };
 };
+const efNormes = (e, P) => {
+  const s = [];
+  P.forEach(p => {
+    if (!p.norme) return;
+    const d = s[s.length - 1];
+    if (d && d.n === p.norme) d.b = p.libelle;else s.push({
+      n: p.norme,
+      a: p.libelle,
+      b: p.libelle
+    });
+  });
+  return s.length < 2 ? s[0] ? e.normes[s[0].n] : null : s.map((x, i) => (i === 0 ? `jusqu'à ${x.b}` : `à partir de ${x.a}`) + ` : ${e.normes[x.n]}`).join(" ; ") + ". Aucune évolution n'est calculée entre les deux";
+};
 const efDetail = (e, vue, cle, i) => {
   const v = e.vues[vue],
     L = k => e.lignes.find(x => x.cle === k),
@@ -11690,6 +11703,10 @@ const efDetail = (e, vue, cle, i) => {
     composantes: []
   };
   if (c.rf) d.precisions.push(`Référentiel lu sur la page : ${c.rf}.`);
+  if (c.g == null && c.v != null && l.unite === "MDH") {
+    const p0 = v.periodes.find(q => +q.cle.slice(-4) === +p.cle.slice(-4) - 1);
+    if (p0 && p0.norme && p.norme && p0.norme !== p.norme) d.variation = `Évolution non calculée : les règles comptables ont changé entre ${p0.libelle} (${e.normes[p0.norme]}) et ${p.libelle} (${e.normes[p.norme]}).`;
+  }
   if (c.g != null) {
     const j = v.periodes.findIndex(q => +q.cle.slice(-4) === +p.cle.slice(-4) - 1),
       a = efAvecUnite(cs[j].v, l.unite);
@@ -12101,7 +12118,12 @@ const EtatsFinanciers = ({
     style: {
       color: "#ffb74d"
     }
-  }, "\u26A0"), " r\xE9serve \xB7 \u2014 non relev\xE9. Sous la valeur : variation sur un an, calcul\xE9e."), dt && React.createElement("div", {
+  }, "\u26A0"), " r\xE9serve \xB7 \u2014 non relev\xE9. Sous la valeur : variation sur un an, calcul\xE9e.", efNormes(e, P) && React.createElement("div", {
+    className: "ef-normes",
+    style: {
+      marginTop: 3
+    }
+  }, "R\xE8gles comptables \u2014 ", efNormes(e, P), ".")), dt && React.createElement("div", {
     ref: panneau,
     className: "ef-detail",
     "aria-live": "polite",

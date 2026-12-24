@@ -45,7 +45,8 @@ FORMAT (`etats_publies/1`) — clés courtes, tables factorisées
              ultérieur (comparatif) · k calculé depuis composantes publiées ·
              m calculé (marge)
   lignes     [{cle, libelle, groupe, unite, graphique?, calcul?, pendant?}]
-  vues       {annuel|semestriel: {periodes: [{cle, libelle, cloture}],
+  normes     {code: libellé} — norme comptable de chaque période (registre)
+  vues       {annuel|semestriel: {periodes: [{cle, libelle, cloture, norme?}],
               cellules: {<cle de ligne>: [cellule, …]},
               couverture: {relevees, cellules, documents} — hors marges}}
   cellule    v valeur · s statut · d document (indice) · p page · c citation
@@ -53,7 +54,7 @@ FORMAT (`etats_publies/1`) — clés courtes, tables factorisées
              celle du document) · rf référentiel lu sur la page
              r [indices de textes] réserves (ce qui rend la valeur incertaine)
              o [indices de textes] précisions (ce qu'est le chiffre)
-             g variation en % ou "ns"
+             g variation en % ou "ns" (absente si la norme comptable ou le périmètre change)
              f formule (indice de texte) · k composantes [{l (indice de
              texte), sg, v, i, d, p, c, r, o}]
              n raison de la cellule vide (indice de texte)
@@ -551,6 +552,16 @@ def _cellule(cle: str, c: dict | None, t: _Tables, ticker: str, cloture: str | N
     return out
 
 
+_REGISTRE_NORMES = json.loads((RACINE / "pipeline" / "normes_comptables.json").read_text(encoding="utf-8"))
+HORS_NORME = {"dividende_par_action_propose", "nombre_actions"}
+LIBELLES_NORMES = _REGISTRE_NORMES["libelles"]
+
+
+def normes_du_titre(ticker: str) -> dict:
+    """{période: code de norme} du registre `pipeline/normes_comptables.json`."""
+    return (_REGISTRE_NORMES["titres"].get(ticker) or {}).get("periodes", {})
+
+
 def construire(releve: dict) -> dict | None:
     """Le fichier compact d'un titre, ou None si le relevé ne porte aucune valeur."""
     if releve.get("schema") != SCHEMA_RELEVE:
@@ -563,6 +574,7 @@ def construire(releve: dict) -> dict | None:
     t = _Tables(releve.get("documents") or {})
     connues = {l[0] for l in LIGNES}
     vues, presentes = {}, set()
+    normes = normes_du_titre(ticker)
     for k, p in releve["periodes"].items():
         if p.get("type") not in ("annuel", "semestriel"):
             raise ReleveInvalide(f"{ticker} {k} : type de période inconnu {p.get('type')!r}")
@@ -580,7 +592,8 @@ def construire(releve: dict) -> dict | None:
                 continue
             cellules[cle] = [_cellule(cle, p["donnees"].get(cle), t, ticker, p.get("cloture"),
                                       f"{ticker} {k} {cle}", unite) for k, p in pers]
-        vues[nom] = {"periodes": [_periode(k, p) for k, p in pers], "cellules": cellules}
+        vues[nom] = {"periodes": [_periode(k, p) | ({"norme": normes[k]} if k in normes else {})
+                                  for k, p in pers], "cellules": cellules}
 
     # Lignes sans objet partout (dette nette d'une banque) : retirées.
     i_so = {i for i in (t._i_txt.get(_SANS_OBJET), t._i_txt.get(_SANS_OBJET_ASSURANCE)) if i is not None}
@@ -613,7 +626,11 @@ def construire(releve: dict) -> dict | None:
             for an, i in annee.items():
                 # Exercice de transition (Laprophan 2024, neuf mois) : pas de variation avec une
                 # année pleine, ni l'année courte ni la suivante — elle lirait la durée, pas l'activité.
-                if an - 1 in annee and not court & {an, an - 1}:
+                # Changement de norme ou de périmètre : la variation lirait la règle, pas l'activité.
+                # Le dividende et le nombre d'actions n'en dépendent pas.
+                if (an - 1 in annee and not court & {an, an - 1}
+                        and (cle in HORS_NORME or v["periodes"][i].get("norme")
+                             == v["periodes"][annee[an - 1]].get("norme"))):
                     g = variation(cel[cle][annee[an - 1]].get("v"), cel[cle][i].get("v"))
                     if g is not None:
                         cel[cle][i]["g"] = _nombre(g)
@@ -658,6 +675,7 @@ def construire(releve: dict) -> dict | None:
         "releve": f"datasets/etats_financiers/{ticker}.json",
         "statuts": {s: STATUTS[s] for s in statuts},
         "unites": {u: UNITES[u] for u in unites},
+        "normes": {n: LIBELLES_NORMES[n] for n in sorted(set(normes.values()))},
         "documents": t.documents, "textes": t.textes, "lignes": lignes, "vues": vues,
     }
 
