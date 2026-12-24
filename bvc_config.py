@@ -2203,6 +2203,34 @@ def univers_au(jour: str, base: list | None = None) -> list:
     return out
 
 
+JOURS_ATTENTE_PREMIERE_COTATION = 5
+
+
+def titres_attendus(publies, jour: str | None = None) -> set:
+    """Les titres qu'un data.json du `jour` doit contenir, vu ceux qu'il publie.
+
+    C'est l'univers entier, sauf UN cas (24/12/2026) : une introduction du
+    registre que personne n'a encore cotée. Watec entre dans l'univers le 24/12
+    à minuit ; sa première cotation est à 9h30 et les sources peuvent tarder.
+    Sans cours, le moteur ne publie rien (jamais un cours inventé), et la garde
+    refusait alors les 82 autres titres pour celui-là.
+
+    L'absence n'est admise que pendant `JOURS_ATTENTE_PREMIERE_COTATION` jours
+    et tant qu'aucune chandelle du titre n'existe : ensuite, un titre manquant
+    redevient une erreur (R1)."""
+    from datetime import date, timedelta
+    from pathlib import Path as _Path
+    j = date.fromisoformat(str(jour or jour_univers())[:10])
+    publies = set(publies)
+    chandelles = _Path(__file__).resolve().parent / "pipeline" / "candles"
+    en_attente = {
+        t for t, e in INTRODUCTIONS.items()
+        if t not in publies
+        and timedelta(0) <= j - date.fromisoformat(e["date"]) < timedelta(days=JOURS_ATTENTE_PREMIERE_COTATION)
+        and not (chandelles / f"{t}.json").exists()}
+    return set(univers_au(j.isoformat())) - en_attente
+
+
 def radiees_au(jour: str) -> dict:
     """`VALEURS_RADIEES` augmentées des valeurs radiées par conversion à `jour`."""
     out = dict(_VALEURS_RADIEES_ECRITES)

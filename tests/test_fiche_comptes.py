@@ -260,7 +260,7 @@ def jumeaux(tmp_path_factory):
 def test_invariance_80_sur_80_avec_et_sans_le_bloc(jumeaux):
     avec = {t["symbol"]: t for t in jumeaux["avec"]["tickers"]}
     sans = {t["symbol"]: t for t in jumeaux["sans"]["tickers"]}
-    assert set(avec) == set(sans) and len(avec) == len(C.TICKERS_ALL)  # 82 depuis LPH (26/11/2026)
+    assert set(avec) == set(sans) == C.titres_attendus(avec)
     # le bloc est bien publié d'un côté, absent de l'autre
     assert all("comptes_s1" in t and "a_savoir" in t for t in avec.values())
     assert not any("comptes_s1" in t or "a_savoir" in t for t in sans.values())
@@ -299,7 +299,8 @@ def test_regenere_compte_les_blocs(jumeaux):
     # LPH (Laprophan) : introduite le 25/11/2026, même cas que NRJ.
     attendus = {"CAR", "ENK", "STK", "IBM", "DLM", "DIS", "NRJ", "LPH"} | ({"LBG"} if apres_lbg else set())
     # WTC (Watec) : introduite le 24/12/2026, même cas, dans l'univers à cette date.
-    attendus |= {"WTC"} & set(C.TICKERS_ALL)
+    # Absente tant qu'aucune source ne l'a cotée (C.titres_attendus).
+    attendus |= {"WTC"} & C.titres_attendus(x["symbol"] for x in t)
     assert {x["symbol"] for x in sans} == attendus
     assert all(x["comptes_s1"]["motif"] for x in sans)          # chacun dit pourquoi
 
