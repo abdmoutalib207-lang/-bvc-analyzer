@@ -1,16 +1,17 @@
 {
  "schema": "normes_comptables/1",
- "regle": "Une norme par société et par exercice, confirmée sur la pièce quand elle y est écrite ; MASI Screener (onglet « À savoir », lu le 24/12/2026) sert de comparaison. Aucune évolution n'est calculée entre deux exercices de normes différentes.",
+ "regle": "Une norme par société et par exercice, confirmée sur la pièce quand elle y est écrite ; MASI Screener (onglet « À savoir », lu le 24/12/2026) sert de comparaison. Aucune évolution n'est calculée entre deux exercices de normes différentes, ni à travers la réforme du plan comptable du secteur immobilier (PCSI, avis n° 20 du CNC, 1er janvier 2025) chez les promoteurs qui l'appliquent à leur chiffre d'affaires.",
  "libelles": {
   "IFRS": "normes internationales (IFRS), comptes du groupe",
   "IFRS_17": "normes internationales (IFRS 17, assurance), comptes du groupe",
   "CNC_CONSOLIDE": "normes marocaines (CNC), comptes du groupe",
-  "PCGI_2025_CONSOLIDE": "normes marocaines (nouveau plan comptable 2025), comptes du groupe",
+  "PCSI_2025_CONSOLIDE": "normes marocaines, nouvelles règles de vente immobilière 2025, comptes du groupe",
   "CNC_SOCIAL": "normes marocaines, comptes de la société seule",
   "PCEC_CONSOLIDE": "plan comptable marocain des établissements de crédit, comptes du groupe",
   "PCEC_SOCIAL": "plan comptable marocain des établissements de crédit, comptes de la société seule",
   "ASSURANCES_MAROC": "code marocain des assurances, comptes du groupe",
-  "SCE_TUNISIE": "normes tunisiennes, comptes du groupe"
+  "SCE_TUNISIE": "normes tunisiennes, comptes du groupe",
+  "IFRS_IMMO_2025": "normes internationales (IFRS), nouvelles règles de vente immobilière 2025, comptes du groupe"
  },
  "titres": {
   "ADH": {
@@ -30,16 +31,30 @@
     "FY2023": "IFRS",
     "H1-2024": "IFRS",
     "FY2024": "IFRS",
-    "H1-2025": "IFRS",
-    "FY2025": "IFRS",
-    "H1-2026": "IFRS"
+    "H1-2025": "IFRS_IMMO_2025",
+    "FY2025": "IFRS_IMMO_2025",
+    "H1-2026": "IFRS_IMMO_2025"
    },
    "piece": {
     "document": "Addoha_RFS_S1_26.pdf",
     "page": 21,
     "citation": "présents états financiers consolidés du Groupe ADDOHA ont été préparés conformément aux Normes Internationales d’Information Financières (IAS/IFRS"
    },
-   "masi_screener": "concorde"
+   "masi_screener": "concorde",
+   "changements": [
+    {
+     "de": "FY2024",
+     "a": "FY2025",
+     "avant": "IFRS",
+     "apres": "IFRS_IMMO_2025",
+     "piece": {
+      "document": "Addoha_RFA_2025.pdf",
+      "page": 8,
+      "citation": "comptabilisation des ventes par les promoteurs",
+      "lecture": "chiffre d'affaires 2025 selon l'ancien référentiel : 3,5 milliards de dirhams"
+     }
+    }
+   ]
   },
   "ADI": {
    "periodes": {
@@ -58,9 +73,9 @@
     "FY2023": "CNC_CONSOLIDE",
     "H1-2024": "CNC_CONSOLIDE",
     "FY2024": "CNC_CONSOLIDE",
-    "H1-2025": "PCGI_2025_CONSOLIDE",
-    "FY2025": "PCGI_2025_CONSOLIDE",
-    "H1-2026": "PCGI_2025_CONSOLIDE"
+    "H1-2025": "PCSI_2025_CONSOLIDE",
+    "FY2025": "PCSI_2025_CONSOLIDE",
+    "H1-2026": "PCSI_2025_CONSOLIDE"
    },
    "piece": {
     "document": "ADI_RFA_2019_0.pdf",
@@ -73,11 +88,12 @@
      "de": "FY2024",
      "a": "FY2025",
      "avant": "CNC_CONSOLIDE",
-     "apres": "PCGI_2025_CONSOLIDE",
+     "apres": "PCSI_2025_CONSOLIDE",
      "piece": {
-      "document": "ADI_RFA_2025.pdf",
-      "page": 146,
-      "citation": "des nouvelles règles de comptabilisation prévues par le PCGI"
+      "document": "ADI_RFA_2024.pdf",
+      "page": 129,
+      "citation": "Le nouveau Plan Comptable du Secteur Immobilier (PCSI) entrera en",
+      "lecture": "la suite de la phrase : « vigueur le 1er janvier 2025 et concernera la reconnaissance du chiffre d'affaires » ; application 2025 : ADI_RFA_2025.pdf p.146"
      }
     }
    ]
@@ -200,7 +216,7 @@
     "citation": "selon le mode linéaire et selon les durées de vie ci- Les états financiers consolidés du Groupe Aluminium du Maroc sont préparés après : conformément à l’avis N° 5"
    },
    "masi_screener": "concorde, sauf FY2016, FY2017, FY2018, H1-2019, FY2019 : il indique CNC consolidé",
-   "note": "aucun état consolidé 2019 déposé (deux chiffres seulement dans le rapport 2020, p.20) : la série est celle de la société seule jusqu'à 2019",
+   "note": "aucun état consolidé 2019 déposé (deux chiffres seulement dans le rapport 2020, p.20) : la série est celle de la société seule jusqu'à 2019 ; le premier état du groupe complet relevé porte sur 2020",
    "changements": [
     {
      "de": "FY2019",
@@ -517,9 +533,9 @@
     "H1-2026": "IFRS"
    },
    "piece": {
-    "document": "CFG_Bank_S1_26_0.pdf",
-    "page": 4,
-    "citation": "et installations 10 ans 15 ans Date d’entrée en vigueur Mobilier et matériel de bureau 5 ans 10 ans La norme IFRS 9 est applicable aux comptes consolidés"
+    "document": "CFG_BANK_2019.pdf",
+    "page": 2,
+    "citation": "conformité avec le référentiel IFRS (International Financial Reporting Standards)"
    },
    "masi_screener": "concorde"
   },
@@ -1592,9 +1608,9 @@
     "FY2023": "IFRS",
     "H1-2024": "IFRS",
     "FY2024": "IFRS",
-    "H1-2025": "IFRS",
-    "FY2025": "IFRS",
-    "H1-2026": "IFRS"
+    "H1-2025": "IFRS_IMMO_2025",
+    "FY2025": "IFRS_IMMO_2025",
+    "H1-2026": "IFRS_IMMO_2025"
    },
    "piece": {
     "document": "RDS_RFS_S1_26.pdf",
@@ -1602,7 +1618,7 @@
     "citation": "présents états financiers consolidés du Groupe Résidences Dar Saada ont été préparés conformément aux Normes Internationales d’Informations Financières (IAS/IFRS"
    },
    "masi_screener": "concorde, sauf FY2016 : il indique IFRS",
-   "note": "2016 : les comptes déposés (RDS_conso_2016.pdf, p.1) sont en normes marocaines ; les IFRS commencent au rapport 2017, qui recalcule 2016 (transition au 1er janvier 2016)",
+   "note": "2016 : les comptes déposés (RDS_conso_2016.pdf, p.1) sont en normes marocaines ; les IFRS commencent au rapport 2017, qui recalcule 2016 (date de transition imprimée : 1er janvier 2017)",
    "changements": [
     {
      "de": "FY2016",
@@ -1613,6 +1629,18 @@
       "document": "RDS_conso_S2-17.pdf",
       "page": 2,
       "citation": "La date de transition aux IAS/IFRS est le 1er"
+     }
+    },
+    {
+     "de": "FY2024",
+     "a": "FY2025",
+     "avant": "IFRS",
+     "apres": "IFRS_IMMO_2025",
+     "piece": {
+      "document": "RDS_RFS_S1_25.pdf",
+      "page": 11,
+      "citation": "le chiffre d'affaires est désormais reconnu à la date",
+      "lecture": "de signature de l'acte notarié, à compter du 1er janvier 2025 ; 2024 recalculé par la société"
      }
     }
    ]
@@ -2178,8 +2206,8 @@
      "apres": "IFRS_17",
      "piece": {
       "document": "Wafa_Assurance_RFA_2025.pdf",
-      "page": 16,
-      "citation": "périodes comparatives qui ont été retraitées pour tenir compte de l’impact de l’application d’IFRS 17 et d’IFRS 9"
+      "page": 20,
+      "citation": "la transition aux normes IFRS en 2025 est marquée principalement par l’application des normes IFRS 9"
      }
     }
    ]

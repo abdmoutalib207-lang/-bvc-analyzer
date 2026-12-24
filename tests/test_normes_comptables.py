@@ -67,7 +67,7 @@ def test_aucune_evolution_a_travers_un_changement():
                 for cle, cs in v["cellules"].items():
                     if cle not in ep.HORS_NORME:
                         assert "g" not in cs[i], f"{e['ticker']} {v['periodes'][i]['cle']} {cle}"
-    assert vus >= 15
+    assert vus >= 17
 
 
 def test_le_nom_du_site_compare_ne_sort_pas_du_registre():
