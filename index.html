@@ -11429,7 +11429,7 @@ const DernierSemestre = ({
       cursor: "pointer",
       color: "#8892a4"
     }
-  }, "Pr\xE9cisions du relev\xE9 (", c.precisions.length, ")"), c.precisions.map((x, i) => React.createElement("div", {
+  }, "Notes de m\xE9thode (", c.precisions.length, ")"), c.precisions.map((x, i) => React.createElement("div", {
     key: "p" + i,
     style: {
       marginTop: 4
@@ -11477,7 +11477,8 @@ const DernierSemestre = ({
   }, q.pied))));
 };
 const ASavoir = ({
-  items
+  items,
+  alertes = 0
 }) => {
   if (!Array.isArray(items)) return null;
   const liste = items;
@@ -11516,7 +11517,7 @@ const ASavoir = ({
       fontSize: 11.5,
       color: "#8892a4"
     }
-  }, "Rien de particulier \xE0 signaler pour lire les comptes.") : liste.map((f, i) => React.createElement("div", {
+  }, alertes ? "Pas d'autre fait daté : voir les alertes du dernier semestre." : "Rien de particulier à signaler pour lire les comptes.") : liste.map((f, i) => React.createElement("div", {
     key: i,
     className: "fait-a-savoir",
     style: {
@@ -11614,7 +11615,7 @@ const efAxe = s => {
   return m ? [m[1], m[2].replace(/\((\d+) mois\)/, "$1 m.")] : [s.replace(" 20", " ")];
 };
 const efTextes = (e, l) => (l || []).map(i => e.textes[i]).filter(Boolean);
-const efMarque = c => c.s === "c" ? ["°", "#ffb74d"] : (c.r || []).length ? ["⚠", "#ffb74d"] : c.s === "k" ? ["∑", "#4db8ff"] : null;
+const efMarque = c => (c.r || []).length ? ["⚠", "#ffb74d"] : c.s === "c" ? ["°", "#8892a4"] : c.s === "k" ? ["∑", "#4db8ff"] : null;
 const efSrc = (e, c, unite) => {
   const d = (e.documents || [])[c.d];
   if (!d) return null;
@@ -11724,7 +11725,8 @@ const efDetail = (e, vue, cle, i) => {
     signe: k.sg || "",
     valeur: efA(k.v) ? efAvecUnite(k.v, "MDH") : null,
     source: efSrc(e, k, false),
-    reserves: efTextes(e, k.r).concat(efTextes(e, k.o))
+    reserves: efTextes(e, k.r),
+    precisions: efTextes(e, k.o)
   }));
   if (l.pendant) {
     const o = v.cellules[l.pendant][i];
@@ -12106,9 +12108,13 @@ const EtatsFinanciers = ({
       marginTop: 6,
       lineHeight: 1.5
     }
-  }, "Touchez une case : source, statut, r\xE9serves. ", React.createElement("span", {
+  }, "Touchez une case : source, statut, notes. ", React.createElement("span", {
     style: {
       color: "#ffb74d"
+    }
+  }, "\u26A0"), " \xE0 lire avant de comparer \xB7 ", React.createElement("span", {
+    style: {
+      color: "#c8d3e8"
     }
   }, "\xB0"), " lu dans un document ult\xE9rieur \xB7 ", React.createElement("span", {
     style: {
@@ -12203,7 +12209,12 @@ const EtatsFinanciers = ({
     style: {
       color: "#ffcc80"
     }
-  }, "\u26A0 ", x)))), dt.variation && React.createElement("div", {
+  }, "\u26A0 ", x)), k.precisions.map((x, j) => React.createElement("div", {
+    key: "o" + j,
+    style: {
+      color: "#8892a4"
+    }
+  }, x)))), dt.variation && React.createElement("div", {
     style: {
       marginTop: 3
     }
@@ -12863,7 +12874,7 @@ const resumeSemestre = c => {
     style: {
       color: "#ffb74d"
     }
-  }, "\u26A0 ", n, " r\xE9serve", n > 1 ? "s" : "") : null;
+  }, "\u26A0 ", n, " alerte", n > 1 ? "s" : "") : null;
 };
 const Detail = ({
   rows,
@@ -14014,9 +14025,10 @@ const Detail = ({
     resume: "ACAPS"
   }, React.createElement(ContexteAssurance, null)), Array.isArray(r.a_savoir) && React.createElement(Pli, {
     titre: "\xC0 savoir",
-    resume: r.a_savoir.length ? `${r.a_savoir.length} fait${r.a_savoir.length > 1 ? "s" : ""}` : "rien de particulier"
+    resume: r.a_savoir.length ? `${r.a_savoir.length} fait${r.a_savoir.length > 1 ? "s" : ""}` : ((r.comptes_s1 || {}).reserves || []).length ? "voir le dernier semestre" : "rien de particulier"
   }, React.createElement(ASavoir, {
-    items: r.a_savoir
+    items: r.a_savoir,
+    alertes: ((r.comptes_s1 || {}).reserves || []).length
   })), r.fwd && React.createElement(Pli, {
     titre: "Pr\xE9visionnel IDBourse DATA+",
     resume: React.createElement("span", {

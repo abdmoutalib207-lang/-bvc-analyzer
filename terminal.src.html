@@ -5220,7 +5220,7 @@ const DernierSemestre=({c,q={t:"Dernier semestre",p:"S1 2026",a:"S1 2025",ka:"s1
             </div>))}
         </div>}
         {(c.precisions||[]).length>0&&<details style={{marginTop:8,fontSize:10.5,color:"#8892a4",lineHeight:1.45}}>
-          <summary style={{cursor:"pointer",color:"#8892a4"}}>Précisions du relevé ({c.precisions.length})</summary>
+          <summary style={{cursor:"pointer",color:"#8892a4"}}>Notes de méthode ({c.precisions.length})</summary>
           {c.precisions.map((x,i)=><div key={"p"+i} style={{marginTop:4}}><b style={{color:"#c8d3e8",fontWeight:600}}>{x.libelle}</b> — <TexteLong t={x.texte}/></div>)}
         </details>}
         <div style={{fontSize:10,color:"#8892a4",marginTop:9,lineHeight:1.5}}>
@@ -5234,7 +5234,7 @@ const DernierSemestre=({c,q={t:"Dernier semestre",p:"S1 2026",a:"S1 2025",ka:"s1
     </div>);
 };
 
-const ASavoir=({items})=>{
+const ASavoir=({items,alertes=0})=>{
   /* Champ absent (data.json antérieur au 09/11/2026) : rien plutôt qu'un
      « rien à signaler » qui affirmerait une vérification non faite. */
   if(!Array.isArray(items)) return null;
@@ -5246,7 +5246,7 @@ const ASavoir=({items})=>{
         <div style={{fontSize:10,color:"#8892a4"}}>pour bien lire les chiffres{liste.length?` · ${liste.length} fait${liste.length>1?"s":""}`:""}</div>
       </div>
       {liste.length===0
-        ?<div style={{fontSize:11.5,color:"#8892a4"}}>Rien de particulier à signaler pour lire les comptes.</div>
+        ?<div style={{fontSize:11.5,color:"#8892a4"}}>{alertes?"Pas d'autre fait daté : voir les alertes du dernier semestre.":"Rien de particulier à signaler pour lire les comptes."}</div>
         :liste.map((f,i)=>(
           <div key={i} className="fait-a-savoir" style={{display:"grid",gridTemplateColumns:"76px minmax(0,1fr)",columnGap:10,padding:"7px 0",borderTop:i?"1px solid #1a2540":"none"}}>
             <div style={{fontSize:11,color:"#4db8ff",fontWeight:700,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap"}}>{dateFait(f.date)}</div>
@@ -5300,7 +5300,7 @@ const efAxe=s=>{const m=/^(\d{4}) ?(\/\d\d|\(\d+ mois\))$/.exec(s);return m?[m[1
 const efTextes=(e,l)=>(l||[]).map(i=>e.textes[i]).filter(Boolean);
 /* [marque, couleur] d'une case : ° lue dans un comparatif, ∑ calculée depuis
    composantes, ⚠ réserve. Un état incertain se voit dans le tableau même. */
-const efMarque=c=>c.s==="c"?["°","#ffb74d"]:(c.r||[]).length?["⚠","#ffb74d"]:c.s==="k"?["∑","#4db8ff"]:null;
+const efMarque=c=>(c.r||[]).length?["⚠","#ffb74d"]:c.s==="c"?["°","#8892a4"]:c.s==="k"?["∑","#4db8ff"]:null;
 const efSrc=(e,c,unite)=>{const d=(e.documents||[])[c.d];if(!d)return null;
   let f=d.f;if(!f){try{f=decodeURIComponent(d.u.split("/").pop());}catch(x){f=d.u;}}
   const u=unite?(e.unites||{})[c.u||d.un]:null;
@@ -5338,7 +5338,7 @@ const efDetail=(e,vue,cle,i)=>{const v=e.vues[vue],L=k=>e.lignes.find(x=>x.cle==
   if(c.d!=null)d.source=efSrc(e,c,true);
   if(c.f!=null)d.formule=e.textes[c.f];
   (c.k||[]).forEach(k=>d.composantes.push({libelle:e.textes[k.l],signe:k.sg||"",valeur:efA(k.v)?efAvecUnite(k.v,"MDH"):null,
-    source:efSrc(e,k,false),reserves:efTextes(e,k.r).concat(efTextes(e,k.o))}));
+    source:efSrc(e,k,false),reserves:efTextes(e,k.r),precisions:efTextes(e,k.o)}));
   if(l.pendant){const o=v.cellules[l.pendant][i];d.pendant=`${L(l.pendant).libelle}, même période : ${efA(o.v)?efAvecUnite(o.v,"MDH"):"non relevée"}.`;}
   return d;};
 
@@ -5432,7 +5432,7 @@ const EtatsFinanciers=({sym})=>{
         </table>
       </div>
       <div style={{fontSize:10,color:"#8892a4",marginTop:6,lineHeight:1.5}}>
-        Touchez une case : source, statut, réserves. <span style={{color:"#ffb74d"}}>°</span> lu dans un document ultérieur · <span style={{color:"#4db8ff"}}>∑</span> calculé depuis composantes publiées · <span style={{color:"#ffb74d"}}>⚠</span> réserve · — non relevé. Sous la valeur : variation sur un an, calculée.
+        Touchez une case : source, statut, notes. <span style={{color:"#ffb74d"}}>⚠</span> à lire avant de comparer · <span style={{color:"#c8d3e8"}}>°</span> lu dans un document ultérieur · <span style={{color:"#4db8ff"}}>∑</span> calculé depuis composantes publiées · <span style={{color:"#ffb74d"}}>⚠</span> réserve · — non relevé. Sous la valeur : variation sur un an, calculée.
         {efNormes(e,P)&&<div className="ef-normes" style={{marginTop:3}}>Règles comptables — {efNormes(e,P)}.</div>}
       </div>
       {dt&&<div ref={panneau} className="ef-detail" aria-live="polite" style={{marginTop:8,padding:"8px 10px",borderRadius:6,background:"#0a1220",border:"1px solid #2a3a5c",fontSize:11,color:"#c8d3e8",lineHeight:1.5}}>
@@ -5448,7 +5448,8 @@ const EtatsFinanciers=({sym})=>{
         {dt.source&&<EfSource s={dt.source}/>}
         {dt.composantes.map((k,i)=><div key={i} style={{marginTop:5,paddingLeft:8,borderLeft:"2px solid #1a2540"}}>
           <b style={{fontWeight:600}}>{k.signe} {k.libelle}</b>{k.valeur&&<> : {k.valeur}</>}<EfSource s={k.source}/>
-          {k.reserves.map((x,j)=><div key={j} style={{color:"#ffcc80"}}>⚠ {x}</div>)}</div>)}
+          {k.reserves.map((x,j)=><div key={j} style={{color:"#ffcc80"}}>⚠ {x}</div>)}
+          {k.precisions.map((x,j)=><div key={"o"+j} style={{color:"#8892a4"}}>{x}</div>)}</div>)}
         {dt.variation&&<div style={{marginTop:3}}>{dt.variation}</div>}
         {dt.pendant&&<div style={{marginTop:3,color:"#aab4c8"}}>{dt.pendant}</div>}
         {dt.reserves.map((x,i)=><div key={"r"+i} style={{marginTop:5,padding:"5px 8px",borderRadius:4,background:"rgba(255,143,0,.08)",border:"1px solid rgba(255,143,0,.3)",color:"#ffcc80"}}>⚠ {x}</div>)}
@@ -5632,9 +5633,9 @@ const EtageTitre=({nom,sous})=>(
     {sous&&<span>{sous}</span>}
   </div>);
 /* Ce que dit le pli « Dernier semestre » replié : non relevé, ou le nombre
-   de réserves du relevé — une réserve ne se découvre pas en ouvrant. */
+   d'alertes sur la société — une alerte ne se découvre pas en ouvrant. */
 const resumeSemestre=c=>{if(!c)return null;if(c.etat!=="releve")return "non relevé";
-  const n=(c.reserves||[]).length;return n?<span style={{color:"#ffb74d"}}>⚠ {n} réserve{n>1?"s":""}</span>:null;};
+  const n=(c.reserves||[]).length;return n?<span style={{color:"#ffb74d"}}>⚠ {n} alerte{n>1?"s":""}</span>:null;};
 
 const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
   const [detSearch,setDetSearch]=useState("");
@@ -6147,7 +6148,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           {Array.isArray(r.a_savoir)&&r.a_savoir.filter(f=>f.historique?.etats_financiers&&efCouvert(ixEtats,f.historique.ticker)).map(f=>
             <Pli key={"ef-"+f.historique.ticker} titre={`États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion`}><EtatsFinanciers sym={f.historique.ticker}/></Pli>)}
           {r.sector==="Assurance"&&<Pli titre="Le secteur de l'assurance" resume="ACAPS"><ContexteAssurance/></Pli>}
-          {Array.isArray(r.a_savoir)&&<Pli titre="À savoir" resume={r.a_savoir.length?`${r.a_savoir.length} fait${r.a_savoir.length>1?"s":""}`:"rien de particulier"}><ASavoir items={r.a_savoir}/></Pli>}
+          {Array.isArray(r.a_savoir)&&<Pli titre="À savoir" resume={r.a_savoir.length?`${r.a_savoir.length} fait${r.a_savoir.length>1?"s":""}`:((r.comptes_s1||{}).reserves||[]).length?"voir le dernier semestre":"rien de particulier"}><ASavoir items={r.a_savoir} alertes={((r.comptes_s1||{}).reserves||[]).length}/></Pli>}
 
           {r.fwd&&<Pli titre="Prévisionnel IDBourse DATA+" resume={<span style={{color:"#ff8f00"}}>non vérifié</span>}>
           {/* Fondamentaux prévisionnels — IDBourse DATA+.
