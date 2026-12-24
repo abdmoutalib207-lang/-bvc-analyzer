@@ -5321,11 +5321,16 @@ const efColonnes=(C,n)=>{const L0=C<480?124:164;let k,W;
   if(C-EF_LMIN>=n*EF_WMIN){const L=Math.max(EF_LMIN,Math.min(L0,C-n*EF_WMIN));k=n;W=Math.floor((C-L)/n);}
   else{k=Math.max(1,Math.min(n,Math.floor((C-L0)/EF_WMIN)));W=Math.floor((C-L0)/k);}
   return{k,W,L:C-k*W};};
+/* Règles comptables de la série : une phrase, avec l'année de chaque changement. */
+const efNormes=(e,P)=>{const s=[];P.forEach(p=>{if(!p.norme)return;const d=s[s.length-1];if(d&&d.n===p.norme)d.b=p.libelle;else s.push({n:p.norme,a:p.libelle,b:p.libelle});});
+  return s.length<2?(s[0]?e.normes[s[0].n]:null):s.map((x,i)=>(i===0?`jusqu'à ${x.b}`:`à partir de ${x.a}`)+` : ${e.normes[x.n]}`).join(" ; ")+". Aucune évolution n'est calculée entre les deux";};
 /* Tout ce que la case dit au toucher : valeur, statut, source, réserves. */
 const efDetail=(e,vue,cle,i)=>{const v=e.vues[vue],L=k=>e.lignes.find(x=>x.cle===k),l=L(cle),cs=v.cellules[cle],c=cs[i],p=v.periodes[i];
   const d={titre:`${l.libelle} · ${p.libelle}`,valeur:efAvecUnite(c.v,l.unite),vide:!efA(c.v),raison:c.n!=null?e.textes[c.n]:null,
     statut:c.s?e.statuts[c.s]:null,reserves:efTextes(e,c.r),precisions:efTextes(e,c.o),composantes:[]};
   if(c.rf)d.precisions.push(`Référentiel lu sur la page : ${c.rf}.`);
+  if(c.g==null&&c.v!=null&&l.unite==="MDH"){const p0=v.periodes.find(q=>+q.cle.slice(-4)===+p.cle.slice(-4)-1);
+    if(p0&&p0.norme&&p.norme&&p0.norme!==p.norme)d.variation=`Évolution non calculée : les règles comptables ont changé entre ${p0.libelle} (${e.normes[p0.norme]}) et ${p.libelle} (${e.normes[p.norme]}).`;}
   if(c.g!=null){const j=v.periodes.findIndex(q=>+q.cle.slice(-4)===+p.cle.slice(-4)-1),a=efAvecUnite(cs[j].v,l.unite);
     d.variation=`Variation par rapport à ${v.periodes[j].libelle} : `+(c.g==="ns"?`n.s. — base nulle ou négative (${a}).`:`${efVar(c.g)} — calculé : ${efAvecUnite(c.v,l.unite)} contre ${a}.`);}
   if(l.calcul){const a=v.cellules[l.calcul.num][i].v,b=v.cellules[l.calcul.den][i].v;
@@ -5428,6 +5433,7 @@ const EtatsFinanciers=({sym})=>{
       </div>
       <div style={{fontSize:10,color:"#8892a4",marginTop:6,lineHeight:1.5}}>
         Touchez une case : source, statut, réserves. <span style={{color:"#ffb74d"}}>°</span> lu dans un document ultérieur · <span style={{color:"#4db8ff"}}>∑</span> calculé depuis composantes publiées · <span style={{color:"#ffb74d"}}>⚠</span> réserve · — non relevé. Sous la valeur : variation sur un an, calculée.
+        {efNormes(e,P)&&<div className="ef-normes" style={{marginTop:3}}>Règles comptables — {efNormes(e,P)}.</div>}
       </div>
       {dt&&<div ref={panneau} className="ef-detail" aria-live="polite" style={{marginTop:8,padding:"8px 10px",borderRadius:6,background:"#0a1220",border:"1px solid #2a3a5c",fontSize:11,color:"#c8d3e8",lineHeight:1.5}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8}}>

@@ -144,7 +144,8 @@ def test_aucune_variation_ecrite_sur_base_nulle_ou_negative(details):
         cs = v["cellules"][x["cle"]]
         c = cs[x["i"]]
         if "g" not in c:
-            assert "variation" not in x["d"]
+            # Seul texte admis sans évolution chiffrée : le changement de règles comptables, dit.
+            assert x["d"].get("variation", "Évolution non calculée").startswith("Évolution non calculée")
             continue
         an = int(v["periodes"][x["i"]]["cle"][-4:])
         j = next(k for k, p in enumerate(v["periodes"]) if int(p["cle"][-4:]) == an - 1)
