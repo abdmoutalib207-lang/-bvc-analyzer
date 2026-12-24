@@ -118,7 +118,8 @@ def test_le_fichier_regenere_passe_l_audit(regenere, entrees):
 def test_les_80_titres_sont_audites(regenere):
     _, data = regenere
     import bvc_config
-    assert len(data["tickers"]) == len(bvc_config.TICKERS_ALL)   # 82 depuis LPH (26/11/2026)
+    publies = [t["symbol"] for t in data["tickers"]]
+    assert len(publies) == len(set(publies)) and set(publies) == bvc_config.titres_attendus(publies)
 
 
 def test_le_fichier_regenere_ne_porte_plus_la_note_v53(regenere):

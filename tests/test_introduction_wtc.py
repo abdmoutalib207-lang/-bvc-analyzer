@@ -50,6 +50,23 @@ def test_entre_dans_l_univers_le_jour_de_l_admission():
     assert "WTC" not in C._TICKERS_ALL_ECRITS
 
 
+def test_absence_admise_seulement_avant_la_premiere_cotation(monkeypatch):
+    """Le passage de 8h du 24/12 : aucune source ne cote encore Watec."""
+    jour = "2026-12-24"
+    sans = set(C.univers_au(jour)) - {"WTC"}
+    if not (RACINE / "pipeline" / "candles" / "WTC.json").exists():
+        assert C.titres_attendus(sans, jour) == sans
+        assert "WTC" in C.titres_attendus(sans, "2026-12-29"), "cinq jours, pas un de plus"
+    # publiée : attendue. Tout autre titre manquant reste une erreur (R1).
+    assert "WTC" in C.titres_attendus(sans | {"WTC"}, jour)
+    assert "ADH" in C.titres_attendus(sans - {"ADH"}, jour)
+    # NRJ, cotée depuis novembre : son absence n'est jamais admise
+    assert "NRJ" in C.titres_attendus(sans - {"NRJ"}, jour)
+    # une chandelle existe : l'absence n'est plus admise, même le premier jour
+    monkeypatch.setitem(C.INTRODUCTIONS, "ADH", {"date": jour})
+    assert "ADH" in C.titres_attendus(sans - {"ADH"}, jour)
+
+
 def test_plafond_selon_le_rang_de_seance():
     # 24, 25, 28, 29, 30/12 : cinq séances (le 25/12 est ouvré au Maroc)
     attendu = {"2026-12-23": 10.0, "2026-12-24": 20.0, "2026-12-25": 20.0,
