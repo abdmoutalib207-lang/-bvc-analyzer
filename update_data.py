@@ -63,7 +63,7 @@ from bvc_config import (ISIN_MAP, IDB_NAME_MAP, IDB_TICKER_MAP, TICKERS_ALL,
                         est_suspendu, SPLITS, SUSPENSIONS, sans_comptes,
                         SEANCES_ANNULEES, seance_annulee, rupture_methode,
                         offre_publique, derniere_reprise_remise_a_neuf,
-                        plafond_variation_pct, INTRODUCTIONS)
+                        plafond_variation_pct, INTRODUCTIONS, HISTORIQUE_ACTIONS)
 
 TICKERS = TICKERS_ALL
 
@@ -2684,6 +2684,90 @@ def _cp_s1_pour_pb(ticker: str):
         return None
 
 
+_CP_DOSSIERS: dict | None = None
+
+
+def _charger_cp_dossiers(dossier: Path | None = None) -> dict:
+    """{ticker: fonds propres part du groupe du DERNIER bilan relevé} depuis
+    `datasets/etats_financiers/<T>.json` (24/12/2026).
+
+    ⚠️ Commande d'Abd Moutalib du 24/12 : 32 fiches affichaient un P/B au
+    31/12/2025 alors que le bilan du 30/06/2026 était déjà relevé, page à page,
+    dans nos dossiers (Risma 2,75 au lieu de 1,98 après son augmentation de
+    capital). Seuls les dossiers tenus en dirhams entrent ici : Ennakl publie
+    en dinars, ses ratios vivent dans `ratios_devise`."""
+    out = {}
+    for f in sorted((dossier or Path(__file__).parent / "datasets" / "etats_financiers").glob("*.json")):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if d.get("unite", "MDH") != "MDH" or d.get("devise", "MAD") != "MAD":
+            continue
+        for p in (d.get("periodes") or {}).values():
+            c = (p.get("donnees") or {}).get("capitaux_propres_part_groupe") or {}
+            v = c.get("valeur_mdh")
+            if not isinstance(v, (int, float)) or isinstance(v, bool) or not p.get("cloture"):
+                continue
+            pieces = [c] if c.get("document") else list((c.get("composantes") or {}).values())
+            pieces = [x for x in pieces if x.get("document") and x.get("page")]
+            if not pieces:
+                continue
+            if f.stem not in out or p["cloture"] > out[f.stem]["date"]:
+                refs = dict.fromkeys(f"{x['document']}, p. {x['page']}" for x in pieces)
+                out[f.stem] = {"valeur": float(v), "date": p["cloture"], "source": " ; ".join(refs)}
+    return out
+
+
+def _cp_dossier(ticker: str):
+    global _CP_DOSSIERS
+    if _CP_DOSSIERS is None:
+        _CP_DOSSIERS = _charger_cp_dossiers()
+    return _CP_DOSSIERS.get(ticker)
+
+
+def _pb_declare_ns(ticker: str, bilan_au: str) -> bool:
+    """Le relevé semestriel déclare le P/B « n.s. » (Sanlam : comptes d'avant
+    la fusion) tant que le dernier bilan ne dépasse pas la période du relevé."""
+    try:
+        jeu = json.loads((Path(__file__).parent / "datasets" / "resultats_s1_2026.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    blocs = [(jeu.get(k) or {}).get(ticker) for k in ("titres", "_avant_fusion", "_ecartes")]
+    ns = any(isinstance(b, dict) and (b.get("ratios_ns") or {}).get("pb") for b in blocs)
+    return ns and bilan_au <= str(jeu.get("fin_periode") or "2026-06-30")
+
+
+def _motif_pb_absent(ticker: str):
+    """Pourquoi aucun P/B n'est publié alors qu'un bilan est relevé, ou None.
+
+    ⚠️ Des actions émises CONTRE ARGENT après la date du bilan comptent dans la
+    capitalisation, pas leur produit dans les fonds propres : le ratio serait
+    gonflé (Jet Energy : 15,1 au lieu d'environ 3). Le calcul corrigé du produit
+    de l'émission (décision D5) attend l'accord d'Abd Moutalib ; d'ici là, rien
+    n'est affiché et la raison l'est. Auto Hall, déjà publié, garde son P/B avec
+    une réserve (`RESERVES_PB`)."""
+    fp = _cp_dossier(ticker)
+    if not fp:
+        return None
+    au = "/".join(reversed(fp["date"].split("-")))
+    if fp["valeur"] <= 0:
+        v = f"{fp['valeur']:.1f}".replace(".", ",").replace("-", "−")
+        return f"fonds propres négatifs ({v} MDH au {au}) : un P/B n'aurait pas de sens"
+    if ticker in RESERVES_PB:
+        return None
+    intro = INTRODUCTIONS.get(ticker)
+    if intro and intro["date"] > fp["date"]:
+        return (f"introduite en bourse le {'/'.join(reversed(intro['date'].split('-')))}, après le dernier bilan "
+                f"relevé ({au}) : ses fonds propres ne comprennent pas l'effet de l'introduction")
+    for m in (HISTORIQUE_ACTIONS.get(ticker) or {}).get("mouvements") or []:
+        if m.get("nature") == "numeraire" and m["date"] > fp["date"]:
+            n = f"{m['apres'] - m['avant']:,}".replace(",", " ")
+            return (f"{n} actions émises contre argent le {'/'.join(reversed(m['date'].split('-')))}, après le "
+                    f"dernier bilan relevé ({au}) : ce produit n'est pas encore dans les fonds propres publiés")
+    return None
+
+
 # Réserves publiées avec le P/B d'un titre (22/10/2026, lot B3). Une réserve
 # dit ce que le ratio ne voit pas ; elle ne le corrige pas.
 RESERVES_PB = {
@@ -2691,6 +2775,9 @@ RESERVES_PB = {
             "propres déposés (ni au 31/12/2025, ni au 30/06/2026) : le P/B rapporte la "
             "capitalisation de toutes les actions cotées à des fonds propres qui ne comprennent "
             "pas cette levée"),
+    "HAL": ("3 846 050 actions ont été émises à 65 DH le 02/09/2026 (environ 250 MDH) : elles comptent "
+            "dans la capitalisation, mais leur produit n'est pas dans les fonds propres du 30/06/2026 ; "
+            "le P/B affiché est donc surestimé"),
 }
 
 
@@ -2714,13 +2801,21 @@ def _fonds_propres_pb(ticker: str):
                           "date": f"{e.get('exercice', 2025)}-12-31",
                           "source": f"{e.get('document') or 'comptes déposés'} — {e.get('url')}, "
                                     f"p. {cp.get('page')}"})
-    # Le 30/06 REMPLACE un 31/12 relevé, il ne crée pas de P/B là où aucun
-    # n'était publié (CDM : fonds propres S1 relevés, pas ceux de l'exercice) —
-    # l'extension de couverture est une autre décision.
-    s1 = _cp_s1_pour_pb(ticker) if cands else None
+    s1 = _cp_s1_pour_pb(ticker)
     if s1:
         cands.append(s1)
-    return max(cands, key=lambda c: c["date"]) if cands else None
+    # 24/12/2026 : le dossier d'états financiers complète les deux registres.
+    # À date égale, le premier candidat l'emporte (`max` garde le premier) : le
+    # relevé S1 reste prioritaire (DAR : consolidé au relevé, social au dossier).
+    dossier = _cp_dossier(ticker)
+    if dossier:
+        cands.append(dossier)
+    if not cands or _motif_pb_absent(ticker):
+        return None
+    dernier = max(cands, key=lambda c: c["date"])
+    if _pb_declare_ns(ticker, dernier["date"]):
+        return None
+    return dernier
 
 
 def _actions_pb(ticker: str):
@@ -3775,6 +3870,8 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
         # relevés sur pièce, 30/06/2026 ou 31/12/2025. Et la réserve (B3).
         "pb_fonds_propres_au": (_pb_detail(ticker, 1.0) or {}).get("fonds_propres_au"),
         "pb_reserve":   (_pb_detail(ticker, 1.0) or {}).get("reserve"),
+        # Pourquoi il n'y a pas de P/B alors qu'un bilan est relevé (24/12/2026).
+        "pb_motif":     _motif_pb_absent(ticker),
         # Actions autodétenues déduites du dénominateur du P/B (27/10/2026,
         # IAS 32, accord R8 pour ATW) : {nombre, au, page, source, nature,
         # accord}. None = aucun fait cité (« non trouvé », jamais zéro). La
