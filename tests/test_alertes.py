@@ -153,3 +153,15 @@ def test_aucune_alerte_de_la_cote_ne_vient_de_la_saisie(ud):
 def test_le_bloc_data_plus_est_dit_non_verifie_et_sans_doublon_de_roe():
     assert "export IDBourse DATA+ du" in SRC and "non vérifié</div>" in SRC
     assert "...(roeCalc?[]:[[\"ROE 2025\"" in SRC
+
+
+def test_sans_dette_publiee_une_alerte_de_marge_reste_affichee():
+    """24/12/2026 : la dette nette n'est retenue que si la société la publie.
+    Son absence ne doit pas éteindre une alerte qui n'en dépend pas."""
+    from update_data import detecter_alertes
+    marge = {"marge_nette_s1_2026": {"valeur": 1.9, "date": "2026-06-30", "origine": "calculé"}}
+    a = detecter_alertes({"ratios_publies": marge})
+    assert a["evaluable"] and [x["raison"] for x in a["liste"]] == ["Marge nette faible"]
+    assert "dette nette / EBITDA" in a["non_evalues"]
+    saine = {"marge_nette_s1_2026": {"valeur": 12.0, "date": "2026-06-30", "origine": "calculé"}}
+    assert detecter_alertes({"ratios_publies": saine})["evaluable"] is False

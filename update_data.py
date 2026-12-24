@@ -4161,7 +4161,14 @@ def detecter_alertes(fiche: dict | None, rsi=None, sym: str = "") -> dict:
     eff = {k: _pub(k) for k in ("roic", "dette_nette_ebitda", "cash_conversion")}
     marge_v = _publie(f, sym, "marge_nette_s1_2026")
     marge_x = (f.get("ratios_publies") or {}).get("marge_nette_s1_2026") if marge_v is not None else None
-    if eff["roic"] is None and eff["dette_nette_ebitda"] is None:
+    # 24/12/2026 : sans dette nette publiée par la société, ni dette/EBITDA ni ROIC.
+    # Une alerte sur la marge ou la trésorerie ne dépend pas de la dette : elle
+    # reste affichée, et ce qui manque est listé dans `non_evalues`. Sans aucune
+    # des deux, on dit « non évaluable », jamais « aucune alerte ».
+    cash_v = eff["cash_conversion"]["valeur"] if eff["cash_conversion"] else None
+    hors_dette = ((marge_v is not None and 0 < marge_v < SEUIL_MARGE_FAIBLE)
+                  or (cash_v is not None and cash_v < SEUIL_CASH_CONVERSION))
+    if eff["roic"] is None and eff["dette_nette_ebitda"] is None and not hors_dette:
         return {"evaluable": False, "liste": [], "source": None, "date": None,
                 "non_evalues": []}
     source = "ratios calculés sur les comptes publiés (dépôts AMMC)"
