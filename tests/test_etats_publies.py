@@ -167,9 +167,15 @@ def test_fidelite_au_releve_cellule_par_cellule(t):
         if cle in MARGES:
             continue
         ou = f"{t} {per['cle']} {cle}"
-        d = rel["periodes"][per["cle"]]["donnees"].get(cle)
-        vus.add((per["cle"], cle))
-        if cle == "dette_nette_publiee" and (d is None or d.get("valeur_mdh") is None):
+        dette = cle in EP.LIGNES_DETTE           # une base autre que le groupe a sa ligne (lot 3)
+        d = rel["periodes"][per["cle"]]["donnees"].get("dette_nette_publiee" if dette else cle)
+        if dette and d and d.get("valeur_mdh") is not None:
+            base = EP.DETTE_AUTRE_BASE.get(d["perimetre"]) if d.get("autre_perimetre") else None
+            if cle != (base or "dette_nette_publiee"):
+                assert "v" not in c, f"{ou} : dette d'une autre base mêlée à celle du groupe"
+                continue
+        vus.add((per["cle"], "dette_nette_publiee" if dette else cle))
+        if dette and (d is None or d.get("valeur_mdh") is None):
             assert "v" not in c and textes[c["n"]], ou     # absence dite, jamais un calcul à la place
             continue
         if d is None or d.get("valeur_mdh") is None:
@@ -327,7 +333,7 @@ def test_la_dette_nette_publiee_vient_d_un_document_et_dit_sa_definition():
         d = _publie(t)
         assert "Calcul propre à BVC Analyzer" not in json.dumps(d, ensure_ascii=False), t
         for v in d["vues"].values():
-            for c in v["cellules"].get("dette_nette_publiee", []):
+            for c in (c for k in EP.LIGNES_DETTE for c in v["cellules"].get(k, [])):
                 if "v" not in c:
                     vides += 1
                     assert "n" in c, t
@@ -346,7 +352,7 @@ def test_r11_nombre_d_actions_d_avant_une_division_porte_sa_reserve():
     cs = [c for c in mng["vues"]["annuel"]["cellules"]["nombre_actions"] if "v" in c]
     assert len(cs) >= 8
     for c in cs:
-        assert any("27/07/2026" in mng["textes"][j] and "division du nominal" in mng["textes"][j] for j in c.get("r", []))
+        assert any("27/07/2026" in mng["textes"][j] and "division du nominal" in mng["textes"][j] for j in c.get("o", []))
     iam = _publie("IAM")
     assert not any("division du nominal" in x for x in iam["textes"])
 
@@ -447,3 +453,22 @@ def test_fonds_propres_pour_ratio():
     autre = {**imprime, "base_differente_des_ratios": True}
     assert f({"capitaux_propres_part_groupe": autre, "capitaux_propres_pg_somme": somme}) is somme
     assert f({}) == {}
+
+
+def test_l_alerte_orange_reste_rare_et_la_dette_dit_sa_base():
+    """24/12/2026 (lot 3) : 254 cases portaient ⚠, 62 le gardent — rupture de norme, de méthode ou
+    de périmètre, comptes non audités, pièce qui se contredit. Le reste est une note au toucher."""
+    alertes = 0
+    for t in TITRES:
+        d = _publie(t)
+        for _vue, cle, _i, _p, c in _cellules(d):
+            alertes += bool(c.get("r"))
+            if c.get("r"):
+                assert cle not in ("nombre_actions", "dividende_par_action_propose"), t
+                assert not any("à relire" in d["textes"][j].lower() for j in c["r"]), (t, cle, "doute non tranché")
+    assert 0 < alertes <= 80
+    libs = {t: {x["cle"]: x["libelle"] for x in _publie(t)["lignes"]} for t in ("OUL", "AGM", "SNP", "CSR")}
+    assert "société seule" in libs["OUL"]["dette_nette_societe_seule"] and "dette_nette_publiee" in libs["OUL"]
+    assert "société seule" in libs["AGM"]["dette_nette_societe_seule"] and "dette_nette_publiee" not in libs["AGM"]
+    assert "non précisé" in libs["SNP"]["dette_nette_perimetre_nd"]
+    assert "dette_nette_societe_seule" not in libs["CSR"]

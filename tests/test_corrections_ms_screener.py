@@ -344,7 +344,7 @@ def test_boa_les_etats_publies_disent_attribution_et_non_division():
     class T:
         def txt(self, x):
             return x
-    r = ep._reserves("nombre_actions", {"note": None}, T(), "BOA", "2025-12-31", "")["r"]
+    r = ep._reserves("nombre_actions", {"note": None}, T(), "BOA", "2025-12-31", "")["o"]     # un fait, pas un doute (24/12/2026)
     texte = " ".join(r)
     assert "attribution gratuite du 22/10/2026" in texte and "1 action nouvelle pour 43" in texte
     assert "×1,0233" in texte and "division du nominal" not in texte and "1.02325" not in texte

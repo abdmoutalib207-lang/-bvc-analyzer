@@ -1528,17 +1528,10 @@ const reservePrincipale=r=>{const m=meta(r),nf=r.note_fond||{};const c=nf.compos
   if(m.comptes_absents)return "aucuns comptes publiés récents";
   const susp=Object.values(c).find(x=>x.note==null&&/suspendu|contest/i.test(x.motif||""));
   if(susp)return "grandeur financière contestée, non retenue";
-  const rv=Object.values(c).find(x=>x.note!=null&&x.reserve);
-  if(rv)return rv.reserve.split(" ; ")[0].split(" : ")[0].replace(/\s*\(.*$/,"");
   const rq=(r.risque||{}).var95;
   if(rq&&rq.valeur==null&&rq.motif)return /reprise/.test(rq.motif)?"risque non mesurable depuis la reprise de cotation (historique trop court)":"risque non mesurable (historique trop court)";
-  const MANQUE={qualite:"rentabilité non mesurée",croissance:"croissance non mesurée",valorisation:"valorisation non mesurée (pas de PER)",bilan:"dette nette non publiée par la société"};
-  const fin=Object.values(c).find(x=>x.note==null&&/financière|équivalent bancaire/.test(x.motif||""));
-  if(fin)return "analyse bancaire partielle : coût du risque, qualité des créances et solvabilité non intégrés";
-  /* Un ROE publié mesure la rentabilité : pas de réserve (24/12/2026). */
-  const rp=r.ratios_publies||{},roe=[rp.roe_12m,rp.roe_2025].some(x=>x&&x.valeur!=null);
-  const manque=Object.entries(c).find(([k,x])=>x.note==null&&!(k==="qualite"&&roe));
-  if(manque)return MANQUE[manque[0]]||`${manque[0]} non mesurée`;
+  /* 24/12/2026 (lot 3) : ce qui manque à la note interne n'est pas un doute sur
+     les chiffres affichés ; une case vide dit sa raison là où elle est. */
   return null;};
 /* 19/11/2026 (fiche en trois étages) : la ligne « Liquidité : … échangés par
    séance (médiane 20 j) — faible » doublait le bloc de liquidité de la carte
@@ -1558,7 +1551,8 @@ const reserveEnTete=r=>{const m=meta(r);
     ?{texte:`Reprise de cotation — ${m.seances_depuis_reprise} séance(s)`,c:"#ffd740"}
     :{texte:"Données insuffisantes",c:"#8892a4"};
   if(m.pb_reserve)return {texte:m.pb_reserve,sur:"le P/B",c:"#ffb74d",long:true};
-  if(r.bpa_reserve)return {texte:r.bpa_reserve,sur:"le BPA",c:"#ffb74d",long:true};
+  /* Exception (Risma) : elle ne touche que le PER 12 mois, et se dit à côté de lui. */
+  if(r.bpa_reserve&&!r.pe_exception)return {texte:r.bpa_reserve,sur:"le BPA",c:"#ffb74d",long:true};
   const ru=((((r.score_bvc||{}).facteurs||{}).moyennes_mobiles)||{}).rupture;
   if(ru&&Array.isArray(ru.moyennes)&&ru.reprise){
     const t=`${ru.moyennes.join(", ")} incluent des cours d'avant la reprise du ${ru.reprise.split("-").reverse().join("/")} (référence remise à neuf par l'AMMC, ${ru.seances} séances depuis)`;
@@ -6168,46 +6162,34 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           {r.fwd&&(
           <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:10,gap:8,flexWrap:"wrap"}}>
-              <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>Prévisionnel <span style={{color:"#4db8ff"}}>IDBourse DATA+</span> <span style={{color:"#ff8f00"}}><Terme id="non_verifie">non vérifié</Terme></span></div>
+              <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>Prévisionnel <span style={{color:"#4db8ff"}}>IDBourse DATA+</span> <span style={{color:"#8892a4"}}><Terme id="non_verifie">non vérifié</Terme></span></div>
               {/* Date d'export en entier, année comprise : l'export est
                   rafraîchi à la main et vieillit. « 01/07 » seul ne dit pas
                   qu'il a sept semaines, « 01/07/2026 » le laisse voir. */}
-              <div style={{fontSize:9,color:"#ff8f00"}}>export IDBourse DATA+ du {r.fwd.asof?r.fwd.asof.split("-").reverse().join("/"):"—"}, non vérifié</div>
+              <div style={{fontSize:9,color:"#8892a4"}}>export IDBourse DATA+ du {r.fwd.asof?r.fwd.asof.split("-").reverse().join("/"):"—"}, non vérifié</div>
             </div>
-            {/* ⚠️ DOUBLON CONTRADICTOIRE RETIRÉ — 06/10/2026 (audit
-                verificateur-finance). WAF montrait deux ROE 2025 : 6,9 calculé
-                sur les comptes, 11,2 DATA+. Quand le ROE 2025 est calculé sur
-                comptes publiés, seul celui-là s'affiche (bloc du dessus). */}
-            {(()=>{const roeCalc=r.ratios_publies&&r.ratios_publies.roe_2025&&r.ratios_publies.roe_2025.valeur!=null;
+            {/* 24/12/2026 (lot 3) : l'export ne donne plus que des estimations. Son ROE et
+                sa marge 2025, réalisés, n'étaient pas des chiffres de la société. */}
+            {(()=>{
               const dateExport=r.fwd.asof?r.fwd.asof.split("-").reverse().join("/"):"date inconnue";
               const cases=[["PER 2026e",fmt(r.fwd.per_26e,1),"#c8d3e8"],
                 ["PER 2027e",fmt(r.fwd.per_27e,1),"#c8d3e8"],
                 ["Rendement 2026e",r.fwd.dy_26e!=null?`${fmt(r.fwd.dy_26e,1)}%`:"—","#c8d3e8"],
-                ["Rendement 2027e",r.fwd.dy_27e!=null?`${fmt(r.fwd.dy_27e,1)}%`:"—","#c8d3e8"],
-                ...(roeCalc?[]:[["ROE 2025",roeSansObjet(r)?"sans objet":r.fwd.roe_25!=null?`${fmt(r.fwd.roe_25,1)}%`:"—",
-                  roeSansObjet(r)?"#8892a4":r.fwd.roe_25>=0?"#c8d3e8":"#ff4f5a",
-                  roeSansObjet(r)?`ROE sans objet : ${roeSansObjet(r)}`:null]]),
-                ...(estFinanciere(r)?[]:[["Marge nette 2025",r.fwd.marge_nette_25!=null?`${fmt(r.fwd.marge_nette_25,1)}%`:"—",r.fwd.marge_nette_25>=0?"#c8d3e8":"#ff4f5a"]])];
+                ["Rendement 2027e",r.fwd.dy_27e!=null?`${fmt(r.fwd.dy_27e,1)}%`:"—","#c8d3e8"]];
               return(<>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
-              {cases.map(([k,v,c,so])=>{
-                /* Statut porté par CHAQUE valeur — 22/10/2026 (audit du 22/10,
-                   lot A). L'en-tête du bloc le disait une fois ; une case lue
-                   seule (capture, regard rapide) ne le disait pas. */
-                const statut=so||(/20(2[6-9])e$/.test(k)?`estimation DATA+ du ${dateExport}, non vérifiée`:`export DATA+ du ${dateExport}, non vérifié`);
+              {cases.map(([k,v,c])=>{
+                const statut=`estimation DATA+ du ${dateExport}, non vérifiée`;   /* sur chaque valeur (audit 22/10) */
                 return(
                 <div key={k} title={statut} style={{background:"#0a1220",borderRadius:4,padding:"6px 8px"}}>
-                  <div style={{fontSize:8,color:"#8892a4",marginBottom:2,textTransform:"uppercase"}}>{k}{so&&<InfoCellule texte={so}/>}</div>
+                  <div style={{fontSize:8,color:"#8892a4",marginBottom:2,textTransform:"uppercase"}}>{k}</div>
                   <div style={{fontSize:13,color:c,fontWeight:700,fontVariantNumeric:"tabular-nums"}}>{v}</div>
-                  <div style={{fontSize:8,color:so?"#8892a4":"#ff8f00",lineHeight:1.35,marginTop:1,textWrap:"pretty"}}>{so?"sans objet pour ce métier":statut}</div>
+                  <div style={{fontSize:8,color:"#8892a4",lineHeight:1.35,marginTop:1,textWrap:"pretty"}}>{statut}</div>
                 </div>);})}
             </div>
             <div style={{fontSize:9,color:"#8892a4",marginTop:9,lineHeight:1.5}}>
               Chiffres repris tels quels de l'export, non recoupés avec les comptes, non retenus
               dans le score. Un tiret signale une valeur écartée comme invraisemblable.
-              {roeCalc&&(roeSansObjet(r)
-                ?" ROE 2025 de l'export masqué : le ROE est sans objet pour ce titre (bloc du dessus)."
-                :" ROE 2025 de l'export masqué : celui calculé sur les comptes publiés fait foi.")}
             </div></>);})()}
           </div>)}
           </Pli>}

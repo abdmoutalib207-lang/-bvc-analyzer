@@ -548,7 +548,7 @@ def controler_arithmetique(sym, t, bpa_sym) -> list:
 # reste refusé ci-dessous.
 COMPOSANTS_AFFICHAGE = ("reservePrincipale", "ResumeNote", "DetailConfiance", "PastilleBVC")
 # Les seuls champs de la fiche `r` que ces composants peuvent lire.
-CHAMPS_AUTORISES = {"note_fond", "alertes", "_meta", "score_bvc", "risque", "ratios_publies"}
+CHAMPS_AUTORISES = {"note_fond", "alertes", "_meta", "score_bvc", "risque"}
 # Ce qui ne doit JAMAIS alimenter ces composants : une seconde source, ou la
 # note v5.3 que le terminal n'affiche plus.
 SECONDES_SOURCES = ("note_fond_metier", "STATIC", "SENTIMENT", "FOND_SCORES", "computeDisplayScore",

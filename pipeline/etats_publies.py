@@ -118,6 +118,8 @@ LIGNES = (
     ("capitaux_propres_part_groupe", G_BIL, "Capitaux propres part du groupe", None, "MDH", False, True),
     ("capitaux_propres_ensemble", G_BIL, "Capitaux propres de l'ensemble (minoritaires compris)", None, "MDH", False, True),
     ("dette_nette_publiee", G_BIL, "Dette nette publiée par la société", None, "MDH", True, False),
+    ("dette_nette_societe_seule", G_BIL, "Dette nette publiée (société seule, sans ses filiales)", None, "MDH", True, False),
+    ("dette_nette_perimetre_nd", G_BIL, "Dette nette publiée (périmètre non précisé)", None, "MDH", True, False),
     ("flux_exploitation", G_FLUX, "Flux de trésorerie d'exploitation", None, "MDH", False, False),
     ("flux_investissement", G_FLUX, "Flux de trésorerie d'investissement", None, "MDH", False, False),
     ("nombre_actions", G_ACT, "Nombre d'actions", None, "actions", False, False),
@@ -127,11 +129,18 @@ LIGNES = (
 MARGES = {"marge_exploitation": ("resultat_exploitation", "chiffre_affaires"),
           "marge_nette": ("resultat_net_part_groupe", "chiffre_affaires")}
 # Boutons du graphique quand le libellé de ligne est trop long.
-_BOUTON = {"dette_nette_publiee": "Dette nette (publiée)"}
+_BOUTON = {"dette_nette_publiee": "Dette nette (publiée)", "dette_nette_societe_seule": "Dette nette (société seule)",
+           "dette_nette_perimetre_nd": "Dette nette (publiée)"}
+# Une dette nette publiée sur une autre base que le reste du dossier a SA ligne,
+# dont le titre dit la base (24/12/2026, lot 3) : Oulmès, Agma, SNEP. Mélangée
+# aux chiffres du groupe, elle demandait un avertissement sur chaque case.
+DETTE_AUTRE_BASE = {"social": "dette_nette_societe_seule", "consolide_presume": "dette_nette_perimetre_nd"}
+LIGNES_DETTE = {"dette_nette_publiee", *DETTE_AUTRE_BASE.values()}
 # Grandeurs du relevé gardées pour le contrôle, JAMAIS publiées : notre propre
 # soustraction de la dette nette n'est pas un chiffre de la société (24/12/2026).
 # `capitaux_propres_pg_somme` : notre addition des lignes du bilan, gardée pour
 # le contrôle et pour les ratios des titres dont la part du groupe n'est pas imprimée.
+HORS_NORME = {"dividende_par_action_propose", "nombre_actions"}
 NON_PUBLIEES = {"dette_nette", "capitaux_propres_pg_somme"}
 DETTE_ECARTEE = ("endettement net publié", "endettement publié", "trésorerie nette publiée")
 RAISON_SANS_DETTE = ("La société n'a pas publié de dette nette pour cette période dans les documents lus. "
@@ -480,7 +489,17 @@ _ALERTE = re.compile(
     r"|avant applic|non les primes émises|retraitement\)|\(retraité\)", re.I)
 
 
+# Vrai doute ou simple note ? (24/12/2026, lot 3). Le chiffre du document
+# d'origine, réimprimé autrement plus tard, reste celui que la société a publié :
+# c'est une note, sauf si la société dit avoir changé de méthode ou de périmètre.
+_ORIGINE = re.compile(r"valeur du dépôt d'origine|la valeur de ce dépôt d'origine|la valeur d'origine est conservée"
+                      r"|sont identiques|libellé imprimé erroné", re.I)
+_CHANGEMENT = re.compile(r"changement de méthode|cession|se compare pas|passage aux IFRS|non audités", re.I)
+
+
 def _est_alerte(texte: str) -> bool:
+    if _ORIGINE.search(texte) and not _CHANGEMENT.search(texte):
+        return False
     return bool(_ALERTE.search(texte))
 
 
@@ -501,7 +520,7 @@ def _reserves(cle: str, c: dict, t: _Tables, ticker: str, cloture: str | None, o
         r.append(R_COMPARATIF)
     if n:
         (r if dit_comparatif else o).append(n[0].upper() + n[1:] + ("" if n.endswith(".") else "."))
-    if cle == "dette_nette_publiee":
+    if cle in LIGNES_DETTE:
         de = c.get("definition_emetteur")
         if not de:
             o.append(R_SANS_DEFINITION)
@@ -547,8 +566,11 @@ def _reserves(cle: str, c: dict, t: _Tables, ticker: str, cloture: str | None, o
     # Une réserve affichée est une ALERTE : elle change la lecture du chiffre.
     # Où et comment il a été lu (colonne comparative, page image, comptes
     # sociaux…) est une note de méthode : gardée entière, sans orange.
-    o = [x for x in r if not _est_alerte(x)] + o
-    r = [x for x in r if _est_alerte(x)]
+    # Nombre d'actions et dividende d'avant une division, dette d'une autre base :
+    # le fait est dit au toucher (et par le titre de la ligne), sans orange.
+    fait = cle in HORS_NORME or cle in DETTE_AUTRE_BASE.values()
+    o = [x for x in r if fait or not _est_alerte(x)] + o
+    r = [x for x in r if not fait and _est_alerte(x)]
     return {k: [t.txt(x) for x in xs] for k, xs in (("r", r), ("o", o)) if xs}
 
 
@@ -573,7 +595,7 @@ def _formule(c: dict) -> tuple[str, dict[str, str]]:
 def _cellule(cle: str, c: dict | None, t: _Tables, ticker: str, cloture: str | None, ou: str,
              unite_ligne: str) -> dict:
     v = (c or {}).get("valeur_mdh")
-    if v is None and cle == "dette_nette_publiee":
+    if v is None and cle in LIGNES_DETTE:
         rn = (c or {}).get("raison_null") or ""        # chiffre publié mais écarté (contradiction, branche) : dit
         return {"n": t.txt(raison_publique(rn) if rn.startswith(DETTE_ECARTEE) else RAISON_SANS_DETTE)}
     if c is None:
@@ -614,7 +636,6 @@ def _cellule(cle: str, c: dict | None, t: _Tables, ticker: str, cloture: str | N
 
 
 _REGISTRE_NORMES = json.loads((RACINE / "pipeline" / "normes_comptables.json").read_text(encoding="utf-8"))
-HORS_NORME = {"dividende_par_action_propose", "nombre_actions"}
 LIBELLES_NORMES = _REGISTRE_NORMES["libelles"]
 
 
@@ -644,10 +665,20 @@ def construire(releve: dict) -> dict | None:
             raise ReleveInvalide(f"{ticker} {k} : grandeur(s) inconnue(s) {sorted(inconnues)}, "
                                  "à déclarer dans LIGNES")
         presentes |= set(p["donnees"]) - NON_PUBLIEES
+    periodes = {k: dict(p) for k, p in releve["periodes"].items()}
     if not banque and not assureur:
         presentes.add("dette_nette_publiee")      # la ligne existe toujours : une absence se dit
+        for p in periodes.values():
+            c = p["donnees"].get("dette_nette_publiee") or {}
+            ligne = DETTE_AUTRE_BASE.get(c.get("perimetre")) if c.get("autre_perimetre") else None
+            if ligne and c.get("valeur_mdh") is not None:
+                p["donnees"] = {**p["donnees"], ligne: p["donnees"]["dette_nette_publiee"], "dette_nette_publiee": None}
+                presentes.add(ligne)
+        if presentes & set(DETTE_AUTRE_BASE.values()) and not any(
+                (p["donnees"].get("dette_nette_publiee") or {}).get("valeur_mdh") is not None for p in periodes.values()):
+            presentes.discard("dette_nette_publiee")      # rien pour le groupe : une seule ligne, la bonne
     for nom, typ in (("annuel", "annuel"), ("semestriel", "semestriel")):
-        pers = sorted(((k, p) for k, p in releve["periodes"].items() if p.get("type") == typ),
+        pers = sorted(((k, p) for k, p in periodes.items() if p.get("type") == typ),
                       key=lambda kp: kp[1].get("cloture") or kp[0])
         cellules = {}
         for cle, _g, _lib, _libb, unite, _gr, _var in LIGNES:

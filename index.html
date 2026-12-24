@@ -2284,22 +2284,8 @@ const reservePrincipale = r => {
   if (m.comptes_absents) return "aucuns comptes publiés récents";
   const susp = Object.values(c).find(x => x.note == null && /suspendu|contest/i.test(x.motif || ""));
   if (susp) return "grandeur financière contestée, non retenue";
-  const rv = Object.values(c).find(x => x.note != null && x.reserve);
-  if (rv) return rv.reserve.split(" ; ")[0].split(" : ")[0].replace(/\s*\(.*$/, "");
   const rq = (r.risque || {}).var95;
   if (rq && rq.valeur == null && rq.motif) return /reprise/.test(rq.motif) ? "risque non mesurable depuis la reprise de cotation (historique trop court)" : "risque non mesurable (historique trop court)";
-  const MANQUE = {
-    qualite: "rentabilité non mesurée",
-    croissance: "croissance non mesurée",
-    valorisation: "valorisation non mesurée (pas de PER)",
-    bilan: "dette nette non publiée par la société"
-  };
-  const fin = Object.values(c).find(x => x.note == null && /financière|équivalent bancaire/.test(x.motif || ""));
-  if (fin) return "analyse bancaire partielle : coût du risque, qualité des créances et solvabilité non intégrés";
-  const rp = r.ratios_publies || {},
-    roe = [rp.roe_12m, rp.roe_2025].some(x => x && x.valeur != null);
-  const manque = Object.entries(c).find(([k, x]) => x.note == null && !(k === "qualite" && roe));
-  if (manque) return MANQUE[manque[0]] || `${manque[0]} non mesurée`;
   return null;
 };
 const ResumeNote = ({
@@ -2349,7 +2335,7 @@ const reserveEnTete = r => {
     c: "#ffb74d",
     long: true
   };
-  if (r.bpa_reserve) return {
+  if (r.bpa_reserve && !r.pe_exception) return {
     texte: r.bpa_reserve,
     sur: "le BPA",
     c: "#ffb74d",
@@ -14109,27 +14095,26 @@ const Detail = ({
     }
   }, "IDBourse DATA+"), " ", React.createElement("span", {
     style: {
-      color: "#ff8f00"
+      color: "#8892a4"
     }
   }, React.createElement(Terme, {
     id: "non_verifie"
   }, "non v\xE9rifi\xE9"))), React.createElement("div", {
     style: {
       fontSize: 9,
-      color: "#ff8f00"
+      color: "#8892a4"
     }
   }, "export IDBourse DATA+ du ", r.fwd.asof ? r.fwd.asof.split("-").reverse().join("/") : "—", ", non v\xE9rifi\xE9")), (() => {
-    const roeCalc = r.ratios_publies && r.ratios_publies.roe_2025 && r.ratios_publies.roe_2025.valeur != null;
     const dateExport = r.fwd.asof ? r.fwd.asof.split("-").reverse().join("/") : "date inconnue";
-    const cases = [["PER 2026e", fmt(r.fwd.per_26e, 1), "#c8d3e8"], ["PER 2027e", fmt(r.fwd.per_27e, 1), "#c8d3e8"], ["Rendement 2026e", r.fwd.dy_26e != null ? `${fmt(r.fwd.dy_26e, 1)}%` : "—", "#c8d3e8"], ["Rendement 2027e", r.fwd.dy_27e != null ? `${fmt(r.fwd.dy_27e, 1)}%` : "—", "#c8d3e8"], ...(roeCalc ? [] : [["ROE 2025", roeSansObjet(r) ? "sans objet" : r.fwd.roe_25 != null ? `${fmt(r.fwd.roe_25, 1)}%` : "—", roeSansObjet(r) ? "#8892a4" : r.fwd.roe_25 >= 0 ? "#c8d3e8" : "#ff4f5a", roeSansObjet(r) ? `ROE sans objet : ${roeSansObjet(r)}` : null]]), ...(estFinanciere(r) ? [] : [["Marge nette 2025", r.fwd.marge_nette_25 != null ? `${fmt(r.fwd.marge_nette_25, 1)}%` : "—", r.fwd.marge_nette_25 >= 0 ? "#c8d3e8" : "#ff4f5a"]])];
+    const cases = [["PER 2026e", fmt(r.fwd.per_26e, 1), "#c8d3e8"], ["PER 2027e", fmt(r.fwd.per_27e, 1), "#c8d3e8"], ["Rendement 2026e", r.fwd.dy_26e != null ? `${fmt(r.fwd.dy_26e, 1)}%` : "—", "#c8d3e8"], ["Rendement 2027e", r.fwd.dy_27e != null ? `${fmt(r.fwd.dy_27e, 1)}%` : "—", "#c8d3e8"]];
     return React.createElement(React.Fragment, null, React.createElement("div", {
       style: {
         display: "grid",
         gridTemplateColumns: "1fr 1fr",
         gap: 7
       }
-    }, cases.map(([k, v, c, so]) => {
-      const statut = so || (/20(2[6-9])e$/.test(k) ? `estimation DATA+ du ${dateExport}, non vérifiée` : `export DATA+ du ${dateExport}, non vérifié`);
+    }, cases.map(([k, v, c]) => {
+      const statut = `estimation DATA+ du ${dateExport}, non vérifiée`;
       return React.createElement("div", {
         key: k,
         title: statut,
@@ -14145,9 +14130,7 @@ const Detail = ({
           marginBottom: 2,
           textTransform: "uppercase"
         }
-      }, k, so && React.createElement(InfoCellule, {
-        texte: so
-      })), React.createElement("div", {
+      }, k), React.createElement("div", {
         style: {
           fontSize: 13,
           color: c,
@@ -14157,12 +14140,12 @@ const Detail = ({
       }, v), React.createElement("div", {
         style: {
           fontSize: 8,
-          color: so ? "#8892a4" : "#ff8f00",
+          color: "#8892a4",
           lineHeight: 1.35,
           marginTop: 1,
           textWrap: "pretty"
         }
-      }, so ? "sans objet pour ce métier" : statut));
+      }, statut));
     })), React.createElement("div", {
       style: {
         fontSize: 9,
@@ -14170,7 +14153,7 @@ const Detail = ({
         marginTop: 9,
         lineHeight: 1.5
       }
-    }, "Chiffres repris tels quels de l'export, non recoup\xE9s avec les comptes, non retenus dans le score. Un tiret signale une valeur \xE9cart\xE9e comme invraisemblable.", roeCalc && (roeSansObjet(r) ? " ROE 2025 de l'export masqué : le ROE est sans objet pour ce titre (bloc du dessus)." : " ROE 2025 de l'export masqué : celui calculé sur les comptes publiés fait foi.")));
+    }, "Chiffres repris tels quels de l'export, non recoup\xE9s avec les comptes, non retenus dans le score. Un tiret signale une valeur \xE9cart\xE9e comme invraisemblable."));
   })())), React.createElement(Pli, {
     titre: "Sc\xE9narios de prix",
     resume: r.bear == null && r.base == null && r.bull == null ? "aucun publié" : null

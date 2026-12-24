@@ -35,9 +35,8 @@ def test_les_garanties_recoupent_la_confiance():
 
 
 def test_les_ratios_ont_un_info_au_toucher():
-    # grille principale + comptes publiés + ROE DATA+ « sans objet » (22/10/2026 :
-    # la raison de l'écart, lue dans note_fond_metier, doit se lire au toucher).
-    assert SRC.count("<InfoCellule texte=") == 3
+    # grille principale + comptes publiés (le ROE DATA+ a quitté la fiche le 24/12/2026).
+    assert SRC.count("<InfoCellule texte=") == 2
     assert 'cursor:"help"}}>\n                  <div style={{fontSize:8' not in SRC
     for champ in ("bpa_12m:t.bpa_12m", "div_dh:t.div_dh"):  # l'explication lit des champs fusionnés
         assert champ in SRC, champ

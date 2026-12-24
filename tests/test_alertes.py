@@ -149,7 +149,8 @@ def test_aucune_alerte_de_la_cote_ne_vient_de_la_saisie(ud):
 
 def test_le_bloc_data_plus_est_dit_non_verifie_et_sans_doublon_de_roe():
     assert "export IDBourse DATA+ du" in SRC and "non vérifié</div>" in SRC
-    assert "...(roeCalc?[]:[[\"ROE 2025\"" in SRC
+    # 24/12/2026 (lot 3) : plus aucun chiffre RÉALISÉ tiré de l'export, seulement ses estimations
+    assert "roe_25" not in SRC and "marge_nette_25" not in SRC
 
 
 def test_sans_dette_publiee_une_alerte_de_marge_reste_affichee():

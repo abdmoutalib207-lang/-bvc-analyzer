@@ -122,12 +122,17 @@ def _reserves(rows):
     return json.loads(r.stdout)
 
 
-def test_un_roe_publie_vaut_mesure_de_rentabilite():
-    """24/12/2026 : sans ROIC, 33 fiches auraient dit « Rentabilité non mesurée » avec leur ROE à l'écran."""
-    nf = {"composantes": {"qualite": {"note": None, "motif": "x"}}}
-    m = {"_meta": {"confidence": 5}, "note_fond": nf}
-    avec, sans = _reserves([{**m, "ratios_publies": {"roe_2025": {"valeur": 12.5}}}, m])
-    assert avec is None and sans["texte"] == "Rentabilité non mesurée"
+def test_l_en_tete_ne_dit_que_les_vrais_doutes():
+    """24/12/2026 (lot 3) : ce qui manque à la note interne (ROIC, équivalent bancaire, dette
+    nette non publiée) mettait un avertissement orange sur 25 fiches dont les chiffres sont bons."""
+    m = {"_meta": {"confidence": 5}}
+    muets = [{**m, "note_fond": {"composantes": {k: {"note": None, "motif": x}}}}
+             for k, x in (("qualite", "ROIC non calculé"), ("bilan", "dette nette non publiée"),
+                          ("qualite", "financière : équivalent bancaire"))]
+    muets.append({**m, "note_fond": {"composantes": {"qualite": {"note": 5, "reserve": "Couverture Bucket 3 : x"}}}})
+    parle = {**m, "note_fond": {"composantes": {"bilan": {"note": None, "motif": "SUSPENDU : contestée"}}}}
+    out = _reserves(muets + [parle])
+    assert out[:4] == [None] * 4 and out[4]["texte"] == "Grandeur financière contestée, non retenue"
 
 
 def test_ordre_des_reserves():
