@@ -52,7 +52,6 @@ FOND = RACINE / "fondamentaux.json"
 VERIFIES = RACINE / "datasets" / "roe_verifies_2026-10-02.json"
 DATE_MAJ = "2026-09-30"
 BILAN_S1 = RACINE / "datasets" / "bilan_ebitda_s1_2026.json"
-RELEVES = RACINE / "datasets" / "releves"
 # ⚠️ RÈGLE f — 20/10/2026 — IFRS 3.8. Une fusion a sa date ; avant les premiers
 # comptes de l'entité fusionnée, RIEN n'est calculé sur l'agrégat (ni BPA, ni
 # ROE, ni croissance). Le ROE HISTORIQUE de l'absorbante est publié HORS NOTE,
@@ -113,7 +112,8 @@ def calculer(t: dict, faits: dict | None) -> dict:
 
 # ── Ratios de bilan 2025 (dette nette, EBITDA, ROIC, conversion) ─────────
 #
-#   dette nette        = dettes financières − trésorerie et équivalents
+#   dette nette        = celle que la SOCIÉTÉ publie, jamais une soustraction
+#                        de notre part (décision du 24/12/2026)
 #   EBITDA             = EBE / EBITDA PUBLIÉ par la société s'il l'est,
 #                        sinon résultat d'exploitation + dotations aux
 #                        AMORTISSEMENTS d'exploitation (jamais un total mêlé
@@ -153,7 +153,30 @@ def _src(entree: dict, f: dict, k: str) -> str:
     return f"{entree.get('document')} — {entree.get('url')}, p. {f[k].get('page')}"
 
 
-def calculer_bilan(entree: dict | None) -> tuple[dict, dict]:
+ETATS = RACINE / "datasets" / "etats_financiers"
+ORIGINE_EMETTEUR = "publié par la société"
+SANS_DETTE_PUBLIEE = "la société n'a pas publié de dette nette pour cette date dans les documents lus ; BVC Analyzer n'en calcule pas"
+
+
+def dette_publiee(sym: str, periode: str) -> dict | None:
+    """La dette nette que la SOCIÉTÉ publie pour `periode` (FY2025, H1-2026), avec sa pièce, ou None."""
+    p = ETATS / f"{sym}.json"
+    if not p.exists():
+        return None
+    d = json.loads(p.read_text(encoding="utf-8"))
+    if d.get("devise") not in (None, "MAD"):
+        return None
+    c = (((d["periodes"].get(periode) or {}).get("donnees") or {}).get("dette_nette_publiee")) or {}
+    if c.get("valeur_mdh") is None or c.get("autre_perimetre"):      # base différente des autres termes du ratio
+        return None
+    return {**c, "url": ((d.get("documents") or {}).get(c.get("document")) or {}).get("url")}
+
+
+def _src_publiee(c: dict) -> str:
+    return f"{c.get('document')} — {c.get('url')}, p. {c.get('page')} — « {c.get('citation')} »"
+
+
+def calculer_bilan(entree: dict | None, publiee: dict | None = None) -> tuple[dict, dict]:
     """(ratios, non_calcules) d'un émetteur non financier. Pure.
 
     Lit uniquement `faits_financiers.json`. Un terme absent, ou déclaré
@@ -182,51 +205,23 @@ def calculer_bilan(entree: dict | None) -> tuple[dict, dict]:
         return {"valeur": val, "date": entree.get("exercice_clos") or DATE_EXERCICE, "formule": formule,
                 "sources": sources, "base": ctrl.get("base"), **extra}
 
-    # dette nette
+    # ⚠️ DETTE NETTE : CELLE DE LA SOCIÉTÉ, JAMAIS LA NÔTRE — 24/12/2026.
+    # Décision d'Abd Moutalib : « il faut enlever la dette calculée par BVC
+    # Analyzer et ne laisser que celles déjà déclarées dans un document officiel
+    # par l'émetteur ». Chaque société a sa définition ; la même soustraction
+    # appliquée à toutes donnait 48 à CMGP quand elle publie 949. Le chiffre
+    # vient du relevé `dette_nette_publiee` (document, page, citation). Une
+    # société qui n'en publie pas n'a ni dette nette, ni dette nette / EBITDA,
+    # ni ROIC : la raison est écrite, rien n'est reconstitué.
     dn = None
-    if "dette_nette" in refus:
+    if "dette_nette" in refus and not publiee:
         non["dette_nette"] = refus["dette_nette"]
-    elif _v(f, "dettes_financieres") is not None and _v(f, "tresorerie_actif") is not None:
-        # ⚠️ RÈGLE DES TITRES DE PLACEMENT — 02/10/2026 (verificateur-finance,
-        # lot 3b). Trésorerie = disponibilités + titres de placement de
-        # l'actif circulant, quelle que soit la présentation du tableau des
-        # flux ; exclusion seulement sur PIÈCE (nantissement, restriction,
-        # fonds de tiers), déclarée dans `_controles_ratios_2025.placements_exclus`.
-        # Avant, douze émetteurs les comptaient et quatre non (VCNE, DAR,
-        # NEJ, COL) : MOX et NEJ, qui avaient toutes deux placé le produit
-        # d'un emprunt obligataire, étaient traitées à l'opposé.
-        # La dette nette « stricte » (disponibilités seules) reste publiée.
-        tres = _v(f, "tresorerie_actif")
-        pl_k = next((k for k in ("titres_valeurs_placement", "titres_de_placement") if _v(f, k) is not None), None)
-        pl = _v(f, pl_k) if pl_k and not ctrl.get("placements_exclus") else None
-        dn_stricte = round(_v(f, "dettes_financieres") - tres, 3)
-        dn = round(dn_stricte - (pl or 0), 3)
-        formule = (f"{_v(f, 'dettes_financieres')} − ({tres} + {pl} de titres de placement) ({mm})" if pl
-                   else f"{_v(f, 'dettes_financieres')} − {tres} ({mm})")
-        src = {"dettes_financieres": _src(entree, f, "dettes_financieres"),
-               "tresorerie": _src(entree, f, "tresorerie_actif")}
-        if pl:
-            src["titres_de_placement"] = _src(entree, f, pl_k)
-        out["dette_nette"] = base(round(dn, 1), formule, src, unite=mm,
-                                  **({"dette_nette_stricte": round(dn_stricte, 1)} if pl else {}))
+    elif publiee:
+        dn = publiee["valeur_mdh"]
+        out["dette_nette"] = base(round(dn, 1), f"{dn} ({mm}) — dette nette publiée par la société, reprise telle quelle",
+                                  {"dette_nette": _src_publiee(publiee)}, unite=mm, origine=ORIGINE_EMETTEUR)
     else:
-        non["dette_nette"] = "dettes financières ou trésorerie non relevées"
-
-    # ⚠️ RÈGLE a — 20/10/2026 — DETTE NETTE ÉLARGIE, HORS NOTE (IFRS 3.39-40,
-    # IAS 7.16). La note lit la dette financière STRICTE ci-dessus, sans
-    # changement. Les dettes d'acquisition chiffrées sur pièce (éléments
-    # `dettes_acquisition` du pont de `endettement_net`) s'y ajoutent ICI
-    # seulement, dans un champ qu'aucune note ne lit.
-    en = f.get("endettement_net") if isinstance(f.get("endettement_net"), dict) else {}
-    acq = [e for e in ((en.get("rapprochement") or {}).get("elements") or [])
-           if isinstance(e, dict) and e.get("poste") == "dettes_acquisition" and e.get("valeur") is not None]
-    if dn is not None and acq:
-        tot = round(sum(e["valeur"] for e in acq), 3)
-        out["dette_nette_elargie"] = base(round(dn + tot, 1), f"{round(dn, 3)} + {tot} de dettes d'acquisition ({mm})", {
-            "dette_nette": "ratios_publies.dette_nette",
-            **{f"dettes_acquisition_{i + 1}": f"{e.get('document') or entree.get('url')}, p. {e.get('page')} — "
-                                               f"{e.get('citation')}" for i, e in enumerate(acq)}},
-            unite=mm, hors_note=True)
+        non["dette_nette"] = SANS_DETTE_PUBLIEE
 
     # EBITDA
     rex_k = "resultat_exploitation_etats" if _v(f, "resultat_exploitation_etats") is not None else "resultat_exploitation"
@@ -375,14 +370,17 @@ def _charger_bilan_s1() -> dict:
     return (json.loads(BILAN_S1.read_text(encoding="utf-8")).get("titres") or {}) if BILAN_S1.exists() else {}
 
 
-def _releve_s1(sym: str) -> dict | None:
-    p = RELEVES / f"{sym}.json"
-    if not p.exists():
-        return None
-    return (json.loads(p.read_text(encoding="utf-8")) or {}).get("semestriel_s1_2026")
+def _avec_dette_publiee(e: dict | None, publiee: dict | None) -> dict:
+    """Les EBITDA relevés de `bilan_ebitda_s1_2026.json`, avec la dette nette que la société publie au 30/06/2026."""
+    e = {k: v for k, v in (e or {}).items() if k not in ("dette_nette_30_06_2026", "motif_absence")}
+    if publiee:
+        e["dette_nette_30_06_2026"] = {"valeur": publiee["valeur_mdh"], "piece": _src_publiee(publiee)}
+    else:
+        e["motif_absence"] = "la société n'a pas publié de dette nette au 30/06/2026 dans les documents lus"
+    return e
 
 
-def periode_bilan(rb: dict, e: dict | None, releve_s1: dict | None) -> None:
+def periode_bilan(rb: dict, e: dict | None) -> None:
     """Règle b : choisit la période de dette nette / EBITDA, EN PLACE dans `rb`. Pure."""
     r = rb.get("dette_nette_ebitda")
     if r is None:
@@ -391,11 +389,7 @@ def periode_bilan(rb: dict, e: dict | None, releve_s1: dict | None) -> None:
     e = e or {}
     manque = None
     if (e.get("dette_nette_30_06_2026") or {}).get("valeur") is None:
-        manque = e.get("motif_absence") or (
-            f"bilan S1 2026 déposé (dette nette {releve_s1['dette_nette']:g} MMAD, p.{releve_s1.get('page')}) "
-            "mais EBITDA S1 2026 et S1 2025 non relevés sur pièce"
-            if releve_s1 and releve_s1.get("depose") is True and releve_s1.get("dette_nette") is not None
-            else "bilan S1 2026 non relevé sur pièce")
+        manque = e.get("motif_absence") or "bilan S1 2026 non relevé sur pièce"
     elif any((e.get(k) or {}).get("valeur") is None for k in ("ebitda_s1_2026", "ebitda_s1_2025")):
         manque = "EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
     elif e.get("base_ebitda") != eb.get("origine"):
@@ -417,7 +411,7 @@ def periode_bilan(rb: dict, e: dict | None, releve_s1: dict | None) -> None:
     rb["dette_nette_ebitda"] = {
         "valeur": round(dn / eb12, 2), "date": DATE_S1,
         "formule": f"{dn} ÷ ({eb['valeur_exacte']} + {e['ebitda_s1_2026']['valeur']} − {e['ebitda_s1_2025']['valeur']})",
-        "sources": {"dette_nette_30_06_2026": piece("dette_nette_30_06_2026"),
+        "sources": {"dette_nette_30_06_2026": e["dette_nette_30_06_2026"].get("piece"),
                     "ebitda_exercice_2025": "ratios_publies.ebitda",
                     "ebitda_s1_2026": piece("ebitda_s1_2026"), "ebitda_s1_2025": piece("ebitda_s1_2025")},
         "base": r.get("base"), "ebitda_12m": eb12,
@@ -553,8 +547,8 @@ def recalculer(s1: dict, faits: dict, fond: dict, verifies: dict, bavard: bool =
             r.update(calculer_bancaire(((faits.get(GRILLE_BANCAIRE) or {}).get("titres") or {}).get(sym)))
             nf += 1
         else:
-            rb, non = calculer_bilan(faits.get(sym))
-            periode_bilan(rb, bilan_s1.get(sym), _releve_s1(sym))   # règle b, 20/10/2026
+            rb, non = calculer_bilan(faits.get(sym), dette_publiee(sym, "FY2025"))
+            periode_bilan(rb, _avec_dette_publiee(bilan_s1.get(sym), dette_publiee(sym, "H1-2026")))   # règle b, 20/10/2026
             for v in rb.values():
                 if isinstance(v, dict):
                     v.pop("valeur_exacte", None)

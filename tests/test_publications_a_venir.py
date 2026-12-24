@@ -14,26 +14,19 @@ Ce que ce test garde, pour chaque cellule remplie d'une période à venir :
   · sa pièce : document, page, citation, unité de la pièce ;
   · sa comparaison avec MS Screener, faite APRÈS la lecture : jamais
     « non_verifie » ; un écart porte son arbitrage ;
-  · la dette nette selon la définition unique du 20/12/2026 (crédit-bail et
-    location compris, moins trésorerie et titres de placement) : état
-    « conforme » (calculée d'emblée ainsi) ou « appliquee » (réintégrée par
-    tools/dette_definition_unique.py), jamais « non_verifiee ».
+  · la dette nette est celle que la société publie (décision du 24/12/2026) :
+    aucune cellule `dette_nette` calculée par nous, et `definition_emetteur`
+    renseignée ou explicitement nulle.
 Les cas fabriqués en bas prouvent que le contrôle refuse bien une période
 incomplète : sans eux, ce test passerait à vide tant qu'aucune période 2026
 n'est relevée.
 """
 import json
-import sys
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RACINE / "tools"))
-
-import dette_definition_unique as D  # noqa: E402
-
 DOSSIERS = sorted((RACINE / "datasets" / "etats_financiers").glob("*.json"))
 DEBUT = "2026-06-30"                     # périodes qui clôturent APRÈS cette date
-ETATS_DETTE_ADMIS = {"conforme", "appliquee"}
 
 
 def defauts(ticker: str, per: str, periode: dict) -> list[str]:
@@ -53,12 +46,9 @@ def defauts(ticker: str, per: str, periode: dict) -> list[str]:
         elif res == "ecart" and not (c.get("arbitrage") or ctl.get("arbitrage")):
             out.append(f"{ou} : écart MS Screener non arbitré")
         if cle == "dette_nette":
-            etat = (c.get("definition_unique") or {}).get("etat")
-            if etat not in ETATS_DETTE_ADMIS:
-                out.append(f"{ou} : dette nette hors définition unique du 20/12/2026 (état {etat!r})")
-            retires = [k for sg, k in D._termes(c.get("formule") or "") if sg == "-" and D.LOCATION.search(k)]
-            if retires:
-                out.append(f"{ou} : la formule retranche encore {retires} (crédit-bail et location sont COMPRIS)")
+            out.append(f"{ou} : dette nette calculée par nous, seule celle que la société publie est relevée")
+        if cle == "dette_nette_publiee" and "definition_emetteur" not in c:
+            out.append(f"{ou} : definition_emetteur absente (les mots de la société, ou null)")
     return out
 
 
@@ -86,7 +76,7 @@ def test_une_periode_complete_passe():
     p = {"cloture": "2026-12-31", "donnees": {
         "chiffre_affaires": _cellule(),
         "resultat_net_ensemble": _cellule(controle_ms={"resultat": "ecart"}, arbitrage="pièce p.14 : 9,8"),
-        "dette_nette": _cellule(definition_unique={"date": "2027-04-30", "etat": "conforme"}),
+        "dette_nette_publiee": _cellule(definition_emetteur=None),
         "ebe": {"valeur_mdh": None, "raison_null": "non publié"},
     }}
     assert defauts("XXX", "FY2026", p) == []
@@ -98,13 +88,13 @@ def test_une_periode_incomplete_est_refusee():
         "resultat_exploitation": _cellule(controle_ms={"resultat": "non_verifie"}),
         "resultat_net_ensemble": _cellule(controle_ms={"resultat": "ecart"}),
         "capitaux_propres_part_groupe": _cellule(controle_ms=None),
-        "dette_nette": _cellule(definition_unique={"date": "2026-12-20", "etat": "non_verifiee"},
-                                formule="+ dettes_financement - tresorerie_actif - dettes_location"),
+        "dette_nette": _cellule(),
+        "dette_nette_publiee": _cellule(),
     }}
     d = defauts("XXX", "FY2026", p)
     assert len(d) == 6, d
     for attendu in ("page manquant", "comparaison MS Screener non faite", "non arbitré",
-                    "hors définition unique", "retranche encore"):
+                    "calculée par nous", "definition_emetteur absente"):
         assert any(attendu in x for x in d), attendu
 
 

@@ -46,7 +46,7 @@ valeur, PUIS seulement comparer.
 | Ordre des colonnes « ancien à gauche » (Managem 2020) | vérifier la colonne sur une valeur connue de la même table |
 | Colonne comparative d'un document ultérieur (retraitement possible) | statut `lu_dans_document_ulterieur_comparatif` ; garder la valeur d'origine si elle est lisible |
 | PDF en image, sans couche texte | le dire dans la cellule ; ne pas déduire |
-| Dette nette | calcul avec `composantes_incluses` / `composantes_exclues` ; `dette_nette_publiee` à côté quand l'émetteur la publie ; jamais affichée seule |
+| Dette nette (décision du 24/12/2026) | JAMAIS calculée par nous : relever dans `dette_nette_publiee` celle que la société imprime (« endettement net », « dette nette »), avec `definition_emetteur` (ses mots, document, page) ou `null` ; « trésorerie nette » seule n'en est pas une ; rien de publié : case vide. Les lignes ci-dessous qui parlent de composantes ou de définition unique décrivent les anciens relevés |
 | Intérêts minoritaires | stockés positifs (convention du README), même si la pièce les imprime en déduction |
 | Nombre d'actions autour d'une opération sur titres | registre `SPLITS` / `HISTORIQUE_ACTIONS` de `bvc_config` (R11) ; réserve dans la cellule |
 | Banque | PNB, RBE ; pas de dette nette |
@@ -172,6 +172,10 @@ valeur, PUIS seulement comparer.
 | (lot 15) Norme comptable de la société (IFRS, normes marocaines, plan bancaire, assurance, IFRS 17, PCGI 2025) et base (groupe ou société seule) | AVANT le relevé : lire l'onglet « À savoir » du titre sur MASI Screener (comparaison, jamais publié), confirmer la norme sur la pièce, l'inscrire dans `pipeline/normes_comptables.json` ; s'ils se contredisent, le dire à Abd Moutalib ; un changement de norme ou de base coupe la série : aucune évolution calculée (`tests/test_normes_comptables.py`) |
 | (lot 15) « Conformément aux normes internationales » dans un rapport d'audit peut viser les normes d'AUDIT (Ennakl), pas les comptes | lire la note « référentiel comptable » ; une réserve légale égale à capital ÷ 10 n'est pas un nombre d'actions (Lesieur) |
 | (lot 15) Réforme sectorielle qui change la MÉTHODE sans changer la norme (plan comptable du secteur immobilier 2025 : Addoha, Dar Saada restés en IFRS, chiffre d'affaires non comparable à 2024) | chercher « ancien mode », « changement de méthode », « retraité » chez TOUTES les sociétés du même métier ; inscrire la rupture au registre et le chiffre « ancien mode » en réserve |
+| (24/12) Dette nette publiée absente du rapport annuel | la chercher dans les COMMUNIQUÉS TRIMESTRIELS (T2, T4) : c'est là que la plupart des émetteurs l'impriment (547 valeurs relevées) ; vérifier sur la même page si le chiffre est celui du groupe ou de la société seule, et si une colonne pro forma le double |
+| (24/12) « Endettement » sans « net », « trésorerie nette », « excédent de trésorerie » | ce n'est pas une dette nette, sauf si l'émetteur définit le mot comme net de trésorerie (Managem, SMI : note « (*) … diminué de la trésorerie actif ») ; « excédent financier » se stocke en négatif avec une note |
+| (24/12) Signe moins dans un graphique (Marsa Maroc S1 2022 : « -954 ») | peut n'être qu'une convention de dessin : trancher par le texte |
+| (24/12) Montant du semestre égal à celui de la clôture précédente (Lesieur S1 2023 : -1 094) | erreur probable de l'émetteur : garder l'imprimé, poser une réserve |
 
 ## 3. Contre-vérification (verificateur-finance)
 

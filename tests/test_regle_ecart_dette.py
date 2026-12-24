@@ -1,5 +1,10 @@
 """Règle UNIQUE de l'écart de dette nette (16/10/2026).
 
+⚠️ Depuis le 24/12/2026, la dette nette publiée est celle de la société : elle ne
+peut plus se contredire elle-même. La règle reste comme garde-fou d'une dette
+nette d'une autre origine ; ses cas réels sont archivés (archive/tests/).
+
+
 Relecture externe : ADI était contesté pour 4,5 % d'écart entre le chiffre de la
 société et la dette nette recalculée au bilan, pendant que VCNE restait noté
 malgré 18,5 %, parce que le chiffre de Vicenne n'était rangé que dans
@@ -27,14 +32,6 @@ from pipeline.smart_money import fond_score_sectoriel as fs  # noqa: E402
 FAITS = json.loads((RACINE / "pipeline" / "faits_financiers.json").read_text(encoding="utf-8"))
 _FOND = json.loads((RACINE / "fondamentaux.json").read_text(encoding="utf-8"))
 FOND = _FOND.get("societes", _FOND)
-
-
-def _dn(sym):
-    return FOND[sym]["ratios_publies"]["dette_nette"]
-
-
-def _contestee_reelle(sym):
-    return fs._dette_nette_contestee(_dn(sym), FAITS[sym])
 
 
 def _faits(endettement, rapprochement=None):
@@ -92,37 +89,16 @@ def test_une_explication_hors_regle_ne_leve_pas_la_contestation(element, definit
 
 # ── données réelles ──────────────────────────────────────────────────────────
 
-def test_adi_et_vcne_sont_traites_de_la_meme_facon():
-    """L'incohérence relevée : 4,5 % contesté, 18,5 % libre. Les deux sont contestés."""
-    assert "grandeur contestée" in _contestee_reelle("ADI")
-    assert "grandeur contestée" in _contestee_reelle("VCNE")
-    for s in ("ADI", "VCNE"):
-        rap = FAITS[s]["faits"]["endettement_net"]["rapprochement"]
-        assert rap["etabli"] is False and "NON ÉTABLIE" in rap["cause"], s
-
-
-@pytest.mark.parametrize("sym", ["MNG", "SMI", "COL", "JET"])
-def test_les_ecarts_expliques_sur_piece_sont_acceptes(sym):
-    assert _contestee_reelle(sym) is None
-    rap = FAITS[sym]["faits"]["endettement_net"]["rapprochement"]
-    assert rap["definition_de_la_societe"]["page"] and rap["definition_de_la_societe"]["citation"]
-    assert all(e["poste"] in fg.EXPLICATIONS_ECART_DETTE_ADMISES for e in rap["elements"])
-    total = _dn(sym)["valeur"] + sum(e["valeur"] for e in rap["elements"])
-    en = FAITS[sym]["faits"]["endettement_net"]["valeur"]
-    assert abs(total - en) / abs(en) <= fg.SEUIL_ECART_DETTE
-
-
-def test_le_chiffre_de_la_societe_est_range_au_meme_endroit_pour_tous():
-    """Un chiffre de la société consigné dans `_ecarts_mesures` doit aussi être le
-    fait `endettement_net` que lit le contrôle : c'est ce qui manquait à VCNE."""
-    for sym, e in FAITS.items():
-        if not isinstance(e, dict) or "faits" not in e:
-            continue
-        rapport = ((e.get("_ecarts_mesures") or {}).get("dette_nette") or {}).get("rapport")
-        if rapport is None:
-            continue
-        en = e["faits"].get("endettement_net")
-        assert en and en["valeur"] == rapport and isinstance(en.get("page"), int), sym
+def test_la_dette_nette_de_la_societe_n_est_jamais_contestee_par_notre_calcul():
+    n = 0
+    for sym, f in FOND.items():
+        dn = ((f.get("ratios_publies") or {}) if isinstance(f, dict) else {}).get("dette_nette")
+        if isinstance(dn, dict):
+            n += 1
+            assert fs._dette_nette_contestee(dn, FAITS.get(sym) or {}) is None, sym
+    assert n >= 30
+    assert fg.charger_contestations(FOND, FAITS) == {}
+    fg.CONTESTES.clear()
 
 
 def test_tout_endettement_net_porte_sa_page():
@@ -130,15 +106,3 @@ def test_tout_endettement_net_porte_sa_page():
         en = (e.get("faits") or {}).get("endettement_net") if isinstance(e, dict) else None
         if en:
             assert isinstance(en.get("page"), int), sym
-
-
-def test_le_registre_des_contestations_suit_la_regle():
-    c = fg.charger_contestations(FOND, FAITS)
-    try:
-        assert {"ADI", "MUT", "VCNE"} <= set(c)
-        assert not {"MNG", "SMI", "COL", "IAM", "LBV", "MSA", "DTT", "HAL"} & set(c)
-        # contestée : ROIC et dette nette/EBITDA ne sont plus lus par la porte unique
-        assert fg.ratio_effectif(FOND["VCNE"], "VCNE", "roic") is None
-        assert fg.ratio_effectif(FOND["VCNE"], "VCNE", "dette_nette_ebitda") is None
-    finally:
-        fg.CONTESTES.clear()

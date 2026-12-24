@@ -174,8 +174,7 @@ EXPLICATIONS_ECART_DETTE_ADMISES: dict[str, str] = {
     # STRICTE, inchangée ; une dette d'acquisition comptée par la société n'est
     # qu'un poste du PONT, admis seulement s'il est CHIFFRÉ sur pièce avec sa page.
     # Un chiffre donné en pourcentage porte son `incertitude` d'arrondi, et le
-    # résidu doit tenir aux deux extrêmes. Elle forme la « dette nette élargie »,
-    # publiée HORS NOTE (`ratios_publies.dette_nette_elargie`).
+    # résidu doit tenir aux deux extrêmes.
     "dettes_acquisition": "dettes d'acquisition (fournisseurs d'immobilisations, compléments de prix) comptées "
                           "par la société, hors dette financière stricte — IFRS 3.39-40, IAS 7.16",
 }
@@ -263,31 +262,14 @@ WACC_REF = 10.0
 # Réserves VALIDÉES par la contre-vérification (verificateur-finance, 15/10/2026),
 # attachées à la composante qu'elles nuancent et affichées sur la fiche.
 RESERVES_RATIOS = {
-    # ⚠️ TMA, 16/10/2026 — mesuré à blanc, NON appliqué : la note lit le bilan de
-    # l'exercice (31/12/2025). Sur le bilan le plus récent (Total_Maroc_S1_26.pdf
-    # p.4 : dettes financières 473,879 + 841,200 − trésorerie 988,736 = +326,3),
-    # dette nette/EBITDA 0,19 (EBITDA de l'exercice) à 0,22 (12 mois glissants) :
-    # grille 8,5 au lieu de 9,0, note fondamentale 7,0 → 6,95, palier ACHETER ★★
-    # → SURVEILLER ★ dans les deux variantes. La règle de choix de période
-    # (dernier bilan publié pour tous, EBITDA 12 mois glissants) reste à décider.
-    # Règle b appliquée le 20/10/2026 : la note lit désormais le 30/06/2026.
-    "TMA": {"bilan": "Dette nette +326,3 MMAD au 30/06/2026 (comptes S1, p.4 : dettes financières 473,9 + 841,2 − "
-                     "trésorerie 988,7) ÷ EBITDA 12 mois 1 515,8 (exercice 1 685,5 + S1 2026 562,2 − S1 2025 731,9) "
-                     "= 0,22 — règle b du 20/10/2026. Au 31/12/2025 : trésorerie nette de 288,6 (−0,17). "
-                     "Bilan au 30/06 : saisonnalité du besoin en fonds de roulement. "
-                     "27,5 MMAD de passif non courant non ventilé (avis d'AGO p.6)."},
-    "BAL": {"bilan": "Trésorerie nette reposant sur 6,9 MMAD de placements : sans eux, pas de note de bilan "
-                     "(note 5,28 au lieu de 5,65)."},
+    # 24/12/2026 : les réserves de bilan de TMA, BAL et VCNE commentaient NOTRE
+    # dette nette, retirée (seule celle publiée par la société est utilisée).
     "MOX": {"qualite": "ROIC des seules sociétés intégrées (titres mis en équivalence retirés, p.32-33)."},
     "UNI": {"qualite": "ROIC des seules sociétés intégrées (titres mis en équivalence retirés, p.33)."},
     "MSA": {"qualite": "ROIC sur le capital apporté par le groupe : l'infrastructure portuaire "
                        "appartient au concédant et n'est pas au bilan (CAC, RFA 2025 p.133). Non "
                        "comparable au ROIC d'un propriétaire d'actifs ; à lire avec la marge "
                        "d'exploitation (44,3 %, p.122)."},
-    "VCNE": {"bilan": "Trésorerie nette annoncée 311 (p.19) / 315 (p.13) contre 368,7 au bilan, "
-                      "écart non expliqué sur pièce : grandeur contestée. Dont 523,7 MMAD de "
-                      "placements (produit de l'introduction en bourse, nature non publiée) ; "
-                      "EBITDA tel que publié, sans définition (RFA 2025 p.20-21, p.57)."},
     # 20/10/2026, validé sur pièce par verificateur-finance.
     "NEJ": {"bilan": "EBITDA calculé sur les amortissements consolidés NETS DES REPRISES (tableau des "
                      "flux, RFA 2025 p.106 : 37,618), seule ligne consolidée qui les isole ; ils sont "

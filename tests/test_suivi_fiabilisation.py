@@ -30,12 +30,12 @@ def test_les_periodes_d_avant_2020_ne_comptent_pas():
 
 def test_une_cle_absente_est_a_reprendre():
     b = bilan_titre(_d("2025-12-31", chiffre_affaires={"valeur_mdh": 1.0},
-                       dette_nette={"raison_null": "sans objet pour une banque"}))
+                       dette_nette_publiee={"raison_null": "sans objet pour une banque"}))
     assert (b["remplies"], b["definitives"], len(b["reprendre"])) == (1, 1, 7)
 
 
 def test_ecart_de_dette_vu_et_arrondi_tolere():
     f = lambda v: {"ratios_publies": {"dette_nette": {"valeur": v, "date": "2025-12-31"}}}  # noqa: E731
-    d = _d("2025-12-31", dette_nette={"valeur_mdh": 100.04})
+    d = _d("2025-12-31", dette_nette_publiee={"valeur_mdh": 100.04})
     assert ecart_dette(d, f(100.0)) is None
     assert ecart_dette(d, f(80.0)) == (80.0, 100.04)

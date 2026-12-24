@@ -723,7 +723,8 @@ def test_aucun_critere_ne_reste_note_sur_une_grandeur_contestee_dans_les_donnees
     # ROIC ni la dette/EBITDA qui la citent ne sont notés.
     res = fs.noter_depuis_fichiers()
     contestes = [s for s, r in res.items() if r["entree"]["dette_nette_contestee"]]
-    assert contestes, "le recoupement dette nette / endettement net doit échouer pour au moins un titre"
+    # Depuis le 24/12/2026 la dette nette est celle de la société : plus rien ne la contredit.
+    assert contestes == []
     for s in contestes:
         r = res[s]
         e = r["entree"]
@@ -860,13 +861,6 @@ def test_un_rapprochement_incomplet_ou_qui_ne_boucle_pas_ne_leve_rien(kw):
 
 def test_sans_rapprochement_la_dette_reste_contestee():
     assert "grandeur contestée" in _contestee(_faits(2000.0, 2000.0, endettement_net=12674.0))
-
-
-def test_donnees_reelles_managem_rapproche_adi_et_mutandis_contestes():
-    res = fs.noter_depuis_fichiers()
-    contestes = {s for s, r in res.items() if r["entree"]["dette_nette_contestee"]}
-    assert "MNG" not in contestes, "MNG est rapproché sur pièce (dérivés + CCA)"
-    assert {"ADI", "MUT"} <= contestes, "ADI et MUT restent contestés : écart non expliqué"
 
 
 def test_les_rapprochements_non_etablis_disent_pourquoi_et_ne_levent_rien():

@@ -74,9 +74,13 @@ pièce les imprime en positif (LHM FY2016, rapproché de la variation de trésor
 
 `ebitda_ajuste` regroupe des **indicateurs de gestion non audités, de définitions différentes selon l'émetteur**
 (« EBITDA ajusté » d'IAM, « EBE » de Managem et d'ADI) : ils ne sont **pas comparables entre sociétés** et ne
-remplacent pas un EBE des états de synthèse. De même, la `dette_nette` calculée par le projet ne s'affiche **jamais
-seule** quand l'émetteur publie sa dette nette (`dette_nette_publiee`) : écarts mesurés IAM +0,2 % (31/12/2018),
-MNG +7 % (31/12/2019), ADI +38 % (30/06/2026).
+remplacent pas un EBE des états de synthèse.
+
+**Dette nette (décision du 24/12/2026).** Seule `dette_nette_publiee`, le chiffre imprimé par la société, est publiée, avec
+`definition_emetteur` {texte, document, page} : ses mots sur ce qu'elle y compte, ou `null`. `recherche_dette_publiee` (racine
+du relevé) dit quand et où elle a été cherchée. Les anciennes cellules `dette_nette` (notre soustraction, 2016 → S1 2026)
+restent au relevé comme trace des montants de bilan lus : elles ne sont lues ni par la fiche ni par les ratios, et aucune
+nouvelle période n'en reçoit.
 
 ## Réserves connues de ce lot
 

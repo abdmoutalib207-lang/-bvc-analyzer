@@ -24,14 +24,13 @@ LIGNES = {
     "chiffre_affaires": "CA / PNB", "resultat_exploitation": "résultat d'exploitation",
     "resultat_net_ensemble": "résultat net", "resultat_net_part_groupe": "RNPG",
     "interets_minoritaires": "minoritaires", "capitaux_propres_part_groupe": "fonds propres",
-    "dette_nette": "dette nette", "flux_exploitation": "flux d'exploitation",
+    "dette_nette_publiee": "dette nette publiée", "flux_exploitation": "flux d'exploitation",
     "flux_investissement": "flux d'investissement"}
 DEBUT = "2020-06-30"
 # Une raison qui dit que NOUS n'avons pas lu, pas que la société n'a pas publié.
 A_REPRENDRE = re.compile(
     r"non relev|non lu\b|non lus\b|non relus?\b|image sans texte|non retrouv|non recherch|sans couche texte"
     r"|à confirmer|non reconstitu|non calculée sur", re.I)
-TOLERANCE_DETTE = 0.02
 
 
 def a_reprendre(raison: str | None) -> bool:
@@ -48,6 +47,8 @@ def bilan_titre(dossier: dict) -> dict:
             c = p["donnees"].get(k) or {}
             if c.get("valeur_mdh") is not None:
                 remplies += 1
+            elif k == "dette_nette_publiee" and dossier.get("recherche_dette_publiee"):
+                definitives += 1          # cherchée dans les documents, la société n'en publie pas
             elif a_reprendre(c.get("raison_null")):
                 reprendre.append((nom, k))
             else:
@@ -58,15 +59,11 @@ def bilan_titre(dossier: dict) -> dict:
 def ecart_dette(dossier: dict, fiche: dict) -> tuple | None:
     """(ratios, dossier) quand la dette nette 2025 des ratios n'est pas celle du dossier."""
     r = ((fiche.get("ratios_publies") or {}).get("dette_nette") or {})
-    c = ((dossier["periodes"].get("FY2025") or {}).get("donnees") or {}).get("dette_nette") or {}
+    c = ((dossier["periodes"].get("FY2025") or {}).get("donnees") or {}).get("dette_nette_publiee") or {}
     a, b = r.get("valeur"), c.get("valeur_mdh")
     if a is None or b is None or r.get("date") != "2025-12-31":
         return None
-    # Une pièce imprimée en millions arrondit chaque ligne à 0,5 près : l'écart permis est celui de ses lignes.
-    comp = (c.get("composantes") or {}).values()
-    arrondi = sum(0.5 for z in comp if z.get("unite_source") in ("MMAD", "MDH")
-                  and float(z.get("valeur_mdh") or 0).is_integer())
-    return (a, b) if abs(a - b) > max(TOLERANCE_DETTE * abs(b), 0.1, arrondi) else None
+    return (a, b) if abs(a - b) > 0.06 else None      # les ratios reprennent le chiffre publié tel quel
 
 
 def tableau() -> list[dict]:

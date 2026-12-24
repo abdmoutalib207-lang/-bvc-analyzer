@@ -169,6 +169,9 @@ def test_fidelite_au_releve_cellule_par_cellule(t):
         ou = f"{t} {per['cle']} {cle}"
         d = rel["periodes"][per["cle"]]["donnees"].get(cle)
         vus.add((per["cle"], cle))
+        if cle == "dette_nette_publiee" and (d is None or d.get("valeur_mdh") is None):
+            assert "v" not in c and textes[c["n"]], ou     # absence dite, jamais un calcul à la place
+            continue
         if d is None or d.get("valeur_mdh") is None:
             assert "v" not in c, f"{ou} : valeur publiée absente du relevé"
             raison = textes[c["n"]]
@@ -202,7 +205,7 @@ def test_fidelite_au_releve_cellule_par_cellule(t):
     # Rien d'oublié : toute cellule du relevé est publiée, sauf une ligne « sans objet » partout.
     for k, p in rel["periodes"].items():
         for cle, d in p["donnees"].items():
-            if (k, cle) in vus:
+            if (k, cle) in vus or cle == "dette_nette":    # notre ancien calcul : trace interne, jamais publiée
                 continue
             assert cle not in lignes and d.get("valeur_mdh") is None \
                 and d["raison_null"].startswith("sans objet"), f"{t} {k} {cle} : cellule du relevé non publiée"
@@ -305,18 +308,35 @@ def test_libelles_ebitda_dette_nette_et_banque():
         lib = {l["cle"]: l["libelle"] for l in _publie(t)["lignes"]}
         if "ebitda_ajuste" in lib:
             assert lib["ebitda_ajuste"] == "EBITDA ajusté (indicateur de gestion, non audité)"
-        if "dette_nette" in lib:
-            assert lib["dette_nette"] == "Dette nette calculée par BVC Analyzer"
+        assert "dette_nette" not in lib, t
         if "dette_nette_publiee" in lib:
-            assert lib["dette_nette_publiee"] == "Dette nette publiée par l'émetteur"
+            assert lib["dette_nette_publiee"] == "Dette nette publiée par la société"
     atw = {l["cle"]: l for l in _publie("ATW")["lignes"]}
     assert atw["chiffre_affaires"]["libelle"] == "Produit net bancaire (PNB)"
     assert atw["ebe"]["libelle"] == "Résultat brut d'exploitation (RBE)"
     assert "dette_nette" not in atw and "dette_nette_publiee" not in atw and "ebitda_ajuste" not in atw
     assert [l["graphique"] for l in atw.values() if "graphique" in l] == \
         ["Produit net bancaire (PNB)", "Résultat d'exploitation", "Résultat net part du groupe"]
-    iam = {l["cle"]: l for l in _publie("IAM")["lignes"]}
-    assert iam["dette_nette"]["pendant"] == "dette_nette_publiee" and iam["dette_nette_publiee"]["pendant"] == "dette_nette"
+
+
+def test_la_dette_nette_publiee_vient_d_un_document_et_dit_sa_definition():
+    """Décision d'Abd Moutalib, 24/12/2026 : seul le chiffre de la société, avec sa pièce ;
+    une case vide dit que la société n'en publie pas. Aucun calcul de notre part."""
+    n = vides = 0
+    for t in TITRES:
+        d = _publie(t)
+        assert "Calcul propre à BVC Analyzer" not in json.dumps(d, ensure_ascii=False), t
+        for v in d["vues"].values():
+            for c in v["cellules"].get("dette_nette_publiee", []):
+                if "v" not in c:
+                    vides += 1
+                    assert "n" in c, t
+                    continue
+                n += 1
+                assert c["s"] in "pc" and "d" in c and c.get("p") and c.get("c") and "k" not in c and "f" not in c, t
+                textes = [d["textes"][i] for i in c.get("o", [])]
+                assert any(x.startswith(("Ce que la société y compte", "La société ne détaille pas")) for x in textes), t
+    assert n > 191 and vides
 
 
 def test_r11_nombre_d_actions_d_avant_une_division_porte_sa_reserve():
