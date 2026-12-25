@@ -66,3 +66,9 @@ def test_essais_et_indicateurs_geles_replies_en_analyse_avancee():
     # v5.3, n'a plus de note à laquelle se comparer : elle quitte la fiche
     # (le moteur la publie toujours, `note_fond_metier`).
     assert '<Repli titre="Analyse avancée — note par métier' not in SRC and "<NoteFond" not in SRC
+
+
+def test_la_reserve_des_commissaires_se_coupe_sur_telephone():
+    """24/12/2026 : le nom de fichier cité par Med Paper élargissait la fiche à 490 px sur 390."""
+    bloc = SRC[:SRC.index("<b>⚠ Réserve des commissaires aux comptes</b>")]
+    assert 'overflowWrap:"anywhere"' in bloc[bloc.rindex("<div"):]
