@@ -6084,6 +6084,18 @@ def run(dry_run=False, push=False, token=""):
     except Exception as _e:                               # noqa: BLE001
         logger.exception(f"fiche : ratios en devise non publiés ({_e})")
 
+    # 25/12/2026 (Crédit du Maroc) : le PER de l'exercice relu avec le nombre
+    # d'actions d'aujourd'hui, quand le capital a augmenté depuis la clôture.
+    # Explication affichée à côté du PER publié ; `pe` et le Score n'y touchent pas.
+    try:
+        from pipeline.per_capital_actuel import per_capital_actuel as _pca
+        for _x in tickers_out:
+            _b = _pca(_x["symbol"], _x.get("price"), date_analyse(), HISTORIQUE_ACTIONS)
+            if _b and _x.get("pe") is not None:
+                _x["per_capital"] = _b
+    except Exception as _e:                               # noqa: BLE001
+        logger.exception(f"fiche : PER au capital actuel non publié ({_e})")
+
     # ⚠️ QUATRE INDICATEURS CORRÉLÉS NE VALENT PAS QUATRE VOTES — 24/09/2026.
     #
     # La critique est juste en général : agréger des mesures corrélées
