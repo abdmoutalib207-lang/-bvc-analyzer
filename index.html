@@ -1642,6 +1642,16 @@ const fmt = (n, d = 2) => n == null || !isFinite(n) ? "—" : (+n).toLocaleStrin
 const PER_MAX_NS = 100;
 const perNS = (pe, bpa) => pe != null && isFinite(pe) ? pe > PER_MAX_NS ? `PER de ${Math.round(pe)}x : non significatif (au-delà de ${PER_MAX_NS}x, bénéfice quasi nul face au cours)` : pe <= 0 ? "Résultat négatif ou nul : PER non significatif" : null : bpa != null && isFinite(bpa) && bpa <= 0 ? "Perte : un résultat négatif n'a pas de PER (non significatif)" : null;
 const perTxt = (pe, bpa) => perNS(pe, bpa) ? "n.s." : fmt(pe, 1);
+const perDevise = t => {
+  const R = t.pe == null && t.ratios_devise?.ratios;
+  return R && R.per_2025 ? {
+    pe: R.per_2025.valeur,
+    pe_base: "exercice 2025",
+    pe_12m: R.per_12m?.valeur ?? null,
+    pe_12m_base: R.per_12m ? "12 mois au 2026-06-30" : null,
+    pe_devise: t.ratios_devise.devise
+  } : {};
+};
 const bpaPER = r => /^exercice/.test(r.pe_base || "") ? r.bpa : r.bpa_12m ?? r.bpa;
 const libPER = r => /^12/.test(r.pe_base || "") ? "PER TTM (12 mois)" : /^exercice/.test(r.pe_base || "") ? "PER 2025" : "PER";
 const per12 = r => /^exercice/.test(r.pe_base || "") && r.pe_12m_base ? perTxt(r.pe_12m, r.bpa_12m) : null;
@@ -2263,14 +2273,23 @@ const SOURCES_FOND = {
   calculee_actions_introduction: "cours du jour × nombre d'actions après l'introduction en bourse (note d'opération visée par l'AMMC)",
   servie: "capitalisation servie par la source de cotation (dernier recours)"
 };
+const txtCapital = r => {
+  const c = r.per_capital;
+  return `${fmt(c.valeur, 1).replace(".", ",")} avec les ${c.actions.toLocaleString("fr-FR")} actions actuelles (${c.actions_avant.toLocaleString("fr-FR")} avant l'augmentation de capital du ${dateFait(c.date)}).`;
+};
 const explRatio = (cle, r, price) => {
   const src = x => SOURCES_FOND[x] || x || "source non précisée";
   const m = r._meta || {};
-  if (cle === "pe12") return `PER TTM = cours ÷ bénéfice par action des douze derniers mois (« trailing twelve months »).\n${per12NS(r) ? `${per12NS(r)}.` : `${px(price)} DH ÷ ${fmt(r.bpa_12m)} DH (${r.pe_12m_base.replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1")}).`}\nCalculé par BVC Analyzer : exercice + dernier semestre − même semestre de l'an passé.`;
+  if ((cle === "pe" || cle === "pe12") && r.pe_devise) {
+    const D = r.ratios_devise,
+      x = D.ratios[cle === "pe" ? "per_2025" : "per_12m"];
+    return `Comptes publiés en ${D.devise}. ${cle === "pe" ? "PER 2025" : "PER TTM"} = ${x.formule}.\nCours converti au taux de la Banque centrale de Tunisie du ${dateFait(D.capitalisation.date_taux)}.\nSources : ${x.sources.map(s => `${s.document} p.${s.page}`).join(" ; ")}.`;
+  }
+  if (cle === "pe12") return `PER TTM = cours ÷ bénéfice par action des douze derniers mois (« trailing twelve months »).\n${per12NS(r) ? `${per12NS(r)}.` : `${px(price)} DH ÷ ${fmt(r.bpa_12m)} DH (${r.pe_12m_base.replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1")}).`}\nCalculé par BVC Analyzer : exercice + dernier semestre − même semestre de l'an passé.${r.pe_capitalisation != null && r.pe_capitalisation !== (r.pe_12m ?? r.pe) ? `\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation, 1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).` : ""}${r.pe_exception && r.bpa_reserve ? `\n⚠ ${r.bpa_reserve}` : ""}`;
   if ((cle === "pe" || cle === "pb") && r.comptes_s1?.ratios_ns?.[cle]) return r.comptes_s1.ratios_ns[cle];
   if ((cle === "pe" || cle === "pb") && r[cle] == null && r.ratios_devise?.ratios) return `Comptes publiés en ${r.ratios_devise.devise} : pas de ${cle === "pe" ? "PER" : "P/B"} en dirhams. Voir juste en dessous, « ratios calculés en ${r.ratios_devise.devise} », au taux BCT daté.`;
   if (cle === "pe" && perNS(r.pe, bpaPER(r))) return `${perNS(r.pe, bpaPER(r))}.${r.pe != null ? `\nCalcul : ${px(price)} DH ÷ BPA ${fmt(bpaPER(r))} DH${r.pe_base ? ` (${r.pe_base})` : ""} = ${fmt(r.pe, 1)}.` : ""}`;
-  if (cle === "pe") return r.pe == null ? "Pas de PER : pas de bénéfice par action positif tiré des comptes." : `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(bpaPER(r))} DH${r.pe_base ? ` (${r.pe_base})` : ""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.pe_capitalisation != null && r.pe_capitalisation !== (r.pe_12m ?? r.pe) ? `\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation, 1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).` : ""}${r.bpa_reserve ? `\n⚠ ${r.bpa_reserve}` : ""}`;
+  if (cle === "pe") return r.pe == null ? "Pas de PER : pas de bénéfice par action positif tiré des comptes." : `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(bpaPER(r))} DH${r.pe_base ? ` (${r.pe_base})` : ""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.per_capital ? `\n${txtCapital(r)} Calculé par BVC Analyzer.` : ""}${r.bpa_reserve && !(r.pe_exception && per12(r)) ? `\n⚠ ${r.bpa_reserve}` : ""}`;
   if (cle === "pb") return r.pb == null ? `Pas de P/B : ${m.pb_motif || "fonds propres non relevés sur pièce"}.` : `P/B = cours ÷ fonds propres part du groupe par action${m.pb_fonds_propres_au ? ` (fonds propres au ${m.pb_fonds_propres_au.split("-").reverse().join("/")}, les plus récents relevés sur pièce)` : ""}.\nSource : ${src(m.pb_source)}.${m.pb_reserve ? `\n⚠ ${m.pb_reserve}` : ""}`;
   if (cle === "div" && r.div === 0) return "Aucun dividende au titre du dernier exercice (avis ou communiqué d'assemblée déposé à l'AMMC, relevé sur pièce).";
   if (cle === "div") return r.div == null ? m.div_motif || "Dividende inconnu : aucun versement relevé sur pièce." : `Rendement = dernier dividende ÷ cours.\n${r.div_dh != null ? `${fmt(r.div_dh)} DH ÷ ${px(price)} DH.\n` : ""}Réserve : dividende déjà versé, il peut ne pas être reconduit.`;
@@ -12713,7 +12732,7 @@ const RatiosDevise = ({
   const R = rd.ratios,
     c = rd.capitalisation,
     dv = rd.devise === "TND" ? "dinars tunisiens" : rd.devise;
-  const cases = [["PER TTM (12 mois)", R.per_12m && fmt(R.per_12m.valeur, 1), rd.non_calcules?.per_12m], ["P/B", R.pb && fmt(R.pb.valeur, 2), rd.non_calcules?.pb], ["ROE 2025", R.roe_2025 && `${fmt(R.roe_2025.valeur, 1)} %`, rd.non_calcules?.roe_2025]];
+  const cases = [...(R.per_2025 ? [] : [["PER TTM (12 mois)", R.per_12m && fmt(R.per_12m.valeur, 1), rd.non_calcules?.per_12m]]), ["P/B", R.pb && fmt(R.pb.valeur, 2), rd.non_calcules?.pb], ["ROE 2025", R.roe_2025 && `${fmt(R.roe_2025.valeur, 1)} %`, rd.non_calcules?.roe_2025]];
   return React.createElement("div", {
     className: "ratios-devise",
     style: {
@@ -12732,7 +12751,7 @@ const RatiosDevise = ({
   }, "Comptes publi\xE9s en ", dv, " \u2014 ratios calcul\xE9s en ", rd.devise), React.createElement("div", {
     style: {
       display: "grid",
-      gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+      gridTemplateColumns: `repeat(${cases.length},minmax(0,1fr))`,
       gap: 6,
       marginTop: 4
     }
@@ -12784,6 +12803,7 @@ const RatiosDevise = ({
       whiteSpace: "pre-line"
     }
   }, Object.entries(R).map(([k, x]) => `${{
+    per_2025: "PER 2025",
     per_12m: "PER TTM (12 mois)",
     pb: "P/B",
     roe_2025: "ROE 2025"
@@ -13464,7 +13484,15 @@ const Detail = ({
     d: meta(r).pb_fonds_propres_au
   })), ratio === "pe12" && React.createElement(DateTTM, {
     r: r
-  }), ratio === (per12(r) ? "pe12" : "pe") && r.pe_exception && React.createElement("div", {
+  }), ratio === "pe" && r.per_capital && React.createElement("div", {
+    className: "per-capital",
+    style: {
+      fontSize: 10,
+      color: "#8892a4",
+      marginTop: 1,
+      lineHeight: 1.4
+    }
+  }, fmt(r.per_capital.valeur, 1).replace(".", ","), " avec les actions cr\xE9\xE9es en ", r.per_capital.date.slice(0, 4)), ratio === (per12(r) ? "pe12" : "pe") && r.pe_exception && React.createElement("div", {
     title: `Exception déclarée : résultat 12 mois ${r.pe_exception.base} (${r.pe_exception.formule}) au lieu du résultat publié${r.pe_exception.rnpg_12m_publie != null ? ` (${fmt(r.pe_exception.rnpg_12m_publie, 1)} MDH)` : ""}. Motif : ${r.pe_exception.motif || "—"} Réserve : ${r.pe_exception.reserve || "—"}`,
     style: {
       fontSize: 9,
@@ -15408,12 +15436,14 @@ function App() {
             pe_12m: t.pe_12m,
             pe_12m_base: t.pe_12m_base,
             pe_capitalisation: t.pe_capitalisation,
+            per_capital: t.per_capital,
             bpa_reserve: t.bpa_reserve,
             pe_exception: t.pe_exception,
             bpa: t.bpa,
             bpa_12m: t.bpa_12m,
             div_dh: t.div_dh,
             pe_base: t.pe_base,
+            ...perDevise(t),
             pb: t.pb,
             div: t.div,
             cap: t.cap,

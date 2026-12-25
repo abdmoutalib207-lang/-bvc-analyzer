@@ -94,8 +94,20 @@ def ratios_en_devise(ticker: str, cap_devise: dict | None, racine: Path | None =
 
     if cap is None:
         motif = cap_devise.get("motif") or "capitalisation en devise non calculée"
-        out["non_calcules"]["per_12m"] = out["non_calcules"]["pb"] = motif
+        for k in ("per_2025", "per_12m", "pb"):
+            out["non_calcules"][k] = motif
         return out
+
+    # PER de l'exercice (25/12/2026) : même règle que les titres en dirhams, le
+    # dernier exercice publié d'abord, les douze mois ensuite.
+    if rn25 and rn25["valeur_mdh"] > 0:
+        out["ratios"]["per_2025"] = {
+            "valeur": round(cap / rn25["valeur_mdh"], 1), "unite": "x",
+            "formule": f"{_fr(cap)} ÷ {_fr(rn25['valeur_mdh'], 3)} M{devise} (capitalisation ÷ résultat net part "
+                       "du groupe 2025)",
+            "sources": [_src(rn25, "FY2025")], "taux_utilise": True}
+    else:
+        out["non_calcules"]["per_2025"] = "résultat 2025 non relevé, négatif ou nul"
 
     # PER 12 mois : exercice 2025 + S1 2026 − S1 2025, d'un seul référentiel.
     trio = (rn25, rn26, rn25s)

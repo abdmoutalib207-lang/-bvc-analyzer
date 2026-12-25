@@ -56,7 +56,7 @@ def test_pb_et_roe():
 
 def test_sans_taux_dans_la_fenetre_pas_de_per_ni_pb():
     b = _bloc("2026-12-30")                                             # 14 jours après le dernier taux
-    assert "per_12m" not in b["ratios"] and "pb" not in b["ratios"]
+    assert not {"per_2025", "per_12m", "pb"} & set(b["ratios"])
     assert "ni dans les 7 jours" in b["non_calcules"]["per_12m"]
     assert "roe_2025" in b["ratios"]                                    # ne dépend d'aucun taux
 
