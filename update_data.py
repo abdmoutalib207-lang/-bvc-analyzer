@@ -5278,6 +5278,14 @@ def run(dry_run=False, push=False, token=""):
             rsi = ma20 = ma50 = h90 = l90 = ma200 = None
             isin_suspect = True
 
+        # 25/12/2026 : au-delà de ces 20 séances, une moyenne dont la fenêtre
+        # remonte avant une référence remise à neuf reste absente (CMT, MA200).
+        _bg_ma = _candles_cache.get(ticker)
+        if _bg_ma is not None:
+            from pipeline.score_bvc import moyennes_apres_reprise
+            ma20, ma50, ma200 = moyennes_apres_reprise(
+                ticker, [{"d": str(d)[:10]} for d in _bg_ma["d"]], ma20, ma50, ma200)
+
         # ⚠️ 06/11/2026 (lot 2) : plus de score technique v5.3
         # (`calc_score_tech`) ni de note composée. La note fondamentale
         # ci-dessous reste publiée (`note_fond`), avec ses composantes.

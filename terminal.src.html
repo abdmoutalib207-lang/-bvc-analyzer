@@ -1372,7 +1372,6 @@ const GLOSSAIRE={
   tranche:{g:"score",terme:"Tranche du score",def:"Plage où tombe le Score BVC (sous 40, 40 à 59, 60 à 74, 75 et plus), du gris au bleu : la couleur situe le score, elle ne dit pas quoi faire."},
   semaine_close:{g:"score",terme:"Semaine close",def:"Le Score BVC affiché est celui de la dernière semaine terminée, sur la dernière clôture de chaque titre cette semaine-là, et le reste jusqu'à la clôture de la suivante."},
   couv:{g:"score",terme:"couv. (couverture)",def:"Part du poids des six facteurs que les données ont permis de calculer, les points manquants étant retirés du dénominateur ; sous 70 %, aucun Score BVC n'est publié."},
-  rupture:{g:"score",terme:"rupture",def:"Les moyennes mobiles mêlent des cours d'avant et d'après une reprise de cotation sur une référence remise à neuf : elles comparent deux régimes de prix."},
   confiance:{g:"fiabilite",terme:"Confiance ●●●○○",def:"Fiabilité des données de 0 à 5, un point par garantie : cours de la dernière séance, dernier exercice relevé, dernier semestre relevé, 15 séances échangées, 100 000 DH échangés."},
   donnees_insuffisantes:{g:"fiabilite",terme:"Données insuffisantes",def:"Confiance de 0 ou 1 sur 5 : le Score BVC reste affiché, en gris, et ne se lit pas comme une conclusion."},
   suspendu:{g:"fiabilite",terme:"Suspendu",def:"La cotation du titre est suspendue : son cours n'est plus échangé et son Score BVC n'est pas calculé."},
@@ -1396,7 +1395,7 @@ const GLOSSAIRE={
   cours_seance:{g:"seance",terme:"Cours de séance · Clôture",def:"De 9h30 à 15h30, heure de Casablanca, le cours est la dernière valeur relevée à l'heure dite, publiée en différé et encore provisoire ; après, et les jours sans séance, la clôture de la séance datée."},
   extremes:{g:"seance",terme:"Haut / bas 90 j · 52 s",def:"Plus haut et plus bas cours atteints sur les 90 derniers jours ou les 52 dernières semaines."},
   rsi:{g:"technique",terme:"RSI (14)",def:"Indice de 0 à 100 qui compare l'ampleur des hausses et des baisses de clôture sur 14 séances échangées : au-dessus de 70 les hausses ont dominé, sous 30 les baisses."},
-  mm:{g:"technique",terme:"MA20 · MA50 · MA200",def:"Moyennes mobiles : moyenne des 20, 50 ou 200 dernières clôtures, qui lisse le cours ; « — » tant que l'historique est plus court que la période."},
+  mm:{g:"technique",terme:"MA20 · MA50 · MA200",def:"Moyennes mobiles : moyenne des 20, 50 ou 200 dernières clôtures, qui lisse le cours ; « — » s'il y a moins de séances, ou moins depuis une reprise à référence neuve."},
   macd:{g:"technique",terme:"MACD",def:"Écart entre les moyennes exponentielles du cours sur 12 et 26 séances, comparé à sa moyenne sur 9 séances : il décrit l'accélération ou le ralentissement du mouvement."},
   bollinger:{g:"technique",terme:"Bollinger BB(20,2)",def:"Moyenne des 20 dernières clôtures plus et moins deux écarts-types : l'enveloppe dans laquelle le cours a habituellement varié."},
   stoch:{g:"technique",terme:"STOCH (14,3)",def:"Stochastique : place de la clôture entre le plus bas et le plus haut des 14 dernières séances, de 0 (au plus bas) à 100 (au plus haut)."},
@@ -1433,7 +1432,7 @@ const bulle={
    (tranche, confiance, état, ⚠ date) y sont donc PASSIVES — infobulle au
    survol de la souris, le toucher ouvre la fiche, où les mêmes termes
    s'ouvrent au doigt ; leur définition est aussi sur l'en-tête de colonne.
-   Les petits signes (n.c., n.s., —, ⚡, ~hist, OPA, couv., rupture) restent
+   Les petits signes (n.c., n.s., —, ⚡, ~hist, OPA, couv.) restent
    actifs (`actif`). Mesuré le 20/11 : le centre de la 1re ligne tombait sur
    la tranche (1440 px), l'état (768 px) ou la date ⚠ (390 px). */
 const LigneClassement=React.createContext(false);
@@ -1609,10 +1608,6 @@ const reserveEnTete=r=>{const m=meta(r);
   if(m.pb_reserve)return {texte:m.pb_reserve,sur:"le P/B",c:"#ffb74d",long:true};
   /* Exception (Risma) : elle ne touche que le PER 12 mois, et se dit à côté de lui. */
   if(r.bpa_reserve&&!r.pe_exception)return {texte:r.bpa_reserve,sur:"le BPA",c:"#ffb74d",long:true};
-  const ru=((((r.score_bvc||{}).facteurs||{}).moyennes_mobiles)||{}).rupture;
-  if(ru&&Array.isArray(ru.moyennes)&&ru.reprise){
-    const t=`${ru.moyennes.join(", ")} incluent des cours d'avant la reprise du ${ru.reprise.split("-").reverse().join("/")} (référence remise à neuf par l'AMMC, ${ru.seances} séances depuis)`;
-    return {texte:t,sur:"les moyennes mobiles",c:"#ffb74d",long:true};}
   /* Une seule réserve principale sur la fiche (13/11/2026) : à défaut des
      précédentes, celle de `reservePrincipale` (comptes absents, grandeur
      contestée, risque non mesurable…), qui s'affichait plus bas sous un
@@ -2694,7 +2689,11 @@ const StockChart=({r})=>{
     const candles=liveCandles;
     const closes=candles.map(c=>c.y[3]);
     const curPrice=closes[closes.length-1]||0;
-    const maSeries={20:calcMA(closes,20),50:calcMA(closes,50),200:calcMA(closes,200)};
+    // Référence remise à neuf (CMT) : pas de moyenne à cheval sur la reprise.
+    const neuve=((r._meta||{}).suspensions||[]).filter(p=>p.reference_neuve).map(p=>p.reprise).pop();
+    const k0=neuve?candles.findIndex(c=>toDate(c.x)>=neuve):-1;
+    const net=(v,p)=>v.map((x,i)=>k0>0&&i>=k0&&i-p<k0?null:x);
+    const maSeries={20:net(calcMA(closes,20),20),50:net(calcMA(closes,50),50),200:net(calcMA(closes,200),200)};
     const macdData=calcMACD(closes);
     const bbData=calcBollinger(closes);
     const ichiData=calcIchimoku(candles);
@@ -2732,7 +2731,9 @@ const StockChart=({r})=>{
     const COULEUR_MA={20:"#4db8ff",50:"#b388ff",200:"#ff9800"};
     const ligne=(opts,f)=>{const x=main.addLineSeries({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,visible:false,...opts});x.setData(mapS(f));return x;};
     const ma={};
-    [20,50,200].forEach(p=>{ma[p]=ligne({color:COULEUR_MA[p],lineWidth:1.5,lineStyle:p===50?LW.LineStyle.Dashed:LW.LineStyle.Solid},i=>maSeries[p][i]);});
+    [20,50,200].forEach(p=>{ma[p]=ligne({color:COULEUR_MA[p],lineWidth:1.5,lineStyle:p===50?LW.LineStyle.Dashed:LW.LineStyle.Solid},i=>maSeries[p][i]);
+      // Le trait ne traverse pas le vide laissé par la reprise.
+      if(k0>0){const fin=toDate(candles[k0-1].x);ma[p].setData(mapS(j=>maSeries[p][j]).map(d=>d.time===fin?{...d,color:"transparent"}:d));}});
     const bb=[ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.upper[i]),
               ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.lower[i])];
     const ichi=[ligne({color:"#ff6f40",lineWidth:1.5},i=>ichiData.tenkan[i]),
@@ -3906,13 +3907,11 @@ const Ranking=({rows,sort,setSort,setSel,setTab,fav=[],toggleFav=()=>{},isWatchl
                         ? <Terme id="donnees_insuffisantes" nu><Chip wrap label="Données insuffisantes" bg="rgba(136,146,164,.12)" fg="#8892a4" bd="#2a3550"/></Terme>
                         : <PastilleBVC r={r}/>}</span>
                     </div>
-                    {/* Audit du 12/11/2026 : la couverture et une rupture de
-                        référence se lisent dans le classement, pas seulement
-                        au survol ou sur la fiche. */}
-                    {vBVC!=null&&(()=>{const s=r.score_bvc||{},rup=((s.facteurs||{}).moyennes_mobiles||{}).rupture,
-                        partielle=typeof s.couverture_pct==="number"&&s.couverture_pct<100;
-                      return (partielle||rup)?<div style={{fontSize:9.5,color:"#ffd740",marginTop:2,whiteSpace:"nowrap"}}>
-                        {partielle?<Terme id="couv" actif detail={`Calculé sur ${s.couverture_pct} % des facteurs.`}>{`couv. ${s.couverture_pct} %`}</Terme>:""}{partielle&&rup?" · ":""}{rup?<Terme id="rupture" actif detail={`${rup.moyennes.join(", ")} incluent des cours d'avant la reprise du ${rup.reprise.split("-").reverse().join("/")} (référence remise à neuf).`}>{"⚠ rupture"}</Terme>:""}</div>:null;})()}
+                    {/* Audit du 12/11/2026 : la couverture se lit dans le
+                        classement, pas seulement au survol ou sur la fiche. */}
+                    {vBVC!=null&&(()=>{const s=r.score_bvc||{},ap=((s.facteurs||{}).moyennes_mobiles||{}).apres_reprise;
+                      return typeof s.couverture_pct==="number"&&s.couverture_pct<100?<div style={{fontSize:9.5,color:"#ffd740",marginTop:2,whiteSpace:"nowrap"}}>
+                        <Terme id="couv" actif detail={`Calculé sur ${s.couverture_pct} % des facteurs.${ap?` ${ap.moyennes.join(", ")} : pas encore assez de séances depuis la reprise du ${ap.reprise.split("-").reverse().join("/")}.`:""}`}>{`couv. ${s.couverture_pct} %`}</Terme></div>:null;})()}
                     {/* Une semaine autre que celle de l'en-tête se dit sur la ligne. */}
                     {vBVC!=null&&semR&&semaineCommune&&semR!==semaineCommune&&<div style={{fontSize:9.5,color:"#ffd740",marginTop:2,whiteSpace:"nowrap"}}><Terme id="semaine_close" actif>sem. au {jjmm(semR)}</Terme></div>}
                     {/* Téléphone : la confiance passe sous le score — jamais cachée. */}

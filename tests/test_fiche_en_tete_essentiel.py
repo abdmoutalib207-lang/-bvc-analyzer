@@ -142,7 +142,9 @@ def test_ordre_des_reserves():
         {"_meta": {"confidence": 1, "pb_reserve": pb}, "bpa_reserve": bpa},
         {"_meta": {"confidence": 4, "pb_reserve": pb}, "bpa_reserve": bpa},
         {"_meta": {"confidence": 4}, "bpa_reserve": bpa},
-        {"_meta": {"confidence": 4}, "score_bvc": {"facteurs": {"moyennes_mobiles": {"rupture":
+        # 25/12/2026 : une moyenne à cheval sur une reprise n'est plus publiée,
+        # donc plus de réserve sur elle.
+        {"_meta": {"confidence": 4}, "score_bvc": {"facteurs": {"moyennes_mobiles": {"apres_reprise":
             {"reprise": "2026-09-16", "seances": 40, "moyennes": ["MM50", "MM200"]}}}}},
         {"_meta": {"confidence": 5}, "score_bvc": {"facteurs": {"moyennes_mobiles": {"points": 35}}}},
         {},                                            # sans _meta : confiance 0
@@ -152,7 +154,7 @@ def test_ordre_des_reserves():
     assert out[1]["texte"] == "Données insuffisantes" and out[1]["c"] == "#8892a4"   # gris
     assert out[2]["texte"] == pb and out[2]["sur"] == "le P/B"
     assert out[3]["texte"] == bpa and out[3]["sur"] == "le BPA"
-    assert out[4]["texte"].startswith("MM50, MM200 incluent des cours d'avant la reprise du 16/09/2026")
+    assert out[4] is None
     assert out[5] is None                              # rien : on n'invente pas
     assert out[6]["texte"] == "Données insuffisantes"
 
@@ -178,7 +180,7 @@ def test_une_seule_reserve_principale_sur_la_fiche():
     assert "Réserve principale : <span" not in SRC
     corps = SRC[SRC.index("const reserveEnTete="):SRC.index("const EnTeteEssentiel=")]
     assert "reservePrincipale(r)" in corps
-    assert "incluent des cours d'avant la reprise du" in corps
+    assert "incluent des cours d'avant la reprise du" not in corps
 
 
 def test_a_defaut_la_reserve_principale_de_la_note():

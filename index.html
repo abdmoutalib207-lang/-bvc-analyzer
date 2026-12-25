@@ -1788,11 +1788,6 @@ const GLOSSAIRE = {
     terme: "couv. (couverture)",
     def: "Part du poids des six facteurs que les données ont permis de calculer, les points manquants étant retirés du dénominateur ; sous 70 %, aucun Score BVC n'est publié."
   },
-  rupture: {
-    g: "score",
-    terme: "rupture",
-    def: "Les moyennes mobiles mêlent des cours d'avant et d'après une reprise de cotation sur une référence remise à neuf : elles comparent deux régimes de prix."
-  },
   confiance: {
     g: "fiabilite",
     terme: "Confiance ●●●○○",
@@ -1911,7 +1906,7 @@ const GLOSSAIRE = {
   mm: {
     g: "technique",
     terme: "MA20 · MA50 · MA200",
-    def: "Moyennes mobiles : moyenne des 20, 50 ou 200 dernières clôtures, qui lisse le cours ; « — » tant que l'historique est plus court que la période."
+    def: "Moyennes mobiles : moyenne des 20, 50 ou 200 dernières clôtures, qui lisse le cours ; « — » s'il y a moins de séances, ou moins depuis une reprise à référence neuve."
   },
   macd: {
     g: "technique",
@@ -2409,16 +2404,6 @@ const reserveEnTete = r => {
     c: "#ffb74d",
     long: true
   };
-  const ru = (((r.score_bvc || {}).facteurs || {}).moyennes_mobiles || {}).rupture;
-  if (ru && Array.isArray(ru.moyennes) && ru.reprise) {
-    const t = `${ru.moyennes.join(", ")} incluent des cours d'avant la reprise du ${ru.reprise.split("-").reverse().join("/")} (référence remise à neuf par l'AMMC, ${ru.seances} séances depuis)`;
-    return {
-      texte: t,
-      sur: "les moyennes mobiles",
-      c: "#ffb74d",
-      long: true
-    };
-  }
   const rp = reservePrincipale(r);
   if (rp && !/^cours non coté|^cotation suspendue/.test(rp)) return {
     texte: rp.charAt(0).toUpperCase() + rp.slice(1),
@@ -4773,10 +4758,13 @@ const StockChart = ({
     const candles = liveCandles;
     const closes = candles.map(c => c.y[3]);
     const curPrice = closes[closes.length - 1] || 0;
+    const neuve = ((r._meta || {}).suspensions || []).filter(p => p.reference_neuve).map(p => p.reprise).pop();
+    const k0 = neuve ? candles.findIndex(c => toDate(c.x) >= neuve) : -1;
+    const net = (v, p) => v.map((x, i) => k0 > 0 && i >= k0 && i - p < k0 ? null : x);
     const maSeries = {
-      20: calcMA(closes, 20),
-      50: calcMA(closes, 50),
-      200: calcMA(closes, 200)
+      20: net(calcMA(closes, 20), 20),
+      50: net(calcMA(closes, 50), 50),
+      200: net(calcMA(closes, 200), 200)
     };
     const macdData = calcMACD(closes);
     const bbData = calcBollinger(closes);
@@ -4896,6 +4884,13 @@ const StockChart = ({
         lineWidth: 1.5,
         lineStyle: p === 50 ? LW.LineStyle.Dashed : LW.LineStyle.Solid
       }, i => maSeries[p][i]);
+      if (k0 > 0) {
+        const fin = toDate(candles[k0 - 1].x);
+        ma[p].setData(mapS(j => maSeries[p][j]).map(d => d.time === fin ? {
+          ...d,
+          color: "transparent"
+        } : d));
+      }
     });
     const bb = [ligne({
       color: "#ffd740",
@@ -7624,24 +7619,19 @@ const Ranking = ({
       r: r
     }))), vBVC != null && (() => {
       const s = r.score_bvc || {},
-        rup = ((s.facteurs || {}).moyennes_mobiles || {}).rupture,
-        partielle = typeof s.couverture_pct === "number" && s.couverture_pct < 100;
-      return partielle || rup ? React.createElement("div", {
+        ap = ((s.facteurs || {}).moyennes_mobiles || {}).apres_reprise;
+      return typeof s.couverture_pct === "number" && s.couverture_pct < 100 ? React.createElement("div", {
         style: {
           fontSize: 9.5,
           color: "#ffd740",
           marginTop: 2,
           whiteSpace: "nowrap"
         }
-      }, partielle ? React.createElement(Terme, {
+      }, React.createElement(Terme, {
         id: "couv",
         actif: true,
-        detail: `Calculé sur ${s.couverture_pct} % des facteurs.`
-      }, `couv. ${s.couverture_pct} %`) : "", partielle && rup ? " · " : "", rup ? React.createElement(Terme, {
-        id: "rupture",
-        actif: true,
-        detail: `${rup.moyennes.join(", ")} incluent des cours d'avant la reprise du ${rup.reprise.split("-").reverse().join("/")} (référence remise à neuf).`
-      }, "⚠ rupture") : "") : null;
+        detail: `Calculé sur ${s.couverture_pct} % des facteurs.${ap ? ` ${ap.moyennes.join(", ")} : pas encore assez de séances depuis la reprise du ${ap.reprise.split("-").reverse().join("/")}.` : ""}`
+      }, `couv. ${s.couverture_pct} %`)) : null;
     })(), vBVC != null && semR && semaineCommune && semR !== semaineCommune && React.createElement("div", {
       style: {
         fontSize: 9.5,

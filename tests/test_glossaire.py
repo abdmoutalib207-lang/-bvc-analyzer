@@ -89,7 +89,6 @@ EXIGES = {
     "Bollinger": ("bollinger", "deux écarts-types"),
     "OBV": ("obv", "cumul des volumes"),
     "couv.": ("couv", "dénominateur"),
-    "rupture": ("rupture", "reprise de cotation"),
     "~hist": ("hist", "15 séances"),
     "OPA": ("opa", "visa AMMC"),
     "n.c.": ("nc", "n'a pas échangé"),
@@ -248,7 +247,7 @@ def _ids_ouverts(corps: str, src: str) -> set[str]:
 VUES = {
     "Ranking": (["Ranking", "Confiance", "PastilleBVC", "Perime"],
                 {"per", "rendement", "score_bvc", "confiance", "liquidite", "rsi", "semaine_close", "couv",
-                 "rupture", "hist", "opa", "eclair", "tranche", "donnees_insuffisantes", "suspendu", "reprise",
+                 "hist", "opa", "eclair", "tranche", "donnees_insuffisantes", "suspendu", "reprise",
                  "date_ancienne"}),
     "Detail": (["Detail", "ScoreBVC", "TroisChiffres", "RisqueMesure", "RSIGauge", "EnTeteEssentiel",
                 "Confiance", "PastilleBVC", "Perime", "DateChiffre", "DatePER"],

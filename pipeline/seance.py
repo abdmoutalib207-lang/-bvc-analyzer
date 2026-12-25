@@ -264,7 +264,11 @@ def suspensions_publiees(periodes, calendrier, premiere=None, jusqu_au=None) -> 
                    and (jusqu_au is None or d <= jusqu_au)]
         out.append({"depuis": p["depuis"], "reprise": p.get("reprise"),
                     "motif": p.get("motif"), "source": p.get("source"),
-                    "url": p.get("url"), "seances": seances})
+                    "url": p.get("url"), "seances": seances,
+                    # Référence remise à neuf à la reprise (CMT) : le graphique
+                    # ne trace pas de moyenne mêlant les deux références.
+                    **({"reference_neuve": p["reference_impliquee"]}
+                       if p.get("reprise") and p.get("reference_impliquee") else {})})
     return out
 
 

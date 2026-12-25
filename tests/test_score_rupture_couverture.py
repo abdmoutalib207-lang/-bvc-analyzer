@@ -4,7 +4,8 @@
   100) — la couverture n'était visible qu'au survol.
 - CMT : 100 % de couverture alors que ses MM50 et MM200 incorporent des cours
   d'avant la reprise du 16/09/2026, où l'AMMC a remis la référence à neuf.
-La mention ne change aucun point du score (R8).
+25/12/2026 — demande d'Abd Moutalib : « répare le problème de rupture sur CMT ».
+Une moyenne qui mêle les deux références n'est plus ni publiée ni notée.
 """
 import json
 import sys
@@ -47,39 +48,55 @@ def test_une_suspension_sans_reference_neuve_n_est_pas_une_rupture():
     assert sb.rupture_de_reference("ATW", _b(["2026-11-03"])) is None
 
 
-def test_la_mention_ne_change_aucun_point(monkeypatch):
-    """⚠️ 17/11/2026 : ce test plantait (`KeyError: 'moyennes_mobiles'`) dès que
-    le score de CMT n'était pas calculable — il a bloqué la garde de publication
-    pendant l'incident du 16-17/11. Il vérifie maintenant ce qu'il annonce, dans
-    tous les états : le même calcul avec et sans la mention donne les mêmes
-    points."""
-    data = json.loads((RACINE / "data.json").read_text(encoding="utf-8"))
-    cmt = next(t for t in data["tickers"] if t["symbol"] == "CMT")
-    bg = json.loads((RACINE / "pipeline" / "candles" / "CMT.json").read_text(encoding="utf-8"))
-    bg = bg.get("candles", bg) if isinstance(bg, dict) else bg
-    s = sb.score_titre_bvc(cmt, bg)
-    monkeypatch.setattr(sb, "rupture_de_reference", lambda *a, **k: None)
-    s0 = sb.score_titre_bvc(cmt, bg)
-    assert s["valeur"] == s0["valeur"] and s["etat"] == s0["etat"]
-    assert ({k: v.get("points") for k, v in (s.get("facteurs") or {}).items()}
-            == {k: v.get("points") for k, v in (s0.get("facteurs") or {}).items()})
-    # ⚠️ 27/11/2026 : ce test attendait ["MM50", "MM200"] en dur et a bloqué la
-    # garde de publication le jour où CMT a atteint sa 50e séance depuis la
-    # reprise du 16/09 : la MM50 ne traversait plus la rupture, le code avait
-    # raison et le test était une échéance. Les moyennes signalées se déduisent
-    # du nombre de séances écoulées, jamais d'une liste figée.
-    mm = (s.get("facteurs") or {}).get("moyennes_mobiles")
-    rup = sb.rupture_de_reference("CMT", bg)
-    if mm is not None and mm.get("points") is not None and rup:
-        attendues = [nom for nom, fen in (("MM20", 20), ("MM50", 50), ("MM200", 200))
-                     if rup["seances"] < fen]
-        assert mm["rupture"] == rup and rup["moyennes"] == attendues
-        assert "référence remise à neuf" in mm["mesure"]
-    # 17/11/2026 : score_bvc est celui de la semaine close ; le score du jour
-    # recalculé ici se compare à score_bvc_jour quand il est publié.
-    assert s["valeur"] == cmt.get("score_bvc_jour", cmt["score_bvc"])["valeur"]
+def _serie(avant=250, apres=69):
+    from datetime import date, timedelta
+    d0 = date(2026, 9, 16)
+    b = [{"d": (d0 - timedelta(days=62 + k)).isoformat(), "c": 4500.0, "h": 4510.0, "l": 4490.0, "v": 500}
+         for k in range(avant, 0, -1)]
+    return b + [{"d": (d0 + timedelta(days=k)).isoformat(), "c": 3000.0 + k, "h": 3010.0 + k,
+                 "l": 2990.0 + k, "v": 500} for k in range(apres)]
 
 
-def test_le_classement_montre_couverture_et_rupture():
+def _rec(b, sym="CMT"):
+    return {"symbol": sym, "price": b[-1]["c"], "ma20": 3050.0, "ma50": 3040.0, "ma200": 3990.0, "rsi": 60.0,
+            "_meta": {"stale": False, "prix_asof": b[-1]["d"], "suspendu": False}}
+
+
+def test_une_moyenne_a_cheval_sur_la_reprise_n_est_ni_publiee_ni_notee():
+    b = _serie()
+    assert sb.moyennes_apres_reprise("CMT", b, 1.0, 2.0, 3.0) == (1.0, 2.0, None)
+    assert sb.moyennes_apres_reprise("CMT", _serie(apres=30), 1.0, 2.0, 3.0) == (1.0, None, None)
+    assert sb.moyennes_apres_reprise("CMT", _serie(apres=200), 1.0, 2.0, 3.0) == (1.0, 2.0, 3.0)
+    mm = sb.score_titre_bvc(_rec(b), b)["facteurs"]["moyennes_mobiles"]
+    assert mm["poids"] == 25 and mm["points"] == 25
+    assert "MM200 indisponible" in mm["mesure"] and "reprise du 16/09/2026 (69 séances)" in mm["mesure"]
+    assert mm["apres_reprise"]["moyennes"] == ["MM200"]
+    assert "rupture" not in mm
+
+
+def test_controle_negatif_un_titre_sans_reference_neuve_garde_ses_moyennes():
+    b = _serie()
+    for sym in ("ATW", "MNG"):
+        assert sb.moyennes_apres_reprise(sym, b, 1.0, 2.0, 3.0) == (1.0, 2.0, 3.0)
+        mm = sb.score_titre_bvc(_rec(b, sym), b)["facteurs"]["moyennes_mobiles"]
+        assert mm["poids"] == 35 and "apres_reprise" not in mm
+
+
+def test_le_moteur_publie_la_meme_abstention_que_le_score():
+    src = (RACINE / "update_data.py").read_text(encoding="utf-8")
+    i = src.index("ma20, ma50, ma200 = moyennes_apres_reprise(")
+    assert src.index("rsi = ma20 = ma50 = h90 = l90 = ma200 = None") < i < src.index('"ma200":  round(ma200, 2)')
+
+
+def test_le_graphique_ne_trace_pas_de_moyenne_a_cheval():
+    from bvc_config import SUSPENSIONS
+    from pipeline.seance import suspensions_publiees
+    assert suspensions_publiees(SUSPENSIONS["CMT"], [])[0]["reference_neuve"] == 2217.0
+    assert all("reference_neuve" not in p for p in suspensions_publiees(SUSPENSIONS["MNG"], []))
+    assert "k0>0&&i>=k0&&i-p<k0?null:x" in ECRAN
+
+
+def test_le_classement_dit_la_couverture_et_plus_la_rupture():
     assert "couv. ${s.couverture_pct} %" in ECRAN
-    assert '"⚠ rupture"' in ECRAN
+    assert "⚠ rupture" not in ECRAN
+    assert "pas encore assez de séances depuis la reprise du" in ECRAN
