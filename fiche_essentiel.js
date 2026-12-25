@@ -64,20 +64,7 @@ function FeBarres({ titre, serie }) {
       feH("b", null, x.v == null ? "—" : efNombre(Math.round(x.v), "actions")), feH("span", null, x.an)))));
 }
 
-/* Clôtures des trois derniers mois : une ligne, sans indicateur. */
-function FeCourbe({ sym }) {
-  const [p, setP] = React.useState(null);
-  React.useEffect(() => { let vivant = true; setP(null);
-    fetchChart(sym, "3mo").then(c => { if (vivant) setP((c || []).map(x => x.y[3])); }).catch(() => {});
-    return () => { vivant = false; }; }, [sym]);
-  if (!p || p.length < 5) return feH("div", { className: "fe-courbe" });
-  const lo = Math.min(...p), hi = Math.max(...p), amp = hi - lo || 1;
-  return feH("svg", { className: "fe-courbe", viewBox: "0 0 100 60", preserveAspectRatio: "none", role: "img", "aria-label": `Clôtures des trois derniers mois, de ${px(lo)} à ${px(hi)} DH` },
-    feH("polyline", { points: p.map((v, i) => `${(i * 100 / (p.length - 1)).toFixed(2)},${(56 - (v - lo) / amp * 52).toFixed(1)}`).join(" "),
-      fill: "none", stroke: "#4db8ff", strokeWidth: 1.8, vectorEffect: "non-scaling-stroke" }));
-}
-
-function FicheEssentiel({ r, price, seance, favori, basculer }) {
+function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
   const sym = r.symbol || r.ticker, m = meta(r);
   const [e, setE] = React.useState(null), [score, setScore] = React.useState(false), [al, setAl] = React.useState(false);
   React.useEffect(() => { let vivant = true;
@@ -102,7 +89,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer }) {
       ancien ? feH(Perime, { r, force: true, prefixe: lc.etat === "cloture" ? "clôture du " : "cours du ", sz: 12, ml: 0 }) : feH("span", null, lc.complet),
       feH("span", null, r.echange_dh > 0 ? `${montantEntier(r.echange_dh)} échangés` : "non échangé ce jour")),
     reserve && feH("div", { className: "fe-reserve", style: { color: reserve.c } }, `⚠ ${reserve.texte}`),
-    feH(FeCourbe, { sym }),
+    graphique && feH("div", { className: "fe-graphique" }, graphique),
     pos != null && feH("div", { className: "fe-an" }, feH("div", null, feH("i", { style: { left: `calc(${pos}% - ${pos * 0.12}px)` } })),
       feH("span", null, `plus bas 1 an ${px(bas)}`), feH("span", null, `plus haut ${px(haut)}`)),
 
