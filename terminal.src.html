@@ -74,7 +74,7 @@
     .fe .etoile{font-size:20px;min-width:32px;min-height:44px;text-align:center}
     .fe-date{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:8px}
     .fe-reserve{font-size:12px;margin-top:6px}
-    .fe-courbe{display:block;width:100%;height:62px;margin-top:8px}
+    .fe-graphique{margin-top:10px}
     .fe-an{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#8892a4;margin:8px 0 18px}
     .fe-an div{flex:0 0 100%;height:4px;border-radius:2px;background:#1a2540;position:relative;margin-bottom:8px}
     .fe-an i{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#4db8ff;border:2px solid #080d1a}
@@ -5739,6 +5739,18 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
     }catch(e){}
   },[sel]);
 
+  /* Le graphique : sous le cours pour la fiche pilote au téléphone, en tête du détail sinon. */
+  const graphique=(<div className="carte fiche-graphique" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
+      {/* ⚠️ Le titre annonçait « MA20 · MA50 · Fibonacci » alors que les moyennes
+           sont désormais optionnelles et que Fibonacci ne se traçait nulle part
+           sur ce graphique. Un titre qui promet ce que la vue ne montre pas
+           est un mensonge de plus à corriger. */}
+      <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,marginBottom:6,textTransform:"uppercase"}}>Graphique — chandeliers, volume, MACD · indicateurs au choix</div>
+      <StockChart r={r}/>
+      <div style={{fontSize:9,color:"#8892a4",marginTop:6}}>
+        <span style={{color:"#4db8ff"}}>── <Terme id="mm">MA20</Terme></span> &nbsp; <span style={{color:"#b388ff"}}>── <Terme id="mm">MA50</Terme></span> &nbsp; <span style={{color:"#ff9800"}}>── <Terme id="mm">MA200</Terme></span> &nbsp; <span style={{color:"#ffd740"}}>┈ FIB</span> &nbsp; <span style={{color:SR_COUL}}>── S support</span> &nbsp; <span style={{color:SR_COUL}}>── R résistance</span> &nbsp; <span style={{color:"#b388ff"}}>── FIG figure</span> &nbsp; <span style={{color:"#4db8ff"}}>── TEND oblique</span> &nbsp; <span style={{color:"#ffb74d"}}>▨ GAP</span> &nbsp; | <span style={{color:"#00e5a0"}}>●</span> IDBourse / Médias24
+      </div>
+    </div>);
   return(
     <div ref={refFiche} className={pilote?"fiche-gabarit fiche-pilote":"fiche-gabarit"}>
       <div className="fiche-liste">
@@ -5771,7 +5783,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               sa date. La teinte : celle de la tranche, neutre sans valeur ou à
               confiance ≤ 1. Aucun mot d'action (07/10/2026). */}
           <section className="etage etage-bref" data-etage="bref" aria-label="En bref">
-          {pilote?<FicheEssentiel key={sym} r={r} price={price} seance={seance} favori={fav.includes(sym)} basculer={()=>toggleFav(sym)}/>:<div className="fiche-bref" style={{background:`linear-gradient(135deg,${s.bg},#0d1829)`,border:`1px solid ${s.bd}`,borderRadius:8,padding:"10px 12px 12px",textAlign:"left"}}>
+          {pilote?<FicheEssentiel key={sym} r={r} price={price} seance={seance} favori={fav.includes(sym)} basculer={()=>toggleFav(sym)} graphique={tel?graphique:null}/>:<div className="fiche-bref" style={{background:`linear-gradient(135deg,${s.bg},#0d1829)`,border:`1px solid ${s.bd}`,borderRadius:8,padding:"10px 12px 12px",textAlign:"left"}}>
             <EtageTitre nom="En bref"/>
             <div style={{display:"flex",alignItems:"center",gap:10}}>
               <CompanyLogo sym={tk(r)} logo={r.symbol} sector={r.sector} size={40}/>
@@ -6011,19 +6023,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
         <section className="fiche-centre etage etage-detail" data-etage="detail" aria-label="Détail" style={{display:"flex",flexDirection:"column",gap:10,minWidth:0}}>
           {!pilote&&<EtageTitre nom="Détail" sous={tel?"touchez un titre pour l'ouvrir":"graphique, indicateurs, risque, comptes, pièces"}/>}
           {/* Chart */}
-          <PliSi si={pilote} titre="Graphique">
-          <div className="carte fiche-graphique" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
-            {/* ⚠️ Le titre annonçait « MA20 · MA50 · Fibonacci » alors que les moyennes
-                 sont désormais optionnelles et que Fibonacci ne se traçait nulle part
-                 sur ce graphique. Un titre qui promet ce que la vue ne montre pas
-                 est un mensonge de plus à corriger. */}
-            <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,marginBottom:6,textTransform:"uppercase"}}>Graphique — chandeliers, volume, MACD · indicateurs au choix</div>
-            <StockChart r={r}/>
-            <div style={{fontSize:9,color:"#8892a4",marginTop:6}}>
-              <span style={{color:"#4db8ff"}}>── <Terme id="mm">MA20</Terme></span> &nbsp; <span style={{color:"#b388ff"}}>── <Terme id="mm">MA50</Terme></span> &nbsp; <span style={{color:"#ff9800"}}>── <Terme id="mm">MA200</Terme></span> &nbsp; <span style={{color:"#ffd740"}}>┈ FIB</span> &nbsp; <span style={{color:SR_COUL}}>── S support</span> &nbsp; <span style={{color:SR_COUL}}>── R résistance</span> &nbsp; <span style={{color:"#b388ff"}}>── FIG figure</span> &nbsp; <span style={{color:"#4db8ff"}}>── TEND oblique</span> &nbsp; <span style={{color:"#ffb74d"}}>▨ GAP</span> &nbsp; | <span style={{color:"#00e5a0"}}>●</span> IDBourse / Médias24
-            </div>
-          </div>
-          </PliSi>
+          {!(pilote&&tel)&&graphique}
 
           <Pli titre="Indicateurs techniques et niveaux">
           {/* RSI */}
