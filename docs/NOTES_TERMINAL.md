@@ -258,3 +258,31 @@ dans `terminal.src.html` par une ligne « Note : docs/NOTES_TERMINAL.md § N ».
 // montants publiés, et la MÉDIANE des variations des titres d'un secteur —
 // chacune nommée comme telle à l'écran. Aucune note, aucun palier, aucun avis.
 ```
+
+## § 9 — Carte « Fondamentaux » : liquidité, fraîcheur, rang (25/09/2026)
+
+Déplacé de `terminal.src.html` le 25/12/2026.
+
+⚠️ LA LIQUIDITÉ, AFFICHÉE PARCE QU'ELLE PLAFONNE LA CONFIANCE.
+Ajouté le 25/09. Le moteur rabaisse la confiance à 2 sous
+100 000 DH échangés par séance — 27 titres sur 80 — sans que
+rien ne le dise à l'écran. Un plafond qu'on ne peut pas
+vérifier ne se discute pas.
+⚠️ En DIRHAMS et non en titres : dix titres de CMT valent
+35 670 DH, dix d'Addoha en valent 370.
+
+⚠️ LA FRAÎCHEUR DU BLOC QUI PÈSE LE PLUS — ajouté le 24/09/2026.
+Le cours est daté depuis le 10/08 ; ces chiffres-là ne
+l'étaient nulle part, alors qu'ils pèsent 47 à 52 % de la
+note. Relevé au 24/09 : la date la plus RÉCENTE a 92 jours.
+Un terminal qui affiche l'heure du jour en tête de page doit
+dire, ici, que cette moitié-ci vient de juin.
+
+⚠️ LE RANG DANS SON SECTEUR — ajouté le 25/09.
+« Un P/B de 2,16 n'a pas le même sens dans l'immobilier
+que dans les télécoms. » Le chiffre nu laissait le
+lecteur faire une comparaison que personne ne fait de
+tête sur quatre-vingts titres.
+⚠️ Rien n'est affiché sous quatre comparables : un
+« rang 1 sur 1 » n'informe de rien, et Télécom ne compte
+qu'un titre.
