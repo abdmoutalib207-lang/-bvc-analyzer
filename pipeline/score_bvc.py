@@ -339,17 +339,31 @@ def seances_du_marche(series, quorum: int = 20) -> list:
     return sorted(out)
 
 
-def fin_de_semaine_close(seances, aujourd_hui: str) -> str | None:
+# Heure du passage qui fixe la clôture (15 h 30 + 15 min), comme
+# `briefing.CLOTURE_FIXEE` et `porte_rattrapage.HEURE_DU_RUN_DE_CLOTURE`.
+SEMAINE_CLOSE_LE_VENDREDI_A = 1545
+
+
+def fin_de_semaine_close(seances, aujourd_hui: str, hhmm: int = 0) -> str | None:
     """La dernière séance de la dernière semaine TERMINÉE.
 
-    Du lundi au vendredi, la semaine en cours n'est pas close : on prend la
-    dernière séance antérieure au lundi. Le samedi et le dimanche, la semaine
+    Du lundi au vendredi 15 h 45, la semaine en cours n'est pas close : on prend
+    la dernière séance antérieure au lundi. Le samedi et le dimanche, la semaine
     qui s'achève l'est : sa dernière séance compte (un vendredi férié laisse le
-    jeudi). `seances` : dates AAAA-MM-JJ où le marché a coté."""
+    jeudi). `seances` : dates AAAA-MM-JJ où le marché a coté.
+
+    Le vendredi, 25/12/2026 : la semaine se termine à la clôture, pas à minuit.
+    Dès 15 h 45 (`hhmm`, heure du Maroc), elle est close si la séance du jour est
+    dans nos chandelles ou si ce vendredi est férié. Sinon on attend : une source
+    en retard ne doit pas faire publier le jeudi pour une fin de semaine."""
     from datetime import date, timedelta
+    from bvc_config import est_ferie_prevu
     j = date.fromisoformat(str(aujourd_hui)[:10])
-    if j.weekday() >= 5:
-        borne, inclus = j.isoformat(), True
+    iso = j.isoformat()
+    vendredi_clos = (j.weekday() == 4 and hhmm >= SEMAINE_CLOSE_LE_VENDREDI_A
+                     and (iso in seances or est_ferie_prevu(iso)))
+    if j.weekday() >= 5 or vendredi_clos:
+        borne, inclus = iso, True
     else:
         borne, inclus = (j - timedelta(days=j.weekday())).isoformat(), False
     avant = [s for s in seances if (s <= borne if inclus else s < borne)]
