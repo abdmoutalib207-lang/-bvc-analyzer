@@ -32,4 +32,4 @@ def test_libelles_ecran_et_garantie():
     assert "Upside Base" not in ECRAN
     assert 'r.div===0)return "Aucun dividende' in ECRAN
     src = (RACINE / "update_data.py").read_text(encoding="utf-8")
-    assert "\"Comptes déposés à l'AMMC et relevés\"" in src
+    assert '"Dernier semestre relevé dans un document officiel"' in src

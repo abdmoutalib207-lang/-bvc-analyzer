@@ -20,6 +20,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from pipeline.candle_write_policy import appliquer_corrections_avant_ecriture
+from pipeline.comptes_releves import comptes_releves
 from pipeline.seance import clotures_echangees
 from pipeline.technique_fiable import technique_non_fiable
 
@@ -113,12 +114,10 @@ TICKER_INFO = {
 # ─────────────────────────────────────────────────────────────────────────────
 try:
     from pipeline.smart_money.fond_score import compute_fond_score as _cfs, score_all as _fond_all
-    from pipeline.smart_money.fond_score import CONTESTES as _CONTESTES
     _FOND_COMPUTED = _fond_all()   # {sym: score} pour tous les tickers dans fondamentaux.json
     logger.info(f"fond_score: {len(_FOND_COMPUTED)} tickers chargés depuis fondamentaux.json")
 except Exception as _e:
     _FOND_COMPUTED = {}
-    _CONTESTES = {}
     logger.warning(f"fond_score: chargement fondamentaux.json échoué — scores statiques utilisés ({_e})")
 
 # ⚠️ LA DATE DES FONDAMENTAUX, PAR SOCIÉTÉ — ajoutée le 24/09/2026.
@@ -3618,20 +3617,6 @@ def volume_indice_coherent(masi: dict, tickers: list) -> dict | None:
             "volume_titres_dh": somme}
 
 
-def _comptes_deposes(entree_bpa: dict | None) -> bool:
-    """Le BPA vient-il d'un dépôt AMMC ? (bpa.json, champ `source`)
-
-    Vrai pour `resultats_officiels` et les sources qui citent un rapport
-    déposé ; faux sans entrée, sans source (STK, MDP : comptes sous réserve),
-    ou pour `casablancabourse_derive` (site tiers)."""
-    # Liste d'INCLUSION (relecteur-pipeline, 06/10) : une future source tierce
-    # ne doit pas compter comme un dépôt par défaut.
-    src = str((entree_bpa or {}).get("source") or "")
-    officielle = (src == "resultats_officiels" or src.startswith("RFA ")
-                  or "AMMC" in src or src.startswith("Comptes consolidés"))
-    return officielle and (entree_bpa or {}).get("bpa") is not None
-
-
 def titres_en_quarantaine(environ=None) -> dict:
     """Titres mis en quarantaine pour ce passage, lus dans `BVC_QUARANTAINE`
     (objet JSON {symbole: {motif, tests, seance}}) posé par
@@ -3651,19 +3636,21 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
                  isin_suspect=False, ratios_calcules=False,
                  chg=None, vol=None, prix_diffuse=None, cap_source=None,
                  cap_servie=None, cliquet_volume=False,
-                 seances_depuis_reprise=None, comptes_deposes=False,
-                 note_fond_ok=True, cap_detail=None, motif_vol=None,
+                 seances_depuis_reprise=None, cap_detail=None, motif_vol=None,
                  dividende_sur_piece=False) -> dict:
     """Provenance du prix et score de confiance 0–5.
 
     Le score suit la spécification du CLAUDE.md, un point par garantie :
       1. prix de la dernière séance cotée (ni périmé, ni statique)
-      2. fondamentaux réels — présents dans fondamentaux.json, pas la table figée
-      3. RSI calculable — au moins 14 chandelles réelles
-      4. comptes déposés — BPA lu dans un dépôt AMMC (depuis le 06/10/2026 ;
-         était « corpus NLP significatif », gelé)
-      5. liquidité — ≥ 100 000 DH échangés par séance (depuis le 06/10/2026 ;
-         était « smart money disponible », gelé)
+      2. dernier exercice relevé dans un document officiel (25/12/2026)
+      3. RSI calculable — au moins 15 séances échangées
+      4. dernier semestre relevé dans un document officiel (25/12/2026)
+      5. liquidité — ≥ 100 000 DH échangés par séance (depuis le 06/10/2026)
+
+    ⚠️ 25/12/2026 — les points 2 et 4 lisaient notre note fondamentale interne
+    et la source du BPA : 12 sociétés aux comptes relevés étaient plafonnées à
+    1/5. Voir `pipeline/comptes_releves.py`. RUPTURE DE SÉRIE de la confiance,
+    comme les 06/10 et 10/10.
 
     Un score ≤ 1 signifie que la note repose sur des données de repli : le
     frontend grise alors le signal plutôt que d'afficher un ACHETER trompeur.
@@ -3725,51 +3712,24 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
     # arrêté au 02/07/2026 et gelé dans la note depuis le 29/09 (R8) : deux
     # points figés, sans rapport avec la qualité des données du jour. 32
     # titres sur 80 plafonnaient à 2/5 (orange) sans pouvoir en sortir.
-    # Ils deviennent deux garanties MESURÉES chaque jour :
-    #   4. comptes déposés — BPA lu dans un dépôt AMMC (bpa.json, source
-    #      officielle), ni table figée ni site tiers ;
-    #   5. liquidité — au moins 100 000 DH échangés par séance (médiane 20).
+    # Ils sont devenus « comptes déposés » et « liquidité », mesurés chaque jour.
     # ⚠️ LE DÉTAIL EST PUBLIÉ (`_meta.garanties`, 14/10/2026) : derrière un
     # « 5/5 », le lecteur doit pouvoir voir quelles garanties sont remplies.
     # Même calcul qu'avant, nommé critère par critère.
+    _releves = comptes_releves(ticker, date_analyse())
     _garanties = [
         ("Cours de la dernière séance cotée", not stale),
-        ("Note fondamentale calculable sur comptes, sans grandeur contestée",
-         ticker in _FOND_COMPUTED and note_fond_ok and ticker not in _CONTESTES),
+        ("Dernier exercice relevé dans un document officiel", _releves["annuel"]),
         ("Au moins 15 séances échangées (historique suffisant)", n_echangees >= 15),
-        # 19/11/2026 (audit Manus) : le critère est « comptes RELEVÉS » — NRJ a
-        # déposé son document de référence le 21/10 sans qu'on l'ait encore lu,
-        # et « comptes déposés : non » le contredisait.
-        ("Comptes déposés à l'AMMC et relevés", bool(comptes_deposes)),
+        ("Dernier semestre relevé dans un document officiel", _releves["semestriel"]),
         ("Au moins 100 000 DH échangés par séance (médiane 20 séances)",
          (_echange_median_dh(df_candles) or 0) >= 100_000),
     ]
-    confiance = sum((
-        0 if stale else 1,
-        # ⚠️ 10/10/2026 : « fondamentaux réels » exige désormais une NOTE
-        # fondamentale calculable (`note_fond_ok`). Un titre dont la grille de
-        # sa famille manque de la moitié de ses critères n'a pas de fondamentaux
-        # exploitables, qu'il figure ou non dans fondamentaux.json. Rupture de
-        # série de la confiance, comme celle du 06/10.
-        # ⚠️ 14/10/2026 : ni une grandeur CONTESTÉE (dette nette contredite par
-        # les faits, `fond_score.CONTESTES`). ADI et MUT gardaient 5/5 avec
-        # un ROIC et une dette/EBITDA que la note par famille suspendait.
-        1 if (ticker in _FOND_COMPUTED and note_fond_ok and ticker not in _CONTESTES) else 0,
-        1 if n_echangees >= 15 else 0,
-        1 if comptes_deposes else 0,
-        1 if (_echange_median_dh(df_candles) or 0) >= 100_000 else 0,
-    ))
+    confiance = sum(1 for _, ok in _garanties if ok)
     if isin_suspect:
         confiance = min(confiance, 1)
     if sans_comptes(ticker):
         confiance = min(confiance, 1)
-    # ⚠️ Sans note fondamentale (10/10/2026), la confiance est plafonnée à 1,
-    # comme pour une société sans comptes : le signal devient « Données
-    # insuffisantes » et la règle d'affichage grise la note. T2S gardait 4 et
-    # STK 3 à côté de ce libellé (relecture du 10/10).
-    if not note_fond_ok:
-        confiance = min(confiance, 1)
-
     # ⚠️ Plafond de liquidité, ajouté le 01/09/2026.
     #
     # Un signal sur un titre que personne ne peut acheter ni vendre n'est pas
@@ -3805,8 +3765,9 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
     # entre « je ne sais pas » et « vous ne pourrez pas ».
     if echange_dh is not None and echange_dh < 100_000:
         confiance = min(confiance, 2)
-    elif echange_dh is None and vol_median is not None and vol_median < 10:
-        # Repli quand le montant n'est pas calculable — mieux que rien.
+    elif echange_dh is None and (vol_median is None or vol_median < 10):
+        # Montant non calculable : le volume tranche ; aucun échange mesuré
+        # (titre coté depuis quelques jours) vaut « peu liquide » (25/12/2026).
         confiance = min(confiance, 2)
 
     # ⚠️ Suspension de cotation — ajouté le 09/09/2026 après CMT.
@@ -4438,7 +4399,7 @@ def non_comparable(tech_nf) -> dict | None:
             "montant_median_dh": med, "seuil": SEUIL_NON_COMPARABLE_DH}
 
 
-def non_comparable_publie(ticker, nc, depuis_reprise, sans_note) -> dict | None:
+def non_comparable_publie(ticker, nc, depuis_reprise) -> dict | None:
     """Le bloc `_meta.non_comparable` PUBLIÉ, ou None — décidé par la condition
     de liquidité elle-même, sans passer par un signal.
 
@@ -4447,13 +4408,14 @@ def non_comparable_publie(ticker, nc, depuis_reprise, sans_note) -> dict | None:
     priorités du signal. Le signal disparaît, le champ reste (la vue PER du
     terminal le lit). Ces priorités sont donc écrites ICI, telles qu'elles
     étaient dans `_signal_publie` : un titre suspendu, en reprise de cotation
-    récente, sans comptes ou sans note fondamentale n'est pas « non
-    comparable » — il n'a pas de note à comparer. Mesuré à blanc sur 80/80
-    titres : même présence, même contenu qu'avec le signal.
+    récente ou sans comptes n'est pas « non comparable » : il porte déjà une
+    mention plus forte. ⚠️ 25/12/2026 : l'absence de note interne n'écarte plus
+    un titre — la vue PER doit dire « peu échangé » pour Lesieur comme pour les
+    autres.
     """
     if not nc or _suspendu_maintenant(ticker):
         return None
-    if depuis_reprise is not None or sans_comptes(ticker) or sans_note:
+    if depuis_reprise is not None or sans_comptes(ticker):
         return None
     return nc
 
@@ -4489,9 +4451,7 @@ def appliquer_note_sectorielle(tickers_out: list, passe1: dict, *, fondamentaux:
     (`bvc_config.NOTE_METIER_PUBLIEE`, faux aujourd'hui) :
       · le plancher de publication — bloque QUE sur une panne des sources ;
         une chute du nombre de notes est une ALERTE ;
-      · le plafond de confiance — un titre sans note par famille perd le point
-        « fondamentaux réels » (confiance ≤ 1), et `_meta.non_comparable`
-        suit (pas de note, rien à comparer).
+      · `_meta.non_comparable`, reposé à l'identique.
     En mode comparaison (faux), rien de publié ne dépend de cette note.
     """
     from bvc_config import NOTE_METIER_PUBLIEE
@@ -4522,11 +4482,8 @@ def appliquer_note_sectorielle(tickers_out: list, passe1: dict, *, fondamentaux:
         note = r["note"]
         e["note_fond_metier"] = details[sym]
         if publier:
-            if note is None:
-                # Le point « fondamentaux réels » tombe et la confiance est plafonnée à 1.
-                e["_meta"] = _meta_ticker(*p1["meta_args"], **p1["meta_kw"], note_fond_ok=False)
             _poser_non_comparable(e, non_comparable_publie(
-                sym, p1.get("non_comparable"), p1["depuis_reprise"], note is None))
+                sym, p1.get("non_comparable"), p1["depuis_reprise"]))
         logger.info(f"  ✓ {sym}: {e['price']} DH | RSI {e.get('rsi')} | note fondamentale "
                     f"{(e.get('note_fond') or {}).get('note')} | note par famille "
                     f"({r['famille']}) : {note}")
@@ -5361,9 +5318,6 @@ def run(dry_run=False, push=False, token=""):
             f"composantes mesurées : {_note_fond['couverture']:.0%} du poids, sous le "
             f"seuil de 50 % — " + " ; ".join(
                 f"{k} : {c['motif']}" for k, c in _note_fond["composantes"].items() if c["note"] is None))
-        # Note fondamentale incalculable (couverture < COUVERTURE_MIN) :
-        # confiance plafonnée à 1 (`_meta_ticker`, `note_fond_ok`).
-        _sans_note_fond = score_fond is None
 
         # Pilier technique illisible (peu liquide, fixing) : publié dans
         # `technique_neutralise`, lu par la règle A (`non_comparable`) et par
@@ -5431,14 +5385,13 @@ def run(dry_run=False, push=False, token=""):
             cap_detail=_cap_detail(ticker, _cap_source, _cap_retenue, lp.get("cap"),
                                    date_analyse(), cours=price, reference=_reference),
             cliquet_volume=lp.get("cliquet_volume", False),
-            seances_depuis_reprise=_seances_depuis_reprise,
-            comptes_deposes=_comptes_deposes(BPA_DATA.get(ticker)))
+            seances_depuis_reprise=_seances_depuis_reprise)
         # Règle A (27/10/2026, accord R8) : titre très peu liquide, non comparable.
         _nc = non_comparable(_tech_nf)
         # Entrées du second passage (`appliquer_note_sectorielle`).
         passe1[ticker] = {"tech_nf": _tech_nf, "depuis_reprise": _seances_depuis_reprise,
                           "meta_args": _meta_args, "meta_kw": _meta_kw,
-                          "sans_note": _sans_note_fond, "non_comparable": _nc}
+                          "non_comparable": _nc}
         tickers_out.append({
             "symbol": ticker,
             # ── Bloc _meta (spécification CLAUDE.md) ─────────────────────────
@@ -5450,7 +5403,7 @@ def run(dry_run=False, push=False, token=""):
             # C'est la même condition que celle qui gouverne les champs `pe` et
             # `div` juste en dessous — elle est écrite ici pour que la
             # provenance annoncée ne puisse pas diverger de la valeur publiée.
-            "_meta": _meta_ticker(*_meta_args, **_meta_kw, note_fond_ok=not _sans_note_fond),
+            "_meta": _meta_ticker(*_meta_args, **_meta_kw),
             # Code officiel BVC, pour l'affichage seulement. Nos symboles
             # internes sont la clé primaire d'ISIN_MAP, des chandelles et de
             # six ans de corpus WhatsApp : on ne les renomme pas. Mais un
@@ -5625,7 +5578,7 @@ def run(dry_run=False, push=False, token=""):
         # `_meta.non_comparable` : {motif, montant_median_dh, seuil}, posé SI ET
         # SEULEMENT SI `non_comparable_publie` le rend (condition de liquidité).
         _poser_non_comparable(tickers_out[-1], non_comparable_publie(
-            ticker, _nc, _seances_depuis_reprise, _sans_note_fond))
+            ticker, _nc, _seances_depuis_reprise))
 
         # (le journal « ✓ » est écrit par `appliquer_note_sectorielle`, une fois
         # la note de la famille connue.)
