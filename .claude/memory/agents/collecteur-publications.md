@@ -59,3 +59,13 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
 - Cartier Saada, avis modificatif de l'AGM du 09/01/2027 : réduction de capital
   (37 pour 72) et changement d'exercice social (1er février – 31 janvier). Ce sont
   des PROJETS de résolution : rien au registre avant le communiqué post-AGM.
+
+## 25/12/2026
+
+- Avis de la Bourse : dernier lu 155 (résultats de l'introduction de Watec :
+  255,00 MAD, 3 069 402 actions attribuées, conformes au registre) ; 156 et 157
+  répondent 404. Reprendre à 156.
+- Le volume global affiché par la Bourse pour le 24/12 (1 529 257 304,49 DH)
+  contient l'introduction de Watec (782 697 510 DH) ; le marché central seul
+  vaut 638 733 553,69 DH. → Règle : ne jamais comparer le volume d'un jour
+  d'introduction à celui d'une séance ordinaire sans séparer les marchés.
