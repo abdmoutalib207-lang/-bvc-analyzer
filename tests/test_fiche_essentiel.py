@@ -55,6 +55,14 @@ def test_la_fiche_classique_garde_ses_cartes():
         assert bloc in SRC, bloc
 
 
+def test_le_grand_graphique_reste_en_haut():
+    # « Je préfère que tu garde l'ancien graphique en haut » (25/12/2026).
+    assert "graphique={tel?graphique:null}" in SRC and "{!(pilote&&tel)&&graphique}" in SRC
+    assert SRC.count("<StockChart r={r}/>") == 1
+    assert JS.index('className: "fe-date"') < JS.index("graphique && feH(") < JS.index("Combien paie-t-on")
+    assert "FeCourbe" not in JS
+
+
 def test_aucun_mot_d_action():
     for mot in ("acheter", "vendre", "éviter", "surveiller", "opportunité"):
         assert not re.search(rf"\b{mot}\b", JS, re.I), mot

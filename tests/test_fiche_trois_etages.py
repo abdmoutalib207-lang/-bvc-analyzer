@@ -51,6 +51,15 @@ def _etage(nom: str) -> str:
 
 
 BREF, COMPRENDRE, DETAIL_ETAGE = _etage("bref"), _etage("comprendre"), _etage("detail")
+# Le grand graphique : posé en tête du Détail, sauf sur la fiche pilote au
+# téléphone, où il est sous le cours (25/12/2026). Une seule définition.
+GRAPHIQUE = "{!(pilote&&tel)&&graphique}"
+
+
+def test_le_graphique_est_defini_une_fois_et_hors_de_tout_pli():
+    corps = _entre("  const graphique=(", "  return(\n    <div ref={refFiche}")
+    assert SRC.count("<StockChart r={r}/>") == 1 and "<StockChart r={r}/>" in corps
+    assert "<Pli" not in corps
 
 
 # ── 1. trois étages, dans l'ordre ───────────────────────────────────────────
@@ -76,7 +85,7 @@ def test_chaque_bloc_est_a_son_etage():
                  "<TroisChiffres "],
         "comprendre": ["<ScoreBVC ", "echange_median_dh", ">Fondamentaux", "<SourcesRatios r={r}/>",
                        "<ResumeNote r={r}/>", "<RedFlags ", "<IndicateursMetier ", "r.ratios_publies&&("],
-        "detail": ["<StockChart r={r}/>", "<RSIGauge ", "r.niveaux", "<RisqueMesure ", "<DernierSemestre ",
+        "detail": [GRAPHIQUE, "<RSIGauge ", "r.niveaux", "<RisqueMesure ", "<DernierSemestre ",
                    "<EtatsFinanciers sym={sym}/>", "<ASavoir ", "r.fwd&&(", "Scénarios Prix",
                    "<SignauxTechniques r={r}/>", "<TickerNews sym={sym}/>"],
     }
@@ -176,7 +185,7 @@ def test_detail_replie_sur_telephone_ouvert_sur_ordinateur():
     for bloc in ("<RisqueMesure ", "<DernierSemestre ", "<EtatsFinanciers ", "<ASavoir ", "<TickerNews "):
         i = DETAIL_ETAGE.index(bloc)
         assert DETAIL_ETAGE.rfind("<Pli ", 0, i) > DETAIL_ETAGE.rfind("</Pli>", 0, i), bloc
-    i = DETAIL_ETAGE.index("<StockChart r={r}/>")
+    i = DETAIL_ETAGE.index(GRAPHIQUE)
     assert DETAIL_ETAGE.rfind("<Pli ", 0, i) == -1
 
 
