@@ -139,7 +139,7 @@ def test_la_suspension_se_lit_dans_le_meta_et_plus_dans_un_signal(monkeypatch):
     affiche « SUSPENDU » à sa place (classement et fiche)."""
     import update_data
     monkeypatch.setattr(update_data, "_suspendu_maintenant", lambda t: True)
-    assert update_data.non_comparable_publie("CMT", {"motif": "x"}, None, False) is None
+    assert update_data.non_comparable_publie("CMT", {"motif": "x"}, None) is None
     src = _moteur()
     assert not re.search(r'"sig":', src) and not hasattr(update_data, "_signal_publie")
     ecran = (RACINE / "terminal.src.html").read_text(encoding="utf-8")

@@ -151,8 +151,8 @@ def test_criteres_de_confiance_sont_ceux_du_moteur():
     assert "n_echangees >= 15" in meta
     assert ">= 100_000" in meta
     assert "confiance = min(confiance, 2)" in meta       # plafond peu liquide
-    for critere in ("prix de la dernière séance", "fondamentaux réels",
-                    "≥ 15 séances échangées", "comptes déposés à l'AMMC",
+    for critere in ("prix de la dernière séance", "dernier exercice relevé",
+                    "≥ 15 séances échangées", "dernier semestre relevé",
                     "100 000 DH", "2/5 au plus"):
         assert critere in GUIDE, critere
     # Les critères gelés du corpus ne réapparaissent pas.

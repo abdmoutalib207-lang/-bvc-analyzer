@@ -39,7 +39,7 @@ def test_les_quatre_calculs_du_rsi_appliquent_la_regle():
         assert "clotures_echangees(" in src, f
     moteur = (RACINE / "update_data.py").read_text(encoding="utf-8")
     assert moteur.count("calc_rsi(clotures_echangees(") == 2
-    assert "1 if n_echangees >= 15 else 0" in moteur
+    assert 'suffisant)", n_echangees >= 15),' in moteur
 
 
 def _rsi_wilder_echangees(ticker):

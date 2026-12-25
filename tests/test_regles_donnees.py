@@ -75,16 +75,13 @@ def test_r8_score_dans_l_intervalle(titres):
 def test_r8_aucun_score_manquant_sans_explication(titres):
     """Depuis le 10/10/2026 (note fondamentale par famille), un titre dont la
     grille manque de la moitié de son poids n'a PAS de note fondamentale. Ce
-    n'est admis que s'il est ANNONCÉ : motif publié dans `note_fond`, et
-    confiance plafonnée à 1 (le terminal affiche alors « Données
-    insuffisantes » à la place du score).
+    n'est admis que s'il est ANNONCÉ : motif publié dans `note_fond`.
 
     ⚠️ 06/11/2026 (lot 2) : `v53`, `score_fond` et `sig` ne sont plus publiés ;
-    l'annonce passait par le signal, elle passe par `_meta.confidence`."""
+    ⚠️ 25/12/2026 : la note interne ne touche plus à `_meta.confidence`."""
     sans_note = {s: x for s, x in titres.items() if (x.get("note_fond") or {}).get("note") is None}
     muets = [s for s, x in sans_note.items()
-             if not (x.get("note_fond") or {}).get("motif")
-             or ((x.get("_meta") or {}).get("confidence") or 0) > 1]
+             if not (x.get("note_fond") or {}).get("motif")]
     assert not muets, f"note fondamentale absente sans explication publiée : {muets}"
     # Plus de v5.3 depuis le 07/11/2026 : la note fondamentale suffit.
     assert not any("v53" in x for x in titres.values()), "v53 republié"

@@ -118,7 +118,7 @@ def test_le_repli_en_titres_subsiste_quand_le_montant_manque():
     """⚠️ Un titre dont on n'a pas les cours ne doit pas échapper au plafond.
     Mieux vaut une mesure grossière que pas de mesure."""
     src = (RACINE / "update_data.py").read_text(encoding="utf-8")
-    assert "elif echange_dh is None and vol_median is not None" in src
+    assert "elif echange_dh is None and (vol_median is None or vol_median < 10)" in src
 
 
 # ── Le flux publié ─────────────────────────────────────────────────────────

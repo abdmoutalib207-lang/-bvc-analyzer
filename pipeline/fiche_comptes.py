@@ -100,7 +100,6 @@ CHAMPS_LISIBLES = {
     "bpa": "le BPA",
     "bpa_retire": "la note de retrait du BPA",
     "source": "la source",
-    "_comptes_deposes()": "le contrôle des comptes déposés",
     "fp <= 0": "fonds propres ≤ 0",
 }
 CHAMP_INCONNU = "une donnée du relevé"
