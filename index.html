@@ -22,6 +22,7 @@
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="graphique_masi.js"></script>
+  <script src="fiche_essentiel.js"></script>
   <style>
     :root{--bg:#080d1a;--bg2:#0d1829;--bg3:#0a1220;--bd:#1a2540;--text:#c8d3e8;--dim:#8892a4;--green:#00e5a0;--blue:#4db8ff;--yel:#ffd740;--red:#ff4f5a;--pur:#b388ff;--org:#ff8f00;--font:'IBM Plex Mono','Courier New',monospace;}
     *{margin:0;padding:0;box-sizing:border-box;}
@@ -64,6 +65,43 @@
        vide à 1440 px. Au-delà de 768 px, les secteurs se rangent en colonnes. */
     @media(min-width:768px){.heatmap-secteurs{column-width:340px;column-gap:24px}.heatmap-secteurs>div{break-inside:avoid}}
     @media(max-width:767px){.detail-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px}}
+    /* Fiche « l'essentiel groupé » (25/12/2026), essai sur Alliances : fiche_essentiel.js. */
+    .fe{font-variant-numeric:tabular-nums;color:#c8d3e8;font-size:13px;line-height:1.45;padding:4px 2px 0}
+    .fe button{text-align:left;color:inherit;font-size:13px}
+    .fe-tete{display:flex;gap:10px;align-items:center}
+    .fe-nom{min-width:0;flex:1}.fe-nom h2{font-size:16px;color:#fff;line-height:1.25;margin:0;overflow-wrap:anywhere}.fe-nom span,.fe-date{font-size:12px;color:#8892a4}
+    .fe-prix{text-align:right;white-space:nowrap}.fe-prix b{display:block;font-size:20px;color:#fff;line-height:1.15}.fe-prix span{font-size:12.5px;font-weight:600}
+    .fe .etoile{font-size:20px;min-width:32px;min-height:44px;text-align:center}
+    .fe-date{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:8px}
+    .fe-reserve{font-size:12px;margin-top:6px}
+    .fe-courbe{display:block;width:100%;height:62px;margin-top:8px}
+    .fe-an{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#8892a4;margin:8px 0 18px}
+    .fe-an div{flex:0 0 100%;height:4px;border-radius:2px;background:#1a2540;position:relative;margin-bottom:8px}
+    .fe-an i{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#4db8ff;border:2px solid #080d1a}
+    .fe-bloc{border-left:2px solid;padding-left:12px;margin-bottom:20px}.fe-vert{border-color:#00e5a0}.fe-bleu{border-color:#4db8ff}.fe-jaune{border-color:#ffd740}
+    .fe-bloc h3{font-size:13.5px;color:#fff;font-weight:600;margin:0 0 4px}.fe-bloc h3 small{font-weight:400;font-size:11.5px;color:#8892a4}
+    .fe-bloc p{margin:4px 0;font-size:11.5px}
+    .fe-ligne>button{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:7px;width:100%;min-height:44px;padding:5px 0}
+    .fe-ligne i{border-bottom:1px dotted #2a3a5c;transform:translateY(-3px)}.fe-ligne b{font-size:16px;color:#fff}
+    .fe-s{grid-column:1/-1;font-size:11.5px;color:#8892a4;display:flex;justify-content:space-between;gap:8px}
+    .fe u,.fe-src{text-decoration:none;color:#4db8ff;font-size:11.5px}.fe-src{border-bottom:1px dotted #4db8ff}
+    .fe-note{font-size:12px;color:#c8d3e8;background:#0d1829;border-radius:6px;padding:8px 10px;margin:2px 0 6px;white-space:pre-line;overflow-wrap:anywhere}
+    .fe-deux{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:16px;margin:4px 0 6px}.fe-deux .fe-l{font-size:12px}
+    .fe-barres{display:flex;gap:7px;align-items:flex-end;margin-top:6px}.fe-barres div{flex:1;min-width:0;text-align:center;font-size:11px;line-height:1.35;color:#8892a4}
+    .fe-barres i{display:block;background:#1f3357;border-radius:2px 2px 0 0;margin-bottom:3px}.fe-barres i.der{background:#4db8ff}.fe-barres i.neg{background:none;border:1px dashed #8892a4}
+    .fe-barres b{display:block;color:#c8d3e8;font-weight:600}
+    .fe-alerte{background:rgba(255,215,64,.06);border-radius:6px;padding:0 11px;margin-bottom:12px}
+    .fe-alerte button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;padding:7px 0;font-size:12px;color:#ffd740}
+    .fe-alerte button span{display:block}.fe-alerte u{flex:0 0 auto}
+    .fe-score{background:#0d1829;border-radius:8px;margin-bottom:6px}
+    .fe-score>button{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;width:100%;padding:11px 12px}
+    .fe-score>button>b{font-size:22px}.fe-score>button>span{flex:1 1 150px;min-width:0;line-height:1.45}.fe-score small{display:block;font-size:11.5px;color:#8892a4}
+    .fe-score>button>.fe-fiab{flex:0 0 auto;margin-left:auto;text-align:right}.fe-score>button>u{font-size:18px}
+    .fe-score-detail{padding:0 10px 10px}
+    .fe-sources{background:#0d1829;border-radius:8px;padding:12px;font-size:12px;color:#8892a4;line-height:1.5}.fe-sources p{margin:6px 0}
+    .fiche-pilote .pli>summary{background:none!important;border:0!important;border-top:1px solid #16213a!important;border-radius:0!important;padding:8px 2px!important}
+    .fiche-pilote .pli-fleche{order:2;font-size:15px}
+    @media(max-width:767px){.fiche-pilote .fiche-note,.fiche-pilote .etage{gap:0!important}.fiche-pilote .detail-grid{gap:0!important}}
     /* Fiche en trois étages (19/11/2026) : le graphique ouvre l'étage « Détail »,
        il n'a plus à remonter par `order`. Plis du téléphone : flèche seule. */
     .pli>summary{list-style:none}
@@ -12933,6 +12971,13 @@ const resumeSemestre = c => {
     }
   }, "\u26A0 ", n, " alerte", n > 1 ? "s" : "") : null;
 };
+const PliSi = ({
+  si,
+  titre,
+  children
+}) => si ? React.createElement(Pli, {
+  titre: titre
+}, children) : React.createElement(React.Fragment, null, children);
 const Detail = ({
   rows,
   sel,
@@ -12966,6 +13011,7 @@ const Detail = ({
   };
   const pos = objectifs && r.bull !== r.bear ? Math.min(98, Math.max(2, (price - r.bear) / (r.bull - r.bear) * 100)) : 50;
   const sym = r.symbol || r.ticker;
+  const pilote = FICHE_PILOTE.includes(sym);
   const rsiVal = r.rsi ?? r.rsi14 ?? null;
   const seance = useMemo(() => rows.reduce((a, x) => {
     const d = meta(x).asof;
@@ -12985,7 +13031,7 @@ const Detail = ({
   }, [sel]);
   return React.createElement("div", {
     ref: refFiche,
-    className: "fiche-gabarit"
+    className: pilote ? "fiche-gabarit fiche-pilote" : "fiche-gabarit"
   }, React.createElement("div", {
     className: "fiche-liste"
   }, React.createElement("div", {
@@ -13076,7 +13122,14 @@ const Detail = ({
     className: "etage etage-bref",
     "data-etage": "bref",
     "aria-label": "En bref"
-  }, React.createElement("div", {
+  }, pilote ? React.createElement(FicheEssentiel, {
+    key: sym,
+    r: r,
+    price: price,
+    seance: seance,
+    favori: fav.includes(sym),
+    basculer: () => toggleFav(sym)
+  }) : React.createElement("div", {
     className: "fiche-bref",
     style: {
       background: `linear-gradient(135deg,${s.bg},#0d1829)`,
@@ -13292,7 +13345,7 @@ const Detail = ({
       flexDirection: "column",
       gap: 10
     }
-  }, React.createElement(EtageTitre, {
+  }, !pilote && React.createElement(React.Fragment, null, React.createElement(EtageTitre, {
     nom: "Comprendre",
     sous: "composition du score, ratios et leurs sources"
   }), React.createElement(ScoreBVC, {
@@ -13549,7 +13602,10 @@ const Detail = ({
     alertes: r.alertes
   })), React.createElement(ResumeNote, {
     r: r
-  })), r.ratios_publies && React.createElement("div", {
+  }))), r.ratios_publies && React.createElement(PliSi, {
+    si: pilote,
+    titre: "Rentabilit\xE9 et indicateurs du m\xE9tier"
+  }, React.createElement("div", {
     className: "carte",
     style: {
       background: "#0d1829",
@@ -13650,7 +13706,7 @@ const Detail = ({
     }
   }, React.createElement("b", null, "\u26A0 R\xE9serve des commissaires aux comptes"), " \u2014 ", r.ratios_publies.reserve_cac.texte), React.createElement(IndicateursMetier, {
     sym: r.symbol || r.ticker
-  })))), React.createElement("section", {
+  }))))), React.createElement("section", {
     className: "fiche-centre etage etage-detail",
     "data-etage": "detail",
     "aria-label": "D\xE9tail",
@@ -13660,10 +13716,13 @@ const Detail = ({
       gap: 10,
       minWidth: 0
     }
-  }, React.createElement(EtageTitre, {
+  }, !pilote && React.createElement(EtageTitre, {
     nom: "D\xE9tail",
     sous: tel ? "touchez un titre pour l'ouvrir" : "graphique, indicateurs, risque, comptes, pièces"
-  }), React.createElement("div", {
+  }), React.createElement(PliSi, {
+    si: pilote,
+    titre: "Graphique"
+  }, React.createElement("div", {
     className: "carte fiche-graphique",
     style: {
       background: "#0d1829",
@@ -13733,7 +13792,7 @@ const Detail = ({
     style: {
       color: "#00e5a0"
     }
-  }, "\u25CF"), " IDBourse / M\xE9dias24")), React.createElement(Pli, {
+  }, "\u25CF"), " IDBourse / M\xE9dias24"))), React.createElement(Pli, {
     titre: "Indicateurs techniques et niveaux"
   }, React.createElement("div", {
     className: "carte",
@@ -14317,7 +14376,11 @@ const Detail = ({
     }
   }, React.createElement(SignauxTechniques, {
     r: r
-  }))), React.createElement(Pli, {
+  }))), pilote && React.createElement(Pli, {
+    titre: "Sources et m\xE9thode"
+  }, React.createElement(FicheSources, {
+    r: r
+  })), React.createElement(Pli, {
     titre: "Actualit\xE9s du titre"
   }, React.createElement(TickerNews, {
     sym: sym
