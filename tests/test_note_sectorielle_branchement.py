@@ -125,8 +125,7 @@ def test_le_second_pipeline_garde_la_note_actuelle_en_comparaison(monkeypatch):
 # ── 14 bis. mode publié (bascule décidée plus tard) : comportements gardés ──
 
 def test_publie_sans_note_ne_fabrique_aucun_champ_v53(monkeypatch):
-    """Mode publié, titre sans note par famille : la confiance tombe, et le
-    passage n'écrit plus ni `score_fond`, ni `v53`, ni `sig` (lot 2)."""
+    """Mode publié, titre sans note par famille : le passage n'écrit plus ni `score_fond`, ni `v53`, ni `sig` (lot 2)."""
     import update_data
     monkeypatch.setattr(update_data, "_suspendu_maintenant", lambda t: False)
     monkeypatch.setattr(update_data, "sans_comptes", lambda t: None)
@@ -137,7 +136,7 @@ def test_publie_sans_note_ne_fabrique_aucun_champ_v53(monkeypatch):
                                            faits=sources, s1=sources, publier=True)
     e = out[0]
     assert not {"score_fond", "v53", "sig", "setup", "verdict_plafonne"} & set(e)
-    assert e["note_fond_metier"]["note"] is None and e["_meta"]["confidence"] <= 1
+    assert e["note_fond_metier"]["note"] is None
 
 
 def test_publie_un_titre_note_recoit_la_note_de_sa_famille_et_garde_sa_confiance(monkeypatch):
@@ -176,30 +175,20 @@ def test_publie_le_second_pipeline_note_par_famille(monkeypatch):
     assert list(par) == ["AAA", "BBB"], "tri par symbole (06/11/2026)"
 
 
-def test_la_confiance_est_plafonnee_a_1_sans_note_fondamentale(monkeypatch):
-    import update_data
-    monkeypatch.setattr(update_data, "_suspendu_maintenant", lambda t: False)
-    monkeypatch.setitem(update_data._FOND_COMPUTED, "ALU", 5.0)
-    avec = update_data._meta_ticker("ALU", "cdg", "2026-10-09", None, False, note_fond_ok=True)
-    sans = update_data._meta_ticker("ALU", "cdg", "2026-10-09", None, False, note_fond_ok=False)
-    assert avec["confidence"] - sans["confidence"] >= 1
-    assert sans["confidence"] <= 1
+def test_la_note_interne_ne_touche_plus_a_la_fiabilite(monkeypatch):
+    """25/12/2026, accord d'Abd Moutalib : sans note par famille, la fiabilité ne bouge pas."""
+    import inspect
 
-
-def test_publie_un_titre_sans_note_a_une_confiance_au_plus_1_meme_hors_fondamentaux_json(monkeypatch):
-    # T2S (confiance 4 à côté de « Données insuffisantes ») n'était pas dans
-    # fondamentaux.json : la correction ne doit pas dépendre de _FOND_COMPUTED.
-    # T2S y a une fiche depuis le 20/10/2026 : le cas se rejoue sur DLM, encore absent.
     import update_data
+    assert "note_fond_ok" not in inspect.signature(update_data._meta_ticker).parameters
     monkeypatch.setattr(update_data, "_suspendu_maintenant", lambda t: False)
     monkeypatch.setattr(update_data, "sans_comptes", lambda t: None)
-    assert "DLM" not in update_data._FOND_COMPUTED
     sources = {f"T{i}": {} for i in range(80)}
     out = [_fiche_sortie("DLM")]
     out[0]["_meta"]["confidence"] = 4
     update_data.appliquer_note_sectorielle(out, {"DLM": _passe1("DLM")}, fondamentaux=sources, bpa=sources,
                                            faits=sources, s1=sources, publier=True)
-    assert out[0]["_meta"]["confidence"] <= 1
+    assert out[0]["_meta"]["confidence"] == 4
 
 
 # ── 15. plancher : panne des SOURCES seulement (11/10/2026) ─────────────────

@@ -67,17 +67,16 @@ def test_le_champ_meta_suit_la_condition_et_ses_priorites(monkeypatch):
     """06/11/2026 (retrait de la note v5.3, lot 2) : `_meta.non_comparable` ne
     dépend plus du signal. Il est posé par la condition de liquidité, avec les
     priorités que le signal lui imposait : suspension, reprise récente, société
-    sans comptes, note fondamentale absente."""
+    sans comptes. ⚠️ 25/12/2026 : l'absence de note interne n'en fait plus partie."""
     nc = U.non_comparable(_tn(754))
-    assert U.non_comparable_publie("X", nc, None, False) == nc
-    assert U.non_comparable_publie("X", None, None, False) is None          # titre liquide
-    assert U.non_comparable_publie("X", nc, 3, False) is None               # reprise récente
-    assert U.non_comparable_publie("X", nc, None, True) is None             # sans note
+    assert U.non_comparable_publie("X", nc, None) == nc
+    assert U.non_comparable_publie("X", None, None) is None          # titre liquide
+    assert U.non_comparable_publie("X", nc, 3) is None               # reprise récente
     monkeypatch.setattr(U, "sans_comptes", lambda t: {"motif": "x"})
-    assert U.non_comparable_publie("X", nc, None, False) is None            # sans comptes
+    assert U.non_comparable_publie("X", nc, None) is None            # sans comptes
     monkeypatch.setattr(U, "sans_comptes", lambda t: None)
     monkeypatch.setattr(U, "_suspendu_maintenant", lambda t: True)
-    assert U.non_comparable_publie("X", nc, None, False) is None            # suspendu
+    assert U.non_comparable_publie("X", nc, None) is None            # suspendu
     e = {"_meta": {}}
     U._poser_non_comparable(e, nc)
     assert e["_meta"]["non_comparable"] == nc
@@ -98,7 +97,7 @@ def test_la_condition_ne_lit_aucun_signal():
 def _passe1(sym, tech_nf=None):
     return {"tech_nf": tech_nf, "depuis_reprise": None,
             "meta_args": (sym, "cdg", "2026-10-27", {}, None, False), "meta_kw": {},
-            "sans_note": False, "non_comparable": U.non_comparable(tech_nf)}
+            "non_comparable": U.non_comparable(tech_nf)}
 
 
 def test_le_second_passage_garde_le_champ_et_n_ajoute_aucun_signal(monkeypatch):

@@ -117,8 +117,8 @@ def test_chaque_terme_du_lot_a_sa_definition():
 def test_confiance_dit_ce_que_garantit_chaque_point():
     """CLAUDE.md, « Score de confiance » : cinq garanties, un point chacune."""
     d = _glossaire(SRC)["confiance"]["def"]
-    for garantie in ("cours de la dernière séance", "fondamentaux réels", "15 séances échangées",
-                     "comptes déposés à l'AMMC", "100 000 DH"):
+    for garantie in ("cours de la dernière séance", "dernier exercice relevé", "15 séances échangées",
+                     "dernier semestre relevé", "100 000 DH"):
         assert garantie in d, garantie
     assert "0 à 5" in d
 

@@ -234,24 +234,23 @@ NON_COMPARABLE = "Non comparable (liquidité)"     # libellé historique, plus p
 def controler_non_comparable(sym, t, contestes=None) -> list:
     """`_meta.non_comparable` présent SI ET SEULEMENT SI la condition publiée le
     veut (règle A, 27/10/2026) : technique neutralisée ET médiane sous le seuil,
-    sauf titre suspendu, sans comptes, en reprise récente ou sans note — les
+    sauf titre suspendu, sans comptes ou en reprise récente — les
     priorités de `update_data.non_comparable_publie`."""
     from bvc_config import SEUIL_NON_COMPARABLE_DH
     del contestes
     out = []
-    m, nf = t.get("_meta") or {}, t.get("note_fond") or {}
+    m = t.get("_meta") or {}
     tn = t.get("technique_neutralise") or None
     med = (tn or {}).get("montant_median_dh")
     peu_liquide = bool(tn) and (med if med is not None else 0) < SEUIL_NON_COMPARABLE_DH
-    sans_donnees = (nf.get("note") is None or bool(m.get("comptes_absents"))
-                    or bool(m.get("reprise_recente")))
+    sans_donnees = bool(m.get("comptes_absents")) or bool(m.get("reprise_recente"))
     attendu = peu_liquide and not m.get("suspendu") and not sans_donnees
     bloc = m.get("non_comparable")
     if attendu != bool(bloc):
         out.append(_inc(sym, "non_comparable.meta", ERREUR,
                         "_meta.non_comparable doit être présent si et seulement si le titre est peu liquide "
-                        f"(technique neutralisée, médiane < {SEUIL_NON_COMPARABLE_DH} DH), coté, avec note "
-                        "et comptes", bloc, "présent" if attendu else "absent"))
+                        f"(technique neutralisée, médiane < {SEUIL_NON_COMPARABLE_DH} DH), coté, "
+                        "avec comptes", bloc, "présent" if attendu else "absent"))
     elif bloc and (bloc.get("seuil") != SEUIL_NON_COMPARABLE_DH or bloc.get("montant_median_dh") != med):
         out.append(_inc(sym, "non_comparable.meta", ERREUR,
                         "_meta.non_comparable ne reprend pas la médiane publiée et le seuil du moteur",
@@ -312,8 +311,9 @@ def bougies_depuis(racine: Path):
 
 
 def controler_confiance(sym, t, contestes) -> list:
+    del contestes                      # la fiabilité ne lit plus la note interne (25/12/2026)
     out = []
-    m, nf = t.get("_meta") or {}, t.get("note_fond") or {}
+    m = t.get("_meta") or {}
     conf, g = m.get("confidence"), m.get("garanties")
     if not isinstance(g, list) or len(g) != 5 or not all(isinstance(x, dict) and "critere" in x and "ok" in x for x in g):
         return [_inc(sym, "confiance.garanties", ERREUR, "_meta.garanties absent ou mal formé (5 critères attendus)", g)]
@@ -323,13 +323,13 @@ def controler_confiance(sym, t, contestes) -> list:
     if conf > somme:
         out.append(_inc(sym, "confiance.somme", ERREUR,
                         "confiance supérieure au nombre de garanties remplies", conf, f"≤ {somme}"))
-    # Plafonds DOCUMENTÉS (update_data._meta_ticker) : suspension 0 ; sans comptes
-    # ou sans note 1 ; liquidité < 100 000 DH 2. La confiance publiée doit être
+    # Plafonds DOCUMENTÉS (update_data._meta_ticker) : suspension 0 ; sans comptes 1 ;
+    # liquidité < 100 000 DH 2. La confiance publiée doit être
     # exactement min(somme, plafonds) — une baisse sans plafond publié n'est pas expliquée.
     plafond = somme
     if m.get("suspendu"):
         plafond = 0
-    if m.get("comptes_absents") or nf.get("note") is None:
+    if m.get("comptes_absents"):
         plafond = min(plafond, 1)
     # Reprise de cotation de moins de 20 séances (update_data : indicateurs
     # retirés, `isin_suspect` forcé, donc confiance ≤ 1). Publié dans
@@ -338,7 +338,7 @@ def controler_confiance(sym, t, contestes) -> list:
     if m.get("reprise_recente"):
         plafond = min(plafond, 1)
     ech, volmed = m.get("echange_median_dh"), m.get("vol_median20")
-    if (ech is not None and ech < 100_000) or (ech is None and volmed is not None and volmed < 10):
+    if (ech is not None and ech < 100_000) or (ech is None and (volmed is None or volmed < 10)):
         plafond = min(plafond, 2)
     if conf < plafond:
         out.append(_inc(sym, "confiance.plafond_inexplique", ERREUR,
@@ -351,11 +351,14 @@ def controler_confiance(sym, t, contestes) -> list:
     ok = [bool(x["ok"]) for x in g]
     if ok[0] == bool(m.get("stale")):
         out.append(_inc(sym, "garantie.cours", ERREUR, "garantie « cours de la dernière séance » ≠ not stale", ok[0], not m.get("stale")))
-    calculable = nf.get("note") is not None and sym not in contestes
-    if ok[1] != calculable:
-        out.append(_inc(sym, "garantie.note", ERREUR,
-                        "garantie « note calculable, sans grandeur contestée » ≠ (note présente et non contestée)",
-                        ok[1], calculable))
+    import datetime as _dt
+
+    from pipeline.comptes_releves import comptes_releves
+    releves = comptes_releves(sym, str(m.get("generated_at") or _dt.date.today()))
+    for i, cle, nom in ((1, "annuel", "exercice"), (3, "semestriel", "semestre")):
+        if ok[i] != releves[cle]:
+            out.append(_inc(sym, f"garantie.{nom}", ERREUR,
+                            f"garantie « dernier {nom} relevé » ≠ dossier des états financiers", ok[i], releves[cle]))
     if ech is not None and ok[4] != (ech >= 100_000):
         out.append(_inc(sym, "garantie.liquidite", ERREUR, "garantie de liquidité ≠ échange médian ≥ 100 000 DH", ok[4], ech))
     return out
