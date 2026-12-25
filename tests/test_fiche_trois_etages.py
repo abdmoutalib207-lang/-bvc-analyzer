@@ -129,6 +129,8 @@ def test_quatre_sortes_de_dates_au_meme_format():
     assert 'quoi="score" d={w.fin}' in AIDES                       # score_bvc.semaine.fin
     assert "<TroisChiffres " in BREF and "<DatePER r={r}/>" in _entre("const TroisChiffres=", "const SourcesRatios=")
     assert "<DatePER r={r}/>" in COMPRENDRE
+    # 25/12/2026 : le PER TTM a sa propre case, à côté du PER de l'exercice.
+    assert "<DateTTM r={r}/>" in COMPRENDRE and SRC.count("\"PER TTM (12 mois)\",per12(r)") == 2
     assert '<DateChiffre quoi="risque" d={q.asof}/>' in _entre("const RisqueMesure=", "const TexteLong=")
     # Plus de date ISO brute (« 2026-09-29 ») sur la fiche : même format partout.
     assert "· {m.fond_asof} <b>" not in SRC and "relevés le {jjmmaaaa(m.fond_asof)}" in COMPRENDRE
