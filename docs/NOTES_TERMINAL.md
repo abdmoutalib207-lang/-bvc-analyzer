@@ -222,8 +222,7 @@ dans `terminal.src.html` par une ligne « Note : docs/NOTES_TERMINAL.md § N ».
    moteur les publie. Aucune réserve n'est créée.
 
    Réserve d'en-tête, UNE seule, la première qui existe :
-     suspendu → confiance ≤ 1 → réserve P/B → réserve BPA → rupture de
-     référence des moyennes mobiles → réserve principale de la note
+     suspendu → confiance ≤ 1 → réserve P/B → réserve BPA → réserve principale de la note
      (`reservePrincipale`) → rien. C'est la SEULE réserve principale de la
      fiche : la ligne « Réserve principale » sous le score est retirée.
    ⚠️ La suspension passe AVANT la confiance, comme au classement et sur la

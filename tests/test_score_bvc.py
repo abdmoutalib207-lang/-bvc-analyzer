@@ -162,7 +162,10 @@ def test_branchement_moteur_unique_et_lecteurs_declares():
     code = re.sub(r"#.*", "", src)
     # 17/11/2026 : deux imports du module, le score du jour puis celui de la
     # semaine close, dans cet ordre (le second remplace le premier).
-    assert len(re.findall(r"score_bvc", code)) == 2
+    # 25/12/2026 : un troisième import, `moyennes_apres_reprise`, fonction pure
+    # qui retire de la publication les moyennes que le score n'emploie pas (CMT).
+    assert len(re.findall(r"score_bvc", code)) == 3
+    assert code.count("from pipeline.score_bvc import moyennes_apres_reprise") == 1
     assert src.index("_bvc_annexer(") < src.index("annexer_bvc_semaine(")
     assert src.index("note_metier_du_run(tickers_out, passe1") < src.index("_bvc_annexer(")
     ecriture = re.compile(r"""\[\s*["']score_bvc["']\s*\]\s*=(?!=)|setdefault\(\s*["']score_bvc["']""")

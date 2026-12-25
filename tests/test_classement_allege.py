@@ -192,7 +192,7 @@ def test_donnees_insuffisantes_reste_dans_la_colonne_du_score_et_le_score_grisé
 
 def test_les_reserves_et_les_mentions_restent():
     r = _ranking()
-    for m in ("score descriptif, pas une prévision", "couv. ${s.couverture_pct} %", '"⚠ rupture"',
+    for m in ("score descriptif, pas une prévision", "couv. ${s.couverture_pct} %",
               ">~hist</span>", "OPA {px(meta(r).offre_publique.prix)} DH", "<Perime r={r}/>",
               "NON_COTE", "r.chg_alert", 'label="SUSPENDU"', 'label="REPRISE DE COTATION"',
               "perTxtR(r)", "divClassement(r.div)"):

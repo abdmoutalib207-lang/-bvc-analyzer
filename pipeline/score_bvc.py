@@ -203,8 +203,13 @@ def rupture_de_reference(ticker: str, bougies: list) -> dict | None:
     — la perte des porteurs est réelle — mais une moyenne qui mêle les deux
     régimes ne compare pas le cours à son propre passé récent. Le fait vient du
     registre `bvc_config.SUSPENSIONS` (champ `reference_impliquee`), jamais
-    d'un saut de prix. Rend {"reprise", "seances", "moyennes"} ou None ; ne
-    change AUCUN point du score (R8) : c'est une mention.
+    d'un saut de prix. Rend {"reprise", "seances", "moyennes"} ou None.
+
+    ⚠️ 25/12/2026 (demande d'Abd Moutalib : « répare le problème de rupture sur
+    CMT »). Jusque-là c'était une simple mention, et la moyenne mêlée restait
+    publiée ET notée. Ces moyennes ne sont plus calculées : absentes de
+    data.json (`moyennes_apres_reprise`) et retirées du score, comme pour un
+    titre trop récemment coté. Formule, poids et seuils inchangés.
     """
     try:
         from bvc_config import SUSPENSIONS
@@ -228,6 +233,14 @@ def rupture_de_reference(ticker: str, bougies: list) -> dict | None:
     return {"reprise": reprise, "seances": n, "moyennes": moyennes} if moyennes else None
 
 
+def moyennes_apres_reprise(ticker: str, bougies: list, ma20, ma50, ma200) -> tuple:
+    """(ma20, ma50, ma200) sans celles qui mêlent deux références de cours."""
+    rup = rupture_de_reference(ticker, bougies)
+    hors = rup["moyennes"] if rup else ()
+    return tuple(None if nom in hors else v
+                 for nom, v in (("MM20", ma20), ("MM50", ma50), ("MM200", ma200)))
+
+
 def score_titre_bvc(rec: dict, bougies: list | None) -> dict:
     """Score BVC d'un titre de data.json, depuis ses entrées publiées et ses chandelles."""
     meta = rec.get("_meta") or {}
@@ -249,8 +262,12 @@ def score_titre_bvc(rec: dict, bougies: list | None) -> dict:
     if len(mc) >= 2 and mc[-1] is not None and mc[-2] is not None:
         macd, sig, hist = mc[-1]
         hprec = mc[-2][2]
+    # Ici aussi, pas seulement à la publication : le score de la semaine
+    # recalcule ses moyennes sur les chandelles.
+    ma20, ma50, ma200 = moyennes_apres_reprise(
+        rec.get("symbol") or "", bg, rec.get("ma20"), rec.get("ma50"), rec.get("ma200"))
     out = score_bvc(
-        prix=prix, ma20=rec.get("ma20"), ma50=rec.get("ma50"), ma200=rec.get("ma200"),
+        prix=prix, ma20=ma20, ma50=ma50, ma200=ma200,
         rsi=rec.get("rsi"), macd=macd, macd_signal=sig, hist=hist, hist_prec=hprec,
         ratio_volume=m["ratio_volume"], montant_median=m["montant_median"],
         liquidite_prete=m["liquidite_prete"], roe=nour.roe_publie(rec),
@@ -258,11 +275,12 @@ def score_titre_bvc(rec: dict, bougies: list | None) -> dict:
         decision=decision, motif=motif)
     rup = rupture_de_reference(rec.get("symbol") or "", bg)
     mm = (out.get("facteurs") or {}).get("moyennes_mobiles")
-    if rup and mm and mm.get("points") is not None:
-        a, j, mo = rup["reprise"].split("-")
-        mm["rupture"] = rup
-        mm["mesure"] += (f" · ⚠ {', '.join(rup['moyennes'])} incluent des cours d'avant la reprise du "
-                         f"{mo}/{j}/{a} (référence remise à neuf par l'AMMC, {rup['seances']} séances depuis)")
+    if rup and mm:
+        a, mo, j = rup["reprise"].split("-")
+        mm["apres_reprise"] = rup
+        fen = ", ".join(f"{nom} à partir de {nom[2:]} séances" for nom in rup["moyennes"])
+        mm["mesure"] += (f" · calculées sur les seuls cours d'après la reprise du {j}/{mo}/{a} "
+                         f"({rup['seances']} séances) : {fen}")
     return out
 
 
