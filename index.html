@@ -23,6 +23,7 @@
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="graphique_masi.js"></script>
   <script src="fiche_essentiel.js"></script>
+  <script src="courbes_classement.js"></script>
   <style>
     :root{--bg:#080d1a;--bg2:#0d1829;--bg3:#0a1220;--bd:#1a2540;--text:#c8d3e8;--dim:#8892a4;--green:#00e5a0;--blue:#4db8ff;--yel:#ffd740;--red:#ff4f5a;--pur:#b388ff;--org:#ff8f00;--font:'IBM Plex Mono','Courier New',monospace;}
     *{margin:0;padding:0;box-sizing:border-box;}
@@ -65,6 +66,9 @@
        vide à 1440 px. Au-delà de 768 px, les secteurs se rangent en colonnes. */
     @media(min-width:768px){.heatmap-secteurs{column-width:340px;column-gap:24px}.heatmap-secteurs>div{break-inside:avoid}}
     @media(max-width:767px){.detail-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px}}
+    /* Petite courbe du classement (courbes_classement.js) : dans l'espace libre avant le cours. */
+    .courbe-titre{margin-left:auto;flex:0 1 96px;width:96px;min-width:56px;height:28px;overflow:visible}
+    @media(max-width:1000px){.courbe-titre{flex-basis:60px;width:60px;min-width:36px}}
     /* Fiche « l'essentiel groupé » (25/12/2026), essai sur Alliances : fiche_essentiel.js. */
     .fe{font-variant-numeric:tabular-nums;color:#c8d3e8;font-size:13px;line-height:1.45;padding:4px 2px 0}
     .fe button{text-align:left;color:inherit;font-size:13px}
@@ -238,6 +242,11 @@
          reconnaître une société sans prendre la largeur d'une colonne. */
       .classement .logo-pastille{width:26px!important;height:26px!important;font-size:12px!important}
       .classement .c-titre>div{gap:7px!important}
+      /* La courbe sur la ligne du code : le nom garde toute sa largeur dessous. */
+      .classement .c-titre>div{position:relative}
+      .classement .courbe-titre{position:absolute;right:0;top:1px;width:60px;height:20px}
+      .classement .c-titre .ligne-ticker{padding-right:62px}
+      @media(max-width:374px){.classement .courbe-titre{width:38px}.classement .c-titre .ligne-ticker{padding-right:40px}}
       .nom-societe{max-width:132px!important;font-size:12px!important}
       /* Plancher de 12 px (19/11/2026) : les mentions secondaires (OPA, couv.,
          date du cours) passent à la ligne au lieu d'élargir leur colonne. */
@@ -7475,7 +7484,9 @@ const Ranking = ({
         maxWidth: 200,
         marginTop: 1
       }
-    }, r.name)))), React.createElement("td", {
+    }, r.name)), React.createElement(CourbeTitre, {
+      sym: sym
+    }))), React.createElement("td", {
       className: "c-cours",
       style: {
         padding: "7px 8px",

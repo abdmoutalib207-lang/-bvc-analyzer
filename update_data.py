@@ -6378,6 +6378,9 @@ def run(dry_run=False, push=False, token=""):
                         f"de {_fs} fichier(s)")
         if _no:
             logger.warning(f"  OHLC : {_no} bougies élargies sur {_fo} tickers")
+        # Petites courbes du classement : tirées des chandelles définitives.
+        import courbes
+        logger.info(f"  courbes.json : {courbes.ecrire()} titres")
     except Exception as _e:
         logger.warning(f"  Candles J update : {_e}")
 

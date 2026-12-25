@@ -49,6 +49,7 @@ ECRITS_PAR_LE_MOTEUR = [
     ("pipeline/masi_history.json", "la série de l'indice"),
     ("pipeline/marche_history.json", "l'état du marché — PAS le même fichier que masi_history"),
     ("pipeline/score_history.json", "le journal des scores, dont la raison d'être est d'accumuler"),
+    ("courbes.json", "les petites courbes du classement, tirées des chandelles"),
     ("briefing.json", "la lecture de la séance, lue par l'onglet BRIEFING"),
     ("briefing_hebdo.json", "le bilan de la semaine"),
     ("briefing_mijournee.json", "la lecture de mi-journée, figée à 13h45"),
