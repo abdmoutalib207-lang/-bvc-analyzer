@@ -2652,19 +2652,15 @@ const StockChart=({r})=>{
     fetchChart(sym,rangeMap[period]||"3mo").then(c=>{
       if(!alive)return;
       if(c){
-        // Injecter la bougie du jour si la dernière candle est antérieure à aujourd'hui
-        const cur=r.price||r.prix||0;
-        if(c.length>0&&cur>0){
-          const now=new Date(maroc().toLocaleString("en-US",{timeZone:"UTC"}));
-          const todayStr=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-          const todayStart=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
-          const lastCandle=c[c.length-1];
-          const lastDate=new Date(lastCandle.x);
-          const lastDateStr=`${lastDate.getUTCFullYear()}-${String(lastDate.getUTCMonth()+1).padStart(2,"0")}-${String(lastDate.getUTCDate()).padStart(2,"0")}`;
-          if(lastDateStr<todayStr&&now.getDay()!==0&&now.getDay()!==6){
-            const prevClose=lastCandle.y[3];
-            const openPrice=r.open||r.ouverture||prevClose;
-            c.push({x:todayStart,y:[+openPrice.toFixed(2),+Math.max(openPrice,cur).toFixed(2),+Math.min(openPrice,cur).toFixed(2),+cur.toFixed(2)],vol:r.vol||0,live:true});
+        /* 25/12/2026 : la bougie ajoutée porte la SÉANCE du cours publié
+           (prix_asof), jamais la date du jour — sinon un jour sans cotation
+           s'en voyait inventer une. */
+        const cur=r.price||r.prix||0,asof=meta(r).asof;
+        if(c.length>0&&cur>0&&asof){
+          const derniere=c[c.length-1];
+          if(asof>toDate(derniere.x)){
+            const o=r.open||r.ouverture||derniere.y[3];
+            c.push({x:Date.parse(asof),y:[+o.toFixed(2),+Math.max(o,cur).toFixed(2),+Math.min(o,cur).toFixed(2),+cur.toFixed(2)],vol:r.vol||0,live:true});
           }
         }
         setLiveCandles(c);setIsLive(true);
@@ -2674,7 +2670,7 @@ const StockChart=({r})=>{
       }
     }).catch(()=>{if(alive){setLiveCandles([]);setEtat("vide");setSerieDe(sym+"|"+period);}});
     return()=>{alive=false;};
-  },[sym,period,r.live,r.price,r.vol]);
+  },[sym,period,r.live,r.price,r.vol,meta(r).asof]);
 
   useEffect(()=>{
     [chartMain,chartMacd].forEach(ref=>{if(ref.current){ref.current.remove();ref.current=null;}});
@@ -2764,7 +2760,7 @@ const StockChart=({r})=>{
       const val=x=>`<span style="color:${col}">${fmtPrixFR(x)}</span>`;
       const lc=coursDe(r),enSeance=k===n-1&&lc.etat!=="cloture"&&lc.etat!=="inconnu"&&d.time===lc.asof;
       refTooltip.current.innerHTML=
-        `<div><b style="color:#fff;font-size:13px">${tk(r)}</b> <span style="color:#8892a4">${r.name?"· "+r.name:""} · J · ${dateFR(d.time)}${candles[k].live?" · en séance":""}</span></div>`+
+        `<div><b style="color:#fff;font-size:13px">${tk(r)}</b> <span style="color:#8892a4">${r.name?"· "+r.name:""} · J · ${dateFR(d.time)}${candles[k].live&&getMarketStatus().isOpen&&d.time===maroc().toISOString().slice(0,10)?" · en séance":""}</span></div>`+
         `<div>${lab("O")} ${val(d.open)}&nbsp; ${lab("H")} ${val(d.high)}&nbsp; ${lab("B")} ${val(d.low)}&nbsp; ${lab(enSeance?"Dernier":"C")} ${val(d.close)}`+
         (dv!=null?`&nbsp; <span style="color:${cv}">${dv>=0?"+":""}${fmtPrixFR(dv)} (${dp>=0?"+":""}${dp.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})} %)</span>`:"")+`</div>`+
         `<div>${lab("Vol")} <span style="color:${col}">${fmtVolFR(v)}</span></div>`+
