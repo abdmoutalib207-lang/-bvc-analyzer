@@ -64,8 +64,6 @@ const nb2MASI = v => Math.abs(v).toLocaleString("fr-FR", { minimumFractionDigits
    news.json, avec leur source et leur heure — des titres de presse, pas
    une lecture du terminal. ⚠️ « bvc » porte aussi des articles de la
    bourse de Tunis (Ilboursa, relevé le 18/12/2026) : ils sont écartés. */
-const montantMASI = dh => dh == null || !isFinite(dh) ? "—"
-  : dh >= 1e6 ? `${(dh / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} M DH` : `${Math.round(dh).toLocaleString("fr-FR")} DH`;
 const heureMASI = iso => { try { return maroc(iso).toLocaleString("fr-FR", { timeZone: "UTC", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
 
 function ApercuMASI({ masi, serie, i0 }) {
@@ -78,6 +76,9 @@ function ApercuMASI({ masi, serie, i0 }) {
   const lignes = [];
   const m = masi || {};
   if (m.veille != null) lignes.push(ligne("Clôture précédente", fmtPrixFR(m.veille), null, m.veille_asof ? `(${dateFR(m.veille_asof)})` : ""));
+  // L'en-tête s'efface quand le graphique est ouvert (25/12/2026) : ce qu'il était seul à dire vient ici.
+  const pctMASI = v => `${signeMASI(v)}${nb2MASI(v)} %`, teinteMASI = v => v >= 0 ? MASI_HAUSSE : MASI_BAISSE;
+  if (m.ytd_pct != null) lignes.push(ligne("Depuis janvier", pctMASI(m.ytd_pct), teinteMASI(m.ytd_pct)));
   const tot = (m.hausses || 0) + (m.baisses || 0) + (m.inchanges || 0);
   const barre = tot > 0 && h("div", { key: "barre", style: { padding: "10px 0", borderBottom: "1px solid #1c2230" } },
     h("div", { style: { display: "flex", justifyContent: "space-between", fontSize: 14, marginBottom: 6 } },
@@ -91,7 +92,7 @@ function ApercuMASI({ masi, serie, i0 }) {
       h("div", { style: { width: `${100 * (m.inchanges || 0) / tot}%`, background: "#5a6478" } }),
       h("div", { style: { width: `${100 * m.baisses / tot}%`, background: MASI_BAISSE } })));
   if (barre) lignes.push(barre);
-  if (m.volume_mad != null) lignes.push(ligne("Volume (marché central)", montantMASI(m.volume_mad)));
+  if (m.volume_mad != null) lignes.push(ligne("Volume (marché central)", montantEntier(m.volume_mad)));
   if (m.transactions != null) lignes.push(ligne("Transactions", m.transactions.toLocaleString("fr-FR")));
   const m20 = m.masi20;
   if (m20 && m20.value != null) {
@@ -99,6 +100,7 @@ function ApercuMASI({ masi, serie, i0 }) {
     lignes.push(ligne("MASI 20", fmtPrixFR(m20.value), null,
       `${c == null ? "" : `${signeMASI(c)}${nb2MASI(c)} %`}${m20.asof && m.asof && m20.asof !== m.asof ? ` ⚠ ${dateFR(m20.asof)}` : ""}`,
       c == null ? null : c >= 0 ? MASI_HAUSSE : MASI_BAISSE));
+    if (m20.ytd_pct != null) lignes.push(ligne("MASI 20 depuis janvier", pctMASI(m20.ytd_pct), teinteMASI(m20.ytd_pct)));
   }
   if (serie && serie.length > 1) {
     const vue = serie.slice(i0);

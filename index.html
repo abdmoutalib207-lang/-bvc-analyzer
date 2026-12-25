@@ -78,7 +78,10 @@
     .fe .etoile{font-size:20px;min-width:32px;min-height:44px;text-align:center}
     .fe-date{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:8px}
     .fe-reserve{font-size:12px;margin-top:6px}
-    .fe-graphique{margin-top:10px}
+    .fe-avis{margin-top:6px;font-size:12px;color:#c8d3e8;line-height:1.5;overflow-wrap:anywhere}
+    .fe-avis summary{cursor:pointer;color:#ffb74d;min-height:32px;display:flex;align-items:center}
+    .fe-avis p{margin:0 0 6px}
+    .fe-graphique{margin:10px 0 14px}
     .fe-an{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#8892a4;margin:8px 0 18px}
     .fe-an div{flex:0 0 100%;height:4px;border-radius:2px;background:#1a2540;position:relative;margin-bottom:8px}
     .fe-an i{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#4db8ff;border:2px solid #080d1a}
@@ -90,7 +93,7 @@
     .fe-s{grid-column:1/-1;font-size:11.5px;color:#8892a4;display:flex;justify-content:space-between;gap:8px}
     .fe u,.fe-src{text-decoration:none;color:#4db8ff;font-size:11.5px}.fe-src{border-bottom:1px dotted #4db8ff}
     .fe-note{font-size:12px;color:#c8d3e8;background:#0d1829;border-radius:6px;padding:8px 10px;margin:2px 0 6px;white-space:pre-line;overflow-wrap:anywhere}
-    .fe-deux{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:16px;margin:4px 0 6px}.fe-deux .fe-l{font-size:12px}
+    .fe-deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px;margin:4px 0 6px}.fe-deux .fe-l{font-size:12px}
     .fe-barres{display:flex;gap:7px;align-items:flex-end;margin-top:6px}.fe-barres div{flex:1;min-width:0;text-align:center;font-size:11px;line-height:1.35;color:#8892a4}
     .fe-barres i{display:block;background:#1f3357;border-radius:2px 2px 0 0;margin-bottom:3px}.fe-barres i.der{background:#4db8ff}.fe-barres i.neg{background:none;border:1px dashed #8892a4}
     .fe-barres b{display:block;color:#c8d3e8;font-weight:600}
@@ -103,9 +106,9 @@
     .fe-score>button>.fe-fiab{flex:0 0 auto;margin-left:auto;text-align:right}.fe-score>button>u{font-size:18px}
     .fe-score-detail{padding:0 10px 10px}
     .fe-sources{background:#0d1829;border-radius:8px;padding:12px;font-size:12px;color:#8892a4;line-height:1.5}.fe-sources p{margin:6px 0}
-    .fiche-pilote .pli>summary{background:none!important;border:0!important;border-top:1px solid #16213a!important;border-radius:0!important;padding:8px 2px!important}
-    .fiche-pilote .pli-fleche{order:2;font-size:15px}
-    @media(max-width:767px){.fiche-pilote .fiche-note,.fiche-pilote .etage{gap:0!important}.fiche-pilote .detail-grid{gap:0!important}}
+    .fiche-groupee .pli>summary{background:none!important;border:0!important;border-top:1px solid #16213a!important;border-radius:0!important;padding:8px 2px!important}
+    .fiche-groupee .pli-fleche{order:2;font-size:15px}
+    @media(max-width:767px){.fiche-groupee .fiche-note,.fiche-groupee .etage{gap:0!important}.fiche-groupee .detail-grid{gap:0!important}}
     /* Fiche en trois étages (19/11/2026) : le graphique ouvre l'étage « Détail »,
        il n'a plus à remonter par `order`. Plis du téléphone : flèche seule. */
     .pli>summary{list-style:none}
@@ -387,7 +390,7 @@
        d'Abd Moutalib : « une ouverture comme Netflix ». */
     .rangee{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;
       scrollbar-width:thin;scrollbar-color:#1a2540 transparent;-webkit-overflow-scrolling:touch;}
-    .tuile{flex:0 0 168px;scroll-snap-align:start;background:#0d1829;border:1px solid #1a2540;border-radius:10px;
+    .tuile{flex:0 0 168px;width:168px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start;background:#0d1829;border:1px solid #1a2540;border-radius:10px;
       padding:12px;cursor:pointer;text-align:left;font-family:var(--font);color:#c8d3e8;
       transition:transform var(--t-court) var(--ease),border-color var(--t-court) var(--ease),box-shadow var(--t-court) var(--ease);}
     .tuile:hover{transform:translateY(-3px) scale(1.03);border-color:rgba(77,184,255,.45);
@@ -484,7 +487,8 @@
 <body>
 <div id="root"><div id="loading-msg" style="min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:#080d1a;font-family:'IBM Plex Mono',monospace"><img src="assets/marque/taureau-128.png" alt="" width="64" height="64" style="display:block"/><div style="color:#00e5a0;font-size:18px;font-weight:700;letter-spacing:3px">BVC ANALYZER</div><div style="color:#8892a4;font-size:12px">Chargement en cours…</div><div class="sq" style="width:min(520px,86vw);height:120px;margin-top:8px"></div><div class="sq" style="width:min(520px,86vw);height:56px"></div><div id="cdn-err" style="display:none;color:#ff4f5a;font-size:11px;max-width:400px;text-align:center">Erreur de chargement des scripts (CDN). Vérifiez votre connexion et rechargez la page.</div></div></div>
 <script>setTimeout(function(){var e=document.getElementById('loading-msg');if(e&&e.parentNode.children.length===1){var c=document.getElementById('cdn-err');if(c)c.style.display='block';}},8000);</script>
-<script>const {
+<script>function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+const {
   useState,
   useEffect,
   useMemo,
@@ -1718,6 +1722,7 @@ const correspondTitre = (x, q) => {
 };
 const CODES_BVC = {};
 const codeDe = s => CODES_BVC[s] || s;
+const sansNom = t => typeof t === "string" ? t.replace(/ selon [A-ZÀ-Ý][a-zà-ÿ]+ [A-ZÀ-Ý][a-zà-ÿ]+/g, "") : t;
 const meta = r => {
   const m = r && r._meta || null;
   return m ? {
@@ -2236,7 +2241,6 @@ const coursDe = r => {
   const m = meta(r);
   return libelleCours(m, m.generated_at, new Date());
 };
-const heureCours = r => coursDe(r).complet;
 const Repli = ({
   titre,
   children
@@ -2269,6 +2273,18 @@ const Repli = ({
     padding: "6px 0 2px"
   }
 }, children));
+const SOURCES_FOND = {
+  faits_ammc: "faits financiers relevés page par page dans les comptes déposés à l'AMMC",
+  bpa_calcule: "bénéfice par action calculé sur les comptes déposés à l'AMMC",
+  calculee_recoupee: "cours × nombre d'actions, recoupé avec la capitalisation servie par la source",
+  calculee_bourse_officielle: "cours du jour × nombre officiel d'actions de la Bourse de Casablanca (liste des émetteurs)",
+  calculee_actions_introduction: "cours du jour × nombre d'actions après l'introduction en bourse (note d'opération visée par l'AMMC)",
+  servie: "capitalisation servie par la source de cotation (dernier recours)"
+};
+const txtCapital = r => {
+  const c = r.per_capital;
+  return `${fmt(c.valeur, 1).replace(".", ",")} avec les ${c.actions.toLocaleString("fr-FR")} actions actuelles (${c.actions_avant.toLocaleString("fr-FR")} avant l'augmentation de capital du ${dateFait(c.date)}).`;
+};
 const InfoCellule = ({
   texte
 }) => {
@@ -2306,18 +2322,6 @@ const InfoCellule = ({
       whiteSpace: "pre-line"
     }
   }, texte));
-};
-const SOURCES_FOND = {
-  faits_ammc: "faits financiers relevés page par page dans les comptes déposés à l'AMMC",
-  bpa_calcule: "bénéfice par action calculé sur les comptes déposés à l'AMMC",
-  calculee_recoupee: "cours × nombre d'actions, recoupé avec la capitalisation servie par la source",
-  calculee_bourse_officielle: "cours du jour × nombre officiel d'actions de la Bourse de Casablanca (liste des émetteurs)",
-  calculee_actions_introduction: "cours du jour × nombre d'actions après l'introduction en bourse (note d'opération visée par l'AMMC)",
-  servie: "capitalisation servie par la source de cotation (dernier recours)"
-};
-const txtCapital = r => {
-  const c = r.per_capital;
-  return `${fmt(c.valeur, 1).replace(".", ",")} avec les ${c.actions.toLocaleString("fr-FR")} actions actuelles (${c.actions_avant.toLocaleString("fr-FR")} avant l'augmentation de capital du ${dateFait(c.date)}).`;
 };
 const explRatio = (cle, r, price) => {
   const src = x => SOURCES_FOND[x] || x || "source non précisée";
@@ -2411,131 +2415,6 @@ const reserveEnTete = r => {
     long: rp.length > 60
   };
   return null;
-};
-const EnTeteEssentiel = ({
-  r,
-  seance
-}) => {
-  const m = meta(r);
-  const [ouvert, setOuvert] = useState(false);
-  const ancien = m.stale || !!m.asof && !!seance && m.asof < seance;
-  const lc = coursDe(r);
-  const dh = r.echange_dh;
-  const res = reserveEnTete(r);
-  const fort = {
-    color: "#e8eef8",
-    fontWeight: 600
-  };
-  return React.createElement("div", {
-    className: "fiche-essentiel",
-    style: {
-      textAlign: "left",
-      margin: "10px 0 12px",
-      padding: "8px 10px",
-      background: "rgba(8,13,26,.55)",
-      border: "1px solid #1a2540",
-      borderRadius: 6,
-      fontSize: 12.5,
-      lineHeight: 1.5,
-      color: "#8892a4",
-      fontVariantNumeric: "tabular-nums"
-    }
-  }, React.createElement("div", {
-    "data-essentiel": "date",
-    "data-date": "cours",
-    title: heureCours(r)
-  }, !m.asof ? React.createElement("span", {
-    style: {
-      color: "#ffd740",
-      fontWeight: 700
-    }
-  }, "\u26A0 date du cours inconnue") : ancien ? React.createElement(Perime, {
-    r: r,
-    force: true,
-    prefixe: lc.etat === "cloture" ? "clôture du " : "cours du ",
-    sz: 12.5,
-    ml: 0
-  }) : React.createElement(Terme, {
-    id: "cours_seance",
-    nu: true
-  }, React.createElement("span", {
-    style: fort
-  }, lc.complet))), React.createElement("div", {
-    "data-essentiel": "montant",
-    style: {
-      marginTop: 4
-    }
-  }, dh != null && isFinite(dh) && dh > 0 ? React.createElement(React.Fragment, null, React.createElement("span", {
-    style: fort
-  }, montantEntier(dh)), " ", React.createElement(Terme, {
-    id: "liquidite"
-  }, "\xE9chang\xE9s"), ancien && m.asof ? ` le ${jjmm(m.asof)}` : "") : React.createElement("span", {
-    style: {
-      color: "#c8d3e8"
-    }
-  }, "non \xE9chang\xE9 ce jour")), res && React.createElement("div", {
-    "data-essentiel": "reserve",
-    style: {
-      marginTop: 6,
-      paddingTop: 6,
-      borderTop: "1px solid #1a2540"
-    }
-  }, res.long ? React.createElement("button", {
-    type: "button",
-    onClick: () => setOuvert(o => !o),
-    "aria-expanded": ouvert,
-    title: res.texte,
-    style: {
-      display: "block",
-      width: "100%",
-      textAlign: "left",
-      minHeight: 44,
-      padding: "2px 0",
-      fontSize: 12,
-      lineHeight: 1.45,
-      fontFamily: "var(--font)",
-      cursor: "pointer"
-    }
-  }, React.createElement("span", {
-    style: {
-      display: "block",
-      fontSize: 10,
-      color: "#8892a4",
-      letterSpacing: 1,
-      textTransform: "uppercase"
-    }
-  }, "R\xE9serve sur ", res.sur), React.createElement("span", {
-    style: {
-      color: res.c,
-      overflowWrap: "anywhere",
-      ...(ouvert ? {
-        display: "block"
-      } : {
-        display: "-webkit-box",
-        WebkitLineClamp: 2,
-        WebkitBoxOrient: "vertical",
-        overflow: "hidden"
-      })
-    }
-  }, "\u26A0 ", res.texte), React.createElement("span", {
-    style: {
-      display: "block",
-      fontSize: 10.5,
-      color: "#4db8ff",
-      marginTop: 2
-    }
-  }, ouvert ? "réduire" : "lire en entier")) : React.createElement("span", {
-    style: {
-      fontSize: 13,
-      fontWeight: 600,
-      color: res.c
-    }
-  }, res.c === "#8892a4" ? "" : "⚠ ", res.texte, res.sur ? React.createElement("span", {
-    style: {
-      fontWeight: 400,
-      color: "#8892a4"
-    }
-  }, " (sur ", res.sur, ")") : null)));
 };
 const precisionGarantie = (critere, lc) => /dernière séance/i.test(critere || "") && lc && (lc.etat === "seance" || lc.etat === "attente") ? lc.etat === "seance" ? `cours de la séance, relevé à ${lc.heure} (différé)` : `cours de la séance du ${lc.asof.slice(8, 10)}/${lc.asof.slice(5, 7)}, relevé à ${lc.heure} : clôture non publiée` : null;
 const DetailConfiance = ({
@@ -2777,6 +2656,7 @@ const GABARIT_MASI = {
 };
 const CarteIndices = ({
   masi,
+  vue,
   gabarit = false,
   avant = null,
   apres = null
@@ -2817,6 +2697,10 @@ const CarteIndices = ({
       localStorage.setItem("bvc_masi_graphe", graphe ? "1" : "0");
     } catch {}
   }, [graphe]);
+  const [ici, setIci] = useState(false);
+  useEffect(() => setIci(false), [vue]);
+  const ouvert = !gabarit && (vue === "accueil" ? graphe : ici);
+  const basculer = () => vue === "accueil" ? setGraphe(v => !v) : setIci(v => !v);
   const [plus, setPlus] = useState(() => {
     try {
       return localStorage.getItem("bvc_indices_plus") === "1";
@@ -2868,7 +2752,7 @@ const CarteIndices = ({
     "aria-busy": gabarit || undefined
   }, React.createElement("div", {
     className: "indices-ligne"
-  }, React.createElement("span", {
+  }, !ouvert && React.createElement(React.Fragment, null, React.createElement("span", {
     style: {
       whiteSpace: "nowrap",
       display: "inline-flex",
@@ -2923,14 +2807,14 @@ const CarteIndices = ({
       fontSize: 12,
       color: "#ff8f00"
     }
-  }, "\u26A0 ", jj(m20.asof))), plus && masi.hausses != null && masi.baisses != null && tot > 0 && React.createElement("span", null, largeur), avant, React.createElement("span", {
+  }, "\u26A0 ", jj(m20.asof))), plus && masi.hausses != null && masi.baisses != null && tot > 0 && React.createElement("span", null, largeur)), avant, React.createElement("span", {
     style: {
       marginLeft: "auto",
       display: "inline-flex",
       gap: 6,
       alignItems: "center"
     }
-  }, React.createElement("button", {
+  }, !ouvert && React.createElement("button", {
     onClick: () => setPlus(v => !v),
     "aria-expanded": plus,
     title: plus ? "Masquer le MASI 20 et la largeur du marché" : "Afficher le MASI 20 et la largeur du marché",
@@ -2946,20 +2830,40 @@ const CarteIndices = ({
       color: plus ? "#4db8ff" : "#8892a4"
     }
   }, "MASI 20 ", plus ? "▴" : "▾"), React.createElement("button", {
-    onClick: () => setGraphe(v => !v),
+    onClick: basculer,
     title: "Graphique du MASI",
     "aria-label": "Graphique du MASI",
+    "aria-expanded": ouvert,
     style: {
       fontSize: 12,
       padding: "0 8px",
       borderRadius: 3,
       fontFamily: "var(--font)",
       flex: "0 0 auto",
-      background: graphe ? "rgba(77,184,255,.15)" : "transparent",
-      border: `1px solid ${graphe ? "rgba(77,184,255,.4)" : "#1a2540"}`,
-      color: graphe ? "#4db8ff" : "#8892a4"
+      background: ouvert ? "rgba(77,184,255,.15)" : "transparent",
+      border: `1px solid ${ouvert ? "rgba(77,184,255,.4)" : "#1a2540"}`,
+      color: ouvert ? "#4db8ff" : "#8892a4"
     }
-  }, "\uD83D\uDCC8"), apres)), React.createElement("div", {
+  }, "\uD83D\uDCC8"), apres)), ouvert ? React.createElement("div", {
+    className: "carte-ind",
+    style: {
+      gridColumn: "1/-1",
+      textAlign: "right"
+    }
+  }, React.createElement("button", {
+    onClick: basculer,
+    "aria-expanded": true,
+    style: {
+      fontSize: 12,
+      padding: "4px 12px",
+      borderRadius: 4,
+      cursor: "pointer",
+      fontFamily: "var(--font)",
+      background: "rgba(77,184,255,.15)",
+      border: "1px solid rgba(77,184,255,.4)",
+      color: "#4db8ff"
+    }
+  }, "\uD83D\uDCC8 Masquer le graphique")) : React.createElement(React.Fragment, null, React.createElement("div", {
     className: "carte-ind",
     style: carte
   }, React.createElement("div", {
@@ -2980,7 +2884,7 @@ const CarteIndices = ({
       color: "#8892a4"
     }
   }, "s\xE9ance du ", jj(masi.asof)), React.createElement("button", {
-    onClick: () => setGraphe(v => !v),
+    onClick: basculer,
     title: "Graphique du MASI",
     style: {
       marginLeft: "auto",
@@ -2990,11 +2894,11 @@ const CarteIndices = ({
       borderRadius: 3,
       cursor: "pointer",
       fontFamily: "var(--font)",
-      background: graphe ? "rgba(77,184,255,.15)" : "transparent",
-      border: `1px solid ${graphe ? "rgba(77,184,255,.4)" : "#1a2540"}`,
-      color: graphe ? "#4db8ff" : "#8892a4"
+      background: ouvert ? "rgba(77,184,255,.15)" : "transparent",
+      border: `1px solid ${ouvert ? "rgba(77,184,255,.4)" : "#1a2540"}`,
+      color: ouvert ? "#4db8ff" : "#8892a4"
     }
-  }, "\uD83D\uDCC8 ", graphe ? "Masquer" : "Graphique"), masi.stale && React.createElement("span", {
+  }, "\uD83D\uDCC8 Graphique"), masi.stale && React.createElement("span", {
     title: `Indice de la séance du ${masi.asof || "?"} — la source ne l'a pas rafraîchi`,
     style: {
       fontSize: 9,
@@ -3158,7 +3062,7 @@ const CarteIndices = ({
       color: "#e8eef8",
       fontSize: 14
     }
-  }, volume))), graphe && !gabarit && React.createElement("div", {
+  }, volume)))), ouvert && React.createElement("div", {
     style: {
       gridColumn: "1/-1",
       minWidth: 0
@@ -5854,46 +5758,80 @@ const Intro = () => {
 };
 const Tuile = ({
   r,
+  score,
   ligne,
   onClick
 }) => {
-  const chg = r?.chg;
-  const c = chg > 0 ? "#00e5a0" : chg < 0 ? "#ff4f5a" : "#8892a4";
+  const chg = r?.chg,
+    image = LOGOS.has(r.symbol);
+  const c = chg > 0 ? "#00e5a0" : chg < 0 ? "#ff4f5a" : "#8892a4",
+    coupe = {
+      whiteSpace: "nowrap",
+      overflow: "hidden",
+      textOverflow: "ellipsis"
+    };
   return React.createElement("button", {
     className: "tuile",
-    onClick: onClick
+    onClick: onClick,
+    "aria-label": `${tk(r)} — ${r.name}`
   }, React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
       gap: 8,
-      marginBottom: 10
+      marginBottom: 10,
+      minHeight: 36
     }
   }, React.createElement(CompanyLogo, {
     sym: tk(r),
     logo: r.symbol,
     sector: r.sector,
-    size: 30
+    size: 34
   }), React.createElement("div", {
     style: {
-      minWidth: 0
+      minWidth: 0,
+      flex: "1 1 0"
     }
-  }, React.createElement("div", {
+  }, image && React.createElement("div", {
     style: {
       fontWeight: 700,
       color: "#e6edf7",
       fontSize: 13
     }
-  }, tk(r)), React.createElement("div", {
-    style: {
+  }, tk(r)), (image || r.name !== tk(r)) && React.createElement("div", {
+    style: image ? {
       fontSize: 10,
       color: "#8892a4",
-      whiteSpace: "nowrap",
-      overflow: "hidden",
-      textOverflow: "ellipsis",
-      maxWidth: 100
+      ...coupe
+    } : {
+      fontSize: 12,
+      fontWeight: 700,
+      color: "#e6edf7",
+      lineHeight: 1.3
     }
-  }, r.name))), React.createElement("div", {
+  }, r.name))), ligne ? React.createElement("div", {
+    style: {
+      fontSize: 11,
+      color: "#c8d3e8",
+      lineHeight: 1.45
+    }
+  }, ligne) : score ? React.createElement("div", {
+    style: {
+      display: "flex",
+      alignItems: "baseline",
+      gap: 6
+    }
+  }, React.createElement("b", {
+    style: {
+      fontSize: 18,
+      color: couleurChiffre(r)
+    }
+  }, exactBVC(valeurBVC(r))), React.createElement("span", {
+    style: {
+      fontSize: 11,
+      color: "#8892a4"
+    }
+  }, "sur 100")) : React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "baseline",
@@ -5911,16 +5849,7 @@ const Tuile = ({
       fontWeight: 700,
       color: c
     }
-  }, chg == null ? "—" : `${chg > 0 ? "+" : ""}${fmt(chg)} %`)), ligne && React.createElement("div", {
-    style: {
-      fontSize: 10.5,
-      color: "#8892a4",
-      marginTop: 8,
-      lineHeight: 1.4,
-      height: 30,
-      overflow: "hidden"
-    }
-  }, ligne));
+  }, chg == null ? "—" : `${chg > 0 ? "+" : ""}${fmt(chg)} %`)));
 };
 const RechercheAccueil = ({
   rows,
@@ -5953,7 +5882,7 @@ const RechercheAccueil = ({
       if (e.key === "Enter" && res[0]) aller(res[0].symbol);
       if (e.key === "Escape") setQ("");
     },
-    placeholder: "Rechercher un titre \u2014 code ou soci\xE9t\xE9",
+    placeholder: "Chercher un code ou une soci\xE9t\xE9",
     "aria-label": "Rechercher un titre depuis l'accueil",
     autoComplete: "off",
     spellCheck: false,
@@ -6076,6 +6005,8 @@ const Rangee = ({
       color: "#4db8ff",
       fontSize: 12,
       cursor: "pointer",
+      whiteSpace: "nowrap",
+      flex: "0 0 auto",
       fontFamily: "var(--font)"
     }
   }, "Tout voir \u203A")), React.createElement("div", {
@@ -6103,16 +6034,20 @@ const Accueil = ({
   const baisses = [...frais].filter(r => r.chg < 0).sort((a, b) => a.chg - b.chg).slice(0, 10);
   const notes = [...rows].filter(r => meta(r).conf >= 2 && valeurBVC(r) != null).sort((a, b) => valeurBVC(b) - valeurBVC(a)).slice(0, 10);
   const a = b && b.a_surveiller || {};
-  const surv = [...(a.a_publie || []), ...(a.a_bouge || [])].filter(z => par[z.symbol]);
+  const surv = [...(a.a_publie || []), ...(a.a_bouge || [])].map(z => ({
+    ...z,
+    criteres: (z.criteres || []).filter(c => c.code !== "variation")
+  })).filter(z => par[z.symbol] && z.criteres.length);
+  const finScore = notes.length && notes[0].score_bvc.semaine ? notes[0].score_bvc.semaine.fin : null;
   const favs = rows.filter(r => fav.includes(r.symbol || r.ticker));
   const red = b && b.redaction && b.redaction.texte;
-  const premier = red ? red.split(/\n\s*\n/).map(x => x.replace(/^#+\s*/, "").trim()).filter(x => x && !/^l'essentiel$/i.test(x))[0] : null;
-  const t = (r, ligne) => React.createElement(Tuile, {
+  const premier = red ? (red.split(/\n\s*\n/).map(x => x.replace(/^#+\s*/, "").trim()).filter(x => x && !/^l'essentiel$/i.test(x))[0] || "").replace(/^L'essentiel\. /, "") : null;
+  const t = (r, p) => React.createElement(Tuile, _extends({
     key: r.symbol,
-    r: r,
-    ligne: ligne,
+    r: r
+  }, p, {
     onClick: () => ouvrir(r.symbol)
-  });
+  }));
   return React.createElement("div", null, React.createElement(RechercheAccueil, {
     rows: rows,
     ouvrir: ouvrir
@@ -6166,13 +6101,13 @@ const Accueil = ({
     titre: "Chargement de l'accueil"
   }), React.createElement(Rangee, {
     titre: "Crit\xE8res remplis aujourd'hui",
-    sous: "crit\xE8res mesur\xE9s",
     vers: "briefing",
     setTab: setTab,
-    items: surv.map(z => t(par[z.symbol], (z.criteres || []).map(c => c.texte).join(" · ")))
+    items: surv.map(z => t(par[z.symbol], {
+      ligne: z.criteres.map(c => c.texte).join(" · ")
+    }))
   }), React.createElement(Rangee, {
     titre: "Plus fortes hausses",
-    sous: "s\xE9ance du jour",
     vers: "ranking",
     tri: "var",
     setSort: setSort,
@@ -6180,7 +6115,6 @@ const Accueil = ({
     items: hausses.map(r => t(r))
   }), React.createElement(Rangee, {
     titre: "Plus fortes baisses",
-    sous: "s\xE9ance du jour",
     vers: "ranking",
     tri: "var_asc",
     setSort: setSort,
@@ -6188,12 +6122,14 @@ const Accueil = ({
     items: baisses.map(r => t(r))
   }), React.createElement(Rangee, {
     titre: "Score BVC le plus \xE9lev\xE9",
-    sous: "descriptif, pas une pr\xE9vision \xB7 confiance \u2265 2",
+    sous: `${finScore ? `semaine close le ${jjmm(finScore)} · ` : ""}descriptif, pas une prévision`,
     vers: "ranking",
     tri: "bvc",
     setSort: setSort,
     setTab: setTab,
-    items: notes.map(r => t(r, `Score BVC ${exactBVC(valeurBVC(r))}/100 · ${trancheBVC(r).plage}`))
+    items: notes.map(r => t(r, {
+      score: true
+    }))
   }), React.createElement(Rangee, {
     titre: "Mes favoris",
     vers: "watchlist",
@@ -6629,6 +6565,7 @@ const Header = ({
     }
   }, fetchErr === "rafraichissement" ? "⚠ Rafraîchissement impossible — dernières données chargées conservées" : "⚠ Données indisponibles, réessayez")), masi ? React.createElement(CarteIndices, {
     masi: masi,
+    vue: tab,
     avant: badge,
     apres: actualiser
   }) : React.createElement(CarteIndices, {
@@ -7585,7 +7522,7 @@ const Ranking = ({
     }, meta(r).susp ? React.createElement(Terme, {
       id: "suspendu",
       nu: true,
-      detail: meta(r).suspMotif || undefined
+      detail: sansNom(meta(r).suspMotif) || undefined
     }, meta(r).statut_juridique ? React.createElement(Chip, {
       wrap: true,
       label: meta(r).statut_juridique.toUpperCase(),
@@ -10882,7 +10819,9 @@ const ScoreBVC = ({
       letterSpacing: 1,
       textTransform: "uppercase"
     }
-  }, sansValeur ? "Composition du Score BVC" : "Score BVC", " ", React.createElement("span", {
+  }, sansValeur ? React.createElement(React.Fragment, null, "Composition du ", React.createElement(Terme, {
+    id: "score_bvc"
+  }, "Score BVC")) : "Score BVC", " ", React.createElement("span", {
     style: {
       color: ok ? "#c8d3e8" : "#ffd740"
     }
@@ -11546,7 +11485,7 @@ const ASavoir = ({
       lineHeight: 1.45
     }
   }, React.createElement(TexteLong, {
-    t: f.texte,
+    t: sansNom(f.texte),
     n: 280
   })), f.historique && React.createElement("div", {
     className: "historique-predecesseur",
@@ -12635,212 +12574,6 @@ const arreteComptes = r => {
     texte: b
   } : null;
 };
-const DatePER = ({
-  r
-}) => {
-  if (r.pe == null && !perNS(r.pe, bpaPER(r))) return null;
-  const a = arreteComptes(r);
-  return React.createElement("div", null, a && a.texte ? React.createElement("span", {
-    className: "date-chiffre",
-    "data-date": "comptes",
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      lineHeight: 1.35
-    }
-  }, React.createElement(Terme, {
-    id: "date_arrete"
-  }, "comptes"), " : ", a.texte) : React.createElement(DateChiffre, {
-    quoi: "comptes",
-    d: a && a.d
-  }));
-};
-const DateTTM = ({
-  r
-}) => React.createElement("div", null, React.createElement(DateChiffre, {
-  quoi: "comptes",
-  d: (/\d{4}-\d{2}-\d{2}/.exec(r.pe_12m_base) || [])[0]
-}));
-const TroisChiffres = ({
-  r,
-  price
-}) => {
-  const [ex, setEx] = useState(null);
-  const cases = [["pe", libPER(r), perTxtR(r), !!perNSr(r)], ...(per12(r) ? [["pe12", "PER TTM (12 mois)", per12(r), !!per12NS(r)]] : []), ["div", "Rendement du dividende", divFiche(r.div), false], ["cap", "Capitalisation", r.cap ? fmtM(r.cap) : "—", false]];
-  const texte = ex ? explRatio(ex, r, price) : null;
-  return React.createElement("div", {
-    className: "trois-chiffres",
-    style: {
-      marginTop: 8
-    }
-  }, React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: `repeat(${cases.length === 4 ? 2 : 3},minmax(0,1fr))`,
-      gap: 6
-    }
-  }, cases.map(([cle, lib, val, ns]) => {
-    const t = explRatio(cle, r, price);
-    const terme = {
-      pe: "per",
-      pe12: "per",
-      div: "rendement",
-      cap: "capitalisation"
-    }[cle];
-    return React.createElement("div", {
-      key: cle,
-      "data-chiffre": cle,
-      style: {
-        background: "#0a1220",
-        borderRadius: 4,
-        padding: "6px 7px",
-        minWidth: 0
-      }
-    }, React.createElement("div", {
-      style: {
-        fontSize: 10,
-        color: "#8892a4",
-        lineHeight: 1.3
-      }
-    }, React.createElement(Terme, {
-      id: terme
-    }, lib), t && React.createElement("button", {
-      type: "button",
-      "aria-label": `Explication : ${lib}`,
-      "aria-expanded": ex === cle,
-      onClick: () => setEx(x => x === cle ? null : cle),
-      style: {
-        marginLeft: 2,
-        border: "none",
-        background: "none",
-        color: ex === cle ? "#4db8ff" : "#8892a4",
-        fontSize: 12,
-        padding: "0 4px",
-        minWidth: 24,
-        minHeight: 24,
-        cursor: "pointer",
-        verticalAlign: "middle"
-      }
-    }, "\u24D8")), React.createElement("div", {
-      style: {
-        fontSize: 15,
-        fontWeight: 700,
-        color: ns || val === "—" ? "#8892a4" : "#e8eef8",
-        fontVariantNumeric: "tabular-nums",
-        lineHeight: 1.3
-      }
-    }, lex(val, ns ? cle === "pe" ? perNSr(r) : per12NS(r) : undefined)), cle === "pe" && !per12(r) && React.createElement(DatePER, {
-      r: r
-    }), cle === "pe12" && React.createElement(DateTTM, {
-      r: r
-    }), cle === (per12(r) ? "pe12" : "pe") && r.pe_exception && React.createElement("div", {
-      title: `Motif : ${r.pe_exception.motif || "—"} Réserve : ${r.pe_exception.reserve || "—"}`,
-      style: {
-        fontSize: 10,
-        color: "#ff8f00",
-        lineHeight: 1.3
-      }
-    }, "exception : ", r.pe_exception.base));
-  })), texte && React.createElement("div", {
-    role: "note",
-    style: {
-      fontSize: 11.5,
-      color: "#c8d3e8",
-      lineHeight: 1.45,
-      whiteSpace: "pre-line",
-      background: "#0a1220",
-      border: "1px solid #1a2540",
-      borderRadius: 4,
-      padding: "6px 8px",
-      marginTop: 6
-    }
-  }, texte));
-};
-const RatiosDevise = ({
-  rd
-}) => {
-  const [vu, setVu] = useState(false);
-  if (!rd || !rd.ratios) return null;
-  const R = rd.ratios,
-    c = rd.capitalisation,
-    dv = rd.devise === "TND" ? "dinars tunisiens" : rd.devise;
-  const cases = [...(R.per_2025 ? [] : [["PER TTM (12 mois)", R.per_12m && fmt(R.per_12m.valeur, 1), rd.non_calcules?.per_12m]]), ["P/B", R.pb && fmt(R.pb.valeur, 2), rd.non_calcules?.pb], ["ROE 2025", R.roe_2025 && `${fmt(R.roe_2025.valeur, 1)} %`, rd.non_calcules?.roe_2025]];
-  return React.createElement("div", {
-    className: "ratios-devise",
-    style: {
-      marginTop: 8,
-      background: "#0a1220",
-      border: "1px solid #1a2540",
-      borderRadius: 4,
-      padding: "6px 8px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#8892a4",
-      lineHeight: 1.4
-    }
-  }, "Comptes publi\xE9s en ", dv, " \u2014 ratios calcul\xE9s en ", rd.devise), React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: `repeat(${cases.length},minmax(0,1fr))`,
-      gap: 6,
-      marginTop: 4
-    }
-  }, cases.map(([k, v, m]) => React.createElement("div", {
-    key: k,
-    title: v ? undefined : m,
-    style: {
-      minWidth: 0
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#8892a4"
-    }
-  }, k), React.createElement("div", {
-    style: {
-      fontSize: 14,
-      fontWeight: 700,
-      color: v ? "#e8eef8" : "#8892a4",
-      fontVariantNumeric: "tabular-nums"
-    }
-  }, v || "—")))), c && React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#aab4c8",
-      lineHeight: 1.45,
-      marginTop: 4
-    }
-  }, "Taux BCT ", String(c.taux).replace(".", ","), " ", rd.devise, "/MAD du ", dateFait(c.date_taux), c.ecart_jours ? ` (dernier publié ; cours du ${dateFait(c.date_cours)}, ${c.ecart_jours} jour${c.ecart_jours > 1 ? "s" : ""} d'écart)` : " (jour du cours)", " \xB7 capitalisation ", fmt(c.valeur, 1), " M", rd.devise), React.createElement("button", {
-    type: "button",
-    "aria-expanded": vu,
-    onClick: () => setVu(x => !x),
-    style: {
-      marginTop: 4,
-      border: "none",
-      background: "none",
-      color: "#4db8ff",
-      fontSize: 11,
-      padding: "4px 0",
-      minHeight: 24,
-      cursor: "pointer"
-    }
-  }, vu ? "Masquer les calculs" : "Voir les calculs et les sources"), vu && React.createElement("div", {
-    role: "note",
-    style: {
-      fontSize: 10.5,
-      color: "#c8d3e8",
-      lineHeight: 1.45,
-      whiteSpace: "pre-line"
-    }
-  }, Object.entries(R).map(([k, x]) => `${{
-    per_2025: "PER 2025",
-    per_12m: "PER TTM (12 mois)",
-    pb: "P/B",
-    roe_2025: "ROE 2025"
-  }[k] || k} : ${x.formule}${x.taux_utilise ? "" : " — sans taux de change"}.\nSources : ${(x.sources || []).map(s => `${s.document} p.${s.page}`).join(" ; ")}.`).join("\n"), c?.formule ? `\nCapitalisation : ${c.formule}.` : ""));
-};
 const SourcesRatios = ({
   r
 }) => {
@@ -12933,28 +12666,6 @@ const Pli = ({
     }
   }, children));
 };
-const EtageTitre = ({
-  nom,
-  sous
-}) => React.createElement("div", {
-  className: "etage-titre",
-  style: {
-    display: "flex",
-    alignItems: "baseline",
-    gap: "2px 8px",
-    flexWrap: "wrap",
-    fontSize: 11,
-    color: "#8892a4",
-    margin: "0 2px 6px"
-  }
-}, React.createElement("span", {
-  style: {
-    color: "#c8d3e8",
-    fontWeight: 600,
-    letterSpacing: 1.5,
-    textTransform: "uppercase"
-  }
-}, nom), sous && React.createElement("span", null, sous));
 const resumeSemestre = c => {
   if (!c) return null;
   if (c.etat !== "releve") return "non relevé";
@@ -12965,13 +12676,6 @@ const resumeSemestre = c => {
     }
   }, "\u26A0 ", n, " alerte", n > 1 ? "s" : "") : null;
 };
-const PliSi = ({
-  si,
-  titre,
-  children
-}) => si ? React.createElement(Pli, {
-  titre: titre
-}, children) : React.createElement(React.Fragment, null, children);
 const Detail = ({
   rows,
   sel,
@@ -12992,20 +12696,8 @@ const Detail = ({
     };
   }, []);
   const r = rows.find(x => (x.symbol || x.ticker) === sel) || rows[0];
-  const vBVC = valeurBVC(r);
-  const s = vBVC == null || meta(r).conf <= 1 ? NEUTRE : teinte(trancheBVC(r).c);
   const price = r.price || r.prix;
-  const h90 = r.h90 || r.high90;
-  const l90 = r.l90 || r.low90;
-  const objectifs = r.bear != null && r.base != null && r.bull != null;
-  const ecart = v => {
-    if (v == null || !price) return "—";
-    const e = (v - price) / price * 100;
-    return `${e > 0 ? "+" : ""}${fmt(e, 1)} %`;
-  };
-  const pos = objectifs && r.bull !== r.bear ? Math.min(98, Math.max(2, (price - r.bear) / (r.bull - r.bear) * 100)) : 50;
   const sym = r.symbol || r.ticker;
-  const pilote = FICHE_PILOTE.includes(sym);
   const rsiVal = r.rsi ?? r.rsi14 ?? null;
   const seance = useMemo(() => rows.reduce((a, x) => {
     const d = meta(x).asof;
@@ -13096,7 +12788,7 @@ const Detail = ({
   }, "\u25CF"), " IDBourse / M\xE9dias24"));
   return React.createElement("div", {
     ref: refFiche,
-    className: pilote ? "fiche-gabarit fiche-pilote" : "fiche-gabarit"
+    className: "fiche-gabarit fiche-groupee"
   }, React.createElement("div", {
     className: "fiche-liste"
   }, React.createElement("div", {
@@ -13186,8 +12878,8 @@ const Detail = ({
   }, React.createElement("section", {
     className: "etage etage-bref",
     "data-etage": "bref",
-    "aria-label": "En bref"
-  }, pilote ? React.createElement(FicheEssentiel, {
+    "aria-label": "L'essentiel"
+  }, React.createElement(FicheEssentiel, {
     key: sym,
     r: r,
     price: price,
@@ -13195,482 +12887,17 @@ const Detail = ({
     favori: fav.includes(sym),
     basculer: () => toggleFav(sym),
     graphique: tel ? graphique : null
-  }) : React.createElement("div", {
-    className: "fiche-bref",
-    style: {
-      background: `linear-gradient(135deg,${s.bg},#0d1829)`,
-      border: `1px solid ${s.bd}`,
-      borderRadius: 8,
-      padding: "10px 12px 12px",
-      textAlign: "left"
-    }
-  }, React.createElement(EtageTitre, {
-    nom: "En bref"
-  }), React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 10
-    }
-  }, React.createElement(CompanyLogo, {
-    sym: tk(r),
-    logo: r.symbol,
-    sector: r.sector,
-    size: 40
-  }), React.createElement("div", {
-    style: {
-      minWidth: 0,
-      flex: 1
-    }
-  }, React.createElement("div", {
-    className: "fiche-cours",
-    style: {
-      fontSize: 13,
-      color: "#8892a4",
-      marginBottom: 2,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "space-between",
-      gap: 8,
-      fontVariantNumeric: "tabular-nums"
-    }
-  }, React.createElement("span", null, React.createElement("span", {
-    style: {
-      color: "#c8d3e8",
-      letterSpacing: 1
-    }
-  }, tk(r)), " \xB7 ", React.createElement("b", {
-    style: {
-      color: "#e8eef8",
-      fontSize: 15
-    }
-  }, px(price), " DH"), " ", React.createElement("span", {
-    style: {
-      color: VC(r.chg),
-      fontWeight: 600,
-      whiteSpace: "nowrap"
-    }
-  }, varSeance(r) == null ? lex("—", "Pas de variation observée à la dernière séance.") : r.chg === 0 ? "0,00 %" : React.createElement(React.Fragment, null, r.chg > 0 ? "▲" : "▼", " ", fmt(Math.abs(r.chg)), " %"), r.chg_alert && React.createElement(Terme, {
-    id: "eclair",
-    nu: true,
-    style: {
-      marginLeft: 3
-    }
-  }, "\u26A1"))), React.createElement("button", {
-    onClick: () => toggleFav(sym),
-    title: fav.includes(sym) ? "Retirer des favoris" : "Ajouter aux favoris",
-    className: "etoile",
-    "aria-pressed": fav.includes(sym),
-    style: {
-      fontSize: 18,
-      color: fav.includes(sym) ? "#ffd740" : "#8892a4",
-      border: "none",
-      background: "none",
-      cursor: "pointer",
-      padding: "0 2px",
-      lineHeight: 1,
-      transition: "color .2s"
-    }
-  }, fav.includes(sym) ? "★" : "☆")), (r.name || r.sector) && React.createElement("div", {
-    className: "fiche-identite",
-    style: {
-      fontSize: 13,
-      lineHeight: 1.35,
-      color: "#c8d3e8",
-      marginBottom: 6,
-      textWrap: "balance",
-      overflowWrap: "anywhere"
-    }
-  }, r.name || tk(r), r.sector && React.createElement("span", {
-    style: {
-      color: "#8892a4"
-    }
-  }, " \xB7 ", r.sector)))), React.createElement(EnTeteEssentiel, {
-    key: sym,
-    r: r,
-    seance: seance
-  }), React.createElement("div", {
-    className: "bref-score",
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 12
-    }
-  }, React.createElement("div", {
-    className: "score-bvc-tete",
-    style: {
-      fontSize: 52,
-      fontWeight: 700,
-      color: couleurChiffre(r),
-      textShadow: meta(r).conf <= 1 || vBVC == null ? "none" : `0 0 30px ${s.fg}40`,
-      lineHeight: 1,
-      fontVariantNumeric: "tabular-nums",
-      flex: "0 0 auto"
-    }
-  }, exactBVC(vBVC)), React.createElement("div", {
-    style: {
-      minWidth: 0,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "flex-start",
-      gap: 4
-    }
-  }, meta(r).susp ? React.createElement(Terme, {
-    id: "suspendu",
-    nu: true
-  }, React.createElement(Chip, {
-    label: meta(r).statut_juridique ? `${meta(r).statut_juridique.toUpperCase()} · suspendu depuis le ${jjmm(meta(r).suspDepuis)}` : `SUSPENDU depuis le ${jjmm(meta(r).suspDepuis)}`,
-    bg: "rgba(255,107,107,.12)",
-    fg: "#ff6b6b",
-    bd: "#ff6b6b40",
-    sz: 12,
-    wrap: true
-  })) : meta(r).conf <= 1 ? meta(r).reprise_recente ? React.createElement(Terme, {
-    id: "reprise",
-    nu: true
-  }, React.createElement(Chip, {
-    label: `REPRISE — ${meta(r).seances_depuis_reprise} séance(s)`,
-    bg: "rgba(255,215,64,.12)",
-    fg: "#ffd740",
-    bd: "#ffd74040",
-    sz: 12
-  })) : React.createElement(Terme, {
-    id: "donnees_insuffisantes",
-    nu: true
-  }, React.createElement(Chip, {
-    label: "Donn\xE9es insuffisantes",
-    bg: "rgba(136,146,164,.12)",
-    fg: "#8892a4",
-    bd: "#2a3550",
-    sz: 12
-  })) : meta(r).reprise_recente ? React.createElement(Terme, {
-    id: "reprise",
-    nu: true
-  }, React.createElement(Chip, {
-    label: "REPRISE DE COTATION",
-    bg: "rgba(255,215,64,.12)",
-    fg: "#ffd740",
-    bd: "#ffd74040",
-    sz: 12
-  })) : React.createElement(PastilleBVC, {
-    r: r,
-    sz: 12
-  }), React.createElement(DateScore, {
-    s: r.score_bvc
-  }))), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      margin: "6px 0 4px"
-    }
-  }, React.createElement(Terme, {
-    id: "score_bvc"
-  }, "Score BVC"), " / 100 \xB7 ", etatBVC(r), " \u2014 descriptif, pas une pr\xE9vision"), vBVC == null && React.createElement("div", {
-    style: {
-      fontSize: 10.5,
-      color: "#ff8f00",
-      lineHeight: 1.4,
-      margin: "0 0 6px"
-    }
-  }, r.score_bvc ? r.score_bvc.motif || `Score BVC ${etatBVC(r)}` : "Score BVC non publié pour ce titre", ". Aucune valeur approch\xE9e n'est affich\xE9e \xE0 la place."), meta(r).susp && meta(r).suspMotif && React.createElement("div", {
-    style: {
-      marginTop: 6,
-      fontSize: 10,
-      color: "#8892a4"
-    }
-  }, meta(r).suspMotif), React.createElement("div", {
-    className: "bref-fiabilite",
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 8,
-      marginTop: 2
-    }
-  }, React.createElement(Confiance, {
-    r: r,
-    sz: 13
-  }), React.createElement("div", {
-    style: {
-      flex: 1,
-      minWidth: 0
-    }
-  }, React.createElement(DetailConfiance, {
-    r: r
-  }))), React.createElement(TroisChiffres, {
-    key: sym,
-    r: r,
-    price: price
-  }), React.createElement(RatiosDevise, {
-    rd: r.ratios_devise
-  }))), React.createElement("section", {
+  })), React.createElement("section", {
     className: "etage etage-comprendre",
     "data-etage": "comprendre",
-    "aria-label": "Comprendre",
+    "aria-label": "Rentabilit\xE9",
     style: {
       display: "flex",
       flexDirection: "column",
       gap: 10
     }
-  }, !pilote && React.createElement(React.Fragment, null, React.createElement(EtageTitre, {
-    nom: "Comprendre",
-    sous: "composition du score, ratios et leurs sources"
-  }), React.createElement(ScoreBVC, {
-    s: r.score_bvc,
-    conf: meta(r).conf,
-    sansValeur: true
-  }), React.createElement("div", {
-    className: "carte",
-    style: {
-      background: "#0d1829",
-      border: "1px solid #1a2540",
-      borderRadius: 8,
-      padding: 12
-    }
-  }, (() => {
-    const dh = meta(r).echange_median_dh;
-    if (dh == null) return null;
-    const bas = dh < 100000;
-    return React.createElement("div", {
-      style: {
-        marginBottom: 10,
-        padding: "6px 8px",
-        borderRadius: 4,
-        background: bas ? "rgba(255,143,0,.08)" : "#0a1220",
-        border: `1px solid ${bas ? "rgba(255,143,0,.3)" : "#1a2540"}`
-      }
-    }, React.createElement("div", {
-      style: {
-        fontSize: 8,
-        color: "#8892a4",
-        textTransform: "uppercase",
-        marginBottom: 2
-      }
-    }, React.createElement(Terme, {
-      id: "liquidite"
-    }, "\xC9chang\xE9 par s\xE9ance (m\xE9diane 20 j)")), React.createElement("div", {
-      style: {
-        fontSize: 13,
-        fontWeight: 700,
-        color: bas ? "#ff8f00" : "#c8d3e8"
-      }
-    }, montantEntier(dh), bas && React.createElement("span", {
-      style: {
-        fontSize: 10,
-        fontWeight: 400,
-        marginLeft: 6
-      }
-    }, "\xB7 confiance plafonn\xE9e \u2014 un ordre courant d\xE9placerait le cours")));
-  })(), React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#8892a4",
-      letterSpacing: 1,
-      marginBottom: 10,
-      textTransform: "uppercase"
-    }
-  }, "Fondamentaux", (() => {
-    const m = meta(r),
-      a = m.fond_age_jours;
-    if (a == null) return React.createElement("span", {
-      title: "Ce titre est absent de fondamentaux.json : ses ratios viennent de la table fig\xE9e, qui ne porte aucune date.",
-      style: {
-        color: "#ff8f00",
-        fontSize: 9,
-        marginLeft: 8,
-        textTransform: "none",
-        letterSpacing: 0
-      }
-    }, "\xB7 date inconnue");
-    const c = a > 180 ? "#ff4f5a" : a > 90 ? "#ff8f00" : a > 30 ? "#ffd740" : "#8892a4";
-    return React.createElement("span", {
-      title: `Dernière mise à jour des fondamentaux : ${m.fond_asof}`,
-      style: {
-        color: c,
-        fontSize: 9,
-        marginLeft: 8,
-        textTransform: "none",
-        letterSpacing: 0
-      }
-    }, "\xB7 relev\xE9s le ", jjmmaaaa(m.fond_asof), " ", React.createElement("b", null, "(", a, " j)"));
-  })()), (r._meta || {}).comptes_absents && React.createElement("div", {
-    title: r._meta.comptes_absents.source,
-    style: {
-      margin: "0 0 10px",
-      padding: "6px 8px",
-      borderRadius: 4,
-      background: "rgba(255,79,90,.08)",
-      border: "1px solid rgba(255,79,90,.35)",
-      fontSize: 10,
-      color: "#ff8a80",
-      lineHeight: 1.4,
-      cursor: "help"
-    }
-  }, React.createElement("b", null, "\u26A0 Aucun compte r\xE9cent"), " \u2014 dernier d\xE9p\xF4t le ", r._meta.comptes_absents.dernier_depot.split("-").reverse().join("/"), " : ", r._meta.comptes_absents.motif, ". Le Score BVC est affich\xE9 pour m\xE9moire, sans conclusion."), ((r._meta || {}).rupture_methode || []).map((x, i) => React.createElement("div", {
-    key: "rm" + i,
-    title: `${x.source} · p. ${(x.pages || []).join(", ")}`,
-    style: {
-      margin: "0 0 10px",
-      padding: "6px 8px",
-      borderRadius: 4,
-      background: "rgba(255,143,0,.08)",
-      border: "1px solid rgba(255,143,0,.3)",
-      fontSize: 10,
-      color: "#ffb74d",
-      lineHeight: 1.4,
-      cursor: "help"
-    }
-  }, React.createElement("b", null, "\u26A0 Changement de m\xE9thode comptable"), " au ", jjmm(x.date_effet), "/", String(x.date_effet).slice(0, 4), " (comptes ", x.premier_exercice, ") \u2014 ", x.nature, ". Non comparable : ", x.non_comparable, ".")), (() => {
-    const c = meta(r).comptes_plus_recents;
-    if (!c) return null;
-    return React.createElement("a", {
-      href: c.url,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      title: c._lecture || "",
-      style: {
-        display: "block",
-        margin: "0 0 10px",
-        padding: "6px 8px",
-        borderRadius: 4,
-        background: "rgba(255,143,0,.08)",
-        border: "1px solid rgba(255,143,0,.3)",
-        textDecoration: "none"
-      }
-    }, React.createElement("div", {
-      style: {
-        fontSize: 10,
-        color: "#ff8f00",
-        fontWeight: 600,
-        marginBottom: 2
-      }
-    }, "\u26A0 Comptes plus r\xE9cents publi\xE9s le ", c.date, c.retard_jours != null && React.createElement("span", {
-      style: {
-        fontWeight: 400
-      }
-    }, " \u2014 ", c.retard_jours, " jours apr\xE8s nos chiffres")), React.createElement("div", {
-      style: {
-        fontSize: 10,
-        color: "#8892a4",
-        lineHeight: 1.4
-      }
-    }, c.titre, React.createElement("br", null), React.createElement("span", {
-      style: {
-        color: "#8892a4"
-      }
-    }, c.source, " \xB7 le moteur signale le d\xE9p\xF4t, il n'en lit pas les chiffres")));
-  })(), React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr",
-      gap: 7
-    }
-  }, [[libPER(r), perTxtR(r), perNSr(r) ? "#8892a4" : "#c8d3e8", "pe"], ...(per12(r) ? [["PER TTM (12 mois)", per12(r), per12NS(r) ? "#8892a4" : "#c8d3e8", "pe12"]] : []), ["P/Book", pbNSr(r) ? "n.s." : r.pb != null ? fmt(r.pb) : "—", pbNSr(r) ? "#8892a4" : "#c8d3e8", "pb"], ["Dividende", divFiche(r.div), "#c8d3e8", "div"], ["Cap. Boursière", r.cap ? fmtM(r.cap) : "—", "#4db8ff", "cap"]].map(([k, v, c, ratio]) => React.createElement("div", {
-    key: k,
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "6px 8px",
-      gridColumn: ratio === "cap" && per12(r) ? "1 / -1" : undefined
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 8,
-      color: "#8892a4",
-      marginBottom: 2,
-      textTransform: "uppercase"
-    }
-  }, React.createElement(Terme, {
-    id: {
-      pe: "per",
-      pe12: "per",
-      pb: "pb",
-      div: "rendement",
-      cap: "capitalisation"
-    }[ratio]
-  }, k), React.createElement(InfoCellule, {
-    texte: explRatio(ratio, r, price)
-  })), React.createElement("div", {
-    style: {
-      fontSize: 13,
-      color: c,
-      fontWeight: 700
-    }
-  }, lex(v, ratio === "pe" ? perNSr(r) || undefined : ratio === "pe12" ? per12NS(r) || undefined : ratio === "pb" ? pbNSr(r) || undefined : undefined)), ratio === "pe" && !per12(r) && React.createElement(DatePER, {
-    r: r
-  }), ratio === "pb" && r.pb != null && meta(r).pb_fonds_propres_au && React.createElement("div", null, React.createElement(DateChiffre, {
-    quoi: "comptes",
-    libelle: "fonds propres au",
-    d: meta(r).pb_fonds_propres_au
-  })), ratio === "pe12" && React.createElement(DateTTM, {
-    r: r
-  }), ratio === "pe" && r.per_capital && React.createElement("div", {
-    className: "per-capital",
-    style: {
-      fontSize: 10,
-      color: "#8892a4",
-      marginTop: 1,
-      lineHeight: 1.4
-    }
-  }, fmt(r.per_capital.valeur, 1).replace(".", ","), " avec les actions cr\xE9\xE9es en ", r.per_capital.date.slice(0, 4)), ratio === (per12(r) ? "pe12" : "pe") && r.pe_exception && React.createElement("div", {
-    title: `Exception déclarée : résultat 12 mois ${r.pe_exception.base} (${r.pe_exception.formule}) au lieu du résultat publié${r.pe_exception.rnpg_12m_publie != null ? ` (${fmt(r.pe_exception.rnpg_12m_publie, 1)} MDH)` : ""}. Motif : ${r.pe_exception.motif || "—"} Réserve : ${r.pe_exception.reserve || "—"}`,
-    style: {
-      fontSize: 9,
-      color: "#ff8f00",
-      marginTop: 1,
-      cursor: "help"
-    }
-  }, "exception : ", r.pe_exception.base), (() => {
-    const e = (r.rang_secteur || {})[ratio];
-    if (!e) return null;
-    if (ratio === "pe" && perNS(r.pe, bpaPER(r))) return null;
-    if (ratio === "div" && +r.div === 0) return null;
-    return React.createElement("div", {
-      title: `Médiane ${e.secteur} : ${e.mediane_secteur}`,
-      style: {
-        fontSize: 9,
-        marginTop: 2,
-        color: "#c8d3e8"
-      }
-    }, e.rang, React.createElement("span", {
-      style: {
-        color: "#8892a4"
-      }
-    }, "/", e.pairs, " \xB7 ", e.ecart_pct > 0 ? "+" : "", fmt(e.ecart_pct, 1), " % vs secteur"));
-  })()))), React.createElement(SourcesRatios, {
-    r: r
-  })), React.createElement("div", {
-    className: "carte fiche-alertes",
-    style: {
-      background: "#0d1829",
-      border: "1px solid #1a2540",
-      borderRadius: 8,
-      padding: 12,
-      fontFamily: "var(--font)",
-      fontSize: 12,
-      lineHeight: 1.9
-    }
-  }, React.createElement("div", {
-    style: {
-      display: "flex",
-      gap: 6,
-      flexWrap: "wrap",
-      alignItems: "center"
-    }
-  }, React.createElement("span", {
-    style: {
-      fontSize: 10,
-      color: "#8892a4",
-      letterSpacing: 1,
-      textTransform: "uppercase",
-      marginRight: 4
-    }
-  }, "Alertes sur les comptes"), React.createElement(RedFlags, {
-    alertes: r.alertes
-  })), React.createElement(ResumeNote, {
-    r: r
-  }))), r.ratios_publies && React.createElement(PliSi, {
-    si: pilote,
-    titre: "Rentabilit\xE9 et indicateurs du m\xE9tier"
+  }, r.ratios_publies && (r.ratios_publies.roe_12m || r.ratios_publies.marge_nette_s1_2026 || estFinanciere(r) && !roeSansObjet(r)) && React.createElement(Pli, {
+    titre: estFinanciere(r) ? "Rentabilité sur 12 mois et indicateurs du métier" : "Rentabilité sur 12 mois et marge"
   }, React.createElement("div", {
     className: "carte",
     style: {
@@ -13708,10 +12935,10 @@ const Detail = ({
   }, "d\xE9p\xF4ts AMMC \xB7 calcul\xE9 le ", (r.ratios_publies.calcule_le || "").split("-").reverse().join("/"))), React.createElement("div", {
     style: {
       display: "grid",
-      gridTemplateColumns: "1fr 1fr 1fr",
+      gridTemplateColumns: "1fr 1fr",
       gap: 7
     }
-  }, [["ROE 2025", "roe_2025"], ["ROE 12 mois", "roe_12m"], ...(estFinanciere(r) ? [] : [["Marge nette S1 2026", "marge_nette_s1_2026"]])].map(([k, cle]) => {
+  }, [["ROE 12 mois", "roe_12m"], ...(estFinanciere(r) ? [] : [["Marge nette S1 2026", "marge_nette_s1_2026"]])].map(([k, cle]) => {
     const x = r.ratios_publies[cle];
     const so = cle.startsWith("roe_") ? roeSansObjet(r) : null;
     const titre = so ? `ROE sans objet : ${so}` : x ? `${x.formule}${x.denominateur ? ` — dénominateur : ${x.denominateur}` : ""}\nComptes au ${x.date.split("-").reverse().join("/")}\n${Object.values(x.sources || {}).filter(Boolean).join("\n")}` : "Terme manquant dans les comptes relevés : non calculé";
@@ -13756,21 +12983,7 @@ const Detail = ({
         color: "#8892a4"
       }
     }, "au ", x.date.split("-").reverse().join("/"))));
-  })), r.ratios_publies.reserve_cac && React.createElement("div", {
-    title: r.ratios_publies.reserve_cac.source,
-    style: {
-      marginTop: 7,
-      padding: "6px 8px",
-      borderRadius: 4,
-      background: "rgba(255,143,0,.08)",
-      border: "1px solid rgba(255,143,0,.3)",
-      fontSize: 10,
-      color: "#ffb74d",
-      lineHeight: 1.4,
-      cursor: "help",
-      overflowWrap: "anywhere"
-    }
-  }, React.createElement("b", null, "\u26A0 R\xE9serve des commissaires aux comptes"), " \u2014 ", r.ratios_publies.reserve_cac.texte), React.createElement(IndicateursMetier, {
+  })), React.createElement(IndicateursMetier, {
     sym: r.symbol || r.ticker
   }))))), React.createElement("section", {
     className: "fiche-centre etage etage-detail",
@@ -13782,10 +12995,7 @@ const Detail = ({
       gap: 10,
       minWidth: 0
     }
-  }, !pilote && React.createElement(EtageTitre, {
-    nom: "D\xE9tail",
-    sous: tel ? "touchez un titre pour l'ouvrir" : "graphique, indicateurs, risque, comptes, pièces"
-  }), !(pilote && tel) && graphique, React.createElement(Pli, {
+  }, !tel && graphique, React.createElement(Pli, {
     titre: "Indicateurs techniques et niveaux"
   }, React.createElement("div", {
     className: "carte",
@@ -13809,62 +13019,7 @@ const Detail = ({
       marginBottom: 6,
       textTransform: "uppercase"
     }
-  }, "Indicateurs Techniques"), React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr 1fr",
-      gap: 6,
-      marginBottom: 6
-    }
-  }, [["MA20", r.ma20 ? px(r.ma20) : "—", "#4db8ff"], ["MA50", r.ma50 ? px(r.ma50) : "—", "#b388ff"], ["MA200", r.ma200 ? px(r.ma200) : "—", "#ff9800"]].map(([k, v, c]) => React.createElement("div", {
-    key: k,
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "5px 7px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 8,
-      color: "#8892a4",
-      marginBottom: 1
-    }
-  }, React.createElement(Terme, {
-    id: k.startsWith("MA") ? "mm" : "extremes"
-  }, k)), React.createElement("div", {
-    style: {
-      fontSize: 12,
-      color: c,
-      fontWeight: 700
-    }
-  }, lex(v))))), React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr",
-      gap: 6
-    }
-  }, [["Haut 90j", h90 != null ? px(h90) : "—", "#c8d3e8"], ["H 52s", r.h52w ? px(r.h52w) : "—", "#c8d3e8"], ["Bas 90j", l90 != null ? px(l90) : "—", "#c8d3e8"], ["B 52s", r.l52w ? px(r.l52w) : "—", "#c8d3e8"]].map(([k, v, c]) => React.createElement("div", {
-    key: k,
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "5px 7px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 8,
-      color: "#8892a4",
-      marginBottom: 1
-    }
-  }, React.createElement(Terme, {
-    id: k.startsWith("MA") ? "mm" : "extremes"
-  }, k)), React.createElement("div", {
-    style: {
-      fontSize: 12,
-      color: c,
-      fontWeight: 700
-    }
-  }, lex(v))))), (r.macd != null || r.bb_upper != null || r.stoch_k != null) && React.createElement("div", {
+  }, "Indicateurs Techniques"), (r.macd != null || r.bb_upper != null || r.stoch_k != null) && React.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "1fr 1fr 1fr",
@@ -14073,7 +13228,7 @@ const Detail = ({
         letterSpacing: .6,
         marginBottom: 5
       }
-    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && L(`Prochaine séance, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), `cours ${v.position} · ${v.distance_pct > 0 ? "+" : ""}${fr(v.distance_pct, 1)} %`)), Object.entries(f.extremes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.replace(/_/g, " "), fr(v.niveau), `${v.distance_pct > 0 ? "+" : ""}${fr(v.distance_pct, 1)} %`))), cv.pivots && React.createElement("div", {
+    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && L(`Prochaine séance, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), `cours ${v.position} · ${v.distance_pct > 0 ? "+" : ""}${fr(v.distance_pct, 1)} %`)), Object.entries(f.extremes || {}).filter(([k]) => !/^_|_52s$/.test(k)).map(([k, v]) => L(k.replace(/_/g, " "), fr(v.niveau), `${v.distance_pct > 0 ? "+" : ""}${fr(v.distance_pct, 1)} %`))), cv.pivots && React.createElement("div", {
       style: {
         background: "#0a1220",
         border: "1px dashed #2a3550",
@@ -14240,110 +13395,7 @@ const Detail = ({
         lineHeight: 1.5
       }
     }, "Chiffres repris tels quels de l'export, non recoup\xE9s avec les comptes, non retenus dans le score. Un tiret signale une valeur \xE9cart\xE9e comme invraisemblable."));
-  })())), React.createElement(Pli, {
-    titre: "Sc\xE9narios de prix",
-    resume: r.bear == null && r.base == null && r.bull == null ? "aucun publié" : null
-  }, React.createElement("div", {
-    className: "carte",
-    style: {
-      background: "#0d1829",
-      border: "1px solid #1a2540",
-      borderRadius: 8,
-      padding: 12
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 10,
-      color: "#8892a4",
-      letterSpacing: 1,
-      marginBottom: 10,
-      textTransform: "uppercase"
-    }
-  }, "Sc\xE9narios Prix (fondamentaux)"), r.bear == null && r.base == null && r.bull == null ? React.createElement("div", {
-    style: {
-      fontSize: 12,
-      color: "#8892a4",
-      lineHeight: 1.55
-    }
-  }, "Aucun sc\xE9nario de prix n'est publi\xE9 : les objectifs saisis \xE0 la main ont \xE9t\xE9 retir\xE9s le 01/10/2026, faute de source v\xE9rifiable. Plut\xF4t qu'un objectif invent\xE9, rien.") : React.createElement(React.Fragment, null, !objectifs && React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#ff8f00",
-      marginBottom: 10
-    }
-  }, "Objectifs indisponibles \u2014 ", r.objectifs_motif || "cible périmée écartée"), React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr 1fr",
-      gap: 8,
-      marginBottom: 12
-    }
-  }, [["BASSE", r.bear, "#c8d3e8", ecart(r.bear)], ["CENTRALE", r.base, "#c8d3e8", ecart(r.base)], ["HAUTE", r.bull, "#c8d3e8", ecart(r.bull)]].map(([lbl, val, c, pct]) => React.createElement("div", {
-    key: lbl,
-    style: {
-      background: "#0a1220",
-      borderRadius: 6,
-      padding: "10px 8px",
-      border: `1px solid ${c}20`,
-      textAlign: "center"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 9,
-      color: "#8892a4",
-      marginBottom: 3,
-      letterSpacing: 1
-    }
-  }, lbl), React.createElement("div", {
-    style: {
-      fontSize: 18,
-      fontWeight: 700,
-      color: c,
-      marginBottom: 2
-    }
-  }, px(val)), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: c
-    }
-  }, pct)))), React.createElement("div", {
-    style: {
-      position: "relative",
-      margin: "4px 0"
-    }
-  }, React.createElement("div", {
-    style: {
-      background: "#1a2540",
-      height: 8,
-      borderRadius: 4
-    }
-  }), React.createElement("div", {
-    style: {
-      position: "absolute",
-      left: `${pos}%`,
-      top: "50%",
-      transform: "translate(-50%,-50%)",
-      width: 14,
-      height: 14,
-      borderRadius: "50%",
-      background: "#fff",
-      border: "3px solid #0d1829",
-      boxShadow: "0 0 8px rgba(255,255,255,.5)"
-    }
-  })), React.createElement("div", {
-    style: {
-      display: "flex",
-      justifyContent: "space-between",
-      fontSize: 11,
-      color: "#8892a4",
-      marginTop: 5
-    }
-  }, React.createElement("span", null, "basse ", px(r.bear)), React.createElement("span", {
-    style: {
-      color: "#e8eef8",
-      fontWeight: 600
-    }
-  }, "cours ", px(price), " DH"), React.createElement("span", null, "haute ", px(r.bull)))))), React.createElement("details", {
+  })())), React.createElement("details", {
     className: "avance carte",
     style: {
       background: "#0d1829",
@@ -14369,7 +13421,7 @@ const Detail = ({
     }
   }, React.createElement(SignauxTechniques, {
     r: r
-  }))), pilote && React.createElement(Pli, {
+  }))), React.createElement(Pli, {
     titre: "Sources et m\xE9thode"
   }, React.createElement(FicheSources, {
     r: r

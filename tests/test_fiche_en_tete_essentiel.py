@@ -37,31 +37,20 @@ def _bloc(src: str, debut: str) -> str:
     raise AssertionError(f"accolade non refermée après {debut!r}")
 
 
-def _composant(nom: str) -> str:
-    """Corps d'un composant fléché `const Nom=(...)=>{ ... };`."""
-    # L'accolade des paramètres déstructurés (`({r,seance})`) n'ouvre pas le
-    # corps : on part de celle qui suit `=>`.
-    i = SRC.index(f"const {nom}=")
-    j = SRC.index("=>{", i) + 2
-    return SRC[i:j] + _bloc(SRC[j:], "{")
-
-
+JS = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
 DETAIL = SRC[SRC.index("const Detail=({rows,sel,setSel"):]
-DETAIL = DETAIL[:DETAIL.index("\n// ──", 10)] if "\n// ──" in DETAIL[10:] else DETAIL
-EN_TETE = _composant("EnTeteEssentiel")
+# Depuis le 25/12/2026, l'en-tête est le début de FicheEssentiel, jusqu'au graphique.
+EN_TETE = JS[JS.index("function FicheEssentiel("):JS.index("graphique && feH(")]
 
 
 # ── 1. place dans la fiche ───────────────────────────────────────────────────
 
 def test_en_tete_entre_le_cours_et_le_score():
-    cours = DETAIL.index('className="fiche-cours"')
-    en_tete = DETAIL.index("<EnTeteEssentiel ")
-    score = DETAIL.index('className="score-bvc-tete"')
-    assert cours < en_tete < score
-    # une seule fois, et par titre (son état « lire en entier » ne survit
-    # pas à un changement de titre)
-    assert DETAIL.count("<EnTeteEssentiel ") == 1
-    assert "<EnTeteEssentiel key={sym} r={r} seance={seance}/>" in DETAIL
+    cours, date = JS.index('className: "fe-prix"'), JS.index('className: "fe-date"')
+    reserve, score = JS.index('className: "fe-reserve"'), JS.index('className: "fe-score"')
+    assert cours < date < reserve < score
+    # une seule fois, et par titre (ses plis ouverts ne survivent pas à un changement de titre)
+    assert DETAIL.count("<FicheEssentiel key={sym} r={r} price={price} seance={seance}") == 1
 
 
 def test_la_derniere_seance_vient_des_dates_publiees():
@@ -71,37 +60,30 @@ def test_la_derniere_seance_vient_des_dates_publiees():
 
 # ── 2. les trois éléments, dans l'ordre ──────────────────────────────────────
 
-def test_trois_elements_dans_l_ordre():
-    i_date = EN_TETE.index('data-essentiel="date"')
-    i_montant = EN_TETE.index('data-essentiel="montant"')
-    i_reserve = EN_TETE.index('data-essentiel="reserve"')
-    assert i_date < i_montant < i_reserve
-
-
 def test_date_du_cours_et_pastille_reutilisee():
-    # 20/11/2026 (lot 1.2) : « cours du JJ/MM/AAAA » devient le libellé de
-    # libelleCours — « Cours de séance du … · HHhMM · différé » ou « Clôture
-    # du … » (tests/test_cours_de_seance.py).
-    assert "m.asof" in EN_TETE and "{lc.complet}" in EN_TETE
+    assert "m.asof" in EN_TETE and "lc.complet)" in EN_TETE
     # cours ancien : la pastille ⚠ JJ/MM existante, pas une nouvelle
-    assert '<Perime r={r} force prefixe={lc.etat==="cloture"?"clôture du ":"cours du "}' in EN_TETE
-    assert "const ancien=m.stale||(!!m.asof&&!!seance&&m.asof<seance);" in EN_TETE
+    assert 'feH(Perime, { r, force: true, prefixe: !m.asof ? "cours " : lc.etat === "cloture" ? "clôture du " : "cours du "' in EN_TETE
+    assert "ancien = m.stale || (!!m.asof && !!seance && m.asof < seance)" in EN_TETE
     # Perime sans props garde son comportement d'avant : seulement si stale
-    assert "if(!m.stale&&!force)return null;" in _composant("Perime")
+    assert "if(!m.stale&&!force)return null;" in SRC[SRC.index("const Perime="):][:400]
 
 
-def test_montant_publie_sinon_non_echange():
-    assert "r.echange_dh" in EN_TETE
-    assert "non échangé ce jour" in EN_TETE
-    assert "montantEntier(dh)" in EN_TETE
-    # rien n'est reconstitué : ni cours × volume, ni médiane
-    assert "r.vol" not in EN_TETE and "echange_median_dh" not in EN_TETE
+def test_montant_publie_sinon_quantite_sinon_non_echange():
+    # Le montant publié ; à défaut des TITRES dits tels (volumeCourt) ; rien n'est
+    # reconstitué : ni cours × volume, ni médiane.
+    i = [EN_TETE.index(x) for x in ("montantEntier(r.echange_dh)", "volumeCourt(r)", "non échangé à cette séance")]
+    assert i == sorted(i)
+    assert "price * r.vol" not in EN_TETE and "echange_median_dh" not in EN_TETE
 
 
-def test_reserve_longue_lisible_au_toucher():
-    assert 'aria-expanded={ouvert}' in EN_TETE and "title={res.texte}" in EN_TETE
-    assert "minHeight:44" in EN_TETE                  # cible tactile
-    assert "WebkitLineClamp:2" in EN_TETE             # tronquée proprement
+def test_la_reserve_se_lit_en_entier():
+    """Affichée en toutes lettres ; celle qui porte sur le P/B ou le BPA est
+    signalée à côté de son chiffre, et dite dans l'explication."""
+    assert "reserve.texte" in EN_TETE and "WebkitLineClamp" not in EN_TETE
+    assert "reserve && !reserve.sur &&" in EN_TETE and "⚠ avec réserve" in EN_TETE
+    assert '${marque("pe")}' in JS and '${marque("pb")}' in JS
+    assert "m.pb_reserve?`" in SRC and "r.bpa_reserve?`" in SRC
 
 
 # ── 3. la réserve unique, exécutée ───────────────────────────────────────────
@@ -161,10 +143,11 @@ def test_ordre_des_reserves():
 
 # ── 4. le score inchangé, aucun mot d'action ─────────────────────────────────
 
-def test_le_score_n_a_pas_change():
-    tete = DETAIL[DETAIL.index('className="score-bvc-tete"'):]
-    tete = tete[:tete.index("{exactBVC(vBVC)}")]
-    assert "fontSize:52" in tete and "color:couleurChiffre(r)" in tete
+def test_le_score_garde_sa_couleur_et_dit_pourquoi_il_manque():
+    tete = JS[JS.index('className: "fe-score" }'):JS.index('className: "fe-score-detail"')]
+    assert "couleurChiffre(r)" in tete and "exactBVC(vBVC)" in tete
+    assert "décrit la situation, ne prédit pas" in tete
+    assert "r.score_bvc.motif" in tete and "etatBVC(r)" in tete
 
 
 def test_aucun_mot_d_action():
@@ -178,7 +161,7 @@ def test_une_seule_reserve_principale_sur_la_fiche():
     suivaient deux règles et pouvaient se contredire (T2S). L'en-tête est la
     seule ; il reprend `reservePrincipale` à défaut des réserves précédentes."""
     assert "Réserve principale : <span" not in SRC
-    corps = SRC[SRC.index("const reserveEnTete="):SRC.index("const EnTeteEssentiel=")]
+    corps = SRC[SRC.index("const reserveEnTete="):SRC.index("const precisionGarantie=")]
     assert "reservePrincipale(r)" in corps
     assert "incluent des cours d'avant la reprise du" not in corps
 

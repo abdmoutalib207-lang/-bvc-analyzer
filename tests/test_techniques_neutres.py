@@ -110,7 +110,7 @@ def _zones_fiche(src: str = SRC) -> dict[str, str]:
     i = src.index("const Detail=")
     return {
         "jauge RSI": _bloc("const RSIGauge=", "/* ── RED FLAGS", src),
-        "tuiles Haut/Bas, MACD, STOCH, OBV, ADX": _bloc('["Haut 90j",', "<RSIGauge value={rsiVal}", src[i:]),
+        "tuiles MACD, STOCH, OBV, ADX": _bloc("{r.macd!=null&&(", "<RSIGauge value={rsiVal}", src[i:]),
         # La ligne « RSI:49 · MA20:… » au-dessus du graphique : son style et
         # son texte. La pastille ● de la source directe, un état, en est exclue.
         "ligne RSI · MA du graphique": _bloc('<span style={{marginLeft:"auto",fontSize:9,color:', ">", src)
@@ -161,10 +161,9 @@ def test_le_macd_dit_sa_position_par_rapport_a_sa_moyenne():
 
 
 def test_les_valeurs_restent_affichees():
-    z = _zones_fiche()["tuiles Haut/Bas, MACD, STOCH, OBV, ADX"]
+    z = _zones_fiche()["tuiles MACD, STOCH, OBV, ADX"]
     for v in ("{r.macd!=null?fmt(r.macd):\"\"}", "{r.stoch_k?.toFixed(0)}", "{(r.obv/1000).toFixed(0)}K",
-              "{zoneStoch(r.stoch_k)}", "{positionMACD(r.macd,r.macd_signal)}",
-              'px(h90)', 'px(l90)', 'px(r.h52w)', 'px(r.l52w)'):
+              "{zoneStoch(r.stoch_k)}", "{positionMACD(r.macd,r.macd_signal)}"):
         assert v in z, v
     j = _zones_fiche()["jauge RSI"]
     assert "{v.toFixed(0)}" in j and "{label}" in j and "const label=zoneRSI(v);" in j
@@ -242,37 +241,11 @@ def test_supports_et_resistances_restent_distingues_par_le_mot():
 
 
 # ── 3. Scénarios de prix ────────────────────────────────────────────────────
-# Aucun titre n'en publie au 19/11 (objectifs retirés le 01/10/2026) : le bloc
-# ne s'affiche pas, mais il reviendrait tel quel si le moteur en republiait.
 
-def _scenarios(src: str = SRC) -> str:
-    return _bloc('<Pli titre="Scénarios de prix"', "</Pli>", src)
-
-
-def test_les_scenarios_ne_parient_plus():
-    assert controle(_scenarios()) == []
-    s = _sans_commentaires(_scenarios())
-    for lbl in ('["BASSE",r.bear,', '["CENTRALE",r.base,', '["HAUTE",r.bull,'):
-        assert lbl in s, lbl
-    assert "linear-gradient" not in s                        # plus de rouge → vert
-    assert "▲" not in s                                      # le cours n'est pas une hausse
-    # Le texte qui dit pourquoi rien n'est publié reste.
-    assert "les objectifs saisis à la main ont été retirés le 01/10/2026" in s
-
-
-def test_le_controle_voit_les_scenarios_d_avant():
-    assert controle('{[["BEAR",r.bear,"#ff4f5a",ecart(r.bear)],["BULL",r.bull,"#00e5a0",`+${upside}%`]]}'
-                    '<span>Bear {px(r.bear)}</span>')
-
-
-@NODE
-def test_l_ecart_au_cours_porte_son_signe():
-    """L'ancienne tuile « BULL » forçait un « + » : « +-3.2% » sous le cours."""
-    i = SRC.index("const ecart=v=>")
-    f = SRC[i:SRC.index("\n", i)]
-    fm = SRC[SRC.index("const fmt=(n,d=2)"):SRC.index("\n", SRC.index("const fmt=(n,d=2)"))]
-    res = _node(f"{fm}\nconst price=100;{f}\nconsole.log(JSON.stringify([112.34,96.8,100,null].map(ecart)));")
-    assert res == ["+12,3 %", "-3,2 %", "0,0 %", "—"]
+def test_plus_de_scenarios_de_prix():
+    """Retirés de la fiche le 25/12/2026 : vides sur 83 titres sur 83 depuis
+    le retrait des objectifs saisis à la main (01/10/2026)."""
+    assert "Scénarios" not in SRC and "r.bull" not in SRC and "r.bear" not in SRC
 
 
 # ── 4. Classement : filtres RSI ; boutons qui effacent un filtre ────────────

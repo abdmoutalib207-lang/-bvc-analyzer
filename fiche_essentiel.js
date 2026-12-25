@@ -1,4 +1,4 @@
-/* ── FICHE : L'ESSENTIEL GROUPÉ — 25/12/2026, essai sur Alliances seule ──
+/* ── FICHE : L'ESSENTIEL GROUPÉ — 25/12/2026, toutes les sociétés ──
    JavaScript sans JSX, chargé AVANT le bloc compilé de terminal.src.html
    (même raison que graphique_masi.js : tests/test_seuil_babel.py). Les outils
    du terminal (px, fmt, explRatio, chargerEtats, ScoreBVC…) ne sont lus qu'au
@@ -9,8 +9,6 @@
    Aucun chiffre n'est calculé ici : tout vient de data.json et des états
    financiers publiés. Une valeur absente reste « — », avec sa raison. */
 "use strict";
-
-const FICHE_PILOTE = ["ADI"];
 
 /* Les n dernières périodes annuelles d'une grandeur, valeurs publiées seules.
    Fonction pure, exécutée sous node par tests/test_fiche_essentiel.py. */
@@ -42,6 +40,29 @@ function feDerniere(e, cle) {
   return x;
 }
 
+/* Bénéfice : la part du groupe ; à défaut (comptes sociaux), le résultat net de la société. */
+function feBenefice(e, n) {
+  const g = feSerie(e, "resultat_net_part_groupe", n);
+  return g.some(x => x.v != null) ? g : feSerie(e, "resultat_net_ensemble", n);
+}
+/* Le nom que la société donne à son activité : chiffre d'affaires, produit net bancaire, primes… */
+const feNom = (e, cle, defaut) => { const l = ((e && e.lignes) || []).find(x => x.cle === cle); return ((l && (l.graphique || l.libelle)) || defaut).split(/ [/(]/)[0]; };
+const feDate = d => String(d || "").slice(0, 10).split("-").reverse().join("/");
+
+/* Ce que le lecteur doit savoir avant les chiffres : des faits établis, chacun avec sa source. */
+function feAvis(r) {
+  const m = r._meta || {}, l = [];
+  if (m.comptes_absents) l.push({ cle: "absents", t: "Aucun compte récent", x: `dernier dépôt le ${feDate(m.comptes_absents.dernier_depot)} : ${m.comptes_absents.motif}.` });
+  (m.rupture_methode || []).forEach(x => l.push({ cle: "methode", t: "Changement de méthode comptable", x: `au ${feDate(x.date_effet)} (comptes ${x.premier_exercice}) — ${x.nature}. Non comparable : ${x.non_comparable}.`, s: x.source, page: (x.pages || [])[0] }));
+  if (m.comptes_plus_recents) l.push({ cle: "recents", t: `Publication du ${feDate(m.comptes_plus_recents.date)} à lire`, x: `${m.comptes_plus_recents.titre}. Parue après le relevé de nos fondamentaux : les ratios peuvent ne pas en tenir compte.`, url: m.comptes_plus_recents.url });
+  const cac = (r.ratios_publies || {}).reserve_cac;
+  if (cac) l.push({ cle: "cac", t: "Réserve des commissaires aux comptes", x: cac.texte, s: cac.source });
+  return l;
+}
+/* La place dans le secteur, dite dans la note du ratio : position et médiane, sans jugement. */
+const feRang = (r, cle) => { const e = (r.rang_secteur || {})[cle];
+  return !e || (cle === "pe" && perNSr(r)) || (cle === "div" && +r.div === 0) ? "" : `\nSecteur ${e.secteur} : ${e.rang}ᵉ sur ${e.pairs}, médiane ${String(e.mediane_secteur).replace(".", ",")}.`; };
+
 const feH = (...a) => React.createElement(...a);
 const feLien = (url, page, quoi) => url && feH("a", { href: page ? `${url}#page=${page}` : url, target: "_blank", rel: "noopener noreferrer", className: "fe-src" },
   `${quoi}${page ? `, p. ${page}` : ""}`);
@@ -61,7 +82,7 @@ function FeBarres({ titre, serie }) {
   return feH("div", null, feH("span", { className: "fe-l" }, titre),
     feH("div", { className: "fe-barres" }, serie.map((x, i) => feH("div", { key: x.an },
       feH("i", { className: x.v != null && x.v < 0 ? "neg" : i === serie.length - 1 ? "der" : "", style: { height: x.v == null ? 0 : 6 + 28 * Math.abs(x.v) / max } }),
-      feH("b", null, x.v == null ? "—" : efNombre(Math.round(x.v), "actions")), feH("span", null, x.an)))));
+      feH("b", null, x.v == null ? "—" : efNombre(Math.round(x.v), "actions")), feH("span", null, x.an.replace(/^20(\d\d\/\d\d)$/, "$1"))))));
 }
 
 function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
@@ -70,12 +91,16 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
   React.useEffect(() => { let vivant = true;
     chargerEtats(sym).then(j => { if (vivant) setE(j); }); return () => { vivant = false; }; }, [sym]);
   const E = e && e.ticker === sym ? e : null;   // jamais les chiffres du titre précédent
-  const ca = feSerie(E, "chiffre_affaires", 3), rn = feSerie(E, "resultat_net_part_groupe", 3);
-  const src = rn[rn.length - 1], rupture = feRupture(rn), dette = feDerniere(E, "dette_nette_publiee");
+  const ca = feSerie(E, "chiffre_affaires", 3), rn = feBenefice(E, 3);
+  const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), dette = feDerniere(E, "dette_nette_publiee");
   const roe = (r.ratios_publies || {}).roe_2025, sansObjet = roeSansObjet(r);
+  /* Comptes en devise étrangère (Ennakl, dinars tunisiens) : les ratios du moteur dans cette monnaie. */
+  const D = r.ratios_devise, dv = D && D.ratios ? D.ratios : {}, financiere = estFinanciere(r), avis = feAvis(r);
+  const txtDevise = x => `${x.formule.replace(/\./g, ",")}.\nComptes publiés en ${D.devise}.\nSources : ${x.sources.map(k => `${k.document} p. ${k.page}`).join(" ; ")}.`;
   const lc = coursDe(r), ancien = m.stale || (!!m.asof && !!seance && m.asof < seance), v = varSeance(r);
   const reserve = reserveEnTete(r), alertes = (r.alertes || {}).liste || [];
-  const L = (cle, lib, val, sous) => feH(FeLigne, { key: cle, cle, lib, val, sous, texte: explRatio(cle, r, price) });
+  const marque = cle => reserve && reserve.sur === (cle === "pb" ? "le P/B" : "le BPA") ? " · ⚠ avec réserve" : "";
+  const L = (cle, lib, val, sous, texte) => feH(FeLigne, { key: cle, cle, lib, val, sous, texte: texte || (explRatio(cle, r, price) || "") + feRang(r, cle) });
   const bas = r.l52w, haut = r.h52w, pos = bas && haut && haut > bas ? Math.min(100, Math.max(0, (price - bas) / (haut - bas) * 100)) : null;
   const vBVC = valeurBVC(r);
   return feH("div", { className: "fe" },
@@ -83,33 +108,42 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
       feH(CompanyLogo, { sym: tk(r), logo: r.symbol, sector: r.sector, size: 42 }),
       feH("div", { className: "fe-nom" }, feH("h2", null, r.name || tk(r)), feH("span", null, `${tk(r)}${r.sector ? ` · ${r.sector}` : ""}`)),
       feH("div", { className: "fe-prix" }, feH("b", null, `${px(price)} DH`),
-        feH("span", { style: { color: VC(v) } }, v == null ? "—" : v === 0 ? "0,00 %" : `${v > 0 ? "▲" : "▼"} ${fmt(Math.abs(v)).replace(".", ",")} %`)),
+        feH("span", { style: { color: VC(v) } }, v == null ? "—" : v === 0 ? "0,00 %" : `${v > 0 ? "▲" : "▼"} ${fmt(Math.abs(v)).replace(".", ",")} %`, r.chg_alert && feH(Terme, { id: "eclair", nu: true }, " ⚡"))),
       feH("button", { type: "button", className: "etoile", "aria-pressed": favori, title: favori ? "Retirer des favoris" : "Ajouter aux favoris", onClick: basculer, style: { color: favori ? "#ffd740" : "#8892a4" } }, favori ? "★" : "☆")),
     feH("div", { className: "fe-date", "data-date": "cours" },
-      ancien ? feH(Perime, { r, force: true, prefixe: lc.etat === "cloture" ? "clôture du " : "cours du ", sz: 12, ml: 0 }) : feH("span", null, lc.complet),
-      feH("span", null, r.echange_dh > 0 ? `${montantEntier(r.echange_dh)} échangés` : "non échangé ce jour")),
-    reserve && feH("div", { className: "fe-reserve", style: { color: reserve.c } }, `⚠ ${reserve.texte}`),
+      ancien ? feH(Perime, { r, force: true, prefixe: !m.asof ? "cours " : lc.etat === "cloture" ? "clôture du " : "cours du ", sz: 12, ml: 0 }) : feH("span", null, lc.complet),
+      feH("span", null, r.echange_dh > 0 ? `${montantEntier(r.echange_dh)} échangés` : r.vol > 0 ? `${volumeCourt(r)} échangés` : "non échangé à cette séance")),
+    reserve && !reserve.sur && feH("div", { className: "fe-reserve", style: { color: reserve.c } }, "⚠ ", feH(Terme, { id: m.susp ? "suspendu" : m.conf <= 1 ? (m.reprise_recente ? "reprise" : "donnees_insuffisantes") : "confiance", nu: true }, reserve.texte),
+      m.susp && feH("span", null, `${m.suspDepuis ? ` depuis le ${feDate(m.suspDepuis)}` : ""}${m.statut_juridique ? ` · ${m.statut_juridique}` : ""}${m.suspMotif && !m.statut_juridique ? ` — ${sansNom(m.suspMotif)}` : ""}`)),
+    avis.length > 0 && feH("div", { className: "fe-avis" }, avis.map((a, k) => { const u = a.url || (/https?:\/\/\S+?\.pdf/.exec(a.s || "") || [])[0];
+      return feH("details", { key: k, "data-avis": a.cle }, feH("summary", null, `⚠ ${a.t}`),
+        feH("p", null, a.x), u ? feH("p", null, feLien(u, a.page, "Document officiel")) : a.s && feH("p", null, `Source : ${a.s}`)); })),
     graphique && feH("div", { className: "fe-graphique" }, graphique),
     pos != null && feH("div", { className: "fe-an" }, feH("div", null, feH("i", { style: { left: `calc(${pos}% - ${pos * 0.12}px)` } })),
       feH("span", null, `plus bas 1 an ${px(bas)}`), feH("span", null, `plus haut ${px(haut)}`)),
 
     feH("section", { className: "fe-bloc fe-vert" }, feH("h3", null, "Combien paie-t-on la société ?"),
-      L("pe", libPER(r), perTxtR(r), r.pe == null || perNSr(r) ? "voir pourquoi" : `${px(price)} DH ÷ ${fmt(bpaPER(r)).replace(".", ",")} DH de bénéfice par action`),
-      per12(r) && L("pe12", "PER TTM", per12(r), `12 mois au ${jjmmaaaa(r.pe_12m_base.slice(-10))}`),
-      L("pb", "P/B", pbNSr(r) ? "n.s." : r.pb == null ? "—" : fmt(r.pb).replace(".", ","), m.pb_fonds_propres_au ? `fonds propres au ${jjmmaaaa(m.pb_fonds_propres_au)}` : "voir pourquoi"),
-      L("cap", "Capitalisation", r.cap ? `${fmtM(r.cap)} DH` : "—", "cours × nombre d'actions")),
+      L("pe", libPER(r), perTxtR(r), r.pe == null || perNSr(r) ? "voir pourquoi" : r.per_capital ? `${fmt(r.per_capital.valeur, 1).replace(".", ",")} avec les actions créées en ${r.per_capital.date.slice(0, 4)}${marque("pe")}` : r.pe_devise ? `comptes en ${D.devise}` : `${px(price)} DH ÷ ${fmt(bpaPER(r)).replace(".", ",")} DH de bénéfice par action${marque("pe")}`),
+      per12(r) && L("pe12", "PER TTM", per12(r), r.pe_exception ? `exception : ${r.pe_exception.base}` : /\d{4}-\d\d-\d\d$/.test(r.pe_12m_base || "") ? `12 mois au ${jjmmaaaa(r.pe_12m_base.slice(-10))}` : "12 derniers mois"),
+      r.pb == null && dv.pb ? L("pb", "P/B", fmt(dv.pb.valeur).replace(".", ","), `comptes en ${D.devise}`, `P/B = ${txtDevise(dv.pb)}`)
+        : L("pb", "P/B", pbNSr(r) ? "n.s." : r.pb == null ? "—" : fmt(r.pb).replace(".", ","), r.pb != null && m.pb_fonds_propres_au ? `fonds propres au ${jjmmaaaa(m.pb_fonds_propres_au)}${marque("pb")}` : "voir pourquoi"),
+      L("cap", "Capitalisation", r.cap ? `${fmtM(r.cap).replace(".", ",")} DH` : "—", "cours × nombre d'actions"),
+      D && D.capitalisation && feH("p", { className: "fe-s" }, `Comptes en ${D.devise}. Cours converti au taux de la Banque centrale de Tunisie du ${dateFait(D.capitalisation.date_taux)} : ${String(D.capitalisation.taux).replace(".", ",")} ${D.devise} pour 1 DH${D.capitalisation.ecart_jours ? ` (dernier taux publié ; cours du ${dateFait(D.capitalisation.date_cours)})` : ""}.`)),
 
-    feH("section", { className: "fe-bloc fe-bleu" }, feH("h3", null, "Que gagne-t-elle ?", feH("small", null, " en millions de DH")),
-      E && ca.length > 0 && rn.length > 0 && feH("div", { className: "fe-deux" }, feH(FeBarres, { titre: "Chiffre d'affaires", serie: ca }), feH(FeBarres, { titre: "Bénéfice net", serie: rn })),
-      rupture && feH("p", { className: "fe-s" }, `Règles comptables changées en ${rupture} : ne pas comparer aux années d'avant.`),
+    feH("section", { className: "fe-bloc fe-bleu" }, feH("h3", null, "Que gagne-t-elle ?", barres && feH("small", null, " en millions de DH")),
+      barres && feH("div", { className: "fe-deux" }, feH(FeBarres, { titre: feNom(E, "chiffre_affaires", "Chiffre d'affaires"), serie: ca }), feH(FeBarres, { titre: "Bénéfice net", serie: rn })),
+      barres && rupture && feH("p", { className: "fe-s" }, `Règles comptables changées en ${rupture} : ne pas comparer aux années d'avant.`),
       src && src.url && feH("p", null, feLien(src.url, src.page, `Rapport ${src.an}`)),
-      feH(FeLigne, { cle: "roe", lib: "ROE 2025", val: sansObjet ? "sans objet" : roe ? `${fmt(roe.valeur, 1).replace(".", ",")} %` : "—", sous: "bénéfice 2025 ÷ fonds propres",
-        texte: sansObjet || (roe ? `Bénéfice net part du groupe ÷ fonds propres part du groupe.\n${roe.formule.replace(/\./g, ",").replace("MMAD", "millions de DH")}, comptes au ${jjmmaaaa(roe.date)}.\nCalculé par BVC Analyzer sur les comptes déposés à l'AMMC.` : "Terme manquant dans les comptes relevés : non calculé."),
-        lien: src && feLien(src.url, src.page, `Rapport ${src.an}`) })),
+      roe == null && !sansObjet && dv.roe_2025
+        ? L("roe", "ROE 2025", `${fmt(dv.roe_2025.valeur, 1).replace(".", ",")} %`, `comptes en ${D.devise}`, `ROE = ${txtDevise(dv.roe_2025)}`)
+        : feH(FeLigne, { cle: "roe", lib: "ROE 2025", val: sansObjet ? "sans objet" : roe ? `${fmt(roe.valeur, 1).replace(".", ",")} %` : "—",
+          sous: sansObjet ? "voir pourquoi" : roe ? "bénéfice 2025 ÷ fonds propres" : "voir pourquoi",
+          texte: sansObjet || (roe ? `Bénéfice net ÷ fonds propres.\n${roe.formule.replace(/\./g, ",").replace("MMAD", "millions de DH")}, comptes au ${jjmmaaaa(roe.date)}.\nCalculé par BVC Analyzer sur les comptes déposés à l'AMMC.` : "Terme manquant dans les comptes relevés : non calculé."),
+          lien: src && feLien(src.url, src.page, `Rapport ${src.an}`) })),
 
-    feH("section", { className: "fe-bloc fe-jaune" }, feH("h3", null, "Que verse-t-elle, que doit-elle ?"),
+    feH("section", { className: "fe-bloc fe-jaune" }, feH("h3", null, E && !financiere ? "Que verse-t-elle, que doit-elle ?" : "Que verse-t-elle ?"),
       L("div", "Dividende", divFiche(r.div), r.div_dh ? `${fmt(r.div_dh).replace(".", ",").replace(",00", "")} DH par action, dernier dividende` : "voir pourquoi"),
-      E && !estFinanciere(r) && feH(FeLigne, { cle: "dette", lib: "Dette nette publiée", val: dette ? `${efNombre(Math.round(dette.v), "actions")} M DH` : "—",
+      E && !financiere && feH(FeLigne, { cle: "dette", lib: "Dette nette publiée", val: dette ? `${efNombre(Math.round(dette.v), "actions")} M DH` : "—",
         sous: dette ? `au ${jjmmaaaa(dette.cloture)}, chiffre de la société` : "non publiée par la société",
         texte: dette ? (dette.citation ? `« ${dette.citation} »` : "Chiffre publié par la société.") : "La société ne publie pas ce chiffre dans les documents lus.",
         lien: dette && feLien(dette.url, dette.page, "Document de la société") })),
@@ -120,7 +154,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
     feH("div", { className: "fe-score" },
       feH("button", { type: "button", "aria-expanded": score, onClick: () => setScore(x => !x) },
         feH("b", { style: { color: couleurChiffre(r) } }, exactBVC(vBVC)),
-        feH("span", null, feH("strong", null, "Score BVC sur 100"), feH("small", null, "décrit la situation, ne prédit pas"), feH(DateScore, { s: r.score_bvc })),
+        feH("span", null, feH("strong", null, "Score BVC sur 100"), feH("small", null, vBVC == null ? `${etatBVC(r)}${r.score_bvc && r.score_bvc.motif ? ` : ${r.score_bvc.motif}` : ""}` : "décrit la situation, ne prédit pas"), feH(DateScore, { s: r.score_bvc })),
         feH("span", { className: "fe-fiab" }, feH(Confiance, { r, sz: 13 }), feH("small", null, `données ${m.conf}/5`)),
         feH("u", { "aria-hidden": true }, score ? "⌄" : "›")),
       score && feH("div", { className: "fe-score-detail" }, feH(ScoreBVC, { s: r.score_bvc, conf: m.conf, sansValeur: true }), feH(DetailConfiance, { r }))));
@@ -132,6 +166,6 @@ function FicheSources({ r }) {
   return feH("div", { className: "carte fe-sources" },
     feH(SourcesRatios, { r }),
     m.fond_asof && feH("p", null, `Fondamentaux relevés le ${jjmmaaaa(m.fond_asof)}.`),
-    dh != null && feH("p", null, `Échangé par séance (médiane 20 séances) : ${montantEntier(dh)}.${dh < 100000 ? " Fiabilité plafonnée : un ordre courant déplacerait le cours." : ""}`),
+    dh != null && feH("p", null, feH(Terme, { id: "liquidite" }, "Échangé par séance"), ` (médiane 20 séances) : ${montantEntier(dh)}.${dh < 100000 ? " Fiabilité plafonnée : un ordre courant déplacerait le cours." : ""}`),
     feH(RedFlags, { alertes: r.alertes }));
 }

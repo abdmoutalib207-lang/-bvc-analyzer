@@ -78,7 +78,10 @@
     .fe .etoile{font-size:20px;min-width:32px;min-height:44px;text-align:center}
     .fe-date{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:8px}
     .fe-reserve{font-size:12px;margin-top:6px}
-    .fe-graphique{margin-top:10px}
+    .fe-avis{margin-top:6px;font-size:12px;color:#c8d3e8;line-height:1.5;overflow-wrap:anywhere}
+    .fe-avis summary{cursor:pointer;color:#ffb74d;min-height:32px;display:flex;align-items:center}
+    .fe-avis p{margin:0 0 6px}
+    .fe-graphique{margin:10px 0 14px}
     .fe-an{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:#8892a4;margin:8px 0 18px}
     .fe-an div{flex:0 0 100%;height:4px;border-radius:2px;background:#1a2540;position:relative;margin-bottom:8px}
     .fe-an i{position:absolute;top:-4px;width:12px;height:12px;border-radius:50%;background:#4db8ff;border:2px solid #080d1a}
@@ -90,7 +93,7 @@
     .fe-s{grid-column:1/-1;font-size:11.5px;color:#8892a4;display:flex;justify-content:space-between;gap:8px}
     .fe u,.fe-src{text-decoration:none;color:#4db8ff;font-size:11.5px}.fe-src{border-bottom:1px dotted #4db8ff}
     .fe-note{font-size:12px;color:#c8d3e8;background:#0d1829;border-radius:6px;padding:8px 10px;margin:2px 0 6px;white-space:pre-line;overflow-wrap:anywhere}
-    .fe-deux{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:16px;margin:4px 0 6px}.fe-deux .fe-l{font-size:12px}
+    .fe-deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:16px;margin:4px 0 6px}.fe-deux .fe-l{font-size:12px}
     .fe-barres{display:flex;gap:7px;align-items:flex-end;margin-top:6px}.fe-barres div{flex:1;min-width:0;text-align:center;font-size:11px;line-height:1.35;color:#8892a4}
     .fe-barres i{display:block;background:#1f3357;border-radius:2px 2px 0 0;margin-bottom:3px}.fe-barres i.der{background:#4db8ff}.fe-barres i.neg{background:none;border:1px dashed #8892a4}
     .fe-barres b{display:block;color:#c8d3e8;font-weight:600}
@@ -103,9 +106,9 @@
     .fe-score>button>.fe-fiab{flex:0 0 auto;margin-left:auto;text-align:right}.fe-score>button>u{font-size:18px}
     .fe-score-detail{padding:0 10px 10px}
     .fe-sources{background:#0d1829;border-radius:8px;padding:12px;font-size:12px;color:#8892a4;line-height:1.5}.fe-sources p{margin:6px 0}
-    .fiche-pilote .pli>summary{background:none!important;border:0!important;border-top:1px solid #16213a!important;border-radius:0!important;padding:8px 2px!important}
-    .fiche-pilote .pli-fleche{order:2;font-size:15px}
-    @media(max-width:767px){.fiche-pilote .fiche-note,.fiche-pilote .etage{gap:0!important}.fiche-pilote .detail-grid{gap:0!important}}
+    .fiche-groupee .pli>summary{background:none!important;border:0!important;border-top:1px solid #16213a!important;border-radius:0!important;padding:8px 2px!important}
+    .fiche-groupee .pli-fleche{order:2;font-size:15px}
+    @media(max-width:767px){.fiche-groupee .fiche-note,.fiche-groupee .etage{gap:0!important}.fiche-groupee .detail-grid{gap:0!important}}
     /* Fiche en trois étages (19/11/2026) : le graphique ouvre l'étage « Détail »,
        il n'a plus à remonter par `order`. Plis du téléphone : flèche seule. */
     .pli>summary{list-style:none}
@@ -387,7 +390,7 @@
        d'Abd Moutalib : « une ouverture comme Netflix ». */
     .rangee{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;
       scrollbar-width:thin;scrollbar-color:#1a2540 transparent;-webkit-overflow-scrolling:touch;}
-    .tuile{flex:0 0 168px;scroll-snap-align:start;background:#0d1829;border:1px solid #1a2540;border-radius:10px;
+    .tuile{flex:0 0 168px;width:168px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-start;scroll-snap-align:start;background:#0d1829;border:1px solid #1a2540;border-radius:10px;
       padding:12px;cursor:pointer;text-align:left;font-family:var(--font);color:#c8d3e8;
       transition:transform var(--t-court) var(--ease),border-color var(--t-court) var(--ease),box-shadow var(--t-court) var(--ease);}
     .tuile:hover{transform:translateY(-3px) scale(1.03);border-color:rgba(77,184,255,.45);
@@ -1296,6 +1299,8 @@ const codeDe=s=>CODES_BVC[s]||s;
    En son absence on suppose le pire — c'est la règle du CLAUDE.md : sans
    _meta, le frontend doit considérer la donnée comme périmée. */
 /* Note : docs/NOTES_TERMINAL.md § 2 — ⚠️ CETTE FONCTION ÉTAIT UNE LISTE BLANCHE, ET ELLE A TUÉ QUA. */
+/* Le registre garde qui a rapporté un fait ; l'écran dit le fait, pas le nom. */
+const sansNom=t=>typeof t==="string"?t.replace(/ selon [A-ZÀ-Ý][a-zà-ÿ]+ [A-ZÀ-Ý][a-zà-ÿ]+/g,""):t;
 const meta=r=>{const m=(r&&r._meta)||null;
   return m?{...m,
             stale:!!m.stale,conf:m.confidence??0,asof:m.prix_asof||null,src:m.source_prix||"inconnu",
@@ -1532,12 +1537,18 @@ const Perime=({r,force=false,prefixe="",sz=9,ml=5})=>{const m=meta(r);if(!m.stal
    l'heure du relevé : un cours de 9h55 se disait « séance en cours » le
    samedi encore. */
 const coursDe=r=>{const m=meta(r);return libelleCours(m,m.generated_at,new Date());};
-const heureCours=r=>coursDe(r).complet;
 const Repli=({titre,children})=>(
   <details className="repli" style={{width:"100%",maxWidth:420,margin:"6px auto 0",textAlign:"left",background:"#0a1220",border:"1px solid #1a2540",borderRadius:6,padding:"6px 10px"}}>
     <summary style={{cursor:"pointer",fontSize:12,color:"#4db8ff",minHeight:28,display:"flex",alignItems:"center"}}>{titre}</summary>
     <div style={{fontSize:11.5,color:"#c8d3e8",lineHeight:1.55,padding:"6px 0 2px"}}>{children}</div>
   </details>);
+const SOURCES_FOND={faits_ammc:"faits financiers relevés page par page dans les comptes déposés à l'AMMC",
+  bpa_calcule:"bénéfice par action calculé sur les comptes déposés à l'AMMC",calculee_recoupee:"cours × nombre d'actions, recoupé avec la capitalisation servie par la source",
+  calculee_bourse_officielle:"cours du jour × nombre officiel d'actions de la Bourse de Casablanca (liste des émetteurs)",
+  calculee_actions_introduction:"cours du jour × nombre d'actions après l'introduction en bourse (note d'opération visée par l'AMMC)",
+  servie:"capitalisation servie par la source de cotation (dernier recours)"};
+// Capital augmenté après l'exercice (CDM) : pipeline/per_capital_actuel.py.
+const txtCapital=r=>{const c=r.per_capital;return `${fmt(c.valeur,1).replace(".",",")} avec les ${c.actions.toLocaleString("fr-FR")} actions actuelles (${c.actions_avant.toLocaleString("fr-FR")} avant l'augmentation de capital du ${dateFait(c.date)}).`;};
 /* ⓘ AU TOUCHER — 14/10/2026 (diagnostic externe, point 3). Les sources des
    ratios n'étaient qu'en info-bulle (title=), inaccessibles sur iPhone, et le
    PER, le P/B et le dividende n'en avaient aucune. Le bouton déplie dans la
@@ -1548,13 +1559,6 @@ const InfoCellule=({texte})=>{const [o,setO]=useState(false);if(!texte)return nu
     onClick={e=>{e.stopPropagation();setO(x=>!x);}}
     style={{marginLeft:4,border:"none",background:"none",color:o?"#4db8ff":"#8892a4",fontSize:12,padding:"0 4px",minWidth:24,minHeight:24,cursor:"pointer",verticalAlign:"middle"}}>ⓘ</button>
     {o&&<span style={{display:"block",textTransform:"none",fontSize:10.5,color:"#c8d3e8",lineHeight:1.45,margin:"4px 0 2px",letterSpacing:0,whiteSpace:"pre-line"}}>{texte}</span>}</>;};
-const SOURCES_FOND={faits_ammc:"faits financiers relevés page par page dans les comptes déposés à l'AMMC",
-  bpa_calcule:"bénéfice par action calculé sur les comptes déposés à l'AMMC",calculee_recoupee:"cours × nombre d'actions, recoupé avec la capitalisation servie par la source",
-  calculee_bourse_officielle:"cours du jour × nombre officiel d'actions de la Bourse de Casablanca (liste des émetteurs)",
-  calculee_actions_introduction:"cours du jour × nombre d'actions après l'introduction en bourse (note d'opération visée par l'AMMC)",
-  servie:"capitalisation servie par la source de cotation (dernier recours)"};
-// Capital augmenté après l'exercice (CDM) : pipeline/per_capital_actuel.py.
-const txtCapital=r=>{const c=r.per_capital;return `${fmt(c.valeur,1).replace(".",",")} avec les ${c.actions.toLocaleString("fr-FR")} actions actuelles (${c.actions_avant.toLocaleString("fr-FR")} avant l'augmentation de capital du ${dateFait(c.date)}).`;};
 const explRatio=(cle,r,price)=>{const src=x=>SOURCES_FOND[x]||x||"source non précisée";const m=r._meta||{};
   if((cle==="pe"||cle==="pe12")&&r.pe_devise){const D=r.ratios_devise,x=D.ratios[cle==="pe"?"per_2025":"per_12m"];
     return `Comptes publiés en ${D.devise}. ${cle==="pe"?"PER 2025":"PER TTM"} = ${x.formule}.\nCours converti au taux de la Banque centrale de Tunisie du ${dateFait(D.capitalisation.date_taux)}.\nSources : ${x.sources.map(s=>`${s.document} p.${s.page}`).join(" ; ")}.`;}
@@ -1588,11 +1592,7 @@ const reservePrincipale=r=>{const m=meta(r),nf=r.note_fond||{};const c=nf.compos
   /* 24/12/2026 (lot 3) : ce qui manque à la note interne n'est pas un doute sur
      les chiffres affichés ; une case vide dit sa raison là où elle est. */
   return null;};
-/* 19/11/2026 (fiche en trois étages) : la ligne « Liquidité : … échangés par
-   séance (médiane 20 j) — faible » doublait le bloc de liquidité de la carte
-   « Fondamentaux », qui dit en plus ce que ce montant plafonne. Elle n'est
-   écrite qu'une fois, là. ResumeNote ne rend plus que les alertes vérifiées,
-   dans la carte « Alertes sur les comptes » (étage « Comprendre »). */
+/* Les alertes vérifiées, avec leur calcul (FicheEssentiel). */
 const ResumeNote=({r})=>{
   const al=((r.alertes||{}).liste)||[];if(!al.length)return null;const NIV={"critique":"#ff4f5a","élevé":"#ff8f00","moyen":"#ffd740"};
   const dfr=d=>d?d.split("-").reverse().join("/"):"date inconnue";
@@ -1617,44 +1617,6 @@ const reserveEnTete=r=>{const m=meta(r);
   if(rp&&!/^cours non coté|^cotation suspendue/.test(rp))
     return {texte:rp.charAt(0).toUpperCase()+rp.slice(1),c:"#ff8f00",long:rp.length>60};
   return null;};
-/* `seance` : la dernière séance cotée, la plus récente des dates de cours
-   publiées. Un cours plus ancien porte la pastille ⚠, même sans `stale`. */
-const EnTeteEssentiel=({r,seance})=>{const m=meta(r);const [ouvert,setOuvert]=useState(false);
-  const ancien=m.stale||(!!m.asof&&!!seance&&m.asof<seance);
-  const lc=coursDe(r);
-  const dh=r.echange_dh;
-  const res=reserveEnTete(r);
-  /* Phrases courtes plutôt que libellé + valeur : « cours du 13/11/2026 »
-     se coupait en deux dans une colonne de 147 px (mesuré à 390 px). */
-  const fort={color:"#e8eef8",fontWeight:600};
-  return <div className="fiche-essentiel" style={{textAlign:"left",margin:"10px 0 12px",padding:"8px 10px",
-      background:"rgba(8,13,26,.55)",border:"1px solid #1a2540",borderRadius:6,
-      fontSize:12.5,lineHeight:1.5,color:"#8892a4",fontVariantNumeric:"tabular-nums"}}>
-    <div data-essentiel="date" data-date="cours" title={heureCours(r)}>
-      {!m.asof
-        ? <span style={{color:"#ffd740",fontWeight:700}}>⚠ date du cours inconnue</span>
-        : ancien
-        ? <Perime r={r} force prefixe={lc.etat==="cloture"?"clôture du ":"cours du "} sz={12.5} ml={0}/>
-        : <Terme id="cours_seance" nu><span style={fort}>{lc.complet}</span></Terme>}
-    </div>
-    <div data-essentiel="montant" style={{marginTop:4}}>
-      {dh!=null&&isFinite(dh)&&dh>0
-        ? <><span style={fort}>{montantEntier(dh)}</span> <Terme id="liquidite">échangés</Terme>{ancien&&m.asof?` le ${jjmm(m.asof)}`:""}</>
-        : <span style={{color:"#c8d3e8"}}>non échangé ce jour</span>}
-    </div>
-    {res&&<div data-essentiel="reserve" style={{marginTop:6,paddingTop:6,borderTop:"1px solid #1a2540"}}>
-      {res.long
-        ? <button type="button" onClick={()=>setOuvert(o=>!o)} aria-expanded={ouvert}
-            title={res.texte}
-            style={{display:"block",width:"100%",textAlign:"left",minHeight:44,padding:"2px 0",fontSize:12,lineHeight:1.45,fontFamily:"var(--font)",cursor:"pointer"}}>
-            <span style={{display:"block",fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>Réserve sur {res.sur}</span>
-            <span style={{color:res.c,overflowWrap:"anywhere",...(ouvert?{display:"block"}
-              :{display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"})}}>⚠ {res.texte}</span>
-            <span style={{display:"block",fontSize:10.5,color:"#4db8ff",marginTop:2}}>{ouvert?"réduire":"lire en entier"}</span>
-          </button>
-        : <span style={{fontSize:13,fontWeight:600,color:res.c}}>{res.c==="#8892a4"?"":"⚠ "}{res.texte}{res.sur?<span style={{fontWeight:400,color:"#8892a4"}}> (sur {res.sur})</span>:null}</span>}
-    </div>}
-  </div>;};
 /* La garantie « Cours de la dernière séance cotée » est écrite par le
    moteur (update_data.py, _meta.garanties) : son texte reste celui du
    moteur. Tant que le cours est un cours de séance, la ligne dit dessous
@@ -1745,7 +1707,7 @@ const SECTOR_COL={
 const GABARIT_MASI={value:88888.88,chg:-8.88,variation_points:-888.88,veille:88888.88,ytd_pct:-88.88,
   asof:"0000-00-00",masi20:{value:8888.88,change_pct:-8.88,ytd_pct:-88.88},
   hausses:88,baisses:88,inchanges:8,volume_mad:888.8e6,transactions:8888};
-const CarteIndices=({masi,gabarit=false,avant=null,apres=null})=>{
+const CarteIndices=({masi,vue,gabarit=false,avant=null,apres=null})=>{
   const coul=v=>v>0?"#00e5a0":v<0?"#ff4f5a":"#8892a4";
   const fleche=v=>v>0?"▲":v<0?"▼":"■";
   const nb=(v,d=2)=>v==null?"—":(+v).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1761,6 +1723,12 @@ const CarteIndices=({masi,gabarit=false,avant=null,apres=null})=>{
   // l'en-tête de chaque page. Le choix est mémorisé.
   const [graphe,setGraphe]=useState(()=>{try{return localStorage.getItem("bvc_masi_graphe")==="1";}catch{return false;}});
   useEffect(()=>{try{localStorage.setItem("bvc_masi_graphe",graphe?"1":"0");}catch{}},[graphe]);
+  /* 25/12/2026 : le choix mémorisé ne vaut que sur l'accueil. Ailleurs le
+     graphique s'ouvre à la demande et se referme en changeant de vue. */
+  const [ici,setIci]=useState(false);
+  useEffect(()=>setIci(false),[vue]);
+  const ouvert=!gabarit&&(vue==="accueil"?graphe:ici);
+  const basculer=()=>vue==="accueil"?setGraphe(v=>!v):setIci(v=>!v);
   /* Téléphone (19/11/2026) : l'en-tête complet doit tenir en 110 px. La
      ligne garde l'état de la séance, le MASI et le volume ; le MASI 20 et
      la largeur du marché s'ouvrent d'un toucher, choix mémorisé. Leur
@@ -1783,7 +1751,8 @@ const CarteIndices=({masi,gabarit=false,avant=null,apres=null})=>{
     <div className="bandeau-masi carte-indices" data-gabarit={gabarit||undefined} aria-hidden={gabarit||undefined}
       aria-busy={gabarit||undefined}>
       <div className="indices-ligne">
-        <span style={{whiteSpace:"nowrap",display:"inline-flex",gap:7,alignItems:"baseline"}}>
+        {/* Graphique ouvert : il porte déjà niveau, variation, volume, largeur et MASI 20. */}
+        {!ouvert&&<><span style={{whiteSpace:"nowrap",display:"inline-flex",gap:7,alignItems:"baseline"}}>
           <span style={{color:"#4db8ff",fontWeight:700,letterSpacing:1}}>MASI</span>
           <b style={{color:"#fff",fontSize:15}}>{nb(masi.value)}</b>{varia(ch)}</span>
         {masi.stale&&<span style={{fontSize:12,fontWeight:700,color:"#ffd740"}}>⚠ {masi.asof?jj(masi.asof):"périmé"}</span>}
@@ -1793,25 +1762,28 @@ const CarteIndices=({masi,gabarit=false,avant=null,apres=null})=>{
             <span style={{color:"#8892a4",letterSpacing:1}}>MASI&nbsp;20</span>
             <b style={{color:"#e8eef8"}}>{nb(m20.value)}</b>{varia(m20.change_pct)}</span>
           {m20.asof&&masi.asof&&m20.asof!==masi.asof&&<span style={{fontSize:12,color:"#ff8f00"}}>⚠ {jj(m20.asof)}</span>}</>}
-        {plus&&masi.hausses!=null&&masi.baisses!=null&&tot>0&&<span>{largeur}</span>}
+        {plus&&masi.hausses!=null&&masi.baisses!=null&&tot>0&&<span>{largeur}</span>}</>}
         {avant}
         <span style={{marginLeft:"auto",display:"inline-flex",gap:6,alignItems:"center"}}>
-          <button onClick={()=>setPlus(v=>!v)} aria-expanded={plus} title={plus?"Masquer le MASI 20 et la largeur du marché":"Afficher le MASI 20 et la largeur du marché"}
+          {!ouvert&&<button onClick={()=>setPlus(v=>!v)} aria-expanded={plus} title={plus?"Masquer le MASI 20 et la largeur du marché":"Afficher le MASI 20 et la largeur du marché"}
             style={{fontSize:12,padding:"0 8px",borderRadius:3,fontFamily:"var(--font)",flex:"0 0 auto",whiteSpace:"nowrap",
-              background:plus?"rgba(77,184,255,.15)":"transparent",border:`1px solid ${plus?"rgba(77,184,255,.4)":"#1a2540"}`,color:plus?"#4db8ff":"#8892a4"}}>MASI 20 {plus?"▴":"▾"}</button>
-          <button onClick={()=>setGraphe(v=>!v)} title="Graphique du MASI" aria-label="Graphique du MASI"
+              background:plus?"rgba(77,184,255,.15)":"transparent",border:`1px solid ${plus?"rgba(77,184,255,.4)":"#1a2540"}`,color:plus?"#4db8ff":"#8892a4"}}>MASI 20 {plus?"▴":"▾"}</button>}
+          <button onClick={basculer} title="Graphique du MASI" aria-label="Graphique du MASI" aria-expanded={ouvert}
             style={{fontSize:12,padding:"0 8px",borderRadius:3,fontFamily:"var(--font)",flex:"0 0 auto",
-              background:graphe?"rgba(77,184,255,.15)":"transparent",border:`1px solid ${graphe?"rgba(77,184,255,.4)":"#1a2540"}`,color:graphe?"#4db8ff":"#8892a4"}}>📈</button>
+              background:ouvert?"rgba(77,184,255,.15)":"transparent",border:`1px solid ${ouvert?"rgba(77,184,255,.4)":"#1a2540"}`,color:ouvert?"#4db8ff":"#8892a4"}}>📈</button>
           {apres}</span>
       </div>
+      {ouvert?<div className="carte-ind" style={{gridColumn:"1/-1",textAlign:"right"}}>
+        <button onClick={basculer} aria-expanded={true} style={{fontSize:12,padding:"4px 12px",borderRadius:4,cursor:"pointer",fontFamily:"var(--font)",
+          background:"rgba(77,184,255,.15)",border:"1px solid rgba(77,184,255,.4)",color:"#4db8ff"}}>📈 Masquer le graphique</button></div>:<>
       <div className="carte-ind" style={carte}>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <span style={{...etiquette,color:"#4db8ff",fontWeight:700}}>MASI</span>
           {masi.asof&&<span style={{fontSize:10,color:"#8892a4"}}>séance du {jj(masi.asof)}</span>}
-          <button onClick={()=>setGraphe(v=>!v)} title="Graphique du MASI"
+          <button onClick={basculer} title="Graphique du MASI"
             style={{marginLeft:"auto",fontSize:10,padding:"2px 8px",minHeight:0,borderRadius:3,cursor:"pointer",fontFamily:"var(--font)",
-              background:graphe?"rgba(77,184,255,.15)":"transparent",border:`1px solid ${graphe?"rgba(77,184,255,.4)":"#1a2540"}`,color:graphe?"#4db8ff":"#8892a4"}}>
-            📈 {graphe?"Masquer":"Graphique"}</button>
+              background:ouvert?"rgba(77,184,255,.15)":"transparent",border:`1px solid ${ouvert?"rgba(77,184,255,.4)":"#1a2540"}`,color:ouvert?"#4db8ff":"#8892a4"}}>
+            📈 Graphique</button>
           {masi.stale&&<span title={`Indice de la séance du ${masi.asof||"?"} — la source ne l'a pas rafraîchi`}
             style={{fontSize:9,fontWeight:700,color:"#ffd740",border:"1px solid rgba(255,215,64,.45)",borderRadius:3,padding:"1px 4px"}}>
             ⚠ {masi.asof?jj(masi.asof):"périmé"}</span>}
@@ -1869,8 +1841,8 @@ const CarteIndices=({masi,gabarit=false,avant=null,apres=null})=>{
                 bord de la séance, « Transactions »). */}
             <b style={{color:"#e8eef8",fontSize:14}}>{volume}</b>
           </div>}
-      </div>
-      {graphe&&!gabarit&&<div style={{gridColumn:"1/-1",minWidth:0}}><GraphiqueMASI masi={masi}/></div>}
+      </div></>}
+      {ouvert&&<div style={{gridColumn:"1/-1",minWidth:0}}><GraphiqueMASI masi={masi}/></div>}
     </div>
   );
 };
@@ -3202,23 +3174,29 @@ const Intro=()=>{
 // « À surveiller » du briefing, les variations et les notes de data.json, les
 // favoris). Un titre dont le cours est périmé n'entre pas dans les rangées de
 // variation : on ne met pas en vitrine une séance qui n'a pas eu lieu.
-const Tuile=({r,ligne,onClick})=>{
-  const chg=r?.chg;
-  const c=chg>0?"#00e5a0":chg<0?"#ff4f5a":"#8892a4";
+/* 25/12/2026 : chaque rangée montre SA mesure et rien d'autre — le cours et la
+   variation dans les hausses, les baisses et les favoris, la note dans le
+   score, le critère dans les critères. Sans logo, la pastille porte déjà le
+   code : il ne se répète pas à côté. */
+const Tuile=({r,score,ligne,onClick})=>{
+  const chg=r?.chg,image=LOGOS.has(r.symbol);
+  const c=chg>0?"#00e5a0":chg<0?"#ff4f5a":"#8892a4",coupe={whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"};
   return(
-    <button className="tuile" onClick={onClick}>
-      <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
-        <CompanyLogo sym={tk(r)} logo={r.symbol} sector={r.sector} size={30}/>
-        <div style={{minWidth:0}}>
-          <div style={{fontWeight:700,color:"#e6edf7",fontSize:13}}>{tk(r)}</div>
-          <div style={{fontSize:10,color:"#8892a4",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:100}}>{r.name}</div>
+    <button className="tuile" onClick={onClick} aria-label={`${tk(r)} — ${r.name}`}>
+      <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10,minHeight:36}}>
+        <CompanyLogo sym={tk(r)} logo={r.symbol} sector={r.sector} size={34}/>
+        <div style={{minWidth:0,flex:"1 1 0"}}>
+          {image&&<div style={{fontWeight:700,color:"#e6edf7",fontSize:13}}>{tk(r)}</div>}
+          {(image||r.name!==tk(r))&&<div style={image?{fontSize:10,color:"#8892a4",...coupe}:{fontSize:12,fontWeight:700,color:"#e6edf7",lineHeight:1.3}}>{r.name}</div>}
         </div>
       </div>
-      <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6}}>
+      {ligne?<div style={{fontSize:11,color:"#c8d3e8",lineHeight:1.45}}>{ligne}</div>
+      :score?<div style={{display:"flex",alignItems:"baseline",gap:6}}>
+        <b style={{fontSize:18,color:couleurChiffre(r)}}>{exactBVC(valeurBVC(r))}</b><span style={{fontSize:11,color:"#8892a4"}}>sur 100</span></div>
+      :<div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:6}}>
         <span style={{fontSize:14,color:"#e6edf7"}}>{r.price!=null?fmt(r.price):"—"}</span>
         <span style={{fontSize:12,fontWeight:700,color:c}}>{chg==null?"—":`${chg>0?"+":""}${fmt(chg)} %`}</span>
-      </div>
-      {ligne&&<div style={{fontSize:10.5,color:"#8892a4",marginTop:8,lineHeight:1.4,height:30,overflow:"hidden"}}>{ligne}</div>}
+      </div>}
     </button>);
 };
 /* ⚠️ RECHERCHE SUR L'ACCUEIL — 13/11/2026, audit externe : « la recherche
@@ -3236,7 +3214,7 @@ const RechercheAccueil=({rows,ouvrir})=>{
     <div className="recherche-accueil" role="search" style={{position:"relative",marginBottom:16,maxWidth:640}}>
       <input type="search" value={q} onChange={e=>setQ(e.target.value)}
         onKeyDown={e=>{if(e.key==="Enter"&&res[0])aller(res[0].symbol);if(e.key==="Escape")setQ("");}}
-        placeholder="Rechercher un titre — code ou société" aria-label="Rechercher un titre depuis l'accueil"
+        placeholder="Chercher un code ou une société" aria-label="Rechercher un titre depuis l'accueil"
         autoComplete="off" spellCheck={false}
         style={{width:"100%",boxSizing:"border-box",background:"#0d1829",border:"1px solid #2a3550",color:"#e6edf7",
           borderRadius:8,padding:"12px 14px",fontSize:15,fontFamily:"var(--font)",outline:"none",minHeight:46}}/>
@@ -3265,7 +3243,7 @@ const Rangee=({titre,sous,vers,setTab,items,tri,setSort})=>{
           <span style={{fontSize:14,fontWeight:700,color:"#e6edf7",letterSpacing:.6}}>{titre}</span>
           {sous&&<span style={{fontSize:11,color:"#8892a4",marginLeft:10}}>{sous}</span>}
         </div>
-        {vers&&<button onClick={()=>{if(tri&&setSort)setSort(tri);setTab(vers);}} style={{background:"none",border:"none",color:"#4db8ff",fontSize:12,cursor:"pointer",fontFamily:"var(--font)"}}>Tout voir ›</button>}
+        {vers&&<button onClick={()=>{if(tri&&setSort)setSort(tri);setTab(vers);}} style={{background:"none",border:"none",color:"#4db8ff",fontSize:12,cursor:"pointer",whiteSpace:"nowrap",flex:"0 0 auto",fontFamily:"var(--font)"}}>Tout voir ›</button>}
       </div>
       <div className="rangee">{items}</div>
     </section>);
@@ -3289,11 +3267,14 @@ const Accueil=({rows,fav,ouvrir,setTab,setSort})=>{
   // confiance ≥ 2, valeur publiée. Un score descriptif, pas une sélection.
   const notes=[...rows].filter(r=>meta(r).conf>=2&&valeurBVC(r)!=null).sort((a,b)=>valeurBVC(b)-valeurBVC(a)).slice(0,10);
   const a=(b&&b.a_surveiller)||{};
-  const surv=[...(a.a_publie||[]),...(a.a_bouge||[])].filter(z=>par[z.symbol]);
+  // Le critère « variation » redit les deux rangées suivantes : il reste au briefing.
+  const surv=[...(a.a_publie||[]),...(a.a_bouge||[])].map(z=>({...z,criteres:(z.criteres||[]).filter(c=>c.code!=="variation")}))
+    .filter(z=>par[z.symbol]&&z.criteres.length);
+  const finScore=notes.length&&notes[0].score_bvc.semaine?notes[0].score_bvc.semaine.fin:null;
   const favs=rows.filter(r=>fav.includes(r.symbol||r.ticker));
   const red=b&&b.redaction&&b.redaction.texte;
-  const premier=red?red.split(/\n\s*\n/).map(x=>x.replace(/^#+\s*/,"").trim()).filter(x=>x&&!/^l'essentiel$/i.test(x))[0]:null;
-  const t=(r,ligne)=><Tuile key={r.symbol} r={r} ligne={ligne} onClick={()=>ouvrir(r.symbol)}/>;
+  const premier=red?(red.split(/\n\s*\n/).map(x=>x.replace(/^#+\s*/,"").trim()).filter(x=>x&&!/^l'essentiel$/i.test(x))[0]||"").replace(/^L'essentiel\. /,""):null;
+  const t=(r,p)=><Tuile key={r.symbol} r={r} {...p} onClick={()=>ouvrir(r.symbol)}/>;
   return(
     <div>
       <RechercheAccueil rows={rows} ouvrir={ouvrir}/>
@@ -3312,12 +3293,12 @@ const Accueil=({rows,fav,ouvrir,setTab,setSort})=>{
           LIRE LE BRIEFING ›</button>
       </div>
       {b===undefined&&<Squelette blocs={[1,1]} titre="Chargement de l'accueil"/>}
-      <Rangee titre="Critères remplis aujourd'hui" sous="critères mesurés" vers="briefing" setTab={setTab}
-        items={surv.map(z=>t(par[z.symbol],(z.criteres||[]).map(c=>c.texte).join(" · ")))}/>
-      <Rangee titre="Plus fortes hausses" sous="séance du jour" vers="ranking" tri="var" setSort={setSort} setTab={setTab} items={hausses.map(r=>t(r))}/>
-      <Rangee titre="Plus fortes baisses" sous="séance du jour" vers="ranking" tri="var_asc" setSort={setSort} setTab={setTab} items={baisses.map(r=>t(r))}/>
-      <Rangee titre="Score BVC le plus élevé" sous="descriptif, pas une prévision · confiance ≥ 2" vers="ranking" tri="bvc" setSort={setSort} setTab={setTab}
-        items={notes.map(r=>t(r,`Score BVC ${exactBVC(valeurBVC(r))}/100 · ${trancheBVC(r).plage}`))}/>
+      <Rangee titre="Critères remplis aujourd'hui" vers="briefing" setTab={setTab}
+        items={surv.map(z=>t(par[z.symbol],{ligne:z.criteres.map(c=>c.texte).join(" · ")}))}/>
+      <Rangee titre="Plus fortes hausses" vers="ranking" tri="var" setSort={setSort} setTab={setTab} items={hausses.map(r=>t(r))}/>
+      <Rangee titre="Plus fortes baisses" vers="ranking" tri="var_asc" setSort={setSort} setTab={setTab} items={baisses.map(r=>t(r))}/>
+      <Rangee titre="Score BVC le plus élevé" sous={`${finScore?`semaine close le ${jjmm(finScore)} · `:""}descriptif, pas une prévision`} vers="ranking" tri="bvc" setSort={setSort} setTab={setTab}
+        items={notes.map(r=>t(r,{score:true}))}/>
       <Rangee titre="Mes favoris" vers="watchlist" setTab={setTab} items={favs.map(r=>t(r))}/>
       {/* Lot 3.1 (20/11/2026) : lien discret vers l'état du service. */}
       <div style={{marginTop:6,textAlign:"right"}}>
@@ -3498,7 +3479,7 @@ const Header=({tab,setTab,ts,onRefresh,loading,fetchErr,mktStatus,favCount,masi,
           ?"⚠ Rafraîchissement impossible — dernières données chargées conservées"
           :"⚠ Données indisponibles, réessayez"}</span>}
       </div>
-      {masi?<CarteIndices masi={masi} avant={badge} apres={actualiser}/>:<CarteIndices masi={GABARIT_MASI} gabarit avant={badge} apres={actualiser}/>}
+      {masi?<CarteIndices masi={masi} vue={tab} avant={badge} apres={actualiser}/>:<CarteIndices masi={GABARIT_MASI} gabarit avant={badge} apres={actualiser}/>}
       <div className={"onglets"+(peutRevenir?"":" sans-retour")} style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginTop:10}}>
         {/* Retour à la vue précédente. Grisé quand il n'y a rien derrière —
             un bouton qui ne fait rien sans le dire use la confiance. */}
@@ -3895,7 +3876,7 @@ const Ranking=({rows,sort,setSort,setSel,setTab,fav=[],toggleFav=()=>{},isWatchl
                           un contresens — le titre ne cote plus. */}
                       <span className="etat-score">{
                         meta(r).susp
-                        ? <Terme id="suspendu" nu detail={meta(r).suspMotif||undefined}>{meta(r).statut_juridique
+                        ? <Terme id="suspendu" nu detail={sansNom(meta(r).suspMotif)||undefined}>{meta(r).statut_juridique
                            ? <Chip wrap label={meta(r).statut_juridique.toUpperCase()} bg="rgba(255,107,107,.12)" fg="#ff6b6b" bd="#ff6b6b40"/>
                            : <Chip label="SUSPENDU" bg="rgba(255,107,107,.12)" fg="#ff6b6b" bd="#ff6b6b40"/>}</Terme>
                         /* ⚠️ Même raisonnement, deuxième cas — ajouté le 24/09.
@@ -5086,7 +5067,7 @@ const ScoreBVC=({s,conf,sansValeur=false})=>{
   const couleur=(pts,w)=>pts==null?"#2a3550":pts<=0?ZERO:pts>=w-1e-9?PLEIN:PARTIEL;
   return(
     <div className="score-bvc" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:"12px 14px"}}>
-      <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>{sansValeur?"Composition du Score BVC":"Score BVC"} <span style={{color:ok?"#c8d3e8":"#ffd740"}}>· {etatTxt}</span></div>
+      <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>{sansValeur?<>Composition du <Terme id="score_bvc">Score BVC</Terme></>:"Score BVC"} <span style={{color:ok?"#c8d3e8":"#ffd740"}}>· {etatTxt}</span></div>
       {/* En tête de fiche (sansValeur), la date de la semaine est dans « En bref », à côté du score (19/11/2026). */}
       {!sansValeur&&s.semaine&&s.semaine.fin&&<div style={{fontSize:11,color:"#8892a4",marginTop:2}}>Score de la semaine · clôture du {jjmmaaaa(s.semaine.fin)}{s.semaine.cours_du&&s.semaine.cours_du!==s.semaine.fin?` (dernier échange le ${jjmmaaaa(s.semaine.cours_du)})`:""}</div>}
       {!sansValeur&&<div style={{display:"flex",alignItems:"baseline",gap:10,flexWrap:"wrap",marginTop:4}}>
@@ -5276,7 +5257,7 @@ const ASavoir=({items,alertes=0})=>{
             <div style={{fontSize:11,color:"#4db8ff",fontWeight:700,fontVariantNumeric:"tabular-nums",whiteSpace:"nowrap"}}>{dateFait(f.date)}</div>
             <div style={{minWidth:0}}>
               <div style={{fontSize:11.5,color:"#e8eef8",fontWeight:600,marginBottom:2}}>{f.titre}</div>
-              <div style={{fontSize:10.5,color:"#aab4c8",lineHeight:1.45}}><TexteLong t={f.texte} n={280}/></div>
+              <div style={{fontSize:10.5,color:"#aab4c8",lineHeight:1.45}}><TexteLong t={sansNom(f.texte)} n={280}/></div>
               {/* 19/12/2026 (LBG) : ce que le terminal garde de la valeur radiée, décrit, non rattaché. */}
               {f.historique&&<div className="historique-predecesseur" style={{fontSize:10.5,color:"#aab4c8",lineHeight:1.45,marginTop:3}}>
                 Historique de {f.historique.nom} ({f.historique.ticker}), non rattaché à cette valeur : {f.historique.seances?`${f.historique.seances} séances du ${dateFait(f.historique.du)} au ${dateFait(f.historique.au)}, dernière clôture ${px(f.historique.derniere_cloture)} DH`:"cours non conservés"}{f.historique.etats_financiers?` ; ses comptes sont dans le pli « États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion »`:""}.</div>}
@@ -5604,54 +5585,8 @@ const DateScore=({s})=>{if(!s)return null;const w=s.semaine||{};
    2025 ») est rendu tel quel : un exercice ne finit pas toujours le 31/12. */
 const arreteComptes=r=>{const b=String((r&&r.pe_base)||"");const iso=/\d{4}-\d{2}-\d{2}/.exec(b);
   return iso?{d:iso[0]}:b?{texte:b}:null;};
-const DatePER=({r})=>{if(r.pe==null&&!perNS(r.pe,bpaPER(r)))return null;const a=arreteComptes(r);
-  return <div>{a&&a.texte
-    ?<span className="date-chiffre" data-date="comptes" style={{fontSize:11,color:"#8892a4",lineHeight:1.35}}><Terme id="date_arrete">comptes</Terme> : {a.texte}</span>
-    :<DateChiffre quoi="comptes" d={a&&a.d}/>}</div>;};
-const DateTTM=({r})=><div><DateChiffre quoi="comptes" d={(/\d{4}-\d{2}-\d{2}/.exec(r.pe_12m_base)||[])[0]}/></div>;
-/* Les trois chiffres clés d'« En bref » : PER, rendement du dividende,
-   capitalisation. Mêmes valeurs, mêmes « — » et « n.s. », même explication au
-   toucher (`explRatio` : formule, source, réserve, motif d'absence) que la
-   grille « Fondamentaux » — l'explication s'ouvre sous les trois cases, sur
-   toute la largeur, et non dans une case de 100 px. Le PER porte la date
-   d'arrêté de ses comptes ; rendement et capitalisation sont au cours de la
-   séance, daté juste au-dessus. */
-const TroisChiffres=({r,price})=>{const [ex,setEx]=useState(null);
-  const cases=[["pe",libPER(r),perTxtR(r),!!perNSr(r)],...(per12(r)?[["pe12","PER TTM (12 mois)",per12(r),!!per12NS(r)]]:[]),
-    ["div","Rendement du dividende",divFiche(r.div),false],["cap","Capitalisation",r.cap?fmtM(r.cap):"—",false]];
-  const texte=ex?explRatio(ex,r,price):null;
-  return <div className="trois-chiffres" style={{marginTop:8}}>
-    <div style={{display:"grid",gridTemplateColumns:`repeat(${cases.length===4?2:3},minmax(0,1fr))`,gap:6}}>
-      {cases.map(([cle,lib,val,ns])=>{const t=explRatio(cle,r,price);const terme={pe:"per",pe12:"per",div:"rendement",cap:"capitalisation"}[cle];return(
-        <div key={cle} data-chiffre={cle} style={{background:"#0a1220",borderRadius:4,padding:"6px 7px",minWidth:0}}>
-          <div style={{fontSize:10,color:"#8892a4",lineHeight:1.3}}><Terme id={terme}>{lib}</Terme>{t&&<button type="button" aria-label={`Explication : ${lib}`} aria-expanded={ex===cle}
-            onClick={()=>setEx(x=>x===cle?null:cle)}
-            style={{marginLeft:2,border:"none",background:"none",color:ex===cle?"#4db8ff":"#8892a4",fontSize:12,padding:"0 4px",minWidth:24,minHeight:24,cursor:"pointer",verticalAlign:"middle"}}>ⓘ</button>}</div>
-          <div style={{fontSize:15,fontWeight:700,color:ns||val==="—"?"#8892a4":"#e8eef8",fontVariantNumeric:"tabular-nums",lineHeight:1.3}}>{lex(val,ns?(cle==="pe"?perNSr(r):per12NS(r)):undefined)}</div>
-          {cle==="pe"&&!per12(r)&&<DatePER r={r}/>}
-          {cle==="pe12"&&<DateTTM r={r}/>}
-          {cle===(per12(r)?"pe12":"pe")&&r.pe_exception&&<div title={`Motif : ${r.pe_exception.motif||"—"} Réserve : ${r.pe_exception.reserve||"—"}`} style={{fontSize:10,color:"#ff8f00",lineHeight:1.3}}>exception : {r.pe_exception.base}</div>}
-        </div>);})}
-    </div>
-    {texte&&<div role="note" style={{fontSize:11.5,color:"#c8d3e8",lineHeight:1.45,whiteSpace:"pre-line",background:"#0a1220",border:"1px solid #1a2540",borderRadius:4,padding:"6px 8px",marginTop:6}}>{texte}</div>}
-  </div>;};
 /* Les sources des ratios, en clair sous la grille « Fondamentaux » : celles
    que l'explication au toucher donnait déjà, une par ratio. */
-/* 19/12/2026 (Ennakl) : comptes publiés dans une autre monnaie. PER, P/B et
-   ROE dans la monnaie des comptes, au taux BCT daté (règle g, option 2) ;
-   le taux et sa date s'affichent toujours. Hors Score BVC (R8). */
-const RatiosDevise=({rd})=>{const [vu,setVu]=useState(false);if(!rd||!rd.ratios)return null;
-  const R=rd.ratios,c=rd.capitalisation,dv=rd.devise==="TND"?"dinars tunisiens":rd.devise;
-  const cases=[...(R.per_2025?[]:[["PER TTM (12 mois)",R.per_12m&&fmt(R.per_12m.valeur,1),rd.non_calcules?.per_12m]]),["P/B",R.pb&&fmt(R.pb.valeur,2),rd.non_calcules?.pb],["ROE 2025",R.roe_2025&&`${fmt(R.roe_2025.valeur,1)} %`,rd.non_calcules?.roe_2025]];
-  return <div className="ratios-devise" style={{marginTop:8,background:"#0a1220",border:"1px solid #1a2540",borderRadius:4,padding:"6px 8px"}}>
-    <div style={{fontSize:10,color:"#8892a4",lineHeight:1.4}}>Comptes publiés en {dv} — ratios calculés en {rd.devise}</div>
-    <div style={{display:"grid",gridTemplateColumns:`repeat(${cases.length},minmax(0,1fr))`,gap:6,marginTop:4}}>
-      {cases.map(([k,v,m])=><div key={k} title={v?undefined:m} style={{minWidth:0}}><div style={{fontSize:10,color:"#8892a4"}}>{k}</div><div style={{fontSize:14,fontWeight:700,color:v?"#e8eef8":"#8892a4",fontVariantNumeric:"tabular-nums"}}>{v||"—"}</div></div>)}
-    </div>
-    {c&&<div style={{fontSize:10,color:"#aab4c8",lineHeight:1.45,marginTop:4}}>Taux BCT {String(c.taux).replace(".",",")} {rd.devise}/MAD du {dateFait(c.date_taux)}{c.ecart_jours?` (dernier publié ; cours du ${dateFait(c.date_cours)}, ${c.ecart_jours} jour${c.ecart_jours>1?"s":""} d'écart)`:" (jour du cours)"} · capitalisation {fmt(c.valeur,1)} M{rd.devise}</div>}
-    <button type="button" aria-expanded={vu} onClick={()=>setVu(x=>!x)} style={{marginTop:4,border:"none",background:"none",color:"#4db8ff",fontSize:11,padding:"4px 0",minHeight:24,cursor:"pointer"}}>{vu?"Masquer les calculs":"Voir les calculs et les sources"}</button>
-    {vu&&<div role="note" style={{fontSize:10.5,color:"#c8d3e8",lineHeight:1.45,whiteSpace:"pre-line"}}>{Object.entries(R).map(([k,x])=>`${{per_2025:"PER 2025",per_12m:"PER TTM (12 mois)",pb:"P/B",roe_2025:"ROE 2025"}[k]||k} : ${x.formule}${x.taux_utilise?"":" — sans taux de change"}.\nSources : ${(x.sources||[]).map(s=>`${s.document} p.${s.page}`).join(" ; ")}.`).join("\n")}{c?.formule?`\nCapitalisation : ${c.formule}.`:""}</div>}
-  </div>;};
 const SourcesRatios=({r})=>{const m=meta(r);
   const l=[["PER",m.source_fond],["P/B",m.pb_source],["capitalisation",m.cap_source]].filter(([,s])=>SOURCES_FOND[s]).map(([k,s])=>`${k} — ${SOURCES_FOND[s]}`);
   return l.length?<div className="sources-ratios" style={{fontSize:10,color:"#8892a4",lineHeight:1.5,marginTop:8}}>Sources : {l.join(" ; ")}.</div>:null;};
@@ -5679,18 +5614,12 @@ const Pli=({titre,resume,children})=>{const tel=useTelephone();const [ouvert,set
     </summary>
     {ouvert&&<div style={{display:"flex",flexDirection:"column",gap:10,marginTop:8}}>{children}</div>}
   </details>;};
-const EtageTitre=({nom,sous})=>(
-  <div className="etage-titre" style={{display:"flex",alignItems:"baseline",gap:"2px 8px",flexWrap:"wrap",fontSize:11,color:"#8892a4",margin:"0 2px 6px"}}>
-    <span style={{color:"#c8d3e8",fontWeight:600,letterSpacing:1.5,textTransform:"uppercase"}}>{nom}</span>
-    {sous&&<span>{sous}</span>}
-  </div>);
 /* Ce que dit le pli « Dernier semestre » replié : non relevé, ou le nombre
    d'alertes sur la société — une alerte ne se découvre pas en ouvrant. */
 const resumeSemestre=c=>{if(!c)return null;if(c.etat!=="releve")return "non relevé";
   const n=(c.reserves||[]).length;return n?<span style={{color:"#ffb74d"}}>⚠ {n} alerte{n>1?"s":""}</span>:null;};
 
-/* Un pli sous condition : la fiche pilote (fiche_essentiel.js) replie ce que les autres montrent. */
-const PliSi=({si,titre,children})=>si?<Pli titre={titre}>{children}</Pli>:<>{children}</>;
+
 const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
   const [detSearch,setDetSearch]=useState("");
   const tel=useTelephone();
@@ -5700,27 +5629,8 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
   useEffect(()=>{let vivant=true;if(!ixEtats)chargerEtats("").then(()=>{if(vivant)setIxEtats(ETATS_IDX);});
     return()=>{vivant=false;};},[]);
   const r=rows.find(x=>(x.symbol||x.ticker)===sel)||rows[0];
-  // ⚠️ 06/11/2026 — UN SEUL SCORE EN TÊTE DE FICHE : le Score BVC, avec la
-  // version de sa formule. La note v5.3, sa décomposition fond × tech, ses
-  // poids et ses bonus ne sont plus affichés (décision d'Abd Moutalib).
-  // Teinte de la carte : couleur de la tranche, neutre sans valeur ou à
-  // confiance ≤ 1. Aucun mot d'action (07/10/2026).
-  const vBVC=valeurBVC(r);
-  const s=vBVC==null||meta(r).conf<=1?NEUTRE:teinte(trancheBVC(r).c);
   const price=r.price||r.prix;
-  const h90=r.h90||r.high90;const l90=r.l90||r.low90;
-  /* Les objectifs sont nullifiés côté pipeline quand ils ne sont plus à
-     l'échelle du cours (opération sur titres, cible périmée). Sans garde,
-     `null - price` valait 0 et l'écart s'affichait -100%. */
-  const objectifs=r.bear!=null&&r.base!=null&&r.bull!=null;
-  /* 20/11/2026 (lot 1.4) : l'écart porte son signe dans les deux sens. La
-     tuile « BULL » forçait un « + » devant le sien (`+${upside}%`), et
-     aurait écrit « +-3.2% » pour une hypothèse haute sous le cours. */
-  const ecart=v=>{if(v==null||!price)return"—";const e=(v-price)/price*100;return `${e>0?"+":""}${fmt(e,1)} %`;};
-  const pos=objectifs&&r.bull!==r.bear
-    ?Math.min(98,Math.max(2,(price-r.bear)/(r.bull-r.bear)*100)):50;
   const sym=r.symbol||r.ticker;
-  const pilote=FICHE_PILOTE.includes(sym);
   const rsiVal=r.rsi??r.rsi14??null;
   /* Dernière séance cotée : la plus récente des dates de cours publiées. */
   const seance=useMemo(()=>rows.reduce((a,x)=>{const d=meta(x).asof;return d&&d>a?d:a;},""),[rows]);
@@ -5748,7 +5658,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
     }catch(e){}
   },[sel]);
 
-  /* Le graphique : sous le cours pour la fiche pilote au téléphone, en tête du détail sinon. */
+  /* Le graphique : sous le cours au téléphone, en tête du détail sinon. */
   const graphique=(<div className="carte fiche-graphique" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
       {/* ⚠️ Le titre annonçait « MA20 · MA50 · Fibonacci » alors que les moyennes
            sont désormais optionnelles et que Fibonacci ne se traçait nulle part
@@ -5761,7 +5671,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
       </div>
     </div>);
   return(
-    <div ref={refFiche} className={pilote?"fiche-gabarit fiche-pilote":"fiche-gabarit"}>
+    <div ref={refFiche} className="fiche-gabarit fiche-groupee">
       <div className="fiche-liste">
       <div className="selecteur-titres" style={{display:"flex",gap:8,marginBottom:8,alignItems:"center",flexWrap:"wrap"}}>
         <input value={detSearch} onChange={e=>setDetSearch(e.target.value)}
@@ -5780,229 +5690,27 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
       <BandeauOffre r={r} cours={price}/>
 
       <div className="detail-grid">
-        {/* ══ FICHE EN TROIS ÉTAGES — 19/11/2026 (feuille de route, lots 1.3 et 1.5) ══
-            Panneau des chiffres : « En bref » puis « Comprendre » (à droite
-            au-delà de 1200 px) ; « Détail » au centre. Sur téléphone, une
-            colonne dans cet ordre. Les blocs n'ont pas changé : ils ont changé
-            d'étage. */}
+        {/* Les chiffres (FicheEssentiel, 25/12/2026) puis la rentabilité ; le détail au
+            centre au-delà de 1200 px, dessous sinon. docs/NOTES_TERMINAL.md § 10. */}
         <div className="fiche-note" style={{display:"flex",flexDirection:"column",gap:10}}>
-          {/* ── 1. EN BREF : tient dans le premier écran du téléphone, sous
-              l'en-tête. Société, cours de la séance, Score BVC de la semaine
-              close et sa tranche, fiabilité, trois chiffres clés — chacun avec
-              sa date. La teinte : celle de la tranche, neutre sans valeur ou à
-              confiance ≤ 1. Aucun mot d'action (07/10/2026). */}
-          <section className="etage etage-bref" data-etage="bref" aria-label="En bref">
-          {pilote?<FicheEssentiel key={sym} r={r} price={price} seance={seance} favori={fav.includes(sym)} basculer={()=>toggleFav(sym)} graphique={tel?graphique:null}/>:<div className="fiche-bref" style={{background:`linear-gradient(135deg,${s.bg},#0d1829)`,border:`1px solid ${s.bd}`,borderRadius:8,padding:"10px 12px 12px",textAlign:"left"}}>
-            <EtageTitre nom="En bref"/>
-            <div style={{display:"flex",alignItems:"center",gap:10}}>
-              <CompanyLogo sym={tk(r)} logo={r.symbol} sector={r.sector} size={40}/>
-              <div style={{minWidth:0,flex:1}}>
-            <div className="fiche-cours" style={{fontSize:13,color:"#8892a4",marginBottom:2,display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,fontVariantNumeric:"tabular-nums"}}>
-              <span><span style={{color:"#c8d3e8",letterSpacing:1}}>{tk(r)}</span> · <b style={{color:"#e8eef8",fontSize:15}}>{px(price)} DH</b> <span style={{color:VC(r.chg),fontWeight:600,whiteSpace:"nowrap"}}>{varSeance(r)==null?lex("—","Pas de variation observée à la dernière séance."):r.chg===0?"0,00 %":<>{r.chg>0?"▲":"▼"} {fmt(Math.abs(r.chg))} %</>}{r.chg_alert&&<Terme id="eclair" nu style={{marginLeft:3}}>⚡</Terme>}</span></span>
-              <button onClick={()=>toggleFav(sym)} title={fav.includes(sym)?"Retirer des favoris":"Ajouter aux favoris"}
-                className="etoile" aria-pressed={fav.includes(sym)}
-                style={{fontSize:18,color:fav.includes(sym)?"#ffd740":"#8892a4",border:"none",background:"none",cursor:"pointer",padding:"0 2px",lineHeight:1,transition:"color .2s"}}>
-                {fav.includes(sym)?"★":"☆"}
-              </button>
-            </div>
-            {/* L'IDENTITÉ sous le code (19/11/2026, lot 1.1) : la fiche ne
-                portait que « RDS · 171.05 DH » — un code que le lecteur doit
-                connaître pour savoir de quelle société il lit le score. */}
-            {(r.name||r.sector)&&<div className="fiche-identite" style={{fontSize:13,lineHeight:1.35,color:"#c8d3e8",marginBottom:6,textWrap:"balance",overflowWrap:"anywhere"}}>
-              {r.name||tk(r)}{r.sector&&<span style={{color:"#8892a4"}}> · {r.sector}</span>}</div>}
-              </div>
-            </div>
-            {/* L'essentiel AVANT le score (audit externe du 12/11/2026) : date
-                du cours, montant échangé, réserve principale. La pastille
-                ⚠ JJ/MM d'un cours ancien y est : elle quitte la ligne du cours
-                juste au-dessus, où elle faisait doublon. */}
-            <EnTeteEssentiel key={sym} r={r} seance={seance}/>
-            {/* Le score reste affiché même à faible confiance — mais en gris,
-                pour qu'il ne se lise pas comme une conclusion (CLAUDE.md).
-                Valeur EXACTE ici ; le classement en donne la partie entière.
-                À côté : sa tranche (ou l'état qui la remplace) et la date de
-                la semaine close sur laquelle il est calculé. */}
-            <div className="bref-score" style={{display:"flex",alignItems:"center",gap:12}}>
-            <div className="score-bvc-tete" style={{fontSize:52,fontWeight:700,
-                 color:couleurChiffre(r),
-                 textShadow:meta(r).conf<=1||vBVC==null?"none":`0 0 30px ${s.fg}40`,
-                 lineHeight:1,fontVariantNumeric:"tabular-nums",flex:"0 0 auto"}}>{exactBVC(vBVC)}</div>
-              <div style={{minWidth:0,display:"flex",flexDirection:"column",alignItems:"flex-start",gap:4}}>
-            {/* Une couleur calculée sur des données de repli induit en
-                erreur : à confiance ≤ 1 on l'annonce comme tel plutôt que de
-                colorer un score que rien ne soutient (règle CLAUDE.md). */}
-            {meta(r).susp
-              ? <Terme id="suspendu" nu><Chip label={meta(r).statut_juridique?`${meta(r).statut_juridique.toUpperCase()} · suspendu depuis le ${jjmm(meta(r).suspDepuis)}`:`SUSPENDU depuis le ${jjmm(meta(r).suspDepuis)}`} bg="rgba(255,107,107,.12)" fg="#ff6b6b" bd="#ff6b6b40" sz={12} wrap/></Terme>
-              : meta(r).conf<=1
-              ? (meta(r).reprise_recente
-                 ? <Terme id="reprise" nu><Chip label={`REPRISE — ${meta(r).seances_depuis_reprise} séance(s)`} bg="rgba(255,215,64,.12)" fg="#ffd740" bd="#ffd74040" sz={12}/></Terme>
-                 : <Terme id="donnees_insuffisantes" nu><Chip label="Données insuffisantes" bg="rgba(136,146,164,.12)" fg="#8892a4" bd="#2a3550" sz={12}/></Terme>)
-              : meta(r).reprise_recente
-              ? <Terme id="reprise" nu><Chip label="REPRISE DE COTATION" bg="rgba(255,215,64,.12)" fg="#ffd740" bd="#ffd74040" sz={12}/></Terme>
-              : <PastilleBVC r={r} sz={12}/>}
-                <DateScore s={r.score_bvc}/>
-              </div>
-            </div>
-            <div style={{fontSize:11,color:"#8892a4",margin:"6px 0 4px"}}>
-              <Terme id="score_bvc">Score BVC</Terme> / 100 · {etatBVC(r)} — descriptif, pas une prévision
-            </div>
-            {/* ⚠️ Un score absent doit DIRE pourquoi. Un « — » muet se lit
-                comme une panne d'affichage ; avec son motif, comme un refus de
-                calculer sur une donnée qu'on n'a pas. */}
-            {vBVC==null&&<div style={{fontSize:10.5,color:"#ff8f00",lineHeight:1.4,margin:"0 0 6px"}}>
-              {r.score_bvc?(r.score_bvc.motif||`Score BVC ${etatBVC(r)}`):"Score BVC non publié pour ce titre"}. Aucune valeur approchée n'est affichée à la place.</div>}
-            {/* Le motif, pour que la suspension ne soit pas une énigme : une
-                OPA n'est pas une sanction, et la nuance change tout pour le
-                lecteur. */}
-            {meta(r).susp&&meta(r).suspMotif&&
-              <div style={{marginTop:6,fontSize:10,color:"#8892a4"}}>{meta(r).suspMotif}</div>}
-            {/* Fiabilité : les points ●●●○○, jamais cachés, et ce qu'ils
-                garantissent au toucher, sur une seule ligne. */}
-            <div className="bref-fiabilite" style={{display:"flex",alignItems:"center",gap:8,marginTop:2}}>
-              <Confiance r={r} sz={13}/>
-              <div style={{flex:1,minWidth:0}}><DetailConfiance r={r}/></div>
-            </div>
-            <TroisChiffres key={sym} r={r} price={price}/>
-            <RatiosDevise rd={r.ratios_devise}/>
-          </div>}
+          <section className="etage etage-bref" data-etage="bref" aria-label="L'essentiel">
+          <FicheEssentiel key={sym} r={r} price={price} seance={seance} favori={fav.includes(sym)} basculer={()=>toggleFav(sym)} graphique={tel?graphique:null}/>
           </section>
 
-          {/* ── 2. COMPRENDRE : ce qui fait le score, les ratios avec leur source
-              et la date d'arrêté des comptes, la liquidité, les alertes sur les
-              comptes. Toujours ouvert : les réserves y restent visibles. */}
-          <section className="etage etage-comprendre" data-etage="comprendre" aria-label="Comprendre" style={{display:"flex",flexDirection:"column",gap:10}}>
-          {!pilote&&<><EtageTitre nom="Comprendre" sous="composition du score, ratios et leurs sources"/>
-          {/* La composition du Score BVC, facteur par facteur (06/11/2026). */}
-          <ScoreBVC s={r.score_bvc} conf={meta(r).conf} sansValeur/>
-
-          {/* Fundamentaux */}
-          <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
-            {/* Note : docs/NOTES_TERMINAL.md § 9. */}
-            {(()=>{const dh=meta(r).echange_median_dh;
-              if(dh==null) return null;
-              const bas=dh<100000;
-              return <div style={{marginBottom:10,padding:"6px 8px",borderRadius:4,
-                  background:bas?"rgba(255,143,0,.08)":"#0a1220",
-                  border:`1px solid ${bas?"rgba(255,143,0,.3)":"#1a2540"}`}}>
-                <div style={{fontSize:8,color:"#8892a4",textTransform:"uppercase",marginBottom:2}}><Terme id="liquidite">Échangé par séance (médiane 20 j)</Terme></div>
-                <div style={{fontSize:13,fontWeight:700,color:bas?"#ff8f00":"#c8d3e8"}}>
-                  {montantEntier(dh)}
-                  {bas&&<span style={{fontSize:10,fontWeight:400,marginLeft:6}}>· confiance plafonnée — un ordre courant déplacerait le cours</span>}
-                </div>
-              </div>;})()}
-
-            <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,marginBottom:10,textTransform:"uppercase"}}>Fondamentaux
-              {/* Note : docs/NOTES_TERMINAL.md § 9. */}
-              {(()=>{const m=meta(r),a=m.fond_age_jours;
-                if(a==null) return <span title="Ce titre est absent de fondamentaux.json : ses ratios viennent de la table figée, qui ne porte aucune date." style={{color:"#ff8f00",fontSize:9,marginLeft:8,textTransform:"none",letterSpacing:0}}>· date inconnue</span>;
-                const c=a>180?"#ff4f5a":a>90?"#ff8f00":a>30?"#ffd740":"#8892a4";
-                return <span title={`Dernière mise à jour des fondamentaux : ${m.fond_asof}`} style={{color:c,fontSize:9,marginLeft:8,textTransform:"none",letterSpacing:0}}>· relevés le {jjmmaaaa(m.fond_asof)} <b>({a} j)</b></span>;})()}
-            </div>
-            {/* ⚠️ « 99 JOURS », OUI — MAIS PAR RAPPORT À QUOI ? Ajouté le
-                25/09. Un âge sans point de comparaison n'apprend rien. Dix-sept
-                sociétés ont déposé leurs comptes du premier semestre 2026
-                entre le 7 et le 24 septembre, et ces dépôts étaient déjà dans
-                notre collecte depuis des jours.
-                ⚠️ Le lien mène au dépôt OFFICIEL. Le moteur ne lit pas les
-                chiffres du rapport — il dit qu'ils existent et où. */}
-            {/* Société qui cote sans publier de comptes (registre SANS_COMPTES,
-                06/10/2026) : la note n'a pas de pilier fondamental réel. */}
-            {(r._meta||{}).comptes_absents&&(
-              <div title={r._meta.comptes_absents.source}
-                style={{margin:"0 0 10px",padding:"6px 8px",borderRadius:4,background:"rgba(255,79,90,.08)",border:"1px solid rgba(255,79,90,.35)",fontSize:10,color:"#ff8a80",lineHeight:1.4,cursor:"help"}}>
-                <b>⚠ Aucun compte récent</b> — dernier dépôt le {r._meta.comptes_absents.dernier_depot.split("-").reverse().join("/")} : {r._meta.comptes_absents.motif}. Le Score BVC est affiché pour mémoire, sans conclusion.
-              </div>)}
-            {/* Changement de méthode comptable établi sur pièce (registre
-                RUPTURES_METHODE, 27/10/2026) : avertissement seul, la note
-                n'en dépend pas. */}
-            {((r._meta||{}).rupture_methode||[]).map((x,i)=>(
-              <div key={"rm"+i} title={`${x.source} · p. ${(x.pages||[]).join(", ")}`}
-                style={{margin:"0 0 10px",padding:"6px 8px",borderRadius:4,background:"rgba(255,143,0,.08)",border:"1px solid rgba(255,143,0,.3)",fontSize:10,color:"#ffb74d",lineHeight:1.4,cursor:"help"}}>
-                <b>⚠ Changement de méthode comptable</b> au {jjmm(x.date_effet)}/{String(x.date_effet).slice(0,4)} (comptes {x.premier_exercice}) — {x.nature}. Non comparable : {x.non_comparable}.
-              </div>))}
-            {(()=>{const c=meta(r).comptes_plus_recents; if(!c) return null;
-              return <a href={c.url} target="_blank" rel="noopener noreferrer"
-                title={c._lecture||""}
-                style={{display:"block",margin:"0 0 10px",padding:"6px 8px",borderRadius:4,
-                  background:"rgba(255,143,0,.08)",border:"1px solid rgba(255,143,0,.3)",
-                  textDecoration:"none"}}>
-                <div style={{fontSize:10,color:"#ff8f00",fontWeight:600,marginBottom:2}}>
-                  ⚠ Comptes plus récents publiés le {c.date}
-                  {c.retard_jours!=null&&<span style={{fontWeight:400}}> — {c.retard_jours} jours après nos chiffres</span>}
-                </div>
-                <div style={{fontSize:10,color:"#8892a4",lineHeight:1.4}}>
-                  {c.titre}<br/>
-                  <span style={{color:"#8892a4"}}>{c.source} · le moteur signale le dépôt, il n'en lit pas les chiffres</span>
-                </div>
-              </a>;})()}
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
-              {[[libPER(r),perTxtR(r),perNSr(r)?"#8892a4":"#c8d3e8","pe"],...(per12(r)?[["PER TTM (12 mois)",per12(r),per12NS(r)?"#8892a4":"#c8d3e8","pe12"]]:[]),["P/Book",pbNSr(r)?"n.s.":(r.pb!=null?fmt(r.pb):"—"),pbNSr(r)?"#8892a4":"#c8d3e8","pb"],["Dividende",divFiche(r.div),"#c8d3e8","div"],["Cap. Boursière",r.cap?fmtM(r.cap):"—","#4db8ff","cap"]].map(([k,v,c,ratio])=>(
-                <div key={k} style={{background:"#0a1220",borderRadius:4,padding:"6px 8px",gridColumn:ratio==="cap"&&per12(r)?"1 / -1":undefined}}>
-                  <div style={{fontSize:8,color:"#8892a4",marginBottom:2,textTransform:"uppercase"}}><Terme id={{pe:"per",pe12:"per",pb:"pb",div:"rendement",cap:"capitalisation"}[ratio]}>{k}</Terme><InfoCellule texte={explRatio(ratio,r,price)}/></div>
-                  <div style={{fontSize:13,color:c,fontWeight:700}}>{lex(v,ratio==="pe"?perNSr(r)||undefined:ratio==="pe12"?per12NS(r)||undefined:ratio==="pb"?pbNSr(r)||undefined:undefined)}</div>
-                  {/* Une date par chiffre (19/11/2026, lot 1.3) : le PER porte la
-                      date d'arrêté de ses comptes, le P/B celle de ses fonds propres. */}
-                  {ratio==="pe"&&!per12(r)&&<DatePER r={r}/>}
-                  {ratio==="pb"&&r.pb!=null&&meta(r).pb_fonds_propres_au&&<div><DateChiffre quoi="comptes" libelle="fonds propres au" d={meta(r).pb_fonds_propres_au}/></div>}
-                  {ratio==="pe12"&&<DateTTM r={r}/>}
-                  {ratio==="pe"&&r.per_capital&&<div className="per-capital" style={{fontSize:10,color:"#8892a4",marginTop:1,lineHeight:1.4}}>{fmt(r.per_capital.valeur,1).replace(".",",")} avec les actions créées en {r.per_capital.date.slice(0,4)}</div>}
-                  {/* ⚠️ 09/11/2026 : EXCEPTION DÉCLARÉE à la règle c. Le PER 12 mois lit
-                      le résultat PUBLIÉ ; un titre qui y déroge (`pe_exception`, lu tel
-                      quel dans data.json — Risma : hors éléments non courants) le dit
-                      sous le chiffre, avec sa formule, son motif et sa réserve. */}
-                  {ratio===(per12(r)?"pe12":"pe")&&r.pe_exception&&
-                    <div title={`Exception déclarée : résultat 12 mois ${r.pe_exception.base} (${r.pe_exception.formule}) au lieu du résultat publié${r.pe_exception.rnpg_12m_publie!=null?` (${fmt(r.pe_exception.rnpg_12m_publie,1)} MDH)`:""}. Motif : ${r.pe_exception.motif||"—"} Réserve : ${r.pe_exception.reserve||"—"}`} style={{fontSize:9,color:"#ff8f00",marginTop:1,cursor:"help"}}>exception : {r.pe_exception.base}</div>}
-                  {/* Note : docs/NOTES_TERMINAL.md § 9. */}
-                  {(()=>{const e=(r.rang_secteur||{})[ratio];
-                    if(!e) return null;
-                    if(ratio==="pe"&&perNS(r.pe,bpaPER(r))) return null;   // PER n.s. : pas de rang (19/11)
-                    if(ratio==="div"&&+r.div===0) return null;   // aucun dividende : « −100 % vs secteur » ne dit rien de plus (19/11)
-                    // ⚠️ 19/11/2026 (lot 1.4) : le rang était vert « pas cher » ou
-                    // orange « cher » — un jugement que l'écart ne porte pas. Il
-                    // se lit désormais en couleur neutre : position et écart seuls.
-                    return <div title={`Médiane ${e.secteur} : ${e.mediane_secteur}`}
-                        style={{fontSize:9,marginTop:2,color:"#c8d3e8"}}>
-                      {e.rang}<span style={{color:"#8892a4"}}>/{e.pairs} · {e.ecart_pct>0?"+":""}{fmt(e.ecart_pct,1)} % vs secteur</span>
-                    </div>;})()}
-                </div>
-              ))}
-            </div>
-            <SourcesRatios r={r}/>
-          </div>
-
-          {/* ALERTES — 06/11/2026. Cette carte portait le « setup » et la formule
-              de la note v5.3 (fond × poids + tech × poids + bonus), ainsi que la
-              note par métier mise en comparaison avec elle. Le terminal
-              n'affichant plus la v5.3, il n'en reste que ce qui est une DONNÉE :
-              les alertes calculées sur les comptes, et les mesures bancaires
-              avec leur période et leur pièce. */}
-          {/* 19/11/2026 : les alertes vérifiées (ResumeNote) s'affichaient
-              aussi en tête de fiche, en double de cette carte. Elles sont lues
-              ici, une fois, dépliées ; le bouton en donne la source et ce qui
-              n'a pas pu être évalué. */}
-          <div className="carte fiche-alertes" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,fontFamily:"var(--font)",fontSize:12,lineHeight:1.9}}>
-            <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center"}}>
-              <span style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase",marginRight:4}}>Alertes sur les comptes</span>
-              {/* ⚠️ La pastille « Flags » affichait un nombre que rien
-                  n'expliquait. Elle s'ouvre désormais. */}
-              <RedFlags alertes={r.alertes}/>
-            </div>
-            <ResumeNote r={r}/>
-          </div></>}
-
+          <section className="etage etage-comprendre" data-etage="comprendre" aria-label="Rentabilité" style={{display:"flex",flexDirection:"column",gap:10}}>
           {/* ⚠️ RENTABILITÉ SUR COMPTES PUBLIÉS — 30/09/2026. Calculée par
               pipeline/ratios_financiers.py à partir de deux termes sourcés
               (dépôts AMMC) ; chaque valeur porte sa date, et sa formule et ses
               sources au survol. Un terme manquant : « — », rien de supposé.
               Recoupé avec yuna.ma : 11 titres sur 13 au dixième près. */}
-          {r.ratios_publies&&(<PliSi si={pilote} titre="Rentabilité et indicateurs du métier">
+          {r.ratios_publies&&(r.ratios_publies.roe_12m||r.ratios_publies.marge_nette_s1_2026||(estFinanciere(r)&&!roeSansObjet(r)))&&(<Pli titre={estFinanciere(r)?"Rentabilité sur 12 mois et indicateurs du métier":"Rentabilité sur 12 mois et marge"}>
           <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,marginBottom:10}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:10,gap:8,flexWrap:"wrap"}}>
               <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>Rentabilité <span style={{color:"#00e5a0"}}>comptes publiés</span></div>
               <div style={{fontSize:9,color:"#8892a4"}}>dépôts AMMC · calculé le {(r.ratios_publies.calcule_le||"").split("-").reverse().join("/")}</div>
             </div>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:7}}>
-              {[["ROE 2025","roe_2025"],["ROE 12 mois","roe_12m"],...(estFinanciere(r)?[]:[["Marge nette S1 2026","marge_nette_s1_2026"]])].map(([k,cle])=>{
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
+              {[["ROE 12 mois","roe_12m"],...(estFinanciere(r)?[]:[["Marge nette S1 2026","marge_nette_s1_2026"]])].map(([k,cle])=>{
                 const x=r.ratios_publies[cle];
                 /* ROE sans objet pour ce métier : « sans objet », la raison au survol
                    et au toucher, jamais le chiffre brut (AFM 103,2 %). */
@@ -6017,12 +5725,8 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                   {x&&<div style={{fontSize:8,color:"#8892a4"}}>au {x.date.split("-").reverse().join("/")}</div>}</>}
                 </div>);})}
             </div>
-            {r.ratios_publies.reserve_cac&&(
-              <div title={r.ratios_publies.reserve_cac.source} style={{marginTop:7,padding:"6px 8px",borderRadius:4,background:"rgba(255,143,0,.08)",border:"1px solid rgba(255,143,0,.3)",fontSize:10,color:"#ffb74d",lineHeight:1.4,cursor:"help",overflowWrap:"anywhere"}}>
-                <b>⚠ Réserve des commissaires aux comptes</b> — {r.ratios_publies.reserve_cac.texte}
-              </div>)}
           <IndicateursMetier sym={r.symbol||r.ticker}/>
-          </div></PliSi>)}
+          </div></Pli>)}
           </section>
         </div>
 
@@ -6030,9 +5734,8 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
             Sur téléphone chaque bloc est replié derrière son titre (Pli) ; sur
             tablette et ordinateur tout est ouvert, sans en-tête de pli. */}
         <section className="fiche-centre etage etage-detail" data-etage="detail" aria-label="Détail" style={{display:"flex",flexDirection:"column",gap:10,minWidth:0}}>
-          {!pilote&&<EtageTitre nom="Détail" sous={tel?"touchez un titre pour l'ouvrir":"graphique, indicateurs, risque, comptes, pièces"}/>}
           {/* Chart */}
-          {!(pilote&&tel)&&graphique}
+          {!tel&&graphique}
 
           <Pli titre="Indicateurs techniques et niveaux">
           {/* RSI */}
@@ -6040,30 +5743,6 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
               <div>
                 <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,marginBottom:6,textTransform:"uppercase"}}>Indicateurs Techniques</div>
-                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:6,marginBottom:6}}>
-                  {/* ⚠️ `px(r.ma50||0)` affichait « 0,00 » quand la moyenne est
-                      absente. Invisible tant que calc_ma rendait toujours un
-                      nombre ; elle rend désormais None sous sa période, et T2S,
-                      introduit il y a sept semaines, n'a pas de MA50. Un zéro
-                      se lit comme un cours, pas comme une absence. MA200 le
-                      faisait déjà correctement. */}
-                  {[["MA20",r.ma20?px(r.ma20):"—","#4db8ff"],["MA50",r.ma50?px(r.ma50):"—","#b388ff"],["MA200",r.ma200?px(r.ma200):"—","#ff9800"]].map(([k,v,c])=>(
-                    <div key={k} style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                      <div style={{fontSize:8,color:"#8892a4",marginBottom:1}}><Terme id={k.startsWith("MA")?"mm":"extremes"}>{k}</Terme></div>
-                      <div style={{fontSize:12,color:c,fontWeight:700}}>{lex(v)}</div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6}}>
-                  {/* Un plus haut n'est pas une hausse : gris clair, comme les
-                      autres niveaux (lot 1.4, 20/11/2026). */}
-                  {[["Haut 90j",h90!=null?px(h90):"—","#c8d3e8"],["H 52s",r.h52w?px(r.h52w):"—","#c8d3e8"],["Bas 90j",l90!=null?px(l90):"—","#c8d3e8"],["B 52s",r.l52w?px(r.l52w):"—","#c8d3e8"]].map(([k,v,c])=>(
-                    <div key={k} style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                      <div style={{fontSize:8,color:"#8892a4",marginBottom:1}}><Terme id={k.startsWith("MA")?"mm":"extremes"}>{k}</Terme></div>
-                      <div style={{fontSize:12,color:c,fontWeight:700}}>{lex(v)}</div>
-                    </div>
-                  ))}
-                </div>
                 {/* Indicateurs avancés si disponibles dans data.json */}
                 {(r.macd!=null||r.bb_upper!=null||r.stoch_k!=null)&&(
                   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:5,marginTop:6}}>
@@ -6144,7 +5823,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                   {bs&&L(`Prochaine séance, bornes ±${bs.pct!=null?String(bs.pct).replace(".",","):"10"} %`,`${fr(bs.plancher)} — ${fr(bs.plafond)}`,bs.groupe?`groupe ${bs.groupe} (${bs.cycle}), seuil AMMC`:"seuil AMMC")}
                   {Object.entries(f.moyennes||{}).filter(([k])=>!k.startsWith("_")).map(([k,v])=>
                     L(k.toUpperCase(),fr(v.niveau),`cours ${v.position} · ${v.distance_pct>0?"+":""}${fr(v.distance_pct,1)} %`))}
-                  {Object.entries(f.extremes||{}).filter(([k])=>!k.startsWith("_")).map(([k,v])=>
+                  {Object.entries(f.extremes||{}).filter(([k])=>!/^_|_52s$/.test(k)).map(([k,v])=>
                     L(k.replace(/_/g," "),fr(v.niveau),`${v.distance_pct>0?"+":""}${fr(v.distance_pct,1)} %`))}
                 </div>
 
@@ -6228,37 +5907,6 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           </div>)}
           </Pli>}
 
-          <Pli titre="Scénarios de prix" resume={r.bear==null&&r.base==null&&r.bull==null?"aucun publié":null}>
-          {/* Scénarios */}
-          <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
-            <div style={{fontSize:10,color:"#8892a4",letterSpacing:1,marginBottom:10,textTransform:"uppercase"}}>Scénarios Prix (fondamentaux)</div>
-            {r.bear==null&&r.base==null&&r.bull==null
-              ?<div style={{fontSize:12,color:"#8892a4",lineHeight:1.55}}>Aucun scénario de prix n'est publié : les objectifs saisis à la main ont été retirés le 01/10/2026, faute de source vérifiable. Plutôt qu'un objectif inventé, rien.</div>
-              :<>
-            {!objectifs&&<div style={{fontSize:11,color:"#ff8f00",marginBottom:10}}>Objectifs indisponibles — {r.objectifs_motif||"cible périmée écartée"}</div>}
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:12}}>
-              {/* 20/11/2026 (lot 1.4) : « BEAR / BASE / BULL » en rouge, jaune
-                  et vert — le vocabulaire et les couleurs d'un pari. Trois
-                  hypothèses de prix, décrites par leur position, d'un même
-                  gris clair ; l'écart au cours garde son signe. */}
-              {[["BASSE",r.bear,"#c8d3e8",ecart(r.bear)],["CENTRALE",r.base,"#c8d3e8",ecart(r.base)],["HAUTE",r.bull,"#c8d3e8",ecart(r.bull)]].map(([lbl,val,c,pct])=>(
-                <div key={lbl} style={{background:"#0a1220",borderRadius:6,padding:"10px 8px",border:`1px solid ${c}20`,textAlign:"center"}}>
-                  <div style={{fontSize:9,color:"#8892a4",marginBottom:3,letterSpacing:1}}>{lbl}</div>
-                  <div style={{fontSize:18,fontWeight:700,color:c,marginBottom:2}}>{px(val)}</div>
-                  <div style={{fontSize:11,color:c}}>{pct}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{position:"relative",margin:"4px 0"}}>
-              <div style={{background:"#1a2540",height:8,borderRadius:4}}/>
-              <div style={{position:"absolute",left:`${pos}%`,top:"50%",transform:"translate(-50%,-50%)",width:14,height:14,borderRadius:"50%",background:"#fff",border:"3px solid #0d1829",boxShadow:"0 0 8px rgba(255,255,255,.5)"}}/>
-            </div>
-            <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#8892a4",marginTop:5}}>
-              <span>basse {px(r.bear)}</span><span style={{color:"#e8eef8",fontWeight:600}}>cours {px(price)} DH</span><span>haute {px(r.bull)}</span>
-            </div></>}
-          </div>
-          </Pli>
-
           {/* ── ANALYSE AVANCÉE (15/10/2026) : essais et indicateurs gelés, qui
               n'entrent pas dans la note, regroupés et repliés. */}
           <details className="avance carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:"8px 12px"}}>
@@ -6274,7 +5922,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
               la grille n'avait plus qu'une colonne de 290 px (1 100 px vides
               mesurés à 1440 px). Il ne contient que les signaux en essai,
               comme annoncé (la carte NLP gelée est retirée le 28/10/2026). */}
-          {pilote&&<Pli titre="Sources et méthode"><FicheSources r={r}/></Pli>}
+          <Pli titre="Sources et méthode"><FicheSources r={r}/></Pli>
           <Pli titre="Actualités du titre"><TickerNews sym={sym}/></Pli>
         </section>
       </div>

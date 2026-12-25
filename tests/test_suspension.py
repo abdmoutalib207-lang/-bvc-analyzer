@@ -169,8 +169,9 @@ def test_le_frontend_nomme_la_suspension():
     s = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
     assert "meta(r).susp" in s, "le frontend ne lit pas le drapeau"
     assert 'label="SUSPENDU"' in s, "le classement n'affiche pas l'état"
-    assert "SUSPENDU depuis le ${jjmm(meta(r).suspDepuis)}" in s, (
-        "la fiche n'annonce pas depuis quand")
+    fiche = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
+    assert "depuis le ${feDate(m.suspDepuis)}" in fiche and "m.suspMotif" in fiche, (
+        "la fiche n'annonce pas depuis quand, ni pourquoi")
     # ⚠️ Comparer les PREMIÈRES occurrences dans tout le fichier ne marche
     # pas : `meta(r).conf<=1` sert aussi, plus haut, à griser le score. Il
     # faut regarder l'ordre DANS chacune des deux cellules de signal, seules
@@ -185,9 +186,10 @@ def test_le_frontend_nomme_la_suspension():
     # était épinglée, pas l'ordre.
     cellules = [c for c in re.findall(
         r"meta\(r\)\.susp\s*\n?\s*\?[\s\S]{0,1200}?meta\(r\)\.conf<=1", s)]
-    assert len(cellules) == 2, (
+    # 25/12/2026 : la fiche passe par reserveEnTete, même ordre (test_ordre_des_reserves).
+    assert len(cellules) == 1, (
         f"{len(cellules)} cellule(s) où la suspension précède la confiance ; "
-        "il en faut deux — le classement et la fiche. Ailleurs, un titre "
+        "il en faut une, au classement. Ailleurs, un titre "
         "suspendu s'afficherait « Données insuffisantes »")
 
 
@@ -352,3 +354,10 @@ def test_cmt_garde_sa_derniere_seance_reelle():
     # séances réceptionnées avaient toutes un échange.
     assert all(b["v"] > 0 for b in jusqu_a_la_suspension), (
         "une séance à volume nul est apparue dans la période réceptionnée")
+
+
+def test_l_ecran_ne_nomme_personne():
+    """Le motif de DLM et DIS cite qui a rapporté la date ; l'écran l'omet."""
+    s = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+    assert "sansNom(meta(r).suspMotif)" in s and "t={sansNom(f.texte)}" in s
+    assert "Moutalib" not in (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8").split('"use strict"')[1]
