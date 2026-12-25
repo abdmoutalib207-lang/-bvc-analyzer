@@ -2692,8 +2692,8 @@ const StockChart=({r})=>{
     // Référence remise à neuf (CMT) : pas de moyenne à cheval sur la reprise.
     const neuve=((r._meta||{}).suspensions||[]).filter(p=>p.reference_neuve).map(p=>p.reprise).pop();
     const k0=neuve?candles.findIndex(c=>toDate(c.x)>=neuve):-1;
-    const maDe=p=>calcMA(closes,p).map((v,i)=>k0>0&&i>=k0&&i-p<k0?null:v);
-    const maSeries={20:maDe(20),50:maDe(50),200:maDe(200)};
+    const net=(v,p)=>v.map((x,i)=>k0>0&&i>=k0&&i-p<k0?null:x);
+    const maSeries={20:net(calcMA(closes,20),20),50:net(calcMA(closes,50),50),200:net(calcMA(closes,200),200)};
     const macdData=calcMACD(closes);
     const bbData=calcBollinger(closes);
     const ichiData=calcIchimoku(candles);
@@ -2733,7 +2733,7 @@ const StockChart=({r})=>{
     const ma={};
     [20,50,200].forEach(p=>{ma[p]=ligne({color:COULEUR_MA[p],lineWidth:1.5,lineStyle:p===50?LW.LineStyle.Dashed:LW.LineStyle.Solid},i=>maSeries[p][i]);
       // Le trait ne traverse pas le vide laissé par la reprise.
-      const v=maSeries[p],i=k0>0?k0+p:-1;if(v[i]!=null)ma[p].setData(mapS(j=>v[j]).map(d=>d.time===toDate(candles[i].x)?{...d,color:"transparent"}:d));});
+      if(k0>0){const fin=toDate(candles[k0-1].x);ma[p].setData(mapS(j=>maSeries[p][j]).map(d=>d.time===fin?{...d,color:"transparent"}:d));}});
     const bb=[ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.upper[i]),
               ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.lower[i])];
     const ichi=[ligne({color:"#ff6f40",lineWidth:1.5},i=>ichiData.tenkan[i]),
