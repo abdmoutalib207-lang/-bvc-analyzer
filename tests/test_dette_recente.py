@@ -1,0 +1,54 @@
+"""Audit du 26/12/2026, lot 3 : une alerte de dette dit la date de ses comptes."""
+import json
+import sys
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RACINE))
+from pipeline.dette_recente import annexer_dette_recente, derniere_dette_publiee  # noqa: E402
+
+T3 = {"fin_periode": "2026-09-30", "soldes": [{"cle": "endettement_net", "unite": "MDH", "valeur": 3831.4}]}
+
+
+def _titre(**kw):
+    return {"symbol": "XXX", "alertes": {"evaluable": True, "liste": [], "non_evalues": []},
+            "ratios_publies": {"dette_nette_ebitda": {"valeur": 0.21, "date": "2025-12-31"}}, **kw}
+
+
+def test_la_dette_publiee_depuis_est_annexee_sans_toucher_au_ratio(tmp_path):
+    t = _titre(trimestre=T3)
+    assert annexer_dette_recente([t], tmp_path) == 1
+    assert t["alertes"]["dette_comptes_au"] == "2025-12-31"
+    assert t["alertes"]["dette_recente"] == {"date": "2026-09-30", "valeur_mdh": 3831.4}
+    assert t["ratios_publies"]["dette_nette_ebitda"]["valeur"] == 0.21
+
+
+def test_rien_de_plus_recent_rien_a_dire(tmp_path):
+    t = _titre()
+    annexer_dette_recente([t], tmp_path)
+    assert t["alertes"]["dette_recente"] is None
+
+
+def test_ratio_non_evalue_pas_de_date(tmp_path):
+    t = _titre(trimestre=T3)
+    t["alertes"]["non_evalues"] = ["dette nette / EBITDA"]
+    assert annexer_dette_recente([t], tmp_path) == 0 and "dette_comptes_au" not in t["alertes"]
+
+
+def test_unite_etrangere_ecartee():
+    assert derniere_dette_publiee(None, {"fin_periode": "2026-09-30", "soldes": [
+        {"cle": "endettement_net", "unite": "MTND", "valeur": 5}]}) is None
+
+
+def test_sur_les_donnees_reelles_tgcc():
+    ts = json.loads((RACINE / "data.json").read_text(encoding="utf-8"))["tickers"]
+    annexer_dette_recente(ts)
+    t = next(x for x in ts if x["symbol"] == "TGCC")
+    d = t["alertes"]["dette_recente"]
+    assert d["date"] > t["alertes"]["dette_comptes_au"] and d["valeur_mdh"] > 2000
+
+
+def test_l_ecran_ne_dit_plus_aucune_sans_la_date():
+    src = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+    assert "aucune sur les comptes au ${dateFr(a.dette_comptes_au)}" in src
+    assert src.count("<DetteDepuis a=") == 2

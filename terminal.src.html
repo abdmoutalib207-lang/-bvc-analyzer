@@ -1592,12 +1592,17 @@ const reservePrincipale=r=>{const m=meta(r),nf=r.note_fond||{};const c=nf.compos
   /* 24/12/2026 (lot 3) : ce qui manque à la note interne n'est pas un doute sur
      les chiffres affichés ; une case vide dit sa raison là où elle est. */
   return null;};
+/* 26/12/2026 : le ratio de dette dit la date de ses comptes, et la dette publiée depuis. */
+const DetteDepuis=({a})=>{
+  if(!a||!a.dette_comptes_au)return null;const d=a.dette_recente;
+  return <div className="dette-depuis">Ratio de dette : comptes au {jjmmaaaa(a.dette_comptes_au)}.{d?` Depuis, la société a publié une dette nette de ${efNombre(Math.round(d.valeur_mdh),"actions")} M DH au ${jjmmaaaa(d.date)}. Le ratio n'est pas refait : il faudrait un EBITDA arrêté à la même date.`:""}</div>;};
 /* Les alertes vérifiées, avec leur calcul (FicheEssentiel). */
 const ResumeNote=({r})=>{
   const al=((r.alertes||{}).liste)||[];if(!al.length)return null;const NIV={"critique":"#ff4f5a","élevé":"#ff8f00","moyen":"#ffd740"};
   const dfr=d=>d?d.split("-").reverse().join("/"):"date inconnue";
   return <div className="resume-note" style={{fontSize:11,color:"#8892a4",lineHeight:1.6,margin:"2px 0 4px"}}>
     {al.map((x,i)=><div key={i} className="alerte-verifiee"><span style={{color:NIV[x.niveau]||"#ff8f00"}}>⚠ {x.raison} : {x.valeur}</span> <span>({x.seuil}) — comptes au {dfr(x.date)}, {x.source}</span></div>)}
+    {al.some(x=>x.theme==="Structure financière")&&<DetteDepuis a={r.alertes}/>}
   </div>;};
 /* ── EN-TÊTE DE FICHE : L'ESSENTIEL AVANT LE SCORE (13/11/2026) ── Note : docs/NOTES_TERMINAL.md § 7. */
 const reserveEnTete=r=>{const m=meta(r);
@@ -1936,12 +1941,12 @@ const RedFlags=({alertes})=>{
      « Non évaluable » n'est pas « zéro » : sans fondamentaux, on ne sait pas. */
   const [ouvert,setOuvert]=useState(false);
   const a=alertes||{evaluable:false,liste:[]};
+  const dateFr=d=>d?d.split("-").reverse().join("/"):"date inconnue";
   const L=a.liste||[];
   const n=L.length;
   const NIV={"critique":"#ff4f5a","élevé":"#ff8f00","moyen":"#ffd740"};
-  const c=!a.evaluable?"#8892a4":L.some(x=>x.niveau==="critique")?"#ff4f5a":n>=2?"#ff8f00":n===1?"#ffd740":"#00e5a0";
-  const libelle=!a.evaluable?"non évaluable":n===0?"✅ aucune":`⚠️ ${n}`;
-  const dateFr=d=>d?d.split("-").reverse().join("/"):"date inconnue";
+  const c=!a.evaluable?"#8892a4":L.some(x=>x.niveau==="critique")?"#ff4f5a":n>=2?"#ff8f00":n===1?"#ffd740":a.dette_recente?"#c8d3e8":"#00e5a0";
+  const libelle=!a.evaluable?"non évaluable":n===0?(a.dette_recente?`aucune sur les comptes au ${dateFr(a.dette_comptes_au)}`:"✅ aucune"):`⚠️ ${n}`;
   return(
     <>
       <button onClick={()=>setOuvert(v=>!v)} title="Cliquer pour lire chaque alerte et sa source"
@@ -1976,6 +1981,7 @@ const RedFlags=({alertes})=>{
             Non évalué, faute de ratio calculé sur les comptes : {a.non_evalues.join(", ")}.</div>}
           {a.evaluable&&<div style={{color:"#8892a4",fontSize:10,marginTop:6}}>
             Source : {a.source||"non précisée"}{a.date?` · calculés le ${dateFr(a.date)}`:""}.</div>}
+          <DetteDepuis a={a}/>
           <div style={{color:"#8892a4",fontSize:10,marginTop:6}}>
             Information seulement : ces alertes n'entrent pas dans le Score BVC.</div>
         </div>

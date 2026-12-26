@@ -6078,6 +6078,14 @@ def run(dry_run=False, push=False, token=""):
     except Exception as _e:                               # noqa: BLE001
         logger.exception(f"fiche : dernier trimestre non publié ({_e})")
 
+    # 26/12/2026 (audit) : l'alerte de dette dit la date de ses comptes, et la
+    # dette publiée depuis. Lit le bloc `trimestre` ci-dessus. Ratio inchangé.
+    try:
+        from pipeline.dette_recente import annexer_dette_recente as _dettes
+        logger.info(f"alertes : date des comptes écrite pour {_dettes(tickers_out)} ratios de dette")
+    except Exception as _e:                               # noqa: BLE001
+        logger.exception(f"alertes : dette publiée depuis non annexée ({_e})")
+
     # Lot 2, 19/12/2026 (Ennakl) : PER, P/B et ROE dans la monnaie des comptes
     # (TND), au taux BCT daté (règle g, option 2). Champ `ratios_devise`, que
     # le Score BVC ne lit pas (R8). Non bloquant, signalé avec sa pile.
