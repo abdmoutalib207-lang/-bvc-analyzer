@@ -14,16 +14,29 @@ historique** — cela recréerait une référence exposée.
 
 ## ▶ 26/12/2026 — Réparations d'après l'audit indépendant (une PR par lot)
 
-| Lot | Objet | Branche / PR | État |
+Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
+
+| Anomalie du rapport | PR | État | Test d'acceptation |
 |---|---|---|---|
-| 0 | Score clos le vendredi soir | #484 | verte, attend l'accord direct |
-| 1 | Accueil, fiches, libellés d'assureur, dettes anciennes, liens | #485 | verte, attend l'accord |
-| 2 | Actualités rattachées à la bonne société | #486 | relue, attend l'accord |
-| 3 | Alertes de dette datées, écran (séance manquante, peu échangé) | #487, après #485 | contre-lue (Risma 1,48), attend l'accord |
-| 4 | Garde : ratios refaits (bloque), MASI (alerte), versions figées | #488 | relue, attend l'accord |
-| 5 | BCP solvabilité, réserve Bank of Africa | #489 | contre-lue, attend l'accord |
-| 5 bis | PER au capital actuel, ROE d'Ennakl, prévisions de juillet, 5/5 sans ratio | — | à décider par Abd Moutalib |
-| 6 | Stabilité du score | — | étude faite, à décider (R8) |
+| M1 score en retard d'une semaine, anciens cours à l'accueil | #484, #485 | fait | vendredi 22 h : semaine = ce vendredi |
+| M2 dettes sans date dans les alertes | #487 | fait | `test_dette_recente.py` |
+| M3, Mi5 actualités mal rattachées, caractères codés | #486 | fait | `test_rattachement_actualites.py` |
+| Mo2 MASI et ratios recoupés | #488 | fait | `test_recoupements.py` |
+| Mo2 83 clôtures contre le site de la Bourse chaque soir | — | **à faire** (site en panne 502 le 26/12) | alerte au-delà de 3 écarts |
+| Mo3 versions figées | #487, #488, compléments | fait | `test_complements_audit_2612.py` |
+| Mo4 liens par titre, adresse changée à la main | #485, compléments | fait | idem |
+| Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | compléments | fait, ratios à calculer | 5/5 exige un PER ou un P/B |
+| Mo6 réserves périmées (BCP, Bank of Africa) | #489 | fait | `test_reserves_perimees_2612.py` |
+| Mo7, Mo8 peu échangé, séance manquante | #487 | fait | `test_ecran_lot4_2612.py` |
+| Mi3 cours qui bouge sans volume | compléments | alerte du soir ; 36 cas anciens à revoir | `verifier_seance.py` |
+| Mi4 période du graphique MASI | compléments | fait | `test_complements_audit_2612.py` |
+| Mi9 libellé d'assureur | #485 | fait | — |
+| Mi12 parenthèses du coût du risque | compléments | fait | `test_recoupements.py` |
+| Mi2 période réelle des moyennes, Mi6 signe sur le PER d'IAM, Mi7 petites polices, Mi8 bloc MASI replié | — | **à faire**, à montrer avant mise en ligne | captures |
+| Mi10 127 exceptions muettes, Mi11 module temps réel inutilisé | — | **à faire** (README et source : faits) | journal |
+| Mo1 stabilité du score | — | lot 6, réservé (R8) : étude faite, backtest à faire | ≤ 5 titres à ±10 points pour ±1 % |
+| Mi1 PER et rang au capital actuel, ROE d'Ennakl, prévisions de juillet | — | réservé à Abd Moutalib | — |
+| C1 `refs/pull/8` et `/9` | — | GitHub Support, Abd Moutalib seul | — |
 
 ⚠️ Toute garde BLOQUANTE se rejoue sur l'historique de data.json avant d'être
 proposée, passage suivant un refus compris (le recoupement du MASI aurait

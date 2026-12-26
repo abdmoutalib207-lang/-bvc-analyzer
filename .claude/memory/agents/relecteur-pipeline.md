@@ -13,3 +13,6 @@ Règles :
 3. Ne pas toucher l'environnement d'une suite en cours.
 4. Pour une bascule par la date : rejouer un run complet hors réseau à la date de bascule, source servant puis ne servant pas. C'est ce qui a montré que le cours d'admission n'entrait dans aucun calcul de variation (R9), que le plafond ±20 % court jusqu'au lundi 21/12 et que le Score sort NON_CALCULABLE.
 5. Recalculer le jour de la semaine de toute date citée dans une PR.
+
+- 26/12/2026 — Une garde bloquante se juge en rejouant l'historique de data.json (462 fichiers, 27 refus trouvés ainsi) et en simulant le passage qui suit un refus.
+- 26/12/2026 — Un plafond fondé sur la présence d'un bloc doit tester les champs affichés, pas le bloc. Un fichier de contraintes se vérifie par `pip install --dry-run --report` sur chaque jeu de paquets.

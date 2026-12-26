@@ -1,6 +1,6 @@
 # BVC Analyzer
 
-**Analyse quantitative des 80 sociétés cotées à la Bourse de Casablanca.**
+**Analyse quantitative des sociétés cotées à la Bourse de Casablanca.**
 Un Score BVC descriptif sur 100 par titre, recalculé chaque jour de séance, sur
 des données dont chaque chiffre porte sa source et sa date.
 
@@ -138,12 +138,12 @@ recoupement extérieur produit un écart qui passe pour une erreur de données.
 
 | | |
 |---|---|
-| Titres suivis | **80** |
+| Titres suivis (26/12/2026) | **83** |
 | Séances en base | **42 933** |
 | Historiques reçus de l'export de l'opérateur | **40 / 80** |
 | Sociétés avec ratios calculés sur comptes publiés | **66 / 77** |
 | Sociétés avec bénéfice sur douze mois glissants | **64** |
-| Tests automatisés | **1 654** |
+| Tests automatisés (26/12/2026) | **5 484** |
 | Contrôles quotidiens sur la séance échue | **15** |
 
 ### ⚠️ Ce qui ne l'est pas
@@ -211,7 +211,7 @@ datasets/
 briefings/                     un briefing archivé par séance
 
 declencheur/                   déclencheur externe (Cloudflare Worker)
-tests/                         1 654 tests
+tests/                         5 484 tests (26/12/2026)
 ```
 
 ⚠️ **Le dépôt paraît vanilla, il ne l'est pas.** Le terminal est écrit en JSX

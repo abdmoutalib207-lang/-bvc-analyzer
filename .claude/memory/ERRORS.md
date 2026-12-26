@@ -1632,3 +1632,26 @@ référence de l'opérateur (à défaut, clôture moins dividende). Le contrôle
 pas assoupli, aucune bougie n'est ajustée. Tests :
 `tests/test_dividende_detache.py`. ⚠️ Le calendrier doit contenir le
 détachement AVANT la séance : la collecte du matin en a la charge.
+
+## Famille 40 — Une filiale comptée dix-huit mois (26/12/2026)
+
+- **Ce qui s'est passé** : EBITDA 12 mois de Risma = exercice 2025 + S1 2026 − S1
+  2025 publié. L'exercice compte la filiale CMG douze mois, le S1 2025 publié
+  zéro : 744 au lieu de 694, ratio 1,38 au lieu de 1,48.
+- **Signal** : un semestre précédent à deux colonnes, « publié » et « pro forma ».
+- **Règle** : vérifier sur combien de mois l'exercice compte toute filiale entrée
+  ou sortie. Vu par la contre-lecture, pas par les tests.
+
+## Famille 41 — Une garde qui enferme le moteur (26/12/2026)
+
+- **Ce qui s'est passé** : le recoupement du MASI lisait la veille dans un
+  historique qu'un passage refusé laisse troué ; tout passage suivant aurait été
+  refusé. 26 refus à tort sur 462 fichiers rejoués. Corrigé avant fusion.
+- **Règle** : rejouer toute garde bloquante sur l'historique de `data.json`, et
+  simuler le passage qui suit un refus.
+
+## Famille 42 — Un nouveau fichier qui en écrase un autre (26/12/2026)
+
+- **Ce qui s'est passé** : `pipeline/coherence.py` existait ; l'écriture l'a
+  remplacé. Attrapé par la suite.
+- **Règle** : `ls` avant de créer un module.

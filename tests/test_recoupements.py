@@ -45,6 +45,7 @@ def test_akdital_virgule_decalee_est_vue():
     ("554 ÷ 2638.919", 0.2099), ("-752.628 ÷ 3192.0", -0.2358),
     ("781.261 ÷ (388.402 + 248.512 − 254.078)", 2.0407),
     ("5362.624 ÷ (287240.813 + 298800.863) / 2 (MMAD) — coût", 0.0183),
+    ("5362.624 ÷ ((287240.813 + 298800.863) / 2) (MMAD) — coût", 0.0183),
     ("(6968.0 + 2482.0 − 4117.0) ÷ 19409.0 (MMAD)", 0.2748),
     ("17610 (MMAD) — dette nette publiée", None), (None, None), ("1 ÷ 0", None),
 ])
@@ -57,6 +58,6 @@ def test_actions_et_paquets_verrouilles():
     """Un paquet tiers ne change pas sous nos pieds : version écrite, action à secrets figée au commit."""
     mail = (RACINE / ".github/workflows/bulletin_mail.yml").read_text(encoding="utf-8")
     assert "dawidd6/action-send-mail@v" not in mail and "action-send-mail@4226df7daafa6fc901a43789c49bf7ab309066e7" in mail
-    assert "pip install -r requirements_moteur.txt" in (RACINE / ".github/workflows/update_bvc.yml").read_text(encoding="utf-8")
+    assert "-r requirements_moteur.txt" in (RACINE / ".github/workflows/update_bvc.yml").read_text(encoding="utf-8")
     lignes = [x for x in (RACINE / "requirements_moteur.txt").read_text(encoding="utf-8").splitlines() if x and x[0] != "#"]
     assert {x.split("==")[0] for x in lignes} == {"requests", "numpy", "pandas"} and all("==" in x for x in lignes)

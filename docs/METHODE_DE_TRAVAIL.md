@@ -83,6 +83,26 @@ avis de la Bourse) ; elle est ensuite traitée en six étapes, dans cet ordre :
 Les tâches programmées qui collectent ou lisent les comptes suivent cette
 section ; elles ouvrent une PR et **ne fusionnent jamais**.
 
+## Apprendre, mémoriser, automatiser
+
+> Consigne d'Abd Moutalib du 26/12/2026 : « il doit apprendre de notre travail
+> lui et son équipe, et mémoriser nos chantiers en progressant a chaque fois à
+> fin que tous deviennent automatisés ».
+
+1. **Avant un lot** : l'agent lit sa mémoire et les seules entrées d'`ERRORS.md`
+   et de `LEARNINGS.md` qui touchent les fichiers du lot.
+2. **Avant de clore le lot** : trois lignes au plus par leçon (ce qui a coûté,
+   la cause, la règle). Erreur → `ERRORS.md` ; fait durable → `LEARNINGS.md` ;
+   savoir-faire → mémoire de l'agent ; décision → `DECISIONS.md`.
+3. **Première fois** : une note. **Deuxième fois** : un test, un script ou un
+   skill. **Geste stable et contrôlé** : une tâche automatique.
+4. Toute automatisation a son test, sa source, sa date et une alerte qui ne
+   dépend pas de ce qu'elle surveille. Dans le doute, elle s'arrête et le dit.
+5. Les normes propres à chaque société restent ; les points réservés à Abd
+   Moutalib (score, PER, prévisions, fusions) le restent aussi.
+
+Le tableau des tâches : `docs/AUTOMATISATION.md`.
+
 ## Les interdits permanents (rappel)
 
 Jamais de clé ni de jeton demandé ; jamais de TLS désactivé ; pas de rétro-

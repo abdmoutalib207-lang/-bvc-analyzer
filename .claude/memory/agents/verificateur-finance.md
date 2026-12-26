@@ -122,3 +122,5 @@ Tirage graine 20261229, 58 cellules : 0 erreur de relevé (un faux désaccord : 
 - La liste des communiqués AMMC a cassé un motif « aucun dépôt » (Ennakl S1 2024).
 
 Règles : (1) demander la définition d'une grandeur ambiguë avant de lire ; (2) vérifier tout « aucun dépôt » dans les deux listes AMMC ; (3) refaire le pont des capitaux propres pour tout dividende vide.
+
+- 26/12/2026 — Risma, EBITDA 12 mois : une filiale achetée en cours d'exercice était comptée 18 mois. Avant tout « exercice + S1 N − S1 N-1 », chercher la colonne pro forma et le nombre de mois consolidés.
