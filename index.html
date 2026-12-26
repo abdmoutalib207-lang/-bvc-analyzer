@@ -18,9 +18,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/marque/icone-192.png"/>
   <link rel="apple-touch-icon" href="assets/marque/apple-touch-icon.png"/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-OK7vELvjHdhUFi31JYioPIcRHTROLdcDa6ZsNWgvgLaKj+9JqhU0Ad8g4wz3CXjA" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
   <script src="graphique_masi.js"></script>
   <script src="fiche_essentiel.js"></script>
   <script src="courbes_classement.js"></script>
@@ -5769,6 +5769,8 @@ const Intro = () => {
     className: "intro-toucher"
   }, phase === "attente" ? "TOUCHER POUR ENTRER" : "\u00a0"));
 };
+const echangeDH = r => r.echange_dh != null ? r.echange_dh : (r.vol || 0) * (r.price || 0);
+const peuEchange = r => echangeDH(r) < 100000;
 const Tuile = ({
   r,
   score,
@@ -5862,7 +5864,36 @@ const Tuile = ({
       fontWeight: 700,
       color: c
     }
-  }, chg == null ? "—" : `${chg > 0 ? "+" : ""}${fmt(chg)} %`)));
+  }, chg == null ? "—" : `${chg > 0 ? "+" : ""}${fmt(chg)} %`)), !ligne && !score && chg != null && peuEchange(r) && React.createElement("div", {
+    className: "peu-echange",
+    style: {
+      fontSize: 10,
+      color: "#8892a4",
+      marginTop: 4
+    }
+  }, "peu \xE9chang\xE9 : ", montantEntier(echangeDH(r))));
+};
+const SeanceManquante = ({
+  seance
+}) => {
+  const [e, setE] = useState(null);
+  useEffect(() => {
+    fetch("etat_service.json?t=" + vpub()).then(r => r.ok ? r.json() : null).then(setE).catch(() => {});
+  }, [VERSION_PUB]);
+  const lu = e && lireEtatService(e, Date.now());
+  if (!lu || !lu.depasse) return null;
+  return React.createElement("div", {
+    role: "status",
+    className: "seance-manquante",
+    style: {
+      background: "rgba(255,215,64,.10)",
+      borderLeft: "3px solid #ffd740",
+      color: "#ffd740",
+      fontSize: 13,
+      lineHeight: 1.5,
+      padding: "8px 14px"
+    }
+  }, "La s\xE9ance du ", jjmmIso(e.seance_attendue_ensuite), " n'est pas encore relev\xE9e", seance ? ` : les cours affichés sont ceux du ${jjmmIso(seance)}` : "", ".");
 };
 const RechercheAccueil = ({
   rows,
@@ -14736,6 +14767,8 @@ function App() {
     masi: masi,
     seance: seanceCotee,
     majMsg: majMsg
+  }), React.createElement(SeanceManquante, {
+    seance: seanceCotee
   }), React.createElement("div", {
     style: {
       padding: 14,
