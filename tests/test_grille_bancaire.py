@@ -128,8 +128,12 @@ def _detail(sym):
     return F.detail_fond_score(sym, FOND, per_publie=10.0, croissance_sourcee=True)
 
 
-def test_renormalisation_bcp_sans_solvabilite():
-    d = _detail("BCP")
+def test_renormalisation_sans_solvabilite():
+    """BCP jusqu'au 26/12/2026 ; son ratio (13,68 %) est au rapport annuel, p. 82."""
+    fd = json.loads(json.dumps(FOND))
+    del fd["BCP"]["ratios_publies"]["solvabilite_globale"]
+    fd["BCP"]["ratios_publies"]["solvabilite_globale_absente"] = {"motif": "Solvabilité globale NON PUBLIÉE : cas figé"}
+    d = F.detail_fond_score("BCP", fd, per_publie=10.0, croissance_sourcee=True)
     b = d["composantes"]["bilan"]
     noms = [s["nom"] for s in b["sous_mesures"]]
     assert noms == ["cout_du_risque_encours", "couverture_bucket3"]
