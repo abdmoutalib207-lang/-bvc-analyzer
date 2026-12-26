@@ -46,7 +46,7 @@ def test_le_score_n_en_depend_pas():
 
 
 def test_le_terminal_affiche_les_deux():
-    assert "per_capital:t.per_capital" in SRC and "avec les actions créées en" in SRC and "${txtCapital(r)}" in SRC
+    assert "per_capital:t.per_capital" in SRC and "avec les actions créées en" in (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8") and "${txtCapital(r)}" in SRC
     # L'étalement vient après les champs qu'il remplace, sinon ils l'écrasent.
     i = SRC.index("...perDevise(t)")
     assert all(0 < SRC.rindex(k, 0, i) for k in ("pe:t.pe,", "pe_12m:t.pe_12m,", "pe_base:t.pe_base,"))

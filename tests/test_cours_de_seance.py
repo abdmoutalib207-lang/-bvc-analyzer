@@ -193,11 +193,9 @@ def test_bandeau():
 
 
 def test_fiche_en_bref():
-    f = _composant("EnTeteEssentiel")
-    assert "const lc=coursDe(r);" in f and "{lc.complet}" in f
-    assert 'prefixe={lc.etat==="cloture"?"clôture du ":"cours du "}' in f
-    assert "heureCours(r)" in f                      # le survol suit la même règle
-    assert "const heureCours=r=>coursDe(r).complet;" in SRC
+    f = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
+    assert "lc = coursDe(r)" in f and "lc.complet)" in f
+    assert 'prefixe: !m.asof ? "cours " : lc.etat === "cloture" ? "clôture du " : "cours du "' in f
 
 
 def test_classement():

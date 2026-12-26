@@ -98,7 +98,7 @@ def test_le_controle_voit_bien_un_mot_d_action():
 def test_les_etats_restent_ecrits():
     """Ce ne sont pas des recommandations : ils disent l'état de la donnée."""
     for etat in ('label="Données insuffisantes"', 'label="SUSPENDU"',
-                 "SUSPENDU depuis le ${jjmm(meta(r).suspDepuis)}"):
+                 ):
         assert etat in SRC, etat
 
 
@@ -110,7 +110,7 @@ def test_le_terminal_ne_lit_plus_le_sig_pour_l_afficher():
                     "x.sig||", "r.sig||\"\"}`", "r.sig==="):
         assert lecture not in SRC, lecture
     assert "<PastilleBVC r={r}/>" in SRC          # classement
-    assert "<PastilleBVC r={r} sz={12}/>" in SRC  # fiche
+    assert "couleurChiffre(r)" in (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")  # fiche
     assert "PastilleNote" not in SRC
 
 

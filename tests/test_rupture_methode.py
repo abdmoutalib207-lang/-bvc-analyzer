@@ -60,5 +60,5 @@ def test_aucun_effet_sur_la_note():
 
 
 def test_le_terminal_affiche_la_rupture_depuis_meta():
-    src = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+    src = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
     assert "rupture_methode" in src and "Changement de méthode comptable" in src

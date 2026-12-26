@@ -73,6 +73,8 @@ def test_hors_score():
 
 def test_le_terminal_affiche_taux_et_date():
     src = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
-    assert "const RatiosDevise=({rd})=>" in src and "<RatiosDevise rd={r.ratios_devise}/>" in src
+    js = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
     assert "ratios_devise:t.ratios_devise" in src
-    assert "Taux BCT {String(c.taux)" in src and "dateFait(c.date_taux)" in src
+    # toujours visibles sous les ratios, sans rien toucher
+    assert "D && D.capitalisation && feH(" in js
+    assert "String(D.capitalisation.taux)" in js and "dateFait(D.capitalisation.date_taux)" in js

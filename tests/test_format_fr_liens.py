@@ -32,4 +32,5 @@ def test_lien_court_ouvre_la_fiche():
 
 def test_adresse_porte_le_code_affiche():
     assert 'encodeURIComponent(tk(rows.find(x=>x.symbol===sel))||sel)' in SRC
-    assert "const x=rows.find(y=>y.code_bvc===sel);if(x)setSel(x.symbol);" in SRC
+    # 26/12/2026 : le code officiel d'abord (SNA = Stokvis) — aller-retour testé dans test_lot1_audit_2612.py.
+    assert "const x=rows.find(y=>tk(y)===c)||rows.find(y=>y.symbol===c);setSel(x?x.symbol:c);" in SRC

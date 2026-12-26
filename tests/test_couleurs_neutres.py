@@ -49,6 +49,8 @@ import pytest
 RACINE = Path(__file__).resolve().parent.parent
 SRC = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
 
+JS = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
+
 HAUSSE = "#00e5a0"
 BAISSES = ("#ff4f5a", "#ff1744")
 FONDS = {"page": "#080d1a", "carte": "#0d1829", "case": "#0a1220"}
@@ -143,7 +145,7 @@ def _zones_score() -> dict[str, str]:
         "filtres de tranche": _bloc("{[...TRANCHES_BVC,TRANCHE_NC].map(p=>", "</button>);})}"),
         "chiffre et barre du classement": _bloc("{/* SCORE BVC (06/11/2026)", "{vBVC!=null&&(()=>"),
         "légende du classement": _ligne("SCORE BVC = six facteurs"),
-        "teinte de la fiche": _bloc("const vBVC=valeurBVC(r);\n  const s=", "\n"),
+        "teinte de la fiche": _bloc("const couleurChiffre=", "\n") + re.search(r'className: "fe-score" .*?exactBVC\(vBVC\)', JS, re.S).group(0),
         "comment lire": _bloc('<L titre="Couleur du score">', "</L>"),
     }
 
@@ -254,15 +256,15 @@ def test_le_per_eleve_n_est_plus_orange_et_le_dividende_eleve_plus_vert():
     # 19/12/2026 : perTxtR/perNSr = perTxt/perNS + le « n.s. » déclaré par le relevé (Sanlam).
     assert "{lex(perTxtR(r),perNSr(r)||undefined)}</td>" in SRC
     assert "{lex(divClassement(r.div))}</td>" in SRC
-    assert '["Dividende",divFiche(r.div),' in SRC
+    assert 'L("div", "Dividende", divFiche(r.div)' in JS
     assert '["Rendement 2026e",r.fwd.dy_26e!=null?' in SRC
     assert '["PER 2026e",fmt(r.fwd.per_26e,1),' in SRC
 
 
 def test_le_rang_dans_le_secteur_ne_dit_plus_cher_ou_pas_cher():
-    bloc = _bloc("const e=(r.rang_secteur||{})[ratio];", "})()}")
-    assert "cher?" not in bloc and HAUSSE not in bloc and "#ff8f00" not in bloc
-    assert "vs secteur" in bloc and "e.rang" in bloc and "e.ecart_pct" in bloc
+    bloc = JS[JS.index("const feRang ="):JS.index("const feH =")]
+    assert "cher" not in bloc and "#" not in bloc
+    assert "e.rang" in bloc and "e.pairs" in bloc and "e.mediane_secteur" in bloc
 
 
 def test_les_filtres_rsi_ne_jugent_plus():

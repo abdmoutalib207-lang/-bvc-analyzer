@@ -37,7 +37,8 @@ import pytest
 RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
-ECRAN = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+ECRAN = ((RACINE / "terminal.src.html").read_text(encoding="utf-8")
+         + (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
@@ -54,7 +55,7 @@ def flux():
     ("echange_median_dh", "c'est ce qui plafonne la confiance de 27 titres"),
     ("rang_secteur", "un ratio nu ne se compare pas d'un secteur à l'autre"),
     ("reprise_recente", "sinon un titre repris affiche « Données insuffisantes »"),
-    ("fond_age_jours", "la moitié du poids de la note vient de chiffres de juin"),
+    ("fond_asof", "le lecteur doit savoir de quand datent les fondamentaux"),
 ])
 def test_le_terminal_lit_ce_que_le_moteur_publie(champ, pourquoi):
     assert champ in ECRAN, f"`{champ}` est calculé mais invisible — {pourquoi}"
@@ -209,29 +210,24 @@ def test_le_rang_n_est_pas_affiche_sans_pairs():
     """Le composant doit rendre `null` quand le titre n'a pas de rang, et non
     un « — » qui ressemblerait à une donnée manquante alors que c'est une
     mesure volontairement absente."""
-    i = ECRAN.find("r.rang_secteur")
-    assert i > 0
-    bloc = ECRAN[i:i + 300]
-    assert "if(!e) return null" in bloc, (
-        "un titre sans comparables afficherait un rang vide")
+    rang = ECRAN[ECRAN.index("const feRang ="):][:400]
+    assert 'return !e ||' in rang and '? "" :' in rang
 
 
 def test_le_plafond_de_liquidite_est_annonce_a_l_ecran():
     """⚠️ Le chiffre seul ne suffit pas : il faut dire ce qu'il entraîne. Un
     lecteur qui voit « 6 309 DH » sans explication ne fait pas le lien avec la
     confiance de 2 sur 5 qui s'affiche ailleurs."""
-    assert "confiance plafonnée" in ECRAN, (
+    assert "Fiabilité plafonnée : un ordre courant déplacerait le cours." in ECRAN, (
         "le montant échangé est affiché sans dire qu'il plafonne la confiance")
 
 
-def test_l_ecart_au_secteur_porte_son_sens():
-    """Pour le PER et le P/B, au-dessus de la médiane signifie PLUS CHER ; pour
-    le dividende, c'est l'inverse. Une couleur unique pour les trois dirait le
-    contraire de la vérité une fois sur trois."""
-    i = ECRAN.find("r.rang_secteur")
-    bloc = ECRAN[i:i + 600]
-    assert 'ratio==="div"' in bloc, (
-        "le sens de lecture du dividende n'est pas distingué de celui du PER")
+def test_le_rang_ne_juge_pas():
+    """Au-dessus de la médiane veut dire plus cher pour un PER, l'inverse pour
+    un dividende. Depuis le 25/12/2026 la fiche donne le rang et la médiane en
+    toutes lettres, sans couleur ni « cher / pas cher » : plus de sens à inverser."""
+    rang = ECRAN[ECRAN.index("const feRang ="):ECRAN.index("const feH =")]
+    assert "médiane" in rang and "color" not in rang and "cher" not in rang
 
 
 # ── ⚠️ `meta()` ne doit plus être une liste blanche ────────────────────────

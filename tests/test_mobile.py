@@ -52,8 +52,8 @@ def test_ouverture_et_volume_restent_lisibles_sur_telephone():
     assert SRC.count('<div className="mobile-seul" style={{fontSize:9.5,color:"#8892a4",letterSpacing:0,fontWeight:400}}><Terme id="confiance">') == 1
     avant_media = SRC[:SRC.index("@media(max-width:640px)")]
     assert ".mobile-seul{display:none}" in avant_media
-    i = SRC.index("const EnTeteEssentiel=")
-    assert "const dh=r.echange_dh;" in SRC[i:i + 400]
+    js = (Path(__file__).resolve().parent.parent / "fiche_essentiel.js").read_text(encoding="utf-8")
+    assert "r.echange_dh > 0 ? `${montantEntier(r.echange_dh)} échangés`" in js
     assert '${lab("O")} ${val(d.open)}' in SRC and "legende(iDerAxe);" in SRC
     assert '{plus&&<td className="c-ouv"' in SRC and "{nombreInsecable(volumeCourt(r))}" in SRC
 
@@ -78,7 +78,7 @@ def test_la_carte_des_indices_reserve_sa_place_au_chargement():
     """07/10/2026 : sans carte tant que `masi` était vide, l'en-tête grandissait
     à son arrivée (CLS 0,82 mesuré à 1440 px). Le gabarit garde la place."""
     # 19/11/2026 : les deux reçoivent l'état de la séance et ↻ (ligne du téléphone).
-    assert ("masi?<CarteIndices masi={masi} avant={badge} apres={actualiser}/>"
+    assert ("masi?<CarteIndices masi={masi} vue={tab} avant={badge} apres={actualiser}/>"
             ":<CarteIndices masi={GABARIT_MASI} gabarit avant={badge} apres={actualiser}/>") in SRC
     assert "[data-gabarit] .carte-ind *" in SRC
 
@@ -115,7 +115,8 @@ def test_les_boutons_du_graphique_ont_une_zone_tactile_de_44_px():
 
 def test_l_etoile_des_favoris_se_voit_et_se_touche():
     """07/10/2026 : ☆ en #2a3550 sur le fond — contraste 1,59, 10×14 px."""
-    assert SRC.count('className="etoile"') == 2
+    assert SRC.count('className="etoile"') == 1                  # classement
+    assert 'className: "etoile", "aria-pressed": favori' in (Path(__file__).resolve().parent.parent / "fiche_essentiel.js").read_text(encoding="utf-8")  # fiche
     assert '"#ffd740":"#2a3550"' not in SRC
     assert ".etoile{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px" in SRC
 
@@ -196,7 +197,7 @@ def test_la_ligne_du_telephone_porte_le_volume_et_ne_defile_plus():
     debut = src.index('<div className="indices-ligne">')
     ligne = src[debut:src.index('<div className="carte-ind"', debut)]
     assert "{volume}" in ligne, "le volume de la séance a disparu de la ligne du téléphone"
-    assert "setGraphe" in ligne, "le bouton du graphique du MASI a disparu de la ligne du téléphone"
+    assert "onClick={basculer}" in ligne, "le bouton du graphique du MASI a disparu de la ligne du téléphone"
 
 
 def test_le_terminal_s_ouvre_toujours_sur_l_accueil():

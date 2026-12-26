@@ -249,12 +249,13 @@ VUES = {
                 {"per", "rendement", "score_bvc", "confiance", "liquidite", "rsi", "semaine_close", "couv",
                  "hist", "opa", "eclair", "tranche", "donnees_insuffisantes", "suspendu", "reprise",
                  "date_ancienne"}),
-    "Detail": (["Detail", "ScoreBVC", "TroisChiffres", "RisqueMesure", "RSIGauge", "EnTeteEssentiel",
-                "Confiance", "PastilleBVC", "Perime", "DateChiffre", "DatePER"],
-               {"per", "pb", "roe", "marge_nette", "rendement", "capitalisation", "liquidite", "score_bvc",
-                "tranche", "confiance", "semaine_close", "date_arrete", "couv", "mm", "rsi", "macd",
-                "bollinger", "stoch", "obv", "adx", "extremes", "eclair", "non_verifie", "date_ancienne",
-                "donnees_insuffisantes", "suspendu", "reprise", "volatilite", "beta", "perte_max", "var95"}),
+    # 25/12/2026 : PER, P/B, capitalisation, dividende et ROE s'expliquent dans
+    # leur ligne, au toucher (explRatio : définition, calcul, source) ;
+    # les états de la donnée s'ouvrent dans fiche_essentiel.js (ci-dessous).
+    "Detail": (["Detail", "ScoreBVC", "RisqueMesure", "RSIGauge", "Confiance", "Perime", "DateChiffre"],
+               {"roe", "marge_nette", "score_bvc", "confiance", "semaine_close", "couv", "mm", "rsi", "macd",
+                "bollinger", "stoch", "obv", "adx", "non_verifie", "date_ancienne", "volatilite", "beta",
+                "perte_max", "var95"}),
 }
 
 
@@ -285,6 +286,15 @@ def controle_renvois(src: str) -> list[str]:
 
 def test_les_termes_de_la_fiche_et_du_classement_renvoient_au_glossaire():
     assert controle_renvois(SRC) == []
+
+
+def test_les_etats_de_la_donnee_s_ouvrent_sur_la_fiche():
+    js = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
+    ouverts = set()
+    for expr in re.findall(r"feH\(Terme, \{ id: (.*?)(?:, nu: true)? \}", js):
+        ouverts |= set(re.findall(r'(?<![=!] )"(\w+)"', expr))
+    assert ouverts == {"eclair", "suspendu", "reprise", "donnees_insuffisantes", "confiance", "liquidite"}
+    assert ouverts <= set(_glossaire(SRC))
 
 
 # Les anciennes définitions écrites en `title` (souris seulement) ou en

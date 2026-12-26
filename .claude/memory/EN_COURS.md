@@ -12,6 +12,21 @@ historique** — cela recréerait une référence exposée.
 
 # En cours — à lire au démarrage de chaque session
 
+## ▶ 26/12/2026 — Réparations d'après l'audit indépendant (une PR par lot)
+
+| Lot | Objet | Branche / PR | État |
+|---|---|---|---|
+| 0 | Score clos le vendredi soir | #484 | verte, attend l'accord direct pour fusionner |
+| 1 | Accueil, fiches, libellés d'assureur, dettes anciennes, liens | #485 | prêt, attend l'accord |
+| 2 | Actualités rattachées à la mauvaise société | `actus/rattachement` | à faire |
+| 3 | Alertes de dette : dates appariées | — | à faire |
+| 4 | Garde : MASI, ratios publiés, versions verrouillées | — | à faire |
+| 5 | Cohérence des comptes (PER) | — | mesurer, puis soumettre |
+| 6 | Stabilité du score | — | étude seulement (R8) |
+
+Règles : ratio à dates égales seulement, jamais de ratio croisé ; prévisions
+IDBourse, ROE d'Ennakl et PER : effet mesuré, puis décision d'Abd Moutalib.
+
 ## ✅ TRANCHÉ LE 26/11/2026 (accord d'Abd Moutalib) — nouvelles cotations au référentiel ISIN
 
 « Feu vert, et aussi pour toute cotation future » : une PR de registre peut
