@@ -46,6 +46,7 @@ LA FORMULE (copie de `nour/analytics.py::canonical_score`, version `nour-quant-v
    pour la plupart des familles, et un ROE sur fonds propres MOYENS pour les
    banques — ni la même grandeur, ni la même base), `roe_12m` (44 titres sur
    80), `fwd.roe_25` (prévision DATA+ du 01/07, jamais un réalisé).
+   Ennakl, dont les comptes sont en dinars : même calcul, dans sa monnaie.
 3. Observabilité : Nour exige « aucune alerte de qualité » (`issues` vide) ;
    nous exigeons les mêmes garanties, traduites dans NOS termes — voir
    `etat_donnees()`.
@@ -304,9 +305,15 @@ def mesures_bougies(bougies: list, volumes: list | None = None, n_depuis_reprise
 
 def roe_publie(rec: dict):
     """ROE de l'exercice 2025 sur comptes déposés (voir l'écart n°2), ou None."""
-    r = (rec.get("ratios_publies") or {}).get("roe_2025")
-    v = r.get("valeur") if isinstance(r, dict) else None
-    return float(v) if _fini(v) else None
+    # 26/12/2026 (accord d'Abd Moutalib, R8) : à défaut, le ROE d'une société qui
+    # publie dans une autre monnaie (Ennakl, dinars). Même définition, et un
+    # pourcentage : résultat et fonds propres sont dans la même monnaie, aucun taux.
+    devise = (rec.get("ratios_devise") or {}).get("ratios") or {}
+    for r in ((rec.get("ratios_publies") or {}).get("roe_2025"), devise.get("roe_2025")):
+        v = r.get("valeur") if isinstance(r, dict) else None
+        if _fini(v):
+            return float(v)
+    return None
 
 
 def score_titre(rec: dict, bougies: list | None) -> dict:

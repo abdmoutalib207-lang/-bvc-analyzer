@@ -16,9 +16,9 @@ Règles appliquées ici :
   · chaque chiffre porte son document et sa page, tels que
     `datasets/etats_financiers/<T>.json` les a relevés.
 
-⚠️ R8 — ces ratios sont publiés dans `ratios_devise`, un champ que le Score BVC
-ne lit pas (il lit `ratios_publies.roe_2025`). Les faire entrer dans le Score
-demande une mesure et l'accord d'Abd Moutalib.
+⚠️ R8 — de ce bloc, le Score BVC ne lit que `roe_2025` (accord d'Abd Moutalib du
+26/12/2026, fonction `roe_publie`), et seulement quand aucun ROE en
+dirhams n'existe. Le PER et le P/B n'entrent pas dans le score.
 """
 from __future__ import annotations
 

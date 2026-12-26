@@ -5692,6 +5692,21 @@ def run(dry_run=False, push=False, token=""):
             return []
         return brut if isinstance(brut, list) else []
 
+    # Lot 2, 19/12/2026 (Ennakl) : PER, P/B et ROE dans la monnaie des comptes
+    # (TND), au taux BCT daté (règle g, option 2). Champ `ratios_devise`,
+    # placé AVANT le score : il en lit le ROE depuis le 26/12/2026 (accord R8).
+    # Non bloquant, signalé avec sa pile.
+    try:
+        from pipeline.ratios_devise import ratios_en_devise as _rdev
+        _n_dev = 0
+        for _x in tickers_out:
+            if isinstance(_x.get("cap_devise_comptes"), dict):
+                _x["ratios_devise"] = _rdev(_x["symbol"], _x["cap_devise_comptes"])
+                _n_dev += bool((_x["ratios_devise"] or {}).get("ratios"))
+        logger.info(f"fiche : ratios en devise des comptes calculés pour {_n_dev} titre(s)")
+    except Exception as _e:                               # noqa: BLE001
+        logger.exception(f"fiche : ratios en devise non publiés ({_e})")
+
     try:
         from pipeline.score_descriptif import annexer as _sd_annexer
         _sd = _sd_annexer(
@@ -6005,20 +6020,6 @@ def run(dry_run=False, push=False, token=""):
         logger.info(f"alertes : date des comptes écrite pour {_dettes(tickers_out)} ratios de dette")
     except Exception as _e:                               # noqa: BLE001
         logger.exception(f"alertes : dette publiée depuis non annexée ({_e})")
-
-    # Lot 2, 19/12/2026 (Ennakl) : PER, P/B et ROE dans la monnaie des comptes
-    # (TND), au taux BCT daté (règle g, option 2). Champ `ratios_devise`, que
-    # le Score BVC ne lit pas (R8). Non bloquant, signalé avec sa pile.
-    try:
-        from pipeline.ratios_devise import ratios_en_devise as _rdev
-        _n_dev = 0
-        for _x in tickers_out:
-            if isinstance(_x.get("cap_devise_comptes"), dict):
-                _x["ratios_devise"] = _rdev(_x["symbol"], _x["cap_devise_comptes"])
-                _n_dev += bool((_x["ratios_devise"] or {}).get("ratios"))
-        logger.info(f"fiche : ratios en devise des comptes calculés pour {_n_dev} titre(s)")
-    except Exception as _e:                               # noqa: BLE001
-        logger.exception(f"fiche : ratios en devise non publiés ({_e})")
 
     # 26/12/2026 (audit) : depuis quand court la MA20 d'un titre peu échangé.
     from pipeline.periode_moyennes import annexer_periode_ma20 as _pma

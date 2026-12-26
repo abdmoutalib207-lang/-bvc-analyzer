@@ -25,7 +25,7 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | Mo2 83 clôtures contre le site de la Bourse chaque soir | — | **à faire** (site en panne 502 le 26/12) | alerte au-delà de 3 écarts |
 | Mo3 versions figées | #487, #488, #490 | fait | `test_complements_audit_2612.py` |
 | Mo4 liens par titre, adresse changée à la main | #485, #490 | fait | idem |
-| Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | #490, #494 | PER de NRJ (38,0) et LPH (52,4) calculés ; STK sans PER : la réserve des commissaires (42,7 MDH) dépasse son bénéfice 2025 (26,2) ; P/B vides, motifs écrits | 5/5 exige un PER ou un P/B |
+| Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | #490, #494 | fait : PER de NRJ (38,0) et LPH (52,4) calculés ; STK sans PER : la réserve des commissaires (42,7 MDH) dépasse son bénéfice 2025 (26,2) ; P/B vides, motifs écrits | 5/5 exige un PER ou un P/B |
 | Mo6 réserves périmées (BCP, Bank of Africa) | #489 | fait | `test_reserves_perimees_2612.py` |
 | Mo7, Mo8 peu échangé, séance manquante | #487 | fait | `test_ecran_lot4_2612.py` |
 | Mi3 cours qui bouge sans volume | #490, #492 | 26 cas sur 36 = dividendes détachés, contrôle corrigé ; **10 séances de Zellidja à vérifier** (site de la Bourse) | `test_erreurs_visibles.py` |
@@ -37,7 +37,7 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | Mi11 module temps réel | — | laissé en place, coupé (décision du 11/10/2026) ; README et source : faits | — |
 | Mo1 stabilité du score | — | lot 6, réservé (R8) : étude et mesure faites, `docs/ETUDE_STABILITE_SCORE_2612.md` | ≤ 5 titres à ±10 points pour ±1 % |
 | Mi1 PER et rang au capital actuel, prévisions de juillet | #493 | fait, en ligne | `test_per_capital_actuel.py`, `test_audit_arithmetique.py` |
-| Mi1 ROE d'Ennakl dans le score | — | mesuré : 20,6 → 32,5 sur 100 (ROE 21,3 %, comptes en dinars) ; **décision d'Abd Moutalib** (R8) | — |
+| Mi1 ROE d'Ennakl dans le score | #495 | préparé sur accord du 26/12 (20,6 → 32,5 ; seul titre changé), à montrer avant mise en ligne | `test_ratios_devise_enk.py` |
 | C1 `refs/pull/8` et `/9` | — | GitHub Support, Abd Moutalib seul | — |
 
 ⚠️ Toute garde BLOQUANTE se rejoue sur l'historique de data.json avant d'être
