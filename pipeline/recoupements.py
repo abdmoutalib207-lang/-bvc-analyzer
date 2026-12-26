@@ -78,3 +78,20 @@ def ecarts_ratios(tickers: list) -> tuple[int, list[str]]:
             if abs(attendu - r["valeur"]) > 0.051:
                 out.append(f"{t.get('symbol')} {cle} : {r['valeur']} publié, {attendu:.2f} par sa formule")
     return n, out
+
+
+def mouvement_sans_volume(serie: list, dividendes: list) -> bool:
+    """La dernière bougie bouge-t-elle sans échange NI dividende détaché ?
+
+    Sans échange, la Bourse reporte la clôture ; elle ne la baisse que du
+    dividende détaché. Écart admis : 0,1 % du cours, l'opérateur arrondit la référence.
+    """
+    if len(serie) < 2 or serie[-1].get("v"):
+        return False
+    a, b = serie[-2], serie[-1]
+    ecart = (a.get("c") or 0) - (b.get("c") or 0)
+    if not ecart:
+        return False
+    detache = sum(float(d.get("montant_ajuste_split") or d.get("montant") or 0) for d in dividendes
+                  if a["d"] < str(d.get("detachement") or "")[:10] <= b["d"])
+    return not detache or abs(ecart - detache) > a["c"] * 0.001

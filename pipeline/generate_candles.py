@@ -137,7 +137,8 @@ def _med_history(isin: str, days: int = 400) -> pd.DataFrame:
                 "l": round(float(rec.get("min")    or c), 2),
                 "v": int(float(rec.get("volume")   or 0)),
             })
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            log.warning(f"_med_history : ignoré, {_err!r}")
             continue
 
     if not rows:
@@ -208,8 +209,11 @@ def generate_from_xlsx() -> dict:
                     existing = json.loads(out.read_text())
                     candles  = _merge_respectant_historique_importe(
                         ticker, existing, candles)
-                except Exception:
-                    pass
+                except Exception as e:        # noqa: BLE001
+                    # 26/12/2026 (audit) : l'échec était avalé, puis la série
+                    # téléchargée écrasait seule l'historique du disque.
+                    log.error(f"  ✗ {ticker}: fusion avec l'historique impossible ({e!r}) — fichier conservé")
+                    continue
 
             candles, refus = _reimposer(ticker, candles)
 
@@ -270,7 +274,8 @@ def generate_from_med24(skip_existing_tickers: set = None, days: int = 400) -> d
                         log.info(f"  → {ticker}: candles fraîches ({last}), skip Médias24")
                         continue
                     log.info(f"  → {ticker}: candles vieilles de {age}j ({last}), enrichissement...")
-            except Exception:
+            except Exception as _err:  # noqa: BLE001
+                log.warning(f"generate_from_med24 : ignoré, {_err!r}")
                 pass
 
         isin = ISIN_MAP.get(ticker)
@@ -297,8 +302,11 @@ def generate_from_med24(skip_existing_tickers: set = None, days: int = 400) -> d
                     existing = json.loads(out.read_text())
                     candles  = _merge_respectant_historique_importe(
                         ticker, existing, candles)
-                except Exception:
-                    pass
+                except Exception as e:        # noqa: BLE001
+                    # 26/12/2026 (audit) : l'échec était avalé, puis la série
+                    # téléchargée écrasait seule l'historique du disque.
+                    log.error(f"  ✗ {ticker}: fusion avec l'historique impossible ({e!r}) — fichier conservé")
+                    continue
 
             candles, refus = _reimposer(ticker, candles)
 

@@ -228,7 +228,8 @@ def relever(sym: str, site: str) -> dict:
             continue                      # pas de rastérisation SVG ici
         try:
             f = requests.get(url, headers=UA, timeout=25)
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            print(f"⚠️ relever : ignoré, {_err!r}", file=sys.stderr)
             continue
         if f.status_code != 200:
             continue

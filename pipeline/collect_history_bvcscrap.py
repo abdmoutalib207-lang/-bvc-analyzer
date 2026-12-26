@@ -773,8 +773,11 @@ def run(tickers_filter: list[str] | None = None) -> dict:
                     elif len(df) > _avant:
                         log.info(
                             f"  +{len(df) - _avant} bougies préservées depuis candle file")
-            except Exception:
-                pass
+            except Exception as e:            # noqa: BLE001
+                # 26/12/2026 (audit) : l'échec était avalé, puis la série
+                # téléchargée écrasait seule l'historique du disque.
+                log.error(f"  ✗ {ticker}: fusion avec l'historique impossible ({e!r}) — fichier conservé")
+                continue
 
         # ── Séances corrigées et RÉCEPTIONNÉES, réimposées ────────────────
         #

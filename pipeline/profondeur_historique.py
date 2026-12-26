@@ -69,7 +69,8 @@ def inventaire() -> list[dict]:
     for f in sorted(CANDLES.glob("*.json")):
         try:
             c = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            print(f"⚠️ inventaire : ignoré, {_err!r}", file=sys.stderr)
             continue
         c = c if isinstance(c, list) else c.get("candles", [])
         dates = sorted(x["d"] for x in c if isinstance(x, dict) and x.get("d"))

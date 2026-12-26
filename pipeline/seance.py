@@ -56,7 +56,8 @@ def purger_seance_fantome(candles_dir=None, dry_run=False):
     for f in d.glob("*.json"):
         try:
             s = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            log.warning(f"purger_seance_fantome : {f.name} ignoré, {_err!r}")
             continue
         if isinstance(s, list) and len(s) >= 2:
             series[f] = s
@@ -187,7 +188,8 @@ def purger_suspensions(candles_dir=None, historique=None, dry_run=False):
                 continue
             try:
                 s = json.loads(f.read_text(encoding="utf-8"))
-            except Exception:
+            except Exception as _err:  # noqa: BLE001
+                log.warning(f"purger_suspensions : {f.name} ignoré, {_err!r}")
                 continue
             garde = [b for b in s if not _fantome(ticker, str(b.get("d", ""))[:10])]
             if len(garde) != len(s):
@@ -306,7 +308,8 @@ def reparer_ohlc(candles_dir=None, dry_run=False):
     for f in sorted(d.glob("*.json")):
         try:
             serie = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            log.warning(f"reparer_ohlc : {f.name} ignoré, {_err!r}")
             continue
         if not isinstance(serie, list):
             continue
@@ -359,7 +362,8 @@ def derniere_seance_connue(candles_dir=None, avant=None):
     for f in d.glob("*.json"):
         try:
             s = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            log.warning(f"derniere_seance_connue : {f.name} ignoré, {_err!r}")
             continue
         if not isinstance(s, list) or not s:
             continue

@@ -15,6 +15,7 @@ Usage :
 Mise en forme WhatsApp : *gras*, _italique_. Les liens sont laissés bruts,
 WhatsApp les rend cliquables et génère l'aperçu.
 """
+import sys
 import json, argparse, re
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -64,7 +65,8 @@ def raccourcir(url: str) -> str:
     if _CACHE_URL.exists():
         try:
             cache = json.loads(_CACHE_URL.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            print(f"⚠️ raccourcir : ignoré, {_err!r}", file=sys.stderr)
             pass
     if url in cache:
         return cache[url]
@@ -81,7 +83,8 @@ def raccourcir(url: str) -> str:
                 cache = dict(list(cache.items())[-500:])
             _CACHE_URL.write_text(json.dumps(cache), encoding="utf-8")
             return court
-    except Exception:
+    except Exception as _err:  # noqa: BLE001
+        print(f"⚠️ raccourcir : ignoré, {_err!r}", file=sys.stderr)
         pass
     return url
 

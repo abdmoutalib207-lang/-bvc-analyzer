@@ -306,7 +306,7 @@ def _parse_date(raw: str) -> str:
         "%d/%m/%Y",
     ]:
         try: return datetime.strptime(raw.strip(), fmt).isoformat()
-        except: pass
+        except ValueError: pass
     return raw.strip()
 
 # ── Sources RSS ───────────────────────────────────────────────────────────────
