@@ -5818,7 +5818,8 @@ def run(dry_run=False, push=False, token=""):
     try:
         from pipeline.score_bvc import annexer_bvc_semaine, fin_de_semaine_close, seances_du_marche
         _seances = seances_du_marche(_bougies_du_score(_t["symbol"]) for _t in tickers_out)
-        _fin_sem = fin_de_semaine_close(_seances, datetime.now(_tz_maroc()).date().isoformat())
+        _ici = datetime.now(_tz_maroc())
+        _fin_sem = fin_de_semaine_close(_seances, _ici.date().isoformat(), _ici.hour * 100 + _ici.minute)
         _sem = annexer_bvc_semaine(tickers_out, _bougies_du_score, _fin_sem)
         logger.info(f"  score BVC de la semaine close le {_fin_sem} : "
                     f"{sum(1 for v in _sem.values() if v['valeur'] is not None)} valeurs")

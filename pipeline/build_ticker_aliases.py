@@ -34,7 +34,7 @@ WAFA = {
  "DTT":"Disty Technologies", "DSW":"Disway", "ENK":"Ennakl", "FNB":"Fénie Brossette",
  "LHM":"Holcim Maroc", "HPS":"HPS", "IBM":"IB-Maroc.com", "IMI":"Immorente",
  "INV":"Involys", "IAM":"Itissalat Al Maghrib", "JET":"Jet Contractors",
- "LBV":"Label Vie", "LES":"Lesieur-Cristal", "M2M":"M2M Group",
+ "LBG":"Label Vie", "LES":"Lesieur-Cristal", "M2M":"M2M Group",
  "MOX":"Maghreb Oxygène", "MGL":"Maghrebail", "MNG":"Managem",
  "MRL":"Maroc Leasing", "MSA":"Marsa Maroc", "MIC":"Microdata", "MUT":"Mutandis",
  "OUL":"Oulmès", "PPM":"Promopharm", "REB":"Rebab", "RDS":"Résidences Dar Saada",

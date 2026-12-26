@@ -170,7 +170,7 @@ def _seance_de_reference():
     return derniere, ecart
 
 
-INTITULE_SEMAINE = "Score BVC de la semaine close : une seule semaine, la précédente"
+INTITULE_SEMAINE = "Score BVC de la semaine close : une seule semaine, la dernière terminée"
 
 
 def _controle_semaine(blocs: dict, jour) -> tuple:
@@ -190,9 +190,13 @@ def _controle_semaine(blocs: dict, jour) -> tuple:
         return INTITULE_SEMAINE, False, f"date illisible : {fin}"
     j = jour if isinstance(jour, date) else date.fromisoformat(str(jour)[:10])
     lundi = j - timedelta(days=j.weekday()) if j.weekday() < 5 else j + timedelta(days=7 - j.weekday())
-    # Un passage tombé le week-end (cron décalé de plusieurs heures) clôt la
-    # semaine de la séance : un vendredi égal à la séance est alors légitime.
-    ok = f.weekday() < 5 and (lundi - f).days <= 10 and (f < lundi or (f == j and j.weekday() == 4))
+    # Une séance du vendredi clôt SA semaine (25/12/2026) : le soir venu, une
+    # semaine antérieure veut dire que la bascule n'a pas eu lieu.
+    # Vendredi férié : le jeudi peut clore la semaine (dès le vendredi 15 h 45).
+    from bvc_config import est_ferie_prevu
+    jeudi_dernier = j.weekday() == 3 and est_ferie_prevu((j + timedelta(days=1)).isoformat())
+    ok = (f == j) if j.weekday() == 4 else (
+        (f == j and jeudi_dernier) or (f.weekday() < 5 and (lundi - f).days <= 10 and f < lundi))
     return INTITULE_SEMAINE, ok, f"semaine close le {fin}" if ok else f"semaine du {fin} pour la séance du {j}"
 
 
@@ -347,6 +351,14 @@ def _controles(jour, ecart):
     ajouter("MASI daté de la dernière séance",
             str(masi.get("asof") or "")[:10] == jour,
             f"{masi.get('value')} au {masi.get('asof')} · périmé={masi.get('stale')}")
+
+    # 26/12/2026 (audit) : un indice faux de 1 %, un ratio décalé d'une virgule
+    # passaient. Chaque chiffre est refait depuis ceux publiés à côté.
+    from pipeline.recoupements import ecarts_masi, ecarts_ratios
+    faux = ecarts_masi(masi)
+    ajouter("MASI = veille × (1 + variation)", not faux, "; ".join(faux) or "conforme")
+    n_ratios, faux = ecarts_ratios(lignes)
+    ajouter("ratios conformes à leur formule", not faux, "; ".join(faux[:5]) or f"{n_ratios} refaits")
 
     # ── chandelles ───────────────────────────────────────────────────────
     dossier = RACINE / "pipeline" / "candles"
