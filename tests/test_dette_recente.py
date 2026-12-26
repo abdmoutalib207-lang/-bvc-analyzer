@@ -55,3 +55,10 @@ def test_l_ecran_ne_dit_plus_aucune_sans_la_date():
     src = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
     assert "aucune sur les comptes au ${dateFr(a.dette_comptes_au)}" in src
     assert src.count("<DetteDepuis a=") == 2
+
+
+def test_risma_filiale_acquise_comptee_douze_mois_pas_dix_huit():
+    """Contre-lecture du 26/12/2026 : exercice 2025 avec CMG sur 12 mois, donc S1 2025 pro forma (296), pas publié (246)."""
+    f = json.loads((RACINE / "fondamentaux.json").read_text(encoding="utf-8"))
+    r = (f.get("titres") or f)["RIS"]["ratios_publies"]["dette_nette_ebitda"]
+    assert r["date"] != "2026-06-30" or r["valeur"] == 1.48
