@@ -166,7 +166,20 @@ def test_masi_coherent(data):
     assert masi.get("value"), "l'indice ne doit jamais valoir 0 ou être absent"
     assert 5_000 < float(masi["value"]) < 50_000, \
         f"MASI hors de toute plage plausible : {masi.get('value')}"
-    assert abs(float(masi.get("chg") or 0)) <= LIMITE_VARIATION
+    # 26/12/2026 : la clé lue était « chg », absente — le contrôle passait toujours.
+    assert abs(float(masi["change_pct"])) <= LIMITE_VARIATION
+
+
+def test_masi_se_recoupe_avec_la_veille(data):
+    from pipeline.coherence import ecarts_masi
+    assert ecarts_masi(data["masi"]) == []
+
+
+def test_chaque_ratio_publie_se_refait_par_sa_formule(data):
+    from pipeline.coherence import ecarts_ratios
+    n, ecarts = ecarts_ratios(data["tickers"])
+    assert n >= 150, f"{n} ratios refaits : les formules publiées ont changé de forme"
+    assert ecarts == []
 
 
 @pytest.mark.parametrize("cle", ["updated", "tickers", "masi", "market_status"])
