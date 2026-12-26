@@ -3265,7 +3265,7 @@ const Accueil=({rows,fav,ouvrir,setTab,setSort})=>{
   const baisses=[...frais].filter(r=>r.chg<0).sort((a,b)=>a.chg-b.chg).slice(0,10);
   // Score BVC le plus élevé (06/11/2026, à la place de la note v5.3) :
   // confiance ≥ 2, valeur publiée. Un score descriptif, pas une sélection.
-  const notes=[...rows].filter(r=>meta(r).conf>=2&&valeurBVC(r)!=null).sort((a,b)=>valeurBVC(b)-valeurBVC(a)).slice(0,10);
+  const notes=[...rows].filter(r=>meta(r).conf>=2&&!meta(r).stale&&valeurBVC(r)!=null).sort((a,b)=>valeurBVC(b)-valeurBVC(a)).slice(0,10);
   const a=(b&&b.a_surveiller)||{};
   // Le critère « variation » redit les deux rangées suivantes : il reste au briefing.
   const surv=[...(a.a_publie||[]),...(a.a_bouge||[])].map(z=>({...z,criteres:(z.criteres||[]).filter(c=>c.code!=="variation")}))
@@ -6380,13 +6380,19 @@ function App(){
      entrée d'historique : un rechargement revient au même endroit, un
      lancement depuis l'icône (adresse nue) ouvre toujours l'Accueil. */
   const [rows,setRows]=useState(STATIC);
+  const lien=useRef(undefined);
+  if(lien.current===undefined){let m=null;try{m=/sym=([A-Za-z0-9]+)/.exec(location.hash||"");}catch(e){}lien.current=m?m[1].toUpperCase():null;}
   useEffect(()=>{
+    if(lien.current)return;   // le code du lien n'est pas encore traduit : ne pas l'écraser
     try{history.replaceState(null,"",location.pathname+location.search
       +"#onglet="+tab+(tab==="detail"?"&sym="+encodeURIComponent(tk(rows.find(x=>x.symbol===sel))||sel):""));}catch(e){}
   },[tab,sel,rows]);
   /* 20/12/2026 (audit UI) : un seul code par titre. L'adresse porte le code BVC affiché
      (DRI pour Dari Couspate) ; on le ramène ici au code interne. */
-  useEffect(()=>{if(!rows.some(x=>x.symbol===sel)){const x=rows.find(y=>y.code_bvc===sel);if(x)setSel(x.symbol);}},[rows,sel]);
+  /* 26/12/2026 : le code OFFICIEL d'abord. « SNA » est Stokvis à la Bourse et Sonasid
+     chez nous : le lien de Stokvis ouvrait Sonasid. Une seule fois, au premier data.json. */
+  useEffect(()=>{const c=lien.current;if(!c||!rows.some(y=>y.code_bvc))return;lien.current=null;
+    const x=rows.find(y=>tk(y)===c)||rows.find(y=>y.symbol===c);setSel(x?x.symbol:c);},[rows]);
   const seanceCotee=useMemo(()=>derniereSeance(rows),[rows]);   // date du cours pour le bandeau (libelleCours)
   /* ⚠️ ÉTAT DES DONNÉES — 22/10/2026 (audit du 22/10, lot A).
      « chargement » → « ok » au premier data.json lu ; « indisponible » s'il
@@ -6632,7 +6638,8 @@ function App(){
         {tab==="per"      &&<ClassementPER rows={rows} setSel={choisirTitre} setTab={changeTab}/>}
         {tab==="heatmap"  &&<Heatmap rows={rows} setSel={sym=>{choisirTitre(sym);changeTab("detail");}} setTab={changeTab}/>}
         {tab==="watchlist"&&<><ChangementsFavoris rows={rows} fav={fav} ouvrir={sym=>{choisirTitre(sym);changeTab("detail");}}/><Ranking rows={rows.filter(r=>fav.includes(r.symbol||r.ticker))} sort={sort} setSort={setSort} setSel={sym=>{choisirTitre(sym);changeTab("detail");}} setTab={changeTab} fav={fav} toggleFav={toggleFav} isWatchlist={true}/></>}
-        {tab==="detail"   &&<Detail rows={rows} sel={sel} setSel={choisirTitre} fav={fav} toggleFav={toggleFav}/>}
+        {tab==="detail"   &&(rows.some(x=>x.symbol===sel)?<Detail rows={rows} sel={sel} setSel={choisirTitre} fav={fav} toggleFav={toggleFav}/>
+          :<div className="carte" role="status" data-inconnue style={{padding:20,fontSize:14,lineHeight:1.7,color:"#c8d3e8"}}>Valeur inconnue : aucun titre ne porte le code « {sel} ». Cherche-la depuis l'accueil ou le classement.</div>)}
         {tab==="weights"  &&<Weights/>}
         {tab==="guide"    &&<Guide setTab={changeTab}/>}
         {tab==="briefing" &&<Briefing rows={rows} masi={masi} ouvrir={sym=>{choisirTitre(sym);changeTab("detail");}}/>}

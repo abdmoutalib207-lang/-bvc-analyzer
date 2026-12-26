@@ -18,7 +18,7 @@ function feSerie(e, cle, n) {
   return v.periodes.map((p, i) => {
     const c = cs[i] || {}, d = (e.documents || [])[c.d];
     return { an: p.libelle, norme: p.norme || null, v: typeof c.v === "number" && isFinite(c.v) ? c.v : null,
-      url: d ? d.u : null, page: c.p == null ? null : c.p };
+      url: d ? d.u : null, page: c.p == null ? null : c.p, c: c.c || null };
   }).slice(-n);
 }
 /* Première période dont les règles comptables diffèrent de la précédente. */
@@ -47,6 +47,19 @@ function feBenefice(e, n) {
 }
 /* Le nom que la société donne à son activité : chiffre d'affaires, produit net bancaire, primes… */
 const feNom = (e, cle, defaut) => { const l = ((e && e.lignes) || []).find(x => x.cle === cle); return ((l && (l.graphique || l.libelle)) || defaut).split(/ [/(]/)[0]; };
+/* Assureur : la ligne lue dans la pièce change de nom avec IFRS 17 (« Primes émises », puis
+   « Produits des activités d'assurance » ou « Chiffre d'affaires »). Deux mesures différentes :
+   on ne garde que les années qui portent le nom de la dernière, et on dit l'autre. */
+const feLibelle = x => (x.c || "").replace(/^\d+[a-z]?\s+/, "").split(/\s+[-(]?\d/)[0].trim();
+function feActivite(e, n) {
+  const serie = feSerie(e, "chiffre_affaires", n), nom = feNom(e, "chiffre_affaires", "Chiffre d'affaires");
+  if (!/^Primes/.test(nom)) return { nom, serie, avant: null };
+  const lus = serie.filter(x => x.v != null), der = lus[lus.length - 1];
+  if (!der || !feLibelle(der)) return { nom, serie, avant: null };
+  const autre = lus.filter(x => feLibelle(x) !== feLibelle(der)).pop();
+  return { nom: feLibelle(der), serie: serie.filter(x => x.v == null || feLibelle(x) === feLibelle(der)),
+    avant: autre ? { nom: feLibelle(autre), an: autre.an, v: autre.v } : null };
+}
 const feDate = d => String(d || "").slice(0, 10).split("-").reverse().join("/");
 
 /* Ce que le lecteur doit savoir avant les chiffres : des faits établis, chacun avec sa source. */
@@ -91,8 +104,10 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
   React.useEffect(() => { let vivant = true;
     chargerEtats(sym).then(j => { if (vivant) setE(j); }); return () => { vivant = false; }; }, [sym]);
   const E = e && e.ticker === sym ? e : null;   // jamais les chiffres du titre précédent
-  const ca = feSerie(E, "chiffre_affaires", 3), rn = feBenefice(E, 3);
-  const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), dette = feDerniere(E, "dette_nette_publiee");
+  const act = feActivite(E, 3), ca = act.serie, rn = feBenefice(E, 3);
+  const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), detteLue = feDerniere(E, "dette_nette_publiee");
+  /* Une dette d'avant le dernier exercice ne décrit plus la société : elle passe dans la note. */
+  const an = E ? E.vues.annuel.periodes.slice(-1)[0].cloture : "", dette = detteLue && detteLue.cloture >= an ? detteLue : null, ancienne = dette ? null : detteLue;
   const roe = (r.ratios_publies || {}).roe_2025, sansObjet = roeSansObjet(r);
   /* Comptes en devise étrangère (Ennakl, dinars tunisiens) : les ratios du moteur dans cette monnaie. */
   const D = r.ratios_devise, dv = D && D.ratios ? D.ratios : {}, financiere = estFinanciere(r), avis = feAvis(r);
@@ -131,8 +146,8 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
       D && D.capitalisation && feH("p", { className: "fe-s" }, `Comptes en ${D.devise}. Cours converti au taux de la Banque centrale de Tunisie du ${dateFait(D.capitalisation.date_taux)} : ${String(D.capitalisation.taux).replace(".", ",")} ${D.devise} pour 1 DH${D.capitalisation.ecart_jours ? ` (dernier taux publié ; cours du ${dateFait(D.capitalisation.date_cours)})` : ""}.`)),
 
     feH("section", { className: "fe-bloc fe-bleu" }, feH("h3", null, "Que gagne-t-elle ?", barres && feH("small", null, " en millions de DH")),
-      barres && feH("div", { className: "fe-deux" }, feH(FeBarres, { titre: feNom(E, "chiffre_affaires", "Chiffre d'affaires"), serie: ca }), feH(FeBarres, { titre: "Bénéfice net", serie: rn })),
-      barres && rupture && feH("p", { className: "fe-s" }, `Règles comptables changées en ${rupture} : ne pas comparer aux années d'avant.`),
+      barres && feH("div", { className: "fe-deux" }, feH(FeBarres, { titre: act.nom, serie: ca }), feH(FeBarres, { titre: "Bénéfice net", serie: rn })),
+      barres && rupture && feH("p", { className: "fe-s" }, `Règles comptables changées en ${rupture} : ne pas comparer aux années d'avant.${act.avant ? ` Avant, la société publiait « ${act.avant.nom} » (${efNombre(Math.round(act.avant.v), "actions")} en ${act.avant.an}), une autre mesure.` : ""}`),
       src && src.url && feH("p", null, feLien(src.url, src.page, `Rapport ${src.an}`)),
       roe == null && !sansObjet && dv.roe_2025
         ? L("roe", "ROE 2025", `${fmt(dv.roe_2025.valeur, 1).replace(".", ",")} %`, `comptes en ${D.devise}`, `ROE = ${txtDevise(dv.roe_2025)}`)
@@ -144,9 +159,9 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
     feH("section", { className: "fe-bloc fe-jaune" }, feH("h3", null, E && !financiere ? "Que verse-t-elle, que doit-elle ?" : "Que verse-t-elle ?"),
       L("div", "Dividende", divFiche(r.div), r.div_dh ? `${fmt(r.div_dh).replace(".", ",").replace(",00", "")} DH par action, dernier dividende` : "voir pourquoi"),
       E && !financiere && feH(FeLigne, { cle: "dette", lib: "Dette nette publiée", val: dette ? `${efNombre(Math.round(dette.v), "actions")} M DH` : "—",
-        sous: dette ? `au ${jjmmaaaa(dette.cloture)}, chiffre de la société` : "non publiée par la société",
-        texte: dette ? (dette.citation ? `« ${dette.citation} »` : "Chiffre publié par la société.") : "La société ne publie pas ce chiffre dans les documents lus.",
-        lien: dette && feLien(dette.url, dette.page, "Document de la société") })),
+        sous: dette ? `au ${jjmmaaaa(dette.cloture)}, chiffre de la société` : ancienne ? `rien de lu après le ${jjmmaaaa(ancienne.cloture)}` : "non publiée par la société",
+        texte: dette ? (dette.citation ? `« ${dette.citation} »` : "Chiffre publié par la société.") : ancienne ? `Dernier chiffre lu : ${efNombre(Math.round(ancienne.v), "actions")} millions de DH au ${jjmmaaaa(ancienne.cloture)}, trop ancien pour dire sa dette d'aujourd'hui.` : "La société ne publie pas ce chiffre dans les documents lus.",
+        lien: detteLue && feLien(detteLue.url, detteLue.page, "Document de la société") })),
 
     alertes.length > 0 && feH("div", { className: "fe-alerte" },
       feH("button", { type: "button", "aria-expanded": al, onClick: () => setAl(x => !x) }, alertes.map((x, i) => feH("span", { key: i }, `⚠ ${x.raison}`)), feH("u", null, al ? "fermer" : "voir le calcul")),

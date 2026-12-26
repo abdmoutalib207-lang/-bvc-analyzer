@@ -6032,7 +6032,7 @@ const Accueil = ({
   const frais = rows.filter(r => !meta(r).stale && r.chg != null);
   const hausses = [...frais].filter(r => r.chg > 0).sort((a, b) => b.chg - a.chg).slice(0, 10);
   const baisses = [...frais].filter(r => r.chg < 0).sort((a, b) => a.chg - b.chg).slice(0, 10);
-  const notes = [...rows].filter(r => meta(r).conf >= 2 && valeurBVC(r) != null).sort((a, b) => valeurBVC(b) - valeurBVC(a)).slice(0, 10);
+  const notes = [...rows].filter(r => meta(r).conf >= 2 && !meta(r).stale && valeurBVC(r) != null).sort((a, b) => valeurBVC(b) - valeurBVC(a)).slice(0, 10);
   const a = b && b.a_surveiller || {};
   const surv = [...(a.a_publie || []), ...(a.a_bouge || [])].map(z => ({
     ...z,
@@ -14438,17 +14438,27 @@ function App() {
     return "CMT";
   });
   const [rows, setRows] = useState(STATIC);
+  const lien = useRef(undefined);
+  if (lien.current === undefined) {
+    let m = null;
+    try {
+      m = /sym=([A-Za-z0-9]+)/.exec(location.hash || "");
+    } catch (e) {}
+    lien.current = m ? m[1].toUpperCase() : null;
+  }
   useEffect(() => {
+    if (lien.current) return;
     try {
       history.replaceState(null, "", location.pathname + location.search + "#onglet=" + tab + (tab === "detail" ? "&sym=" + encodeURIComponent(tk(rows.find(x => x.symbol === sel)) || sel) : ""));
     } catch (e) {}
   }, [tab, sel, rows]);
   useEffect(() => {
-    if (!rows.some(x => x.symbol === sel)) {
-      const x = rows.find(y => y.code_bvc === sel);
-      if (x) setSel(x.symbol);
-    }
-  }, [rows, sel]);
+    const c = lien.current;
+    if (!c || !rows.some(y => y.code_bvc)) return;
+    lien.current = null;
+    const x = rows.find(y => tk(y) === c) || rows.find(y => y.symbol === c);
+    setSel(x ? x.symbol : c);
+  }, [rows]);
   const seanceCotee = useMemo(() => derniereSeance(rows), [rows]);
   const [etatDonnees, setEtatDonnees] = useState("chargement");
   const [fav, setFav] = useState(() => {
@@ -14770,13 +14780,23 @@ function App() {
     fav: fav,
     toggleFav: toggleFav,
     isWatchlist: true
-  })), tab === "detail" && React.createElement(Detail, {
+  })), tab === "detail" && (rows.some(x => x.symbol === sel) ? React.createElement(Detail, {
     rows: rows,
     sel: sel,
     setSel: choisirTitre,
     fav: fav,
     toggleFav: toggleFav
-  }), tab === "weights" && React.createElement(Weights, null), tab === "guide" && React.createElement(Guide, {
+  }) : React.createElement("div", {
+    className: "carte",
+    role: "status",
+    "data-inconnue": true,
+    style: {
+      padding: 20,
+      fontSize: 14,
+      lineHeight: 1.7,
+      color: "#c8d3e8"
+    }
+  }, "Valeur inconnue : aucun titre ne porte le code \xAB ", sel, " \xBB. Cherche-la depuis l'accueil ou le classement.")), tab === "weights" && React.createElement(Weights, null), tab === "guide" && React.createElement(Guide, {
     setTab: changeTab
   }), tab === "briefing" && React.createElement(Briefing, {
     rows: rows,
