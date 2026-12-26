@@ -1743,6 +1743,24 @@ OPERATIONS_SUR_CAPITAL: dict = {
 # `denominateur_ambigu` : la pièce ne tranche pas le traitement IAS 33 → le calcul garde le nombre
 # ACTUEL et publie `reserve` (consigne du 20/10/2026 : « n'invente pas »).
 HISTORIQUE_ACTIONS: dict = {
+    # Nombres exprimés en actions de 10 DH : le nominal est passé de 100 à 10 DH le jour de la
+    # cotation, et les 700 000 actions de septembre 2025 viennent de réserves (IAS 33.64).
+    "NRJ": {"mouvements": [
+        {"date": "2026-11-16", "nature": "numeraire", "avant": 10_500_000, "apres": 13_125_000,
+         "source": "note d'opération VI/EM/030/2026 p.37 (10 500 000 + 2 625 000 = 13 125 000) ; document de "
+                   "référence JETENERGY_IPO_DR_036_2026.pdf p.17 : « 1 050 000 actions d'un nominal de 100 MAD »"},
+    ]},
+    # Nombres exprimés en actions de 10 DH (175 pour une de 1 750 DH, assemblée du 26/10/2026) :
+    # 54 318, 56 932 et 75 487 actions anciennes.
+    "LPH": {"mouvements": [
+        {"date": "2025-06-12", "nature": "numeraire", "avant": 9_505_650, "apres": 9_963_100,
+         "source": "LAPROPHAN_IPO_DR_037_2026.pdf p.22 : « 12/06/2025 […] capital en numéraire […] 2 614 » actions"},
+        {"date": "2026-07-13", "nature": "numeraire", "avant": 9_963_100, "apres": 13_210_225,
+         "source": "LAPROPHAN_IPO_DR_037_2026.pdf p.22 : « 13/07/2026 […] 18 555 » actions, 75 487 au total"},
+        {"date": "2026-11-25", "nature": "numeraire", "avant": 13_210_225, "apres": 17_315_725,
+         "source": "note d'opération VI/EM/033/2026 p.50 (4 105 500 actions nouvelles, 17 315 725 au total) ; avant : "
+                   "LAPROPHAN_IPO_DR_037_2026.pdf p.22 : « 75 487 actions d'une valeur nominale de 1 750 MAD »"},
+    ]},
     "CIH": {"mouvements": [
         {"date": "2025-07-31", "nature": "numeraire", "avant": 31497283, "apres": 35605624,
          "source": "CIH Bank RFA 2025 p.36 note R12 (« Nombre d'actions ordinaires émises 35 605 624 "

@@ -297,16 +297,13 @@ def test_regenere_compte_les_blocs(jumeaux):
     # 73 relevés ; à partir du 15/12/2026, Label'Vie (relevée) quitte l'univers
     # et Label Vie Groupe (non relevée, motif) y entre (CONVERSIONS).
     apres_lbg = "LBG" in C.TICKERS_ALL
-    assert len(S1["titres"]) == 73
+    assert len(S1["titres"]) == 75  # Jet Energy et Laprophan depuis le 26/12/2026
     # + Sanlam (SAF) : semestre d'AVANT la fusion du 02/07, lu depuis
     # `_avant_fusion` pour la fiche seulement (décision du 19/12/2026).
-    assert len(releves) == 73 - apres_lbg + 1
+    assert len(releves) == 75 - apres_lbg + 1
     sans = [x for x in t if x["comptes_s1"]["etat"] == "non_releve"]
-    # NRJ (Jet Energy) : introduite le 16/11/2026, aucun compte semestriel déposé
-    # comme société cotée — son absence est légitime et dite (motif).
-    # LPH (Laprophan) : introduite le 25/11/2026, même cas que NRJ.
-    attendus = {"CAR", "ENK", "STK", "IBM", "DLM", "DIS", "NRJ", "LPH"} | ({"LBG"} if apres_lbg else set())
-    # WTC (Watec) : introduite le 24/12/2026, même cas, dans l'univers à cette date.
+    attendus = {"CAR", "ENK", "STK", "IBM", "DLM", "DIS"} | ({"LBG"} if apres_lbg else set())
+    # WTC (Watec) : introduite le 24/12/2026, comptes non relevés, dans l'univers à cette date.
     # Absente tant qu'aucune source ne l'a cotée (C.titres_attendus).
     attendus |= {"WTC"} & C.titres_attendus(x["symbol"] for x in t)
     assert {x["symbol"] for x in sans} == attendus

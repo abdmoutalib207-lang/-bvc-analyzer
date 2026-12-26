@@ -85,3 +85,12 @@ def test_flux_publie_un_bloc_coherent():
             assert t["pe"] is not None, t["symbol"]
             if "per_bpa" in b:                     # publié depuis le 26/12/2026
                 assert t["pe"] == b["valeur"], t["symbol"]
+
+
+def test_introductions_recentes_sur_les_actions_cotees():
+    """Jet Energy (comptes sociaux, sans part du groupe) et Laprophan : PER = capitalisation ÷ bénéfice publié."""
+    from bvc_config import HISTORIQUE_ACTIONS, INTRODUCTIONS
+    for s, cours, resultat, per in (("NRJ", 207.0, 71.442, 38.0), ("LPH", 330.0, 109.117, 52.4)):
+        b = per_capital_actuel(s, cours, "2026-12-26", HISTORIQUE_ACTIONS)
+        assert b["actions"] == INTRODUCTIONS[s]["actions"]
+        assert (b["resultat_mdh"], b["valeur"]) == (resultat, per)

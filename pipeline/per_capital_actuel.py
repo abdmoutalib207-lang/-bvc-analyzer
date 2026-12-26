@@ -34,7 +34,12 @@ def per_capital_actuel(ticker: str, cours: float | None, au: str, historique: di
         p = json.loads((dossiers / f"{ticker}.json").read_text(encoding="utf-8"))["periodes"][f"FY{exercice}"]
     except (OSError, ValueError, KeyError):
         return None
-    rn = ((p.get("donnees") or {}).get("resultat_net_part_groupe") or {}).get("valeur_mdh")
+    d = p.get("donnees") or {}
+    pdg = d.get("resultat_net_part_groupe") or {}
+    rn = pdg.get("valeur_mdh")
+    if rn is None and "comptes sociaux" in str(pdg.get("raison_null")):
+        # Société sans filiale consolidée (Jet Energy) : pas de part du groupe.
+        rn = (d.get("resultat_net_ensemble") or {}).get("valeur_mdh")
     mvts = sorted((m for m in e.get("mouvements", []) if f"{exercice}-01-01" < m["date"] <= au),
                   key=lambda m: m["date"])
     # Une division change l'unité du cours : hors de ce calcul.

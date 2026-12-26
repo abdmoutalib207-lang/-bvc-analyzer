@@ -12,3 +12,5 @@ Une ligne par tâche répétitive. État : manuel, assisté (préparé puis relu
 | Date des dettes dans les alertes | chaque passage | automatique | `tests/test_dette_recente.py` | — |
 | Relevé des nouveaux comptes | chaque soir | assisté (PR jamais fusionnée seule) | contre-lecture | — |
 | Reprise après une limite d'usage | toutes les 2 h pendant une mission | automatique | la tâche est supprimée en fin de mission | — |
+| PER après une augmentation de capital ou une introduction | chaque passage | automatique, registre rempli sur pièce | `tests/test_per_capital_actuel.py`, garde avant publication | — |
+| Erreurs avalées dans le code | chaque PR | automatique (bloque) | `tests/test_erreurs_visibles.py` | — |
