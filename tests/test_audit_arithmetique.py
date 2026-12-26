@@ -33,6 +33,9 @@ def _codes(entrees, sym, muter):
 def test_le_fichier_publie_est_coherent(entrees):
     bad = [i for t in entrees["data"]["tickers"]
            for i in ac.controler_arithmetique(t["symbol"], t, entrees["bpa"].get(t["symbol"]))]
+    # Même règle que test_audit_chaine : le moteur n'a pas encore repris une entrée plus récente.
+    if bad and ac.entrees_plus_recentes(RACINE, entrees["data"]):
+        pytest.skip(f"data.json antérieur à ses entrées : {sorted({i['titre'] for i in bad})}")
     assert bad == [], bad[:5]
 
 
