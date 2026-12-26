@@ -34,7 +34,7 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | Mi12 parenthèses du coût du risque | compléments | fait | `test_recoupements.py` |
 | Mi2 période réelle de la MA20, Mi6 réserve sur le PER d'IAM, Mi7 textes de 11 px au moins, Mi8 bloc MASI replié hors accueil | #491 | prêt, à montrer avant mise en ligne | `test_lisibilite_2612.py` |
 | Mi10 127 exceptions muettes, Mi11 module temps réel inutilisé | — | **à faire** (README et source : faits) | journal |
-| Mo1 stabilité du score | — | lot 6, réservé (R8) : étude faite, backtest à faire | ≤ 5 titres à ±10 points pour ±1 % |
+| Mo1 stabilité du score | — | lot 6, réservé (R8) : étude et mesure faites, `docs/ETUDE_STABILITE_SCORE_2612.md` | ≤ 5 titres à ±10 points pour ±1 % |
 | Mi1 PER et rang au capital actuel, ROE d'Ennakl, prévisions de juillet | — | réservé à Abd Moutalib | — |
 | C1 `refs/pull/8` et `/9` | — | GitHub Support, Abd Moutalib seul | — |
 
