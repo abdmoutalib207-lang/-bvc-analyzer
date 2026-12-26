@@ -60,6 +60,11 @@ function feActivite(e, n) {
   return { nom: feLibelle(der), serie: serie.filter(x => x.v == null || feLibelle(x) === feLibelle(der)),
     avant: autre ? { nom: feLibelle(autre), an: autre.an, v: autre.v } : null };
 }
+/* La dette publiée la plus récente, avec sa base : Oulmès, Agma, Aluminium du Maroc et Balima
+   publient celle de la société seule, SNEP ne précise pas. */
+const FE_DETTES = [["dette_nette_publiee", ""], ["dette_nette_societe_seule", ", société seule sans ses filiales"], ["dette_nette_perimetre_nd", ", périmètre non précisé"]];
+const feDette = e => FE_DETTES.map(([k, base]) => { const x = feDerniere(e, k); return x && { ...x, base }; })
+  .filter(Boolean).reduce((a, x) => !a || x.cloture > a.cloture ? x : a, null);
 const feDate = d => String(d || "").slice(0, 10).split("-").reverse().join("/");
 
 /* Ce que le lecteur doit savoir avant les chiffres : des faits établis, chacun avec sa source. */
@@ -105,7 +110,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
     chargerEtats(sym).then(j => { if (vivant) setE(j); }); return () => { vivant = false; }; }, [sym]);
   const E = e && e.ticker === sym ? e : null;   // jamais les chiffres du titre précédent
   const act = feActivite(E, 3), ca = act.serie, rn = feBenefice(E, 3);
-  const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), detteLue = feDerniere(E, "dette_nette_publiee");
+  const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), detteLue = feDette(E);
   /* Une dette d'avant le dernier exercice ne décrit plus la société : elle passe dans la note. */
   const an = E ? E.vues.annuel.periodes.slice(-1)[0].cloture : "", dette = detteLue && detteLue.cloture >= an ? detteLue : null, ancienne = dette ? null : detteLue;
   const roe = (r.ratios_publies || {}).roe_2025, sansObjet = roeSansObjet(r);
@@ -159,7 +164,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
     feH("section", { className: "fe-bloc fe-jaune" }, feH("h3", null, E && !financiere ? "Que verse-t-elle, que doit-elle ?" : "Que verse-t-elle ?"),
       L("div", "Dividende", divFiche(r.div), r.div_dh ? `${fmt(r.div_dh).replace(".", ",").replace(",00", "")} DH par action, dernier dividende` : "voir pourquoi"),
       E && !financiere && feH(FeLigne, { cle: "dette", lib: "Dette nette publiée", val: dette ? `${efNombre(Math.round(dette.v), "actions")} M DH` : "—",
-        sous: dette ? `au ${jjmmaaaa(dette.cloture)}, chiffre de la société` : ancienne ? `rien de lu après le ${jjmmaaaa(ancienne.cloture)}` : "non publiée par la société",
+        sous: dette ? `au ${jjmmaaaa(dette.cloture)}, chiffre de la société${dette.base}` : ancienne ? `rien de lu après le ${jjmmaaaa(ancienne.cloture)}` : "non publiée par la société",
         texte: dette ? (dette.citation ? `« ${dette.citation} »` : "Chiffre publié par la société.") : ancienne ? `Dernier chiffre lu : ${efNombre(Math.round(ancienne.v), "actions")} millions de DH au ${jjmmaaaa(ancienne.cloture)}, trop ancien pour dire sa dette d'aujourd'hui.` : "La société ne publie pas ce chiffre dans les documents lus.",
         lien: detteLue && feLien(detteLue.url, detteLue.page, "Document de la société") })),
 

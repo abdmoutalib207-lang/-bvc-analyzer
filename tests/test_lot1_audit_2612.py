@@ -16,7 +16,7 @@ def _node(corps):
     if not shutil.which("node"):
         pytest.skip("node absent")
     debut = FICHE.index("const feLibelle")
-    fonctions = FICHE[debut:FICHE.index("const feDate", debut)]
+    fonctions = FICHE[debut:FICHE.index("/* La dette publiée", debut)]
     code = f"""const feSerie=(e,k,n)=>e.serie.slice(-n), feNom=e=>e.nom;
 {fonctions}
 {corps}"""
@@ -75,3 +75,13 @@ console.log(JSON.stringify({{faux:rows.filter(r=>(ouvre(tk(r))||{{}}).symbol!==r
 
 def test_code_inconnu_dit_valeur_inconnue():
     assert "data-inconnue" in SRC and "Valeur inconnue" in SRC
+
+
+@pytest.mark.parametrize("ticker,cle", [("OUL", "dette_nette_societe_seule"), ("BAL", "dette_nette_societe_seule"),
+                                         ("SNP", "dette_nette_perimetre_nd")])
+def test_dette_recente_sur_une_autre_base_est_lue_et_dite(ticker, cle):
+    """Oulmès publiait 1 707,3 M DH au 30/06/2026 ; la fiche montrait 2019."""
+    e = json.loads((RACINE / f"datasets/etats_publies/{ticker}.json").read_text(encoding="utf-8"))
+    v = e["vues"]["semestriel"]
+    assert v["periodes"][-1]["cloture"] == "2026-06-30" and v["cellules"][cle][-1]["v"] is not None
+    assert f'["{cle}", ", ' in FICHE and "feDette(E)" in FICHE
