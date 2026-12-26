@@ -1,6 +1,5 @@
 """Audit du 26/12/2026, lot 4 : les erreurs injectées par l'audit doivent être vues."""
 import copy
-import json
 import sys
 from pathlib import Path
 
@@ -11,25 +10,32 @@ sys.path.insert(0, str(RACINE))
 from pipeline.recoupements import ecarts_masi, ecarts_ratios, refaire  # noqa: E402
 
 
-@pytest.fixture(scope="module")
-def data():
-    return json.loads((RACINE / "data.json").read_text(encoding="utf-8"))
+# Valeurs publiées le 25/12/2026, figées : ces tests décrivent le code, pas le jour.
+MASI = {"value": 16147.2706, "change_pct": -0.23, "veille": 16184.6038, "variation_points": -37.33, "stale": False}
+AKD = {"symbol": "AKD", "ratios_publies": {"dette_nette_ebitda": {
+    "valeur": 3.52, "formule": "352 ÷ 100 (MMAD)", "unite": "x"}}}
 
 
-def test_masi_fausse_de_un_pour_cent_est_vu(data):
-    m = copy.deepcopy(data["masi"])
+def test_masi_fausse_de_un_pour_cent_est_vu():
+    m = dict(MASI)
     assert ecarts_masi(m) == []
     m["value"] *= 1.01
     assert ecarts_masi(m)
+
+
+def test_masi_reconduit_ou_annule_ne_crie_pas():
+    assert ecarts_masi({**MASI, "change_pct": None, "stale": True}) == []
+    assert ecarts_masi({**MASI, "value": MASI["veille"], "stale": True}) == []
 
 
 def test_masi_sans_veille_ne_passe_pas_en_silence():
     assert ecarts_masi({"value": 16000}) and ecarts_masi(None)
 
 
-def test_akdital_virgule_decalee_est_vue(data):
-    ts = copy.deepcopy(data["tickers"])
-    r = next(t for t in ts if t["symbol"] == "AKD")["ratios_publies"]["dette_nette_ebitda"]
+def test_akdital_virgule_decalee_est_vue():
+    ts = [copy.deepcopy(AKD)]
+    assert ecarts_ratios(ts) == (1, [])
+    r = ts[0]["ratios_publies"]["dette_nette_ebitda"]
     r["valeur"] = round(r["valeur"] / 10, 2)
     _, ecarts = ecarts_ratios(ts)
     assert len(ecarts) == 1 and ecarts[0].startswith("AKD dette_nette_ebitda")

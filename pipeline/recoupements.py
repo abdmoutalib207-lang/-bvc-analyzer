@@ -17,9 +17,17 @@ _OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, as
 
 
 def ecarts_masi(masi: dict | None) -> list[str]:
-    """MASI = veille × (1 + variation), et points = MASI − veille."""
+    """MASI = veille × (1 + variation), et points = MASI − veille.
+
+    ⚠️ ALERTE, jamais un refus de publier : `veille` vient de masi_history.json,
+    qu'un passage refusé laisse troué. Bloquer là-dessus enfermerait le moteur
+    (rejeu du 26/12/2026 : 26 des 27 refus venaient d'une veille d'historique
+    fausse, du 17 au 19/11, l'indice lui-même étant juste).
+    """
     m = masi or {}
     v, veille, chg, pts = (m.get(k) for k in ("value", "veille", "change_pct", "variation_points"))
+    if m.get("stale") and (chg is None or v == veille):
+        return []   # séance annulée ou pas encore cotée : l'indice reconduit ne se recoupe pas
     if v is None or veille is None or chg is None:
         return ["MASI sans valeur, veille ou variation : recoupement impossible"]
     out = []
