@@ -151,6 +151,10 @@ def test_publie_le_bloc_est_recalculable_depuis_les_chandelles(titres):
         if not b or b[-1]["d"] != (t.get("_meta") or {}).get("prix_asof") or b[-1]["c"] != t.get("price"):
             continue          # chandelles et data.json d'un autre passage : rien à comparer
         rec = {k: v for k, v in t.items() if k != "score_descriptif"}
-        assert sd.score_titre(rec, b) == t["score_descriptif"], t["symbol"]
+        publie = t["score_descriptif"]
+        if t.get("ratios_devise") and (publie["facteurs"].get("rentabilité") or {}).get("points") is None \
+                and sd.roe_publie(rec) is not None:
+            continue          # publié avant le 26/12/2026 : le ROE en dinars n'entrait pas encore
+        assert sd.score_titre(rec, b) == publie, t["symbol"]
         verifies += 1
     assert verifies >= 20, f"seulement {verifies} titres comparables"
