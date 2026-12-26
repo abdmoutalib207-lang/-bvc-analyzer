@@ -352,6 +352,14 @@ def _controles(jour, ecart):
             str(masi.get("asof") or "")[:10] == jour,
             f"{masi.get('value')} au {masi.get('asof')} · périmé={masi.get('stale')}")
 
+    # 26/12/2026 (audit) : un indice faux de 1 %, un ratio décalé d'une virgule
+    # passaient. Chaque chiffre est refait depuis ceux publiés à côté.
+    from pipeline.recoupements import ecarts_masi, ecarts_ratios
+    faux = ecarts_masi(masi)
+    ajouter("MASI = veille × (1 + variation)", not faux, "; ".join(faux) or "conforme")
+    n_ratios, faux = ecarts_ratios(lignes)
+    ajouter("ratios conformes à leur formule", not faux, "; ".join(faux[:5]) or f"{n_ratios} refaits")
+
     # ── chandelles ───────────────────────────────────────────────────────
     dossier = RACINE / "pipeline" / "candles"
     n = 0
