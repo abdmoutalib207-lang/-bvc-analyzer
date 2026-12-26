@@ -249,6 +249,9 @@ SIGLES_AMBIGUS: set = {
     "LES", "CAR", "DAR", "GAZ", "BAL", "SOT", "COL", "UNI",
     "CASH", "RIS", "SAF", "TIM", "MIC", "MUT", "ADI", "NEJ",
     "DIS", "MDP",
+    # 26/12/2026, mesuré sur 300 articles : « SRM » y est toujours une société
+    # régionale multiservices (eau, électricité), « AGM » une assemblée générale.
+    "SRM", "AGM",
 }
 
 ISIN_MAP: dict = {
