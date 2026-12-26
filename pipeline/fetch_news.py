@@ -5,7 +5,7 @@ Récupère les actualités boursières, économiques, géopolitiques et matière
 Tag chaque article par ticker BVC UNIQUEMENT si le nom complet de la société apparaît dans le texte.
 """
 
-import sys, os, json, re, time, hashlib, logging
+import sys, os, json, re, time, hashlib, html, logging
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -223,8 +223,7 @@ def _est_financier(source: str, text: str, tickers: list) -> bool:
 def _tag_tickers(text: str) -> list:
     """Associe un article aux sociétés cotées qu'il mentionne nommément.
 
-    Deux passes : les alias — correspondance exacte de sous-chaîne, insensible
-    à la casse — puis les sigles en majuscules (cf. _sigles plus bas).
+    Deux passes : les alias — mots entiers, insensibles à la casse — puis les sigles en majuscules (cf. _sigles plus bas).
 
     Une passe floue (rapidfuzz, token_set_ratio ≥ 85) a existé ici : elle est
     retirée. Mesurée le 09/08/2026, elle taggue 40 sociétés sur un article
@@ -233,6 +232,7 @@ def _tag_tickers(text: str) -> list:
     n'avait jamais tourné en production (rapidfuzz n'est pas installé par la
     CI), ce qui a évité le pire ; la laisser en place aurait été une mine.
     """
+    text = html.unescape(text).replace("’", "'")
     t = text.lower()
     trouves = set()
     for ticker, aliases in TICKER_ALIASES.items():
@@ -245,7 +245,7 @@ def _tag_tickers(text: str) -> list:
                 # d'une société cotée.
                 if re.search(r"\b" + re.escape(alias.capitalize()) + r"\b", text):
                     trouves.add(ticker); break
-            elif alias in t:
+            elif _MOTIFS_ALIAS[alias].search(t):
                 trouves.add(ticker); break
     return sorted(trouves | _sigles(text))
 
@@ -267,6 +267,19 @@ def _tag_tickers(text: str) -> list:
 # Alias qui sont aussi des noms communs français. Même problème que
 # SIGLES_AMBIGUS, mais sur la passe alias : ils ne comptent que capitalisés.
 ALIAS_AMBIGUS = {"alliances"}
+
+# L'alias en mots entiers : « managem » n'est pas dans « management ».
+_MOTIFS_ALIAS = {a: re.compile(r"(?<!\w)" + re.escape(a) + r"(?!\w)")
+                 for aliases in TICKER_ALIASES.values() for a in aliases}
+
+
+def _texte_propre(a: dict) -> dict:
+    """Titre et résumé sans entités HTML (« L&#8217;IPO »). L'identifiant, calculé
+    sur le titre reçu, ne change pas : l'article ne se dédouble pas."""
+    for k in ("title", "summary"):
+        if a.get(k):
+            a[k] = html.unescape(a[k])
+    return a
 
 _SIGLES = {t: re.compile(r'\b' + t + r'\b')
            for t in TICKER_ALIASES if t not in SIGLES_AMBIGUS}
@@ -668,6 +681,7 @@ def _load_archive() -> tuple:
         # expiration — la règle des articles neufs doit valoir pour l'archive.
         retenus = []
         for a in fresh:
+            _texte_propre(a)
             text = f"{a.get('title','')} {a.get('summary','')}"
             a["tickers"] = _tag_tickers(text)
             a.pop("sentiment", None)
@@ -876,6 +890,7 @@ def run():
     if _rattaches:
         log.info(f"Priorité aux articles rattachés : {len(_rattaches)} "
                  f"placés avant la presse générale")
+    all_articles = [_texte_propre(a) for a in all_articles]
     all_articles.sort(key=lambda a: a.get("date", ""), reverse=True)
 
     now = datetime.now(timezone.utc)
