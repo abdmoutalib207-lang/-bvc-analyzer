@@ -350,7 +350,7 @@ def _controles(jour, ecart):
 
     # 26/12/2026 (audit) : un indice faux de 1 %, un ratio décalé d'une virgule
     # passaient. Chaque chiffre est refait depuis ceux publiés à côté.
-    from pipeline.coherence import ecarts_masi, ecarts_ratios
+    from pipeline.recoupements import ecarts_masi, ecarts_ratios
     faux = ecarts_masi(masi)
     ajouter("MASI = veille × (1 + variation)", not faux, "; ".join(faux) or "conforme")
     n_ratios, faux = ecarts_ratios(lignes)

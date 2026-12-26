@@ -171,12 +171,12 @@ def test_masi_coherent(data):
 
 
 def test_masi_se_recoupe_avec_la_veille(data):
-    from pipeline.coherence import ecarts_masi
+    from pipeline.recoupements import ecarts_masi
     assert ecarts_masi(data["masi"]) == []
 
 
 def test_chaque_ratio_publie_se_refait_par_sa_formule(data):
-    from pipeline.coherence import ecarts_ratios
+    from pipeline.recoupements import ecarts_ratios
     n, ecarts = ecarts_ratios(data["tickers"])
     assert n >= 150, f"{n} ratios refaits : les formules publiées ont changé de forme"
     assert ecarts == []
