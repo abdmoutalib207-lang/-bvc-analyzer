@@ -422,7 +422,7 @@ def calculer_bancaire(e: dict | None) -> dict:
         moy = round((v["encours_31_12_2024"] + v["encours_31_12_2025"]) / 2, 3)
         out["cout_du_risque_encours"] = {
             "valeur": round(v["cdr_2025"] / moy * 100, 3), "unite": "%", "date": DATE_EXERCICE,
-            "formule": f"{v['cdr_2025']} ÷ ({v['encours_31_12_2024']} + {v['encours_31_12_2025']}) / 2 (MMAD) — {FORMULE_COUT_RISQUE}",
+            "formule": f"{v['cdr_2025']} ÷ (({v['encours_31_12_2024']} + {v['encours_31_12_2025']}) / 2) (MMAD) — {FORMULE_COUT_RISQUE}",
             "sources": {k: _piece_bancaire(e, k) for k in ("cdr_2025", "encours_31_12_2024", "encours_31_12_2025")},
             "periode": ("exercice 2025 — encours au 30/06/2025 non relevé sur pièce, la moyenne sur 12 mois "
                         "glissants n'est pas calculable"),

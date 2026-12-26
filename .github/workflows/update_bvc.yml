@@ -126,7 +126,7 @@ jobs:
       # raw.githubusercontent : c'est le même contenu, sans appel réseau et
       # sans le retard de cache de l'un ni le risque d'échec de l'autre.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -197,7 +197,7 @@ jobs:
       # ── 2. Python ────────────────────────────────────────
       - name: Setup Python 3.11
         if: steps.gate.outputs.run == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -272,7 +272,7 @@ jobs:
         if: steps.gate.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         continue-on-error: true
         run: |
-          pip install --quiet -r requirements_dev.txt
+          pip install -c requirements_verrou.txt --quiet -r requirements_dev.txt
           # ⚠️ 10/11/2026 : les légendes (test_figures_graphique) sont testées ICI
           # aussi. Elles lisent le même fichier ; restées hors de cette étape,
           # leur échec ne restaurait rien et bloquait data.json (runs 4514, 4522).
@@ -353,7 +353,7 @@ jobs:
           # Faire tourner la suite complète avec un sous-ensemble de ses
           # dépendances, c'est se préparer à un rouge qu'on finira par
           # contourner. `tests.yml` installe requirements_dev.txt ; ici aussi.
-          pip install --quiet -r requirements_dev.txt
+          pip install -c requirements_verrou.txt --quiet -r requirements_dev.txt
           # ⚠️ 29/09 : MÊME DÉFAUT QUE LE 12/09, REFAIT. test_terminal_compile
           # recompile le terminal et exige le compilateur sous Actions ; seul
           # tests.yml l'installait. Le passage de 18h45 a produit des données
@@ -384,7 +384,7 @@ jobs:
       # N'écrit rien dans le dépôt, ne publie rien.
       - name: Conserver le fichier refusé par la garde
         if: failure() && steps.gate.outputs.run == 'true' && steps.garde.outcome == 'failure'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: refus-garde-${{ github.run_number }}
           path: |
@@ -552,7 +552,7 @@ jobs:
           # Faire tourner la suite complète avec un sous-ensemble de ses
           # dépendances, c'est se préparer à un rouge qu'on finira par
           # contourner. `tests.yml` installe requirements_dev.txt ; ici aussi.
-          pip install --quiet -r requirements_dev.txt
+          pip install -c requirements_verrou.txt --quiet -r requirements_dev.txt
           npm install --no-save --no-package-lock @babel/standalone@7.29.9
           python -m pytest --tb=line -q || echo "::warning::La suite de tests signale un écart sur les données publiées."
 

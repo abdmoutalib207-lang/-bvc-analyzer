@@ -393,6 +393,19 @@ def _controles(jour, ecart):
                 continue
             if l > min(o, c) + 1e-9 or h < max(o, c) - 1e-9:
                 incoherentes.append(f"{f.stem} {b.get('d')}")
+    # 26/12/2026 (audit) : un cours qui bouge sans volume est un volume perdu.
+    # 36 cas anciens, le dernier du 08/09/2026 ; seule la séance du jour est jugée.
+    muettes = []
+    for f in dossier.glob("*.json"):
+        try:
+            serie = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if (isinstance(serie, list) and len(serie) > 1 and serie[-1].get("d") == jour
+                and not serie[-1].get("v") and serie[-1].get("c") != serie[-2].get("c")):
+            muettes.append(f.stem)
+    ajouter("aucun cours qui bouge sans volume", not muettes, ", ".join(muettes) or "aucun")
+
     ajouter("bougies cohérentes (l ≤ o,c ≤ h)", not incoherentes,
             f"{len(incoherentes)} incohérentes — {', '.join(incoherentes[:3])}…"
             if incoherentes else "toutes")

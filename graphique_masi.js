@@ -213,7 +213,7 @@ function GraphiqueMASI({ masi }) {
     // Double-clic, ou nouveau toucher sur la période active : vue de départ.
     const retour = () => vueEntiere(ch, nn, debutPeriodeMASI(serie, fenetreRef.current));
     el.addEventListener("dblclick", retour);
-    const ro = new ResizeObserver(([e]) => { const w = Math.floor(e.contentRect.width); if (w > 50) ch.applyOptions({ width: w }); });
+    const ro = new ResizeObserver(([e]) => { const w = Math.floor(e.contentRect.width); if (w > 50) { ch.applyOptions({ width: w }); vueEntiere(ch, nn, debutPeriodeMASI(serie, fenetreRef.current)); } });
     ro.observe(el);
     return () => { ro.disconnect(); el.removeEventListener("dblclick", retour);
       if (chart.current) { chart.current.remove(); chart.current = null; aire.current = null; } };

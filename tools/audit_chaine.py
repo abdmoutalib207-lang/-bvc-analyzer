@@ -337,6 +337,8 @@ def controler_confiance(sym, t, contestes) -> list:
     # de reprise en cours depuis sa création (MNG, reprise du 03/11).
     if m.get("reprise_recente"):
         plafond = min(plafond, 1)
+    if m.get("sans_ratio"):            # ni PER ni P/B (pipeline/fiabilite_ratios.py)
+        plafond = min(plafond, 4)
     ech, volmed = m.get("echange_median_dh"), m.get("vol_median20")
     if (ech is not None and ech < 100_000) or (ech is None and (volmed is None or volmed < 10)):
         plafond = min(plafond, 2)

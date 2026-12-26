@@ -5614,7 +5614,7 @@ def run(dry_run=False, push=False, token=""):
         # Écrite dans le fichier produit, et non seulement dans un manifeste :
         # un dossier peut se tromper, le fichier ne peut pas.
         "date_analyse": date_analyse(),
-        "source":  "IDBourse / Médias24",
+        "source":  "sociétés de bourse agréées / IDBourse",
         "market_status": mkt_status,
         "masi": {
             "value":      masi["value"],
@@ -6100,6 +6100,10 @@ def run(dry_run=False, push=False, token=""):
         logger.info(f"fiche : ratios en devise des comptes calculés pour {_n_dev} titre(s)")
     except Exception as _e:                               # noqa: BLE001
         logger.exception(f"fiche : ratios en devise non publiés ({_e})")
+
+    # 26/12/2026 (audit) : pas de 5/5 sur une fiche sans PER ni P/B.
+    from pipeline.fiabilite_ratios import plafonner_sans_ratio as _psr
+    logger.info(f"fiabilité : {_psr(tickers_out)} ramenés à 4/5, aucun ratio publié")
 
     # 25/12/2026 (Crédit du Maroc) : le PER de l'exercice relu avec le nombre
     # d'actions d'aujourd'hui, quand le capital a augmenté depuis la clôture.

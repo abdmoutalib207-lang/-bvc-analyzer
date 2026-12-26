@@ -2462,7 +2462,7 @@ const DetailConfiance = ({
       color: "#ff8f00",
       marginTop: 6
     }
-  }, "Fiabilit\xE9 plafonn\xE9e en dessous du nombre de garanties remplies (soci\xE9t\xE9 sans comptes, identit\xE9 \xE0 v\xE9rifier, donn\xE9es incompl\xE8tes ou titre peu liquide)."), React.createElement("div", {
+  }, "Fiabilit\xE9 plafonn\xE9e en dessous du nombre de garanties remplies (soci\xE9t\xE9 sans comptes, identit\xE9 \xE0 v\xE9rifier, donn\xE9es incompl\xE8tes, titre peu liquide, ou ni PER ni P/B publi\xE9)."), React.createElement("div", {
     style: {
       color: "#8892a4",
       marginTop: 6
@@ -8090,7 +8090,7 @@ const ClassementPER = ({
     }, r.name), React.createElement("div", {
       style: {
         fontSize: 10,
-        color: "#6b7a99"
+        color: "#8892a4"
       }
     }, l.secteur || "secteur inconnu")), React.createElement("td", {
       style: {
@@ -8123,7 +8123,7 @@ const ClassementPER = ({
       className: "per-mobile",
       style: {
         fontSize: 9.5,
-        color: "#6b7a99"
+        color: "#8892a4"
       }
     }, l.base && l.base.startsWith("12") ? "12 mois" : l.base || "—")), React.createElement("td", {
       className: "per-ttm",
@@ -8256,7 +8256,7 @@ const ClassementPER = ({
     }
   }, l.r.name, React.createElement("span", {
     style: {
-      color: "#6b7a99"
+      color: "#8892a4"
     }
   }, " \xB7 ", l.secteur || "secteur inconnu")), React.createElement("span", {
     style: {
@@ -8282,7 +8282,7 @@ const ClassementPER = ({
     style: {
       marginTop: 10,
       fontSize: 10.5,
-      color: "#6b7a99",
+      color: "#8892a4",
       lineHeight: 1.6
     }
   }, "Source : data.json (PER, base, BPA et cours publi\xE9s par le moteur ; m\xE9diane calcul\xE9e \xE0 l'\xE9cran). \u26A0 pr\xE8s d'une date : cours ant\xE9rieur \xE0 la derni\xE8re s\xE9ance cot\xE9e. Clic \u2192 fiche du titre."));
@@ -10961,7 +10961,7 @@ const ScoreBVC = ({
     })), React.createElement("div", {
       style: {
         fontSize: 10,
-        color: "#6b7a99",
+        color: "#8892a4",
         marginTop: 2,
         overflowWrap: "anywhere"
       }
@@ -11542,7 +11542,7 @@ const ASavoir = ({
   }, "Historique de ", f.historique.nom, " (", f.historique.ticker, "), non rattach\xE9 \xE0 cette valeur : ", f.historique.seances ? `${f.historique.seances} séances du ${dateFait(f.historique.du)} au ${dateFait(f.historique.au)}, dernière clôture ${px(f.historique.derniere_cloture)} DH` : "cours non conservés", f.historique.etats_financiers ? ` ; ses comptes sont dans le pli « États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion »` : "", "."), React.createElement("div", {
     style: {
       fontSize: 9.5,
-      color: "#6b7a99",
+      color: "#8892a4",
       marginTop: 3,
       lineHeight: 1.4
     }
@@ -14502,6 +14502,21 @@ function App() {
     lien.current = null;
     const x = rows.find(y => tk(y) === c) || rows.find(y => y.symbol === c);
     setSel(x ? x.symbol : c);
+  }, [rows]);
+  useEffect(() => {
+    const suivre = () => {
+      const h = location.hash || "",
+        m = /sym=([A-Za-z0-9]+)/.exec(h),
+        o = /onglet=([a-z]+)/.exec(h);
+      if (m) {
+        const c = m[1].toUpperCase(),
+          x = rows.find(y => tk(y) === c) || rows.find(y => y.symbol === c);
+        setSel(x ? x.symbol : c);
+      }
+      if (o && VUES_CONNUES.includes(o[1])) setTab(o[1]);else if (m) setTab("detail");
+    };
+    window.addEventListener("hashchange", suivre);
+    return () => window.removeEventListener("hashchange", suivre);
   }, [rows]);
   const seanceCotee = useMemo(() => derniereSeance(rows), [rows]);
   const [etatDonnees, setEtatDonnees] = useState("chargement");

@@ -53,7 +53,7 @@ def _calcul(expr: str) -> float:
 
 def refaire(formule: str | None) -> float | None:
     """Le quotient écrit dans `formule` (« 554 ÷ (2638.9 + 1178 − 1184.5) (MMAD) — … »), ou None."""
-    m = re.match(r"\s*([-+−\d.\s()]+?)\s*÷\s*(\([-+−\d.\s]+\)(?:\s*/\s*\d+)?|[-−]?[\d.]+)", formule or "")
+    m = re.match(r"\s*([-+−\d.\s()]+?)\s*÷\s*(\(\([-+−\d.\s]+\)\s*/\s*\d+\)|\([-+−\d.\s]+\)(?:\s*/\s*\d+)?|[-−]?[\d.]+)", formule or "")
     if not m:
         return None
     try:
