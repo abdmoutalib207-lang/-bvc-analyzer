@@ -65,7 +65,8 @@ def _charger_etat():
     if ETAT.exists():
         try:
             return set(json.loads(ETAT.read_text(encoding="utf-8")))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            print(f"⚠️ _charger_etat : ignoré, {_err!r}", file=sys.stderr)
             pass
     return set()
 

@@ -462,7 +462,8 @@ def main() -> int:
             resultats = deja.get("emetteurs", {})
             echecs = [(e["ticker"], e["cause"]) for e in deja.get("_echecs", [])]
             print(f"  reprise : {len(resultats)} émetteurs déjà traités")
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            print(f"⚠️ main : ignoré, {_err!r}", file=sys.stderr)
             pass
     print(f"  {len(cibles)} émetteurs avec un rapport annuel\n")
     for n, (tic, v) in enumerate(sorted(cibles.items()), 1):

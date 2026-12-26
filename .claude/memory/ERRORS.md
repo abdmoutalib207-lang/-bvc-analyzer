@@ -1655,3 +1655,20 @@ détachement AVANT la séance : la collecte du matin en a la charge.
 - **Ce qui s'est passé** : `pipeline/coherence.py` existait ; l'écriture l'a
   remplacé. Attrapé par la suite.
 - **Règle** : `ls` avant de créer un module.
+
+## Famille 43 — Une fusion d'historique qui échoue sans le dire (26/12/2026)
+
+- **Ce qui a été trouvé** : dans `generate_candles.py` (deux fois) et
+  `collect_history_bvcscrap.py`, un échec de fusion avec les bougies du disque était
+  avalé (`except Exception: pass`), puis la série téléchargée était écrite seule.
+  Aucun cas constaté ; le fichier est désormais conservé et l'erreur écrite.
+- **Règle** : `except Exception` suivi d'un simple `pass` ou `continue` est refusé
+  par `tests/test_erreurs_visibles.py`.
+
+## Famille 44 — Un dividende pris pour un volume perdu (26/12/2026)
+
+- **Ce qui s'est passé** : l'audit comptait 36 bougies « qui bougent sans volume » ;
+  26 sont des jours de détachement (titre sans échange, référence baissée du
+  dividende). Le contrôle du soir ajouté le même jour aurait sonné à tort.
+- **Règle** : chercher la cause de chaque cas avant d'en faire une alerte.
+  Restent 10 séances de Zellidja (24/06 au 06/08/2026), à vérifier chez l'opérateur.

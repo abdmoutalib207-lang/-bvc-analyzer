@@ -106,7 +106,8 @@ def _fetch_medias24_history(sym: str, days: int = 120) -> pd.DataFrame | None:
                         dt = datetime(int(y), int(m), int(d))
                     else:
                         dt = datetime.fromisoformat(raw[:10])
-                except Exception:
+                except Exception as _err:  # noqa: BLE001
+                    log.debug(f"_fetch_medias24_history : ignoré, {_err!r}")
                     continue
                 close  = float(rec.get("value") or 0)
                 high   = float(rec.get("max")   or close)
@@ -145,7 +146,8 @@ def _fetch_yfinance_history(sym: str, period: str = "6mo") -> pd.DataFrame | Non
                     df["date"] = pd.to_datetime(df["date"])
                     log.debug(f"{sym} history ← yfinance {suffix} ({len(df)} jours)")
                     return df[["date", "close", "high", "low", "volume"]].copy()
-            except Exception:
+            except Exception as _err:  # noqa: BLE001
+                log.debug(f"_fetch_yfinance_history : ignoré, {_err!r}")
                 continue
     except ImportError:
         pass

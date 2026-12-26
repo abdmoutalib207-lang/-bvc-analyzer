@@ -506,7 +506,8 @@ def tool_repair_pipeline(component: str = "all", fix: bool = False) -> str:
                     age_h = (datetime.now(timezone.utc) - dt).total_seconds() / 3600
                     icon = "✅" if age_h < 2 else "⚠️"
                     lines.append(f"{icon} Ancienneté: {age_h:.1f}h")
-            except Exception:
+            except Exception as _err:  # noqa: BLE001
+                print(f"⚠️ tool_repair_pipeline : ignoré, {_err!r}", file=sys.stderr)
                 pass
 
     if component in ("all", "data"):
@@ -713,7 +714,8 @@ def tool_memory_ops(
         if MEMORY_PATH.exists():
             try:
                 return json.loads(MEMORY_PATH.read_text(encoding="utf-8"))
-            except Exception:
+            except Exception as _err:  # noqa: BLE001
+                print(f"⚠️ load : ignoré, {_err!r}", file=sys.stderr)
                 pass
         return {"entries": {}, "_meta": {"created": datetime.now(timezone.utc).isoformat()}}
 

@@ -23,17 +23,18 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | M3, Mi5 actualités mal rattachées, caractères codés | #486 | fait | `test_rattachement_actualites.py` |
 | Mo2 MASI et ratios recoupés | #488 | fait | `test_recoupements.py` |
 | Mo2 83 clôtures contre le site de la Bourse chaque soir | — | **à faire** (site en panne 502 le 26/12) | alerte au-delà de 3 écarts |
-| Mo3 versions figées | #487, #488, compléments | fait | `test_complements_audit_2612.py` |
-| Mo4 liens par titre, adresse changée à la main | #485, compléments | fait | idem |
-| Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | compléments | fait, ratios à calculer | 5/5 exige un PER ou un P/B |
+| Mo3 versions figées | #487, #488, #490 | fait | `test_complements_audit_2612.py` |
+| Mo4 liens par titre, adresse changée à la main | #485, #490 | fait | idem |
+| Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | #490 | fait, ratios à calculer | 5/5 exige un PER ou un P/B |
 | Mo6 réserves périmées (BCP, Bank of Africa) | #489 | fait | `test_reserves_perimees_2612.py` |
 | Mo7, Mo8 peu échangé, séance manquante | #487 | fait | `test_ecran_lot4_2612.py` |
-| Mi3 cours qui bouge sans volume | compléments | alerte du soir ; 36 cas anciens à revoir | `verifier_seance.py` |
-| Mi4 période du graphique MASI | compléments | fait | `test_complements_audit_2612.py` |
+| Mi3 cours qui bouge sans volume | #490, #492 | 26 cas sur 36 = dividendes détachés, contrôle corrigé ; **10 séances de Zellidja à vérifier** (site de la Bourse) | `test_erreurs_visibles.py` |
+| Mi4 période du graphique MASI | #490 | fait | `test_complements_audit_2612.py` |
 | Mi9 libellé d'assureur | #485 | fait | — |
-| Mi12 parenthèses du coût du risque | compléments | fait | `test_recoupements.py` |
-| Mi2 période réelle de la MA20, Mi6 réserve sur le PER d'IAM, Mi7 textes de 11 px au moins, Mi8 bloc MASI replié hors accueil | #491 | prêt, à montrer avant mise en ligne | `test_lisibilite_2612.py` |
-| Mi10 127 exceptions muettes, Mi11 module temps réel inutilisé | — | **à faire** (README et source : faits) | journal |
+| Mi12 parenthèses du coût du risque | #490 | fait | `test_recoupements.py` |
+| Mi2 période réelle de la MA20, Mi6 réserve sur le PER d'IAM, Mi7 textes de 11 px au moins, Mi8 bloc MASI replié hors accueil | #491 | fait | `test_lisibilite_2612.py` |
+| Mi10 erreurs avalées | #492 | fait pour `except Exception` + `pass`/`continue` (29 cas) | `test_erreurs_visibles.py` |
+| Mi11 module temps réel | — | laissé en place, coupé (décision du 11/10/2026) ; README et source : faits | — |
 | Mo1 stabilité du score | — | lot 6, réservé (R8) : étude et mesure faites, `docs/ETUDE_STABILITE_SCORE_2612.md` | ≤ 5 titres à ±10 points pour ±1 % |
 | Mi1 PER et rang au capital actuel, ROE d'Ennakl, prévisions de juillet | — | réservé à Abd Moutalib | — |
 | C1 `refs/pull/8` et `/9` | — | GitHub Support, Abd Moutalib seul | — |

@@ -33,6 +33,7 @@ sys.path.insert(0, str(RACINE))
 sys.path.insert(0, str(Path(__file__).parent))
 
 from bvc_config import TICKERS_ACTIFS, decalage_maroc, plafond_variation_pct    # noqa: E402
+from recoupements import mouvement_sans_volume          # noqa: E402
 from seance import derniere_seance_connue                # noqa: E402
 
 # ⚠️ PAS `ZoneInfo`. Voir le bloc sur `_fuseau()` plus bas : la base de
@@ -366,7 +367,8 @@ def _controles(jour, ecart):
     for f in dossier.glob("*.json"):
         try:
             serie = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            print(f"⚠️ _controles : ignoré, {_err!r}", file=sys.stderr)
             continue
         if isinstance(serie, list) and serie and serie[-1].get("d") == jour:
             n += 1
@@ -383,7 +385,9 @@ def _controles(jour, ecart):
     for f in dossier.glob("*.json"):
         try:
             serie = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            print(f"⚠️ _controles : ignoré, {_err!r}", file=sys.stderr)
+            incoherentes.append(f"{f.stem} illisible")
             continue
         if not isinstance(serie, list):
             continue
@@ -393,16 +397,22 @@ def _controles(jour, ecart):
                 continue
             if l > min(o, c) + 1e-9 or h < max(o, c) - 1e-9:
                 incoherentes.append(f"{f.stem} {b.get('d')}")
-    # 26/12/2026 (audit) : un cours qui bouge sans volume est un volume perdu.
-    # 36 cas anciens, le dernier du 08/09/2026 ; seule la séance du jour est jugée.
+    # 26/12/2026 (audit) : un cours qui bouge sans volume est un volume perdu,
+    # sauf le jour d'un dividende : sans échange, la référence baisse du montant
+    # détaché (26 des 36 cas anciens). Seule la séance du jour est jugée.
+    try:
+        divs = json.loads((RACINE / "datasets" / "dividendes_bvc.json").read_text(encoding="utf-8"))["dividendes"]
+    except (OSError, ValueError, KeyError) as _err:
+        divs = {}
+        print(f"⚠️ calendrier des dividendes illisible : {_err!r}", file=sys.stderr)
     muettes = []
     for f in dossier.glob("*.json"):
         try:
             serie = json.loads(f.read_text(encoding="utf-8"))
-        except Exception:
-            continue
-        if (isinstance(serie, list) and len(serie) > 1 and serie[-1].get("d") == jour
-                and not serie[-1].get("v") and serie[-1].get("c") != serie[-2].get("c")):
+        except (OSError, ValueError):
+            continue                          # déjà compté illisible ci-dessus
+        if (isinstance(serie, list) and serie and serie[-1].get("d") == jour
+                and mouvement_sans_volume(serie, divs.get(f.stem) or [])):
             muettes.append(f.stem)
     ajouter("aucun cours qui bouge sans volume", not muettes, ", ".join(muettes) or "aucun")
 

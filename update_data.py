@@ -1433,7 +1433,8 @@ def _recaler_seance_fantome(live_prices):
             continue
         try:
             serie = json.loads(cfp.read_text(encoding="utf-8"))
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            logger.warning(f"_recaler_seance_fantome : ignoré, {_err!r}")
             continue
         if not serie or serie[-1].get("d") >= IDB_ASOF:
             continue  # séance déjà enregistrée : hors du test
@@ -2162,7 +2163,8 @@ def fetch_history(ticker, days=90):
                 "low":   float(r.get("min")   or r.get("value") or 0),
                 "vol":   float(r.get("volume") or 0),
             })
-        except Exception:
+        except Exception as _err:  # noqa: BLE001
+            logger.warning(f"fetch_history : ignoré, {_err!r}")
             continue
 
     if not rows:
@@ -4847,7 +4849,8 @@ def run(dry_run=False, push=False, token=""):
         _prev_upd = _ex_raw.get("updated", "") if _ex_raw else ""
         if _prev_upd:
             _prev_date_str = datetime.fromisoformat(_prev_upd).astimezone(_tz_ca).strftime("%Y-%m-%d")
-    except Exception:
+    except Exception as _err:  # noqa: BLE001
+        logger.warning(f"run : ignoré, {_err!r}")
         pass
     _new_session = _today_str != _prev_date_str
     if _new_session:
@@ -4895,7 +4898,8 @@ def run(dry_run=False, push=False, token=""):
                             chg = 0.0
                         else:
                             chg = round((price - last_close) / last_close * 100, 2)
-                except Exception:
+                except Exception as _err:  # noqa: BLE001
+                    logger.warning(f"run : ignoré, {_err!r}")
                     pass
 
         # Détection données stales IDBourse : prix = cours de référence J-1
@@ -4981,7 +4985,8 @@ def run(dry_run=False, push=False, token=""):
                     obv_val = calc_obv(_cc, _vv)
                 if len(_cc) >= 30:
                     adx_val, pdi_val, mdi_val = calc_adx(_hh, _ll, _cc)
-            except Exception:
+            except Exception as _err:  # noqa: BLE001
+                logger.warning(f"run : ignoré, {_err!r}")
                 pass
 
         if not df.empty and len(df) >= 14:
@@ -5052,7 +5057,8 @@ def run(dry_run=False, push=False, token=""):
                             _d_col = _df_p["d"] if "d" in _df_p else None
                             prix_asof = str(_d_col.iloc[-1])[:10] if _d_col is not None else IDB_ASOF
                             logger.info(f"  {ticker}: prix depuis les chandelles ({price} DH)")
-                    except Exception:
+                    except Exception as _err:  # noqa: BLE001
+                        logger.warning(f"run : ignoré, {_err!r}")
                         pass
 
             # Une cotation réelle, même d'une séance antérieure, prime sur
