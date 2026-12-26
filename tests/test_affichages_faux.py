@@ -67,13 +67,9 @@ def test_stochastique_sans_vocabulaire_interpretatif():
 
 # ── 2. Nom et secteur en tête de fiche ──────────────────────────────────────
 def test_fiche_porte_le_nom_et_le_secteur_sous_le_code():
-    d = _composant("Detail")
-    i_code = d.index('className="fiche-cours"')
-    i_id = d.index('className="fiche-identite"')
-    i_ess = d.index("<EnTeteEssentiel")
-    assert i_code < i_id < i_ess, "l'identité se lit sous la ligne du code, avant l'essentiel"
-    bloc = d[i_id:i_ess]
-    assert "r.name" in bloc and "r.sector" in bloc
+    js = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
+    bloc = js[js.index('className: "fe-nom"'):js.index('className: "fe-prix"')]
+    assert "r.name" in bloc and "r.sector" in bloc and "tk(r)" in bloc
 
 
 # ── 3. Actualités dédoublonnées ─────────────────────────────────────────────
@@ -133,11 +129,10 @@ def test_fiche_dividende_zero_n_est_pas_non_releve():
 
 
 def test_fiche_dividende_zero_sans_rang_secteur():
-    d = _composant("Detail")
-    assert '["Dividende",divFiche(r.div),' in d
-    i_rang = d.index("const e=(r.rang_secteur||{})[ratio];")
-    i_garde = d.index('if(ratio==="div"&&+r.div===0) return null;', i_rang)
-    assert i_garde < d.index("vs secteur", i_rang), "la garde précède l'affichage du rang"
+    js = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
+    assert 'L("div", "Dividende", divFiche(r.div)' in js
+    rang = js[js.index("const feRang ="):js.index("const feH =")]
+    assert rang.index('(cle === "div" && +r.div === 0) ? ""') < rang.index("Secteur ${e.secteur}")
 
 
 # ── 7. Accueil : « Tout voir » dans l'ordre de la rangée ────────────────────

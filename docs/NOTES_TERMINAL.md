@@ -285,3 +285,21 @@ tête sur quatre-vingts titres.
 ⚠️ Rien n'est affiché sous quatre comparables : un
 « rang 1 sur 1 » n'informe de rien, et Télécom ne compte
 qu'un titre.
+
+## § 10 — Accueil et fiches sans répétition (25/12/2026)
+
+Demande d'Abd Moutalib, d'après son bilan du 25/12 : chaque chiffre une fois.
+
+- **Accueil** : graphique du MASI ouvert, l'en-tête ne redit plus son niveau, sa
+  variation, son volume ni le MASI 20. Le choix « ouvert » n'est mémorisé que
+  pour l'accueil : une fiche ne commence plus par le graphique de l'indice.
+  Une tuile ne porte que la mesure de sa rangée. Le critère « variation »
+  quitte l'accueil (mêmes titres que hausses et baisses) ; il reste au briefing.
+- **Fiches** : les 83 titres ont la présentation essayée sur Alliances
+  (`fiche_essentiel.js`). Remplace les § 6, 7 et 9, gardés pour l'histoire.
+  Chaque société garde son vocabulaire (produit net bancaire, primes émises),
+  ses comptes (part du groupe, ou résultat de la société en comptes sociaux ;
+  ratios en dinars pour Ennakl) et ses avertissements, dits avant les chiffres.
+- **Retiré** : « Scénarios de prix » (vide sur 83 titres sur 83), le ROE 2025,
+  les moyennes et les extrêmes écrits deux fois.
+- **Gardé** : le grand graphique en haut, P/B et ROE des banques, PER TTM.

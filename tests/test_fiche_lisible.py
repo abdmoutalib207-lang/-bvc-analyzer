@@ -7,15 +7,16 @@ import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
 SRC = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+JS = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
 
 
 def test_les_replis_sont_au_toucher_et_dans_la_fiche():
     # 06/11/2026 : « Pourquoi cette note ? » (décomposition de la note v5.3)
     # quitte la fiche avec la note v5.3 ; la composition du Score BVC et les
     # mesures bancaires, en données, la remplacent.
-    for x in ("<ScoreBVC s={r.score_bvc} conf={meta(r).conf} sansValeur/>", "<IndicateursMetier sym={r.symbol||r.ticker}/>",
-              "<DetailConfiance r={r}/>", "heureCours(r)", "<details className=\"repli\""):
-        assert x in SRC, x
+    for x in ("feH(ScoreBVC, { s: r.score_bvc, conf: m.conf, sansValeur: true })", "<IndicateursMetier sym={r.symbol||r.ticker}/>",
+              "feH(DetailConfiance, { r })", "<details className=\"repli\""):
+        assert x in SRC + JS, x
     assert "note_fond:t.note_fond" in SRC          # le champ traverse la fusion
 
 
@@ -35,8 +36,9 @@ def test_les_garanties_recoupent_la_confiance():
 
 
 def test_les_ratios_ont_un_info_au_toucher():
-    # grille principale + comptes publiés (le ROE DATA+ a quitté la fiche le 24/12/2026).
-    assert SRC.count("<InfoCellule texte=") == 2
+    # 25/12/2026 : les ratios s'expliquent dans leur ligne (FeLigne) ; reste la rentabilité sur 12 mois.
+    assert SRC.count("<InfoCellule texte=") == 1
+    assert "explRatio(cle, r, price)" in JS and '"aria-expanded": o' in JS
     assert 'cursor:"help"}}>\n                  <div style={{fontSize:8' not in SRC
     for champ in ("bpa_12m:t.bpa_12m", "div_dh:t.div_dh"):  # l'explication lit des champs fusionnés
         assert champ in SRC, champ
@@ -50,7 +52,7 @@ def test_favoris_changements_sur_donnees_chargees():
 
 
 def test_sous_la_note_couverture_reserve_liquidite():
-    assert "<ResumeNote r={r}/>" in SRC
+    assert "feH(ResumeNote, { r })" in JS
     assert "du poids de la grille" in SRC              # pas « des critères »
     assert "Fiabilité des données" in SRC
     assert 'titre="Confiance' not in SRC and "`Confiance ${" not in SRC
@@ -70,5 +72,5 @@ def test_essais_et_indicateurs_geles_replies_en_analyse_avancee():
 
 def test_la_reserve_des_commissaires_se_coupe_sur_telephone():
     """24/12/2026 : le nom de fichier cité par Med Paper élargissait la fiche à 490 px sur 390."""
-    bloc = SRC[:SRC.index("<b>⚠ Réserve des commissaires aux comptes</b>")]
-    assert 'overflowWrap:"anywhere"' in bloc[bloc.rindex("<div"):]
+    assert "Réserve des commissaires aux comptes" in JS and 'className: "fe-avis"' in JS
+    assert "overflow-wrap:anywhere" in SRC[SRC.index(".fe-avis{"):].split("}")[0]

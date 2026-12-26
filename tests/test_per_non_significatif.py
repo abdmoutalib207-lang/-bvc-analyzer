@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 RACINE = Path(__file__).resolve().parent.parent
-ECRAN = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+ECRAN = (RACINE / "terminal.src.html").read_text(encoding="utf-8") + (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
 
 
 def test_une_seule_regle_pour_tous_les_ecrans():
@@ -44,7 +44,7 @@ def test_le_rang_sectoriel_ecarte_un_per_non_significatif():
     assert rs._valeur({"pe": 251.9}, "pe") is None
     assert rs._valeur({"pe": 100.0}, "pe") == 100.0      # contrôle : le seuil est inclus
     assert rs._valeur({"pb": 251.9}, "pb") == 251.9      # contrôle : seul le PER est concerné
-    assert 'if(ratio==="pe"&&perNS(r.pe,bpaPER(r))) return null;' in ECRAN
+    assert '(cle === "pe" && perNSr(r))' in ECRAN
 
 
 def test_les_trois_seuils_sont_le_meme_nombre():

@@ -165,24 +165,16 @@ def test_l_avertissement_voyage_dans_meta():
     construction."""
     ecran = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
     assert "_meta:t._meta" in ecran, "le bloc _meta ne traverse plus la fusion"
+    ecran += (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
     assert "comptes_plus_recents" in ecran, "l'écran n'affiche pas l'avertissement"
 
 
 def test_l_ecran_dit_qu_il_ne_lit_pas_les_chiffres():
     """⚠️ Sans cette phrase, un lecteur croirait que le terminal a intégré les
     nouveaux comptes."""
-    # ⚠️ ON VISE LA LECTURE RÉELLE, PAS LA PREMIÈRE OCCURRENCE DU MOT.
-    # La première version cherchait depuis `ecran.find("comptes_plus_recents")`
-    # — et le nom apparaît désormais dans un COMMENTAIRE placé plus haut, si
-    # bien que le test rougissait sur du code juste. Quatrième fois de la
-    # journée qu'un test lit de la prose : un fichier entier contient aussi
-    # ses commentaires.
-    ecran = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
-    i = ecran.find("meta(r).comptes_plus_recents")
-    assert i > 0, "le composant ne lit pas l'avertissement"
-    bloc = ecran[i:i + 1600]
-    assert "n'en lit pas les chiffres" in bloc, (
-        "l'écran laisse croire que les nouveaux comptes sont intégrés")
+    ecran = (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
+    i = ecran.index("if (m.comptes_plus_recents)")
+    assert "les ratios peuvent ne pas en tenir compte" in ecran[i:i + 600]
 
 
 def test_un_depot_deja_integre_ne_signale_rien_meme_sans_date():

@@ -90,7 +90,7 @@ def test_rsi_en_surchauffe(ud):
 
 
 def test_le_terminal_n_affiche_plus_le_nombre_fige():
-    assert "<RedFlags alertes={r.alertes}/>" in SRC
+    assert "feH(RedFlags, { alertes: r.alertes })" in (Path(__file__).resolve().parent.parent / "fiche_essentiel.js").read_text(encoding="utf-8")
     assert "RedFlags n=" not in SRC
     assert "non évaluable" in SRC
     assert "Chiffres saisis à la main : à recouper" not in SRC

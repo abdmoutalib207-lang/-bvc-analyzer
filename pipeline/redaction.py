@@ -160,14 +160,22 @@ def redaction_seche(b: dict) -> str:
     phr = []
     r = acc.get("ratio")
     if isinstance(r, (int, float)):
-        if fini:
-            phr.append("La grande majorité des valeurs a reculé." if r <= -0.4 else
-                       "La grande majorité des valeurs a progressé." if r >= 0.4 else
-                       "Hausses et baisses se sont à peu près équilibrées.")
+        # 25/12/2026 : 40 hausses et 24 baisses se lisaient « à peu près
+        # équilibrées ». L'équilibre ne se dit plus qu'à moins de 10 % d'écart.
+        gagne, perd = ("hausses", "baisses") if r > 0 else ("baisses", "hausses")
+        if abs(r) < 0.1:
+            p1 = ("Hausses et baisses se sont à peu près équilibrées" if fini else
+                  "hausses et baisses s'équilibrent à peu près")
+        elif abs(r) >= 0.4:
+            p1 = (f"La grande majorité des valeurs a {'progressé' if r > 0 else 'reculé'}" if fini else
+                  f"la grande majorité des valeurs {'progresse' if r > 0 else 'recule'}")
         else:
-            phr.append("À ce stade, la grande majorité des valeurs recule." if r <= -0.4 else
-                       "À ce stade, la grande majorité des valeurs progresse." if r >= 0.4 else
-                       "À ce stade, hausses et baisses s'équilibrent à peu près.")
+            p1 = (f"Les {gagne} l'ont emporté sur les {perd}" if fini else
+                  f"les {gagne} l'emportent sur les {perd}")
+        indice = acc.get("sens_indice")
+        if abs(r) >= 0.1 and indice in ("hausse", "baisse") and (indice == "hausse") != (r > 0):
+            p1 += f", alors que l'indice {'progresse' if indice == 'hausse' else 'recule'}"
+        phr.append(("" if fini else "À ce stade, ") + p1 + ".")
     c, bas, haut = t.get("cloture"), t.get("plus_bas"), t.get("plus_haut")
     ouv, veille = t.get("ouverture"), t.get("veille")
     if all(isinstance(x, (int, float)) for x in (c, bas, haut)) and haut > bas:

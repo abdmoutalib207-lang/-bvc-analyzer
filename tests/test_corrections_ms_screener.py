@@ -167,7 +167,7 @@ def test_l_exception_est_publiee_et_affichee_sur_la_fiche():
     assert '"pe_exception": (BPA_DATA.get(ticker) or {}).get("exception_regle_c")' in moteur
     src = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
     assert "pe_exception:t.pe_exception" in src                       # la ligne la reçoit de data.json
-    assert 'ratio===(per12(r)?"pe12":"pe")&&r.pe_exception&&' in src and "exception : {r.pe_exception.base}" in src
+    assert "r.pe_exception ? `exception : ${r.pe_exception.base}`" in (RACINE / "fiche_essentiel.js").read_text(encoding="utf-8")
     assert "r.bpa_reserve?`\\n⚠ ${r.bpa_reserve}`" in src            # l'explication du PER porte la réserve
 
 
