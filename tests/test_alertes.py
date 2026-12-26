@@ -147,9 +147,11 @@ def test_aucune_alerte_de_la_cote_ne_vient_de_la_saisie(ud):
     assert vus > 0
 
 
-def test_le_bloc_data_plus_est_dit_non_verifie_et_sans_doublon_de_roe():
-    assert "export IDBourse DATA+ du" in SRC and "non vérifié</div>" in SRC
-    # 24/12/2026 (lot 3) : plus aucun chiffre RÉALISÉ tiré de l'export, seulement ses estimations
+def test_les_previsions_idbourse_de_juillet_ne_sont_plus_publiees():
+    # 26/12/2026 : export du 01/07, jamais recoupé, retiré (fichier gardé dans archive/donnees/).
+    assert "r.fwd" not in SRC and "DATA+ du" not in SRC
+    assert '"fwd":' not in (Path(__file__).resolve().parent.parent / "update_data.py").read_text(encoding="utf-8")
+    assert (Path(__file__).resolve().parent.parent / "archive/donnees/idbourse_dataplus_2026-07-01.json").exists()
     assert "roe_25" not in SRC and "marge_nette_25" not in SRC
 
 

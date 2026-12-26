@@ -261,102 +261,9 @@ FOND_DATA = {
 # ─────────────────────────────────────────────────────────────────────────────
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# FONDAMENTAUX PRÉVISIONNELS — IDBourse DATA+
-# ─────────────────────────────────────────────────────────────────────────────
-# Bornes de vraisemblance. Elles ne « corrigent » rien : elles écartent ce qui
-# ne peut pas être une estimation d'analyste, plutôt que de l'afficher.
-#
-# Le seuil du PER vient de la distribution mesurée sur l'export : médiane 18,
-# troisième quartile 23, puis 40, 46, 50 — et ensuite un saut à 102, 204, 404.
-# Un seuil à 100 tombe dans ce vide. Il n'écarte que Lesieur et Unimer, dont
-# les valeurs ne sont pas des prévisions mais des artefacts de l'export.
-#
-# Un PER négatif est écarté de même : une société en perte n'a pas de PER,
-# elle a un ratio dépourvu de sens qu'il vaut mieux ne pas afficher. Idem pour
-# un price-to-book négatif, qui signale des capitaux propres négatifs.
-# ⚠️ Les bornes plafonnent la MAGNITUDE, jamais le SIGNE. Un ratio négatif
-# n'est pas une aberration, c'est une information — souvent la plus importante
-# de toutes.
-#
-# Corrigé le 01/09/2026. Les bornes écartaient tout PER et tout price-to-book
-# négatif « parce qu'ils n'ont pas de sens ». Or un PER négatif dit que la
-# société perd de l'argent, et un price-to-book négatif que ses capitaux propres
-# le sont. Ce sont des faits, pas des erreurs de saisie.
-#
-# Le cas qui l'a révélé : STROC Industrie. DATA+ donnait `pb_25 = -0.6`, valeur
-# écartée par la borne à 0,01. Une enquête de presse a établi que ses capitaux
-# propres s'établissaient à -341 millions de dirhams fin 2024, et qu'elle est
-# techniquement en cessation de paiement. Notre garde-fou avait jeté le seul
-# chiffre qui le disait.
-#
-# Le seuil de magnitude, lui, reste fondé : la distribution des PER de l'export
-# donne médiane 18, Q3 23, puis 40, 46, 50 — et un saut à 102, 204, 404. Le
-# seuil de 100 tombe dans ce vide.
-_DP_BORNES = {
-    "per_26e":        (-100, 100),
-    "per_27e":        (-100, 100),
-    "dy_26e":         (0,     25),   # un rendement négatif n'existe pas
-    "dy_27e":         (0,     25),
-    "roe_25":         (-100, 100),
-    "roa_25":         (-100, 100),
-    "pb_25":          (-50,   50),
-    "marge_nette_25": (-100, 100),
-}
-
-
-def _load_dataplus():
-    """Fondamentaux prévisionnels de l'export IDBourse DATA+.
-
-    ⚠️ Ces valeurs ne rejoignent JAMAIS `pe`, `pb` ou `div`. DATA+ publie du
-    prévisionnel — un PER calculé sur le bénéfice attendu 2026 — là où nos
-    champs portent du réalisé. Managem à 7,3 réalisé et 29,0 attendu n'est pas
-    une contradiction à arbitrer : ce sont deux mesures différentes. Les fondre
-    fausserait les ratios publiés et, par ricochet, le score v5.3 (règle R8).
-    Elles vivent donc dans un espace de noms à part, `fwd`, où la confusion est
-    structurellement impossible.
-
-    `cap_mad` est volontairement ignoré : la capitalisation de l'export est
-    calculée sur les cours du 1er juillet. Nous la recalculons à chaque run sur
-    le cours du jour, ce qui vaut mieux qu'un chiffre vieux de sept semaines.
-
-    Renvoie {symbole: {champs retenus, "asof": date d'export}}, vide si le
-    fichier manque — le terminal affiche alors simplement moins de choses.
-    """
-    chemin = Path(__file__).parent / "pipeline" / "idbourse_dataplus.json"
-    if not chemin.exists():
-        logger.info("DATA+ : fichier absent — fondamentaux prévisionnels non publiés")
-        return {}
-    try:
-        brut = json.loads(chemin.read_text(encoding="utf-8"))
-    except Exception as e:
-        logger.warning(f"DATA+ illisible ({e}) — fondamentaux prévisionnels ignorés")
-        return {}
-
-    export_asof = str(brut.get("_export_date") or "")[:10] or None
-    out, ecartes = {}, []
-    for sym, ligne in (brut.get("tickers") or {}).items():
-        champs = {}
-        for cle, (bas, haut) in _DP_BORNES.items():
-            val = ligne.get(cle)
-            if not isinstance(val, (int, float)):
-                continue
-            if bas <= val <= haut:
-                champs[cle] = round(float(val), 2)
-            else:
-                ecartes.append(f"{sym}.{cle}={val}")
-        if champs:
-            champs["asof"] = export_asof
-            out[sym] = champs
-
-    if ecartes:
-        logger.warning(f"DATA+ : {len(ecartes)} valeur(s) hors bornes, nullifiées — "
-                       f"{', '.join(ecartes[:6])}")
-    logger.info(f"DATA+ : {len(out)} sociétés chargées (export du {export_asof})")
-    return out
-
-
-DATAPLUS = _load_dataplus()
+# 26/12/2026 (accord d'Abd Moutalib) : les prévisions de l'export IDBourse DATA+ du
+# 01/07/2026 ne sont plus publiées — six mois d'âge, avant les comptes du S1, jamais
+# recoupées. Fichier gardé : archive/donnees/idbourse_dataplus_2026-07-01.json.
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CONNECTEUR IDBOURSE / MÉDIAS24
@@ -5425,14 +5332,8 @@ def run(dry_run=False, push=False, token=""):
             # Sonasid — afficher notre code à l'écran désoriente face à
             # n'importe quelle autre source.
             "code_bvc": IDB_TICKER_MAP.get(ticker, ticker),
-            # Fondamentaux PRÉVISIONNELS (IDBourse DATA+), dans leur propre
-            # espace de noms. Ils ne se mélangent pas à `pe`/`pb`/`div`, qui
-            # sont du réalisé, et n'entrent pas dans le score v5.3 : modifier
-            # la pondération exigerait un backtest (R8). Ils enrichissent la
-            # fiche, ils ne la notent pas.
-            "fwd": DATAPLUS.get(ticker) or None,
             # Rentabilité CALCULÉE sur comptes publiés (ratios_financiers.py),
-            # datée et sourcée. Distincte de `fwd` (DATA+, figé au 01/07).
+            # datée et sourcée.
             "ratios_publies": (_FOND_BRUT.get(ticker) or {}).get("ratios_publies"),
             "name":   info.get("name", ticker),
             "sector": info.get("sector", ""),
@@ -5472,6 +5373,8 @@ def run(dry_run=False, push=False, token=""):
             # glissants (exercice + semestre − semestre précédent, 29/09/2026)
             # est notre addition : il reste publié en second, `pe_12m`.
             # `pe_base` dit toujours sur quelle période porte `pe`.
+            # Capital augmenté en numéraire depuis : `pe` et `pe_12m` sont repris
+            # sur les actions actuelles (`pipeline/per_capital_actuel.py`).
             #
             # ⚠️ UNE PERTE N'A PAS DE PER — 01/10/2026 : `_per` rend None sur un
             # BPA négatif, et rien ne vient prendre sa place (ni les douze mois,
@@ -5944,6 +5847,16 @@ def run(dry_run=False, push=False, token=""):
     except Exception as _e:                               # noqa: BLE001
         logger.warning(f"motifs de dividende non écrits ({_e})")
 
+    # 26/12/2026 (accord d'Abd Moutalib) : après une augmentation de capital, le
+    # PER se calcule sur les actions d'aujourd'hui. AVANT le rang sectoriel, qui
+    # lit `pe`. Le Score BVC ne lit pas le PER (R8).
+    try:
+        from pipeline.per_capital_actuel import appliquer as _pca
+        _n = _pca(tickers_out, date_analyse(), HISTORIQUE_ACTIONS, BPA_DATA)
+        logger.info(f"PER : {_n} titres calculés sur leur nombre d'actions actuel")
+    except Exception as _e:                               # noqa: BLE001
+        logger.exception(f"fiche : PER au capital actuel non publié ({_e})")
+
     # ⚠️ UN RATIO NE VEUT RIEN DIRE SEUL — ajouté le 24/09/2026.
     #
     # « Un P/B de 2,16 n'a pas le même sens dans l'immobilier que dans les
@@ -6114,18 +6027,6 @@ def run(dry_run=False, push=False, token=""):
     # 26/12/2026 (audit) : pas de 5/5 sur une fiche sans PER ni P/B.
     from pipeline.fiabilite_ratios import plafonner_sans_ratio as _psr
     logger.info(f"fiabilité : {_psr(tickers_out)} ramenés à 4/5, aucun ratio publié")
-
-    # 25/12/2026 (Crédit du Maroc) : le PER de l'exercice relu avec le nombre
-    # d'actions d'aujourd'hui, quand le capital a augmenté depuis la clôture.
-    # Explication affichée à côté du PER publié ; `pe` et le Score n'y touchent pas.
-    try:
-        from pipeline.per_capital_actuel import per_capital_actuel as _pca
-        for _x in tickers_out:
-            _b = _pca(_x["symbol"], _x.get("price"), date_analyse(), HISTORIQUE_ACTIONS)
-            if _b and _x.get("pe") is not None:
-                _x["per_capital"] = _b
-    except Exception as _e:                               # noqa: BLE001
-        logger.exception(f"fiche : PER au capital actuel non publié ({_e})")
 
     # ⚠️ QUATRE INDICATEURS CORRÉLÉS NE VALENT PAS QUATRE VOTES — 24/09/2026.
     #

@@ -1388,7 +1388,6 @@ const GLOSSAIRE={
   donnees_insuffisantes:{g:"fiabilite",terme:"Données insuffisantes",def:"Confiance de 0 ou 1 sur 5 : le Score BVC reste affiché, en gris, et ne se lit pas comme une conclusion."},
   suspendu:{g:"fiabilite",terme:"Suspendu",def:"La cotation du titre est suspendue : son cours n'est plus échangé et son Score BVC n'est pas calculé."},
   reprise:{g:"fiabilite",terme:"Reprise de cotation",def:"Le titre cote de nouveau depuis peu après une suspension : ses indicateurs techniques décrivent encore surtout les cours d'avant."},
-  non_verifie:{g:"fiabilite",terme:"non vérifié",def:"Chiffre repris d'une source qui n'a été recoupée ni avec les comptes déposés ni avec une seconde source."},
   tiret:{g:"signes",terme:"—",def:"Valeur absente : non publiée, non calculée ou non relevée (source muette, historique trop court, terme manquant dans les comptes) ; rien n'est estimé à sa place."},
   ns:{g:"signes",terme:"n.s.",def:"Non significatif : PER au-delà de 100 (bénéfice quasi nul) ou sur un résultat négatif ou nul, ou variation sur une base nulle ou négative ; le chiffre ne se compare pas."},
   nc:{g:"signes",terme:"n.c.",def:"Non coté : le titre n'a pas échangé à la dernière séance, aucune variation n'est donc observée."},
@@ -1554,8 +1553,10 @@ const SOURCES_FOND={faits_ammc:"faits financiers relevés page par page dans les
   calculee_bourse_officielle:"cours du jour × nombre officiel d'actions de la Bourse de Casablanca (liste des émetteurs)",
   calculee_actions_introduction:"cours du jour × nombre d'actions après l'introduction en bourse (note d'opération visée par l'AMMC)",
   servie:"capitalisation servie par la source de cotation (dernier recours)"};
-// Capital augmenté après l'exercice (CDM) : pipeline/per_capital_actuel.py.
-const txtCapital=r=>{const c=r.per_capital;return `${fmt(c.valeur,1).replace(".",",")} avec les ${c.actions.toLocaleString("fr-FR")} actions actuelles (${c.actions_avant.toLocaleString("fr-FR")} avant l'augmentation de capital du ${dateFait(c.date)}).`;};
+// Capital augmenté depuis (CIH, CDM, TGCC, RIS, HAL) : pipeline/per_capital_actuel.py.
+const surCapital=r=>r.per_capital?.per_bpa!=null?r.per_capital:null;
+const txtCapital=(c,cours,an)=>{const v=x=>fmt(x,1).replace(".",","),d=an===12;
+  return `${px(cours)} DH × ${c.actions.toLocaleString("fr-FR")} actions actuelles ÷ ${v(d?c.resultat_12m_mdh:c.resultat_mdh)} millions de DH de bénéfice ${d?"sur douze mois":c.exercice}.\nLe capital a été augmenté le ${dateFait(c.date)} : sur les actions de la période, ce PER serait de ${v(d?c.per_12m_bpa:c.per_bpa)}.`;};
 /* ⓘ AU TOUCHER — 14/10/2026 (diagnostic externe, point 3). Les sources des
    ratios n'étaient qu'en info-bulle (title=), inaccessibles sur iPhone, et le
    PER, le P/B et le dividende n'en avaient aucune. Le bouton déplie dans la
@@ -1569,12 +1570,12 @@ const InfoCellule=({texte})=>{const [o,setO]=useState(false);if(!texte)return nu
 const explRatio=(cle,r,price)=>{const src=x=>SOURCES_FOND[x]||x||"source non précisée";const m=r._meta||{};
   if((cle==="pe"||cle==="pe12")&&r.pe_devise){const D=r.ratios_devise,x=D.ratios[cle==="pe"?"per_2025":"per_12m"];
     return `Comptes publiés en ${D.devise}. ${cle==="pe"?"PER 2025":"PER TTM"} = ${x.formule}.\nCours converti au taux de la Banque centrale de Tunisie du ${dateFait(D.capitalisation.date_taux)}.\nSources : ${x.sources.map(s=>`${s.document} p.${s.page}`).join(" ; ")}.`;}
-  if(cle==="pe12")return `PER TTM = cours ÷ bénéfice par action des douze derniers mois (« trailing twelve months »).\n${per12NS(r)?`${per12NS(r)}.`:`${px(price)} DH ÷ ${fmt(r.bpa_12m)} DH (${r.pe_12m_base.replace(/(\d{4})-(\d{2})-(\d{2})/,"$3/$2/$1")}).`}\nCalculé par BVC Analyzer : exercice + dernier semestre − même semestre de l'an passé.${r.pe_capitalisation!=null&&r.pe_capitalisation!==(r.pe_12m??r.pe)?`\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation,1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).`:""}${r.pe_exception&&r.bpa_reserve?`\n⚠ ${r.bpa_reserve}`:""}`;
+  if(cle==="pe12")return `PER TTM = cours ÷ bénéfice par action des douze derniers mois (« trailing twelve months »).\n${per12NS(r)?`${per12NS(r)}.`:surCapital(r)?.per_12m_bpa!=null?txtCapital(surCapital(r),price,12):`${px(price)} DH ÷ ${fmt(r.bpa_12m)} DH (${r.pe_12m_base.replace(/(\d{4})-(\d{2})-(\d{2})/,"$3/$2/$1")}).`}\nCalculé par BVC Analyzer : exercice + dernier semestre − même semestre de l'an passé.${r.pe_capitalisation!=null&&r.pe_capitalisation!==(r.pe_12m??r.pe)?`\nCapitalisation ÷ résultat 12 mois (nombre d'actions actuel) : ${fmt(r.pe_capitalisation,1)} — le BPA, lui, porte sur le nombre moyen pondéré de la période (IAS 33).`:""}${r.pe_exception&&r.bpa_reserve?`\n⚠ ${r.bpa_reserve}`:""}`;
   if((cle==="pe"||cle==="pb")&&r.comptes_s1?.ratios_ns?.[cle])return r.comptes_s1.ratios_ns[cle];
   if((cle==="pe"||cle==="pb")&&r[cle]==null&&r.ratios_devise?.ratios)return `Comptes publiés en ${r.ratios_devise.devise} : pas de ${cle==="pe"?"PER":"P/B"} en dirhams. Voir juste en dessous, « ratios calculés en ${r.ratios_devise.devise} », au taux BCT daté.`;
   if(cle==="pe"&&perNS(r.pe,bpaPER(r)))return `${perNS(r.pe,bpaPER(r))}.${r.pe!=null?`\nCalcul : ${px(price)} DH ÷ BPA ${fmt(bpaPER(r))} DH${r.pe_base?` (${r.pe_base})`:""} = ${fmt(r.pe,1)}.`:""}`;
   if(cle==="pe")return r.pe==null?"Pas de PER : pas de bénéfice par action positif tiré des comptes.":
-    `PER = cours ÷ bénéfice par action.\n${px(price)} DH ÷ ${fmt(bpaPER(r))} DH${r.pe_base?` (${r.pe_base})`:""}.\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.per_capital?`\n${txtCapital(r)} Calculé par BVC Analyzer.`:""}${r.bpa_reserve&&!(r.pe_exception&&per12(r))?`\n⚠ ${r.bpa_reserve}`:""}`;
+    `PER = cours ÷ bénéfice par action.\n${surCapital(r)?txtCapital(surCapital(r),price):`${px(price)} DH ÷ ${fmt(bpaPER(r))} DH${r.pe_base?` (${r.pe_base})`:""}.`}\nSource : ${src(m.source_fond)}.\nRéserve : PER réalisé, pas prévisionnel.${r.bpa_reserve&&!(r.pe_exception&&per12(r))?`\n⚠ ${r.bpa_reserve}`:""}`;
   if(cle==="pb")return r.pb==null?`Pas de P/B : ${m.pb_motif||"fonds propres non relevés sur pièce"}.`:
     `P/B = cours ÷ fonds propres part du groupe par action${m.pb_fonds_propres_au?` (fonds propres au ${m.pb_fonds_propres_au.split("-").reverse().join("/")}, les plus récents relevés sur pièce)`:""}.\nSource : ${src(m.pb_source)}.${m.pb_reserve?`\n⚠ ${m.pb_reserve}`:""}`;
   // 19/11/2026 (audit Manus) : un 0 relevé sur pièce n'est pas « déjà versé ».
@@ -4042,7 +4043,7 @@ const ClassementPER=({rows,setSel,setTab})=>{
         <span style={{fontSize:11,color:"#8892a4"}}>{vus.length} classé{vus.length>1?"s":""} · {nc.length} non classé{nc.length>1?"s":""}{secteur!=="ALL"?` · ${secteur}`:""}</span>
       </div>
       <div className="per-aide" style={{fontSize:11.5,color:"#c8d3e8",lineHeight:1.5,background:"#0d1829",border:"1px solid #1a2540",borderLeft:"3px solid #4db8ff",borderRadius:6,padding:"8px 12px",marginBottom:10,maxWidth:900}}>
-        <b>PER = cours ÷ bénéfice par action (BPA)</b>, réalisé et non prévisionnel : sur le dernier exercice publié par la société. Le PER TTM porte sur les douze derniers mois : nous le calculons avec les comptes du semestre.
+        <b>PER = cours ÷ bénéfice par action (BPA)</b>, réalisé et non prévisionnel : sur le dernier exercice publié par la société. Après une augmentation de capital, il est compté sur les actions actuelles. Le PER TTM porte sur les douze derniers mois : nous le calculons avec les comptes du semestre.
         {" "}<b style={{color:"#4db8ff"}}>Un PER ne se compare qu'à celui de son secteur</b> : une banque, une minière et une foncière n'ont ni la même croissance, ni le même risque, ni la même comptabilité. La médiane du secteur est calculée sur les PER classés dont le cours date de moins de sept jours avant la dernière séance cotée{seance?` (${jjmmaaaa(seance)})`:""}, à partir de {minSecteur} titres ; un PER sur un cours plus ancien reste classé, daté ⚠, mais hors médiane.
         {" "}Un PER bas décrit le prix payé pour le bénéfice passé ; il ne dit rien de l'évolution du titre.
         {" "}<span style={{color:"#8892a4"}}>Non classés : perte (pas de PER), PER absent, PER au-delà de {seuil} (BPA quasi nul), comptes absents, cotation suspendue.</span>
@@ -4090,6 +4091,7 @@ const ClassementPER=({rows,setSel,setTab})=>{
                 <td style={{padding:"8px 8px",textAlign:"right",whiteSpace:"nowrap"}}>
                   <div style={{fontSize:15,fontWeight:700,color:"#e8eef8",fontVariantNumeric:"tabular-nums"}}>{nf(l.pe)}
                     {r.bpa_reserve&&<span title={`Réserve sur le BPA : ${r.bpa_reserve}`} style={{fontSize:11,color:"#ff8f00",marginLeft:3,cursor:"help"}}>⚠</span>}</div>
+                  {surCapital(r)&&<div title={txtCapital(surCapital(r),l.cours)} style={{fontSize:11,color:"#8892a4"}}>actions actuelles</div>}
                   <div className="per-mobile" style={{fontSize:11,color:"#8892a4"}}>BPA {nf(l.bpa,2)}</div>
                   {!tous2025&&<div className="per-mobile" style={{fontSize:11,color:"#8892a4"}}>{l.base&&l.base.startsWith("12")?"12 mois":l.base||"—"}</div>}
                 </td>
@@ -5889,48 +5891,6 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           {r.sector==="Assurance"&&<Pli titre="Le secteur de l'assurance" resume="ACAPS"><ContexteAssurance/></Pli>}
           {Array.isArray(r.a_savoir)&&<Pli titre="À savoir" resume={r.a_savoir.length?`${r.a_savoir.length} fait${r.a_savoir.length>1?"s":""}`:((r.comptes_s1||{}).reserves||[]).length?"voir le dernier semestre":"rien de particulier"}><ASavoir items={r.a_savoir} alertes={((r.comptes_s1||{}).reserves||[]).length}/></Pli>}
 
-          {r.fwd&&<Pli titre="Prévisionnel IDBourse DATA+" resume={<span style={{color:"#ff8f00"}}>non vérifié</span>}>
-          {/* Fondamentaux prévisionnels — IDBourse DATA+.
-              Bloc distinct, jamais fondu dans celui du dessus : ces ratios
-              portent sur le bénéfice ATTENDU, ceux du dessus sur le réalisé.
-              Un PER de 7 réalisé et 29 attendu ne se contredisent pas, ils
-              disent que le bénéfice est prévu en baisse. Le libellé et la date
-              d'export sont affichés pour que la distinction se lise. */}
-          {r.fwd&&(
-          <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
-            <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:10,gap:8,flexWrap:"wrap"}}>
-              <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>Prévisionnel <span style={{color:"#4db8ff"}}>IDBourse DATA+</span> <span style={{color:"#8892a4"}}><Terme id="non_verifie">non vérifié</Terme></span></div>
-              {/* Date d'export en entier, année comprise : l'export est
-                  rafraîchi à la main et vieillit. « 01/07 » seul ne dit pas
-                  qu'il a sept semaines, « 01/07/2026 » le laisse voir. */}
-              <div style={{fontSize:11,color:"#8892a4"}}>export IDBourse DATA+ du {r.fwd.asof?r.fwd.asof.split("-").reverse().join("/"):"—"}, non vérifié</div>
-            </div>
-            {/* 24/12/2026 (lot 3) : l'export ne donne plus que des estimations. Son ROE et
-                sa marge 2025, réalisés, n'étaient pas des chiffres de la société. */}
-            {(()=>{
-              const dateExport=r.fwd.asof?r.fwd.asof.split("-").reverse().join("/"):"date inconnue";
-              const cases=[["PER 2026e",fmt(r.fwd.per_26e,1),"#c8d3e8"],
-                ["PER 2027e",fmt(r.fwd.per_27e,1),"#c8d3e8"],
-                ["Rendement 2026e",r.fwd.dy_26e!=null?`${fmt(r.fwd.dy_26e,1)}%`:"—","#c8d3e8"],
-                ["Rendement 2027e",r.fwd.dy_27e!=null?`${fmt(r.fwd.dy_27e,1)}%`:"—","#c8d3e8"]];
-              return(<>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:7}}>
-              {cases.map(([k,v,c])=>{
-                const statut=`estimation DATA+ du ${dateExport}, non vérifiée`;   /* sur chaque valeur (audit 22/10) */
-                return(
-                <div key={k} title={statut} style={{background:"#0a1220",borderRadius:4,padding:"6px 8px"}}>
-                  <div style={{fontSize:11,color:"#8892a4",marginBottom:2,textTransform:"uppercase"}}>{k}</div>
-                  <div style={{fontSize:13,color:c,fontWeight:700,fontVariantNumeric:"tabular-nums"}}>{v}</div>
-                  <div style={{fontSize:11,color:"#8892a4",lineHeight:1.35,marginTop:1,textWrap:"pretty"}}>{statut}</div>
-                </div>);})}
-            </div>
-            <div style={{fontSize:11,color:"#8892a4",marginTop:9,lineHeight:1.5}}>
-              Chiffres repris tels quels de l'export, non recoupés avec les comptes, non retenus
-              dans le score. Un tiret signale une valeur écartée comme invraisemblable.
-            </div></>);})()}
-          </div>)}
-          </Pli>}
-
           {/* ── ANALYSE AVANCÉE (15/10/2026) : essais et indicateurs gelés, qui
               n'entrent pas dans la note, regroupés et repliés. */}
           <details className="avance carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:"8px 12px"}}>
@@ -6505,7 +6465,7 @@ function App(){
         d.tickers.forEach(t=>{m[t.symbol]={
           price:t.price,chg:t.chg,vol:t.vol||0,open:t.open,close:t.close,
           name:t.name,sector:t.sector,code_bvc:t.code_bvc,_meta:t._meta,
-          pe:t.pe,pe_annuel:t.pe_annuel,pe_12m:t.pe_12m,pe_12m_base:t.pe_12m_base,pe_capitalisation:t.pe_capitalisation,per_capital:t.per_capital,bpa_reserve:t.bpa_reserve,pe_exception:t.pe_exception,bpa:t.bpa,bpa_12m:t.bpa_12m,div_dh:t.div_dh,pe_base:t.pe_base,...perDevise(t),pb:t.pb,div:t.div,cap:t.cap,fwd:t.fwd,
+          pe:t.pe,pe_annuel:t.pe_annuel,pe_12m:t.pe_12m,pe_12m_base:t.pe_12m_base,pe_capitalisation:t.pe_capitalisation,per_capital:t.per_capital,bpa_reserve:t.bpa_reserve,pe_exception:t.pe_exception,bpa:t.bpa,bpa_12m:t.bpa_12m,div_dh:t.div_dh,pe_base:t.pe_base,...perDevise(t),pb:t.pb,div:t.div,cap:t.cap,
           h90:t.h90,l90:t.l90,ma200:t.ma200,h52w:t.h52w,l52w:t.l52w,
           rsi:t.rsi,ma20:t.ma20,ma20_du:t.ma20_du,ma50:t.ma50,
           macd:t.macd,macd_signal:t.macd_signal,macd_hist:t.macd_hist,

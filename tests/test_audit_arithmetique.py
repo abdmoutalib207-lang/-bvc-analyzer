@@ -110,3 +110,17 @@ def test_un_centime_sur_un_cours_moyen_ne_declenche_rien():
     # contrôle : deux centimes d'écart restent signalés
     t = _fiche(price=37.78, reference=37.80, chg=0.0)
     assert [i["controle"] for i in ac.controler_arithmetique("XXX", t, None)] == ["arith.chg_ecart"]
+
+
+def test_per_sur_les_actions_actuelles_recoupe_au_registre():
+    """26/12/2026 — CDM : 926 DH × 11 626 499 ÷ 863,551 MDH = 12,5 ; 11,7 sur le BPA de 79,36."""
+    t = {"price": 926.0, "bpa": 79.36, "bpa_12m": 87.32, "pe_base": "exercice 2025", "pe": 12.5, "pe_annuel": 12.5,
+         "pe_12m": 11.3, "per_capital": {"per_bpa": 11.7, "per_12m_bpa": 10.6, "resultat_mdh": 863.551, "actions": 1}}
+    b = {"rnpg_12m": 950.096}
+    codes = lambda **k: {i["controle"] for i in ac.controler_arithmetique("CDM", {**t, **k}, b)}  # noqa: E731
+    pc = t["per_capital"]
+    assert not {c for c in codes() if ".pe" in c}
+    assert "arith.pe" in codes(pe=11.7) and "arith.pe" in codes(pe=125.0) and "arith.pe_12m" in codes(pe_12m=10.6)
+    assert "arith.pe" in codes(per_capital={**pc, "per_bpa": 9.0})                       # ancien PER faux
+    assert "arith.pe" in codes(pe=1.2, per_capital={**pc, "resultat_mdh": 8635.51})      # résultat × 10
+    assert "arith.pe" in {i["controle"] for i in ac.controler_arithmetique("ATW", t, b)}     # titre hors registre

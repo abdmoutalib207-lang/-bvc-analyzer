@@ -36,7 +36,8 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | Mi10 erreurs avalées | #492 | fait pour `except Exception` + `pass`/`continue` (29 cas) | `test_erreurs_visibles.py` |
 | Mi11 module temps réel | — | laissé en place, coupé (décision du 11/10/2026) ; README et source : faits | — |
 | Mo1 stabilité du score | — | lot 6, réservé (R8) : étude et mesure faites, `docs/ETUDE_STABILITE_SCORE_2612.md` | ≤ 5 titres à ±10 points pour ±1 % |
-| Mi1 PER et rang au capital actuel, ROE d'Ennakl, prévisions de juillet | — | réservé à Abd Moutalib | — |
+| Mi1 PER et rang au capital actuel, prévisions de juillet | #493 | PR à montrer avant mise en ligne | `test_per_capital_actuel.py`, `test_audit_arithmetique.py` |
+| Mi1 ROE d'Ennakl dans le score | — | réservé à Abd Moutalib : effet à mesurer | — |
 | C1 `refs/pull/8` et `/9` | — | GitHub Support, Abd Moutalib seul | — |
 
 ⚠️ Toute garde BLOQUANTE se rejoue sur l'historique de data.json avant d'être

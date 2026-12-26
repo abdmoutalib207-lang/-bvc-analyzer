@@ -150,7 +150,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
       feH("span", null, `plus bas 1 an ${px(bas)}`), feH("span", null, `plus haut ${px(haut)}`)),
 
     feH("section", { className: "fe-bloc fe-vert" }, feH("h3", null, "Combien paie-t-on la société ?"),
-      L("pe", libPER(r), perTxtR(r), r.pe == null || perNSr(r) ? "voir pourquoi" : r.per_capital ? `${fmt(r.per_capital.valeur, 1).replace(".", ",")} avec les actions créées en ${r.per_capital.date.slice(0, 4)}${marque("pe")}` : r.pe_devise ? `comptes en ${D.devise}` : `${px(price)} DH ÷ ${fmt(bpaPER(r)).replace(".", ",")} DH de bénéfice par action${marque("pe")}`),
+      L("pe", libPER(r), perTxtR(r), r.pe == null || perNSr(r) ? "voir pourquoi" : surCapital(r) ? `sur les ${surCapital(r).actions.toLocaleString("fr-FR")} actions actuelles${marque("pe")}` : r.pe_devise ? `comptes en ${D.devise}` : `${px(price)} DH ÷ ${fmt(bpaPER(r)).replace(".", ",")} DH de bénéfice par action${marque("pe")}`),
       per12(r) && L("pe12", "PER TTM", per12(r), r.pe_exception ? `exception : ${r.pe_exception.base}` : /\d{4}-\d\d-\d\d$/.test(r.pe_12m_base || "") ? `12 mois au ${jjmmaaaa(r.pe_12m_base.slice(-10))}` : "12 derniers mois"),
       r.pb == null && dv.pb ? L("pb", "P/B", fmt(dv.pb.valeur).replace(".", ","), `comptes en ${D.devise}`, `P/B = ${txtDevise(dv.pb)}`)
         : L("pb", "P/B", pbNSr(r) ? "n.s." : r.pb == null ? "—" : fmt(r.pb).replace(".", ","), r.pb != null && m.pb_fonds_propres_au ? `fonds propres au ${jjmmaaaa(m.pb_fonds_propres_au)}${marque("pb")}` : "voir pourquoi"),

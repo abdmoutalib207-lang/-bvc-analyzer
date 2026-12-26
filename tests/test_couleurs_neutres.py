@@ -257,8 +257,6 @@ def test_le_per_eleve_n_est_plus_orange_et_le_dividende_eleve_plus_vert():
     assert "{lex(perTxtR(r),perNSr(r)||undefined)}</td>" in SRC
     assert "{lex(divClassement(r.div))}</td>" in SRC
     assert 'L("div", "Dividende", divFiche(r.div)' in JS
-    assert '["Rendement 2026e",r.fwd.dy_26e!=null?' in SRC
-    assert '["PER 2026e",fmt(r.fwd.per_26e,1),' in SRC
 
 
 def test_le_rang_dans_le_secteur_ne_dit_plus_cher_ou_pas_cher():

@@ -63,7 +63,7 @@ def test_chaque_bloc_est_a_sa_place():
         "bref": ["<FicheEssentiel "],
         "comprendre": ["<IndicateursMetier ", "r.ratios_publies&&(r.ratios_publies.roe_12m"],
         "detail": [GRAPHIQUE, "<RSIGauge ", "r.niveaux", "<RisqueMesure ", "<DernierSemestre ",
-                   "<EtatsFinanciers sym={sym}/>", "<ASavoir ", "r.fwd&&(",
+                   "<EtatsFinanciers sym={sym}/>", "<ASavoir ",
                    "<SignauxTechniques r={r}/>", "<TickerNews sym={sym}/>", "<FicheSources r={r}/>"],
     }
     etages = {"bref": BREF, "comprendre": COMPRENDRE, "detail": DETAIL_ETAGE}
@@ -123,9 +123,6 @@ def test_un_pli_replie_dit_ce_qu_il_cache():
     # Alertes du dernier semestre : comptées dans le titre du pli.
     assert "alerte" in _entre("const resumeSemestre=", "const Detail=")
     assert 'resume={resumeSemestre(r.comptes_s1)}' in DETAIL_ETAGE
-    # Le prévisionnel garde « non vérifié » dans son titre replié.
-    i = DETAIL_ETAGE.index('<Pli titre="Prévisionnel IDBourse DATA+"')
-    assert "non vérifié" in DETAIL_ETAGE[i:DETAIL_ETAGE.index(">", DETAIL_ETAGE.index("resume=", i) + 60)]
 
 
 # ── 5. rien d'honnête n'a disparu ────────────────────────────────────────────
@@ -136,7 +133,7 @@ def test_aucune_reserve_ni_motif_ne_disparait():
                   "Données insuffisantes", "depuis le ${feDate(m.suspDepuis)}", "Reprise de cotation",
                   "Fiabilité plafonnée", "Aucun compte récent", "Changement de méthode comptable",
                   "les ratios peuvent ne pas en tenir compte", "Réserve des commissaires aux comptes",
-                  "non vérifié", "Pivots non publiés", "formule {s.version}", "date inconnue"):
+                  "Pivots non publiés", "formule {s.version}", "date inconnue"):
         assert texte in fiche, texte
     # Les réserves qui portent sur tout le titre sont dans l'essentiel, avant les chiffres.
     assert JS.index('className: "fe-avis"') < JS.index('"Combien paie-t-on la société ?"')
