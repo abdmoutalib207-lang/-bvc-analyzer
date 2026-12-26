@@ -16,13 +16,18 @@ historique** — cela recréerait une référence exposée.
 
 | Lot | Objet | Branche / PR | État |
 |---|---|---|---|
-| 0 | Score clos le vendredi soir | #484 | verte, attend l'accord direct pour fusionner |
-| 1 | Accueil, fiches, libellés d'assureur, dettes anciennes, liens | #485 | prêt, attend l'accord |
-| 2 | Actualités rattachées à la mauvaise société | `actus/rattachement` | à faire |
-| 3 | Alertes de dette : dates appariées | — | à faire |
-| 4 | Garde : MASI, ratios publiés, versions verrouillées | — | à faire |
-| 5 | Cohérence des comptes (PER) | — | mesurer, puis soumettre |
-| 6 | Stabilité du score | — | étude seulement (R8) |
+| 0 | Score clos le vendredi soir | #484 | verte, attend l'accord direct |
+| 1 | Accueil, fiches, libellés d'assureur, dettes anciennes, liens | #485 | verte, attend l'accord |
+| 2 | Actualités rattachées à la bonne société | #486 | relue, attend l'accord |
+| 3 | Alertes de dette datées, écran (séance manquante, peu échangé) | #487, après #485 | contre-lue (Risma 1,48), attend l'accord |
+| 4 | Garde : ratios refaits (bloque), MASI (alerte), versions figées | #488 | relue, attend l'accord |
+| 5 | BCP solvabilité, réserve Bank of Africa | #489 | contre-lue, attend l'accord |
+| 5 bis | PER au capital actuel, ROE d'Ennakl, prévisions de juillet, 5/5 sans ratio | — | à décider par Abd Moutalib |
+| 6 | Stabilité du score | — | étude faite, à décider (R8) |
+
+⚠️ Toute garde BLOQUANTE se rejoue sur l'historique de data.json avant d'être
+proposée, passage suivant un refus compris (le recoupement du MASI aurait
+enfermé le moteur : 26 refus à tort sur 462).
 
 Règles : ratio à dates égales seulement, jamais de ratio croisé ; prévisions
 IDBourse, ROE d'Ennakl et PER : effet mesuré, puis décision d'Abd Moutalib.
