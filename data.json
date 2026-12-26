@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T02:34:47+0000",
+  "updated": "2026-12-26T02:55:16+0000",
   "date_analyse": "2026-12-26",
   "source": "IDBourse / Médias24",
   "market_status": "CLOSED",
@@ -97,7 +97,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:20+00:00"
+        "generated_at": "2026-12-26T02:54:49+00:00"
       },
       "code_bvc": "IAM",
       "fwd": {
@@ -271,7 +271,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 21018
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -889,7 +894,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:20+00:00"
+        "generated_at": "2026-12-26T02:54:49+00:00"
       },
       "code_bvc": "ATW",
       "fwd": {
@@ -1732,7 +1737,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:20+00:00"
+        "generated_at": "2026-12-26T02:54:50+00:00"
       },
       "code_bvc": "BCP",
       "fwd": {
@@ -1824,8 +1829,15 @@
             "source": "Rapport financier semestriel au 30/06/2026 (dépôt AMMC) — https://www.ammc.ma/sites/default/files/BCP_S1_26.pdf, p. 16"
           }
         },
-        "solvabilite_globale_absente": {
-          "motif": "Solvabilité globale NON PUBLIÉE : ni les états financiers 2025 déposés (42 p. ; p.25 décrit le dispositif et les minima 9 % / 12 % sans valeur), ni le communiqué annuel, ni le rapport semestriel (seul le CET1, 11,4 % au 30/06/2026, est chiffré — hétérogène entre banques, non utilisé). Pilier III non trouvé (relevé du 20/10/2026). Bilan bancaire calculé sur le coût du risque et la couverture Bucket 3 seulement."
+        "solvabilite_globale": {
+          "valeur": 13.68,
+          "unite": "%",
+          "date": "2025-12-31",
+          "formule": "ratio de solvabilité global consolidé publié (fonds propres totaux ÷ risques pondérés, Bâle III)",
+          "sources": {
+            "solvabilite_31_12_2025": "Rapport financier annuel 2025 (dépôt AMMC) — https://www.ammc.ma/sites/default/files/BCP_RFA_2025_compressed.pdf, p. 82"
+          },
+          "periode": "31/12/2025 — seule date publiée par toutes les banques qui publient le ratio"
         },
         "calcule_le": "2026-09-30"
       },
@@ -1876,7 +1888,7 @@
       "adx_pdi": 15.4,
       "adx_mdi": 12.5,
       "note_fond": {
-        "note": 6.28,
+        "note": 6.25,
         "couverture": 1.0,
         "composantes": {
           "qualite": {
@@ -1919,10 +1931,24 @@
             "mesure": "PER 10.7"
           },
           "bilan": {
-            "note": 6.25,
+            "note": 6.0,
             "poids": 0.1,
-            "mesure": "bilan bancaire : coût du risque 1.83 % de l'encours net moyen, exercice 2025 → 5.5 ; couverture Bucket 3 69.19 %, au 30/06/2026 → 7 — moyenne à poids égaux de 2 sous-mesure(s) notée(s) sur 3",
+            "mesure": "bilan bancaire : solvabilité globale 13.68 % (minimum BAM 12 %, marge +1.68 pt), au 31/12/2025 → 5.5 ; coût du risque 1.83 % de l'encours net moyen, exercice 2025 → 5.5 ; couverture Bucket 3 69.19 %, au 30/06/2026 → 7 — moyenne à poids égaux de 3 sous-mesure(s) notée(s) sur 3",
             "sous_mesures": [
+              {
+                "nom": "solvabilite_globale",
+                "libelle": "solvabilité globale",
+                "valeur": 13.68,
+                "unite": "%",
+                "date": "2025-12-31",
+                "periode": "31/12/2025 — seule date publiée par toutes les banques qui publient le ratio",
+                "formule": "ratio de solvabilité global consolidé publié (fonds propres totaux ÷ risques pondérés, Bâle III)",
+                "sources": {
+                  "solvabilite_31_12_2025": "Rapport financier annuel 2025 (dépôt AMMC) — https://www.ammc.ma/sites/default/files/BCP_RFA_2025_compressed.pdf, p. 82"
+                },
+                "note": 5.5,
+                "mesure": "solvabilité globale 13.68 % (minimum BAM 12 %, marge +1.68 pt), au 31/12/2025 → 5.5"
+              },
               {
                 "nom": "cout_du_risque_encours",
                 "libelle": "coût du risque",
@@ -1955,8 +1981,7 @@
                 "mesure": "couverture Bucket 3 69.19 %, au 30/06/2026 → 7",
                 "taux_bucket3": 9.54
               }
-            ],
-            "reserve": "solvabilité retirée, poids renormalisé — Solvabilité globale NON PUBLIÉE : ni les états financiers 2025 déposés (42 p. ; p.25 décrit le dispositif et les minima 9 % / 12 % sans valeur), ni le communiqué annuel, ni le rapport semestriel (seul le CET1, 11,4 % au 30/06/2026, est chiffré — hétérogène entre banques, non utilisé). Pilier III non trouvé (relevé du 20/10/2026). Bilan bancaire calculé sur le coût du risque et la couverture Bucket 3 seulement."
+            ]
           }
         },
         "couverture_applicable": 1.0,
@@ -2533,7 +2558,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:21+00:00"
+        "generated_at": "2026-12-26T02:54:50+00:00"
       },
       "code_bvc": "BOA",
       "fwd": {
@@ -2653,7 +2678,7 @@
       "bpa": 16.92,
       "bpa_12m": 17.94,
       "pe_capitalisation": 9.9,
-      "bpa_reserve": "État intermédiaire de l'attribution gratuite d'1 action pour 43 (détachée le 22/10/2026, avis AV-2026-131 et AV-2026-136 de la Bourse de Casablanca) : le BPA et le dividende sont sur le nombre d'actions ACTUEL (225 404 715), mais la capitalisation, le P/B et le PER « capitalisation ÷ résultat » lisent encore le relevé officiel du 20/10/2026 (220 281 881 actions) et sont donc sous-évalués d'environ 2,3 % ; la série de cours antérieure au 22/10 n'est pas encore rétro-ajustée (R11). Les deux seront alignés dans un lot dédié.",
+      "bpa_reserve": null,
       "pe_exception": null,
       "pb": 1.19,
       "div": 2.74,
@@ -3374,7 +3399,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:21+00:00"
+        "generated_at": "2026-12-26T02:54:51+00:00"
       },
       "code_bvc": "CIH",
       "fwd": {
@@ -4271,7 +4296,7 @@
           }
         ],
         "n_candles": 872,
-        "generated_at": "2026-12-26T02:34:22+00:00"
+        "generated_at": "2026-12-26T02:54:51+00:00"
       },
       "code_bvc": "CDM",
       "fwd": {
@@ -5145,7 +5170,7 @@
           }
         ],
         "n_candles": 791,
-        "generated_at": "2026-12-26T02:34:22+00:00"
+        "generated_at": "2026-12-26T02:54:51+00:00"
       },
       "code_bvc": "WAA",
       "fwd": {
@@ -5859,7 +5884,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:22+00:00"
+        "generated_at": "2026-12-26T02:54:52+00:00"
       },
       "code_bvc": "LHM",
       "fwd": null,
@@ -6591,7 +6616,7 @@
           }
         ],
         "n_candles": 869,
-        "generated_at": "2026-12-26T02:34:23+00:00"
+        "generated_at": "2026-12-26T02:54:52+00:00"
       },
       "code_bvc": "GAZ",
       "fwd": {
@@ -6765,7 +6790,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 2392.1
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -7345,7 +7375,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:23+00:00"
+        "generated_at": "2026-12-26T02:54:53+00:00"
       },
       "code_bvc": "ATL",
       "fwd": {
@@ -8065,7 +8095,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:24+00:00"
+        "generated_at": "2026-12-26T02:54:53+00:00"
       },
       "code_bvc": "HPS",
       "fwd": {
@@ -8238,7 +8268,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 235
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -8850,7 +8885,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-26T02:34:24+00:00",
+        "generated_at": "2026-12-26T02:54:53+00:00",
         "non_comparable": {
           "motif": "aucune séance échangée",
           "montant_median_dh": null,
@@ -9330,7 +9365,7 @@
           }
         ],
         "n_candles": 870,
-        "generated_at": "2026-12-26T02:34:24+00:00",
+        "generated_at": "2026-12-26T02:54:54+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 14750,
@@ -10064,7 +10099,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:25+00:00"
+        "generated_at": "2026-12-26T02:54:54+00:00"
       },
       "code_bvc": "TQM",
       "fwd": {
@@ -10238,7 +10273,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 5389
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -10833,7 +10873,7 @@
           }
         ],
         "n_candles": 769,
-        "generated_at": "2026-12-26T02:34:25+00:00",
+        "generated_at": "2026-12-26T02:54:54+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 2184,
@@ -11494,7 +11534,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:25+00:00"
+        "generated_at": "2026-12-26T02:54:54+00:00"
       },
       "code_bvc": "TMA",
       "fwd": {
@@ -12222,7 +12262,7 @@
           }
         ],
         "n_candles": 751,
-        "generated_at": "2026-12-26T02:34:26+00:00",
+        "generated_at": "2026-12-26T02:54:55+00:00",
         "suspensions": [
           {
             "depuis": "2026-07-17",
@@ -13037,7 +13077,7 @@
           }
         ],
         "n_candles": 872,
-        "generated_at": "2026-12-26T02:34:26+00:00",
+        "generated_at": "2026-12-26T02:54:55+00:00",
         "suspensions": [
           {
             "depuis": "2026-10-30",
@@ -13224,7 +13264,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 9572
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -13877,7 +13922,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:26+00:00"
+        "generated_at": "2026-12-26T02:54:56+00:00"
       },
       "code_bvc": "SMI",
       "fwd": {
@@ -14036,7 +14081,9 @@
         "date": "2026-09-30",
         "non_evalues": [
           "conversion en trésorerie"
-        ]
+        ],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": null
       },
       "flags": 0,
       "note_fond_metier": {
@@ -14621,7 +14668,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:27+00:00"
+        "generated_at": "2026-12-26T02:54:56+00:00"
       },
       "code_bvc": "AKT",
       "fwd": {
@@ -14805,7 +14852,12 @@
         ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 4968
+        }
       },
       "flags": 2,
       "note_fond_metier": {
@@ -15429,7 +15481,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:27+00:00"
+        "generated_at": "2026-12-26T02:54:56+00:00"
       },
       "code_bvc": "ARD",
       "fwd": {
@@ -15613,7 +15665,12 @@
         ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 3359
+        }
       },
       "flags": 1,
       "note_fond_metier": {
@@ -16273,7 +16330,7 @@
           }
         ],
         "n_candles": 727,
-        "generated_at": "2026-12-26T02:34:28+00:00",
+        "generated_at": "2026-12-26T02:54:57+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 90407,
@@ -17050,7 +17107,7 @@
           }
         ],
         "n_candles": 756,
-        "generated_at": "2026-12-26T02:34:28+00:00",
+        "generated_at": "2026-12-26T02:54:57+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3864,
@@ -17782,7 +17839,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:28+00:00"
+        "generated_at": "2026-12-26T02:54:57+00:00"
       },
       "code_bvc": "CMA",
       "fwd": {
@@ -18543,7 +18600,7 @@
           }
         ],
         "n_candles": 864,
-        "generated_at": "2026-12-26T02:34:29+00:00",
+        "generated_at": "2026-12-26T02:54:58+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 25310,
@@ -18737,7 +18794,9 @@
         ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": null
       },
       "flags": 1,
       "note_fond_metier": {
@@ -19321,7 +19380,7 @@
           }
         ],
         "n_candles": 123,
-        "generated_at": "2026-12-26T02:34:29+00:00",
+        "generated_at": "2026-12-26T02:54:58+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 2853,
@@ -20023,7 +20082,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:29+00:00",
+        "generated_at": "2026-12-26T02:54:58+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 40464,
@@ -20198,7 +20257,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 758
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -20820,7 +20884,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:29+00:00"
+        "generated_at": "2026-12-26T02:54:58+00:00"
       },
       "code_bvc": "MSA",
       "fwd": {
@@ -20994,7 +21058,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 316
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -21585,7 +21654,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:30+00:00"
+        "generated_at": "2026-12-26T02:54:59+00:00"
       },
       "code_bvc": "ADI",
       "fwd": {
@@ -21769,7 +21838,12 @@
         ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 1155.0
+        }
       },
       "flags": 1,
       "note_fond_metier": {
@@ -22385,7 +22459,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:30+00:00"
+        "generated_at": "2026-12-26T02:54:59+00:00"
       },
       "code_bvc": "ADH",
       "fwd": {
@@ -23158,7 +23232,7 @@
           }
         ],
         "n_candles": 1247,
-        "generated_at": "2026-12-26T02:34:31+00:00"
+        "generated_at": "2026-12-26T02:55:00+00:00"
       },
       "code_bvc": "TGC",
       "fwd": {
@@ -23223,15 +23297,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 0.21,
-          "date": "2025-12-31",
-          "formule": "554 ÷ 2638.919",
+          "valeur": 0.8,
+          "date": "2026-06-30",
+          "formule": "2100 ÷ (2638.919 + 1178.016 − 1184.514)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "TGCC_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/TGCC_RFS_S1_26.pdf, p. 5 — « Au 30 juin 2026, l’endettement net s’établit à 2,1 Md MAD,  a confié au Groupe la réalisation de la gare de »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/TGCC_RFS_S1_26.pdf, p. 14 — résultat opérationnel avant amortissement, présenté comme EBITDA (1 178) par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/TGCC_RFS_S1_26.pdf, p. 14 — même ligne, colonne 30/06/2025 (MMAD)"
           },
           "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 2632.421,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
         },
         "cash_conversion": {
           "valeur": 149.6,
@@ -23243,6 +23321,16 @@
           },
           "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 0.21,
+          "date": "2025-12-31",
+          "formule": "554 ÷ 2638.919",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -23293,7 +23381,7 @@
       "adx_pdi": 17.1,
       "adx_mdi": 22.5,
       "note_fond": {
-        "note": 4.83,
+        "note": 4.58,
         "couverture": 0.6,
         "composantes": {
           "qualite": {
@@ -23312,9 +23400,10 @@
             "mesure": "PER 20.3"
           },
           "bilan": {
-            "note": 9.0,
+            "note": 7.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 0.21 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 0.8 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
           }
         },
         "couverture_applicable": 0.6,
@@ -23332,12 +23421,17 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2026-06-30",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 3831.4
+        }
       },
       "flags": 0,
       "note_fond_metier": {
         "famille": "btp",
-        "note": 6.3,
+        "note": 6.15,
         "poids_disponible": 100,
         "motif": null,
         "partielle": false,
@@ -23406,16 +23500,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 0.21,
-            "mesure": "dette nette / EBITDA 0.21 · conversion 149.6 %",
-            "note": 9.0,
+            "valeur": 0.8,
+            "mesure": "dette nette / EBITDA 0.8 · conversion 149.6 %",
+            "note": 7.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/TGCC_RFS_S1_26.pdf"
             }
           }
         },
@@ -23423,8 +23517,8 @@
           "criteres": [
             "valorisation"
           ],
-          "note_sans_cote": 6.5,
-          "ecart_points": -0.2,
+          "note_sans_cote": 6.31,
+          "ecart_points": -0.16,
           "note_inexistante_sans_cote": false
         }
       },
@@ -23722,6 +23816,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 1184.514,
+            "s1_2026": 1178.016,
+            "variation_pct": -0.5,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -23730,6 +23834,16 @@
             "variation_pct": 4.4,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 23.4,
+            "s1_2026": 27.6,
+            "variation_pts": 4.2,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -23748,6 +23862,13 @@
             "url": "https://www.ammc.ma/sites/default/files/CP_TGCC_S1_26.pdf",
             "pages": "RNPG : https://www.ammc.ma/sites/default/files/TGCC_S1_26.pdf p.2, compte de produits et charges consolidé « (En milliers de dirhams) 30/06/2026 30/06/2025 » : « Dont part du groupe 434 840 416 623 » ; bilan passif consolidé, colonnes « 30/06/2026 31/12/2025 » : « Résultat consolidé 434 840 952 053 » (KMAD → MMAD ÷ 1 000). Le communiqué arrondit : tableau du communiqué (« Résultat net part du Groupe 435 416 19 +4,5 % », « Produit d'exploitation 5 477 5 605 ») ; carnet de commandes 28 360 M MAD (+48,5 %) ; CA : https://www.ammc.ma/sites/default/files/TGCC_S1_26.pdf p.2, compte de produits et charges consolidé « (En milliers de dirhams) 30/06/2026 30/06/2025 » : « Chiffre d'affaires 4 266 944 5 071 093 » (KMAD → MMAD ÷ 1 000), soit −15,86 %",
             "releve": "datasets/resultats_s1_2026.json › titres › TGCC"
+          },
+          {
+            "document": "TGCC_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/TGCC_RFS_S1_26.pdf",
+            "pages": "p.14",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › TGCC",
+            "formule": "résultat opérationnel avant amortissement, présenté comme EBITDA (1 178) par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -23932,7 +24053,7 @@
           }
         ],
         "n_candles": 742,
-        "generated_at": "2026-12-26T02:34:31+00:00"
+        "generated_at": "2026-12-26T02:55:00+00:00"
       },
       "code_bvc": "CFG",
       "fwd": {
@@ -24781,7 +24902,7 @@
           }
         ],
         "n_candles": 257,
-        "generated_at": "2026-12-26T02:34:31+00:00"
+        "generated_at": "2026-12-26T02:55:00+00:00"
       },
       "code_bvc": "CAP",
       "fwd": {
@@ -25522,7 +25643,7 @@
           }
         ],
         "n_candles": 251,
-        "generated_at": "2026-12-26T02:34:32+00:00"
+        "generated_at": "2026-12-26T02:55:01+00:00"
       },
       "code_bvc": "GTM",
       "fwd": {
@@ -25686,7 +25807,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 2900.0
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -26275,7 +26401,7 @@
           }
         ],
         "n_candles": 498,
-        "generated_at": "2026-12-26T02:34:32+00:00"
+        "generated_at": "2026-12-26T02:55:01+00:00"
       },
       "code_bvc": "CMG",
       "fwd": {
@@ -26441,7 +26567,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 1241
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -27083,7 +27214,7 @@
           }
         ],
         "n_candles": 354,
-        "generated_at": "2026-12-26T02:34:33+00:00"
+        "generated_at": "2026-12-26T02:55:02+00:00"
       },
       "code_bvc": "VCN",
       "fwd": {
@@ -27257,7 +27388,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": -196
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -27867,7 +28003,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:33+00:00"
+        "generated_at": "2026-12-26T02:55:02+00:00"
       },
       "code_bvc": "RIS",
       "fwd": {
@@ -27923,15 +28059,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 3.12,
-          "date": "2025-12-31",
-          "formule": "1968.443 ÷ 631.286",
+          "valeur": 1.48,
+          "date": "2026-06-30",
+          "formule": "1029 ÷ (631.286 + 359 − 296)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "Risma_RFS_S1_2026_0.pdf — https://www.ammc.ma/sites/default/files/Risma_RFS_S1_2026_0.pdf, p. 10 — « Dette nette  1 968  1 029 »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Risma_RFS_S1_2026_0.pdf, p. 7 — EBE (EBITDA) publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Risma_RFS_S1_2026_0.pdf, p. 7 — EBE (EBITDA) publié par la société, colonne PRO FORMA et non la colonne publiée (246) : l'exercice 2025 compte la filiale CMG, acquise en octobre 2025, sur douze mois (RFA 2025 p. 42) ; retrancher un semestre sans elle la compterait dix-huit mois (MMAD)"
           },
           "base": "consolidé IFRS (comptes consolidés résumés), 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 694.286,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
         },
         "cash_conversion": {
           "valeur": 193.2,
@@ -27943,6 +28083,16 @@
           },
           "base": "consolidé IFRS (comptes consolidés résumés), 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 3.12,
+          "date": "2025-12-31",
+          "formule": "1968.443 ÷ 631.286",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé IFRS (comptes consolidés résumés), 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -28001,7 +28151,7 @@
       "adx_pdi": 20.5,
       "adx_mdi": 11.9,
       "note_fond": {
-        "note": 6.33,
+        "note": 6.83,
         "couverture": 0.6,
         "composantes": {
           "qualite": {
@@ -28020,9 +28170,10 @@
             "mesure": "PER 16.1"
           },
           "bilan": {
-            "note": 4.5,
+            "note": 7.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 3.12 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 1.48 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
           }
         },
         "couverture_applicable": 0.6,
@@ -28037,25 +28188,20 @@
       "objectifs_motif": "retirés le 01/10/2026 : table saisie à la main, sans date, sans auteur ni méthode — une cible n'est affichée que recalculée et sourcée",
       "alertes": {
         "evaluable": true,
-        "liste": [
-          {
-            "niveau": "élevé",
-            "theme": "Structure financière",
-            "raison": "Dette nette élevée",
-            "valeur": "3.12× l'EBITDA",
-            "seuil": "alerte au-delà de 3×",
-            "source": "calculé sur les comptes publiés",
-            "date": "2025-12-31"
-          }
-        ],
+        "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2026-06-30",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 949
+        }
       },
-      "flags": 1,
+      "flags": 0,
       "note_fond_metier": {
         "famille": "autre",
-        "note": 6.6,
+        "note": 6.9,
         "poids_disponible": 100,
         "motif": null,
         "partielle": false,
@@ -28124,22 +28270,22 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 3.12,
-            "mesure": "dette nette / EBITDA 3.12 · conversion 193.2 %",
-            "note": 4.5,
+            "valeur": 1.48,
+            "mesure": "dette nette / EBITDA 1.48 · conversion 193.2 %",
+            "note": 7.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Risma_RFS_S1_2026_0.pdf"
             }
           }
         },
         "dependance_cote": {
           "criteres": [],
-          "note_sans_cote": 6.6,
+          "note_sans_cote": 6.9,
           "ecart_points": 0.0,
           "note_inexistante_sans_cote": false
         }
@@ -28438,6 +28584,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 296,
+            "s1_2026": 359,
+            "variation_pct": 21.3,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -28446,6 +28602,16 @@
             "variation_pct": 22.0,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 39.3,
+            "s1_2026": 41.6,
+            "variation_pts": 2.3,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -28464,6 +28630,13 @@
             "url": "https://www.ammc.ma/sites/default/files/CP_Risma_S1_26.pdf",
             "pages": "p.1, tableau « En MDH » à trois colonnes « Au 30 juin 2025 Publié / Au 30 juin 2025 Comparable* (2) / Au 30 juin 2026 (1) » : « CA 653 754 863 15% », « RNPG 117 135 313 132% » ; p.2 : « Hors éléments exceptionnels et à périmètre comparable*, le résultat net part du Groupe atteint 144 MDH, contre 118 MDH au premier semestre 2025 ». Recoupé à l'état : https://www.ammc.ma/sites/default/files/Risma_S1_26.pdf p.4, compte de résultat consolidé, colonnes « Publié / Pro forma / 30/06/26 » : « Chiffre d'affaires 653 764 863 », « Résultat Net part du Groupe 117 131 313 ». ⚠️ les RNPG semestriels retenus (144 / 118) et le chiffre d'affaires S1 2025 retenu (754) portent la base RETENUE ; le publié est dans les RNPG semestriels publiés (313 / 117) et le chiffre d'affaires S1 2025 publié (653)",
             "releve": "datasets/resultats_s1_2026.json › titres › RIS"
+          },
+          {
+            "document": "Risma_RFS_S1_2026_0.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Risma_RFS_S1_2026_0.pdf",
+            "pages": "p.7",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › RIS",
+            "formule": "EBE (EBITDA) publié par la société (MMAD)"
           }
         ],
         "reserves": [
@@ -28721,7 +28894,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:33+00:00"
+        "generated_at": "2026-12-26T02:55:02+00:00"
       },
       "code_bvc": "CSR",
       "fwd": {
@@ -28886,7 +29059,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 1739
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -29487,7 +29665,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:34+00:00"
+        "generated_at": "2026-12-26T02:55:03+00:00"
       },
       "code_bvc": "SID",
       "fwd": {
@@ -29652,7 +29830,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": -470
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -30257,7 +30440,7 @@
           }
         ],
         "n_candles": 757,
-        "generated_at": "2026-12-26T02:34:34+00:00",
+        "generated_at": "2026-12-26T02:55:03+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3013,
@@ -31000,7 +31183,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:35+00:00"
+        "generated_at": "2026-12-26T02:55:03+00:00"
       },
       "code_bvc": "RDS",
       "fwd": {
@@ -31740,7 +31923,7 @@
           }
         ],
         "n_candles": 776,
-        "generated_at": "2026-12-26T02:34:35+00:00",
+        "generated_at": "2026-12-26T02:55:04+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 27442,
@@ -32515,7 +32698,7 @@
           }
         ],
         "n_candles": 779,
-        "generated_at": "2026-12-26T02:34:35+00:00",
+        "generated_at": "2026-12-26T02:55:04+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5258,
@@ -33168,7 +33351,7 @@
           }
         ],
         "n_candles": 739,
-        "generated_at": "2026-12-26T02:34:35+00:00",
+        "generated_at": "2026-12-26T02:55:04+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 22752,
@@ -33892,7 +34075,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:36+00:00"
+        "generated_at": "2026-12-26T02:55:05+00:00"
       },
       "code_bvc": "IMO",
       "fwd": {
@@ -34638,7 +34821,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:36+00:00",
+        "generated_at": "2026-12-26T02:55:05+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 45154,
@@ -34699,6 +34882,21 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
+          "valeur": 3.28,
+          "date": "2026-06-30",
+          "formule": "153.6 ÷ (38.091086 + 26.404375 − 17.686949)",
+          "sources": {
+            "dette_nette_30_06_2026": "Disty_technolgies_RFS_S1_26_0.pdf — https://www.ammc.ma/sites/default/files/Disty_technolgies_RFS_S1_26_0.pdf, p. 4 — « A fin juin 2026, l’endettement net s’établit à 153,6 MMAD, reflétant la constitution délibérée des stocks e »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Disty_technolgies_RFS_S1_26_0.pdf, p. 9 — EBE publié à l'état des soldes de gestion, soit l'EBITDA 26,4 de la p. 4 (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Disty_technolgies_RFS_S1_26_0.pdf, p. 9 — même ligne, S1 2025 (MMAD)"
+          },
+          "base": "SOCIAL (normes marocaines), 31/12/2025 — aucun état consolidé : la filiale SLA Technologies (100 %) n'a pas encore démarré (p.23)",
+          "ebitda_12m": 46.809,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
+        },
+        "dette_nette_ebitda_31_12_2025": {
           "valeur": 2.27,
           "date": "2025-12-31",
           "formule": "86.4 ÷ 38.091086",
@@ -34706,8 +34904,7 @@
             "dette_nette": "ratios_publies.dette_nette",
             "ebitda": "ratios_publies.ebitda"
           },
-          "base": "SOCIAL (normes marocaines), 31/12/2025 — aucun état consolidé : la filiale SLA Technologies (100 %) n'a pas encore démarré (p.23)",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "base": "SOCIAL (normes marocaines), 31/12/2025 — aucun état consolidé : la filiale SLA Technologies (100 %) n'a pas encore démarré (p.23)"
         },
         "non_calcules_2025": {
           "cash_conversion": "comptes SOCIAUX seuls : un bilan marocain social n'a pas de tableau des flux de trésorerie (seulement un tableau de financement p.26 : CAF 27,169, variation de trésorerie 6,860) ; le flux net d'exploitation n'est pas publié."
@@ -34761,7 +34958,7 @@
       "adx_pdi": 36.9,
       "adx_mdi": 17.0,
       "note_fond": {
-        "note": 7.5,
+        "note": 7.25,
         "couverture": 0.6,
         "composantes": {
           "qualite": {
@@ -34780,9 +34977,10 @@
             "mesure": "PER 11.5"
           },
           "bilan": {
-            "note": 5.5,
+            "note": 4.0,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 2.27 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 3.28 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
           }
         },
         "couverture_applicable": 0.6,
@@ -34802,17 +35000,29 @@
       "objectifs_motif": "retirés le 01/10/2026 : table saisie à la main, sans date, sans auteur ni méthode — une cible n'est affichée que recalculée et sourcée",
       "alertes": {
         "evaluable": true,
-        "liste": [],
+        "liste": [
+          {
+            "niveau": "élevé",
+            "theme": "Structure financière",
+            "raison": "Dette nette élevée",
+            "valeur": "3.28× l'EBITDA",
+            "seuil": "alerte au-delà de 3×",
+            "source": "calculé sur les comptes publiés",
+            "date": "2026-06-30"
+          }
+        ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [
           "conversion en trésorerie"
-        ]
+        ],
+        "dette_comptes_au": "2026-06-30",
+        "dette_recente": null
       },
-      "flags": 0,
+      "flags": 1,
       "note_fond_metier": {
         "famille": "autre",
-        "note": 6.9,
+        "note": 6.75,
         "poids_disponible": 100,
         "motif": null,
         "partielle": false,
@@ -34881,22 +35091,22 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 2.27,
-            "mesure": "dette nette / EBITDA 2.27",
-            "note": 5.5,
+            "valeur": 3.28,
+            "mesure": "dette nette / EBITDA 3.28",
+            "note": 4.0,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Disty_technolgies_RFS_S1_26_0.pdf"
             }
           }
         },
         "dependance_cote": {
           "criteres": [],
-          "note_sans_cote": 6.9,
+          "note_sans_cote": 6.75,
           "ecart_points": 0.0,
           "note_inexistante_sans_cote": false
         }
@@ -35221,6 +35431,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 17.686949,
+            "s1_2026": 26.404375,
+            "variation_pct": 49.3,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net (social)",
             "unite": "MDH",
@@ -35229,6 +35449,16 @@
             "variation_pct": 28.8,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 6.4,
+            "s1_2026": 7.9,
+            "variation_pts": 1.5,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -35247,6 +35477,13 @@
             "url": "https://www.ammc.ma/sites/default/files/CP_Disty_Technologies_S1_26.pdf",
             "pages": "tableau « Principaux indicateurs en M MAD » (S1 2025 / S1 2026) : résultat net 12,5 / 16,1, CA 277,7 / 335,0 ; lu sur l'image de la page, confirmé par le texte (« Le résultat net du premier semestre 2026 s'établit à 16,1 MMAD »)",
             "releve": "datasets/resultats_s1_2026.json › titres › DTT"
+          },
+          {
+            "document": "Disty_technolgies_RFS_S1_26_0.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Disty_technolgies_RFS_S1_26_0.pdf",
+            "pages": "p.9",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › DTT",
+            "formule": "EBE publié à l'état des soldes de gestion, soit l'EBITDA 26,4 de la p. 4 (MMAD)"
           }
         ],
         "reserves": [],
@@ -35326,7 +35563,7 @@
           }
         ],
         "n_candles": 790,
-        "generated_at": "2026-12-26T02:34:37+00:00",
+        "generated_at": "2026-12-26T02:55:05+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 31292,
@@ -36071,7 +36308,7 @@
           }
         ],
         "n_candles": 850,
-        "generated_at": "2026-12-26T02:34:37+00:00",
+        "generated_at": "2026-12-26T02:55:05+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5769,
@@ -36259,7 +36496,12 @@
         "date": "2026-09-30",
         "non_evalues": [
           "conversion en trésorerie"
-        ]
+        ],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 231.0
+        }
       },
       "flags": 1,
       "note_fond_metier": {
@@ -36803,7 +37045,7 @@
           }
         ],
         "n_candles": 793,
-        "generated_at": "2026-12-26T02:34:37+00:00",
+        "generated_at": "2026-12-26T02:55:06+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 24187,
@@ -37517,7 +37759,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:37+00:00",
+        "generated_at": "2026-12-26T02:55:06+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 83058,
@@ -38262,7 +38504,7 @@
           }
         ],
         "n_candles": 787,
-        "generated_at": "2026-12-26T02:34:38+00:00",
+        "generated_at": "2026-12-26T02:55:07+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 19667,
@@ -38985,7 +39227,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:38+00:00"
+        "generated_at": "2026-12-26T02:55:07+00:00"
       },
       "code_bvc": "JET",
       "fwd": {
@@ -39154,7 +39396,12 @@
         "date": "2026-09-30",
         "non_evalues": [
           "conversion en trésorerie"
-        ]
+        ],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 1932.14
+        }
       },
       "flags": 1,
       "note_fond_metier": {
@@ -39785,7 +40032,7 @@
           }
         ],
         "n_candles": 846,
-        "generated_at": "2026-12-26T02:34:38+00:00",
+        "generated_at": "2026-12-26T02:55:07+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3372,
@@ -40458,7 +40705,7 @@
           }
         ],
         "n_candles": 865,
-        "generated_at": "2026-12-26T02:34:39+00:00",
+        "generated_at": "2026-12-26T02:55:07+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 4191,
@@ -41088,7 +41335,7 @@
           }
         ],
         "n_candles": 789,
-        "generated_at": "2026-12-26T02:34:39+00:00",
+        "generated_at": "2026-12-26T02:55:08+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 45548,
@@ -41829,7 +42076,7 @@
           }
         ],
         "n_candles": 873,
-        "generated_at": "2026-12-26T02:34:39+00:00",
+        "generated_at": "2026-12-26T02:55:08+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 24251,
@@ -42492,7 +42739,7 @@
           }
         ],
         "n_candles": 832,
-        "generated_at": "2026-12-26T02:34:40+00:00",
+        "generated_at": "2026-12-26T02:55:09+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 12500,
@@ -43224,7 +43471,7 @@
           }
         ],
         "n_candles": 819,
-        "generated_at": "2026-12-26T02:34:40+00:00",
+        "generated_at": "2026-12-26T02:55:09+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 10265,
@@ -43760,7 +44007,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:40+00:00",
+        "generated_at": "2026-12-26T02:55:09+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 83500,
@@ -44506,7 +44753,7 @@
           }
         ],
         "n_candles": 822,
-        "generated_at": "2026-12-26T02:34:40+00:00",
+        "generated_at": "2026-12-26T02:55:09+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 754,
@@ -45131,7 +45378,7 @@
           }
         ],
         "n_candles": 814,
-        "generated_at": "2026-12-26T02:34:40+00:00",
+        "generated_at": "2026-12-26T02:55:09+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5621,
@@ -45804,7 +46051,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:41+00:00",
+        "generated_at": "2026-12-26T02:55:10+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 77192,
@@ -46565,7 +46812,7 @@
           }
         ],
         "n_candles": 772,
-        "generated_at": "2026-12-26T02:34:41+00:00",
+        "generated_at": "2026-12-26T02:55:10+00:00",
         "suspensions": [
           {
             "depuis": "2026-12-04",
@@ -47290,7 +47537,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:41+00:00",
+        "generated_at": "2026-12-26T02:55:10+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 68559,
@@ -47934,7 +48181,7 @@
           }
         ],
         "n_candles": 873,
-        "generated_at": "2026-12-26T02:34:42+00:00",
+        "generated_at": "2026-12-26T02:55:10+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 15145,
@@ -48682,7 +48929,7 @@
           }
         ],
         "n_candles": 780,
-        "generated_at": "2026-12-26T02:34:42+00:00",
+        "generated_at": "2026-12-26T02:55:11+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 14047,
@@ -49334,7 +49581,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:42+00:00"
+        "generated_at": "2026-12-26T02:55:11+00:00"
       },
       "code_bvc": "MUT",
       "fwd": {
@@ -49508,7 +49755,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 949
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -50151,7 +50403,7 @@
           }
         ],
         "n_candles": 799,
-        "generated_at": "2026-12-26T02:34:43+00:00",
+        "generated_at": "2026-12-26T02:55:11+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 19216,
@@ -50897,7 +51149,7 @@
           }
         ],
         "n_candles": 785,
-        "generated_at": "2026-12-26T02:34:43+00:00"
+        "generated_at": "2026-12-26T02:55:12+00:00"
       },
       "code_bvc": "EQD",
       "fwd": {
@@ -51548,7 +51800,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-26T02:34:43+00:00"
+        "generated_at": "2026-12-26T02:55:12+00:00"
       },
       "code_bvc": "DHO",
       "fwd": {
@@ -52289,7 +52541,7 @@
           }
         ],
         "n_candles": 759,
-        "generated_at": "2026-12-26T02:34:44+00:00",
+        "generated_at": "2026-12-26T02:55:12+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 27408,
@@ -53047,7 +53299,7 @@
           }
         ],
         "n_candles": 764,
-        "generated_at": "2026-12-26T02:34:44+00:00",
+        "generated_at": "2026-12-26T02:55:12+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 663,
@@ -53649,7 +53901,7 @@
           }
         ],
         "n_candles": 773,
-        "generated_at": "2026-12-26T02:34:44+00:00",
+        "generated_at": "2026-12-26T02:55:13+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 63846,
@@ -54446,7 +54698,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-26T02:34:45+00:00",
+        "generated_at": "2026-12-26T02:55:13+00:00",
         "comptes_plus_recents": {
           "date": "2026-09-30",
           "titre": "Stokvis Nord Afrique - Résultats financiers du 1er semestre 2026",
@@ -55041,7 +55293,7 @@
           }
         ],
         "n_candles": 747,
-        "generated_at": "2026-12-26T02:34:45+00:00",
+        "generated_at": "2026-12-26T02:55:13+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 760,
@@ -55216,7 +55468,12 @@
         "date": "2026-09-30",
         "non_evalues": [
           "conversion en trésorerie"
-        ]
+        ],
+        "dette_comptes_au": "2025-12-31",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 710
+        }
       },
       "flags": 1,
       "note_fond_metier": {
@@ -55746,7 +56003,7 @@
           }
         ],
         "n_candles": 784,
-        "generated_at": "2026-12-26T02:34:45+00:00"
+        "generated_at": "2026-12-26T02:55:14+00:00"
       },
       "code_bvc": "IBC",
       "fwd": null,
@@ -56267,7 +56524,7 @@
           }
         ],
         "n_candles": 101,
-        "generated_at": "2026-12-26T02:34:45+00:00"
+        "generated_at": "2026-12-26T02:55:14+00:00"
       },
       "code_bvc": "T2S",
       "fwd": null,
@@ -56448,7 +56705,12 @@
         "liste": [],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
-        "non_evalues": []
+        "non_evalues": [],
+        "dette_comptes_au": "2026-06-30",
+        "dette_recente": {
+          "date": "2026-09-30",
+          "valeur_mdh": 465
+        }
       },
       "flags": 0,
       "note_fond_metier": {
@@ -57097,7 +57359,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-26T02:34:46+00:00",
+        "generated_at": "2026-12-26T02:55:14+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 6339,
@@ -57861,7 +58123,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-26T02:34:46+00:00",
+        "generated_at": "2026-12-26T02:55:15+00:00",
         "suspensions": [
           {
             "depuis": "2023-10-04",
@@ -58250,7 +58512,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-26T02:34:46+00:00",
+        "generated_at": "2026-12-26T02:55:15+00:00",
         "suspensions": [
           {
             "depuis": "2023-10-03",
@@ -58634,7 +58896,7 @@
           }
         ],
         "n_candles": 29,
-        "generated_at": "2026-12-26T02:34:47+00:00"
+        "generated_at": "2026-12-26T02:55:15+00:00"
       },
       "code_bvc": "NRJ",
       "fwd": null,
@@ -59209,7 +59471,7 @@
           }
         ],
         "n_candles": 23,
-        "generated_at": "2026-12-26T02:34:47+00:00",
+        "generated_at": "2026-12-26T02:55:15+00:00",
         "comptes_plus_recents": {
           "date": "2026-11-27",
           "titre": "Laprophan - CP relatif aux résultats de l'introduction en bourse",
@@ -59806,7 +60068,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-26T02:34:47+00:00",
+        "generated_at": "2026-12-26T02:55:16+00:00",
         "non_comparable": {
           "motif": "aucune séance échangée",
           "montant_median_dh": null,
