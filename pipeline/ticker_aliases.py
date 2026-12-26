@@ -3,8 +3,9 @@
 Généré depuis les noms officiels : bvc_config.COMPANY_NAMES (référentiel
 IDBourse validé le 02/07/2026) croisé avec la liste Wafabourse du 09/08/2026.
 
-Le tagging fait de la correspondance EXACTE de sous-chaîne, jamais de
-correspondance floue — mesurée le 09/08, celle-ci taggue 40 sociétés sur un
+Le tagging cherche l'alias en MOTS ENTIERS (26/12/2026 : en sous-chaîne,
+« managem » prenait « management » et « cim maroc » prenait « holcim maroc »),
+jamais en correspondance floue — mesurée le 09/08, celle-ci taggue 40 sociétés sur un
 article traitant du chômage. En conséquence, un alias doit être discriminant :
 les termes de moins de 5 caractères et les mots passe-partout (« maroc »,
 « banque », « groupe », « equity »…) sont exclus à la génération.
@@ -16,8 +17,8 @@ TICKER_ALIASES = {
     "ADH": ["addoha", "douja promotion"],
     "ADI": ["alliance développement", "alliances"],
     "AFI": ["afi industrie", "afric industries"],
-    "AFM": ["afma courtage", "afma maroc", "afma sa", "agence fassi maroc assurance", "groupe afma"],
-    "AGM": ["agma assurances", "agma courtage", "agma lahlou tazi", "agma lahlou-tazi", "agma maroc", "agma sa", "groupe agma"],
+    "AFM": ["afma", "afma courtage", "afma maroc", "afma sa", "agence fassi maroc assurance", "groupe afma"],
+    "AGM": ["agma", "agma assurances", "agma courtage", "agma lahlou tazi", "agma lahlou-tazi", "agma maroc", "agma sa", "groupe agma"],
     "AKD": ["akdital"],
     "ALU": ["alu maroc", "aluminium du maroc", "aluminium maroc"],
     "ARD": ["aradei"],
@@ -25,7 +26,7 @@ TICKER_ALIASES = {
     "ATW": ["attijari bank", "attijari wafa", "attijariwafa"],
     "BAL": ["balima"],
     "BCP": ["banque centrale populaire", "banques populaires", "bcp maroc", "bcp sa", "crédit populaire du maroc", "groupe banque populaire", "groupe bcp"],
-    "BMC": ["banque marocaine pour le commerce et l'industrie", "bmci maroc", "bmci sa", "bnp paribas maroc", "groupe bmci"],
+    "BMC": ["bmci", "banque marocaine pour le commerce et l'industrie", "bmci maroc", "bmci sa", "bnp paribas maroc", "groupe bmci"],
     "BOA": ["bank of africa", "banque of africa", "bmce bank", "boa maroc"],
     "CAR": ["cartier saada", "cartier saâda"],
     "CASH": ["cash plus"],
@@ -41,19 +42,20 @@ TICKER_ALIASES = {
     "DAR": ["couspate"],
     "DHO": ["delta holding", "delta industries"],
     "DSW": ["dis way maroc", "disway"],
-    "DTT": ["disty tech", "dtt distribution"],
+    "DTT": ["disty tech", "disty technologies", "dtt distribution"],
     "ENK": ["ennakl"],
     "EQD": ["eqdom"],
     "FNB": ["fenie brossette", "fenie-brossette", "fenié brossette", "fénie brossette"],
     "GAZ": ["afriquia gas", "afriquia gaz", "gaz afriquia"],
     "HAL": ["auto hall", "auto-hall", "autohall"],
-    "HPS": ["groupe hps", "high tech payment", "hightech payment system", "hps maroc", "hps payment", "hps sa", "hps worldwide"],
+    "HPS": ["groupe hps", "high tech payment", "hightech payment system", "hightech payment systems", "high tech payment systems", "hps maroc", "hps payment", "hps sa", "hps worldwide"],
     "IAM": ["iam maroc", "iam telecom", "itissalat al maghrib", "itissalat al-maghrib", "maroc telecom", "maroc télécoms"],
     "IBM": ["ib maroc", "ib-maroc.com", "ib-maroccom", "ibmaroc"],
     "IMI": ["immorente"],
     "INV": ["involys"],
-    "JET": ["jet btp", "jet contractor"],
-    "LBV": ["label vie", "label'vie", "labelvie"],
+    "JET": ["jet btp", "jet contractor", "jet contractors"],
+    # LBV est absorbée par Label Vie Groupe (LBG) depuis le 04/12/2026 (AV-2026-147).
+    "LBG": ["label vie", "label'vie", "labelvie", "lbv"],
     "LES": ["lesieur cristal", "lesieur maroc", "lesieur-cristal"],
     "LHM": ["holcim maroc", "lafarge maroc", "lafargeholcim", "lhm maroc"],
     "LPH": ["laprophan"],    # introduite le 25/11/2026
@@ -62,7 +64,7 @@ TICKER_ALIASES = {
     "MGL": ["leasing maghreb", "maghrebail"],
     "MIC": ["microdata"],
     "MNG": ["managem"],
-    "MOX": ["maghreb oxy", "mox gaz"],
+    "MOX": ["maghreb oxygene", "maghreb oxygène", "maghreb oxygen", "mox gaz"],
     "MRL": ["maroc leasing", "maroc-leasing", "maroclease"],
     "MSA": ["marsa maroc", "marsa portuaire", "marsa tanger", "sodep marsa"],
     "MUT": ["mutandis"],
@@ -78,13 +80,13 @@ TICKER_ALIASES = {
     "SBS": ["boissons du maroc", "brasseries du maroc", "groupe sbm", "sbm brasseries", "sbm maroc", "sbm sa"],
     "SGTM": ["groupe sgtm", "sgtm maroc", "sgtm sa", "sgtm travaux", "société générale de travaux du maroc"],
     "SLM": ["salafin"],
-    "SMI": ["groupe smi", "imiter mines", "metallurgique imiter", "s.m. imiter", "sm imiter", "smi maroc", "smi sa", "smiter", "société métallurgique imiter"],
+    "SMI": ["groupe smi", "société métallurgique d'imiter", "imiter mines", "metallurgique imiter", "s.m. imiter", "sm imiter", "smi maroc", "smi sa", "smiter", "société métallurgique imiter"],
     "SNA": ["société nationale de sidérurgie", "sonasid"],
-    "SNP": ["groupe snep", "snep chimie", "snep industrie", "snep maroc", "snep sa", "société nationale d'électrolyse et de pétrochimie"],
+    "SNP": ["snep", "groupe snep", "snep chimie", "snep industrie", "snep maroc", "snep sa", "société nationale d'électrolyse et de pétrochimie"],
     "SOT": ["sothema"],
     "SRM": ["groupe srm", "realisations mecaniques", "réalisations mécaniques", "srm industrie", "srm maroc", "srm sa"],
     "STK": ["stokvis"],
-    "STR": ["groupe stroc", "stroc construction", "stroc industrie", "stroc maroc"],
+    "STR": ["groupe stroc", "stroc", "stroc construction", "stroc industrie", "stroc maroc"],
     "TGCC": ["groupe tgcc", "tgcc construction", "tgcc maroc", "tgcc sa", "travaux généraux de construction de casablanca"],
     "TIM": ["timar"],
     "TMA": ["total energies maroc", "total marketing maroc", "total maroc", "totalenergies"],
@@ -93,4 +95,8 @@ TICKER_ALIASES = {
     "VCNE": ["vicenne"],
     "WAF": ["wafa assurance", "wafa insurance", "wafassurance"],
     "ZLD": ["zellidja"],
+    "T2S": ["t2s group"],
+    "MDP": ["med paper"],
+    "DLM": ["delattre levivier"],
+    "DIS": ["diac salaf"],
 }
