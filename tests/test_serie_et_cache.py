@@ -379,6 +379,8 @@ def _titres_dont_la_serie_a_change() -> set:
                                  MUT, TMA, TQA — ajouté le 16/09/2026)
       · `seances_retirees/`      des séances NOMMÉES sont retirées, faute de
                                  pouvoir les corriger (ATL, MRL — 17/09/2026)
+      · `seances_ajoutees/`      des séances NOMMÉES, ouvertes et établies sur
+                                 pièce, sont insérées (ZLD — 26/12/2026)
 
     Dans les trois cas, les anciennes valeurs décrivaient une autre série. Pour
     tous les autres titres, seul `rsi` peut bouger.
@@ -394,7 +396,8 @@ def _titres_dont_la_serie_a_change() -> set:
     dossiers = (RACINE / "datasets" / "series_acceptees",
                 RACINE / "datasets" / "corrections_acceptees",
                 RACINE / "datasets" / "historiques_importes",
-                RACINE / "datasets" / "seances_retirees")
+                RACINE / "datasets" / "seances_retirees",
+                RACINE / "datasets" / "seances_ajoutees")
     return {f.stem for d in dossiers if d.exists() for f in d.glob("*.json")}
 
 
