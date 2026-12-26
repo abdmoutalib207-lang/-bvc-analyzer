@@ -28,5 +28,7 @@ def test_rendement_et_per_publies_sont_ceux_du_cours():
         # 24/12/2026 : `pe_base` dit sur quelle période porte `pe` (exercice, ou douze mois à défaut)
         exercice = str(t.get("pe_base") or "").startswith("exercice")
         b = t.get("bpa") if exercice or t.get("bpa_12m") is None else t.get("bpa_12m")
-        if t.get("pe") is not None and b and b > 0 and p:
-            assert abs(t["pe"] - round(p / b, 1)) <= 0.1, t["symbol"]
+        # 26/12/2026 : capital augmenté depuis → PER sur les actions actuelles, l'autre à côté
+        pe = (t.get("per_capital") or {}).get("per_bpa", t.get("pe"))
+        if pe is not None and b and b > 0 and p:
+            assert abs(pe - round(p / b, 1)) <= 0.1, t["symbol"]

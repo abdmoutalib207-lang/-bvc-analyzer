@@ -482,6 +482,25 @@ def _reference_de_reprise(sym, jour):
     return None
 
 
+def _per_actions_actuelles(sym, t, bpa_sym, champ):
+    """26/12/2026 : capital augmenté depuis → (PER attendu sur les actions du registre,
+    ancien PER à recouper avec le BPA), ou None. Rien n'est cru sur parole : les actions
+    viennent du registre R11, et résultat ÷ BPA doit tomber entre l'avant et l'après."""
+    c = t.get("per_capital") or {}
+    if c.get("per_bpa") is None:
+        return None
+    from bvc_config import HISTORIQUE_ACTIONS
+    d = champ == "pe_12m"
+    mv = sorted((HISTORIQUE_ACTIONS.get(sym) or {}).get("mouvements") or [], key=lambda m: m["date"])
+    rn = _num((bpa_sym or {}).get("rnpg_12m") if d else c.get("resultat_mdh"))
+    p, b = _num(t.get("price")), _num(t.get("bpa_12m" if d else "bpa"))
+    if not (mv and rn and p and b and b > 0 and all(m.get("apres") for m in mv)):
+        return None
+    if not mv[0]["avant"] * 0.995 <= rn * 1e6 / b <= mv[-1]["apres"] * 1.005:
+        return None
+    return round(p * mv[-1]["apres"] / (rn * 1e6), 1), _num(c.get("per_12m_bpa" if d else "per_bpa"))
+
+
 def controler_arithmetique(sym, t, bpa_sym) -> list:
     out = []
     p = _num(t.get("price"))
@@ -494,6 +513,9 @@ def controler_arithmetique(sym, t, bpa_sym) -> list:
         if v is None:
             continue
         att = _per(p, bpa_ref)
+        act = _per_actions_actuelles(sym, t, bpa_sym, champ)
+        if act and act[1] is not None and att is not None and abs(act[1] - att) <= TOL_PER:
+            att = act[0]
         if att is None or abs(v - att) > TOL_PER:
             out.append(_inc(sym, f"arith.{champ}", ERREUR,
                             f"{champ} publié ≠ cours ÷ BPA", v, att))

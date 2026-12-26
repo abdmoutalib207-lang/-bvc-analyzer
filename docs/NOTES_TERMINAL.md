@@ -303,3 +303,11 @@ Demande d'Abd Moutalib, d'après son bilan du 25/12 : chaque chiffre une fois.
 - **Retiré** : « Scénarios de prix » (vide sur 83 titres sur 83), le ROE 2025,
   les moyennes et les extrêmes écrits deux fois.
 - **Gardé** : le grand graphique en haut, P/B et ROE des banques, PER TTM.
+
+## PER après une augmentation de capital — 26/12/2026
+
+`surCapital(r)` : le PER est repris par le moteur sur les actions actuelles quand le
+capital a été augmenté depuis le début de l'exercice (`pipeline/per_capital_actuel.py`).
+La fiche écrit « sur les N actions actuelles », l'explication donne le calcul et l'ancien
+chiffre ; le classement par PER l'indique sous la valeur. Sans `per_bpa` (fichier d'avant le
+passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBourse DATA+ » est retiré.

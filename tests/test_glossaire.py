@@ -201,11 +201,11 @@ def test_comment_lire_liste_toutes_les_entrees():
 
 
 def test_les_reserves_du_guide_restent():
-    """L'entrée « non vérifié · ⚠ jj/mm » est fondue dans le glossaire : sa
-    réserve (source non recoupée ; cours d'un autre jour) y est, sans
-    « prudence »."""
+    """L'entrée « ⚠ jj/mm » est fondue dans le glossaire : sa réserve (cours d'un
+    autre jour) y est. « non vérifié » a disparu le 26/12/2026 avec les prévisions
+    IDBourse, seul chiffre qui le portait."""
     g = _glossaire(SRC)
-    assert "recoupée" in g["non_verifie"]["def"]
+    assert "non_verifie" not in g and "non vérifié" not in SRC
     assert "non de la dernière séance" in g["date_ancienne"]["def"]
     guide = _entre(SRC, "const Guide=(", "\n};\n")
     for phrase in ("ne prédit pas", "conseil en investissement", "Score descriptif, pas une prévision"):
@@ -254,7 +254,7 @@ VUES = {
     # les états de la donnée s'ouvrent dans fiche_essentiel.js (ci-dessous).
     "Detail": (["Detail", "ScoreBVC", "RisqueMesure", "RSIGauge", "Confiance", "Perime", "DateChiffre"],
                {"roe", "marge_nette", "score_bvc", "confiance", "semaine_close", "couv", "mm", "rsi", "macd",
-                "bollinger", "stoch", "obv", "adx", "non_verifie", "date_ancienne", "volatilite", "beta",
+                "bollinger", "stoch", "obv", "adx", "date_ancienne", "volatilite", "beta",
                 "perte_max", "var95"}),
 }
 
