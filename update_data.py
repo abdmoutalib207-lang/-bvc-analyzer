@@ -6101,6 +6101,10 @@ def run(dry_run=False, push=False, token=""):
     except Exception as _e:                               # noqa: BLE001
         logger.exception(f"fiche : ratios en devise non publiés ({_e})")
 
+    # 26/12/2026 (audit) : depuis quand court la MA20 d'un titre peu échangé.
+    from pipeline.periode_moyennes import annexer_periode_ma20 as _pma
+    logger.info(f"MA20 : {_pma(tickers_out)} titres dont les 20 clôtures couvrent 30 séances ou plus")
+
     # 26/12/2026 (audit) : pas de 5/5 sur une fiche sans PER ni P/B.
     from pipeline.fiabilite_ratios import plafonner_sans_ratio as _psr
     logger.info(f"fiabilité : {_psr(tickers_out)} ramenés à 4/5, aucun ratio publié")

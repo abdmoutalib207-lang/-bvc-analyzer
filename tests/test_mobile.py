@@ -49,7 +49,7 @@ def test_ouverture_et_volume_restent_lisibles_sur_telephone():
     # définition de la confiance dans l'en-tête du score, sa colonne étant
     # masquée sur téléphone.
     assert SRC.count('className="mobile-seul"') == 3
-    assert SRC.count('<div className="mobile-seul" style={{fontSize:9.5,color:"#8892a4",letterSpacing:0,fontWeight:400}}><Terme id="confiance">') == 1
+    assert SRC.count('<div className="mobile-seul" style={{fontSize:11,color:"#8892a4",letterSpacing:0,fontWeight:400}}><Terme id="confiance">') == 1
     avant_media = SRC[:SRC.index("@media(max-width:640px)")]
     assert ".mobile-seul{display:none}" in avant_media
     js = (Path(__file__).resolve().parent.parent / "fiche_essentiel.js").read_text(encoding="utf-8")

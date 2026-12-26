@@ -100,7 +100,7 @@ def test_seule_la_premiere_ligne_est_collee():
     .entete-suite (défile : état, indices, Actualiser, onglets). Un élément
     collé ne sort pas de son parent — imbriqués, la ligne partirait avec le
     reste."""
-    i = ENTETE.index('className="entete-suite"')
+    i = ENTETE.index('className={"entete-suite"')
     colle, suite = ENTETE[ENTETE.index('className="entete"'):i], ENTETE[i:]
     assert 'className="entete"' in colle and 'position:"sticky",top:0' in colle
     for x in ("<Marque/>", "<Menu ", 'setTab("guide")', 'className="entete-date"'):
