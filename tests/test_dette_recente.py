@@ -40,12 +40,15 @@ def test_unite_etrangere_ecartee():
         {"cle": "endettement_net", "unite": "MTND", "valeur": 5}]}) is None
 
 
-def test_sur_les_donnees_reelles_tgcc():
-    ts = json.loads((RACINE / "data.json").read_text(encoding="utf-8"))["tickers"]
-    annexer_dette_recente(ts)
-    t = next(x for x in ts if x["symbol"] == "TGCC")
-    d = t["alertes"]["dette_recente"]
-    assert d["date"] > t["alertes"]["dette_comptes_au"] and d["valeur_mdh"] > 2000
+def test_annexe_datee_sur_un_titre_fige(tmp_path):
+    """TGCC tel que publié le 25/12/2026 : ratio au 30/06, dette au 30/09."""
+    t = {"symbol": "TGCC", "alertes": {"evaluable": True}, "ratios_publies": {"dette_nette_ebitda": {
+        "valeur": 0.8, "date": "2026-06-30"}},
+        "trimestre": {"fin_periode": "2026-09-30", "soldes": [
+            {"cle": "endettement_net", "unite": "MDH", "valeur": 3831}]}}
+    assert annexer_dette_recente([t], tmp_path) == 1
+    assert t["alertes"]["dette_comptes_au"] == "2026-06-30"
+    assert t["alertes"]["dette_recente"] == {"date": "2026-09-30", "valeur_mdh": 3831}
 
 
 def test_l_ecran_ne_dit_plus_aucune_sans_la_date():
