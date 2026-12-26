@@ -17,9 +17,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/marque/icone-192.png"/>
   <link rel="apple-touch-icon" href="assets/marque/apple-touch-icon.png"/>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" integrity="sha384-OK7vELvjHdhUFi31JYioPIcRHTROLdcDa6ZsNWgvgLaKj+9JqhU0Ad8g4wz3CXjA" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
   <script src="graphique_masi.js"></script>
   <script src="fiche_essentiel.js"></script>
   <script src="courbes_classement.js"></script>
@@ -1592,12 +1592,17 @@ const reservePrincipale=r=>{const m=meta(r),nf=r.note_fond||{};const c=nf.compos
   /* 24/12/2026 (lot 3) : ce qui manque à la note interne n'est pas un doute sur
      les chiffres affichés ; une case vide dit sa raison là où elle est. */
   return null;};
+/* 26/12/2026 : le ratio de dette dit la date de ses comptes, et la dette publiée depuis. */
+const DetteDepuis=({a})=>{
+  if(!a||!a.dette_comptes_au)return null;const d=a.dette_recente;
+  return <div className="dette-depuis">Ratio de dette : comptes au {jjmmaaaa(a.dette_comptes_au)}.{d?` Depuis, la société a publié une dette nette de ${efNombre(Math.round(d.valeur_mdh),"actions")} M DH au ${jjmmaaaa(d.date)}. Le ratio n'est pas refait : il faudrait un EBITDA arrêté à la même date.`:""}</div>;};
 /* Les alertes vérifiées, avec leur calcul (FicheEssentiel). */
 const ResumeNote=({r})=>{
   const al=((r.alertes||{}).liste)||[];if(!al.length)return null;const NIV={"critique":"#ff4f5a","élevé":"#ff8f00","moyen":"#ffd740"};
   const dfr=d=>d?d.split("-").reverse().join("/"):"date inconnue";
   return <div className="resume-note" style={{fontSize:11,color:"#8892a4",lineHeight:1.6,margin:"2px 0 4px"}}>
     {al.map((x,i)=><div key={i} className="alerte-verifiee"><span style={{color:NIV[x.niveau]||"#ff8f00"}}>⚠ {x.raison} : {x.valeur}</span> <span>({x.seuil}) — comptes au {dfr(x.date)}, {x.source}</span></div>)}
+    {al.some(x=>x.theme==="Structure financière")&&<DetteDepuis a={r.alertes}/>}
   </div>;};
 /* ── EN-TÊTE DE FICHE : L'ESSENTIEL AVANT LE SCORE (13/11/2026) ── Note : docs/NOTES_TERMINAL.md § 7. */
 const reserveEnTete=r=>{const m=meta(r);
@@ -1936,12 +1941,12 @@ const RedFlags=({alertes})=>{
      « Non évaluable » n'est pas « zéro » : sans fondamentaux, on ne sait pas. */
   const [ouvert,setOuvert]=useState(false);
   const a=alertes||{evaluable:false,liste:[]};
+  const dateFr=d=>d?d.split("-").reverse().join("/"):"date inconnue";
   const L=a.liste||[];
   const n=L.length;
   const NIV={"critique":"#ff4f5a","élevé":"#ff8f00","moyen":"#ffd740"};
-  const c=!a.evaluable?"#8892a4":L.some(x=>x.niveau==="critique")?"#ff4f5a":n>=2?"#ff8f00":n===1?"#ffd740":"#00e5a0";
-  const libelle=!a.evaluable?"non évaluable":n===0?"✅ aucune":`⚠️ ${n}`;
-  const dateFr=d=>d?d.split("-").reverse().join("/"):"date inconnue";
+  const c=!a.evaluable?"#8892a4":L.some(x=>x.niveau==="critique")?"#ff4f5a":n>=2?"#ff8f00":n===1?"#ffd740":a.dette_recente?"#c8d3e8":"#00e5a0";
+  const libelle=!a.evaluable?"non évaluable":n===0?(a.dette_recente?`aucune sur les comptes au ${dateFr(a.dette_comptes_au)}`:"✅ aucune"):`⚠️ ${n}`;
   return(
     <>
       <button onClick={()=>setOuvert(v=>!v)} title="Cliquer pour lire chaque alerte et sa source"
@@ -1976,6 +1981,7 @@ const RedFlags=({alertes})=>{
             Non évalué, faute de ratio calculé sur les comptes : {a.non_evalues.join(", ")}.</div>}
           {a.evaluable&&<div style={{color:"#8892a4",fontSize:10,marginTop:6}}>
             Source : {a.source||"non précisée"}{a.date?` · calculés le ${dateFr(a.date)}`:""}.</div>}
+          <DetteDepuis a={a}/>
           <div style={{color:"#8892a4",fontSize:10,marginTop:6}}>
             Information seulement : ces alertes n'entrent pas dans le Score BVC.</div>
         </div>
@@ -3178,6 +3184,8 @@ const Intro=()=>{
    variation dans les hausses, les baisses et les favoris, la note dans le
    score, le critère dans les critères. Sans logo, la pastille porte déjà le
    code : il ne se répète pas à côté. */
+const echangeDH=r=>r.echange_dh!=null?r.echange_dh:(r.vol||0)*(r.price||0);
+const peuEchange=r=>echangeDH(r)<100000;   // 26/12/2026 : une hausse sur 40 000 DH n'est pas un mouvement de marché
 const Tuile=({r,score,ligne,onClick})=>{
   const chg=r?.chg,image=LOGOS.has(r.symbol);
   const c=chg>0?"#00e5a0":chg<0?"#ff4f5a":"#8892a4",coupe={whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"};
@@ -3197,8 +3205,17 @@ const Tuile=({r,score,ligne,onClick})=>{
         <span style={{fontSize:14,color:"#e6edf7"}}>{r.price!=null?fmt(r.price):"—"}</span>
         <span style={{fontSize:12,fontWeight:700,color:c}}>{chg==null?"—":`${chg>0?"+":""}${fmt(chg)} %`}</span>
       </div>}
+      {!ligne&&!score&&chg!=null&&peuEchange(r)&&<div className="peu-echange" style={{fontSize:10,color:"#8892a4",marginTop:4}}>peu échangé : {montantEntier(echangeDH(r))}</div>}
     </button>);
 };
+/* 26/12/2026 : une séance passée sans relevé se dit sur tous les écrans, pas seulement dans « État du service ». */
+const SeanceManquante=({seance})=>{
+  const [e,setE]=useState(null);
+  useEffect(()=>{fetch("etat_service.json?t="+vpub()).then(r=>r.ok?r.json():null).then(setE).catch(()=>{});},[VERSION_PUB]);
+  const lu=e&&lireEtatService(e,Date.now());
+  if(!lu||!lu.depasse)return null;
+  return <div role="status" className="seance-manquante" style={{background:"rgba(255,215,64,.10)",borderLeft:"3px solid #ffd740",color:"#ffd740",fontSize:13,lineHeight:1.5,padding:"8px 14px"}}>
+    La séance du {jjmmIso(e.seance_attendue_ensuite)} n'est pas encore relevée{seance?` : les cours affichés sont ceux du ${jjmmIso(seance)}`:""}.</div>;};
 /* ⚠️ RECHERCHE SUR L'ACCUEIL — 13/11/2026, audit externe : « la recherche
    est peu visible ». Mesuré : l'Accueil, premier écran de chaque visite,
    n'avait ni champ ni bouton de recherche ; trouver un titre demandait MENU
@@ -6629,6 +6646,7 @@ function App(){
       <Intro/>
       {etatDonnees==="ok"&&<TickerTape rows={rows}/>}
       <Header tab={tab} setTab={changeTab} peutRevenir={peutRevenir} onRetour={revenir} ts={ts} onRefresh={()=>loadData(true)} loading={loading} fetchErr={fetchErr} mktStatus={mktStatus} favCount={fav.length} masi={masi} seance={seanceCotee} majMsg={majMsg}/>
+      <SeanceManquante seance={seanceCotee}/>
       <div style={{padding:14,maxWidth:1600,margin:"0 auto"}}>
         {etatDonnees!=="ok"&&VUES_SUR_DONNEES.includes(tab)
           ?<EtatDonnees etat={etatDonnees} loading={loading} onRetry={()=>loadData()}/>
