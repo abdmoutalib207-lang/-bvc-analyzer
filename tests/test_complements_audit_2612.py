@@ -10,11 +10,12 @@ from pipeline.fiabilite_ratios import plafonner_sans_ratio  # noqa: E402
 
 def test_pas_de_5_sur_5_sans_per_ni_pb():
     ts = [{"symbol": "A", "_meta": {"confidence": 5}}, {"symbol": "B", "pe": 12, "_meta": {"confidence": 5}},
-          {"symbol": "C", "ratios_devise": {"ratios": {}}, "pb": None, "_meta": {"confidence": 5}},
-          {"symbol": "D", "_meta": {"confidence": 2}}]
-    assert plafonner_sans_ratio(ts) == ["A"]
-    assert [t["_meta"]["confidence"] for t in ts] == [4, 5, 5, 2]
-    assert [t["_meta"]["sans_ratio"] for t in ts] == [True, False, False, True]
+          {"symbol": "C", "ratios_devise": {"ratios": {"pb": 1.2}}, "_meta": {"confidence": 5}},
+          {"symbol": "D", "_meta": {"confidence": 2}},
+          {"symbol": "E", "ratios_devise": {"ratios": {"roe_2025": 9.0, "pb": None}}, "_meta": {"confidence": 5}}]
+    assert plafonner_sans_ratio(ts) == ["A", "E"]
+    assert [t["_meta"]["confidence"] for t in ts] == [4, 5, 5, 2, 4]
+    assert [t["_meta"]["sans_ratio"] for t in ts] == [True, False, False, True, True]
 
 
 def test_adresse_suivie_et_periode_du_masi_gardee():
@@ -29,7 +30,7 @@ def test_aucune_version_flottante_dans_les_workflows():
         for u in re.findall(r"^\s*(?:- )?uses:\s*(\S+)", t, re.M):
             assert re.search(r"@[0-9a-f]{40}$", u), f"{f.name} : {u}"
         for l in re.findall(r"^[^#\n]*pip install.*$", t, re.M):
-            assert "requirements_verrou.txt" in l or "requirements_moteur.txt" in l, f"{f.name} : {l.strip()}"
+            assert "-c requirements_verrou.txt" in l, f"{f.name} : {l.strip()}"
     lignes = [x for x in (RACINE / "requirements_verrou.txt").read_text(encoding="utf-8").splitlines() if x and x[0] != "#"]
     assert len(lignes) > 50 and all(re.fullmatch(r"[\w.\-]+==[\w.\-+]+", x) for x in lignes)
     verrou = dict(x.split("==") for x in lignes)

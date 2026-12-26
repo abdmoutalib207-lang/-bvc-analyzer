@@ -14509,8 +14509,9 @@ function App() {
         m = /sym=([A-Za-z0-9]+)/.exec(h),
         o = /onglet=([a-z]+)/.exec(h);
       if (m) {
-        const c = m[1].toUpperCase(),
-          x = rows.find(y => tk(y) === c) || rows.find(y => y.symbol === c);
+        const c = m[1].toUpperCase();
+        if (!rows.some(y => y.code_bvc)) lien.current = c;
+        const x = rows.find(y => tk(y) === c) || rows.find(y => y.symbol === c);
         setSel(x ? x.symbol : c);
       }
       if (o && VUES_CONNUES.includes(o[1])) setTab(o[1]);else if (m) setTab("detail");

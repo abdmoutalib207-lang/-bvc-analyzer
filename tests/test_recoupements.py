@@ -58,6 +58,6 @@ def test_actions_et_paquets_verrouilles():
     """Un paquet tiers ne change pas sous nos pieds : version écrite, action à secrets figée au commit."""
     mail = (RACINE / ".github/workflows/bulletin_mail.yml").read_text(encoding="utf-8")
     assert "dawidd6/action-send-mail@v" not in mail and "action-send-mail@4226df7daafa6fc901a43789c49bf7ab309066e7" in mail
-    assert "pip install -r requirements_moteur.txt" in (RACINE / ".github/workflows/update_bvc.yml").read_text(encoding="utf-8")
+    assert "-r requirements_moteur.txt" in (RACINE / ".github/workflows/update_bvc.yml").read_text(encoding="utf-8")
     lignes = [x for x in (RACINE / "requirements_moteur.txt").read_text(encoding="utf-8").splitlines() if x and x[0] != "#"]
     assert {x.split("==")[0] for x in lignes} == {"requests", "numpy", "pandas"} and all("==" in x for x in lignes)

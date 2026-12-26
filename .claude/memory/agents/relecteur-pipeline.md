@@ -15,3 +15,4 @@ Règles :
 5. Recalculer le jour de la semaine de toute date citée dans une PR.
 
 - 26/12/2026 — Une garde bloquante se juge en rejouant l'historique de data.json (462 fichiers, 27 refus trouvés ainsi) et en simulant le passage qui suit un refus.
+- 26/12/2026 — Un plafond fondé sur la présence d'un bloc doit tester les champs affichés, pas le bloc. Un fichier de contraintes se vérifie par `pip install --dry-run --report` sur chaque jeu de paquets.

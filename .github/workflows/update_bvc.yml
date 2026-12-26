@@ -204,7 +204,7 @@ jobs:
 
       - name: Installer dépendances
         if: steps.gate.outputs.run == 'true'
-        run: pip install -r requirements_moteur.txt -q
+        run: pip install -c requirements_verrou.txt -r requirements_moteur.txt -q
 
       # ── 3. Mise à jour données ────────────────────────────
       # ── 2b. Actualités, avant le moteur ─────────────────

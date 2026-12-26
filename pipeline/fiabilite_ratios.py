@@ -7,6 +7,7 @@ publié (`_meta.sans_ratio`) pour que l'écran et l'audit de chaîne l'expliquen
 from __future__ import annotations
 
 PLAFOND = 4
+_DEVISE = {"per_2025", "per_12m", "pb"}      # ratios affichés en devise des comptes (Ennakl)
 
 
 def plafonner_sans_ratio(tickers: list) -> list[str]:
@@ -16,7 +17,8 @@ def plafonner_sans_ratio(tickers: list) -> list[str]:
         m = t.get("_meta")
         if not isinstance(m, dict):
             continue
-        m["sans_ratio"] = t.get("pe") is None and t.get("pb") is None and not t.get("ratios_devise")
+        m["sans_ratio"] = t.get("pe") is None and t.get("pb") is None and not (
+            _DEVISE & {k for k, v in ((t.get("ratios_devise") or {}).get("ratios") or {}).items() if v is not None})
         if m["sans_ratio"] and (m.get("confidence") or 0) > PLAFOND:
             m["confidence"] = PLAFOND
             abaisses.append(t.get("symbol"))
