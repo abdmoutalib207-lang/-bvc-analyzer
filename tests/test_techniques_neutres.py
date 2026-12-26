@@ -113,7 +113,7 @@ def _zones_fiche(src: str = SRC) -> dict[str, str]:
         "tuiles MACD, STOCH, OBV, ADX": _bloc("{r.macd!=null&&(", "<RSIGauge value={rsiVal}", src[i:]),
         # La ligne « RSI:49 · MA20:… » au-dessus du graphique : son style et
         # son texte. La pastille ● de la source directe, un état, en est exclue.
-        "ligne RSI · MA du graphique": _bloc('<span style={{marginLeft:"auto",fontSize:9,color:', ">", src)
+        "ligne RSI · MA du graphique": _bloc('<span style={{marginLeft:"auto",fontSize:11,color:', ">", src)
         + _bloc('RSI{meta(r).asof?', "</span>", src),
     }
 

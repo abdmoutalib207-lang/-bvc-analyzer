@@ -54,6 +54,11 @@
     [data-gabarit] .carte-ind::after,[data-gabarit] .indices-ligne::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
       background:linear-gradient(90deg,transparent,rgba(200,211,232,.06),transparent);animation:reflet 1.2s ease-in-out infinite;}
     @media (prefers-reduced-motion:reduce){[data-gabarit] .carte-ind::after,[data-gabarit] .indices-ligne::after{display:none;}}
+    /* 26/12/2026 (audit) : hors de l'accueil, les indices tiennent sur une ligne. */
+    .compacte .carte-indices{display:block;margin-top:0}
+    .compacte .carte-indices>.carte-ind{display:none}
+    .compacte .indices-ligne{display:flex;border:0;background:none;padding:0}
+    .compacte .entete-etat>*:first-child,.compacte .entete-etat>.btn-maj{display:none!important}
     .carte-indices{flex-basis:100%;width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px;margin-top:8px}
     @media(max-width:640px){.detail-grid{grid-template-columns:minmax(0,1fr)!important;}}
     /* ⚠️ GABARIT À PANNEAUX DE LA FICHE — 20/10/2026, sur captures d'Abd
@@ -1112,6 +1117,7 @@ async function fetchChart(sym, range) {
       const cutoff = new Date();
       cutoff.setDate(cutoff.getDate() - days);
       filtered = local.filter(c => new Date(c.d) >= cutoff);
+      if (filtered.length < 5) filtered = local.slice(-20);
     }
     if (filtered.length >= 5) {
       let prevClose = null;
@@ -2194,7 +2200,7 @@ const BandeauOffre = ({
     }
   }, texteOffre(o, cours)), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 4
     }
@@ -2314,7 +2320,7 @@ const InfoCellule = ({
     style: {
       display: "block",
       textTransform: "none",
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#c8d3e8",
       lineHeight: 1.45,
       margin: "4px 0 2px",
@@ -2597,7 +2603,7 @@ const Delta = ({
 }) => {
   if (d == null || isNaN(d)) return React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       padding: "1px 5px",
       borderRadius: 3,
       background: "#8892a415",
@@ -2609,7 +2615,7 @@ const Delta = ({
   const c = d > 0 ? "#00e5a0" : d < 0 ? "#ff4f5a" : "#8892a4";
   return React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       padding: "1px 5px",
       borderRadius: 3,
       background: `${c}15`,
@@ -2689,7 +2695,7 @@ const CarteIndices = ({
     minWidth: 0
   };
   const etiquette = {
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     letterSpacing: 1.2,
     textTransform: "uppercase"
@@ -2891,7 +2897,7 @@ const CarteIndices = ({
     }
   }, "MASI"), masi.asof && React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "s\xE9ance du ", jj(masi.asof)), React.createElement("button", {
@@ -2899,7 +2905,7 @@ const CarteIndices = ({
     title: "Graphique du MASI",
     style: {
       marginLeft: "auto",
-      fontSize: 10,
+      fontSize: 11,
       padding: "2px 8px",
       minHeight: 0,
       borderRadius: 3,
@@ -2912,7 +2918,7 @@ const CarteIndices = ({
   }, "\uD83D\uDCC8 Graphique"), masi.stale && React.createElement("span", {
     title: `Indice de la séance du ${masi.asof || "?"} — la source ne l'a pas rafraîchi`,
     style: {
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: 700,
       color: "#ffd740",
       border: "1px solid rgba(255,215,64,.45)",
@@ -2988,7 +2994,7 @@ const CarteIndices = ({
     title: `Le MASI 20 affiché porte la séance du ${m20.asof}, alors que les cours publiés portent celle du ${masi.asof}.`,
     style: {
       color: "#ff8f00",
-      fontSize: 10
+      fontSize: 11
     }
   }, "\u26A0 ", jj(m20.asof))), React.createElement("div", {
     style: {
@@ -3156,7 +3162,7 @@ const RSIGauge = ({
   if (value == null || !isFinite(value)) return React.createElement("div", {
     style: {
       textAlign: "center",
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       padding: "18px 6px"
     }
@@ -3164,7 +3170,7 @@ const RSIGauge = ({
     id: "rsi"
   }, "RSI (14)"), " indisponible", React.createElement("br", null), React.createElement("span", {
     style: {
-      fontSize: 9
+      fontSize: 11
     }
   }, "moins de 15 s\xE9ances cot\xE9es"));
   const v = Math.min(100, Math.max(0, value));
@@ -3232,7 +3238,7 @@ const RSIGauge = ({
     fontFamily: "var(--font)"
   }, label)), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: -6
     }
@@ -3309,7 +3315,7 @@ const RedFlags = ({
   }, "\u25CF ", x.raison), React.createElement("span", {
     style: {
       color: "#8892a4",
-      fontSize: 10
+      fontSize: 11
     }
   }, " \xB7 ", x.theme)), React.createElement("div", {
     style: {
@@ -3322,18 +3328,18 @@ const RedFlags = ({
   }, "\u2014 ", x.seuil)), x.source && React.createElement("div", {
     style: {
       color: "#8892a4",
-      fontSize: 10
+      fontSize: 11
     }
   }, x.source)))), a.evaluable && (a.non_evalues || []).length > 0 && React.createElement("div", {
     style: {
       color: "#8892a4",
-      fontSize: 10,
+      fontSize: 11,
       marginTop: 8
     }
   }, "Non \xE9valu\xE9, faute de ratio calcul\xE9 sur les comptes : ", a.non_evalues.join(", "), "."), a.evaluable && React.createElement("div", {
     style: {
       color: "#8892a4",
-      fontSize: 10,
+      fontSize: 11,
       marginTop: 6
     }
   }, "Source : ", a.source || "non précisée", a.date ? ` · calculés le ${dateFr(a.date)}` : "", "."), React.createElement(DetteDepuis, {
@@ -3341,7 +3347,7 @@ const RedFlags = ({
   }), React.createElement("div", {
     style: {
       color: "#8892a4",
-      fontSize: 10,
+      fontSize: 11,
       marginTop: 6
     }
   }, "Information seulement : ces alertes n'entrent pas dans le Score BVC.")));
@@ -3553,7 +3559,7 @@ const SignauxTechniques = ({
       title: e.cause,
       style: {
         flexBasis: "100%",
-        fontSize: 10,
+        fontSize: 11,
         color: "#ffd740",
         paddingLeft: 22
       }
@@ -3577,14 +3583,14 @@ const SignauxTechniques = ({
     }
   }, React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase"
     }
   }, "Signaux techniques"), React.createElement("span", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#ffd740",
       border: "1px solid rgba(255,215,64,.4)",
       borderRadius: 3,
@@ -3638,7 +3644,7 @@ const SignauxTechniques = ({
     }
   }, "force sur 6 mois : mieux que ", Math.round(v2.rang_mom120 * 100), " % de la cote")), ligne("cassure", !!v2.cassure_recente), ligne("surachat", !!v2.surachat_recent), ligne(reg && !reg.tendance ? "pullback_off" : "pullback_on", !!v2.pullback), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 6
     }
@@ -3687,7 +3693,7 @@ const LegendeSR = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: .6,
       textTransform: "uppercase",
@@ -3715,7 +3721,7 @@ const LegendeSR = ({
     }
   }, fmtPrixFR(L.niveau)), srSuite(L, nom === "Support", an))), React.createElement("div", {
     style: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 2
     }
@@ -4353,7 +4359,7 @@ const LegendeFigures = ({
     }
   }, React.createElement("span", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: .6,
       textTransform: "uppercase"
@@ -4455,7 +4461,7 @@ const LegendeFigures = ({
     }
   }, nbPassees, " figure", nbPassees > 1 ? "s" : "", " pass\xE9e", nbPassees > 1 ? "s" : "", " (invalid\xE9e", nbPassees > 1 ? "s" : "", " ou expir\xE9e", nbPassees > 1 ? "s" : "", ") masqu\xE9e", nbPassees > 1 ? "s" : "", "."), React.createElement("div", {
     style: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 2
     }
@@ -4465,7 +4471,7 @@ const LegendeFigures = ({
     "aria-pressed": !passees,
     style: {
       ...lien,
-      fontSize: 10
+      fontSize: 11
     }
   }, passees ? "Masquer" : "Afficher", " les figures pass\xE9es (", nbPassees, ")"));
 };
@@ -5106,7 +5112,7 @@ const StockChart = ({
       color: on ? c : "#8892a4",
       padding: "2px 8px",
       borderRadius: 3,
-      fontSize: 10,
+      fontSize: 11,
       cursor: "pointer",
       fontFamily: "var(--font)"
     }
@@ -5128,7 +5134,7 @@ const StockChart = ({
     }
   }, React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "P\xC9RIODE"), ["5J", "1M", "3M", "6M", "1A", "3A", "TOUT"].map(p => React.createElement("button", {
@@ -5141,7 +5147,7 @@ const StockChart = ({
       color: period === p ? "#4db8ff" : "#8892a4",
       padding: "2px 8px",
       borderRadius: 3,
-      fontSize: 10,
+      fontSize: 11,
       cursor: "pointer",
       fontFamily: "var(--font)"
     }
@@ -5223,20 +5229,20 @@ const StockChart = ({
   }, plein ? "⤡ RÉDUIRE" : "⤢ AGRANDIR"), React.createElement("span", {
     style: {
       marginLeft: "auto",
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, isLive && React.createElement("span", {
     style: {
       color: "#00e5a0"
     }
-  }, "\u25CF "), "RSI", meta(r).asof ? ` au ${jjmm(meta(r).asof)}` : "", ":", (r.rsi ?? r.rsi14) != null ? (r.rsi ?? r.rsi14).toFixed(0) : "—", " \xB7 MA20:", r.ma20 ? px(r.ma20) : "—", " \xB7 MA50:", r.ma50 ? px(r.ma50) : "—", " \xB7 MA200:", r.ma200 ? px(r.ma200) : "—")), showFib && React.createElement("div", {
+  }, "\u25CF "), "RSI", meta(r).asof ? ` au ${jjmm(meta(r).asof)}` : "", ":", (r.rsi ?? r.rsi14) != null ? (r.rsi ?? r.rsi14).toFixed(0) : "—", " \xB7 MA20:", r.ma20 ? px(r.ma20) : "—", r.ma20 && r.ma20_du ? ` (20 clôtures depuis le ${jjmm(r.ma20_du)})` : "", " \xB7 MA50:", r.ma50 ? px(r.ma50) : "—", " \xB7 MA200:", r.ma200 ? px(r.ma200) : "—")), showFib && React.createElement("div", {
     style: {
       display: "flex",
       gap: 8,
       alignItems: "center",
       flexWrap: "wrap",
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 6
     }
@@ -5251,7 +5257,7 @@ const StockChart = ({
       setFibAncres(null);
     },
     style: {
-      fontSize: 10,
+      fontSize: 11,
       padding: "1px 6px",
       borderRadius: 3,
       border: "1px solid #1a2540",
@@ -5278,7 +5284,7 @@ const StockChart = ({
     onClick: () => changePeriod("TOUT"),
     style: {
       marginLeft: "auto",
-      fontSize: 10,
+      fontSize: 11,
       padding: "2px 8px",
       borderRadius: 3,
       border: "1px solid rgba(77,184,255,.4)",
@@ -5309,7 +5315,7 @@ const StockChart = ({
     }
   })), React.createElement("div", {
     style: {
-      fontSize: 8,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       marginTop: 2
@@ -5344,7 +5350,7 @@ const StockChart = ({
     choisir: id => setFigFocus(f => f === id ? null : id)
   }), etat === "ok" && React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 4
     }
@@ -5389,7 +5395,7 @@ const TickerTape = ({
   }, React.createElement("span", {
     style: {
       color: "#2a3550",
-      fontSize: 8
+      fontSize: 11
     }
   }, "\u25C6"), React.createElement("span", {
     style: {
@@ -5604,7 +5610,7 @@ const Menu = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1.2,
       textTransform: "uppercase",
@@ -5640,7 +5646,7 @@ const Menu = ({
       color: "#080d1a",
       borderRadius: 8,
       padding: "0 6px",
-      fontSize: 10
+      fontSize: 11
     }
   }, lib[v.id].badge)), React.createElement("span", {
     style: {
@@ -5815,7 +5821,7 @@ const Tuile = ({
     }
   }, tk(r)), (image || r.name !== tk(r)) && React.createElement("div", {
     style: image ? {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       ...coupe
     } : {
@@ -5867,7 +5873,7 @@ const Tuile = ({
   }, chg == null ? "—" : `${chg > 0 ? "+" : ""}${fmt(chg)} %`)), !ligne && !score && chg != null && peuEchange(r) && React.createElement("div", {
     className: "peu-echange",
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 4
     }
@@ -6106,7 +6112,7 @@ const Accueil = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#00e5a0",
       letterSpacing: 1.4,
       textTransform: "uppercase",
@@ -6247,7 +6253,7 @@ const EtatService = () => {
     marginBottom: 14
   };
   const etiq = {
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     letterSpacing: 1.2,
     textTransform: "uppercase",
@@ -6582,7 +6588,7 @@ const Header = ({
       whiteSpace: "nowrap"
     }
   }, libelleDonnees(h)))), React.createElement("div", {
-    className: "entete-suite",
+    className: "entete-suite" + (tab === "accueil" ? "" : " compacte"),
     style: {
       ...fond,
       padding: "10px 20px 12px"
@@ -6597,14 +6603,14 @@ const Header = ({
     }
   }, badge, actualiser, majMsg && React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: majMsg.neuf ? "#00e5a0" : "#8892a4",
       whiteSpace: "nowrap"
     }
   }, majMsg.texte), fetchErr && React.createElement("span", {
     role: "status",
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#ff4f5a"
     }
   }, fetchErr === "rafraichissement" ? "⚠ Rafraîchissement impossible — dernières données chargées conservées" : "⚠ Données indisponibles, réessayez")), masi ? React.createElement(CarteIndices, {
@@ -6673,7 +6679,7 @@ const Header = ({
       borderRadius: "50%",
       width: 16,
       height: 16,
-      fontSize: 9,
+      fontSize: 11,
       fontWeight: 700,
       display: "flex",
       alignItems: "center",
@@ -6770,7 +6776,7 @@ const Heatmap = ({
     }
   }, React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -6778,12 +6784,12 @@ const Heatmap = ({
     }
   }, sec.name), sec.avgChg !== 0 && React.createElement("span", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: sec.avgChg > 0 ? "#00e5a0" : "#ff4f5a"
     }
   }, sec.avgChg > 0 ? "▲" : "▼", " ", fmt(Math.abs(sec.avgChg)), " % moy."), React.createElement("span", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, sec.rows.length, "\xD7")), React.createElement("div", {
@@ -6825,7 +6831,7 @@ const Heatmap = ({
       }
     }, tk(r)), React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "rgba(200,211,232,.7)",
         marginBottom: 1
       }
@@ -6839,7 +6845,7 @@ const Heatmap = ({
   }))))), React.createElement("div", {
     style: {
       marginTop: 12,
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       borderTop: "1px solid #0d1829",
       paddingTop: 8
@@ -7052,7 +7058,7 @@ const Ranking = ({
     key: g,
     onClick: () => setGroup(g),
     style: {
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: 600,
       padding: "3px 10px",
       borderRadius: 3,
@@ -7070,7 +7076,7 @@ const Ranking = ({
       setRsiZone(null);
     },
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#c8d3e8",
       border: "1px solid #2a3550",
       borderRadius: 3,
@@ -7107,7 +7113,7 @@ const Ranking = ({
       URL.revokeObjectURL(url);
     },
     style: {
-      fontSize: 10,
+      fontSize: 11,
       padding: "3px 10px",
       borderRadius: 3,
       border: "1px solid #4db8ff40",
@@ -7127,7 +7133,7 @@ const Ranking = ({
     }
   }, React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: .5,
       marginRight: 2
@@ -7142,7 +7148,7 @@ const Ranking = ({
       "aria-pressed": on,
       title: p.id === "nc" ? "Score BVC non calculé (partiel ou non calculable)" : `Score BVC ${p.plage}`,
       style: {
-        fontSize: 10,
+        fontSize: 11,
         padding: "3px 10px",
         borderRadius: 12,
         border: `1px solid ${on ? p.c : p.c + "35"}`,
@@ -7169,7 +7175,7 @@ const Ranking = ({
   }), React.createElement("span", {
     style: {
       marginLeft: 8,
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: .5
     }
@@ -7181,7 +7187,7 @@ const Ranking = ({
     "aria-pressed": rsiZone === z,
     "aria-label": aria,
     style: {
-      fontSize: 10,
+      fontSize: 11,
       padding: "3px 10px",
       borderRadius: 12,
       border: `1px solid ${rsiZone === z ? c : c + "35"}`,
@@ -7276,7 +7282,7 @@ const Ranking = ({
       title: TITRES_COLONNE[h],
       style: {
         padding: "8px 8px",
-        fontSize: 10,
+        fontSize: 11,
         color: on ? "#00e5a0" : "#8892a4",
         textAlign: DROITE.has(h) ? "right" : "left",
         letterSpacing: .4,
@@ -7292,7 +7298,7 @@ const Ranking = ({
       className: "cours-libelle",
       title: lcMarche.texte,
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4",
         letterSpacing: 0,
         fontWeight: 400
@@ -7301,7 +7307,7 @@ const Ranking = ({
       id: "cours_seance"
     }, lcMarche.court)), h === "RSI" && seanceRSI && React.createElement("div", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4",
         letterSpacing: 0,
         fontWeight: 400
@@ -7309,7 +7315,7 @@ const Ranking = ({
     }, "au ", jjmm(seanceRSI)), h === "SCORE BVC" && semaineCommune && React.createElement("div", {
       className: "semaine-score",
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4",
         letterSpacing: 0,
         fontWeight: 400
@@ -7319,7 +7325,7 @@ const Ranking = ({
     }, "sem. au ", jjmm(semaineCommune))), h === "SCORE BVC" && React.createElement("div", {
       className: "mobile-seul",
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4",
         letterSpacing: 0,
         fontWeight: 400
@@ -7405,7 +7411,7 @@ const Ranking = ({
     }, React.createElement("span", {
       className: "marqueur-offre",
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#ffb74d",
         border: "1px solid rgba(255,143,0,.5)",
         background: "rgba(255,143,0,.10)",
@@ -7420,7 +7426,7 @@ const Ranking = ({
       actif: true
     }, React.createElement("span", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#8892a4",
         border: "1px solid #1a2540",
         borderRadius: 2,
@@ -7476,7 +7482,7 @@ const Ranking = ({
       r: r
     }), r.live && React.createElement("span", {
       style: {
-        fontSize: 8,
+        fontSize: 11,
         color: "#00e5a0",
         marginLeft: 3,
         verticalAlign: "super"
@@ -7495,7 +7501,7 @@ const Ranking = ({
       }
     }, variation, plus && r.reference != null && React.createElement("div", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4",
         fontWeight: 400,
         whiteSpace: "nowrap"
@@ -7535,7 +7541,7 @@ const Ranking = ({
         title: bas ? "Moins de 100 000 DH échangés : la confiance est plafonnée à 2 sur 5." : ""
       }, nombreInsecable(volumeCourt(r))), dh != null && v ? React.createElement("div", {
         style: {
-          fontSize: 9.5,
+          fontSize: 11,
           color: "#8892a4"
         }
       }, v.toLocaleString("fr-FR").replace(/\u202f|,/g, " "), " titres") : null);
@@ -7603,7 +7609,7 @@ const Ranking = ({
         ap = ((s.facteurs || {}).moyennes_mobiles || {}).apres_reprise;
       return typeof s.couverture_pct === "number" && s.couverture_pct < 100 ? React.createElement("div", {
         style: {
-          fontSize: 9.5,
+          fontSize: 11,
           color: "#ffd740",
           marginTop: 2,
           whiteSpace: "nowrap"
@@ -7615,7 +7621,7 @@ const Ranking = ({
       }, `couv. ${s.couverture_pct} %`)) : null;
     })(), vBVC != null && semR && semaineCommune && semR !== semaineCommune && React.createElement("div", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#ffd740",
         marginTop: 2,
         whiteSpace: "nowrap"
@@ -7848,7 +7854,7 @@ const ClassementPER = ({
   }) => React.createElement("span", {
     title: l.anterieur ? "Cours de plus de sept jours : ce PER n'entre pas dans la médiane du secteur" : "Cours de moins de sept jours",
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: l.anterieur ? "#ffd740" : "#8892a4",
       whiteSpace: "nowrap"
     }
@@ -7866,7 +7872,7 @@ const ClassementPER = ({
   });
   const th = {
     padding: "8px 8px",
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     textAlign: "left",
     letterSpacing: .4,
@@ -8071,7 +8077,7 @@ const ClassementPER = ({
     }, tk(r)), nco && React.createElement("span", {
       title: `Titre peu échangé : ${nco.motif || ""} — le cours, donc le PER, peut sauter d'une séance à l'autre`,
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#8892a4",
         border: "1px solid #2a3550",
         borderRadius: 2,
@@ -8089,7 +8095,7 @@ const ClassementPER = ({
       }
     }, r.name), React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, l.secteur || "secteur inconnu")), React.createElement("td", {
@@ -8108,7 +8114,7 @@ const ClassementPER = ({
     }, nf(l.pe), r.bpa_reserve && React.createElement("span", {
       title: `Réserve sur le BPA : ${r.bpa_reserve}`,
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#ff8f00",
         marginLeft: 3,
         cursor: "help"
@@ -8116,13 +8122,13 @@ const ClassementPER = ({
     }, "\u26A0")), React.createElement("div", {
       className: "per-mobile",
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, "BPA ", nf(l.bpa, 2)), !tous2025 && React.createElement("div", {
       className: "per-mobile",
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, l.base && l.base.startsWith("12") ? "12 mois" : l.base || "—")), React.createElement("td", {
@@ -8183,13 +8189,13 @@ const ClassementPER = ({
       }
     }, nf(M.med)), React.createElement("div", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, "n=", M.n, " \xB7 ", ecart >= 0 ? "+" : "−", nf(Math.abs(ecart), 0), " %")) : React.createElement("div", {
       title: `Moins de ${minSecteur} PER classés dans le secteur : pas de médiane`,
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, "n=", M.n, React.createElement("br", null), "trop peu")));
@@ -8281,7 +8287,7 @@ const ClassementPER = ({
   }, "Aucun.")), React.createElement("div", {
     style: {
       marginTop: 10,
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       lineHeight: 1.6
     }
@@ -8305,7 +8311,7 @@ const SourceCotation = ({
     h = l.horodatage_utc;
   return React.createElement("span", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, h && React.createElement(React.Fragment, null, "obs. ", h.slice(8, 10), "/", h.slice(5, 7), " ", h.slice(11, 16), " UTC"), d && React.createElement(React.Fragment, null, " \xB7 ", d), u && React.createElement(React.Fragment, null, " \xB7 ", React.createElement("a", {
@@ -8515,7 +8521,7 @@ const Kpi = ({
   }
 }, React.createElement("div", {
   style: {
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     letterSpacing: .8,
     textTransform: "uppercase"
@@ -8535,7 +8541,7 @@ const Kpi = ({
   }
 }, sous), enfant, React.createElement("div", {
   style: {
-    fontSize: 9.5,
+    fontSize: 11,
     color: "#8892a4",
     marginTop: "auto",
     paddingTop: 4,
@@ -8648,7 +8654,7 @@ const VueSecteurs = ({
   }, s.nom, " ", React.createElement("span", {
     style: {
       color: "#8892a4",
-      fontSize: 10.5
+      fontSize: 11
     }
   }, s.n, " t.")), React.createElement("span", {
     className: "tdb-num",
@@ -8681,7 +8687,7 @@ const VueSecteurs = ({
     }
   }, sgp(s.med))))), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 8,
       lineHeight: 1.5
@@ -8800,7 +8806,7 @@ const FourchetteMasi = ({
     key: l
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       display: "flex",
       alignItems: "center",
@@ -8818,7 +8824,7 @@ const FourchetteMasi = ({
     }
   }, nfr(x)), React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, h ? `à ${h}` : l === "Plus haut" || l === "Plus bas" ? "heure hors de la série" : "\u00a0")))));
@@ -8902,7 +8908,7 @@ const NivBarre = ({
       display: "flex",
       justifyContent: "space-between",
       gap: "0 8px",
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#c8d3e8",
       marginTop: 3,
       flexWrap: "wrap",
@@ -8932,7 +8938,7 @@ const LegendeNiv = ({
     display: "flex",
     gap: "2px 12px",
     flexWrap: "wrap",
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     margin: "2px 0 4px"
   }
@@ -9041,7 +9047,7 @@ const CarteConstat = ({
   }
 }, React.createElement("div", {
   style: {
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     letterSpacing: .8,
     textTransform: "uppercase"
@@ -9106,7 +9112,7 @@ const constatsVisuels = s => {
     minWidth: 0
   };
   const titreCadre = {
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     letterSpacing: .8,
     textTransform: "uppercase",
@@ -9148,7 +9154,7 @@ const constatsVisuels = s => {
     style: titreCadre
   }, "MASI \u2014 niveaux mesur\xE9s"), nm.seance_bas != null && nm.seance_haut != null && React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "s\xE9ance ", React.createElement("span", {
@@ -9162,7 +9168,7 @@ const constatsVisuels = s => {
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#c8d3e8",
       marginBottom: 2
     }
@@ -9190,7 +9196,7 @@ const constatsVisuels = s => {
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#c8d3e8",
       marginBottom: 2
     }
@@ -9431,7 +9437,7 @@ const SeanceDetail = ({
   };
   const tete = {
     ...cel,
-    fontSize: 10,
+    fontSize: 11,
     color: "#8892a4",
     textTransform: "uppercase",
     letterSpacing: .6,
@@ -9461,14 +9467,14 @@ const SeanceDetail = ({
   }, codeDe(r.symbol)), " ", React.createElement("span", {
     style: {
       color: "#8892a4",
-      fontSize: 10.5
+      fontSize: 11
     }
   }, r.name), meta(r).reprise_recente && React.createElement("span", {
     title: "Reprise de cotation r\xE9cente : la r\xE9f\xE9rence a \xE9t\xE9 fix\xE9e par l'autorit\xE9 de march\xE9, cette variation ne se compare pas aux autres.",
     style: {
       color: "#ffd740",
       marginLeft: 5,
-      fontSize: 10
+      fontSize: 11
     }
   }, "\u26A0 reprise")), React.createElement("span", {
     className: "tdb-num",
@@ -9488,7 +9494,7 @@ const SeanceDetail = ({
   }, sgp(r.chg)), " ", React.createElement("span", {
     style: {
       color: "#8892a4",
-      fontSize: 10.5
+      fontSize: 11
     }
   }, r.echange_dh != null ? montantCourt(r.echange_dh) : "—"))));
   return React.createElement("div", {
@@ -9516,7 +9522,7 @@ const SeanceDetail = ({
     }
   }, "Tableau de bord de la s\xE9ance du ", jma(b.seance)), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "Chaque visuel porte sa source et sa date. Les cartes d\xE9crivent le march\xE9 entier, jamais filtr\xE9es.")), filtre ? React.createElement("button", {
@@ -9527,7 +9533,7 @@ const SeanceDetail = ({
     "aria-hidden": "true"
   }, "\u2715")) : rel.ok && React.createElement("span", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "Un secteur ou une tranche filtre les visuels par titre.")), filtre && React.createElement("button", {
@@ -9693,7 +9699,7 @@ const SeanceDetail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: .6,
       textTransform: "uppercase",
@@ -9783,7 +9789,7 @@ const SeanceDetail = ({
     }, "/", x.n)) : x.n));
   })), filtre && filtre.type === "secteur" && React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 6
     }
@@ -9893,7 +9899,7 @@ const SeanceDetail = ({
   }, "MASI"), React.createElement("div", {
     className: "niv-vol",
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       lineHeight: 1.4
     }
@@ -9943,7 +9949,7 @@ const SeanceDetail = ({
   }, x.nom, " ", React.createElement("span", {
     style: {
       color: "#8892a4",
-      fontSize: 10.5
+      fontSize: 11
     }
   }, x.ticker)), React.createElement("span", {
     className: "tdb-num",
@@ -9992,7 +9998,7 @@ const SeanceDetail = ({
     }
   }, x.titre))), (dep.autres_emetteurs || []).length > 0 && React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 6
     }
@@ -10051,7 +10057,7 @@ const Lecture = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -10124,7 +10130,7 @@ const ChiffresCles = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: .8,
       textTransform: "uppercase"
@@ -10160,7 +10166,7 @@ const ASurveiller = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#00e5a0",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -10179,7 +10185,7 @@ const ASurveiller = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: .8,
       margin: "6px 0 4px"
@@ -10197,7 +10203,7 @@ const ASurveiller = ({
     key: x,
     style: {
       textAlign: "left",
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       fontWeight: 400,
       letterSpacing: .6,
@@ -10394,7 +10400,7 @@ const Briefing = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -10558,7 +10564,7 @@ const Briefing = ({
   }, React.createElement("span", null, detail ? "MASQUER LE DÉTAIL DE LA SÉANCE" : "VOIR LE DÉTAIL DE LA SÉANCE", React.createElement("span", {
     style: {
       display: "block",
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: 400,
       letterSpacing: .3,
       color: "#8892a4",
@@ -10596,7 +10602,7 @@ const Briefing = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -10612,7 +10618,7 @@ const Briefing = ({
     key: t
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 6
     }
@@ -10633,7 +10639,7 @@ const Briefing = ({
     style: {
       color: "#ffd740",
       marginLeft: 5,
-      fontSize: 10
+      fontSize: 11
     }
   }, "\u26A0 reprise")), React.createElement("span", {
     style: {
@@ -10650,7 +10656,7 @@ const Briefing = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -10688,7 +10694,7 @@ const Briefing = ({
     }
   }, x.titre), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       display: "flex",
       gap: 8,
@@ -10808,7 +10814,7 @@ const MarchesMondiaux = () => {
     l: l
   }))))))), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "Source : TradingView (scanner public), relev\xE9 le ", heure(d.releve_utc), ". Sous chaque valeur : l'heure de l'observation, le diff\xE9r\xE9 que la source d\xE9clare, et un lien pour la v\xE9rifier chez elle. Contexte seulement : n'entre pas dans le Score BVC."));
@@ -10858,7 +10864,7 @@ const ScoreBVC = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase"
@@ -10960,7 +10966,7 @@ const ScoreBVC = ({
       }
     })), React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4",
         marginTop: 2,
         overflowWrap: "anywhere"
@@ -10968,7 +10974,7 @@ const ScoreBVC = ({
     }, f.mesure, k === "momentum" && f.mesure && s.semaine && s.semaine.fin ? ` — RSI de la semaine close (${jjmm(s.semaine.fin)}), utilisé par le score` : ""));
   }), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 8,
       lineHeight: 1.5
@@ -10999,7 +11005,7 @@ const ScoreBVC = ({
   }, "\u25A0"), " gris = 0 point.")), s.version && React.createElement("div", {
     style: {
       marginTop: 8,
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "formule ", s.version));
@@ -11042,7 +11048,7 @@ const RisqueMesure = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase"
@@ -11053,7 +11059,7 @@ const RisqueMesure = ({
     }
   }, "(1 an)")), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "nos chandelles \xB7 ", React.createElement(DateChiffre, {
@@ -11067,7 +11073,7 @@ const RisqueMesure = ({
     }
   }, q.motif.texte, ".") : React.createElement(React.Fragment, null, motifAn && React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       lineHeight: 1.5,
       marginBottom: 7
@@ -11089,7 +11095,7 @@ const RisqueMesure = ({
       }
     }, React.createElement("div", {
       style: {
-        fontSize: 8,
+        fontSize: 11,
         color: "#8892a4",
         marginBottom: 2,
         textTransform: "uppercase"
@@ -11104,7 +11110,7 @@ const RisqueMesure = ({
       }
     }, ok ? val(m) : lex("—")), React.createElement("div", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: ok ? "#8892a4" : "#8892a4",
         marginTop: 1,
         lineHeight: 1.4
@@ -11112,7 +11118,7 @@ const RisqueMesure = ({
     }, ok ? React.createElement(React.Fragment, null, detail(m), React.createElement("br", null), per(m)) : m && m.motif || "non calculé"));
   }))), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 9,
       lineHeight: 1.5
@@ -11227,7 +11233,7 @@ const DernierSemestre = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase"
@@ -11238,7 +11244,7 @@ const DernierSemestre = ({
     }
   }, q.pt || q.p)), React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, releve ? `${q.u} · contre ${q.a}` : `contre ${q.a}`)), !releve ? React.createElement("div", {
@@ -11255,7 +11261,7 @@ const DernierSemestre = ({
     t: c.motif
   })) : React.createElement(React.Fragment, null, " \u2014 ", q.vide), c.motif_source && React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 4,
       overflowWrap: "anywhere"
@@ -11270,7 +11276,7 @@ const DernierSemestre = ({
   }, React.createElement("thead", null, React.createElement("tr", {
     style: {
       color: "#8892a4",
-      fontSize: 10
+      fontSize: 11
     }
   }, React.createElement("th", {
     style: {
@@ -11355,7 +11361,7 @@ const DernierSemestre = ({
     }
   }, nfr(x.valeur, 1)), " ", x.unite === "MDH" ? "millions de DH" : x.unite)), (c.lignes || []).some(l => l.variation_pct == null && l.variation_motif && l.unite !== "%") && React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 4
     }
@@ -11373,7 +11379,7 @@ const DernierSemestre = ({
       borderRadius: 4,
       background: "rgba(255,143,0,.08)",
       border: "1px solid rgba(255,143,0,.3)",
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#ffcc80",
       lineHeight: 1.45
     }
@@ -11385,7 +11391,7 @@ const DernierSemestre = ({
     t: x.texte
   }), (x.source || x.page) && React.createElement("div", {
     style: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 2
     }
@@ -11396,7 +11402,7 @@ const DernierSemestre = ({
   }))))), (c.precisions || []).length > 0 && React.createElement("details", {
     style: {
       marginTop: 8,
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       lineHeight: 1.45
     }
@@ -11419,7 +11425,7 @@ const DernierSemestre = ({
     t: x.texte
   })))), React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 9,
       lineHeight: 1.5
@@ -11478,14 +11484,14 @@ const ASavoir = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase"
     }
   }, "\xC0 savoir"), React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "pour bien lire les chiffres", liste.length ? ` · ${liste.length} fait${liste.length > 1 ? "s" : ""}` : "")), liste.length === 0 ? React.createElement("div", {
@@ -11524,7 +11530,7 @@ const ASavoir = ({
     }
   }, f.titre), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#aab4c8",
       lineHeight: 1.45
     }
@@ -11534,14 +11540,14 @@ const ASavoir = ({
   })), f.historique && React.createElement("div", {
     className: "historique-predecesseur",
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#aab4c8",
       lineHeight: 1.45,
       marginTop: 3
     }
   }, "Historique de ", f.historique.nom, " (", f.historique.ticker, "), non rattach\xE9 \xE0 cette valeur : ", f.historique.seances ? `${f.historique.seances} séances du ${dateFait(f.historique.du)} au ${dateFait(f.historique.au)}, dernière clôture ${px(f.historique.derniere_cloture)} DH` : "cours non conservés", f.historique.etats_financiers ? ` ; ses comptes sont dans le pli « États financiers de ${f.historique.nom} (${f.historique.ticker}), avant la fusion »` : "", "."), React.createElement("div", {
     style: {
-      fontSize: 9.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 3,
       lineHeight: 1.4
@@ -11727,7 +11733,7 @@ const EfSource = ({
   }
 }, " \u2014 imprim\xE9 : ", s.imprime)));
 const EF_TITRE = {
-  fontSize: 10,
+  fontSize: 11,
   color: "#8892a4",
   letterSpacing: 1,
   textTransform: "uppercase"
@@ -12016,7 +12022,7 @@ const EtatsFinanciers = ({
   }))), React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", {
     className: "ef-lib",
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "millions de DH", e.perimetre === "consolide" ? " · consolidé" : e.perimetre === "social" ? " · comptes sociaux" : ""), P.map(p => React.createElement("th", {
@@ -12070,7 +12076,7 @@ const EtatsFinanciers = ({
     }, vg)));
   }))])))), React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 6,
       lineHeight: 1.5
@@ -12195,7 +12201,7 @@ const EtatsFinanciers = ({
     }
   }, x))), React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 9,
       lineHeight: 1.5
@@ -12434,7 +12440,7 @@ const IndicateursMetier = ({
     }, n, pr.map(x => React.createElement("div", {
       key: x,
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, x))), E.map((e, i) => React.createElement("td", {
@@ -12509,7 +12515,7 @@ const TickerNews = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       marginBottom: 10,
@@ -12545,12 +12551,12 @@ const TickerNews = ({
     }
   }, React.createElement("span", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, a.source), React.createElement("span", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       marginLeft: "auto"
     }
@@ -12626,7 +12632,7 @@ const SourcesRatios = ({
   return l.length ? React.createElement("div", {
     className: "sources-ratios",
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       lineHeight: 1.5,
       marginTop: 8
@@ -12769,7 +12775,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       marginBottom: 6,
@@ -12779,7 +12785,7 @@ const Detail = ({
     r: r
   }), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 6
     }
@@ -12825,11 +12831,7 @@ const Detail = ({
     style: {
       color: "#ffb74d"
     }
-  }, "\u25A8 GAP"), " \xA0 | ", React.createElement("span", {
-    style: {
-      color: "#00e5a0"
-    }
-  }, "\u25CF"), " IDBourse / M\xE9dias24"));
+  }, "\u25A8 GAP")));
   return React.createElement("div", {
     ref: refFiche,
     className: "fiche-gabarit fiche-groupee"
@@ -12862,7 +12864,7 @@ const Detail = ({
   }), detSearch && React.createElement("button", {
     onClick: () => setDetSearch(""),
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       border: "none",
       background: "transparent"
@@ -12893,7 +12895,7 @@ const Detail = ({
         color: a ? ds.fg : "#8892a4",
         padding: "2px 7px",
         borderRadius: 3,
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: a ? 700 : 400,
         transition: "all .15s"
       }
@@ -12962,7 +12964,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase"
@@ -12973,7 +12975,7 @@ const Detail = ({
     }
   }, "comptes publi\xE9s")), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "d\xE9p\xF4ts AMMC \xB7 calcul\xE9 le ", (r.ratios_publies.calcule_le || "").split("-").reverse().join("/"))), React.createElement("div", {
@@ -12995,7 +12997,7 @@ const Detail = ({
       }
     }, React.createElement("div", {
       style: {
-        fontSize: 8,
+        fontSize: 11,
         color: "#8892a4",
         marginBottom: 2,
         textTransform: "uppercase"
@@ -13012,7 +13014,7 @@ const Detail = ({
       }
     }, "sans objet"), React.createElement("div", {
       style: {
-        fontSize: 8,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, "pour ce m\xE9tier")) : React.createElement(React.Fragment, null, React.createElement("div", {
@@ -13023,7 +13025,7 @@ const Detail = ({
       }
     }, x ? `${fmt(x.valeur, 1)}%` : lex("—", "Terme manquant dans les comptes relevés : non calculé.")), x && React.createElement("div", {
       style: {
-        fontSize: 8,
+        fontSize: 11,
         color: "#8892a4"
       }
     }, "au ", x.date.split("-").reverse().join("/"))));
@@ -13057,7 +13059,7 @@ const Detail = ({
     }
   }, React.createElement("div", null, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       marginBottom: 6,
@@ -13078,7 +13080,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 8,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 1
     }
@@ -13092,7 +13094,7 @@ const Detail = ({
     }
   }, r.macd > 0 ? "+" : "", r.macd != null ? fmt(r.macd) : ""), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, positionMACD(r.macd, r.macd_signal))), r.bb_upper != null && React.createElement("div", {
@@ -13103,7 +13105,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 8,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 1
     }
@@ -13111,13 +13113,13 @@ const Detail = ({
     id: "bollinger"
   }, "BB(20,2)")), React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#ffd740",
       fontWeight: 700
     }
   }, px(r.bb_upper)), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, px(r.bb_lower))), r.stoch_k != null && React.createElement("div", {
@@ -13128,7 +13130,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 8,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 1
     }
@@ -13142,7 +13144,7 @@ const Detail = ({
     }
   }, r.stoch_k?.toFixed(0)), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, zoneStoch(r.stoch_k)))), (r.obv != null || r.adx != null) && React.createElement("div", {
@@ -13160,7 +13162,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 8,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 1
     }
@@ -13174,7 +13176,7 @@ const Detail = ({
     }
   }, r.obv > 0 ? "+" : "", (r.obv / 1000).toFixed(0), "K"), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, r.obv > 0 ? "cumul positif" : "cumul négatif")), r.adx != null && React.createElement("div", {
@@ -13185,7 +13187,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 8,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 1
     }
@@ -13199,7 +13201,7 @@ const Detail = ({
     }
   }, r.adx?.toFixed(0), r.adx_pdi != null ? ` +${r.adx_pdi?.toFixed(0)}` : "", r.adx_mdi != null ? `/-${r.adx_mdi?.toFixed(0)}` : ""), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, r.adx > 40 ? "tendance forte" : r.adx > 25 ? "tendance" : r.adx > 20 ? "émergente" : "range", r.adx_pdi > r.adx_mdi ? " ▲" : " ▼")))), React.createElement(RSIGauge, {
@@ -13241,7 +13243,7 @@ const Detail = ({
     }, val), extra && React.createElement("span", {
       style: {
         color: "#8892a4",
-        fontSize: 10
+        fontSize: 11
       }
     }, " ", extra)));
     return React.createElement("div", {
@@ -13250,7 +13252,7 @@ const Detail = ({
       }
     }, React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4",
         letterSpacing: 1,
         marginBottom: 8,
@@ -13266,7 +13268,7 @@ const Detail = ({
       }
     }, React.createElement("div", {
       style: {
-        fontSize: 8.5,
+        fontSize: 11,
         color: "#4db8ff",
         textTransform: "uppercase",
         letterSpacing: .6,
@@ -13281,7 +13283,7 @@ const Detail = ({
       }
     }, React.createElement("div", {
       style: {
-        fontSize: 8.5,
+        fontSize: 11,
         color: "#ffd740",
         textTransform: "uppercase",
         letterSpacing: .6,
@@ -13289,13 +13291,13 @@ const Detail = ({
       }
     }, "Conventionnels \xB7 arithm\xE9tique sur une s\xE9ance"), React.createElement("div", {
       style: {
-        fontSize: 9.5,
+        fontSize: 11,
         color: "#8892a4",
         marginBottom: 5
       }
     }, "Largement employ\xE9s, mais ils ne mesurent rien par eux-m\xEAmes."), L("R2 · R1", `${fr(cv.pivots.r2)} · ${fr(cv.pivots.r1)}`), L("Pivot", fr(cv.pivots.pivot), `séance du ${cv.pivots._seance || "—"}`, "#ffd740"), L("S1 · S2", `${fr(cv.pivots.s1)} · ${fr(cv.pivots.s2)}`)), !cv.pivots && React.createElement("div", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4",
         fontStyle: "italic"
       }
@@ -13369,7 +13371,7 @@ const Detail = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase"
@@ -13386,7 +13388,7 @@ const Detail = ({
     id: "non_verifie"
   }, "non v\xE9rifi\xE9"))), React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4"
     }
   }, "export IDBourse DATA+ du ", r.fwd.asof ? r.fwd.asof.split("-").reverse().join("/") : "—", ", non v\xE9rifi\xE9")), (() => {
@@ -13410,7 +13412,7 @@ const Detail = ({
         }
       }, React.createElement("div", {
         style: {
-          fontSize: 8,
+          fontSize: 11,
           color: "#8892a4",
           marginBottom: 2,
           textTransform: "uppercase"
@@ -13424,7 +13426,7 @@ const Detail = ({
         }
       }, v), React.createElement("div", {
         style: {
-          fontSize: 8,
+          fontSize: 11,
           color: "#8892a4",
           lineHeight: 1.35,
           marginTop: 1,
@@ -13433,7 +13435,7 @@ const Detail = ({
       }, statut));
     })), React.createElement("div", {
       style: {
-        fontSize: 9,
+        fontSize: 11,
         color: "#8892a4",
         marginTop: 9,
         lineHeight: 1.5
@@ -13614,7 +13616,7 @@ const Weights = () => {
     key: h,
     style: {
       padding: "7px 10px",
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       textAlign: "left",
       fontWeight: 500
@@ -13691,7 +13693,7 @@ const Weights = () => {
     }
   }, "De ", pctFr(Math.min(...M.tranches.map(t => t.part_battu_masi_pct))), " % \xE0 ", pctFr(Math.max(...M.tranches.map(t => t.part_battu_masi_pct))), " % selon la tranche, pour ", pctFr(M.base_pct), " % en moyenne. ", M.conclusion.texte), React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       marginTop: 6,
       lineHeight: 1.5
@@ -13829,7 +13831,7 @@ const Guide = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10.5,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -14052,7 +14054,7 @@ const NewsFeed = () => {
   }, label, React.createElement("span", {
     style: {
       marginLeft: 6,
-      fontSize: 10,
+      fontSize: 11,
       opacity: .7
     }
   }, count)))), React.createElement("div", {
@@ -14072,7 +14074,7 @@ const NewsFeed = () => {
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 9,
+      fontSize: 11,
       color: "#8892a4",
       marginBottom: 3,
       textTransform: "uppercase",
@@ -14095,7 +14097,7 @@ const NewsFeed = () => {
     }
   }, React.createElement("span", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       marginRight: 2
@@ -14109,14 +14111,14 @@ const NewsFeed = () => {
       color: ticker === t ? "#00e5a0" : "#8892a4",
       padding: "2px 8px",
       borderRadius: 3,
-      fontSize: 10,
+      fontSize: 11,
       cursor: "pointer",
       transition: "all .15s"
     }
   }, t === "ALL" ? "TOUS" : t)), ticker !== "ALL" && React.createElement("button", {
     onClick: () => setTicker("ALL"),
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#c8d3e8",
       border: "1px solid #2a3550",
       borderRadius: 3,
@@ -14175,7 +14177,7 @@ const NewsFeed = () => {
       }
     }, a.title), React.createElement("span", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4",
         whiteSpace: "nowrap",
         flexShrink: 0
@@ -14200,7 +14202,7 @@ const NewsFeed = () => {
         border: `1px solid ${catColor}30`,
         borderRadius: 3,
         padding: "1px 6px",
-        fontSize: 9,
+        fontSize: 11,
         color: catColor,
         letterSpacing: .5
       }
@@ -14211,13 +14213,13 @@ const NewsFeed = () => {
         border: "1px solid rgba(77,184,255,.25)",
         borderRadius: 3,
         padding: "1px 6px",
-        fontSize: 9,
+        fontSize: 11,
         color: "#4db8ff",
         fontWeight: 600
       }
     }, codeDe(t))), React.createElement("span", {
       style: {
-        fontSize: 10,
+        fontSize: 11,
         color: "#8892a4",
         marginLeft: "auto"
       }
@@ -14310,7 +14312,7 @@ const ChangementsFavoris = ({
     }
   }, React.createElement("div", {
     style: {
-      fontSize: 10,
+      fontSize: 11,
       color: "#8892a4",
       letterSpacing: 1,
       textTransform: "uppercase",
@@ -14633,6 +14635,7 @@ function App() {
             l52w: t.l52w,
             rsi: t.rsi,
             ma20: t.ma20,
+            ma20_du: t.ma20_du,
             ma50: t.ma50,
             macd: t.macd,
             macd_signal: t.macd_signal,
