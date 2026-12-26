@@ -35,6 +35,31 @@ def test_vendredi_ferie_la_semaine_se_clot_au_jeudi():
     assert sb.fin_de_semaine_close(seances, "2026-11-10") == "2026-11-05"
 
 
+def test_vendredi_la_semaine_est_close_des_la_cloture_fixee():
+    """25/12/2026 : le vendredi soir, 26 titres sur 63 affichaient encore un score
+    à 10 points ou plus de celui de la semaine finie (Banque Populaire 32 contre 92)."""
+    s = SEANCES[:6]                                                  # jusqu'au vendredi 13/11
+    assert s[-1] == "2026-11-13"
+    avant = sb.fin_de_semaine_close(s, "2026-11-13")                 # sans heure : inchangé
+    assert avant is not None and avant < "2026-11-09"
+    assert sb.fin_de_semaine_close(s, "2026-11-13", 1544) == avant   # séance non fixée
+    assert sb.fin_de_semaine_close(s, "2026-11-13", 1545) == "2026-11-13"
+    assert sb.fin_de_semaine_close(s, "2026-11-12", 2359) == avant   # jeudi soir : rien
+
+
+def test_vendredi_sans_seance_connue_on_attend_sauf_ferie():
+    s = SEANCES[:5]                                                  # le vendredi 13 manque : source en retard
+    assert sb.fin_de_semaine_close(s, "2026-11-13", 1800) == sb.fin_de_semaine_close(s, "2026-11-13")
+    # 06/11, Marche Verte : la semaine finit le jeudi
+    assert sb.fin_de_semaine_close(["2026-10-30", "2026-11-05"], "2026-11-06", 1600) == "2026-11-05"
+
+
+def test_le_moteur_donne_l_heure_du_maroc():
+    src = (RACINE / "update_data.py").read_text(encoding="utf-8")
+    assert "_ici = datetime.now(_tz_maroc())" in src
+    assert "fin_de_semaine_close(_seances, _ici.date().isoformat(), _ici.hour * 100 + _ici.minute)" in src
+
+
 def test_aucune_seance_connue():
     assert sb.fin_de_semaine_close([], "2026-11-17") is None
 
@@ -184,7 +209,10 @@ def test_controle_du_soir_semaine():
     from pipeline import verifier_seance as vs
     bon = {"A": {"semaine": {"fin": "2026-11-13"}}, "B": {"semaine": {"fin": "2026-11-13"}}}
     assert vs._controle_semaine(bon, "2026-11-17")[1] is True
-    assert vs._controle_semaine(bon, "2026-11-13")[1] is True          # passage du week-end
+    assert vs._controle_semaine(bon, "2026-11-13")[1] is True          # vendredi clos
+    ancien = {"A": {"semaine": {"fin": "2026-11-06"}}}
+    assert vs._controle_semaine(ancien, "2026-11-13")[1] is False      # la bascule n'a pas eu lieu
+    assert vs._controle_semaine({"A": {"semaine": {"fin": "2026-11-05"}}}, "2026-11-05")[1] is True  # 06/11 férié
     assert vs._controle_semaine(bon, "2026-11-12")[1] is False         # semaine pas close
     assert vs._controle_semaine({"A": {"valeur": 3}}, "2026-11-17")[1] is False
     deux = {"A": {"semaine": {"fin": "2026-11-13"}}, "B": {"semaine": {"fin": "2026-11-06"}}}

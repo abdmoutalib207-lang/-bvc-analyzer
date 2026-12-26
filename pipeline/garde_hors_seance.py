@@ -46,7 +46,8 @@ partent seulement si :
      par exemple la clôture d'hier ramenée par un run de 00h55 ; ou
   3. les cours de la séance qu'il porte diffèrent de ceux publiés — une
      clôture qui remplace un cours de mi-séance, une correction ; ou
-  4. le Score BVC passe à une nouvelle semaine close (bascule du samedi).
+  4. le Score BVC passe à une nouvelle semaine close (week-end ou vendredi férié ;
+     un vendredi coté, la bascule part avec la séance du jour, dès 15 h 45).
 
 Hors de ces trois cas, il n'y a rien de neuf à dire sur la Bourse : seuls les
 fichiers de `FICHIERS_HORS_SEANCE` — actualités, marchés mondiaux, change —
@@ -144,7 +145,7 @@ def semaine_score(doc: dict) -> str | None:
     """La semaine close (`score_bvc.semaine.fin`) majoritaire d'un data.json.
 
     Le Score BVC publié est figé à la clôture de la semaine. Il change de
-    semaine le samedi, jour sans séance : ce changement est une publication
+    semaine à la clôture du vendredi (25/12/2026) ou, à défaut, le samedi, jour sans séance : ce changement est une publication
     réelle, pas un horodatage (23/11/2026 — la garde l'avait bloqué le 21/11)."""
     from collections import Counter
     fins = Counter(((t.get("score_bvc") or {}).get("semaine") or {}).get("fin")
