@@ -63,8 +63,15 @@ function feActivite(e, n) {
 /* La dette publiée la plus récente, avec sa base : Oulmès, Agma, Aluminium du Maroc et Balima
    publient celle de la société seule, SNEP ne précise pas. */
 const FE_DETTES = [["dette_nette_publiee", ""], ["dette_nette_societe_seule", ", société seule sans ses filiales"], ["dette_nette_perimetre_nd", ", périmètre non précisé"]];
-const feDette = e => FE_DETTES.map(([k, base]) => { const x = feDerniere(e, k); return x && { ...x, base }; })
-  .filter(Boolean).reduce((a, x) => !a || x.cloture > a.cloture ? x : a, null);
+const feDetteT = t => {   // indicateurs trimestriels : TGCC, 2 100 en juin, 3 831 en septembre
+  const s = ((t && t.soldes) || []).find(x => x.cle === "endettement_net" && x.unite === "MDH" && typeof x.valeur === "number");
+  if (!s) return null;
+  const d = (t.sources || [])[s.source] || {}, p = (t.precisions || []).find(x => x.libelle === "Périmètre");
+  return { v: s.valeur, cloture: t.fin_periode, citation: null, page: (d.pages || [])[0] || null, url: d.url || null,
+    base: p && p.texte !== "consolidé" ? `, périmètre ${p.texte}` : "" };
+};
+const feDette = (e, t) => FE_DETTES.map(([k, base]) => { const x = feDerniere(e, k); return x && { ...x, base }; })
+  .concat(feDetteT(t)).filter(Boolean).reduce((a, x) => !a || x.cloture > a.cloture ? x : a, null);
 const feDate = d => String(d || "").slice(0, 10).split("-").reverse().join("/");
 
 /* Ce que le lecteur doit savoir avant les chiffres : des faits établis, chacun avec sa source. */
@@ -110,7 +117,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
     chargerEtats(sym).then(j => { if (vivant) setE(j); }); return () => { vivant = false; }; }, [sym]);
   const E = e && e.ticker === sym ? e : null;   // jamais les chiffres du titre précédent
   const act = feActivite(E, 3), ca = act.serie, rn = feBenefice(E, 3);
-  const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), detteLue = feDette(E);
+  const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), detteLue = feDette(E, r.trimestre);
   /* Une dette d'avant le dernier exercice ne décrit plus la société : elle passe dans la note. */
   const an = E ? E.vues.annuel.periodes.slice(-1)[0].cloture : "", dette = detteLue && detteLue.cloture >= an ? detteLue : null, ancienne = dette ? null : detteLue;
   const roe = (r.ratios_publies || {}).roe_2025, sansObjet = roeSansObjet(r);

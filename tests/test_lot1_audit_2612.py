@@ -84,4 +84,16 @@ def test_dette_recente_sur_une_autre_base_est_lue_et_dite(ticker, cle):
     e = json.loads((RACINE / f"datasets/etats_publies/{ticker}.json").read_text(encoding="utf-8"))
     v = e["vues"]["semestriel"]
     assert v["periodes"][-1]["cloture"] == "2026-06-30" and v["cellules"][cle][-1]["v"] is not None
-    assert f'["{cle}", ", ' in FICHE and "feDette(E)" in FICHE
+    assert f'["{cle}", ", ' in FICHE and "feDette(E, r.trimestre)" in FICHE
+
+
+def test_dette_du_trimestre_passe_devant_celle_du_semestre():
+    t = {"fin_periode": "2026-09-30", "sources": [{"url": "u", "pages": [1]}], "precisions": [],
+         "soldes": [{"cle": "endettement_net", "unite": "MDH", "valeur": 3831.4, "source": 0}]}
+    code = FICHE[FICHE.index("const FE_DETTES"):FICHE.index("const feDate")]
+    code = "const feDerniere=(e,k)=>k==='dette_nette_publiee'?{v:2100,cloture:'2026-06-30'}:null;" + code
+    code += f"const t={json.dumps(t)};console.log(JSON.stringify([feDette({{}},t).v,feDette({{}},null).v]))"
+    if not shutil.which("node"):
+        pytest.skip("node absent")
+    r = subprocess.run(["node", "-e", code], capture_output=True, text=True, timeout=30)
+    assert json.loads(r.stdout) == [3831.4, 2100], r.stderr
