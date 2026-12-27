@@ -1,6 +1,6 @@
 # Stabilité du Score BVC — étude du 26/12/2026 (audit, Mo1)
 
-Étude seulement : la formule publiée n'est pas changée (R8, accord d'Abd Moutalib requis).
+**Décision d'Abd Moutalib, 26/12/2026 : la formule actuelle est gardée.** L'étude reste ici pour mémoire.
 
 **Le constat.** Un cours au-dessus ou au-dessous d'une moyenne mobile donne tous les
 points ou aucun. Un titre collé à sa moyenne saute donc de 10 à 35 points pour 1 % de cours.

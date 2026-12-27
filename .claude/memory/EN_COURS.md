@@ -35,9 +35,9 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | Mi2 période réelle de la MA20, Mi6 réserve sur le PER d'IAM, Mi7 textes de 11 px au moins, Mi8 bloc MASI replié hors accueil | #491 | fait | `test_lisibilite_2612.py` |
 | Mi10 erreurs avalées | #492 | fait pour `except Exception` + `pass`/`continue` (29 cas) | `test_erreurs_visibles.py` |
 | Mi11 module temps réel | — | laissé en place, coupé (décision du 11/10/2026) ; README et source : faits | — |
-| Mo1 stabilité du score | — | lot 6, réservé (R8) : étude et mesure faites, `docs/ETUDE_STABILITE_SCORE_2612.md` | ≤ 5 titres à ±10 points pour ±1 % |
+| Mo1 stabilité du score | #496 | **tranché le 26/12 par Abd Moutalib : formule actuelle gardée** ; étude `docs/ETUDE_STABILITE_SCORE_2612.md` | sans objet |
 | Mi1 PER et rang au capital actuel, prévisions de juillet | #493 | fait, en ligne | `test_per_capital_actuel.py`, `test_audit_arithmetique.py` |
-| Mi1 ROE d'Ennakl dans le score | #495 | préparé sur accord du 26/12 (20,6 → 32,5 ; seul titre changé), à montrer avant mise en ligne | `test_ratios_devise_enk.py` |
+| Mi1 ROE d'Ennakl dans le score | #495 | fait, en ligne (20,6 → 32,5 ; seul titre changé) | `test_ratios_devise_enk.py` |
 | C1 `refs/pull/8` et `/9` | — | GitHub Support, Abd Moutalib seul | — |
 
 ⚠️ Toute garde BLOQUANTE se rejoue sur l'historique de data.json avant d'être
@@ -71,7 +71,8 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
 
 - Clôtures du soir et 10 séances de Zellidja (24/06 au 06/08/2026) : site de la
   Bourse en erreur 502 le 26/12. Le saut du 03 au 04/08 (243 → 293,5 → 323)
-  dépasse ±10 %.
+  dépasse ±10 %. Zellidja est le seul titre touché sur la période 18/06 → 06/08 ;
+  son export « Cours » (code ZDJ, 3 ans) suffit : `pipeline/importer_export_bvc.py`.
 - Séries courtes, mesurées le 26/12 : T2S (101 séances), ZLD (123), NRJ, LPH,
   LBG, WTC (introductions récentes) ; DLM et DIS sans bougie.
 - Comptes en attente : documents plus récents pour CMT, SAF, CAR, ENK, STK et
