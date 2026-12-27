@@ -71,7 +71,8 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
 - **Volumes corrigés au bulletin de la cote (#500, à montrer avant fusion)** : 34 volumes
   recopiés (22 au 28/09, 12 titres non échangés), 24 petits écarts (30/10, 02/11, 02/12,
   14/12), 2 extrêmes du 16/09. Promopharm 77,5 → 69,5 ; Agma 29,41 → non calculable.
-  Lot suivant : 19 ouvertures du 16/12 (aucun effet sur les scores).
+  Fréquence « cassure »
+  7,19 → 7,07 % (erratum publié). Lot suivant : 19 ouvertures du 16/12 (aucun effet sur les scores).
 - Bulletins de la cote introuvables en ligne : 30/06, 01, 02, 03/07 et 05/10/2026.
 - Séries courtes, mesurées le 26/12 : T2S (101 séances), ZLD (123), NRJ, LPH,
   LBG, WTC (introductions récentes) ; DLM et DIS sans bougie.

@@ -2091,7 +2091,7 @@ const SignauxTechniques=({r})=>{
       <span style={{flex:"1 1 200px",color:actif?"#e8eef8":"#8892a4"}}>{x.libelle} <span style={{color:"#8892a4"}}>· {x.condition}</span></span>
       <span style={{fontSize:11,color:"#8892a4"}}><b style={{color:coul(al)}}>{al>0?"+":""}{al.toLocaleString("fr-FR")} %</b> d'écart moyen · {x.pct_gagnants.toLocaleString("fr-FR")} % gagnants (IC {ic[0].toLocaleString("fr-FR")}–{ic[1].toLocaleString("fr-FR")}) · {x.n} cas · {periodeFreq(x.periode_mesure)}</span>
       {er.map(e=><span key={e.date} title={e.cause} style={{flexBasis:"100%",fontSize:11,color:"#ffd740",paddingLeft:22}}>
-        corrigé le {e.date.split("-").reverse().join("/")} : {e.avant.n} → {e.apres.n} cas, {e.avant.pct_gagnants.toLocaleString("fr-FR")} → {e.apres.pct_gagnants.toLocaleString("fr-FR")} % gagnants (historique de l'indice complété)</span>)}
+        corrigé le {e.date.split("-").reverse().join("/")} : {e.avant.n} → {e.apres.n} cas, {e.avant.pct_gagnants.toLocaleString("fr-FR")} → {e.apres.pct_gagnants.toLocaleString("fr-FR")} % gagnants, écart moyen {e.avant.alpha_moyen_pct.toLocaleString("fr-FR")} → {e.apres.alpha_moyen_pct.toLocaleString("fr-FR")} % ({e.motif_court||"historique de l'indice complété"})</span>)}
     </div>);};
   return(
     <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>

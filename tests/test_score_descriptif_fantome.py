@@ -25,7 +25,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 sys.path.insert(0, str(RACINE / "pipeline"))
 
-from pipeline import score_descriptif as sd  # noqa: E402
+from pipeline import corrections_bulletin, score_descriptif as sd  # noqa: E402
 
 
 def _bougies_reelles(t):
@@ -155,6 +155,11 @@ def test_publie_le_bloc_est_recalculable_depuis_les_chandelles(titres):
         if t.get("ratios_devise") and (publie["facteurs"].get("rentabilité") or {}).get("points") is None \
                 and sd.roe_publie(rec) is not None:
             continue          # publié avant le 26/12/2026 : le ROE en dinars n'entrait pas encore
+        if sd.score_titre(rec, b) != publie:
+            # Volume corrigé au bulletin APRÈS cette publication : la note publiée doit
+            # alors être EXACTEMENT celle de la série d'avant. Le passage suivant du
+            # moteur la refait sur la série corrigée.
+            b = corrections_bulletin.appliquer(t["symbol"], b, retablir=True)[0]
         assert sd.score_titre(rec, b) == publie, t["symbol"]
         verifies += 1
     assert verifies >= 20, f"seulement {verifies} titres comparables"
