@@ -426,7 +426,27 @@ def controler_alertes(sym, t, f, contestes) -> list:
 
 
 # ── l'audit de tous les titres ─────────────────────────────────────────────
-def controler_variation(sym, t, bougies) -> list:
+def _dividendes_detaches(sym, apres, jour, registre=None) -> float:
+    """Dividendes détachés entre notre dernière clôture (exclue) et la séance jugée
+    (incluse), au calendrier de la Bourse — même fenêtre que le moteur."""
+    global _DIVIDENDES
+    if registre is None:
+        if _DIVIDENDES is None:
+            _DIVIDENDES = json.loads((RACINE / "datasets" / "dividendes_bvc.json")
+                                     .read_text(encoding="utf-8"))["dividendes"]
+        registre = _DIVIDENDES
+    return sum(float(x.get("montant_ajuste_split") or x.get("montant") or 0)
+               for x in registre.get(sym) or [] if apres < str(x.get("detachement") or "")[:10] <= jour)
+
+
+_DIVIDENDES = None
+# Jour de détachement seulement : la Bourse peut arrondir sa référence au pas de
+# cotation (1 611,00 − 89,57 = 1 521,43). Un millième couvre un demi-pas de 1 DH
+# dès 500 DH et reste trente fois sous l'écart de BOA.
+TOL_DETACHEMENT = 0.001
+
+
+def controler_variation(sym, t, bougies, dividendes=None) -> list:
     """Variation et référence du jour contre NOTRE clôture de la séance précédente.
 
     27/12/2026 : `arith.chg` compare la variation à la référence de la même
@@ -436,6 +456,11 @@ def controler_variation(sym, t, bougies) -> list:
     chandelles : 28 873 variations, 0 fausse alerte, 1 vraie (NRJ, 11/12 09h10 :
     0 % publié pour −5,61 %). ⚠️ Les runs refusés par la garde ne sont pas dans
     l'historique : ils n'ont pas pu être rejoués.
+
+    Dividende détaché depuis notre dernière clôture : il est retiré de la base,
+    comme le fait la Bourse. Sans cela, les 54 détachements échangés de 2026
+    sonnaient à tort (relevé par Abd Moutalib avant la mise en ligne ; les 469
+    fichiers n'en contiennent aucun). Rejoués dans les tests.
 
     Non jugés : titre suspendu, cours périmé, première séance, jour d'une
     reprise (R11 : la référence vient de la pièce) ou d'un split."""
@@ -449,14 +474,20 @@ def controler_variation(sym, t, bougies) -> list:
     if not avant:
         return []
     veille = max(avant, key=lambda b: b["d"])
-    cv, brut = veille["c"], (p / veille["c"] - 1) * 100
+    # La base est la NÔTRE : clôture moins dividende détaché. Prendre la
+    # référence servie ferait juger le chiffre par lui-même.
+    div = _dividendes_detaches(sym, str(veille["d"])[:10], jour, dividendes)
+    base = round(veille["c"] - div, 2)
+    if base <= 0:
+        return []
+    marge = max(0.011, base * TOL_DETACHEMENT) if div else 0.011
+    brut = (p / base - 1) * 100
+    dit = f"clôture du {veille['d']} ({veille['c']}" + (f" − dividende {div:g})" if div else ")")
     out = []
-    if abs(c - brut) > max(TOL_CHG, 100 * 0.011 / cv):
-        out.append(_inc(sym, "bougies.chg", ERREUR,
-                        f"variation publiée ≠ cours ÷ clôture du {veille['d']} ({cv})", c, round(brut, 2)))
-    if ref is not None and abs(ref - cv) > 0.011:
-        out.append(_inc(sym, "bougies.reference", ERREUR,
-                        f"référence publiée ≠ clôture du {veille['d']}", ref, cv))
+    if abs(c - brut) > max(TOL_CHG, 100 * marge / base):
+        out.append(_inc(sym, "bougies.chg", ERREUR, f"variation publiée ≠ cours ÷ {dit}", c, round(brut, 2)))
+    if ref is not None and abs(ref - base) > marge:
+        out.append(_inc(sym, "bougies.reference", ERREUR, f"référence publiée ≠ {dit}", ref, base))
     return out
 
 

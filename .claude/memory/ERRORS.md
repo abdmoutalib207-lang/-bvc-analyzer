@@ -1693,3 +1693,10 @@ détachement AVANT la séance : la collecte du matin en a la charge.
 - **Règle** : un contrôle se fait contre une AUTRE mémoire que le chiffre jugé, ici nos
   bougies (`tools/audit_chaine.py::controler_variation`). Un motif dit ce qui manque,
   jamais une cause supposée : absent d'un cache ≠ absent du dépôt, absent ≠ négatif.
+- **Et la garde elle-même avait le même défaut** (relevé par Abd Moutalib avant la mise
+  en ligne) : elle ignorait le dividende détaché. « 0 fausse alerte sur 469 fichiers »
+  était vrai et ne prouvait rien : aucun de ces fichiers ne portait de détachement ;
+  les 54 de 2026 auraient tous sonné.
+- **Règle** : avant de citer un « 0 fausse alerte », compter dans l'échantillon les cas
+  où la grandeur bouge légitimement (dividende, split, reprise, introduction).
+  Un compte à zéro se dit « non testé ».
