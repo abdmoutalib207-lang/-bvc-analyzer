@@ -1721,3 +1721,12 @@ détachement AVANT la séance : la collecte du matin en a la charge.
   médiane des 20 séances était fausse et Promopharm affichait 77,5 au lieu de 69,5.
 - **Règle** : une clôture juste ne prouve pas la bougie. Le volume se compare aussi à la
   pièce : 9 546 quantités lues au bulletin de la cote, 58 fausses.
+
+## Famille 49 — Une alerte jamais déclenchée n'est pas testée (27/12/2026)
+
+- **Ce qui s'est passé** : `test_masi_se_recoupe_avec_la_veille` (#488) appelait `warnings.warn`
+  sans `import warnings`. Suite verte tant que le MASI se recoupait ; au premier écart, le contrôle
+  prévu pour avertir aurait planté et la garde aurait bloqué la publication.
+- **Règle** : tout contrôle ajouté est essayé dans le cas où il se déclenche, pas seulement quand
+  tout va bien. Noms lus sans être définis cherchés sur les 453 fichiers Python : c'était le seul
+  hors `archive/`.
