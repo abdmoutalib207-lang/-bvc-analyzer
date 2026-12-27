@@ -141,6 +141,66 @@ def lire_physionomie(pdf) -> dict:
             "marches": sections, "total_general": total, "controles": controles}
 
 
+# ── La cote : une ligne par action (ajoutée le 27/12/2026) ───────────────────
+# « … référence JJ/MM/AA référence_suivante ISIN DÉSIGNATION ouv clôt +haut +bas
+#   STATUT dem off … ». Un montant porte toujours deux décimales : les milliers
+# groupés par des espaces se lisent donc sans ambiguïté, contrairement aux
+# quantités de la physionomie. Statut : T échangé, NT non échangé, S suspendu.
+_PRIX = r"(-|\d{1,3}(?: \d{3})*,\d{2}|\d+,\d{2})"
+_LIGNE_COTE = re.compile(
+    r"^(?P<avant>.*?)\s(?P<date>\d{2}/\d{2}/\d{2}) (?:(?P<suiv>" + _PRIX[1:-1] + r") )?"
+    r"(?P<isin>MA\d{10}) (?P<nom>.+?) " + " ".join([_PRIX] * 4) + r" (?P<statut>T|NT|S)\b")
+# La référence suit la date de détachement : sans cette date retirée, « 21/07/26
+# 361,00 » se lirait 26 361,00.
+_REF_FIN = re.compile(r"(\d{1,3}(?: \d{3})*,\d{2})$")
+_JOUR = re.compile(r"\b\d{2}/\d{2}/\d{2}\b")
+
+
+def _prix(txt):
+    return None if txt in (None, "-") else float(txt.replace(" ", "").replace(",", "."))
+
+
+def lire_ligne_cote(ligne: str) -> dict | None:
+    """Une ligne « action » de la cote, ou None si ce n'en est pas une."""
+    m = _LIGNE_COTE.match(" ".join(ligne.split()))
+    if not m:
+        return None
+    o, c, h, b = (_prix(x) for x in m.groups()[-5:-1])
+    ref = _REF_FIN.search(_JOUR.split(m["avant"])[-1].strip())
+    j, mo, a = m["date"].split("/")
+    return {"isin": m["isin"], "nom": m["nom"], "statut": m["statut"],
+            "ouverture": o, "cloture": c, "haut": h, "bas": b,
+            "reference": _prix(ref.group(1)) if ref else None,
+            "date_reference": f"20{a}-{mo}-{j}",
+            "reference_suivante": _prix(m["suiv"])}
+
+
+def lire_cote(pdf) -> dict:
+    """{seance, numero, actions: {isin: ligne}, illisibles: [...]}.
+
+    Seules les pages « ACTIONS » sont lues. Une ligne qui porte un ISIN mais ne
+    se découpe pas est rendue dans `illisibles` : elle n'est jamais devinée."""
+    out = {"seance": None, "numero": None, "actions": {}, "illisibles": []}
+    for page in pdf.pages:
+        texte = page.extract_text() or ""
+        if not re.search(r"^MARCHE .*- ACTIONS\s*$", texte, re.M):
+            if out["actions"]:
+                break               # les pages « ACTIONS » se suivent, en tête du bulletin
+            continue
+        m = re.search(r"Séance du (\d{2})/(\d{2})/(\d{4}).*?N°\s*(\d+)", texte)
+        if m and not out["seance"]:
+            out["seance"], out["numero"] = f"{m[3]}-{m[2]}-{m[1]}", int(m[4])
+        for ligne in texte.splitlines():
+            if not re.search(r"\bMA\d{10}\b", ligne):
+                continue
+            x = lire_ligne_cote(ligne)
+            if x:
+                out["actions"][x["isin"]] = x
+            else:
+                out["illisibles"].append(ligne[:200])
+    return out
+
+
 def enregistrer(phys: dict, url: str, sha256: str, chemin=HISTORIQUE) -> bool:
     """Ajoute la séance à l'historique. Refuse une lecture dont un contrôle échoue."""
     if not phys.get("seance") or not all(phys.get("controles", {}).values()):

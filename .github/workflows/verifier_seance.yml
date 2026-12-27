@@ -87,6 +87,27 @@ jobs:
           node tools/bourse_casablanca.js accueil > "$RUNNER_TEMP/bourse/accueil.json" || rm -f "$RUNNER_TEMP/bourse/accueil.json"
           node tools/bourse_casablanca.js publications > "$RUNNER_TEMP/bourse/publications.json" || rm -f "$RUNNER_TEMP/bourse/publications.json"
 
+      # ── Les 83 clôtures contre le bulletin de la cote (27/12/2026) ─────
+      # Audit du 26/12, Mo2. Le TÉLÉCHARGEMENT peut échouer sans alerte (site
+      # tiers) ; la COMPARAISON, elle, fait échouer le contrôle — donc envoie
+      # le courriel — au-delà de trois clôtures en écart.
+      - name: Télécharger le bulletin de la cote
+        if: always() && steps.playwright.outcome == 'success'
+        continue-on-error: true
+        env:
+          BVC_PLAYWRIGHT: ${{ runner.temp }}/pw/node_modules/playwright
+        run: |
+          mkdir -p "$RUNNER_TEMP/cote"
+          node tools/telecharger_bulletin_cote.js --seances "$RUNNER_TEMP/cote" \
+            $(python pipeline/controle_clotures.py --seances)
+
+      - name: Clôtures contre le bulletin de la cote
+        if: always()
+        run: |
+          pip install -q -c requirements_verrou.txt pdfplumber
+          mkdir -p "$RUNNER_TEMP/cote"
+          python pipeline/controle_clotures.py --dossier "$RUNNER_TEMP/cote"
+
       # Liste officielle des émetteurs (20/10/2026). La capitalisation publiée
       # est cours × nombre d'actions de `datasets/bourse_emetteurs.json` : un
       # relevé neuf est comparé à ce fichier, et tout nombre d'actions changé

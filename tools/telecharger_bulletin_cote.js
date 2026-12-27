@@ -1,14 +1,47 @@
-// Télécharge un bulletin de la cote de la Bourse de Casablanca avec Playwright
-// (le site se lit avec un navigateur, jamais avec `curl -k`).
-// Usage : node tools/telecharger_bulletin_cote.js <url> <fichier.pdf>
+// Télécharge des bulletins de la cote de la Bourse de Casablanca avec Playwright
+// (le site se lit avec un navigateur, TLS strict, jamais avec `curl -k`).
+//
+//   node tools/telecharger_bulletin_cote.js <url> <fichier.pdf>
+//   node tools/telecharger_bulletin_cote.js --seances <dossier> AAAA-MM-JJ [AAAA-MM-JJ…]
+//
 // puis : python3 -I pipeline/bulletin_cote.py <fichier.pdf>
-const { chromium } = require('playwright');
+//        python3 pipeline/controle_clotures.py --dossier <dossier>
+//
+// Le fichier est lu par fetch DANS la page, donc avec la vérification TLS du
+// navigateur : la chaîne de certificats du site est incomplète, et un client
+// Node la refuse (27/12/2026). Un bulletin absent (404) est dit, pas inventé.
+const fs = require('fs');
+const path = require('path');
+const { chromium } = require(process.env.BVC_PLAYWRIGHT || 'playwright');
+const SITE = 'https://www.casablanca-bourse.com';
+const urlDe = (d) => {
+  const [a, m, j] = d.split('-');
+  return `${SITE}/sites/default/files/bulletins/${a}-${m}/fr/BCFR_${a}${m}${j}.pdf`;
+};
 (async () => {
-  const [url, out] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const lot = args[0] === '--seances'
+    ? args.slice(2).map((d) => [urlDe(d), path.join(args[1], `${d}.pdf`)])
+    : [[args[0], args[1]]];
   const b = await chromium.launch();
-  const ctx = await b.newContext({ ignoreHTTPSErrors: false });
-  const r = await ctx.request.get(url, { timeout: 60000 });
-  console.log(r.status(), r.headers()['content-type']);
-  if (r.ok()) require('fs').writeFileSync(out, await r.body());
-  await b.close();
-})();
+  try {
+    const p = await b.newPage();
+    const r0 = await p.goto(`${SITE}/`, { waitUntil: 'domcontentloaded', timeout: 90000 });
+    if (!r0 || !r0.ok()) throw new Error(`accueil : HTTP ${r0 && r0.status()}`);
+    for (const [url, out] of lot) {
+      const x = await p.evaluate(async (u) => {
+        const r = await fetch(u);
+        if (!r.ok) return { statut: r.status };
+        const t = new Uint8Array(await r.arrayBuffer());
+        let s = '';
+        for (let i = 0; i < t.length; i += 8192) s += String.fromCharCode.apply(null, t.subarray(i, i + 8192));
+        return { statut: r.status, modifie: r.headers.get('last-modified'), b64: btoa(s) };
+      }, url);
+      const pdf = x.b64 ? Buffer.from(x.b64, 'base64') : null;
+      if (pdf && pdf.subarray(0, 5).toString() === '%PDF-') fs.writeFileSync(out, pdf);
+      console.log(x.statut, path.basename(out), x.modifie || 'absent');
+    }
+  } finally {
+    await b.close();
+  }
+})().catch((e) => { console.error('ÉCHEC du téléchargement :', e.message); process.exit(1); });

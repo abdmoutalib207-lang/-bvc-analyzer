@@ -8,7 +8,7 @@ Une ligne par tâche répétitive. État : manuel, assisté (préparé puis relu
 | Ratios refaits depuis leur formule | chaque passage | automatique (bloque) | `tests/test_regles_donnees.py` | — |
 | MASI = veille × (1 + variation) | chaque soir | automatique (alerte) | `pipeline/verifier_seance.py` | veille lue à la source, puis blocage |
 | Variation et référence du jour = nos bougies | chaque passage | bloquant (titre écarté, 3 au plus) | `tools/audit_chaine.py::controler_variation` | compter les vraies et fausses alertes |
-| Clôtures contre le bulletin de séance | matin suivant | assisté (6h37) | rapport de la tâche | lire les 83 clôtures sur le site de la Bourse le soir même |
+| 83 clôtures contre le bulletin de la cote (Bourse) | chaque soir | automatique (alerte au-delà de 3) | `pipeline/controle_clotures.py`, contrôle du soir | quantités échangées par titre, lues au même bulletin |
 | Rattachement des actualités | chaque collecte | automatique | `tests/test_rattachement_actualites.py` | — |
 | Date des dettes dans les alertes | chaque passage | automatique | `tests/test_dette_recente.py` | — |
 | Relevé des nouveaux comptes | chaque soir | assisté (PR jamais fusionnée seule) | contre-lecture | — |
