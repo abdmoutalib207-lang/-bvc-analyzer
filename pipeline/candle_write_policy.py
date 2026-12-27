@@ -18,9 +18,11 @@ HISTORIQUES_IMPORTES = RACINE / "datasets" / "historiques_importes"
 
 try:
     from .corrections_acceptees import appliquer
+    from .corrections_bulletin import appliquer as corriger_au_bulletin
     from .seances_ajoutees import appliquer as ajouter_seances
 except ImportError:  # exécution directe depuis pipeline/
     from corrections_acceptees import appliquer
+    from corrections_bulletin import appliquer as corriger_au_bulletin
     from seances_ajoutees import appliquer as ajouter_seances
 
 try:
@@ -84,6 +86,10 @@ def appliquer_corrections_avant_ecriture(
     corrigees, ajouts = ajouter_seances(ticker, corrigees, exclues=a_retirer)
     rapport["seances_ajoutees"] = ajouts["ajoutees"]
     rapport["refus"] = [*rapport["refus"], *ajouts["refus"]]
+    # Un champ faux, lu au bulletin de la cote (27/12/2026).
+    corrigees, bulletin = corriger_au_bulletin(ticker, corrigees)
+    rapport["champs_corriges_au_bulletin"] = bulletin["corrections"]
+    rapport["refus"] = [*rapport["refus"], *bulletin["refus"]]
     rapport["seances_annulees_retirees"] = retirees
     rapport["seances_sans_cotation_retirees"] = jamais_ouvertes
     return corrigees, rapport

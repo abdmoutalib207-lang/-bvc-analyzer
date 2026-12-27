@@ -200,6 +200,14 @@ ERRATA = [
                "faute d'indice, deux cas ne pouvaient pas être classés hors tendance. "
                "Séances rattrapées depuis les data.json publiés, chaîne recoupée aux "
                "deux bouts. Les trois autres fréquences sont inchangées.")},
+    {"date": "2026-12-27", "frequence": "cassure",
+     "avant": {"n": 136, "pct_gagnants": 52.9, "alpha_moyen_pct": 7.19},
+     "apres": {"n": 136, "pct_gagnants": 52.9, "alpha_moyen_pct": 7.07},
+     "motif_court": "volumes corrigés au bulletin de la Bourse",
+     "cause": ("58 volumes corrigés au bulletin de la cote (22/09 au 14/12/2026) déplacent "
+               "le seuil de liquidité commun à tout le marché ; deux signaux de Managem de "
+               "début 2025 se décalent de quelques séances. Les trois autres fréquences "
+               "sont inchangées.")},
 ]
 
 

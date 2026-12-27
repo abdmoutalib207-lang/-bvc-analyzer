@@ -3560,7 +3560,7 @@ const SignauxTechniques = ({
         color: "#ffd740",
         paddingLeft: 22
       }
-    }, "corrig\xE9 le ", e.date.split("-").reverse().join("/"), " : ", e.avant.n, " \u2192 ", e.apres.n, " cas, ", e.avant.pct_gagnants.toLocaleString("fr-FR"), " \u2192 ", e.apres.pct_gagnants.toLocaleString("fr-FR"), " % gagnants (historique de l'indice compl\xE9t\xE9)")));
+    }, "corrig\xE9 le ", e.date.split("-").reverse().join("/"), " : ", e.avant.n, " \u2192 ", e.apres.n, " cas, ", e.avant.pct_gagnants.toLocaleString("fr-FR"), " \u2192 ", e.apres.pct_gagnants.toLocaleString("fr-FR"), " % gagnants, \xE9cart moyen ", e.avant.alpha_moyen_pct.toLocaleString("fr-FR"), " \u2192 ", e.apres.alpha_moyen_pct.toLocaleString("fr-FR"), " % (", e.motif_court || "historique de l'indice complété", ")")));
   };
   return React.createElement("div", {
     className: "carte",

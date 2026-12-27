@@ -1713,3 +1713,11 @@ détachement AVANT la séance : la collecte du matin en a la charge.
 - **Piège de l'essai** : `verifier_seance.yml` clone toujours `main` (`ref: main`) ; le lancer
   sur une branche exécute l'ancien code. Essayer depuis une branche jetable où `ref` pointe
   sur elle-même.
+
+## Famille 48 — Un volume recopié ne se voit pas dans le cours (27/12/2026)
+
+- **Ce qui s'est passé** : du 22 au 28/09, 12 titres non échangés gardaient le volume de
+  leur dernière séance cotée. Clôtures justes, donc aucun contrôle ne sonnait ; mais la
+  médiane des 20 séances était fausse et Promopharm affichait 77,5 au lieu de 69,5.
+- **Règle** : une clôture juste ne prouve pas la bougie. Le volume se compare aussi à la
+  pièce : 9 546 quantités lues au bulletin de la cote, 58 fausses.
