@@ -26,7 +26,7 @@ def test_chaque_ligne_se_retrouve_dans_la_piece():
     assert hashlib.sha256(f.read_bytes()).hexdigest() == DOC["source"]["sha256"]
     lu = {(r["seance"], r["titre"], r["champ"]): r
           for r in csv.DictReader(f.read_text(encoding="utf-8").splitlines(), delimiter=";")}
-    assert len(DOC["lignes"]) == 60 and len(lu) == 79     # les 19 ouvertures : lot suivant
+    assert len(DOC["lignes"]) == len(lu) == 79
     for x in DOC["lignes"]:
         r = lu[(x["d"], x["titre"], x["champ"])]
         assert float(r["bulletin_valeur"]) == x["corrige"] and float(r["publie_avant"]) == x["remplace"]
