@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T00:26:02+0000",
+  "updated": "2026-12-27T12:43:43+0000",
   "date_analyse": "2026-12-27",
   "source": "sociétés de bourse agréées / IDBourse",
   "market_status": "CLOSED",
@@ -97,7 +97,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:35+00:00",
+        "generated_at": "2026-12-27T12:43:13+00:00",
         "sans_ratio": false
       },
       "code_bvc": "IAM",
@@ -885,7 +885,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:36+00:00",
+        "generated_at": "2026-12-27T12:43:14+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ATW",
@@ -1720,7 +1720,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:36+00:00",
+        "generated_at": "2026-12-27T12:43:14+00:00",
         "sans_ratio": false
       },
       "code_bvc": "BCP",
@@ -2533,7 +2533,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:36+00:00",
+        "generated_at": "2026-12-27T12:43:15+00:00",
         "sans_ratio": false
       },
       "code_bvc": "BOA",
@@ -3366,7 +3366,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:37+00:00",
+        "generated_at": "2026-12-27T12:43:15+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CIH",
@@ -4258,7 +4258,7 @@
           }
         ],
         "n_candles": 872,
-        "generated_at": "2026-12-27T00:25:37+00:00",
+        "generated_at": "2026-12-27T12:43:16+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CDM",
@@ -5127,7 +5127,7 @@
           }
         ],
         "n_candles": 791,
-        "generated_at": "2026-12-27T00:25:37+00:00",
+        "generated_at": "2026-12-27T12:43:16+00:00",
         "sans_ratio": false
       },
       "code_bvc": "WAA",
@@ -5832,7 +5832,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:38+00:00",
+        "generated_at": "2026-12-27T12:43:16+00:00",
         "sans_ratio": false
       },
       "code_bvc": "LHM",
@@ -6565,7 +6565,7 @@
           }
         ],
         "n_candles": 869,
-        "generated_at": "2026-12-27T00:25:38+00:00",
+        "generated_at": "2026-12-27T12:43:17+00:00",
         "sans_ratio": false
       },
       "code_bvc": "GAZ",
@@ -7325,7 +7325,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:39+00:00",
+        "generated_at": "2026-12-27T12:43:17+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ATL",
@@ -8036,7 +8036,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:39+00:00",
+        "generated_at": "2026-12-27T12:43:18+00:00",
         "sans_ratio": false
       },
       "code_bvc": "HPS",
@@ -8818,7 +8818,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-27T00:25:39+00:00",
+        "generated_at": "2026-12-27T12:43:18+00:00",
         "non_comparable": {
           "motif": "aucune séance échangée",
           "montant_median_dh": null,
@@ -8903,8 +8903,8 @@
         "motif": "composantes mesurées : 0% du poids, sous le seuil de 50 % — qualite : société absente de fondamentaux.json ; croissance : société absente de fondamentaux.json ; valorisation : société absente de fondamentaux.json ; bilan : société absente de fondamentaux.json"
       },
       "technique_neutralise": {
-        "motif": "aucune chandelle",
-        "seances_echangees": 0
+        "motif": "historique trop court : 8 séances depuis le 15/12/2026, il en faut 20",
+        "seances_echangees": 8
       },
       "chg_alert": false,
       "bear": null,
@@ -8996,52 +8996,61 @@
         "version": "risque-v1-2026-10-14",
         "asof": "2026-12-25",
         "motif": {
-          "code": "aucune_chandelle",
-          "texte": "aucune chandelle pour ce titre"
+          "code": "historique_court",
+          "texte": "nos chandelles commencent le 15/12/2026 : 6 rendements d'une séance, il en faut 120 ; 1 rendement(s) couvrant plusieurs séances (titre non échangé entre deux) écarté(s) d'une mesure à 1 jour"
         },
-        "rendements": null,
+        "rendements": {
+          "n": 6,
+          "du": "2026-12-15",
+          "au": "2026-12-25",
+          "exclus_volume_nul": 0,
+          "exclus_saut": 0,
+          "sauts": [],
+          "sur_plusieurs_seances": 1,
+          "seances_fenetre": 9
+        },
         "volatilite": {
           "valeur": null,
-          "n": 0,
+          "n": 6,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre"
+          "motif": "nos chandelles commencent le 15/12/2026 : 6 rendements d'une séance, il en faut 120 ; 1 rendement(s) couvrant plusieurs séances (titre non échangé entre deux) écarté(s) d'une mesure à 1 jour"
         },
         "beta": {
           "valeur": null,
-          "n": 0,
+          "n": 6,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 15/12/2026 : 6 rendements d'une séance, il en faut 120 ; 1 rendement(s) couvrant plusieurs séances (titre non échangé entre deux) écarté(s) d'une mesure à 1 jour",
           "correlation": null
         },
         "perte_max": {
           "valeur": null,
-          "n": 0,
+          "n": 6,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 15/12/2026 : 6 rendements d'une séance, il en faut 120 ; 1 rendement(s) couvrant plusieurs séances (titre non échangé entre deux) écarté(s) d'une mesure à 1 jour",
           "sommet": null,
           "creux": null
         },
         "var95": {
           "valeur": null,
-          "n": 0,
+          "n": 6,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 15/12/2026 : 6 rendements d'une séance, il en faut 120 ; 1 rendement(s) couvrant plusieurs séances (titre non échangé entre deux) écarté(s) d'une mesure à 1 jour",
           "cvar": null
         },
         "liquidite": {
           "valeur": null,
-          "n": 0,
+          "n": 9,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 15/12/2026 : 9 séances couvertes, il en faut 120",
           "quantite_mediane": null,
           "montant_median": null,
           "motif_montant": "montant échangé absent de nos chandelles : elles portent la quantité de titres seulement ; l'approcher par quantité × clôture mélangerait deux définitions",
-          "seances": 0,
+          "seances": 9,
           "sans_echange": null,
           "dont_volume_nul": null,
           "dont_sans_bougie": null,
@@ -9299,7 +9308,7 @@
           }
         ],
         "n_candles": 870,
-        "generated_at": "2026-12-27T00:25:40+00:00",
+        "generated_at": "2026-12-27T12:43:19+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 14750,
@@ -10026,7 +10035,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:40+00:00",
+        "generated_at": "2026-12-27T12:43:19+00:00",
         "sans_ratio": false
       },
       "code_bvc": "TQM",
@@ -10801,7 +10810,7 @@
           }
         ],
         "n_candles": 769,
-        "generated_at": "2026-12-27T00:25:40+00:00",
+        "generated_at": "2026-12-27T12:43:19+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 2184,
@@ -11454,7 +11463,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:41+00:00",
+        "generated_at": "2026-12-27T12:43:20+00:00",
         "sans_ratio": false
       },
       "code_bvc": "TMA",
@@ -12183,7 +12192,7 @@
           }
         ],
         "n_candles": 751,
-        "generated_at": "2026-12-27T00:25:41+00:00",
+        "generated_at": "2026-12-27T12:43:20+00:00",
         "suspensions": [
           {
             "depuis": "2026-07-17",
@@ -12989,7 +12998,7 @@
           }
         ],
         "n_candles": 872,
-        "generated_at": "2026-12-27T00:25:41+00:00",
+        "generated_at": "2026-12-27T12:43:20+00:00",
         "suspensions": [
           {
             "depuis": "2026-10-30",
@@ -13825,7 +13834,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:42+00:00",
+        "generated_at": "2026-12-27T12:43:21+00:00",
         "sans_ratio": false
       },
       "code_bvc": "SMI",
@@ -14562,7 +14571,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:42+00:00",
+        "generated_at": "2026-12-27T12:43:21+00:00",
         "sans_ratio": false
       },
       "code_bvc": "AKT",
@@ -15366,7 +15375,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:42+00:00",
+        "generated_at": "2026-12-27T12:43:22+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ARD",
@@ -16206,7 +16215,7 @@
           }
         ],
         "n_candles": 727,
-        "generated_at": "2026-12-27T00:25:43+00:00",
+        "generated_at": "2026-12-27T12:43:22+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 90407,
@@ -16974,7 +16983,7 @@
           }
         ],
         "n_candles": 756,
-        "generated_at": "2026-12-27T00:25:43+00:00",
+        "generated_at": "2026-12-27T12:43:22+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3864,
@@ -17697,7 +17706,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:43+00:00",
+        "generated_at": "2026-12-27T12:43:23+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CMA",
@@ -18449,7 +18458,7 @@
           }
         ],
         "n_candles": 864,
-        "generated_at": "2026-12-27T00:25:44+00:00",
+        "generated_at": "2026-12-27T12:43:23+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 25310,
@@ -19220,7 +19229,7 @@
           }
         ],
         "n_candles": 126,
-        "generated_at": "2026-12-27T00:25:44+00:00",
+        "generated_at": "2026-12-27T12:43:23+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 2853,
@@ -19902,7 +19911,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:44+00:00",
+        "generated_at": "2026-12-27T12:43:24+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 40464,
@@ -20695,7 +20704,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:44+00:00",
+        "generated_at": "2026-12-27T12:43:24+00:00",
         "sans_ratio": false
       },
       "code_bvc": "MSA",
@@ -21456,7 +21465,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:45+00:00",
+        "generated_at": "2026-12-27T12:43:24+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ADI",
@@ -22252,7 +22261,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:45+00:00",
+        "generated_at": "2026-12-27T12:43:25+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ADH",
@@ -23016,7 +23025,7 @@
           }
         ],
         "n_candles": 1247,
-        "generated_at": "2026-12-27T00:25:46+00:00",
+        "generated_at": "2026-12-27T12:43:25+00:00",
         "sans_ratio": false
       },
       "code_bvc": "TGC",
@@ -23839,7 +23848,7 @@
           }
         ],
         "n_candles": 742,
-        "generated_at": "2026-12-27T00:25:46+00:00",
+        "generated_at": "2026-12-27T12:43:26+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CFG",
@@ -24680,7 +24689,7 @@
           }
         ],
         "n_candles": 257,
-        "generated_at": "2026-12-27T00:25:46+00:00",
+        "generated_at": "2026-12-27T12:43:26+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CAP",
@@ -25413,7 +25422,7 @@
           }
         ],
         "n_candles": 251,
-        "generated_at": "2026-12-27T00:25:47+00:00",
+        "generated_at": "2026-12-27T12:43:27+00:00",
         "sans_ratio": false
       },
       "code_bvc": "GTM",
@@ -26163,7 +26172,7 @@
           }
         ],
         "n_candles": 498,
-        "generated_at": "2026-12-27T00:25:47+00:00",
+        "generated_at": "2026-12-27T12:43:27+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CMG",
@@ -26967,7 +26976,7 @@
           }
         ],
         "n_candles": 354,
-        "generated_at": "2026-12-27T00:25:48+00:00",
+        "generated_at": "2026-12-27T12:43:27+00:00",
         "sans_ratio": false
       },
       "code_bvc": "VCN",
@@ -27747,7 +27756,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:48+00:00",
+        "generated_at": "2026-12-27T12:43:28+00:00",
         "sans_ratio": false
       },
       "code_bvc": "RIS",
@@ -28632,7 +28641,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:48+00:00",
+        "generated_at": "2026-12-27T12:43:28+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CSR",
@@ -29394,7 +29403,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:49+00:00",
+        "generated_at": "2026-12-27T12:43:29+00:00",
         "sans_ratio": false
       },
       "code_bvc": "SID",
@@ -30160,7 +30169,7 @@
           }
         ],
         "n_candles": 757,
-        "generated_at": "2026-12-27T00:25:49+00:00",
+        "generated_at": "2026-12-27T12:43:29+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3013,
@@ -30896,7 +30905,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:49+00:00",
+        "generated_at": "2026-12-27T12:43:30+00:00",
         "sans_ratio": false
       },
       "code_bvc": "RDS",
@@ -31629,7 +31638,7 @@
           }
         ],
         "n_candles": 776,
-        "generated_at": "2026-12-27T00:25:50+00:00",
+        "generated_at": "2026-12-27T12:43:30+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 27442,
@@ -32395,7 +32404,7 @@
           }
         ],
         "n_candles": 779,
-        "generated_at": "2026-12-27T00:25:50+00:00",
+        "generated_at": "2026-12-27T12:43:30+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5258,
@@ -33040,7 +33049,7 @@
           }
         ],
         "n_candles": 739,
-        "generated_at": "2026-12-27T00:25:50+00:00",
+        "generated_at": "2026-12-27T12:43:30+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 22752,
@@ -33755,7 +33764,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:51+00:00",
+        "generated_at": "2026-12-27T12:43:31+00:00",
         "sans_ratio": false
       },
       "code_bvc": "IMO",
@@ -34492,7 +34501,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:51+00:00",
+        "generated_at": "2026-12-27T12:43:31+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 45154,
@@ -35225,7 +35234,7 @@
           }
         ],
         "n_candles": 790,
-        "generated_at": "2026-12-27T00:25:51+00:00",
+        "generated_at": "2026-12-27T12:43:32+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 31292,
@@ -35961,7 +35970,7 @@
           }
         ],
         "n_candles": 850,
-        "generated_at": "2026-12-27T00:25:51+00:00",
+        "generated_at": "2026-12-27T12:43:32+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5769,
@@ -36689,7 +36698,7 @@
           }
         ],
         "n_candles": 793,
-        "generated_at": "2026-12-27T00:25:52+00:00",
+        "generated_at": "2026-12-27T12:43:32+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 24187,
@@ -37398,7 +37407,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:52+00:00",
+        "generated_at": "2026-12-27T12:43:33+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 83058,
@@ -38136,7 +38145,7 @@
           }
         ],
         "n_candles": 787,
-        "generated_at": "2026-12-27T00:25:53+00:00",
+        "generated_at": "2026-12-27T12:43:33+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 19667,
@@ -38851,7 +38860,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:53+00:00",
+        "generated_at": "2026-12-27T12:43:33+00:00",
         "sans_ratio": false
       },
       "code_bvc": "JET",
@@ -39647,7 +39656,7 @@
           }
         ],
         "n_candles": 846,
-        "generated_at": "2026-12-27T00:25:53+00:00",
+        "generated_at": "2026-12-27T12:43:34+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3372,
@@ -40313,7 +40322,7 @@
           }
         ],
         "n_candles": 865,
-        "generated_at": "2026-12-27T00:25:53+00:00",
+        "generated_at": "2026-12-27T12:43:34+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 4191,
@@ -40941,7 +40950,7 @@
           }
         ],
         "n_candles": 789,
-        "generated_at": "2026-12-27T00:25:54+00:00",
+        "generated_at": "2026-12-27T12:43:34+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 45548,
@@ -41675,7 +41684,7 @@
           }
         ],
         "n_candles": 873,
-        "generated_at": "2026-12-27T00:25:54+00:00",
+        "generated_at": "2026-12-27T12:43:35+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 24251,
@@ -42329,7 +42338,7 @@
           }
         ],
         "n_candles": 832,
-        "generated_at": "2026-12-27T00:25:55+00:00",
+        "generated_at": "2026-12-27T12:43:35+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 12500,
@@ -43052,7 +43061,7 @@
           }
         ],
         "n_candles": 819,
-        "generated_at": "2026-12-27T00:25:55+00:00",
+        "generated_at": "2026-12-27T12:43:35+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 10265,
@@ -43579,7 +43588,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:55+00:00",
+        "generated_at": "2026-12-27T12:43:36+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 83500,
@@ -44318,7 +44327,7 @@
           }
         ],
         "n_candles": 822,
-        "generated_at": "2026-12-27T00:25:55+00:00",
+        "generated_at": "2026-12-27T12:43:36+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 754,
@@ -44944,7 +44953,7 @@
           }
         ],
         "n_candles": 814,
-        "generated_at": "2026-12-27T00:25:55+00:00",
+        "generated_at": "2026-12-27T12:43:36+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5621,
@@ -45608,7 +45617,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:55+00:00",
+        "generated_at": "2026-12-27T12:43:36+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 77192,
@@ -46363,7 +46372,7 @@
           }
         ],
         "n_candles": 772,
-        "generated_at": "2026-12-27T00:25:55+00:00",
+        "generated_at": "2026-12-27T12:43:36+00:00",
         "suspensions": [
           {
             "depuis": "2026-12-04",
@@ -47080,7 +47089,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:25:56+00:00",
+        "generated_at": "2026-12-27T12:43:37+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 68559,
@@ -47725,7 +47734,7 @@
           }
         ],
         "n_candles": 873,
-        "generated_at": "2026-12-27T00:25:56+00:00",
+        "generated_at": "2026-12-27T12:43:37+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 15145,
@@ -48464,7 +48473,7 @@
           }
         ],
         "n_candles": 780,
-        "generated_at": "2026-12-27T00:25:57+00:00",
+        "generated_at": "2026-12-27T12:43:38+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 14047,
@@ -49107,7 +49116,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:57+00:00",
+        "generated_at": "2026-12-27T12:43:38+00:00",
         "sans_ratio": false
       },
       "code_bvc": "MUT",
@@ -49920,13 +49929,13 @@
           }
         ],
         "n_candles": 799,
-        "generated_at": "2026-12-27T00:25:57+00:00",
+        "generated_at": "2026-12-27T12:43:39+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 19216,
           "seuil": 100000
         },
-        "div_motif": "Dernier détachement au calendrier de la Bourse : 2,81 par action le 06/07/2026. Montant non relevé sur pièce : rendement non publié.",
+        "div_motif": "Dernier détachement au calendrier de la Bourse : 2,81 DH par action le 06/07/2026. Rendement non publié : ce montant n'a pas encore été rapproché de celui voté par l'émetteur.",
         "comptes_plus_recents": {
           "date": "2026-10-02",
           "titre": "Ennakl Automobiles - Résultats financiers du 1er semestre 2026",
@@ -50657,7 +50666,7 @@
           }
         ],
         "n_candles": 785,
-        "generated_at": "2026-12-27T00:25:57+00:00",
+        "generated_at": "2026-12-27T12:43:39+00:00",
         "sans_ratio": false
       },
       "code_bvc": "EQD",
@@ -51300,7 +51309,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-27T00:25:58+00:00",
+        "generated_at": "2026-12-27T12:43:39+00:00",
         "sans_ratio": false
       },
       "code_bvc": "DHO",
@@ -52032,7 +52041,7 @@
           }
         ],
         "n_candles": 759,
-        "generated_at": "2026-12-27T00:25:58+00:00",
+        "generated_at": "2026-12-27T12:43:39+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 27408,
@@ -52781,7 +52790,7 @@
           }
         ],
         "n_candles": 764,
-        "generated_at": "2026-12-27T00:25:58+00:00",
+        "generated_at": "2026-12-27T12:43:40+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 663,
@@ -53384,7 +53393,7 @@
           }
         ],
         "n_candles": 773,
-        "generated_at": "2026-12-27T00:25:59+00:00",
+        "generated_at": "2026-12-27T12:43:40+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 63846,
@@ -54172,7 +54181,7 @@
           }
         ],
         "n_candles": 804,
-        "generated_at": "2026-12-27T00:25:59+00:00",
+        "generated_at": "2026-12-27T12:43:40+00:00",
         "comptes_plus_recents": {
           "date": "2026-09-30",
           "titre": "Stokvis Nord Afrique - Résultats financiers du 1er semestre 2026",
@@ -54760,7 +54769,7 @@
           }
         ],
         "n_candles": 747,
-        "generated_at": "2026-12-27T00:25:59+00:00",
+        "generated_at": "2026-12-27T12:43:40+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 760,
@@ -55465,7 +55474,7 @@
           }
         ],
         "n_candles": 784,
-        "generated_at": "2026-12-27T00:25:59+00:00",
+        "generated_at": "2026-12-27T12:43:41+00:00",
         "sans_ratio": true
       },
       "code_bvc": "IBC",
@@ -55987,7 +55996,7 @@
           }
         ],
         "n_candles": 101,
-        "generated_at": "2026-12-27T00:26:00+00:00",
+        "generated_at": "2026-12-27T12:43:41+00:00",
         "sans_ratio": false
       },
       "code_bvc": "T2S",
@@ -56823,7 +56832,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-27T00:26:00+00:00",
+        "generated_at": "2026-12-27T12:43:42+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 6339,
@@ -57588,7 +57597,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-27T00:26:00+00:00",
+        "generated_at": "2026-12-27T12:43:42+00:00",
         "suspensions": [
           {
             "depuis": "2023-10-04",
@@ -57978,7 +57987,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-27T00:26:00+00:00",
+        "generated_at": "2026-12-27T12:43:42+00:00",
         "suspensions": [
           {
             "depuis": "2023-10-03",
@@ -58363,7 +58372,7 @@
           }
         ],
         "n_candles": 29,
-        "generated_at": "2026-12-27T00:26:01+00:00",
+        "generated_at": "2026-12-27T12:43:43+00:00",
         "sans_ratio": false
       },
       "code_bvc": "NRJ",
@@ -59027,7 +59036,7 @@
           }
         ],
         "n_candles": 23,
-        "generated_at": "2026-12-27T00:26:01+00:00",
+        "generated_at": "2026-12-27T12:43:43+00:00",
         "comptes_plus_recents": {
           "date": "2026-11-27",
           "titre": "Laprophan - CP relatif aux résultats de l'introduction en bourse",
@@ -59756,7 +59765,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-27T00:26:02+00:00",
+        "generated_at": "2026-12-27T12:43:43+00:00",
         "non_comparable": {
           "motif": "aucune séance échangée",
           "montant_median_dh": null,
@@ -59841,8 +59850,8 @@
         "motif": "composantes mesurées : 0% du poids, sous le seuil de 50 % — qualite : société absente de fondamentaux.json ; croissance : société absente de fondamentaux.json ; valorisation : société absente de fondamentaux.json ; bilan : société absente de fondamentaux.json"
       },
       "technique_neutralise": {
-        "motif": "aucune chandelle",
-        "seances_echangees": 0
+        "motif": "historique trop court : 2 séances depuis le 24/12/2026, il en faut 20",
+        "seances_echangees": 2
       },
       "chg_alert": false,
       "bear": null,
@@ -59934,52 +59943,61 @@
         "version": "risque-v1-2026-10-14",
         "asof": "2026-12-25",
         "motif": {
-          "code": "aucune_chandelle",
-          "texte": "aucune chandelle pour ce titre"
+          "code": "historique_court",
+          "texte": "nos chandelles commencent le 24/12/2026 : 1 rendements d'une séance, il en faut 120"
         },
-        "rendements": null,
+        "rendements": {
+          "n": 1,
+          "du": "2026-12-24",
+          "au": "2026-12-25",
+          "exclus_volume_nul": 0,
+          "exclus_saut": 0,
+          "sauts": [],
+          "sur_plusieurs_seances": 0,
+          "seances_fenetre": 2
+        },
         "volatilite": {
           "valeur": null,
-          "n": 0,
+          "n": 1,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre"
+          "motif": "nos chandelles commencent le 24/12/2026 : 1 rendements d'une séance, il en faut 120"
         },
         "beta": {
           "valeur": null,
-          "n": 0,
+          "n": 1,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 24/12/2026 : 1 rendements d'une séance, il en faut 120",
           "correlation": null
         },
         "perte_max": {
           "valeur": null,
-          "n": 0,
+          "n": 1,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 24/12/2026 : 1 rendements d'une séance, il en faut 120",
           "sommet": null,
           "creux": null
         },
         "var95": {
           "valeur": null,
-          "n": 0,
+          "n": 1,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 24/12/2026 : 1 rendements d'une séance, il en faut 120",
           "cvar": null
         },
         "liquidite": {
           "valeur": null,
-          "n": 0,
+          "n": 2,
           "du": null,
           "au": null,
-          "motif": "aucune chandelle pour ce titre",
+          "motif": "nos chandelles commencent le 24/12/2026 : 2 séances couvertes, il en faut 120",
           "quantite_mediane": null,
           "montant_median": null,
           "motif_montant": "montant échangé absent de nos chandelles : elles portent la quantité de titres seulement ; l'approcher par quantité × clôture mélangerait deux définitions",
-          "seances": 0,
+          "seances": 2,
           "sans_echange": null,
           "dont_volume_nul": null,
           "dont_sans_bougie": null,
