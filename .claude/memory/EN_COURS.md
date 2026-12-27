@@ -22,13 +22,13 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | M2 dettes sans date dans les alertes | #487 | fait | `test_dette_recente.py` |
 | M3, Mi5 actualités mal rattachées, caractères codés | #486 | fait | `test_rattachement_actualites.py` |
 | Mo2 MASI et ratios recoupés | #488 | fait | `test_recoupements.py` |
-| Mo2 83 clôtures contre le site de la Bourse chaque soir | — | **à faire** (site en panne 502 le 26/12) | alerte au-delà de 3 écarts |
+| Mo2 83 clôtures contre la Bourse chaque soir | #499 | fait, à fusionner : bulletin de la cote lu par le contrôle du soir ; rejoué sur 135 séances, aucune clôture fausse | `test_controle_clotures.py` |
 | Mo3 versions figées | #487, #488, #490 | fait | `test_complements_audit_2612.py` |
 | Mo4 liens par titre, adresse changée à la main | #485, #490 | fait | idem |
 | Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | #490, #494 | fait : PER de NRJ (38,0) et LPH (52,4) calculés ; STK sans PER : la réserve des commissaires (42,7 MDH) dépasse son bénéfice 2025 (26,2) ; P/B vides, motifs écrits | 5/5 exige un PER ou un P/B |
 | Mo6 réserves périmées (BCP, Bank of Africa) | #489 | fait | `test_reserves_perimees_2612.py` |
 | Mo7, Mo8 peu échangé, séance manquante | #487 | fait | `test_ecran_lot4_2612.py` |
-| Mi3 cours qui bouge sans volume | #490, #492 | 26 cas sur 36 = dividendes détachés, contrôle corrigé ; Zellidja : 40 séances corrigées et 3 ajoutées sur relevé de l'opérateur, #497, à montrer avant mise en ligne | `test_historique_zellidja.py` |
+| Mi3 cours qui bouge sans volume | #490, #492 | 26 cas sur 36 = dividendes détachés, contrôle corrigé ; Zellidja : 40 séances corrigées et 3 ajoutées sur relevé de l'opérateur, #497, en ligne | `test_historique_zellidja.py` |
 | Mi4 période du graphique MASI | #490 | fait | `test_complements_audit_2612.py` |
 | Mi9 libellé d'assureur | #485 | fait | — |
 | Mi12 parenthèses du coût du risque | #490 | fait | `test_recoupements.py` |
@@ -64,15 +64,14 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
 - **Garde-fous ajoutés** : ceux de la colonne « Test d'acceptation » ci-dessus.
 - **Automatisé** : `docs/AUTOMATISATION.md` (MASI, ratios, dates des dettes,
   rattachement des actualités, erreurs visibles, PER au capital actuel).
-- **Encore manuel** : les 83 clôtures contre le site de la Bourse (dès que le
-  site répond) ; le relevé des nouveaux comptes, préparé puis contre-lu.
+- **Encore manuel** : le relevé des nouveaux comptes, préparé puis contre-lu.
 
 ## Encore ouvert
 
-- Clôtures du soir et 10 séances de Zellidja (24/06 au 06/08/2026) : site de la
-  Bourse en erreur 502 le 26/12. Le saut du 03 au 04/08 (243 → 293,5 → 323)
-  dépasse ±10 %. Zellidja est le seul titre touché sur la période 18/06 → 06/08 ;
-  son export « Cours » (code ZDJ, 3 ans) suffit : `pipeline/importer_export_bvc.py`.
+- **À corriger sur pièce (lot séparé, mesuré au bulletin de la cote)** : 34 volumes
+  recopiés de la veille sur 12 titres non échangés (22 au 28/09/2026) ; 19
+  ouvertures du 16/12 et deux extrêmes du 16/09 (SNA, STK).
+- Bulletins de la cote introuvables en ligne : 30/06, 01, 02, 03/07 et 05/10/2026.
 - Séries courtes, mesurées le 26/12 : T2S (101 séances), ZLD (123), NRJ, LPH,
   LBG, WTC (introductions récentes) ; DLM et DIS sans bougie.
 - Comptes en attente : documents plus récents pour CMT, SAF, CAR, ENK, STK et

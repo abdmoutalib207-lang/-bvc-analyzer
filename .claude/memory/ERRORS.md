@@ -1700,3 +1700,13 @@ détachement AVANT la séance : la collecte du matin en a la charge.
 - **Règle** : avant de citer un « 0 fausse alerte », compter dans l'échantillon les cas
   où la grandeur bouge légitimement (dividende, split, reprise, introduction).
   Un compte à zéro se dit « non testé ».
+
+## Famille 47 — « Le site est en panne » : c'était seulement chez moi (27/12/2026)
+
+- **Ce qui s'est passé** : la Bourse répondait 502 depuis le conteneur, dont le relais
+  refuse sa chaîne de certificats incomplète. Noté « site en panne » pendant deux jours,
+  alors que le contrôle du soir la lisait chaque nuit sur la machine GitHub.
+- **Règle** : une source muette depuis un poste se teste depuis un autre avant d'être dite
+  en panne (journal du dernier `verifier_seance`), et le contrôle s'écrit là où elle répond.
+- **Piège du bulletin de la cote** : « 21/07/26 361,00 » se lisait 26 361,00. Retirer la
+  date avant de lire un montant qui la suit (`pipeline/bulletin_cote.py::lire_ligne_cote`).
