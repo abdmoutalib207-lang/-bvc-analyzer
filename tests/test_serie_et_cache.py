@@ -381,6 +381,8 @@ def _titres_dont_la_serie_a_change() -> set:
                                  pouvoir les corriger (ATL, MRL — 17/09/2026)
       · `seances_ajoutees/`      des séances NOMMÉES, ouvertes et établies sur
                                  pièce, sont insérées (ZLD — 26/12/2026)
+      · `corrections_bulletin.json`  des CHAMPS nommés (volume, ouverture, extrême)
+                                 corrigés au bulletin de la cote (27/12/2026)
 
     Dans les trois cas, les anciennes valeurs décrivaient une autre série. Pour
     tous les autres titres, seul `rsi` peut bouger.
@@ -398,7 +400,8 @@ def _titres_dont_la_serie_a_change() -> set:
                 RACINE / "datasets" / "historiques_importes",
                 RACINE / "datasets" / "seances_retirees",
                 RACINE / "datasets" / "seances_ajoutees")
-    return {f.stem for d in dossiers if d.exists() for f in d.glob("*.json")}
+    from pipeline.corrections_bulletin import titres
+    return {f.stem for d in dossiers if d.exists() for f in d.glob("*.json")} | set(titres())
 
 
 def _series_modifiees_dans_cette_livraison() -> set:
