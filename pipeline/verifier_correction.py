@@ -145,8 +145,11 @@ def executer(ticker: str, serie: list, entree_cache: dict, instant: str) -> dict
     with tempfile.TemporaryDirectory(prefix="verif-moteur-") as tmp:
         bac = Path(tmp)
         (bac / "pipeline" / "candles").mkdir(parents=True)
-        for motif in ("*.json", "pipeline/*.json", "pipeline/candles/*.json"):
+        # `datasets/` est lu par le moteur (note par métier) : absent du bac, il
+        # échouait, et le chemin temporaire du message faisait « bouger » 82 titres.
+        for motif in ("*.json", "pipeline/*.json", "pipeline/candles/*.json", "datasets/**/*.json"):
             for src in RACINE.glob(motif):
+                (bac / src.relative_to(RACINE)).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, bac / src.relative_to(RACINE))
         cache = json.loads((bac / "pipeline/historical_data.json").read_text())
         cache[ticker] = copy.deepcopy(entree_cache)
@@ -172,7 +175,7 @@ def executer(ticker: str, serie: list, entree_cache: dict, instant: str) -> dict
             spec.loader.exec_module(ud)
             ud.__file__ = str(bac / "update_data.py")
             ud.OUTPUT = bac / "data.json"
-            ud.IDB_ASOF = max(q["asof"] for q in cotations.values())
+            ud.IDB_ASOF = max(q["asof"] for q in cotations.values() if q["asof"])
             ud._cdg_lignes = []
             for nom, valeur in (
                     ("datetime", Horloge),
@@ -180,7 +183,12 @@ def executer(ticker: str, serie: list, entree_cache: dict, instant: str) -> dict
                     ("fetch_all_cdg", lambda: copy.deepcopy(cdg)),
                     ("fetch_all_bmce", lambda *_: {}),
                     ("fetch_masi", lambda: copy.deepcopy(masi)),
+                    ("fetch_masi20", lambda: copy.deepcopy(publie.get("masi20"))),
                     ("fetch_history", lambda *a, **k: pd.DataFrame()),
+                    # 26/12/2026 : sans ces deux lignes, le contrôle échouait (indice et
+                    # liste AMMC ajoutés au moteur après l'écriture de ce programme).
+                    ("_entrees_depots_ammc", lambda: json.loads(
+                        (RACINE / "pipeline" / "depots_ammc.json").read_text(encoding="utf-8"))["entrees"]),
                     ("fetch_med24_quote", lambda *_: None)):
                 pile.enter_context(patch.object(ud, nom, valeur))
             pile.enter_context(patch.object(ud.time, "sleep", lambda *_: None))
@@ -198,7 +206,9 @@ def executer(ticker: str, serie: list, entree_cache: dict, instant: str) -> dict
 def verifier(ticker: str, instant: str) -> dict:
     serie_a = json.loads((RACINE / "pipeline" / "candles" / f"{ticker}.json")
                          .read_text(encoding="utf-8"))
+    from seances_ajoutees import sans_ajouts
     serie_b, doc = serie_sans_corrections(ticker, serie_a)
+    serie_b = sans_ajouts(ticker, serie_b)
 
     A = executer(ticker, serie_a, _indicateurs(serie_a), instant)
     B = executer(ticker, serie_b, _indicateurs(serie_b), instant)
@@ -223,6 +233,7 @@ def verifier(ticker: str, instant: str) -> dict:
         "instant_fige": instant,
         "titres": len(ia),
         "seances_corrigees": len(doc["lignes"]),
+        "seances_ajoutees": len(serie_a) - len(serie_b),
         "autres_titres_modifies": 0,
         "champs_deplaces_sur_le_titre": champs,
         "avant_apres": {k: [ib[ticker].get(k), ia[ticker].get(k)] for k in champs},

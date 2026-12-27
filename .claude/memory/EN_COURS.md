@@ -28,7 +28,7 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | #490, #494 | fait : PER de NRJ (38,0) et LPH (52,4) calculés ; STK sans PER : la réserve des commissaires (42,7 MDH) dépasse son bénéfice 2025 (26,2) ; P/B vides, motifs écrits | 5/5 exige un PER ou un P/B |
 | Mo6 réserves périmées (BCP, Bank of Africa) | #489 | fait | `test_reserves_perimees_2612.py` |
 | Mo7, Mo8 peu échangé, séance manquante | #487 | fait | `test_ecran_lot4_2612.py` |
-| Mi3 cours qui bouge sans volume | #490, #492 | 26 cas sur 36 = dividendes détachés, contrôle corrigé ; **10 séances de Zellidja à vérifier** (site de la Bourse) | `test_erreurs_visibles.py` |
+| Mi3 cours qui bouge sans volume | #490, #492 | 26 cas sur 36 = dividendes détachés, contrôle corrigé ; Zellidja : 40 séances corrigées et 3 ajoutées sur relevé de l'opérateur, #497, à montrer avant mise en ligne | `test_historique_zellidja.py` |
 | Mi4 période du graphique MASI | #490 | fait | `test_complements_audit_2612.py` |
 | Mi9 libellé d'assureur | #485 | fait | — |
 | Mi12 parenthèses du coût du risque | #490 | fait | `test_recoupements.py` |

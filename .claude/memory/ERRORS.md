@@ -1672,3 +1672,14 @@ détachement AVANT la séance : la collecte du matin en a la charge.
   dividende). Le contrôle du soir ajouté le même jour aurait sonné à tort.
 - **Règle** : chercher la cause de chaque cas avant d'en faire une alerte.
   Restent 10 séances de Zellidja (24/06 au 06/08/2026), à vérifier chez l'opérateur.
+
+## Famille 45 — Un outil de preuve qui ne tournait plus (26/12/2026)
+
+- **Ce qui s'est passé** : `verifier_correction.py` échouait depuis l'arrivée de titres
+  sans cours, du MASI 20 et de la liste AMMC dans le moteur. Réparé une première fois,
+  il annonçait 82 titres modifiés : le bac n'avait pas `datasets/`, et le message
+  d'erreur du moteur contenait un chemin temporaire différent à chaque passage.
+- **Règle** : avant de croire un écart, faire tourner le témoin (deux passages sur la
+  MÊME série) : il doit rendre zéro différence.
+- Zellidja : les 10 séances étaient des clôtures fausses ; 40 séances corrigées et
+  3 ajoutées sur relevé (`datasets/seances_ajoutees/`, nouveau registre).
