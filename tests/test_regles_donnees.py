@@ -9,6 +9,8 @@ exacts d'un jour donné. Un test calé sur la valeur du jour échouerait le
 lendemain, et une alarme peu fiable finit ignorée.
 """
 
+import warnings
+
 import pytest
 
 # R1 — l'univers complet. Passé de 81 à 80 le 01/09/2026 : Timar a été retirée
@@ -175,6 +177,14 @@ def test_masi_se_recoupe_avec_la_veille(data):
     from pipeline.recoupements import ecarts_masi
     for e in ecarts_masi(data["masi"]):
         warnings.warn(e)
+
+
+def test_l_alerte_du_masi_avertit_sans_bloquer(data):
+    """27/12/2026 : `import warnings` manquait, et la branche d'alerte n'avait jamais
+    été exécutée. Au premier écart, elle aurait planté et bloqué la publication."""
+    masi = {"value": 20006.0, "veille": 19900.0, "change_pct": 0.5, "variation_points": 99.5}
+    with pytest.warns(UserWarning, match="MASI"):
+        test_masi_se_recoupe_avec_la_veille({**data, "masi": masi})
 
 
 def test_chaque_ratio_publie_se_refait_par_sa_formule(data):
