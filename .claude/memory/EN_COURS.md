@@ -73,6 +73,10 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
   14/12), 2 extrêmes du 16/09. Promopharm 77,5 → 69,5 ; Agma 29,41 → non calculable.
   Fréquence « cassure »
   7,19 → 7,07 % (erratum publié). Lot suivant : 19 ouvertures du 16/12 (aucun effet sur les scores).
+- **Managem, avant la division du 27/07/2026 : montant échangé sous-estimé d'environ 10 fois**
+  (constaté le 27/12, non traité). Cours divisés par 10, quantités laissées telles quelles :
+  le 10/06/2026, 6 801 × 1 480 = 10,07 MDH chez nous, 103,41 MDH au bulletin. Score actuel non
+  concerné (20 dernières séances) ; fréquences et backtests à mesurer avant toute correction (R8).
 - Bulletins de la cote introuvables en ligne : 30/06, 01, 02, 03/07 et 05/10/2026.
 - Séries courtes, mesurées le 26/12 : T2S (101 séances), ZLD (123), NRJ, LPH,
   LBG, WTC (introductions récentes) ; DLM et DIS sans bougie.
