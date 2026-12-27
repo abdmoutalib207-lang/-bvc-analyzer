@@ -22,7 +22,7 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | M2 dettes sans date dans les alertes | #487 | fait | `test_dette_recente.py` |
 | M3, Mi5 actualités mal rattachées, caractères codés | #486 | fait | `test_rattachement_actualites.py` |
 | Mo2 MASI et ratios recoupés | #488 | fait | `test_recoupements.py` |
-| Mo2 83 clôtures contre la Bourse chaque soir | #499 | fait, à fusionner : bulletin de la cote lu par le contrôle du soir ; rejoué sur 135 séances, aucune clôture fausse | `test_controle_clotures.py` |
+| Mo2 83 clôtures contre la Bourse chaque soir | #499 | fait, à fusionner : bulletin de la cote lu par le contrôle du soir ; rejoué sur 135 séances, aucune clôture fausse ; essayé sur GitHub le 27/12 (24 et 25/12 : 0 écart) | `test_controle_clotures.py` |
 | Mo3 versions figées | #487, #488, #490 | fait | `test_complements_audit_2612.py` |
 | Mo4 liens par titre, adresse changée à la main | #485, #490 | fait | idem |
 | Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | #490, #494 | fait : PER de NRJ (38,0) et LPH (52,4) calculés ; STK sans PER : la réserve des commissaires (42,7 MDH) dépasse son bénéfice 2025 (26,2) ; P/B vides, motifs écrits | 5/5 exige un PER ou un P/B |
@@ -70,7 +70,8 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
 
 - **À corriger sur pièce (lot séparé, mesuré au bulletin de la cote)** : 34 volumes
   recopiés de la veille sur 12 titres non échangés (22 au 28/09/2026) ; 19
-  ouvertures du 16/12 et deux extrêmes du 16/09 (SNA, STK).
+  ouvertures du 16/12 et deux extrêmes du 16/09 (SNA, STK). Effet mesuré hors
+  ligne : Promopharm 77,5 → 69,5 ; Agma 29,41 → non calculable ; aucun autre score.
 - Bulletins de la cote introuvables en ligne : 30/06, 01, 02, 03/07 et 05/10/2026.
 - Séries courtes, mesurées le 26/12 : T2S (101 séances), ZLD (123), NRJ, LPH,
   LBG, WTC (introductions récentes) ; DLM et DIS sans bougie.

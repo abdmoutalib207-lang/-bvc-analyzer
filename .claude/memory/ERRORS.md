@@ -1710,3 +1710,6 @@ détachement AVANT la séance : la collecte du matin en a la charge.
   en panne (journal du dernier `verifier_seance`), et le contrôle s'écrit là où elle répond.
 - **Piège du bulletin de la cote** : « 21/07/26 361,00 » se lisait 26 361,00. Retirer la
   date avant de lire un montant qui la suit (`pipeline/bulletin_cote.py::lire_ligne_cote`).
+- **Piège de l'essai** : `verifier_seance.yml` clone toujours `main` (`ref: main`) ; le lancer
+  sur une branche exécute l'ancien code. Essayer depuis une branche jetable où `ref` pointe
+  sur elle-même.
