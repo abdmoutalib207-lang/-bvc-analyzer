@@ -25,6 +25,21 @@ SEUIL_DH = 125_947
 FENETRE = 20
 
 
+def motif_serie_courte(bougies) -> dict | None:
+    """Motif d'un titre dont la série est trop courte pour le pilier technique.
+
+    27/12/2026 : LBG (8 bougies) et WTC (2) affichaient « aucune chandelle » : le
+    moteur écarte de son cache les séries de moins de 20 bougies, puis lisait
+    cette absence comme un fichier vide. None si aucune bougie n'existe."""
+    lignes = [b for b in bougies or [] if b.get("d")]
+    if not lignes:
+        return None
+    s = "s" if len(lignes) > 1 else ""
+    return {"motif": f"historique trop court : {len(lignes)} séance{s} depuis le "
+                     f"{'/'.join(reversed(min(b['d'] for b in lignes)[:10].split('-')))}, il en faut {FENETRE}",
+            "seances_echangees": sum(1 for b in lignes if (b.get("v") or 0) > 0)}
+
+
 def technique_non_fiable(bougies) -> dict | None:
     """Motif si le pilier technique doit être neutralisé, sinon None.
 

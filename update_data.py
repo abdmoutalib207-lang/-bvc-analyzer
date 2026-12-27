@@ -22,7 +22,7 @@ from pathlib import Path
 from pipeline.candle_write_policy import appliquer_corrections_avant_ecriture
 from pipeline.comptes_releves import comptes_releves
 from pipeline.seance import clotures_echangees
-from pipeline.technique_fiable import technique_non_fiable
+from pipeline.technique_fiable import motif_serie_courte, technique_non_fiable
 
 # Auto-install deps si besoin (Colab)
 for pkg in ["requests", "numpy", "pandas"]:
@@ -3005,8 +3005,8 @@ def _age_releve_bourse(ref_date=None):
 def motifs_dividende(tickers: list, dividendes: dict, jour: str) -> int:
     """`_meta.div_motif` pour un rendement NON publié alors que le calendrier
     des dividendes de la Bourse porte un détachement dans les 15 derniers mois.
-    Rend le nombre de titres annotés. Ne publie aucun rendement (R12 : le
-    montant du calendrier n'est pas relevé sur pièce)."""
+    Rend le nombre de titres annotés. Ne publie aucun rendement : le
+    montant du calendrier n'est pas rapproché de celui voté par l'émetteur (R12)."""
     from datetime import date, timedelta
     try:
         borne = (date.fromisoformat(str(jour)[:10]) - timedelta(days=456)).isoformat()
@@ -3023,8 +3023,9 @@ def motifs_dividende(tickers: list, dividendes: dict, jour: str) -> int:
         d = max(lignes, key=lambda x: x["detachement"])
         j = d["detachement"]
         t.setdefault("_meta", {})["div_motif"] = (
-            f"Dernier détachement au calendrier de la Bourse : {str(d.get('montant')).replace('.', ',')} "
-            f"par action le {j[8:10]}/{j[5:7]}/{j[:4]}. Montant non relevé sur pièce : rendement non publié.")
+            f"Dernier détachement au calendrier de la Bourse : {str(d.get('montant')).replace('.', ',')} DH "
+            f"par action le {j[8:10]}/{j[5:7]}/{j[:4]}. Rendement non publié : ce montant n'a pas encore "
+            "été rapproché de celui voté par l'émetteur.")
         n += 1
     return n
 
@@ -4686,6 +4687,7 @@ def run(dry_run=False, push=False, token=""):
 
     # Pré-chargement des candles OHLCV (pipeline/candles/*.json) pour OBV / ADX
     _candles_cache: dict = {}
+    _series_courtes: dict = {}          # moins de 20 bougies : hors calculs, mais pas « aucune chandelle »
     try:
         _candles_dir = Path(__file__).parent / "pipeline" / "candles"
         if _candles_dir.exists():
@@ -4694,6 +4696,8 @@ def run(dry_run=False, push=False, token=""):
                 _raw = json.loads(_jf.read_text(encoding="utf-8"))
                 if isinstance(_raw, list) and len(_raw) >= 20:
                     _candles_cache[_sym] = pd.DataFrame(_raw)
+                elif isinstance(_raw, list) and _raw:
+                    _series_courtes[_sym] = _raw
         for _sym, _serie in _series_cotations.items():
             _candles_cache[_sym] = pd.DataFrame(_serie)
         if _candles_cache:
@@ -5246,7 +5250,9 @@ def run(dry_run=False, push=False, token=""):
         # depuis le retrait de la v5.3 (06/11/2026).
         # ⚠️ Un titre SUSPENDU n'a pas de motif à publier : « aucune
         # chandelle » se lirait comme un défaut de données (relecture du 03/10).
-        _tech_nf = None if _suspendu_maintenant(ticker) else technique_non_fiable(_candles_cache.get(ticker))
+        _tech_nf = None if _suspendu_maintenant(ticker) else (
+            (motif_serie_courte(_series_courtes.get(ticker)) if _candles_cache.get(ticker) is None else None)
+            or technique_non_fiable(_candles_cache.get(ticker)))
 
         # Objectifs (retirés le 01/10/2026, champs publiés à null) et alertes
         # calculées — affichées comme information, sans effet sur aucune note.
@@ -5633,8 +5639,9 @@ def run(dry_run=False, push=False, token=""):
         _jusqu_r = None
         if mkt_status == "OPEN":
             _jusqu_r = (datetime.now(_tz_maroc()).date() - timedelta(days=1)).isoformat()
-        _series_r = {s: df.to_dict("records") for s, df in _candles_cache.items()
-                     if df is not None}
+        _series_r = {**_series_courtes,
+                     **{s: df.to_dict("records") for s, df in _candles_cache.items()
+                        if df is not None}}
         _risques = _risque_cote(_series_r, _masi_r, [x["symbol"] for x in tickers_out],
                                 jusqu_au=_jusqu_r, suspendu_le=date_analyse())
         for x in tickers_out:

@@ -178,7 +178,8 @@ def test_l_audit_n_est_pas_vide_de_sens(regenere, entrees):
 def test_data_json_publie_passe_l_audit():
     chemin = chemin_data_json()
     ch = A.charger(RACINE, chemin)
-    erreurs = [i for i in A.auditer(ch["data"], ch["fondamentaux"], ch["faits"], ch["bpa"])
+    erreurs = [i for i in A.auditer(ch["data"], ch["fondamentaux"], ch["faits"], ch["bpa"],
+                                      A.bougies_depuis(RACINE))
                if i["gravite"] == A.ERREUR]
     if not erreurs:
         return

@@ -426,11 +426,54 @@ def controler_alertes(sym, t, f, contestes) -> list:
 
 
 # ── l'audit de tous les titres ─────────────────────────────────────────────
+def controler_variation(sym, t, bougies) -> list:
+    """Variation et référence du jour contre NOTRE clôture de la séance précédente.
+
+    27/12/2026 : `arith.chg` compare la variation à la référence de la même
+    fiche ; une variation et une référence fausses ENSEMBLE (BOA +4,71 % pour
+    +1,71 %) passaient tout. Les chandelles sont la seule autre mémoire du cours.
+    Rejoué sur les 469 data.json publiés du 02/11 au 26/12/2026, chacun avec ses
+    chandelles : 28 873 variations, 0 fausse alerte, 1 vraie (NRJ, 11/12 09h10 :
+    0 % publié pour −5,61 %). ⚠️ Les runs refusés par la garde ne sont pas dans
+    l'historique : ils n'ont pas pu être rejoués.
+
+    Non jugés : titre suspendu, cours périmé, première séance, jour d'une
+    reprise (R11 : la référence vient de la pièce) ou d'un split."""
+    m = t.get("_meta") or {}
+    p, c, ref, jour = _num(t.get("price")), _num(t.get("chg")), _num(t.get("reference")), m.get("prix_asof")
+    if p is None or c is None or not jour or m.get("suspendu") or m.get("stale"):
+        return []
+    if _reference_de_reprise(sym, jour) or _split_du_jour(sym, jour):
+        return []
+    avant = [b for b in bougies or [] if str(b.get("d"))[:10] < jour and _num(b.get("c"))]
+    if not avant:
+        return []
+    veille = max(avant, key=lambda b: b["d"])
+    cv, brut = veille["c"], (p / veille["c"] - 1) * 100
+    out = []
+    if abs(c - brut) > max(TOL_CHG, 100 * 0.011 / cv):
+        out.append(_inc(sym, "bougies.chg", ERREUR,
+                        f"variation publiée ≠ cours ÷ clôture du {veille['d']} ({cv})", c, round(brut, 2)))
+    if ref is not None and abs(ref - cv) > 0.011:
+        out.append(_inc(sym, "bougies.reference", ERREUR,
+                        f"référence publiée ≠ clôture du {veille['d']}", ref, cv))
+    return out
+
+
+def _split_du_jour(sym, jour) -> bool:
+    try:
+        from bvc_config import SPLITS
+    except Exception:                                    # noqa: BLE001 — audit hors dépôt
+        return False
+    return any(x.get("date") == jour for x in SPLITS.get(sym, []) or [])
+
+
 def auditer(data: dict, fondamentaux: dict, faits: dict, bpa: dict, bougies_de=None) -> list:
     """La liste des incohérences (dicts). Vide = chaîne cohérente.
 
     `bougies_de(sym)` (facultatif) : les chandelles d'un titre, pour recalculer
-    le Score BVC (avertissement seulement, voir `controler_score_bvc`)."""
+    le Score BVC (avertissement seulement, voir `controler_score_bvc`) et la
+    variation du jour (`controler_variation`, erreur)."""
     out = []
     tickers = (data or {}).get("tickers") or []
     if not tickers:
@@ -452,6 +495,8 @@ def auditer(data: dict, fondamentaux: dict, faits: dict, bpa: dict, bougies_de=N
         out += controler_confiance(sym, t, contestes)
         out += controler_alertes(sym, t, fondamentaux.get(sym) or {}, contestes)
         out += controler_arithmetique(sym, t, (bpa or {}).get(sym))
+        if bougies_de:
+            out += controler_variation(sym, t, bougies_de(sym))
     return out
 
 

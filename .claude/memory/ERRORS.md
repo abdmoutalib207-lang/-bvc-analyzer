@@ -1683,3 +1683,13 @@ détachement AVANT la séance : la collecte du matin en a la charge.
   MÊME série) : il doit rendre zéro différence.
 - Zellidja : les 10 séances étaient des clôtures fausses ; 40 séances corrigées et
   3 ajoutées sur relevé (`datasets/seances_ajoutees/`, nouveau registre).
+
+## Famille 46 — Deux chiffres faux qui se confirment, un motif qui invente (27/12/2026)
+
+- **Ce qui s'est passé** : la variation n'était recoupée qu'avec la référence de la MÊME
+  fiche ; fausses ensemble (BOA +4,71 % pour +1,71 %), elles passaient. Et LBG, WTC
+  affichaient « aucune chandelle » (séries de moins de 20 bougies écartées du cache,
+  donc lues comme vides), cinq fiches « pas de bénéfice positif » (BPA simplement non publié).
+- **Règle** : un contrôle se fait contre une AUTRE mémoire que le chiffre jugé, ici nos
+  bougies (`tools/audit_chaine.py::controler_variation`). Un motif dit ce qui manque,
+  jamais une cause supposée : absent d'un cache ≠ absent du dépôt, absent ≠ négatif.
