@@ -84,8 +84,9 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
   LPH ; dividendes manquants (EQD 2021 à 2024, CMT, UNI).
 - Cartier Saada : assemblée du 09/01/2027 (réduction de capital), à constater
   sur pièce (R11). Fêtes mobiles 2027 : dates officielles à confirmer.
-- Le jeton du déclencheur externe expire sans bruit : date d'expiration à noter
-  ici par Abd Moutalib.
+- **La clé GitHub de cron-job.org expire le 20/12/2027** (tâche « BVC séance »,
+  un lancement par heure à la minute 55). Rappel programmé le 06/12/2027. Marche à
+  suivre : ERRORS, famille 50.
 
 Tout l'historique d'avant le 26/12/2026 :
 `archive/memoire/EN_COURS_jusqu_au_2026-12-26.md`.
