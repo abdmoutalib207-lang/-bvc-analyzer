@@ -1967,7 +1967,36 @@ DIVIDENDES_VERSES_TABLEAU: dict = {
 # datasets/etats_financiers/<TICKER>.json (tests/test_faits_societe.py).
 _STK_S1_26 = {"source": "Stokvis_NA_S1_26.pdf", "url": "https://www.ammc.ma/sites/default/files/Stokvis_NA_S1_26.pdf",
               "sha256": "686668d07b1e9773d964fab67f26bad4c1114c3eb9a6c4f4719bcaef73060a92", "pages": [3]}
+_STR_S1_26 = {"source": "Stroc_industrie_S1_26.pdf", "url": "https://www.ammc.ma/sites/default/files/Stroc_industrie_S1_26.pdf",
+              "sha256": "af7310ce400370633401cc3ea57da2276898ac9be0a72f0adc2e9c3defb75774"}
 FAITS_SOCIETE: dict = {
+    # Stroc Industrie, 28/12/2026 : même silence que Stokvis (« À savoir · rien de particulier »), alors que
+    # le relevé porte ces trois faits. Comptes de la société seule : elle ne publie pas de consolidé.
+    "STR": [
+        {**_STR_S1_26, "date": "2026-06-30", "cle": "fonds_propres", "fonds_propres_mdh": -339.514, "pages": [2],
+         "titre": "Fonds propres négatifs : −339,5 MDH au 30/06/2026",
+         "texte": "Total des capitaux propres de la société seule : −339,5 MDH au 30/06/2026, contre −340,9 MDH au "
+                  "31/12/2025. Au bilan, ses dettes dépassent ce qu'elle possède. Stroc ne publie pas de comptes consolidés.",
+         "citations": ["Total des capitaux propres (A) -339 513 768,18",
+                       "Stroc_RFA_2025.pdf p.15 (sha256 694046731cc6e8e43b72ee7a777c727393af72269d9643d31b68ebe3174666ee) : "
+                       "« Total des capitaux propres (A) -340892435,83 »"]},
+        {**_STR_S1_26, "date": "2026-06-30", "cle": "reserve_cac", "pages": [3],
+         "titre": "Comptes au 30/06/2026 : réserve des commissaires aux comptes",
+         "texte": "Les commissaires relèvent une incertitude sur la continuité d'exploitation. La vérification des dettes "
+                  "déclarées est « toujours en cours », et ses effets éventuels sur les comptes « ne sont pas encore pris en "
+                  "compte ». Leur conclusion est donnée « sous réserve de l'incidence de la situation décrite ».",
+         "citations": ["toujours en cours", "Les éventuels impacts sur les comptes […] ne sont pas encore pris en compte",
+                       "Sous réserve de l'incidence de la situation décrite"]},
+        {"source": "Stroc_RFA_2025.pdf", "url": "https://www.ammc.ma/sites/default/files/Stroc_RFA_2025.pdf",
+         "sha256": "694046731cc6e8e43b72ee7a777c727393af72269d9643d31b68ebe3174666ee", "pages": [4, 41],
+         "date": "2022-12-22", "cle": "redressement",
+         "titre": "Redressement judiciaire : plan sur dix ans depuis le 22/12/2022",
+         "texte": "Procédure ouverte le 17/02/2022 ; plan de continuation sur dix ans approuvé par le jugement du 22/12/2022 "
+                  "(rapport financier 2025, p. 4 et p. 41).",
+         "citations": ["datasets/etats_financiers/STR.json › couverture › note : redressement judiciaire ouvert le 17 février "
+                       "2022, plan approuvé le 22 décembre 2022 (rapport 2025, p.4 et p.41)",
+                       "datasets/resultats_s1_2026.json › STR › base : plan sur dix ans, jugement du 22/12/2022"]},
+    ],
     "STK": [
         {**_STK_S1_26, "date": "2026-06-30", "cle": "fonds_propres", "fonds_propres_mdh": -135.278,
          "titre": "Fonds propres négatifs : −135,3 MDH au 30/06/2026",

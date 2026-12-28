@@ -39,7 +39,10 @@ par diverger.
 
 from __future__ import annotations
 
+import re
 from datetime import date
+
+from pipeline.comptes_releves import derniere_cloture
 
 # ⚠️ Un dépôt antérieur à nos chiffres n'apprend rien : c'est celui dont ils
 # sont probablement tirés. Seul un dépôt POSTÉRIEUR signale un retard.
@@ -115,9 +118,50 @@ def retard(fond_asof, depot: dict | None) -> dict | None:
                          f"{ecart} jours d'écart")}
 
 
+# ⚠️ « À LIRE » SUR UN DOCUMENT DÉJÀ LU — 28/12/2026. Sept fiches portaient
+# « Publication du … à lire », dont Stokvis pour le rapport que la même fiche
+# cite. La date de saisie des fondamentaux ne dit pas ce qui est relevé : le
+# relevé vit dans `datasets/etats_financiers/`. Une société arrête des comptes
+# tous les six mois ; un dépôt fait avant le prochain arrêté ne peut donc rien
+# apporter de plus récent que la dernière clôture relevée.
+_SEMESTRE = re.compile(r"\b(1er|premier) semestre (?:de |de l'année )?(20\d\d)", re.I)
+_ARRETE = re.compile(r"\bau (\d{1,2})(?:er)? (mars|juin|septembre|décembre) (20\d\d)", re.I)
+_MOIS = {"mars": 3, "juin": 6, "septembre": 9, "décembre": 12}
+_AVERTIT = re.compile(r"avertissement|profit warning|rectifi|modificati|erratum", re.I)
+
+
+def periode_du_titre(titre) -> str | None:
+    """La clôture que le TITRE du dépôt nomme (« 1er semestre 2026 »), ou None."""
+    t = str(titre or "")
+    if x := _ARRETE.search(t):
+        return f"{x[3]}-{_MOIS[x[2].lower()]:02d}-{int(x[1]):02d}"
+    x = _SEMESTRE.search(t)
+    return f"{x[2]}-06-30" if x else None
+
+
+def deja_releve(depot: dict, cloture: str | None) -> bool:
+    """Ce dépôt porte-t-il sur une période que nos états financiers ont déjà ?
+
+    `cloture` : la dernière clôture relevée (résultat net ET capitaux propres).
+    Un avertissement ou un rectificatif n'est tu que si son titre nomme une
+    période relevée ; un rectificatif, jamais : il peut changer un chiffre lu."""
+    c, d = _jour(cloture), _jour(depot.get("date"))
+    if not c or not d:
+        return False
+    titre = str(depot.get("titre") or "")
+    if depot.get("avertissement") or _AVERTIT.search(titre):
+        p = periode_du_titre(titre)
+        return bool(p and p <= c.isoformat()) and not re.search(r"rectifi|modificati|erratum", titre, re.I)
+    mois = c.month + 6                                    # fin du prochain arrêté, au mois près
+    return (d.year, d.month) <= (c.year + (mois - 1) // 12, (mois - 1) % 12 + 1)
+
+
 def par_ticker(tickers: list, articles: list, depots_ammc: dict | None = None,
-               integres: dict | None = None) -> dict:
-    """{ticker: retard} pour les seuls titres en retard. Fonction pure.
+               integres: dict | None = None, clotures: dict | None = None) -> dict:
+    """{ticker: retard} pour les seuls titres en retard.
+
+    `clotures` — {ticker: dernière clôture relevée}. Absent : lu dans
+    `datasets/etats_financiers/` (voir `deja_releve`).
 
     ⚠️ `depots_ammc` — ajouté le 29/09/2026 : les dépôts lus directement sur
     la liste du régulateur (`depots_ammc.py`). Les actualités étiquetées en
@@ -127,8 +171,7 @@ def par_ticker(tickers: list, articles: list, depots_ammc: dict | None = None,
     sans fiche dans fondamentaux.json (R8), restait signalé « en retard » alors
     que son dépôt S1 était intégré dans datasets/resultats_s1_2026.json : sans
     date propre, tout dépôt passait pour un retard. Un dépôt DÉJÀ INTÉGRÉ ne
-    signale rien. Un dépôt lu puis écarté reste signalé : il existe, et nos
-    chiffres n'en tiennent pas compte.
+    signale rien.
     """
     depots = depots_officiels(articles)
     for t, d in (depots_ammc or {}).items():
@@ -141,6 +184,8 @@ def par_ticker(tickers: list, articles: list, depots_ammc: dict | None = None,
             continue
         dep = depots.get(sym)
         if dep and dep.get("url") and (integres or {}).get(sym) == dep.get("url"):
+            continue
+        if dep and deja_releve(dep, derniere_cloture(sym) if clotures is None else clotures.get(sym)):
             continue
         r = retard(((x.get("_meta") or {}).get("fond_asof")), dep)
         if r:

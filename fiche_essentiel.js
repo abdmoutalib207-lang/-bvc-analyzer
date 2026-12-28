@@ -74,6 +74,66 @@ const feDette = (e, t) => FE_DETTES.map(([k, base]) => { const x = feDerniere(e,
   .concat(feDetteT(t)).filter(Boolean).reduce((a, x) => !a || x.cloture > a.cloture ? x : a, null);
 const feDate = d => String(d || "").slice(0, 10).split("-").reverse().join("/");
 
+/* Les états financiers d'un titre, ou null tant qu'ils ne sont pas là ; jamais ceux du titre précédent. */
+function useEtats(sym) {
+  const [e, setE] = React.useState(null);
+  React.useEffect(() => { let vivant = true;
+    chargerEtats(sym).then(j => { if (vivant) setE(j); }); return () => { vivant = false; }; }, [sym]);
+  return e && e.ticker === sym ? e : null;
+}
+
+/* POURQUOI UN RATIO N'EST PAS LÀ (28/12/2026). « Terme manquant dans les comptes relevés » s'écrivait
+   aussi quand les chiffres figuraient plus bas (31 fiches : Stroc, Cartier Saada, le ROE 12 mois d'Holcim…).
+   Un chiffre n'est dit manquant que s'il l'est dans les états financiers, avec la raison du relevé.
+   Fonctions pures, essayées sur les 83 titres par tests/test_textes_fiches.py. */
+const FE_BENEFICE = ["resultat_net_part_groupe", "resultat_net_ensemble"], FE_FONDS = ["capitaux_propres_part_groupe"];
+function feAu(E, vue, cloture, cles) {
+  const v = E.vues[vue], i = v ? v.periodes.findIndex(p => p.cloture === cloture) : -1;
+  const lues = i < 0 ? [] : cles.map(k => (v.cellules[k] || [])[i] || {});
+  const c = lues.find(x => typeof x.v === "number" && isFinite(x.v));
+  return c ? { v: c.v } : { v: null, motif: lues.length && lues[0].n != null ? (E.textes || [])[lues[0].n] : null };
+}
+const feMDH = v => `${efNombre(v, "MDH")} millions de DH`;
+function feSansRatio(cle, r, E) {
+  const m = r._meta || {}, fusion = (r.ratios_publies || {})[`${cle}_avant_fusion`];
+  if (m.comptes_absents) return `Aucun compte récent : dernier dépôt le ${feDate(m.comptes_absents.dernier_depot)}.`;
+  if (!E) return "Les comptes de la société ne sont pas affichés pour l'instant : la raison se lira avec eux.";
+  const fin = vue => ((E.vues[vue] || {}).periodes || []).map(p => p.cloture).slice(-1)[0] || "";
+  const an = fin("annuel"), s = fin("semestriel"), avant = s && `${s.slice(0, 4) - 1}${s.slice(4)}`;
+  const T = (nom, vue, au, cles) => ({ nom, au, ...feAu(E, vue, au, cles) });
+  const termes = cle === "roe_2025" ? [T("bénéfice", "annuel", an, FE_BENEFICE), T("fonds propres", "annuel", an, FE_FONDS)]
+    : cle === "roe_12m" ? [T("bénéfice", "annuel", an, FE_BENEFICE), T("bénéfice", "semestriel", s, FE_BENEFICE),
+      T("bénéfice", "semestriel", avant, FE_BENEFICE), T("fonds propres", "semestriel", s, FE_FONDS)]
+    : [T("bénéfice", "semestriel", s, FE_BENEFICE), T(feNom(E, "chiffre_affaires", "Chiffre d'affaires").toLowerCase(), "semestriel", s, ["chiffre_affaires"])];
+  const lu = x => x.nom === "bénéfice" && x.v < 0 ? `perte de ${feMDH(-x.v)}` : `${x.nom} de ${feMDH(x.v)}`;
+  const chiffres = cle === "roe_2025" && termes.every(x => x.v != null) ? `\nExercice clos le ${feDate(an)} : ${termes.map(lu).join(", ")}.` : "";
+  const fp = termes.find(x => x.nom === "fonds propres"), manque = termes.filter(x => x.v == null);
+  if (fp && fp.v != null && fp.v <= 0) return `Fonds propres négatifs (${feMDH(fp.v)} au ${feDate(fp.au)}) : ce ratio n'aurait pas de sens.${chiffres}`;
+  if (fusion) return `Ces comptes sont d'avant la fusion (${String(fusion.etiquette || "").split(" — ").pop()}) : ils ne décrivent pas la société cotée aujourd'hui.${chiffres}`;
+  const entree = fp && /^introduite en bourse le (\d\d\/\d\d\/\d{4})/.exec(m.pb_motif || "");
+  if (entree) return `Entrée en bourse le ${entree[1]}, après ces comptes : les fonds propres d'avant ne décrivent pas la société d'aujourd'hui.${chiffres}`;
+  if (cle === "roe_2025" && !/-12-31$/.test(an)) return `Exercice décalé : il ne suit pas l'année civile, il n'y a donc pas de ROE 2025.${chiffres}`;
+  if (manque.length) return `Chiffre absent des comptes relevés : ${manque.map(x => `${x.nom} au ${feDate(x.au)}`).join(", ")}.${manque[0].motif && !/introuvable/.test(manque[0].motif) ? `\n${manque[0].motif}` : ""}`;
+  return `Les chiffres nécessaires sont relevés (voir « États financiers »), mais ce ratio n'en est pas encore tiré.${chiffres}`;
+}
+/* « Dernier semestre » sans tableau : relevé ailleurs sur la fiche, pas de semestre à cette date, ou
+   vraiment non relevé (null). La fiabilité écrivait « dernier semestre relevé » à côté de « non relevé ». */
+function feSemestre(r, E) {
+  const c = r.comptes_s1, D = r.ratios_devise;
+  if (!c || c.etat === "releve") return null;
+  if (/^exercice décalé/.test(c.motif || "")) return { court: "exercice décalé", titre: "Pas de semestre à cette date" };
+  if (E && feAu(E, "semestriel", c.fin_periode, FE_BENEFICE).v != null)
+    return { court: "voir « États financiers »", titre: "Chiffres dans « États financiers », plus bas", x: "Ce semestre est relevé, mais ce tableau ne le reprend pas." };
+  if (D && D.ratios && D.ratios.per_12m) return { court: `comptes en ${D.devise}`, titre: `Relevé en ${D.devise}`, x: "Ce semestre sert aux ratios de la fiche ; il n'est pas converti en dirhams ici." };
+  return null;
+}
+/* Deux jeux de comptes sur une même fiche (Dari Couspate) : états financiers de la société seule,
+   ratios sur les comptes consolidés. Chaque chiffre dit alors le sien. */
+function fePerimetres(r, E) {
+  const b = ((r.comptes_s1 || {}).precisions || []).find(x => x.champ === "base");
+  return E && E.perimetre === "social" && b && /^résultat net consolidé/.test(b.texte || "") ? { etats: "social", ratios: "consolidé" } : null;
+}
+
 /* Ce que le lecteur doit savoir avant les chiffres : des faits établis, chacun avec sa source. */
 function feAvis(r) {
   const m = r._meta || {}, l = [];
@@ -113,10 +173,8 @@ function FeBarres({ titre, serie }) {
 
 function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
   const sym = r.symbol || r.ticker, m = meta(r);
-  const [e, setE] = React.useState(null), [score, setScore] = React.useState(false), [al, setAl] = React.useState(false);
-  React.useEffect(() => { let vivant = true;
-    chargerEtats(sym).then(j => { if (vivant) setE(j); }); return () => { vivant = false; }; }, [sym]);
-  const E = e && e.ticker === sym ? e : null;   // jamais les chiffres du titre précédent
+  const [score, setScore] = React.useState(false), [al, setAl] = React.useState(false);
+  const E = useEtats(sym), deux = fePerimetres(r, E), cons = deux ? ` · ${deux.ratios}` : "", soc = deux ? ` · ${deux.etats}` : "";
   const act = feActivite(E, 3), ca = act.serie, rn = feBenefice(E, 3);
   const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), detteLue = feDette(E, r.trimestre);
   /* Une dette d'avant le dernier exercice ne décrit plus la société : elle passe dans la note. */
@@ -151,22 +209,23 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
       feH("span", null, `plus bas 1 an ${px(bas)}`), feH("span", null, `plus haut ${px(haut)}`)),
 
     feH("section", { className: "fe-bloc fe-vert" }, feH("h3", null, "Combien paie-t-on la société ?"),
-      L("pe", libPER(r), perTxtR(r), r.pe == null || perNSr(r) ? "voir pourquoi" : surCapital(r) ? `sur les ${surCapital(r).actions.toLocaleString("fr-FR")} actions actuelles${marque("pe")}` : r.pe_devise ? `comptes en ${D.devise}` : `${px(price)} DH ÷ ${fmt(bpaPER(r)).replace(".", ",")} DH de bénéfice par action${marque("pe")}`),
-      per12(r) && L("pe12", "PER TTM", per12(r), r.pe_exception ? `exception : ${r.pe_exception.base}` : /\d{4}-\d\d-\d\d$/.test(r.pe_12m_base || "") ? `12 mois au ${jjmmaaaa(r.pe_12m_base.slice(-10))}` : "12 derniers mois"),
+      L("pe", libPER(r), perTxtR(r), r.pe == null || perNSr(r) ? "voir pourquoi" : surCapital(r) ? `sur les ${surCapital(r).actions.toLocaleString("fr-FR")} actions actuelles${marque("pe")}` : r.pe_devise ? `comptes en ${D.devise}` : `${px(price)} DH ÷ ${fmt(bpaPER(r)).replace(".", ",")} DH de bénéfice par action${cons}${marque("pe")}`),
+      per12(r) && L("pe12", "PER TTM", per12(r), r.pe_exception ? `exception : ${r.pe_exception.base}` : /\d{4}-\d\d-\d\d$/.test(r.pe_12m_base || "") ? `12 mois au ${jjmmaaaa(r.pe_12m_base.slice(-10))}${cons}` : `12 derniers mois${cons}`),
       r.pb == null && dv.pb ? L("pb", "P/B", fmt(dv.pb.valeur).replace(".", ","), `comptes en ${D.devise}`, `P/B = ${txtDevise(dv.pb)}`)
-        : L("pb", "P/B", pbNSr(r) ? "n.s." : r.pb == null ? "—" : fmt(r.pb).replace(".", ","), r.pb != null && m.pb_fonds_propres_au ? `fonds propres au ${jjmmaaaa(m.pb_fonds_propres_au)}${marque("pb")}` : "voir pourquoi"),
+        : L("pb", "P/B", pbNSr(r) ? "n.s." : r.pb == null ? "—" : fmt(r.pb).replace(".", ","), r.pb != null && m.pb_fonds_propres_au ? `fonds propres au ${jjmmaaaa(m.pb_fonds_propres_au)}${cons}${marque("pb")}` : "voir pourquoi"),
       L("cap", "Capitalisation", r.cap ? `${fmtM(r.cap).replace(".", ",")} DH` : "—", "cours × nombre d'actions"),
       D && D.capitalisation && feH("p", { className: "fe-s" }, `Comptes en ${D.devise}. Cours converti au taux de la Banque centrale de Tunisie du ${dateFait(D.capitalisation.date_taux)} : ${String(D.capitalisation.taux).replace(".", ",")} ${D.devise} pour 1 DH${D.capitalisation.ecart_jours ? ` (dernier taux publié ; cours du ${dateFait(D.capitalisation.date_cours)})` : ""}.`)),
 
     feH("section", { className: "fe-bloc fe-bleu" }, feH("h3", null, "Que gagne-t-elle ?", barres && feH("small", null, " en millions de DH")),
-      barres && feH("div", { className: "fe-deux" }, feH(FeBarres, { titre: act.nom, serie: ca }), feH(FeBarres, { titre: "Bénéfice net", serie: rn })),
+      barres && feH("div", { className: "fe-deux" }, feH(FeBarres, { titre: act.nom + soc, serie: ca }), feH(FeBarres, { titre: `Bénéfice net${soc}`, serie: rn })),
+      barres && deux && feH("p", { className: "fe-s" }, "La société publie deux comptes : « social », elle seule ; « consolidé », avec ses filiales. Les barres montrent le premier, les ratios utilisent le second."),
       barres && rupture && feH("p", { className: "fe-s" }, `Règles comptables changées en ${rupture} : ne pas comparer aux années d'avant.${act.avant ? ` Avant, la société publiait « ${act.avant.nom} » (${efNombre(Math.round(act.avant.v), "actions")} en ${act.avant.an}), une autre mesure.` : ""}`),
       src && src.url && feH("p", null, feLien(src.url, src.page, `Rapport ${src.an}`)),
       roe == null && !sansObjet && dv.roe_2025
         ? L("roe", "ROE 2025", `${fmt(dv.roe_2025.valeur, 1).replace(".", ",")} %`, `comptes en ${D.devise}`, `ROE = ${txtDevise(dv.roe_2025)}`)
         : feH(FeLigne, { cle: "roe", lib: "ROE 2025", val: sansObjet ? "sans objet" : roe ? `${fmt(roe.valeur, 1).replace(".", ",")} %` : "—",
-          sous: sansObjet ? "voir pourquoi" : roe ? "bénéfice 2025 ÷ fonds propres" : "voir pourquoi",
-          texte: sansObjet || (roe ? `Bénéfice net ÷ fonds propres.\n${roe.formule.replace(/\./g, ",").replace("MMAD", "millions de DH")}, comptes au ${jjmmaaaa(roe.date)}.\nCalculé par BVC Analyzer sur les comptes déposés à l'AMMC.` : "Terme manquant dans les comptes relevés : non calculé."),
+          sous: sansObjet ? "voir pourquoi" : roe ? `bénéfice 2025 ÷ fonds propres${cons}` : "voir pourquoi",
+          texte: sansObjet || (roe ? `Bénéfice net ÷ fonds propres.\n${roe.formule.replace(/\./g, ",").replace("MMAD", "millions de DH")}, comptes au ${jjmmaaaa(roe.date)}.\nCalculé par BVC Analyzer sur les comptes déposés à l'AMMC.` : feSansRatio("roe_2025", r, E)),
           lien: src && feLien(src.url, src.page, `Rapport ${src.an}`) })),
 
     feH("section", { className: "fe-bloc fe-jaune" }, feH("h3", null, E && !financiere ? "Que verse-t-elle, que doit-elle ?" : "Que verse-t-elle ?"),

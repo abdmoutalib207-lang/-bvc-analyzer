@@ -5208,7 +5208,7 @@ const valeurS1=(l,x)=>x==null?"—":l.unite==="%"?`${nfr(x,1)} %`:nfr(x,1);
 
 /* Sert aussi au « Dernier trimestre » (lot 2, 19/12/2026) : `q` donne titre,
    colonnes, clés des valeurs et pied ; les lignes ne changent pas de forme. */
-const DernierSemestre=({c,q={t:"Dernier semestre",p:"S1 2026",a:"S1 2025",ka:"s1_2025",kn:"s1_2026",u:"millions de DH",pied:"Chiffres recopiés des comptes déposés ; variations et marges calculées ici, rien n'entre dans le Score BVC.",vide:"aucun relevé du premier semestre 2026 n'est inscrit pour ce titre."}})=>{
+const DernierSemestre=({c,ailleurs,base,q={t:"Dernier semestre",p:"S1 2026",a:"S1 2025",ka:"s1_2025",kn:"s1_2026",u:"millions de DH",pied:"Chiffres recopiés des comptes déposés ; variations et marges calculées ici, rien n'entre dans le Score BVC.",vide:"aucun relevé du premier semestre 2026 n'est inscrit pour ce titre."}})=>{
   if(!c) return null;
   const releve=c.etat==="releve";
   const plusieurs=(c.sources||[]).length>1;
@@ -5216,10 +5216,10 @@ const DernierSemestre=({c,q={t:"Dernier semestre",p:"S1 2026",a:"S1 2025",ka:"s1
     <div className="carte fiche-semestre" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,marginBottom:10}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:10,gap:8,flexWrap:"wrap"}}>
         <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>{q.t} <span style={{color:"#4db8ff"}}>{q.pt||q.p}</span></div>
-        <div style={{fontSize:11,color:"#8892a4"}}>{releve?`${q.u} · contre ${q.a}`:`contre ${q.a}`}</div>
+        <div style={{fontSize:11,color:"#8892a4"}}>{releve?`${q.u}${base?` · ${base}`:""} · contre ${q.a}`:`contre ${q.a}`}</div>
       </div>
       {!releve?<div style={{fontSize:11.5,color:"#c8d3e8",lineHeight:1.5}}>
-          <b style={{color:"#ff8f00"}}>Non relevé</b>{c.motif?<> — <TexteLong t={c.motif}/></>:<> — {q.vide}</>}
+          {ailleurs?<><b>{ailleurs.titre}</b>{ailleurs.x&&<div style={{margin:"2px 0"}}>{ailleurs.x}</div>}</>:<b style={{color:"#ff8f00"}}>Non relevé</b>}{c.motif?<> — <TexteLong t={c.motif}/></>:<> — {q.vide}</>}
           {c.motif_source&&<div style={{fontSize:11,color:"#8892a4",marginTop:4,overflowWrap:"anywhere"}}>Raison lue dans : {c.motif_source}</div>}
         </div>
       :<>
@@ -5642,7 +5642,7 @@ const Pli=({titre,resume,children})=>{const tel=useTelephone();const [ouvert,set
   </details>;};
 /* Ce que dit le pli « Dernier semestre » replié : non relevé, ou le nombre
    d'alertes sur la société — une alerte ne se découvre pas en ouvrant. */
-const resumeSemestre=c=>{if(!c)return null;if(c.etat!=="releve")return "non relevé";
+const resumeSemestre=(c,ailleurs)=>{if(!c)return null;if(c.etat!=="releve")return ailleurs?ailleurs.court:"non relevé";
   const n=(c.reserves||[]).length;return n?<span style={{color:"#ffb74d"}}>⚠ {n} alerte{n>1?"s":""}</span>:null;};
 
 
@@ -5658,6 +5658,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
   const price=r.price||r.prix;
   const sym=r.symbol||r.ticker;
   const rsiVal=r.rsi??r.rsi14??null;
+  const etats=useEtats(sym),semestre=feSemestre(r,etats),deux=fePerimetres(r,etats);   // fiche_essentiel.js
   /* Dernière séance cotée : la plus récente des dates de cours publiées. */
   const seance=useMemo(()=>rows.reduce((a,x)=>{const d=meta(x).asof;return d&&d>a?d:a;},""),[rows]);
 
@@ -5727,7 +5728,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           {/* ⚠️ RENTABILITÉ SUR COMPTES PUBLIÉS — 30/09/2026. Calculée par
               pipeline/ratios_financiers.py à partir de deux termes sourcés
               (dépôts AMMC) ; chaque valeur porte sa date, et sa formule et ses
-              sources au survol. Un terme manquant : « — », rien de supposé.
+              sources au survol. Pas de ratio : « — », et pourquoi (feSansRatio).
               Recoupé avec yuna.ma : 11 titres sur 13 au dixième près. */}
           {r.ratios_publies&&(r.ratios_publies.roe_12m||r.ratios_publies.marge_nette_s1_2026||(estFinanciere(r)&&!roeSansObjet(r)))&&(<Pli titre={estFinanciere(r)?"Rentabilité sur 12 mois et indicateurs du métier":"Rentabilité sur 12 mois et marge"}>
           <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,marginBottom:10}}>
@@ -5741,14 +5742,14 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                 /* ROE sans objet pour ce métier : « sans objet », la raison au survol
                    et au toucher, jamais le chiffre brut (AFM 103,2 %). */
                 const so=cle.startsWith("roe_")?roeSansObjet(r):null;
-                const titre=so?`ROE sans objet : ${so}`:x?`${x.formule}${x.denominateur?` — dénominateur : ${x.denominateur}`:""}\nComptes au ${x.date.split("-").reverse().join("/")}\n${Object.values(x.sources||{}).filter(Boolean).join("\n")}`:"Terme manquant dans les comptes relevés : non calculé";
+                const titre=so?`ROE sans objet : ${so}`:x?`${x.formule}${x.denominateur?` — dénominateur : ${x.denominateur}`:""}\nComptes au ${x.date.split("-").reverse().join("/")}\n${Object.values(x.sources||{}).filter(Boolean).join("\n")}`:feSansRatio(cle,r,etats);
                 return(
                 <div key={k} style={{background:"#0a1220",borderRadius:4,padding:"6px 8px"}}>
                   <div style={{fontSize:11,color:"#8892a4",marginBottom:2,textTransform:"uppercase"}}><Terme id={cle.startsWith("roe_")?"roe":"marge_nette"}>{k}</Terme><InfoCellule texte={titre}/></div>
                   {so?<><div style={{fontSize:13,color:"#8892a4",fontWeight:700}}>sans objet</div>
                     <div style={{fontSize:11,color:"#8892a4"}}>pour ce métier</div></>:<>
-                  <div style={{fontSize:13,color:x?(x.valeur>=0?"#c8d3e8":"#ff4f5a"):"#8892a4",fontWeight:700}}>{x?`${fmt(x.valeur,1)}%`:lex("—","Terme manquant dans les comptes relevés : non calculé.")}</div>
-                  {x&&<div style={{fontSize:11,color:"#8892a4"}}>au {x.date.split("-").reverse().join("/")}</div>}</>}
+                  <div style={{fontSize:13,color:x?(x.valeur>=0?"#c8d3e8":"#ff4f5a"):"#8892a4",fontWeight:700}}>{x?`${fmt(x.valeur,1)}%`:lex("—",titre)}</div>
+                  {x&&<div style={{fontSize:11,color:"#8892a4"}}>au {x.date.split("-").reverse().join("/")}{deux&&` · ${deux.ratios}`}</div>}</>}
                 </div>);})}
             </div>
           <IndicateursMetier sym={r.symbol||r.ticker}/>
@@ -5878,8 +5879,8 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           {/* « Dernier semestre » et « À savoir » (09/11/2026) : relevés sur
               pièce, publiés par pipeline/fiche_comptes.py, hors score. Replié,
               le titre du pli dit s'il porte des réserves. */}
-          {r.comptes_s1&&<Pli titre="Dernier semestre (S1 2026)" resume={resumeSemestre(r.comptes_s1)}><DernierSemestre c={r.comptes_s1}/></Pli>}
-          {r.trimestre&&<Pli titre={`Dernier trimestre (${r.trimestre.periode})`} resume={resumeSemestre(r.trimestre)}><DernierSemestre c={r.trimestre} q={{t:"Dernier trimestre",pt:r.trimestre.periode,p:"2026",a:"2025",ka:"n1",kn:"n",u:"millions de DH sauf mention",vide:r.trimestre.motif||"aucun indicateur relevé.",pied:"Chiffres recopiés du communiqué trimestriel, non audités ; variations calculées ici, rien n'entre dans le Score BVC."}}/></Pli>}
+          {r.comptes_s1&&<Pli titre="Dernier semestre (S1 2026)" resume={resumeSemestre(r.comptes_s1,semestre)}><DernierSemestre c={r.comptes_s1} ailleurs={semestre} base={deux&&deux.ratios}/></Pli>}
+          {r.trimestre&&<Pli titre={`Dernier trimestre (${r.trimestre.periode})`} resume={resumeSemestre(r.trimestre)}><DernierSemestre c={r.trimestre} base={deux&&/^social/.test(((r.trimestre.precisions||[])[0]||{}).texte||"")?deux.etats:null} q={{t:"Dernier trimestre",pt:r.trimestre.periode,p:"2026",a:"2025",ka:"n1",kn:"n",u:"millions de DH sauf mention",vide:r.trimestre.motif||"aucun indicateur relevé.",pied:"Chiffres recopiés du communiqué trimestriel, non audités ; variations calculées ici, rien n'entre dans le Score BVC."}}/></Pli>}
           {/* « États financiers » (11/11/2026) : historique relevé sur pièce,
               lu à la demande (datasets/etats_publies/), hors score. Le pli
               n'existe que pour un titre couvert par l'index. */}

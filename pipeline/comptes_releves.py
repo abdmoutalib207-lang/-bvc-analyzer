@@ -54,6 +54,11 @@ def _clotures(ticker: str, dossiers: Path) -> dict:
     return {t: derniere_cloture_relevee(d, t) for t in DELAI_MOIS}
 
 
+def derniere_cloture(ticker: str, dossiers: Path = DOSSIERS) -> str | None:
+    """La dernière clôture relevée, exercice ou semestre (AAAA-MM-JJ)."""
+    return max(filter(None, _clotures(ticker, dossiers).values()), default=None)
+
+
 def comptes_releves(ticker: str, au: str, dossiers: Path = DOSSIERS) -> dict:
     """{"annuel": bool, "semestriel": bool} à la date `au` (AAAA-MM-JJ)."""
     return {t: a_jour(c, t, au) for t, c in _clotures(ticker, dossiers).items()}
