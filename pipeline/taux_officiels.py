@@ -44,6 +44,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 
@@ -165,14 +166,36 @@ def lire_ust(xml: str, aujourd_hui: str) -> list:
     return sorted(out)
 
 
+class _Liens(HTMLParser):
+    """`liens` : [adresse, texte] de chaque lien d'une page. Bibliothèque
+    standard : le moteur n'installe pas de lecteur HTML."""
+
+    def __init__(self):
+        super().__init__()
+        self.liens, self._ouvert = [], None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self._ouvert = [(dict(attrs).get("href") or "").strip(), ""]
+            self.liens.append(self._ouvert)
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self._ouvert = None
+
+    def handle_data(self, data):
+        if self._ouvert:
+            self._ouvert[1] += data + " "
+
+
 def resultats_mef(html: str) -> list:
     """[(date, lien https)] des résultats d'adjudication, du plus récent au plus ancien."""
-    from bs4 import BeautifulSoup
-    out = {}
-    for a in BeautifulSoup(html or "", "html.parser").select("a[href]"):
+    page, out = _Liens(), {}
+    page.feed(html or "")
+    page.close()
+    for lien, texte in page.liens:
         m = re.fullmatch(r"R.sultat de l.adjudication du (\d{2})/(\d{2})/(\d{4})",
-                         re.sub(r"\s+", " ", a.get_text(" ", strip=True)))
-        lien = a["href"].strip()
+                         re.sub(r"\s+", " ", texte).strip())
         if m and re.match(r"https?://www\.finances\.gov\.ma/", lien) and lien.lower().endswith(".pdf"):
             out[f"{m.group(3)}-{m.group(2)}-{m.group(1)}"] = "https://" + lien.split("://", 1)[1]
     return sorted(out.items(), reverse=True)
@@ -445,8 +468,12 @@ def relever(ancien: dict | None, maintenant: datetime, sources=None, registre=No
 
 
 if __name__ == "__main__":
-    t0 = time.monotonic()
-    g, s = relever({}, datetime.now(timezone.utc))
+    t0, ici = time.monotonic(), datetime.now(timezone.utc)
+    # Quinze jours en arrière, pour ouvrir au moins un communiqué PDF : sans
+    # PDF à lire, l'essai passerait même si le moteur ne savait pas les ouvrir.
+    essai = lire_registre()
+    essai["bons_du_tresor"]["lues_jusqu_au"] = (ici.date() - timedelta(days=15)).isoformat()
+    g, s = relever({}, ici, registre=essai)
     for x in g:
         print(f"\n{x['titre']}")
         for l in x["lignes"]:
