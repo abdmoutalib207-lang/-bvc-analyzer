@@ -52,6 +52,7 @@ RACINE = Path(__file__).resolve().parent.parent
 if str(RACINE) not in sys.path:          # lancé en script : bvc_config est à la racine
     sys.path.insert(0, str(RACINE))
 import bvc_config as C  # noqa: E402
+from pipeline.comptes_releves import derniere_cloture  # noqa: E402
 JEU_S1 = RACINE / "datasets" / "resultats_s1_2026.json"
 JEU_EBITDA = RACINE / "datasets" / "bilan_ebitda_s1_2026.json"
 ALERTES = RACINE / "pipeline" / "alertes_fiches.json"
@@ -405,17 +406,23 @@ def historique_predecesseur(ancien: str, racine: Path | None = None) -> dict | N
 
 def ratios_ns_conversion(ticker: str, jour: str | None = None) -> dict | None:
     """PER et P/B « n.s. » d'une valeur ADMISE en échange d'une autre (registre
-    CONVERSIONS), tant que ses propres comptes ne sont pas relevés : le texte
-    vient du registre, rien n'est écrit à la main ici (LBG, 19/12/2026)."""
+    CONVERSIONS), tant qu'aucun compte postérieur à l'échange n'est relevé : le
+    texte vient des registres, rien n'est écrit à la main ici (LBG, 19/12/2026).
+    28/12/2026 : il disait « pas encore relevés » au-dessus de comptes relevés."""
     cv = getattr(C, "conversion", lambda _t: None)(ticker)
     if not cv or cv.get("role") != "admise" or (jour and str(jour)[:10] < cv["date"]):
+        return None
+    if (derniere_cloture(ticker) or "") >= cv["date"]:      # comptes d'après l'échange : plus de raison
         return None
     pa = cv["parite"]
     ancien, nom = cv["ancien"], C.COMPANY_NAMES.get(cv["ancien"]) or cv["ancien"]
     nouveau = C.COMPANY_NAMES.get(ticker) or ticker
+    releves = derniere_cloture(ticker)
+    comptes = (f"Ses derniers comptes relevés (au {_date_fr(releves)}) datent d'avant cet échange, qui a changé son "
+               f"nombre d'actions" if releves else "Ses propres comptes ne sont pas encore relevés")
     contexte = (f"{nouveau} ({ticker}) est cotée depuis le {_date_fr(cv['date'])} en échange des actions "
-                f"{nom} ({pa['nouvelles']} {ticker} pour {pa['anciennes']} {ancien}). Ses propres comptes ne "
-                f"sont pas encore relevés ; ceux de {nom}, autre société, ne lui sont pas attribués. "
+                f"{nom} ({pa['nouvelles']} {ticker} pour {pa['anciennes']} {ancien}). {comptes} ; "
+                f"ceux de {nom}, autre société, ne lui sont pas attribués. "
                 f"Voir « États financiers de {nom} ({ancien}), avant la fusion ».")
     return {"pe": f"PER non significatif : {contexte}", "pb": f"P/B non significatif : {contexte}"}
 
