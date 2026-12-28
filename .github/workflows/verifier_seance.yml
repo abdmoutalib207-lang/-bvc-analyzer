@@ -30,12 +30,13 @@ permissions:
   actions: read     # relire les témoins « cloture-lue-<séance> » des soirs précédents
 
 concurrency:
-  group: bvc-controle-seance
+  group: essai-controle-soir-507
   cancel-in-progress: true
 
 jobs:
   controler:
     runs-on: ubuntu-latest
+    continue-on-error: true   # essai : jamais de courriel
     # 5 min suffisaient aux contrôles du dépôt ; l'installation de Chromium pour
     # les contrôles Bourse de Casablanca (20/10/2026) en demande davantage.
     timeout-minutes: 15
@@ -44,7 +45,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
         with:
-          ref: main
+          ref: essai/controle-soir-507
 
       - name: Setup Python 3.11
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
