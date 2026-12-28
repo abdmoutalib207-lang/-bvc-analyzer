@@ -298,6 +298,7 @@ def calculer_bilan(entree: dict | None, publiee: dict | None = None, ebitda_publ
 # Réserve du 30/06 : saisonnalité du besoin en fonds de roulement — une dette
 # de mi-année n'est pas celle d'une clôture annuelle.
 # Chiffres : datasets/bilan_ebitda_s1_2026.json, transcrits des relevés sur pièce.
+# Garde sur toute la cote : tests/test_ratios_dette_a_jour.py (28/12/2026).
 RESERVE_BFR_30_06 = ("bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds "
                      "de roulement, elle n'est pas comparable terme à terme à une clôture annuelle")
 DATE_S1 = "2026-06-30"
@@ -325,7 +326,9 @@ def periode_bilan(rb: dict, e: dict | None) -> None:
     eb = rb.get("ebitda") or {}
     e = e or {}
     manque = None
-    if (e.get("dette_nette_30_06_2026") or {}).get("valeur") is None:
+    if e.get("ecarte"):                  # chiffres publiés, mais non comparables (28/12/2026)
+        manque = e["ecarte"]
+    elif (e.get("dette_nette_30_06_2026") or {}).get("valeur") is None:
         manque = e.get("motif_absence") or "bilan S1 2026 non relevé sur pièce"
     elif any((e.get(k) or {}).get("valeur") is None for k in ("ebitda_s1_2026", "ebitda_s1_2025")):
         manque = "EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
@@ -341,10 +344,9 @@ def periode_bilan(rb: dict, e: dict | None) -> None:
         r["periode"] = f"31/12/2025 ÷ exercice 2025 — EBITDA 12 mois négatif ou nul ({eb12})"
         return
     rb["dette_nette_ebitda_31_12_2025"] = dict(r)
-    src = e.get("source")
 
-    def piece(k):
-        return f"{src}, p. {e[k].get('page')} — {e[k].get('formule')}"
+    def piece(k):                        # le S1 2025 peut venir de son propre rapport
+        return f"{e[k].get('source') or e.get('source')}, p. {e[k].get('page')} — {e[k].get('formule')}"
     rb["dette_nette_ebitda"] = {
         "valeur": round(dn / eb12, 2), "date": DATE_S1,
         "formule": f"{dn} ÷ ({eb['valeur_exacte']} + {e['ebitda_s1_2026']['valeur']} − {e['ebitda_s1_2025']['valeur']})",
@@ -353,7 +355,7 @@ def periode_bilan(rb: dict, e: dict | None) -> None:
                     "ebitda_s1_2026": piece("ebitda_s1_2026"), "ebitda_s1_2025": piece("ebitda_s1_2025")},
         "base": r.get("base"), "ebitda_12m": eb12,
         "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
-        "reserve": RESERVE_BFR_30_06,
+        "reserve": RESERVE_BFR_30_06 + (f" ; {e['reserve']}" if e.get("reserve") else ""),
     }
 
 

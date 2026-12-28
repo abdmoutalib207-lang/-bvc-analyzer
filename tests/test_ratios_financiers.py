@@ -116,9 +116,9 @@ def test_cosumar_trois_ratios_a_la_main():
 
 
 def test_hps_ebitda_publie_prioritaire():
-    # dette nette publiée 196 ÷ EBITDA publié 286 = 0,685
+    # dette nette publiée 196 ÷ EBITDA publié 286 = 0,685 à fin 2025 ; 205 ÷ (286 + 121,9 − 69,8) = 0,606 à juin 2026
     assert FOND["HPS"]["ratios_publies"]["ebitda"]["origine"] == "publié"
-    assert _r("HPS", "dette_nette_ebitda") == 0.69
+    assert (_r("HPS", "dette_nette_ebitda_31_12_2025"), _r("HPS", "dette_nette_ebitda")) == (0.69, 0.61)
 
 
 def test_une_perte_ne_fabrique_ni_impot_ni_ratio_absurde():
@@ -141,8 +141,9 @@ def test_un_doute_declare_empeche_le_calcul():
     # exclusion sur pièce, aucune ici). GAZ l'avait été le 01/10. Le blocage
     # lui-même est testé sur un cas construit, juste dessous.
     rp = FOND["VCNE"]["ratios_publies"]
-    # Vicenne publie −311 (RFA 2025 p.19) ; −311 ÷ EBITDA publié 264 = −1,18.
-    assert rp["dette_nette"]["valeur"] == -311.0 and rp["dette_nette_ebitda"]["valeur"] == -1.18
+    # Vicenne publie −311 (RFA 2025 p.19) ; −311 ÷ EBITDA publié 264 = −1,18 ; à juin 2026, −211 ÷ 282 = −0,75.
+    assert rp["dette_nette"]["valeur"] == -311.0 and rp["dette_nette_ebitda_31_12_2025"]["valeur"] == -1.18
+    assert rp["dette_nette_ebitda"]["valeur"] == -0.75
     assert rp["ebitda"]["valeur"] == 264.0 and rp["ebitda"]["origine"] == "publié"
 
 

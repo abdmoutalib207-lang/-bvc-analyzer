@@ -1,6 +1,6 @@
 {
   "_regle": "Règle b du 20/10/2026 (verificateur-finance ; usage des prêteurs et des agences de notation) : dette nette ÷ EBITDA aux dates APPARIÉES. Si le bilan S1 2026 est déposé ET que les trois EBITDA (exercice 2025, S1 2026, S1 2025) sont sur pièce et sur la même base : dette nette au 30/06/2026 ÷ EBITDA 12 mois (exercice + S1 2026 − S1 2025). Sinon : 31/12/2025 ÷ EBITDA de l'exercice, motif publié. Appliqué par pipeline/ratios_financiers.py (periode_bilan).",
-  "_note": "Seuls des chiffres déjà relevés sur pièce (datasets/releves/<TICKER>.json, page citée). `base_ebitda` doit être celle de l'EBITDA de l'exercice (ratios_publies.ebitda.origine) : « calculé » = résultat d'exploitation + dotations aux amortissements ; « publié » = EBE/EBITDA publié par la société. La dette nette au 30/06 doit reprendre les MÊMES postes que celle du 31/12/2025 (faits_financiers.json).",
+  "_note": "Seuls des chiffres déjà relevés sur pièce (datasets/releves/<TICKER>.json, page citée). `base_ebitda` doit être celle de l'EBITDA de l'exercice (ratios_publies.ebitda.origine) : « calculé » = résultat d'exploitation + dotations aux amortissements ; « publié » = EBE/EBITDA publié par la société. La dette nette au 30/06 est celle que la société publie, lue au dossier (etats_financiers/<TICKER>.json). `meme_base` dit ce qui établit que les trois EBITDA se comparent ; `reserve` voyage avec le ratio ; `ecarte` : les chiffres existent mais ne se comparent pas, le ratio reste à fin 2025 et le motif est publié.",
   "titres": {
     "TMA": {
       "source": "https://www.ammc.ma/sites/default/files/Total_Maroc_S1_26.pdf",
@@ -15,13 +15,12 @@
         "citation": "RÉSULTAT OPÉRATIONNEL 435.138 569.961 ; Dotations aux amortissements (127.044) (161.942)"}
     },
     "T2S": {
-      "source": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf",
-      "releve": "datasets/releves/T2S.json",
-      "dette_nette_30_06_2026": null,
-      "motif_absence": "dette nette au 30/06/2026 non relevée sur pièce (le relevé T2S ne porte ni dettes financières ni trésorerie au 30/06)",
+      "source": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/T2S.json",
       "base_ebitda": "publié",
-      "ebitda_s1_2026": {"valeur": 248.512, "formule": "EBITDA publié par la société (MMAD)", "page": 1},
-      "ebitda_s1_2025": {"valeur": 254.078, "formule": "EBITDA publié par la société (MMAD)", "page": 1}
+      "meme_base": "exercice 2025 : EBE 388,402, AVANT éléments non récurrents (65,278, cession de l'activité Varian) ; l'EBITDA des semestres les exclut aussi. La ligne « résultat opérationnel avant dotations aux amortissements » (248,512 et 254,078), utilisée jusqu'au 28/12/2026, les compte : autre base",
+      "ebitda_s1_2026": {"valeur": 242.8856, "formule": "EBITDA publié par la société (MMAD)", "page": 17, "citation": "CONSOLIDÉ 773 478,2 977 701,6 170 466,4 242 885,6"},
+      "ebitda_s1_2025": {"valeur": 170.4664, "formule": "même ligne, S1 2025 (MMAD)", "page": 17, "citation": "CONSOLIDÉ 773 478,2 977 701,6 170 466,4 242 885,6"}
     },
     "RIS": {
       "source": "https://www.ammc.ma/sites/default/files/Risma_RFS_S1_2026_0.pdf",
@@ -55,6 +54,119 @@
       "ebitda_s1_2026": {"valeur": 1416.0, "formule": "EBITDA publié par la société (MMAD arrondis)", "page": 4, "citation": "EBITDA 1 416 1 253 +13,0%", "controle": "même base que l'exercice 2025 : résultat d'exploitation + dotations d'exploitation nettes. S1 2026, SGTM_RFS_S1_26.pdf p. 8 : 1 128,947 + 286,755 = 1 415,702. Exercice 2025, SGTM_RFA_2025.pdf p. 88 : 1 951,593 + 537,175 = 2 488,768"},
       "ebitda_s1_2025": {"valeur": 1253.0, "formule": "même ligne, colonne 30 juin 2025 (MMAD) ; p. 8 : 991,919 + 260,811 = 1 252,730", "page": 4, "citation": "EBITDA 1 416 1 253 +13,0%"},
       "marge_ebitda_publiee": {"s1_2026": 21.4, "s1_2025": 17.6, "page": 4, "citation": "portant la marge d’EBITDA à 21,4%, contre 17,6% au S1 2025"}
+    },
+    "IAM": {
+      "source": "https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/IAM.json",
+      "base_ebitda": "publié",
+      "meme_base": "exercice 2025 (18 493) et semestres : même ligne « EBITDA » des comptes IFRS consolidés ; le S1 2025 (9 082) est identique dans le rapport d'origine, sous le nom « EBITDA ajusté » ; marges voisines (50,3 % au S1 2025, 50,5 % au S2, 50,2 % au S1 2026). La société publie elle-même « Dette Nette/EBITDA 0,9x » au 30/06/2026",
+      "ebitda_s1_2026": {"valeur": 9543.0, "formule": "EBITDA publié par la société (MMAD)", "page": 11, "citation": "EBITDA 4 691 4 883 4,1% 3,1% 9 082 9 543 5,1% 4,2%"},
+      "ebitda_s1_2025": {"valeur": 9082.0, "formule": "même ligne, S1 2025 (MMAD)", "page": 11, "citation": "EBITDA 4 691 4 883 4,1% 3,1% 9 082 9 543 5,1% 4,2%"}
+    },
+    "HPS": {
+      "source": "https://www.ammc.ma/sites/default/files/HPS_RFS_S1_26_0.pdf",
+      "releve": "datasets/etats_financiers/HPS.json",
+      "base_ebitda": "publié",
+      "meme_base": "exercice 2025 : 286 = résultat d'exploitation 219,702 + dotations d'exploitation 66,069 (HPS_RFA_2025.pdf p. 58 et 64) ; les deux semestres viennent du même tableau",
+      "reserve": "dette nette de juin : 205 au communiqué du 2e trimestre, 206 au communiqué des comptes ; ratio identique à deux décimales",
+      "ebitda_s1_2026": {"valeur": 121.9, "formule": "EBITDA publié par la société (MMAD)", "page": 8, "citation": "EBITDA 121,9 69,8 +74,7%"},
+      "ebitda_s1_2025": {"valeur": 69.8, "formule": "même ligne, S1 2025 (MMAD)", "page": 8, "citation": "EBITDA 121,9 69,8 +74,7%"}
+    },
+    "MNG": {
+      "source": "https://www.ammc.ma/sites/default/files/Managem_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/MNG.json",
+      "base_ebitda": "publié",
+      "meme_base": "exercice 2025 (5 982) et semestres : même indicateur « EBE » des comptes IFRS consolidés ; le S1 2025 (1 442) est identique dans le rapport d'origine",
+      "reserve": "la société écrit « endettement consolidé » au 30/06/2026, sans le mot « net », et le compare à son endettement net de fin 2025 (12 674)",
+      "ebitda_s1_2026": {"valeur": 6197.0, "formule": "excédent brut d'exploitation (EBE) publié par la société (MMAD)", "page": 4, "citation": "L’EBE ressort à 6 197 MDH, contre 1 442 MDH"},
+      "ebitda_s1_2025": {"valeur": 1442.0, "formule": "même ligne, S1 2025 (MMAD)", "page": 4, "citation": "L’EBE ressort à 6 197 MDH, contre 1 442 MDH"}
+    },
+    "AKD": {
+      "source": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/AKD.json",
+      "base_ebitda": "publié",
+      "meme_base": "résultat d'exploitation + dotations d'exploitation nettes redonne les trois EBITDA au million près : 807,750 + 406,182 = 1 213,9 ; 402,543 + 231,096 = 633,6 ; 325,536 + 206,996 = 532,5",
+      "reserve": "la dette nette de la société compte les dettes envers les fournisseurs d'immobilisations",
+      "ebitda_s1_2026": {"valeur": 634.0, "formule": "EBITDA consolidé publié par la société (MMAD)", "page": 4, "citation": "L’EBITDA consolidé atteint 634 M MAD"},
+      "ebitda_s1_2025": {"valeur": 533.0, "formule": "même indicateur, rapport du S1 2025 (MMAD)", "page": 4, "citation": "L ’EBITDA consolidé ressort à 533 M MAD", "source": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_25.pdf"}
+    },
+    "ARD": {
+      "source": "https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/ARD.json",
+      "base_ebitda": "publié",
+      "meme_base": "même ligne « Excédent brut d'exploitation » du compte de résultat IFRS consolidé pour les trois périodes ; le S1 2025 (229 011) est identique dans le rapport d'origine",
+      "ebitda_s1_2026": {"valeur": 243.654, "formule": "excédent brut d'exploitation publié par la société (MMAD)", "page": 3, "citation": "Excédent brut d’exploitation 243.654 229.011"},
+      "ebitda_s1_2025": {"valeur": 229.011, "formule": "même ligne, S1 2025 (MMAD)", "page": 3, "citation": "Excédent brut d’exploitation 243.654 229.011"}
+    },
+    "SOT": {
+      "source": "https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/SOT.json",
+      "base_ebitda": "publié",
+      "meme_base": "même tableau des agrégats financiers dans les trois rapports ; le S1 2025 (353) est identique dans le rapport d'origine",
+      "reserve": "exercice 2025 : EBITDA publié (763), et non le pro forma (857) qui compte Soludia sur douze mois ; la dette de juin, elle, comprend cette acquisition",
+      "ebitda_s1_2026": {"valeur": 394.0, "formule": "EBITDA publié par la société (MMAD)", "page": 31, "citation": "EBITDA 394 353 12%"},
+      "ebitda_s1_2025": {"valeur": 353.0, "formule": "même ligne, S1 2025 (MMAD)", "page": 31, "citation": "EBITDA 394 353 12%"}
+    },
+    "MSA": {
+      "source": "https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/MSA.json",
+      "base_ebitda": "publié",
+      "meme_base": "exercice 2025 : 3 192 = résultat d'exploitation 2 562,327 + dotations 661,787 − reprises 31,698 ; le résultat d'exploitation du S1 2025 (1 288,754) est identique dans les deux rapports semestriels",
+      "ebitda_s1_2026": {"valeur": 1873.0, "formule": "EBITDA (excédent brut d'exploitation) publié par la société (MMAD)", "page": 4, "citation": "869 MDH 1 873 MDH 3 433 MDH"},
+      "ebitda_s1_2025": {"valeur": 1561.0, "formule": "même indicateur, rapport du S1 2025 (MMAD)", "page": 18, "citation": "1.561", "source": "https://www.ammc.ma/sites/default/files/Marsa_Maroc_RFS_S1_25.pdf"}
+    },
+    "VCNE": {
+      "source": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf",
+      "releve": "datasets/etats_financiers/VCNE.json",
+      "base_ebitda": "publié",
+      "meme_base": "même indicateur « EBITDA » consolidé, normes marocaines ; le S1 2025 (126) est identique dans le rapport d'origine",
+      "reserve": "dette nette hors encours de crédit-bail, selon la société",
+      "ebitda_s1_2026": {"valeur": 144.0, "formule": "EBITDA consolidé publié par la société (MMAD)", "page": 4, "citation": "EBITDA 126 144 14%"},
+      "ebitda_s1_2025": {"valeur": 126.0, "formule": "même ligne, S1 2025 (MMAD)", "page": 4, "citation": "EBITDA 126 144 14%"}
+    },
+    "SNA": {
+      "source": "https://www.ammc.ma/sites/default/files/Sonasid_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/SNA.json",
+      "base_ebitda": "publié",
+      "meme_base": "même indicateur « EBITDA consolidé » du rapport de gestion, comptes IFRS ; le résultat opérationnel du S1 2025 (146,7) est identique dans les deux rapports semestriels",
+      "reserve": "la société imprime −207 pour la dette nette de juin 2025 dans son communiqué de juin 2026, contre −341 un an plus tôt : sa définition a pu changer, sans explication ; trésorerie nette dans tous les cas",
+      "ebitda_s1_2026": {"valeur": 329.0, "formule": "EBITDA consolidé publié par la société (MMAD)", "page": 25, "citation": "Au niveau consolidé, l’EBITDA atteint 329 MDH"},
+      "ebitda_s1_2025": {"valeur": 252.0, "formule": "même indicateur, rapport du S1 2025 (MMAD)", "page": 26, "citation": "252 MDH EBITDA consolidé", "source": "https://www.ammc.ma/sites/default/files/Sonasid_RFS_S1_25.pdf"}
+    },
+    "MOX": {
+      "source": "https://www.ammc.ma/sites/default/files/MOX_S1_2026_0.pdf",
+      "releve": "datasets/etats_financiers/MOX.json",
+      "base_ebitda": "publié",
+      "meme_base": "même ligne « Résultat opérationnel avant amortissements » du compte de résultat IFRS consolidé pour les trois périodes ; le S1 2025 (17 314) est identique dans le rapport d'origine",
+      "reserve": "dette nette du communiqué du 2e trimestre, antérieur aux comptes semestriels",
+      "ebitda_s1_2026": {"valeur": 19.904, "formule": "résultat opérationnel avant amortissements publié par la société (MMAD)", "page": 3, "citation": "Résultat opérationnel avant amortissements 19 904 17 314"},
+      "ebitda_s1_2025": {"valeur": 17.314, "formule": "même ligne, S1 2025 (MMAD)", "page": 3, "citation": "Résultat opérationnel avant amortissements 19 904 17 314"}
+    },
+    "MUT": {
+      "source": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf",
+      "releve": "datasets/etats_financiers/MUT.json",
+      "base_ebitda": "publié",
+      "meme_base": "même ligne « EBE » du compte de résultat IFRS consolidé pour les trois périodes ; le S1 2025 (163 161) est identique dans le rapport d'origine",
+      "reserve": "dette nette « bancaire », que la société ne définit pas",
+      "ebitda_s1_2026": {"valeur": 152.685, "formule": "excédent brut d'exploitation (EBE) publié par la société (MMAD)", "page": 14, "citation": "EBE 163 161 152 685"},
+      "ebitda_s1_2025": {"valeur": 163.161, "formule": "même ligne, S1 2025 (MMAD)", "page": 14, "citation": "EBE 163 161 152 685"}
+    },
+    "UNI": {
+      "source": "https://www.ammc.ma/sites/default/files/Unimer_RFS_S1_26.pdf",
+      "releve": "datasets/etats_financiers/UNI.json",
+      "base_ebitda": "publié",
+      "meme_base": "exercice 2025 : l'EBITDA du rapport (44) est l'excédent brut d'exploitation des soldes de gestion consolidés (44,473), arrondi ; le résultat d'exploitation du S1 2025 (−9 772) est identique dans les deux rapports semestriels",
+      "reserve": "EBITDA semestriels arrondis au million : le ratio exact est entre 13,9 et 14,4",
+      "ebitda_s1_2026": {"valeur": 24.0, "formule": "EBITDA consolidé publié par la société, arrondi au million (MMAD)", "page": 11, "citation": "24 millions de dirhams"},
+      "ebitda_s1_2025": {"valeur": 16.0, "formule": "même indicateur, rapport du S1 2025 (MMAD)", "page": 10, "citation": "16 millions de dirhams", "source": "https://www.ammc.ma/sites/default/files/Unimer_RFS_S1_25.pdf"}
+    },
+    "GAZ": {
+      "releve": "datasets/etats_financiers/GAZ.json",
+      "ecarte": "dette nette au 30/06/2026 à confirmer par la société : le communiqué imprime 215,5, le même nombre qu'au 31/12/2024, quand les lignes du bilan de juin donnent 248,4 ; le ratio reste celui de fin 2025"
+    },
+    "CMGP": {
+      "releve": "datasets/etats_financiers/CMGP.json",
+      "ecarte": "EBITDA du S1 2025 sur un autre périmètre : il ne compte pas encore CPCM, Agrosem et Sodipire, que l'exercice 2025 semble compter en année pleine (T4 2025 implicite : 1 141 M MAD de chiffre d'affaires, contre 591 au T3 publié et 723 au T3 pro forma) ; l'EBITDA pro forma du S1 2025 n'est pas relevé, le ratio reste celui de fin 2025"
     }
   }
 }
