@@ -273,9 +273,17 @@ _MOTIFS_ALIAS = {a: re.compile(r"(?<!\w)" + re.escape(a) + r"(?!\w)")
                  for aliases in TICKER_ALIASES.values() for a in aliases}
 
 
+def _adresse_sure(a: dict) -> bool:
+    """Seule une adresse http(s) devient un lien : ni `javascript:`, ni `data:`."""
+    return bool(re.match(r"https?://\S+$", str(a.get("url") or "").strip(), re.I))
+
+
 def _texte_propre(a: dict) -> dict:
     """Titre et résumé sans entités HTML (« L&#8217;IPO »). L'identifiant, calculé
-    sur le titre reçu, ne change pas : l'article ne se dédouble pas."""
+    sur le titre reçu, ne change pas : l'article ne se dédouble pas.
+
+    ⚠️ Le résultat est du TEXTE : « &lt;img …&gt; » redevient « <img …> ». Toute
+    page qui l'écrit doit l'échapper (radar.html, `esc`)."""
     for k in ("title", "summary"):
         if a.get(k):
             a[k] = html.unescape(a[k])
@@ -681,6 +689,8 @@ def _load_archive() -> tuple:
         # expiration — la règle des articles neufs doit valoir pour l'archive.
         retenus = []
         for a in fresh:
+            if not _adresse_sure(a):
+                continue
             _texte_propre(a)
             text = f"{a.get('title','')} {a.get('summary','')}"
             a["tickers"] = _tag_tickers(text)
@@ -890,7 +900,7 @@ def run():
     if _rattaches:
         log.info(f"Priorité aux articles rattachés : {len(_rattaches)} "
                  f"placés avant la presse générale")
-    all_articles = [_texte_propre(a) for a in all_articles]
+    all_articles = [_texte_propre(a) for a in all_articles if _adresse_sure(a)]
     all_articles.sort(key=lambda a: a.get("date", ""), reverse=True)
 
     now = datetime.now(timezone.utc)

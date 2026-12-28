@@ -11131,6 +11131,7 @@ const RisqueMesure = ({
   }, " Montant échangé et ratio d'Amihud non calculés : nos chandelles ne portent que la quantité de titres.")));
 };
 const httpLien = u => typeof u === "string" && /^https?:\/\//.test(u);
+const lienSur = u => httpLien(u) ? u : undefined;
 const dateFait = d => {
   const s = String(d || "");
   if (s.length === 10) return s.split("-").reverse().join("/");
@@ -12532,7 +12533,7 @@ const TickerNews = ({
     }
   }, "Actualit\xE9s \u2014 ", sym), articles.map(a => React.createElement("a", {
     key: a.id,
-    href: a.url,
+    href: lienSur(a.url),
     target: "_blank",
     rel: "noopener noreferrer",
     style: {
@@ -14063,7 +14064,7 @@ const NewsFeed = () => {
     const catLabel = CAT_LABEL[a.category || "economie"] || "Éco";
     return React.createElement("a", {
       key: a.id,
-      href: a.url,
+      href: lienSur(a.url),
       target: "_blank",
       rel: "noopener noreferrer",
       style: {
@@ -14267,7 +14268,7 @@ const ChangementsFavoris = ({
     }
   }, codeDe(l.sym)), l.c.join(" · "))), pubs.map((a, i) => React.createElement("a", {
     key: i,
-    href: a.url,
+    href: lienSur(a.url),
     target: "_blank",
     rel: "noopener noreferrer",
     style: {

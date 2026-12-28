@@ -5184,6 +5184,7 @@ const RisqueMesure=({q})=>{
 // titre sans relevé dit « non relevé », avec la raison quand elle existe.
 // Descriptif, hors score ; aucun mot d'action, aucune prévision.
 const httpLien=u=>typeof u==="string"&&/^https?:\/\//.test(u);
+const lienSur=u=>httpLien(u)?u:undefined;   // adresse d'actualité, venue d'un site tiers
 const dateFait=d=>{const s=String(d||"");if(s.length===10)return s.split("-").reverse().join("/");return s||"sans date";};
 /* Texte de relevé parfois très long (motif d'écart, citation de page) : le
    début reste lisible, la suite s'ouvre au toucher. Rien n'est tronqué. */
@@ -5577,7 +5578,7 @@ const TickerNews=({sym})=>{
     <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
       <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginBottom:10,textTransform:"uppercase"}}>Actualités — {sym}</div>
       {articles.map(a=>(
-        <a key={a.id} href={a.url} target="_blank" rel="noopener noreferrer"
+        <a key={a.id} href={lienSur(a.url)} target="_blank" rel="noopener noreferrer"
           style={{display:"block",paddingLeft:8,paddingBottom:8,marginBottom:8,borderBottom:"1px solid #0a1220",borderLeft:"2px solid #1a2540",textDecoration:"none"}}>
           <div style={{fontSize:11,color:"#c8d3e8",lineHeight:1.4,marginBottom:3}}>{a.title}</div>
           <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
@@ -6178,7 +6179,7 @@ const NewsFeed=()=>{
           const catColor=CAT_COLOR[a.category||"economie"]||"#8892a4";
           const catLabel=CAT_LABEL[a.category||"economie"]||"Éco";
           return(
-            <a key={a.id} href={a.url} target="_blank" rel="noopener noreferrer"
+            <a key={a.id} href={lienSur(a.url)} target="_blank" rel="noopener noreferrer"
               style={{display:"block",background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:"12px 14px",textDecoration:"none",borderLeft:"3px solid #1a2540",transition:"background .12s"}}
               onMouseEnter={e=>e.currentTarget.style.background="#0f1e30"}
               onMouseLeave={e=>e.currentTarget.style.background="#0d1829"}>
@@ -6264,7 +6265,7 @@ const ChangementsFavoris=({rows,fav,ouvrir})=>{
     {depuis&&!lignes.length&&!pubs.length&&<div style={{fontSize:12,color:"#8892a4"}}>Rien de nouveau sur vos favoris : Score BVC à moins de 5 points, tranches et confiance inchangées, aucune publication AMMC.</div>}
     {lignes.map(l=><div key={l.sym} style={{fontSize:12.5,color:"#c8d3e8",padding:"3px 0"}}>
       <button onClick={()=>ouvrir(l.sym)} style={{border:"none",background:"none",color:"#4db8ff",fontWeight:700,padding:"0 6px 0 0",cursor:"pointer",fontSize:12.5}}>{codeDe(l.sym)}</button>{l.c.join(" · ")}</div>)}
-    {pubs.map((a,i)=><a key={i} href={a.url} target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:12,color:"#c8d3e8",padding:"3px 0",textDecoration:"none"}}>
+    {pubs.map((a,i)=><a key={i} href={lienSur(a.url)} target="_blank" rel="noopener noreferrer" style={{display:"block",fontSize:12,color:"#c8d3e8",padding:"3px 0",textDecoration:"none"}}>
       <b style={{color:"#00e5a0"}}>{(a.tickers||[]).filter(t=>fav.includes(t)).map(codeDe).join(", ")}</b> · publication AMMC : {a.title||a.titre} <span style={{color:"#8892a4"}}>({(a.date||"").slice(0,10).split("-").reverse().join("/")})</span></a>)}
   </div>;};
 
