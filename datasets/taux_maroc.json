@@ -1,0 +1,48 @@
+{
+ "_quoi": "Taux du Maroc tenus sur pièce pour la page « Marchés mondiaux » (pipeline/taux_officiels.py). Contexte affiché, hors Score BVC.",
+ "_a_faire": "Après chaque réunion du Conseil de Bank Al-Maghrib : ajouter une entrée à `decisions` (même taux ou nouveau taux, lien du communiqué). En décembre : ajouter à `reunions_connues` les dates que le communiqué donne pour l'année suivante. Sans cela, la page le dit et l'état du service passe « en retard ».",
+ "taux_directeur": {
+  "decisions": [
+   {
+    "reunion": "2026-12-15",
+    "taux": 2.25,
+    "decision": "maintien",
+    "depuis": "2025-03-20",
+    "ecart_pts": -0.25,
+    "lien": "https://www.bkam.ma/content/download/855615/9217599/FR_CdP_ConseilBAM_Dec2026.pdf",
+    "citation": "le Conseil a jugé approprié de maintenir le taux directeur inchangé à 2,25%",
+    "source_depuis": "Banque des règlements internationaux, série journalière WS_CBPOL D.MA (source nationale : Bank Al-Maghrib) : 2,50 % jusqu'au 19/03/2025, 2,25 % à partir du 20/03/2025. Reproduction permise en citant la source nationale."
+   }
+  ],
+  "reunions_connues": ["2026-12-15", "2027-03-23", "2027-06-22", "2027-09-21", "2027-12-21"],
+  "source_reunions": "Même communiqué : réunions ordinaires de 2027 « aux 23 mars, 22 juin, 21 septembre et 21 décembre »."
+ },
+ "bons_du_tresor": {
+  "_quoi": "Point de départ relevé le 28/12/2026 sur les résultats d'adjudication du ministère (du 02/06 au 22/12/2026, tous lus). À 10 ans, rien n'a été retenu sur cette période. Ensuite, le moteur lit les nouveaux communiqués ; une ligne plus récente chez lui remplace celle-ci.",
+  "inscrit_le": "2026-12-28",
+  "lues_jusqu_au": "2026-12-22",
+  "dernieres": [
+   {
+    "echeance": "52 semaines",
+    "date": "2026-12-22",
+    "taux": 2.291,
+    "ecart_pts": -0.07,
+    "lien": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqué du résultat de l'adjudication 22-12-26.pdf"
+   },
+   {
+    "echeance": "2 ans",
+    "date": "2026-12-01",
+    "taux": 2.648,
+    "ecart_pts": -0.007,
+    "lien": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqué du résultat de l'adjudication 01-12-26.pdf"
+   },
+   {
+    "echeance": "5 ans",
+    "date": "2026-11-10",
+    "taux": 3.119,
+    "ecart_pts": 0.092,
+    "lien": "https://www.finances.gov.ma/CommuniquesEtAnnonces/dtfe/2026/communiqué du résultat de l'adjudication 10-11-26.pdf"
+   }
+  ]
+ }
+}

@@ -6270,6 +6270,9 @@ def run(dry_run=False, push=False, token=""):
             from pipeline.marches_mondiaux import mettre_a_jour as _monde
             _mm = _monde()
             logger.info(f"  🌍 marchés mondiaux : {sum(len(g['lignes']) for g in _mm['groupes'])} valeur(s)")
+            for _k, _s in (_mm.get("sources_taux") or {}).items():
+                if _s.get("erreur"):
+                    logger.warning(f"  🌍 taux « {_k} » non relu, dernière valeur gardée ({_s['erreur']})")
         except Exception as _e:                           # noqa: BLE001
             logger.warning(f"  🌍 marchés mondiaux non relevés ({_e})")
         _b = _brief_dater(_brief(output), _maintenant.date().isoformat(),

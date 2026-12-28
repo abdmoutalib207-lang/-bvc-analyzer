@@ -5030,6 +5030,32 @@ const Briefing=({rows,masi,ouvrir})=>{
 // relevé par le moteur à chaque passage (pipeline/marches_mondiaux.py). Chaque
 // valeur garde l'heure que la source déclare : un différé se voit. Contexte
 // seulement : rien de ceci n'entre dans la note.
+// 28/12/2026 : bloc Maroc, taux de la Fed et de la BCE (pipeline/taux_officiels.py).
+// Un taux n'est pas un cours : son mouvement est en POINTS, daté, sans vert ni rouge.
+const jourFr=iso=>iso?iso.slice(0,10).split("-").reverse().join("/"):"—";
+const enPoints=x=>{const a=Math.abs(x),d=[2,3].find(n=>Math.abs(a-+a.toFixed(n))<1e-9)||3;return `${x>0?"+":"−"}${nfr(a,d)} point`;};
+const decTaux=v=>Math.abs(v*100-Math.round(v*100))<1e-6?2:3;
+const LigneTaux=({l})=>{
+  const e=l.ecart_pts,v=l.valeur,bouge=e!=null&&Math.abs(e)>1e-9;
+  const dit=l.genre==="directeur"
+    ?[`en vigueur depuis le ${jourFr(l.depuis)}${bouge?` (${enPoints(e)})`:""}`,
+      l.confirme_le&&l.confirme_le>l.depuis?`maintenu le ${jourFr(l.confirme_le)}`:l.lu_le?`vérifié le ${jourFr(l.lu_le)}`:null,
+      l.prochaine_reunion?`prochaine réunion le ${jourFr(l.prochaine_reunion)}`:null]
+    :l.genre==="adjudication"
+    ?[`adjugé le ${jourFr(l.date_valeur)}`,e==null?null:bouge?`${enPoints(e)} depuis la précédente`:"inchangé depuis la précédente"]
+    :[`au ${jourFr(l.date_valeur)}`,e==null?null:bouge?`${enPoints(e)} depuis le ${jourFr(l.ecart_depuis)}`:`inchangé depuis le ${jourFr(l.ecart_depuis)}`];
+  return(
+    <div className="ligne-taux" style={{padding:"8px 0",borderBottom:"1px solid #0a1220"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:"2px 10px",flexWrap:"wrap"}}>
+        <span style={{color:"#c8d3e8",fontSize:13.5}}>{l.nom}</span>
+        <span style={{fontFamily:"monospace",whiteSpace:"nowrap",color:"#e6edf7",fontSize:13.5,marginLeft:"auto"}}>
+          {l.valeur_min!=null?`${nfr(l.valeur_min,2)} à `:""}{nfr(v,decTaux(v))} %</span></div>
+      <div style={{fontSize:11,color:"#8892a4",marginTop:3,lineHeight:1.5,display:"flex",flexWrap:"wrap",gap:"0 14px"}}>
+        {dit.filter(Boolean).map(x=><span key={x}>{x}</span>)}
+        {/^https:\/\//.test(l.lien||"")&&<a href={l.lien} target="_blank" rel="noopener noreferrer" style={{color:"#4db8ff",textDecoration:"none",whiteSpace:"nowrap"}}
+          title={`Vérifier chez la source : ${l.source}`}>Source ↗</a>}</div>
+    </div>);
+};
 const MarchesMondiaux=()=>{
   const [d,setD]=useState(null);const [etat,setEtat]=useState("chargement");
   useEffect(()=>{fetch("marches_mondiaux.json?t="+Math.floor(Date.now()/600000))
@@ -5044,9 +5070,11 @@ const MarchesMondiaux=()=>{
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(300px,100%),1fr))",gap:12}}>
         {(d.groupes||[]).map(g=>(
           <div key={g.titre} className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:16}}>
-            <div style={{fontSize:12,color:"#e6edf7",fontWeight:600,marginBottom:10}}>{g.titre}</div>
+            <div style={{fontSize:12,color:"#e6edf7",fontWeight:600,marginBottom:g.note?4:10}}>{g.titre}</div>
+            {g.note&&<div style={{fontSize:11.5,color:"#8892a4",lineHeight:1.5,marginBottom:6}}>{g.note}</div>}
+            {(g.alertes||[]).map(a=><div key={a} role="status" className="taux-alerte" style={{fontSize:12,lineHeight:1.5,color:"#ffd740",background:"rgba(255,215,64,.08)",borderLeft:"3px solid #ffd740",padding:"6px 10px",margin:"6px 0"}}>{a}</div>)}
             {g.lignes.length===0&&<div style={{fontSize:12,color:"#8892a4"}}>Non servi par la source à ce passage.</div>}
-            {g.lignes.map(l=>(
+            {g.lignes.map(l=>l.type==="taux"?<LigneTaux key={l.cle} l={l}/>:(
               <div key={l.ticker} title={`${l.description_source} — ${heure(l.horodatage_utc)} — ${l.mode_source}`}
                 style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:"2px 10px",padding:"8px 0",borderBottom:"1px solid #0a1220",flexWrap:"wrap"}}>
                 <span style={{color:"#c8d3e8",fontSize:13.5}}>{l.nom}</span>
@@ -5058,7 +5086,9 @@ const MarchesMondiaux=()=>{
               </div>))}
           </div>))}
       </div>
-      <div style={{fontSize:11,color:"#8892a4"}}>Source : TradingView (scanner public), relevé le {heure(d.releve_utc)}. Sous chaque valeur : l'heure de l'observation, le différé que la source déclare, et un lien pour la vérifier chez elle. Contexte seulement : n'entre pas dans le Score BVC.</div>
+      <div style={{fontSize:11,color:"#8892a4"}}>Cotations : TradingView (scanner public), relevé le {heure(d.releve_utc)}. Sous chaque valeur : l'heure de l'observation, le différé que la source déclare, et un lien pour la vérifier chez elle.
+        Taux : publiés par leurs émetteurs (Bank Al-Maghrib, ministère de l'Économie et des Finances, Réserve fédérale, BCE, Trésor américain), relus une fois par jour ; les écarts en points sont calculés par BVC Analyzer.
+        Contexte seulement : n'entre pas dans le Score BVC.</div>
     </div>);
 };
 

@@ -72,6 +72,20 @@ jobs:
           test_url "BVC /webapi/market"         "https://www.casablanca-bourse.com/webapi/market-data"
           test_url "BVC /fr/webapi/live"        "https://www.casablanca-bourse.com/fr/webapi/live-data"
 
+      # Taux de la page « Marchés mondiaux » (28/12/2026) : ministère des
+      # Finances, Fed, BCE, Trésor américain, lus par le code du moteur.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        if: always()
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        if: always()
+        with:
+          python-version: '3.11'
+      - name: Taux officiels (Maroc, Fed, BCE, États-Unis)
+        if: always()
+        run: |
+          pip install -q -c requirements_verrou.txt requests beautifulsoup4 pdfplumber
+          python pipeline/taux_officiels.py
+
       - name: Résumé dans le job summary
         if: always()
         run: |

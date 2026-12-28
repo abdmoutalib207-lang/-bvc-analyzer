@@ -345,7 +345,27 @@ def taches(racine: Path, pub: dict, vs: list[dict], echue: date) -> list[dict]:
                    "en_retard": False, "mesure": False, "statut": "non mesuré ici",
                    "detail": "son verdict est le résultat du workflow dans GitHub Actions ; "
                              "il ne commite rien et ne laisse aucun fichier à lire"})
+    # 7. Le taux directeur de Bank Al-Maghrib est inscrit à la main : ce sont
+    #    les réunions connues, pas l'âge du fichier, qui disent s'il a vieilli.
+    sortie.append(tache_taux_directeur(racine, echue))
     return sortie
+
+
+def tache_taux_directeur(racine: Path, jour: date) -> dict:
+    """« À jour » tant qu'aucune réunion passée du Conseil n'attend sa décision."""
+    from pipeline.taux_officiels import etat_registre, lire_registre
+    e = etat_registre(lire_registre(racine / "datasets" / "taux_maroc.json"), jour.isoformat())
+    if e["reunion"]:
+        retard, statut = True, f"décision du {_jjmm(e['reunion'])} à inscrire"
+    elif not e["derniere"]:
+        retard, statut = True, "état inconnu"
+    elif not e["prochaine"]:
+        retard, statut = True, "dates des prochaines réunions à inscrire"
+    else:
+        retard, statut = False, "à jour"
+    return {"nom": "Taux directeur (Bank Al-Maghrib)", "derniere": e["derniere"], "en_retard": retard,
+            "statut": statut, "detail": "dernière décision inscrite dans datasets/taux_maroc.json"
+            + (f", prochaine réunion le {_jjmm(e['prochaine'])}" if e["prochaine"] else "")}
 
 
 def jours_ouvres_entre(debut, fin) -> int:
