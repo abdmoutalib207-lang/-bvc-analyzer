@@ -77,6 +77,7 @@ const feDate = d => String(d || "").slice(0, 10).split("-").reverse().join("/");
 /* Ce que le lecteur doit savoir avant les chiffres : des faits établis, chacun avec sa source. */
 function feAvis(r) {
   const m = r._meta || {}, l = [];
+  (r.a_savoir || []).filter(f => f.en_tete).forEach(f => l.push({ cle: "situation", t: f.titre, x: f.texte, url: f.url, page: (f.pages || [])[0] }));
   if (m.comptes_absents) l.push({ cle: "absents", t: "Aucun compte récent", x: `dernier dépôt le ${feDate(m.comptes_absents.dernier_depot)} : ${m.comptes_absents.motif}.` });
   (m.rupture_methode || []).forEach(x => l.push({ cle: "methode", t: "Changement de méthode comptable", x: `au ${feDate(x.date_effet)} (comptes ${x.premier_exercice}) — ${x.nature}. Non comparable : ${x.non_comparable}.`, s: x.source, page: (x.pages || [])[0] }));
   if (m.comptes_plus_recents) l.push({ cle: "recents", t: `Publication du ${feDate(m.comptes_plus_recents.date)} à lire`, x: `${m.comptes_plus_recents.titre}. Parue après le relevé de nos fondamentaux : les ratios peuvent ne pas en tenir compte.`, url: m.comptes_plus_recents.url });

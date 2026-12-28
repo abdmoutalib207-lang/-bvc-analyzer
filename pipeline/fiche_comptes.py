@@ -23,7 +23,7 @@ Il RANGE, pour la fiche, ce qui est déjà relevé sur pièce dans le dépôt :
     lus dans les REGISTRES de `bvc_config.py` (SPLITS, SUSPENSIONS,
     OFFRES_PUBLIQUES, METHODE_COMPTABLE, RUPTURES_METHODE, SANS_COMPTES,
     OPERATIONS_SUR_CAPITAL, HISTORIQUE_ACTIONS, CAUSES_RESIDU_FONDS_PROPRES,
-    COTATION_AU_FIXING) et dans les champs `_meta` déjà publiés
+    FAITS_SOCIETE, COTATION_AU_FIXING) et dans les champs `_meta` déjà publiés
     (`pb_actions_autodetenues`, accord ACCORD_AUTODETENUES_PB). Chaque fait
     porte sa pièce ; un registre qui n'en cite pas (SPLITS) le DIT.
 
@@ -595,6 +595,12 @@ def a_savoir(ticker: str, meta: dict | None = None, jour: str | None = None) -> 
             + (f" ({pa['accord']})" if pa.get("accord") else "") + ".",
             source=pa.get("source"), pages=[pa["page"]] if pa.get("page") else None,
             registre="ACCORD_AUTODETENUES_PB"))
+
+    # 28/12/2026 (Stokvis) : `en_tete` = repris en tête de fiche, avant les chiffres.
+    for fs in C.FAITS_SOCIETE.get(ticker, []):
+        faits.append({**_fait(fs["date"], "situation_societe", fs["titre"], fs["texte"], source=fs["source"],
+                              url=fs["url"], pages=fs["pages"], sha256=fs["sha256"], registre="FAITS_SOCIETE"),
+                      "en_tete": True})
 
     fx = C.COTATION_AU_FIXING
     if ticker in fx.get("tickers", []):
