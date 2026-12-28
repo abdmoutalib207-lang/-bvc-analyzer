@@ -56,6 +56,13 @@ CONVENTIONS — chacune répond à un piège déjà rencontré
   clôture mélangerait deux définitions (LEARNINGS, 25/09/2026). La liquidité
   publie donc la quantité médiane, et le ratio d'Amihud reste `null`, motif
   écrit.
+
+· **Une quantité se compte en actions d'APRÈS division** (28/12/2026). Nos
+  chandelles ajustent les cours d'avant un split ou une attribution gratuite,
+  jamais leurs volumes (`SPLITS`) : une action de Managem d'avant le 27/07/2026
+  en vaut dix d'aujourd'hui. Sans cela, la médiane mêlait deux unités et sortait
+  trop basse. Même conversion que celle du Score BVC, qui n'est pas lu ici (R8) ;
+  `tests/test_risque.py` vérifie que les deux donnent le même nombre.
 """
 from __future__ import annotations
 
@@ -90,6 +97,15 @@ def _vol(b) -> float:
     except (TypeError, ValueError):
         return 0.0
     return v if math.isfinite(v) else 0.0
+
+
+def _facteur_division(jour: str, divisions: list | None) -> float:
+    """Combien d'actions d'aujourd'hui vaut une action de ce jour-là. Pure."""
+    f = 1.0
+    for op in divisions or []:
+        if jour < op["date"]:
+            f *= op["ratio"]
+    return f
 
 
 def _clo(b) -> float | None:
@@ -157,7 +173,7 @@ def _fr(d: str | None) -> str:
 
 def mesurer_risque(bougies: list, calendrier: list, masi: dict | None = None, *,
                    jusqu_au: str | None = None, suspension: dict | None = None,
-                   reprise: str | None = None) -> dict:
+                   reprise: str | None = None, divisions: list | None = None) -> dict:
     """Le bloc `risque` d'un titre.
 
     bougies     : chandelles du titre, [{"d","o","h","l","c","v"}, ...]
@@ -168,6 +184,8 @@ def mesurer_risque(bougies: list, calendrier: list, masi: dict | None = None, *,
                   CLOSE, jamais une séance en cours.
     suspension  : entrée du registre `SUSPENSIONS` en vigueur, ou None
     reprise     : date de la dernière reprise de cotation inscrite au registre
+    divisions   : entrées du registre `SPLITS` du titre, [{"date", "ratio"}] ;
+                  les quantités d'avant sont ramenées en actions d'après
 
     Chaque mesure porte `valeur`, `n`, `du`, `au` et `motif` (None si mesurée).
     """
@@ -347,9 +365,10 @@ def mesurer_risque(bougies: list, calendrier: list, masi: dict | None = None, *,
                 v_nul += 1
                 quantites.append(0.0)
             else:
-                quantites.append(_vol(b))
+                quantites.append(_vol(b) * _facteur_division(d, divisions))
+        mediane = round(median(quantites), 1)
         liquidite = {
-            "valeur": median(quantites), "quantite_mediane": median(quantites),
+            "valeur": mediane, "quantite_mediane": mediane,
             "montant_median": None, "motif_montant": MOTIF_MONTANT,
             "seances": len(seances_l), "n": len(seances_l),
             "sans_echange": v_nul + absentes, "dont_volume_nul": v_nul,
@@ -396,10 +415,11 @@ def mesurer_cote(series: dict, masi: dict | None, tickers: list, *,
     suspendu AUJOURD'HUI n'a pas de risque de marché ; un titre qui a repris
     retrouve le sien, mesuré jusqu'à la dernière séance close.
     """
-    from bvc_config import SUSPENSIONS, est_suspendu
+    from bvc_config import SPLITS, SUSPENSIONS, est_suspendu
     cal = [d for d in calendrier_seances(series) if jusqu_au is None or d <= jusqu_au]
     au = cal[-1] if cal else jusqu_au
     return {t: mesurer_risque(series.get(t) or [], cal, masi, jusqu_au=au,
                               suspension=est_suspendu(t, suspendu_le or au) if (suspendu_le or au) else None,
-                              reprise=derniere_reprise(SUSPENSIONS.get(t)))
+                              reprise=derniere_reprise(SUSPENSIONS.get(t)),
+                              divisions=SPLITS.get(t))
             for t in tickers}

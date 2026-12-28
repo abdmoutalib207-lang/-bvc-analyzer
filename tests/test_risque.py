@@ -15,6 +15,7 @@ Et une garde de branchement : le bloc ne doit nourrir NI la note, NI le
 signal, NI la confiance (R8).
 """
 import copy
+import json
 import math
 import re
 from datetime import date, timedelta
@@ -133,6 +134,45 @@ def test_liquidite_quantite_mediane_et_montant_absent(petit):
     assert liq["seances"] == 10 and liq["sans_echange"] == 0
     assert liq["montant_median"] is None and "quantité" in liq["motif_montant"]
     assert liq["amihud"] is None and "montant" in liq["motif_amihud"]
+
+
+def test_les_quantites_d_avant_une_division_sont_ramenees_en_actions_d_apres(petit):
+    """Managem, nominal divisé par dix le 27/07/2026 : 11 895,5 titres publiés le
+    28/12 au lieu de 13 687, deux unités étant mêlées dans la même médiane."""
+    cal = jours_ouvres("2025-03-03", 10)
+    vols = [6, 6, 6, 6, 6, 50, 60, 70, 80, 90]
+    b = bougies(cal, [100] * 10, vols)
+    division = [{"date": cal[5], "ratio": 10}]
+    assert mesurer_risque(b, cal)["liquidite"]["valeur"] == 28.0
+    r = mesurer_risque(b, cal, divisions=division)
+    assert r["liquidite"]["valeur"] == r["liquidite"]["quantite_mediane"] == 60.0
+    # Seule la quantité est convertie : tout le reste du bloc est identique.
+    temoin = mesurer_risque(b, cal)
+    assert {k: v for k, v in r.items() if k != "liquidite"} == {k: v for k, v in temoin.items() if k != "liquidite"}
+
+
+def test_la_conversion_est_celle_du_score_bvc():
+    """Deux écritures, un seul nombre : le risque ne lit pas le score (R8), mais compte comme lui."""
+    from bvc_config import SPLITS
+    from pipeline.score_descriptif import volumes_equivalents
+    for t in SPLITS:
+        serie = json.loads((RACINE / "pipeline" / "candles" / f"{t}.json").read_text(encoding="utf-8"))
+        assert [risque._vol(b) * risque._facteur_division(b["d"], SPLITS[t]) for b in serie] == \
+            volumes_equivalents(t, serie)
+
+
+def test_la_mesure_de_la_cote_lit_le_registre_des_divisions():
+    """Sur nos séries : la fenêtre du 24/12/2026 enjambe la division de Managem."""
+    from bvc_config import SPLITS
+    series = {f.stem: json.loads(f.read_text(encoding="utf-8")) for f in (RACINE / "pipeline" / "candles").glob("*.json")}
+    r = mesurer_cote(series, {}, ["MNG", "IAM"], jusqu_au="2026-12-24")
+    cal = calendrier_seances(series)
+    for t in ("MNG", "IAM"):
+        attendu = mesurer_risque(series[t], cal, jusqu_au="2026-12-24", divisions=SPLITS.get(t))
+        assert r[t]["liquidite"] == attendu["liquidite"]
+    # 14 233 contre 12 346,5 le jour de la correction ; l'ordre seul est gardé.
+    assert r["MNG"]["liquidite"]["valeur"] > mesurer_risque(
+        series["MNG"], cal, jusqu_au="2026-12-24")["liquidite"]["valeur"]
 
 
 # ── contrôles négatifs ──────────────────────────────────────────────────────

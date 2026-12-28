@@ -22,7 +22,7 @@ Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.
 | M2 dettes sans date dans les alertes | #487 | fait | `test_dette_recente.py` |
 | M3, Mi5 actualités mal rattachées, caractères codés | #486 | fait | `test_rattachement_actualites.py` |
 | Mo2 MASI et ratios recoupés | #488 | fait | `test_recoupements.py` |
-| Mo2 83 clôtures contre la Bourse chaque soir | #499 | fait : bulletin de la cote lu par le contrôle du soir ; rejoué sur 135 séances, aucune clôture fausse ; essayé sur GitHub le 27/12 (24 et 25/12 : 0 écart) | `test_controle_clotures.py` |
+| Mo2 83 clôtures contre la Bourse chaque soir | #499 | fait : bulletin de la cote lu par le contrôle du soir ; rejoué sur 135 séances, aucune clôture fausse ; essayé sur GitHub le 27/12 (24 et 25/12 : 0 écart) ; depuis le 28/12, alerte dès la première clôture fausse, MASI et montants compris | `test_controle_clotures.py` |
 | Mo3 versions figées | #487, #488, #490 | fait | `test_complements_audit_2612.py` |
 | Mo4 liens par titre, adresse changée à la main | #485, #490 | fait | idem |
 | Mo5 5/5 sans PER ni P/B (STK, NRJ, LPH) | #490, #494 | fait : PER de NRJ (38,0) et LPH (52,4) calculés ; STK sans PER : la réserve des commissaires (42,7 MDH) dépasse son bénéfice 2025 (26,2) ; P/B vides, motifs écrits | 5/5 exige un PER ou un P/B |
@@ -77,6 +77,7 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
   (constaté le 27/12, non traité). Cours divisés par 10, quantités laissées telles quelles :
   le 10/06/2026, 6 801 × 1 480 = 10,07 MDH chez nous, 103,41 MDH au bulletin. Score actuel non
   concerné (20 dernières séances) ; fréquences et backtests à mesurer avant toute correction (R8).
+  La quantité médiane de la fiche (bloc risque) est convertie depuis le 28/12 : 11 895,5 → 13 687.
 - Bulletins de la cote introuvables en ligne : 30/06, 01, 02, 03/07 et 05/10/2026.
 - Séries courtes, mesurées le 26/12 : T2S (101 séances), ZLD (123), NRJ, LPH,
   LBG, WTC (introductions récentes) ; DLM et DIS sans bougie.

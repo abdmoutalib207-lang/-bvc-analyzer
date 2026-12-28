@@ -26,8 +26,18 @@ const urlDe = (d) => {
   const b = await chromium.launch();
   try {
     const p = await b.newPage();
-    const r0 = await p.goto(`${SITE}/`, { waitUntil: 'domcontentloaded', timeout: 90000 });
-    if (!r0 || !r0.ok()) throw new Error(`accueil : HTTP ${r0 && r0.status()}`);
+    // Trois essais : une coupure de quelques secondes n'est pas une soirée sans bulletin.
+    for (let essai = 1; ; essai++) {
+      try {
+        const r0 = await p.goto(`${SITE}/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        if (r0 && r0.ok()) break;
+        throw new Error(`accueil : HTTP ${r0 && r0.status()}`);
+      } catch (e) {
+        if (essai === 3) throw e;
+        console.error(`essai ${essai} : ${e.message}`);
+        await p.waitForTimeout(20000);
+      }
+    }
     for (const [url, out] of lot) {
       const x = await p.evaluate(async (u) => {
         const r = await fetch(u);

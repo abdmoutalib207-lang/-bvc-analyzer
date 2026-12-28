@@ -8,7 +8,9 @@ Une ligne par tâche répétitive. État : manuel, assisté (préparé puis relu
 | Ratios refaits depuis leur formule | chaque passage | automatique (bloque) | `tests/test_regles_donnees.py` | — |
 | MASI = veille × (1 + variation) | chaque soir | automatique (alerte) | `pipeline/verifier_seance.py` | veille lue à la source, puis blocage |
 | Variation et référence du jour = nos bougies | chaque passage | bloquant (titre écarté, 3 au plus) | `tools/audit_chaine.py::controler_variation` | compter les vraies et fausses alertes |
-| 83 clôtures contre le bulletin de la cote (Bourse) | chaque soir | automatique (alerte au-delà de 3) | `pipeline/controle_clotures.py`, contrôle du soir | quantités échangées par titre, lues au même bulletin |
+| 83 clôtures et MASI contre le bulletin de la cote (Bourse) | chaque soir | automatique (alerte dès le premier écart, ou si un bulletin manque encore à la séance suivante) | `pipeline/controle_clotures.py`, contrôle du soir | quantités échangées par titre, lues au même bulletin |
+| Montant échangé ÷ quantité dans le plus bas / plus haut | chaque soir | automatique (alerte) | idem | — |
+| Limites de cotation gardées après la clôture | chaque passage | automatique, même séance seulement | `tests/test_limites_de_cotation.py` | — |
 | Rattachement des actualités | chaque collecte | automatique | `tests/test_rattachement_actualites.py` | — |
 | Date des dettes dans les alertes | chaque passage | automatique | `tests/test_dette_recente.py` | — |
 | Relevé des nouveaux comptes | chaque soir | assisté (PR jamais fusionnée seule) | contre-lecture | — |

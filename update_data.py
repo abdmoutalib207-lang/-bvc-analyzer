@@ -1305,6 +1305,75 @@ def _cliquet_volume(live_prices, precedent=None):
     return gardes
 
 
+# Deux grandeurs portent le même nom chez CDG. EN SÉANCE : bornes de réservation,
+# ±3 % autour du dernier cours, soit une bande d'environ 6 %. APRÈS LA CLÔTURE :
+# limites de la séance, ±10 % (±6 % au fixing, ±20 % à l'introduction) de la
+# référence, soit 12 % de bande au moins. Mesuré sur 565 data.json, du 21/10 au
+# 28/12/2026 : après la clôture, 12, 20 ou 40 % — rien d'autre sur 9 362 relevés.
+BANDE_MIN_LIMITES = 0.10
+
+
+def _limites_de_seance(ligne, publie_le, seance) -> bool:
+    """La ligne PUBLIÉE porte-t-elle les limites de cette séance ? Pure.
+
+    Vrai si le fichier a été écrit après la clôture (15h30) de `seance` et que la
+    bande a la largeur d'une limite de séance, pas d'une réservation."""
+    from bvc_config import decalage_maroc
+    b, h, ref = (ligne.get(k) for k in ("seuil_bas", "seuil_haut", "reference"))
+    if not (b and h and ref) or (h - b) / ref < BANDE_MIN_LIMITES:
+        return False
+    try:
+        jour = datetime.strptime(seance, "%Y-%m-%d")
+        ecrit = datetime.fromisoformat(str(publie_le))
+    except ValueError:
+        return False
+    fuseau = timezone(timedelta(hours=decalage_maroc(jour.date())))
+    if ecrit.tzinfo is None:
+        ecrit = ecrit.replace(tzinfo=fuseau)
+    return ecrit >= jour.replace(hour=15, minute=30, tzinfo=fuseau)
+
+
+def _conserver_limites(live_prices, precedent=None):
+    """Les limites de cotation connues d'une séance ne s'effacent pas.
+
+    ⚠️ 28/12/2026 : au passage de 17h48, 68 titres cotés sur 68 avaient leurs
+    limites ; à 18h56, 8 sur 68. La même source les sert ou les laisse vides
+    d'un passage à l'autre une fois la séance close (160 passages sur 289 depuis
+    le 21/10, 12 séances sur 47 terminées sans elles) et le briefing de clôture
+    ne pouvait plus dire qu'un titre avait fini à sa limite.
+
+    On reprend la ligne déjà publiée si, et seulement si, elle décrit la MÊME
+    séance, la MÊME source, la MÊME référence, et qu'elle porte bien des limites
+    de séance (`_limites_de_seance`) : jamais celles de la veille, jamais une
+    borne de réservation relevée en séance. Sinon le champ reste vide, et
+    `_meta.seuils_motif` dit pourquoi. Rien n'est calculé.
+    """
+    if precedent is None:
+        precedent = _publie_precedent()
+    publies = {t.get("symbol"): t for t in (precedent.get("tickers") or [])}
+    gardes = []
+    for sym, v in live_prices.items():
+        if v.get("seuil_bas") is not None and v.get("seuil_haut") is not None:
+            continue
+        p = publies.get(sym) or {}
+        meta = p.get("_meta") or {}
+        seance = str(v.get("asof") or "")[:10]
+        if (not seance or meta.get("prix_asof") != seance
+                or not v.get("src") or meta.get("source_prix") != v["src"]
+                or not v.get("reference")
+                or round(v["reference"], 2) != p.get("reference")
+                or not _limites_de_seance(p, precedent.get("updated"), seance)):
+            continue
+        v["seuil_bas"], v["seuil_haut"] = p["seuil_bas"], p["seuil_haut"]
+        # L'heure du relevé d'origine, même après plusieurs reprises de suite.
+        v["seuils_du"] = meta.get("seuils_conserves_du") or precedent.get("updated")
+        gardes.append(sym)
+    if gardes:
+        logger.info(f"Limites de cotation non servies : {len(gardes)} titre(s) gardent "
+                    f"celles déjà relevées après la clôture de la même séance")
+    return gardes
+
+
 def _recaler_seance_fantome(live_prices):
     """Ramène IDB_ASOF à la séance réelle quand la source date un jour fermé.
 
@@ -3547,7 +3616,8 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
                  chg=None, vol=None, prix_diffuse=None, cap_source=None,
                  cap_servie=None, cliquet_volume=False,
                  seances_depuis_reprise=None, cap_detail=None, motif_vol=None,
-                 dividende_sur_piece=False) -> dict:
+                 dividende_sur_piece=False, seuils_conserves_du=None,
+                 seuils_motif=None) -> dict:
     """Provenance du prix et score de confiance 0–5.
 
     Le score suit la spécification du CLAUDE.md, un point par garantie :
@@ -3772,6 +3842,10 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
         # ⚠️ 10/10/2026 : vrai quand la source a servi un relevé plus ancien
         # de la même séance et que la ligne publiée a été conservée.
         "cliquet_volume": bool(cliquet_volume),
+        # 28/12/2026 : limites de cotation reprises d'un relevé antérieur de la
+        # même séance (son heure), ou raison de leur absence. Voir `_conserver_limites`.
+        "seuils_conserves_du": seuils_conserves_du,
+        "seuils_motif": seuils_motif,
         "vol_median20": vol_median,
         # ⚠️ La grandeur sur laquelle le plafond de liquidité s'appuie. Publiée
         # parce qu'un seuil qu'on ne peut pas vérifier ne se discute pas.
@@ -3935,6 +4009,16 @@ def motif_volume(prix_asof, seance_reference):
         return None
     s = str(seance_reference)[:10]
     return f"pas d'échange à la séance du {s[8:10]}/{s[5:7]}"
+
+
+def motif_limites(seuil_bas, seuil_haut, src_prix, prix_asof, lp_asof, seance_reference):
+    """Pourquoi les limites de cotation publiées sont vides, ou None. Pure."""
+    if seuil_bas is not None and seuil_haut is not None:
+        return None
+    if src_prix in SOURCES_MONTANT and prix_asof and prix_asof == lp_asof:
+        return "limites non servies par la source à ce passage"
+    return (motif_volume(prix_asof, seance_reference)
+            or "cours d'une source qui ne donne pas les limites de la séance")
 
 
 def _echange_rapprochable(ligne, src_prix, prix_asof, lp_asof):
@@ -4629,6 +4713,8 @@ def run(dry_run=False, push=False, token=""):
     IDB_ASOF = _cliquet_seance(live_prices, IDB_ASOF)
     # ⚠️ 09/10/2026 — même séance, instantané plus ancien : voir `_cliquet_volume`.
     _cliquet_volume(live_prices)
+    # 28/12/2026 — limites de cotation vides après la clôture : même séance seulement.
+    _conserver_limites(live_prices)
     # ── Quarantaine par titre (lot 1b-2, 19/12/2026) ─────────────────────
     # Posée par `pipeline/quarantaine_titres.py` quand la garde a refusé le
     # passage sur un contrôle qui ne nomme que ce(s) titre(s). Leurs cotations
@@ -5312,6 +5398,9 @@ def run(dry_run=False, push=False, token=""):
             cap_detail=_cap_detail(ticker, _cap_source, _cap_retenue, lp.get("cap"),
                                    date_analyse(), cours=price, reference=_reference),
             cliquet_volume=lp.get("cliquet_volume", False),
+            seuils_conserves_du=lp.get("seuils_du") if _seuil_haut is not None else None,
+            seuils_motif=motif_limites(_seuil_bas, _seuil_haut, src_prix, prix_asof,
+                                       lp_asof, IDB_ASOF),
             seances_depuis_reprise=_seances_depuis_reprise)
         # Règle A (27/10/2026, accord R8) : titre très peu liquide, non comparable.
         _nc = non_comparable(_tech_nf)
