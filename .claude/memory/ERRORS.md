@@ -1731,6 +1731,19 @@ détachement AVANT la séance : la collecte du matin en a la charge.
   tout va bien. Noms lus sans être définis cherchés sur les 453 fichiers Python : c'était le seul
   hors `archive/`.
 
+## Famille 52 — Un contrôle qui tolère ce qu'il doit attraper (28/12/2026)
+
+- **Ce qui s'est passé** : le contrôle du soir n'alertait qu'au-delà de trois clôtures fausses.
+  Zellidja, seule fausse pendant 21 séances (05/06 au 03/08), n'aurait jamais sonné. Et un bulletin
+  non téléchargé donnait un contrôle vert.
+- **Règle** : une tolérance se mesure sur le défaut CONNU, pas seulement sur les fausses alertes.
+  Ici zéro coûtait deux alertes de plus en trois mois, vraies toutes les deux. Une pièce qui manque
+  n'est pas un accord : dite le premier soir, en alerte à la séance suivante.
+- **« Proche de » n'est pas un contrôle** : volume × clôture s'écarte jusqu'à 14 % du montant sans
+  erreur. Montant ÷ quantité, lui, ne peut pas sortir du plus bas / plus haut : aucun seuil à choisir.
+- **Un même champ, deux sens selon l'heure** : `seuil_haut` vaut +3 % en séance (réservation), +10 %
+  après la clôture (limite). « Garder la dernière valeur connue » aurait publié la mauvaise.
+
 ## Famille 50 — Le moteur va bien, c'est son réveil qui est mort (28/12/2026)
 
 - **Ce qui s'est passé** : la clé GitHub de cron-job.org a expiré le 25/12/2026. Le lundi 28, les
