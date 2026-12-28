@@ -221,6 +221,15 @@ const fmt = d => d ? d.toLocaleString("fr-FR",{timeZone:"Africa/Casablanca",
               day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "";
 const cle = a => a.id || a.url || a.title;
 
+/* Titres, résumés, sources et adresses viennent de sites tiers : du texte,
+   jamais du code. Un titre comme « <img onerror=…> » s'exécutait à l'ouverture
+   de la page. Tout champ d'un article passe par `esc` avant d'être écrit, et
+   seules les adresses http ou https deviennent des liens
+   (tests/test_radar_titres_pieges.py). */
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const adresseSure = u => /^https?:\/\/[^\s]+$/i.test(String(u||"").trim()) ? String(u).trim() : "";
+
 /* Pertinents : dans la fenêtre, avec un lien, non dupliqués, hors sujets écartés. */
 function pertinents(){
   // fenetre === 0 → aucune borne d'âge : tout le fil conservé.
@@ -228,7 +237,7 @@ function pertinents(){
   const vus = new Set();
   return tous.filter(a=>{
     const d = dateDe(a), t = (a.title||"").trim();
-    if(!d || d.getTime() < limite || !t || !(a.url||"").trim()) return false;
+    if(!d || d.getTime() < limite || !t || !adresseSure(a.url)) return false;
     const k = t.toLowerCase().replace(/\W+/g,"").slice(0,60);
     if(vus.has(k)) return false;
     if(HORS_SUJET.test(t) && !(a.tickers||[]).length) return false;
@@ -269,7 +278,7 @@ function vide(){
     ? `<div class="vide">Rien sur cette période.<br/>
        <b style="color:var(--jaune)">${ailleurs}</b> résultat${ailleurs>1?"s":""}
        en élargissant la période ci-dessus.</div>`
-    : `<div class="vide">Aucun résultat pour « ${recherche} ».</div>`;
+    : `<div class="vide">Aucun résultat pour « ${esc(recherche)} ».</div>`;
 }
 
 function dessiner(){
@@ -299,7 +308,7 @@ function dessiner(){
   parScope(pertinents()).forEach(a=>(a.tickers||[]).forEach(t=>tk.add(t)));
   document.getElementById("tickers").innerHTML =
     `<span class="lbl">TICKER</span><span class="chip${ticker==="ALL"?" on":""}" data-t="ALL">TOUS</span>` +
-    [...tk].sort().map(t=>`<span class="chip${ticker===t?" on":""}" data-t="${t}">${codeAff(t)}</span>`).join("");
+    [...tk].sort().map(t=>`<span class="chip${ticker===t?" on":""}" data-t="${esc(t)}">${esc(codeAff(t))}</span>`).join("");
 
   document.getElementById("liste").innerHTML = vus.length ? vus.map(a=>{
     const c = a.category||"economie";
@@ -312,19 +321,19 @@ function dessiner(){
     if(t0 && ex.toLowerCase().startsWith(t0)) ex = "";
     ex = ex.slice(0,150);
     const tags = (a.tickers||[]).map(t=>
-      `<span class="tag" style="color:var(--bleu);border-color:rgba(77,184,255,.4)">${codeAff(t)}</span>`).join("");
+      `<span class="tag" style="color:var(--bleu);border-color:rgba(77,184,255,.4)">${esc(codeAff(t))}</span>`).join("");
     // Deux gestes distincts : la case sélectionne, le corps ouvre la source.
     // Un même clic ne peut pas faire les deux sans surprendre l'utilisateur.
     return `<div class="art${on?" sel":""}" style="border-left-color:var(--line)">
       <div class="box" data-sel="${encodeURIComponent(k)}" data-c="${on?"✓":""}"></div>
-      <a class="corps" href="${a.url||"#"}" target="_blank" rel="noopener">
+      <a class="corps" href="${esc(adresseSure(a.url))}" target="_blank" rel="noopener">
         <div style="display:flex;align-items:flex-start">
-          <h3>${a.title||""}</h3><span class="date">${fmt(dateDe(a))}</span>
+          <h3>${esc(a.title)}</h3><span class="date">${fmt(dateDe(a))}</span>
         </div>
-        ${ex?`<p>${ex}…</p>`:""}
+        ${ex?`<p>${esc(ex)}…</p>`:""}
         <div class="tags">
-          <span class="tag" style="color:${col};border-color:${col}55">${CAT_LBL[c]||c}</span>
-          ${tags}<span class="src">${a.source||""} · ${a.validation_status==="listed_officially"?"Document officiel référencé":"Alerte à recouper"} ↗</span>
+          <span class="tag" style="color:${col};border-color:${col}55">${esc(CAT_LBL[c]||c)}</span>
+          ${tags}<span class="src">${esc(a.source)} · ${a.validation_status==="listed_officially"?"Document officiel référencé":"Alerte à recouper"} ↗</span>
         </div>
       </a></div>`;
   }).join("") : vide();
@@ -436,7 +445,7 @@ fetch("data.json?t="+Date.now())
       // code officiel BVC quand il est présent : le marché lit « SNA » comme
       // Stokvis, pas comme Sonasid. Repli sur notre symbole sinon.
       const code = t.code_bvc || t.symbol;
-      return `<span class="val"><b>${code}</b>${px}` +
+      return `<span class="val"><b>${esc(code)}</b>${px}` +
              `<span style="color:${col}"> ${fl}${c?Math.abs(c).toFixed(2)+"%":""}</span></span>`;
     };
     // contenu dupliqué : l'animation translate de -50%, la boucle est invisible
@@ -462,7 +471,7 @@ fetch("news.json?t="+Date.now())
   })
   .catch(e=>{
     document.getElementById("maj").innerHTML =
-      `<span style="color:var(--rouge)">news.json illisible (${e})</span>`;
+      `<span style="color:var(--rouge)">news.json illisible (${esc(e)})</span>`;
   });
 </script>
 </body>

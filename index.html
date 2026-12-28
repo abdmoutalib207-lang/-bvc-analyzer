@@ -11131,6 +11131,7 @@ const RisqueMesure = ({
   }, " Montant échangé et ratio d'Amihud non calculés : nos chandelles ne portent que la quantité de titres.")));
 };
 const httpLien = u => typeof u === "string" && /^https?:\/\//.test(u);
+const lienSur = u => httpLien(u) ? u : undefined;
 const dateFait = d => {
   const s = String(d || "");
   if (s.length === 10) return s.split("-").reverse().join("/");
@@ -11202,6 +11203,8 @@ const variationFr = l => {
 const valeurS1 = (l, x) => x == null ? "—" : l.unite === "%" ? `${nfr(x, 1)} %` : nfr(x, 1);
 const DernierSemestre = ({
   c,
+  ailleurs,
+  base,
   q = {
     t: "Dernier semestre",
     p: "S1 2026",
@@ -11250,13 +11253,17 @@ const DernierSemestre = ({
       fontSize: 11,
       color: "#8892a4"
     }
-  }, releve ? `${q.u} · contre ${q.a}` : `contre ${q.a}`)), !releve ? React.createElement("div", {
+  }, releve ? `${q.u}${base ? ` · ${base}` : ""} · contre ${q.a}` : `contre ${q.a}`)), !releve ? React.createElement("div", {
     style: {
       fontSize: 11.5,
       color: "#c8d3e8",
       lineHeight: 1.5
     }
-  }, React.createElement("b", {
+  }, ailleurs ? React.createElement(React.Fragment, null, React.createElement("b", null, ailleurs.titre), ailleurs.x && React.createElement("div", {
+    style: {
+      margin: "2px 0"
+    }
+  }, ailleurs.x)) : React.createElement("b", {
     style: {
       color: "#ff8f00"
     }
@@ -12526,7 +12533,7 @@ const TickerNews = ({
     }
   }, "Actualit\xE9s \u2014 ", sym), articles.map(a => React.createElement("a", {
     key: a.id,
-    href: a.url,
+    href: lienSur(a.url),
     target: "_blank",
     rel: "noopener noreferrer",
     style: {
@@ -12719,9 +12726,9 @@ const Pli = ({
     }
   }, children));
 };
-const resumeSemestre = c => {
+const resumeSemestre = (c, ailleurs) => {
   if (!c) return null;
-  if (c.etat !== "releve") return "non relevé";
+  if (c.etat !== "releve") return ailleurs ? ailleurs.court : "non relevé";
   const n = (c.reserves || []).length;
   return n ? React.createElement("span", {
     style: {
@@ -12752,6 +12759,9 @@ const Detail = ({
   const price = r.price || r.prix;
   const sym = r.symbol || r.ticker;
   const rsiVal = r.rsi ?? r.rsi14 ?? null;
+  const etats = useEtats(sym),
+    semestre = feSemestre(r, etats),
+    deux = fePerimetres(r, etats);
   const seance = useMemo(() => rows.reduce((a, x) => {
     const d = meta(x).asof;
     return d && d > a ? d : a;
@@ -12990,7 +13000,7 @@ const Detail = ({
   }, [["ROE 12 mois", "roe_12m"], ...(estFinanciere(r) ? [] : [["Marge nette S1 2026", "marge_nette_s1_2026"]])].map(([k, cle]) => {
     const x = r.ratios_publies[cle];
     const so = cle.startsWith("roe_") ? roeSansObjet(r) : null;
-    const titre = so ? `ROE sans objet : ${so}` : x ? `${x.formule}${x.denominateur ? ` — dénominateur : ${x.denominateur}` : ""}\nComptes au ${x.date.split("-").reverse().join("/")}\n${Object.values(x.sources || {}).filter(Boolean).join("\n")}` : "Terme manquant dans les comptes relevés : non calculé";
+    const titre = so ? `ROE sans objet : ${so}` : x ? `${x.formule}${x.denominateur ? ` — dénominateur : ${x.denominateur}` : ""}\nComptes au ${x.date.split("-").reverse().join("/")}\n${Object.values(x.sources || {}).filter(Boolean).join("\n")}` : feSansRatio(cle, r, etats);
     return React.createElement("div", {
       key: k,
       style: {
@@ -13026,12 +13036,12 @@ const Detail = ({
         color: x ? x.valeur >= 0 ? "#c8d3e8" : "#ff4f5a" : "#8892a4",
         fontWeight: 700
       }
-    }, x ? `${fmt(x.valeur, 1)}%` : lex("—", "Terme manquant dans les comptes relevés : non calculé.")), x && React.createElement("div", {
+    }, x ? `${fmt(x.valeur, 1)}%` : lex("—", titre)), x && React.createElement("div", {
       style: {
         fontSize: 11,
         color: "#8892a4"
       }
-    }, "au ", x.date.split("-").reverse().join("/"))));
+    }, "au ", x.date.split("-").reverse().join("/"), deux && ` · ${deux.ratios}`)));
   })), React.createElement(IndicateursMetier, {
     sym: r.symbol || r.ticker
   }))))), React.createElement("section", {
@@ -13311,14 +13321,17 @@ const Detail = ({
     q: r.risque
   })), r.comptes_s1 && React.createElement(Pli, {
     titre: "Dernier semestre (S1 2026)",
-    resume: resumeSemestre(r.comptes_s1)
+    resume: resumeSemestre(r.comptes_s1, semestre)
   }, React.createElement(DernierSemestre, {
-    c: r.comptes_s1
+    c: r.comptes_s1,
+    ailleurs: semestre,
+    base: deux && deux.ratios
   })), r.trimestre && React.createElement(Pli, {
     titre: `Dernier trimestre (${r.trimestre.periode})`,
     resume: resumeSemestre(r.trimestre)
   }, React.createElement(DernierSemestre, {
     c: r.trimestre,
+    base: deux && /^social/.test(((r.trimestre.precisions || [])[0] || {}).texte || "") ? deux.etats : null,
     q: {
       t: "Dernier trimestre",
       pt: r.trimestre.periode,
@@ -14051,7 +14064,7 @@ const NewsFeed = () => {
     const catLabel = CAT_LABEL[a.category || "economie"] || "Éco";
     return React.createElement("a", {
       key: a.id,
-      href: a.url,
+      href: lienSur(a.url),
       target: "_blank",
       rel: "noopener noreferrer",
       style: {
@@ -14255,7 +14268,7 @@ const ChangementsFavoris = ({
     }
   }, codeDe(l.sym)), l.c.join(" · "))), pubs.map((a, i) => React.createElement("a", {
     key: i,
-    href: a.url,
+    href: lienSur(a.url),
     target: "_blank",
     rel: "noopener noreferrer",
     style: {

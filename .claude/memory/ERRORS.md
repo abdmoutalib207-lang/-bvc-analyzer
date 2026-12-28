@@ -1700,6 +1700,10 @@ détachement AVANT la séance : la collecte du matin en a la charge.
 - **Règle** : avant de citer un « 0 fausse alerte », compter dans l'échantillon les cas
   où la grandeur bouge légitimement (dividende, split, reprise, introduction).
   Un compte à zéro se dit « non testé ».
+- **Encore le 28/12/2026** : « Terme manquant dans les comptes relevés » s'écrivait pour tout ROE
+  vide, sur 37 fiches, dont 31 où les chiffres figuraient plus bas. L'audit en avait nommé 9.
+  **Règle** : un texte d'absence se tire du registre qui porterait la valeur, et se rejoue sur les
+  83 titres (`tests/test_textes_fiches.py`) ; corriger les seuls titres cités laisse les autres.
 
 ## Famille 47 — « Le site est en panne » : c'était seulement chez moi (27/12/2026)
 

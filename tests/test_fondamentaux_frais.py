@@ -186,15 +186,48 @@ def test_un_depot_deja_integre_ne_signale_rien_meme_sans_date():
     tickers = [{"symbol": "T2S", "_meta": {}}, {"symbol": "MDP", "_meta": {}}]
     depots = {"T2S": {"date": "2026-09-30", "url": url_t2s},
               "MDP": {"date": "2026-09-30", "url": url_mdp}}
-    r = ff.par_ticker(tickers, [], depots, {"T2S": url_t2s})
+    r = ff.par_ticker(tickers, [], depots, {"T2S": url_t2s}, clotures={})
     assert "T2S" not in r and "MDP" in r
     # Sans la liste des intégrés, le comportement d'avant est inchangé
-    assert set(ff.par_ticker(tickers, [], depots)) == {"T2S", "MDP"}
+    assert set(ff.par_ticker(tickers, [], depots, clotures={})) == {"T2S", "MDP"}
+
+
+CAS_DU_28_12 = [   # (titre du dépôt, date, dernière clôture relevée, à lire ?)
+    ("Stokvis Nord Afrique - Résultats financiers du 1er semestre 2026", "2026-09-30", "2026-06-30", False),
+    ("CMT - CP relatif aux résultats de l'OPA obligatoire portant sur les actions CMT", "2026-12-01", "2026-06-30", False),
+    ("WATEC - CP relatif aux résultats de l'opération d'introduction en bourse", "2026-12-25", "2026-06-30", False),
+    # Cartier Saada clôt fin mars : son semestre du 30/09 n'est pas relevé.
+    ("Cartier Saada - CP relatif à un avertissement sur les résultats semestriels au 30 septembre 2026",
+     "2026-12-16", "2026-03-31", True),
+    ("Stokvis Nord Afrique - Résultats financiers du 1er semestre 2026", "2026-09-30", "2025-12-31", True),
+    ("X - Résultats annuels 2026", "2027-03-15", "2026-06-30", True),
+    ("X - Résultats annuels 2026", "2027-03-15", "2026-12-31", False),
+    # Un avertissement parle de comptes à venir ; un rectificatif peut changer un chiffre lu.
+    ("X - CP relatif à un avertissement sur les résultats annuels", "2026-12-10", "2026-06-30", True),
+    ("X - avertissement sur les résultats du 1er semestre 2026", "2026-09-25", "2026-06-30", False),
+    ("X - CP rectificatif, résultats du 1er semestre 2026", "2026-10-25", "2026-06-30", True),
+    ("X - Résultats du 1er semestre 2026", "2026-09-30", None, True),
+]
+
+
+@pytest.mark.parametrize("titre, date, cloture, a_lire", CAS_DU_28_12)
+def test_un_depot_deja_releve_n_est_plus_a_lire(titre, date, cloture, a_lire):
+    """28/12/2026 : sept fiches disaient « à lire » d'un document déjà relevé."""
+    r = ff.par_ticker([{"symbol": "X", "_meta": {"fond_asof": "2026-06-18"}}], [],
+                      {"X": {"date": date, "titre": titre, "url": "u"}}, clotures={"X": cloture})
+    assert ("X" in r) is a_lire
+
+
+def test_par_defaut_les_clotures_viennent_des_etats_financiers():
+    from pipeline.comptes_releves import derniere_cloture
+    assert derniere_cloture("STK") >= "2026-06-30"
+    depot = {"STK": {"date": "2026-09-30", "titre": "Stokvis Nord Afrique - Résultats du 1er semestre 2026", "url": "u"}}
+    assert ff.par_ticker([_tk("STK")], [], depot) == {}
 
 
 def test_un_depot_plus_recent_que_celui_integre_reste_signale():
     tickers = [{"symbol": "T2S", "_meta": {}}]
     depots = {"T2S": {"date": "2026-12-15", "url": "https://www.ammc.ma/x/T2S_2026.pdf"}}
     r = ff.par_ticker(tickers, [], depots,
-                      {"T2S": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf"})
+                      {"T2S": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf"}, clotures={})
     assert "T2S" in r

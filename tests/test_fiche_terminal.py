@@ -21,7 +21,7 @@ def test_terminal_lit_les_deux_champs_jusque_dans_la_fusion():
     i = ECRAN.find("d.tickers.forEach(t=>{m[t.symbol]={")
     fusion = ECRAN[i:ECRAN.find("};});", i)]
     assert "comptes_s1:t.comptes_s1" in fusion and "a_savoir:t.a_savoir" in fusion
-    assert "<DernierSemestre c={r.comptes_s1}/>" in ECRAN and "<ASavoir items={r.a_savoir} alertes={" in ECRAN
+    assert "<DernierSemestre c={r.comptes_s1} " in ECRAN and "<ASavoir items={r.a_savoir} alertes={" in ECRAN
 
 
 def test_terminal_textes_attendus_et_aucun_mot_d_action():
