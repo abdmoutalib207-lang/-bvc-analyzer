@@ -80,11 +80,14 @@ jobs:
         if: always()
         with:
           python-version: '3.11'
+      # Les paquets du moteur, et eux seuls : installer ici un paquet que le
+      # moteur n'a pas cacherait la panne que cet essai doit montrer.
+      - name: Paquets du moteur
+        if: always()
+        run: pip install -q -c requirements_verrou.txt -r requirements_moteur.txt
       - name: Taux officiels (Maroc, Fed, BCE, États-Unis)
         if: always()
-        run: |
-          pip install -q -c requirements_verrou.txt requests beautifulsoup4 pdfplumber
-          python pipeline/taux_officiels.py
+        run: python pipeline/taux_officiels.py
 
       - name: Résumé dans le job summary
         if: always()
