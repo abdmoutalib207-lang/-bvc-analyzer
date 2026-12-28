@@ -79,3 +79,7 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
 - AMMC depuis le 24/12 : Managem (mise à jour du dossier de billets de trésorerie)
   et Cosumar (cession de sa participation dans une coentreprise) ; aucun fait à
   porter aux registres.
+- Avis de la Bourse : 156, 157 et 158 répondent 404. Reprendre à 156.
+- Quand l'accueil répond 502, les fichiers PDF (`/sites/default/files/avis/…`,
+  `/bulletins/…`) se lisent quand même avec `page.request.get` de Playwright, TLS
+  vérifié. → Règle : essayer le fichier directement avant de dire le site injoignable.
