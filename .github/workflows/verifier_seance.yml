@@ -27,6 +27,7 @@ on:
 
 permissions:
   contents: read
+  actions: read     # relire les témoins « cloture-lue-<séance> » des soirs précédents
 
 concurrency:
   group: bvc-controle-seance
@@ -87,10 +88,16 @@ jobs:
           node tools/bourse_casablanca.js accueil > "$RUNNER_TEMP/bourse/accueil.json" || rm -f "$RUNNER_TEMP/bourse/accueil.json"
           node tools/bourse_casablanca.js publications > "$RUNNER_TEMP/bourse/publications.json" || rm -f "$RUNNER_TEMP/bourse/publications.json"
 
-      # ── Les 83 clôtures contre le bulletin de la cote (27/12/2026) ─────
-      # Audit du 26/12, Mo2. Le TÉLÉCHARGEMENT peut échouer sans alerte (site
-      # tiers) ; la COMPARAISON, elle, fait échouer le contrôle — donc envoie
-      # le courriel — au-delà de trois clôtures en écart.
+      # ── Les 83 clôtures et le MASI contre le bulletin de la cote ────────
+      # Audit du 26/12 (Mo2), resserré le 28/12/2026 : la comparaison fait
+      # échouer le contrôle — donc envoie le courriel — dès la PREMIÈRE clôture
+      # en écart, sur un MASI différent, ou sur un montant échangé impossible.
+      #
+      # Le TÉLÉCHARGEMENT garde `continue-on-error` (site tiers), mais son échec
+      # n'est plus muet : une séance que nul soir n'a pu vérifier alerte à la
+      # séance suivante. Un soir ne sait rien des autres et rien n'est commité :
+      # la mémoire est un artefact `cloture-lue-<séance>`, déposé dès qu'une
+      # séance a été lue, et cherché par son nom les soirs suivants.
       - name: Télécharger le bulletin de la cote
         if: always() && steps.playwright.outcome == 'success'
         continue-on-error: true
@@ -102,11 +109,34 @@ jobs:
             $(python pipeline/controle_clotures.py --seances)
 
       - name: Clôtures contre le bulletin de la cote
+        id: clotures
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           pip install -q -c requirements_verrou.txt pdfplumber
           mkdir -p "$RUNNER_TEMP/cote"
-          python pipeline/controle_clotures.py --dossier "$RUNNER_TEMP/cote"
+          DEJA=""
+          for j in $(python pipeline/controle_clotures.py --seances | tail -n +2); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=cloture-lue-$j&per_page=1" --jq .total_count) || n=0
+            if [ "${n:-0}" -gt 0 ]; then DEJA="$DEJA $j"; fi
+          done
+          code=0
+          python pipeline/controle_clotures.py --dossier "$RUNNER_TEMP/cote" \
+            --deja-lus "$DEJA" --lus "$RUNNER_TEMP/lus.txt" || code=$?
+          if [ -s "$RUNNER_TEMP/lus.txt" ]; then
+            echo "derniere=$(head -n 1 "$RUNNER_TEMP/lus.txt")" >> "$GITHUB_OUTPUT"
+          fi
+          exit $code
+
+      - name: Témoin de la séance lue
+        if: always() && steps.clotures.outputs.derniere != ''
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: cloture-lue-${{ steps.clotures.outputs.derniere }}
+          path: ${{ runner.temp }}/lus.txt
+          retention-days: 30
 
       # Liste officielle des émetteurs (20/10/2026). La capitalisation publiée
       # est cours × nombre d'actions de `datasets/bourse_emetteurs.json` : un

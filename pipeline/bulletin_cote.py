@@ -201,6 +201,25 @@ def lire_cote(pdf) -> dict:
     return out
 
 
+# ── Les indices (28/12/2026) ─────────────────────────────────────────────────
+# Page « INDICES » : « MASI 17 429,8 -1,01 % -7,52 % ». Le MASI est la première
+# ligne « MASI » suivie d'un nombre ; « MASI 20 », « MASI (USD) »… viennent après.
+_LIGNE_MASI = re.compile(r"^MASI (\d{1,3}(?: \d{3})*(?:,\d+)?) (-?\d+(?:,\d+)?) %")
+
+
+def lire_masi(pdf) -> dict | None:
+    """{"valeur", "variation_pct"} du MASI imprimé au bulletin, ou None s'il ne s'y lit pas."""
+    for page in reversed(pdf.pages):            # la page des indices est en fin de bulletin
+        texte = page.extract_text() or ""
+        if "Indice Valeur" not in texte:
+            continue
+        for ligne in texte.splitlines():
+            m = _LIGNE_MASI.match(" ".join(ligne.split()))
+            if m:
+                return {"valeur": _prix(m[1]), "variation_pct": _prix(m[2])}
+    return None
+
+
 def enregistrer(phys: dict, url: str, sha256: str, chemin=HISTORIQUE) -> bool:
     """Ajoute la séance à l'historique. Refuse une lecture dont un contrôle échoue."""
     if not phys.get("seance") or not all(phys.get("controles", {}).values()):
