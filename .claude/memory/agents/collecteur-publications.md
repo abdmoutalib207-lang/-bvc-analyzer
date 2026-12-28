@@ -69,3 +69,17 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
   contient l'introduction de Watec (782 697 510 DH) ; le marché central seul
   vaut 638 733 553,69 DH. → Règle : ne jamais comparer le volume d'un jour
   d'introduction à celui d'une séance ordinaire sans séparer les marchés.
+
+## 28/12/2026
+
+- Site de la Bourse intermittent depuis ce conteneur (502 sur l'accueil, puis une
+  lecture réussie, puis 502) : c'est la chaîne de certificats du site refusée par
+  notre relais, pas une panne (ERRORS, famille 47). Le contrôle du soir télécharge
+  les bulletins depuis la machine GitHub, qui les lit sans défaut.
+- AMMC depuis le 24/12 : Managem (mise à jour du dossier de billets de trésorerie)
+  et Cosumar (cession de sa participation dans une coentreprise) ; aucun fait à
+  porter aux registres.
+- Avis de la Bourse : 156, 157 et 158 répondent 404. Reprendre à 156.
+- Quand l'accueil répond 502, les fichiers PDF (`/sites/default/files/avis/…`,
+  `/bulletins/…`) se lisent quand même avec `page.request.get` de Playwright, TLS
+  vérifié. → Règle : essayer le fichier directement avant de dire le site injoignable.

@@ -1730,3 +1730,15 @@ détachement AVANT la séance : la collecte du matin en a la charge.
 - **Règle** : tout contrôle ajouté est essayé dans le cas où il se déclenche, pas seulement quand
   tout va bien. Noms lus sans être définis cherchés sur les 453 fichiers Python : c'était le seul
   hors `archive/`.
+
+## Famille 50 — Le moteur va bien, c'est son réveil qui est mort (28/12/2026)
+
+- **Ce qui s'est passé** : la clé GitHub de cron-job.org a expiré le 25/12/2026. Le lundi 28, les
+  lancements de 9h55, 10h55 et 11h55 ont reçu un refus 401 ; à 10h55, le site montrait encore le
+  25/12. Le risque était écrit dans EN_COURS, sans date : personne n'a été prévenu.
+- **Signal** : aucun lancement `workflow_dispatch` à la minute 55 et aucun échec côté GitHub. Un
+  refus 401 ne laisse aucune trace dans le dépôt : l'historique est sur cron-job.org.
+- **Réparer** (Abd Moutalib seul, jamais de clé dans une conversation) : GitHub, jetons classiques,
+  nom de la clé, « Regenerate token » ; cron-job.org, « BVC séance », onglet Avancé, en-tête
+  `Authorization` = `Bearer`, une espace, la clé ; enregistrer ; essai attendu : 204.
+- **Règle** : un secret qui expire se note avec sa date ET un rappel programmé avant l'échéance.
