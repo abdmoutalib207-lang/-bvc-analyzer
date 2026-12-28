@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T20:42:36+0000",
+  "updated": "2026-12-28T22:15:40+0000",
   "date_analyse": "2026-12-28",
   "source": "sociétés de bourse agréées / IDBourse",
   "market_status": "CLOSED",
@@ -65,6 +65,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 124487.0,
         "echange_median_dh": 11110207,
         "prix_asof": "2026-12-28",
@@ -97,7 +99,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:07+00:00",
+        "generated_at": "2026-12-28T22:15:11+00:00",
         "sans_ratio": false
       },
       "code_bvc": "IAM",
@@ -152,15 +154,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 0.95,
-          "date": "2025-12-31",
-          "formule": "17610 ÷ 18493.0",
+          "valeur": 0.96,
+          "date": "2026-06-30",
+          "formule": "18194 ÷ (18493.0 + 9543.0 − 9082.0)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "Maroc_Telecom_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf, p. 11 — « Dette Nette  17 624  18 194  -3,2%  -2,4%  17 624  18 194  -3,2%  -2,4% »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf, p. 11 — EBITDA publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf, p. 11 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 18954.0,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
         },
         "cash_conversion": {
           "valeur": 233.5,
@@ -172,6 +178,16 @@
           },
           "base": "consolidé IFRS, 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 0.95,
+          "date": "2025-12-31",
+          "formule": "17610 ÷ 18493.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé IFRS, 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -243,7 +259,8 @@
           "bilan": {
             "note": 7.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 0.95 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 0.96 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
           }
         },
         "couverture_applicable": 0.6,
@@ -262,7 +279,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 21018
@@ -340,16 +357,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 0.95,
-            "mesure": "dette nette / EBITDA 0.95 · conversion 233.5 %",
+            "valeur": 0.96,
+            "mesure": "dette nette / EBITDA 0.96 · conversion 233.5 %",
             "note": 7.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf"
             }
           }
         },
@@ -656,6 +673,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 9082.0,
+            "s1_2026": 9543.0,
+            "variation_pct": 5.1,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -664,6 +691,16 @@
             "variation_pct": -39.7,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 50.3,
+            "s1_2026": 50.2,
+            "variation_pts": -0.1,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -682,6 +719,13 @@
             "url": "https://www.ammc.ma/sites/default/files/Maroc%20Telecom%20CP_R%C3%A9sultats%20S12026_Le%20MATIN.pdf",
             "pages": "communiqué S1 2026, tableau consolidé. ⚠️ Le S1 2025 contient une recette exceptionnelle (accord avec Wana Corporate) : la baisse apparente de 39,7 % n'est pas opérationnelle. Le calcul sur douze mois (exercice + S1 2026 − S1 2025) la retire, puisqu'elle est dans le S1 2025 soustrait. La croissance publiée hors exceptionnel (+8,1 %) reste consignée (voir la croissance publiée, gardée au relevé) mais n'est PAS appliquée depuis le 20/10/2026 : la croissance se calcule sur le publié, −39,7 % (voir la note de croissance du relevé).",
             "releve": "datasets/resultats_s1_2026.json › titres › IAM"
+          },
+          {
+            "document": "Maroc_Telecom_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf",
+            "pages": "p.11",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › IAM",
+            "formule": "EBITDA publié par la société (MMAD)"
           }
         ],
         "reserves": [
@@ -853,6 +897,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 31587.5,
         "echange_median_dh": 21122230,
         "prix_asof": "2026-12-28",
@@ -885,7 +931,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:08+00:00",
+        "generated_at": "2026-12-28T22:15:11+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ATW",
@@ -1688,6 +1734,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 22885.0,
         "echange_median_dh": 5582749,
         "prix_asof": "2026-12-28",
@@ -1720,7 +1768,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:08+00:00",
+        "generated_at": "2026-12-28T22:15:12+00:00",
         "sans_ratio": false
       },
       "code_bvc": "BCP",
@@ -2501,6 +2549,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 23241.0,
         "echange_median_dh": 4242674,
         "prix_asof": "2026-12-28",
@@ -2533,7 +2583,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:09+00:00",
+        "generated_at": "2026-12-28T22:15:12+00:00",
         "sans_ratio": false
       },
       "code_bvc": "BOA",
@@ -3334,6 +3384,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 9440.5,
         "echange_median_dh": 2952661,
         "prix_asof": "2026-12-28",
@@ -3366,7 +3418,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:10+00:00",
+        "generated_at": "2026-12-28T22:15:12+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CIH",
@@ -4226,6 +4278,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 4345.0,
         "echange_median_dh": 4022408,
         "prix_asof": "2026-12-28",
@@ -4258,7 +4312,7 @@
           }
         ],
         "n_candles": 873,
-        "generated_at": "2026-12-28T20:42:10+00:00",
+        "generated_at": "2026-12-28T22:15:13+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CDM",
@@ -5095,6 +5149,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 121.5,
         "echange_median_dh": 649650,
         "prix_asof": "2026-12-25",
@@ -5127,7 +5183,7 @@
           }
         ],
         "n_candles": 791,
-        "generated_at": "2026-12-28T20:42:10+00:00",
+        "generated_at": "2026-12-28T22:15:13+00:00",
         "sans_ratio": false
       },
       "code_bvc": "WAA",
@@ -5730,6 +5786,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 5677.5,
         "echange_median_dh": 8967225,
         "prix_asof": "2026-12-28",
@@ -5762,7 +5820,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:11+00:00",
+        "generated_at": "2026-12-28T22:15:13+00:00",
         "sans_ratio": false
       },
       "code_bvc": "LHM",
@@ -6463,6 +6521,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 36.5,
         "echange_median_dh": 133000,
         "prix_asof": "2026-12-28",
@@ -6495,7 +6555,7 @@
           }
         ],
         "n_candles": 870,
-        "generated_at": "2026-12-28T20:42:11+00:00",
+        "generated_at": "2026-12-28T22:15:14+00:00",
         "sans_ratio": false
       },
       "code_bvc": "GAZ",
@@ -6558,7 +6618,7 @@
             "ebitda": "ratios_publies.ebitda"
           },
           "base": "consolidé IFRS, 31/12/2025 — états consolidés complets (p.104-106, pages image rendues et lues) ; communiqué p.172",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "periode": "31/12/2025 ÷ exercice 2025 — dette nette au 30/06/2026 à confirmer par la société : le communiqué imprime 215,5, le même nombre qu'au 31/12/2024, quand les lignes du bilan de juin donnent 248,4 ; le ratio reste celui de fin 2025"
         },
         "cash_conversion": {
           "valeur": 107.2,
@@ -6641,7 +6701,7 @@
           "bilan": {
             "note": 9.0,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 0.3 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 0.3 — période : 31/12/2025 ÷ exercice 2025 — dette nette au 30/06/2026 à confirmer par la société : le communiqué imprime 215,5, le même nombre qu'au 31/12/2024, quand les lignes du bilan de juin donnent 248,4 ; le ratio reste celui de fin 2025"
           }
         },
         "couverture_applicable": 0.6,
@@ -7223,6 +7283,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 3642.0,
         "echange_median_dh": 407816,
         "prix_asof": "2026-12-28",
@@ -7255,7 +7317,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:12+00:00",
+        "generated_at": "2026-12-28T22:15:14+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ATL",
@@ -7934,6 +7996,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 1104.0,
         "echange_median_dh": 582480,
         "prix_asof": "2026-12-28",
@@ -7966,7 +8030,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:12+00:00",
+        "generated_at": "2026-12-28T22:15:15+00:00",
         "sans_ratio": false
       },
       "code_bvc": "HPS",
@@ -8021,15 +8085,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 0.69,
-          "date": "2025-12-31",
-          "formule": "196 ÷ 286.0",
+          "valeur": 0.61,
+          "date": "2026-06-30",
+          "formule": "205 ÷ (286.0 + 121.9 − 69.8)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "CP_HPS_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_HPS_T2_26.pdf, p. 1 — « un endettement net contenu à 205 M MAD »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/HPS_RFS_S1_26_0.pdf, p. 8 — EBITDA publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/HPS_RFS_S1_26_0.pdf, p. 8 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé (normes marocaines), 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 338.1,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette de juin : 205 au communiqué du 2e trimestre, 206 au communiqué des comptes ; ratio identique à deux décimales"
         },
         "cash_conversion": {
           "valeur": 225.7,
@@ -8041,6 +8109,16 @@
           },
           "base": "consolidé (normes marocaines), 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 0.69,
+          "date": "2025-12-31",
+          "formule": "196 ÷ 286.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé (normes marocaines), 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -8112,7 +8190,8 @@
           "bilan": {
             "note": 7.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 0.69 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 0.61 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette de juin : 205 au communiqué du 2e trimestre, 206 au communiqué des comptes ; ratio identique à deux décimales"
           }
         },
         "couverture_applicable": 0.6,
@@ -8131,7 +8210,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 235
@@ -8209,16 +8288,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 0.69,
-            "mesure": "dette nette / EBITDA 0.69 · conversion 225.7 %",
+            "valeur": 0.61,
+            "mesure": "dette nette / EBITDA 0.61 · conversion 225.7 %",
             "note": 7.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/CP_HPS_T2_26.pdf"
             }
           }
         },
@@ -8549,6 +8628,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 69.8,
+            "s1_2026": 121.9,
+            "variation_pct": 74.6,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -8557,6 +8646,16 @@
             "variation_pct": null,
             "variation_motif": "base S1 2025 nulle ou négative : un pourcentage n'a pas de sens",
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 11.3,
+            "s1_2026": 17.4,
+            "variation_pts": 6.1,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -8575,6 +8674,13 @@
             "url": "https://www.ammc.ma/sites/default/files/HPS_S1_26.pdf",
             "pages": "p.5 (compte de résultat consolidé ; « Chiffres d'affaires 702 156 494 615 742 478 », « Produits d'Exploitation 760 619 614 672 499 292 »)",
             "releve": "datasets/resultats_s1_2026.json › titres › HPS"
+          },
+          {
+            "document": "HPS_RFS_S1_26_0.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/HPS_RFS_S1_26_0.pdf",
+            "pages": "p.8",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › HPS",
+            "formule": "EBITDA publié par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -8716,6 +8822,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": null,
         "echange_median_dh": null,
         "prix_asof": "2026-12-28",
@@ -8748,7 +8856,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-28T20:42:12+00:00",
+        "generated_at": "2026-12-28T22:15:15+00:00",
         "non_comparable": {
           "motif": "aucune séance échangée",
           "montant_median_dh": null,
@@ -9139,15 +9247,15 @@
         "etat": "non_releve",
         "periode": "S1 2026 contre S1 2025",
         "fin_periode": "2026-06-30",
-        "motif": "Label Vie Groupe (ex-Retail Holding), admise à la cote le 15/12/2026 en échange des actions Label'Vie : ses états de synthèse semestriels au 30/06/2026, sociaux et consolidés (examen limité), sont cités par le prospectus VI/EM/035/2026, p. 10 ; ils ne sont pas encore relevés. Le premier semestre 2026 de Label'Vie (LBV) est celui d'une autre société et ne lui est pas attribué.",
+        "motif": "Label Vie Groupe (ex-Retail Holding), admise à la cote le 15/12/2026 en échange des actions Label'Vie : ses états de synthèse semestriels au 30/06/2026, sociaux et consolidés (examen limité), sont cités par le prospectus VI/EM/035/2026, p. 10. Ils sont relevés dans les états financiers de la fiche (prospectus de fusion, p. 368 et 371), mais datent d'avant l'échange d'actions : ni BPA ni PER n'en sont tirés. Le premier semestre 2026 de Label'Vie (LBV) est celui d'une autre société et ne lui est pas attribué.",
         "motif_source": "datasets/resultats_s1_2026.json › _ecartes › LBG",
         "lignes": [],
         "reserves": [],
         "precisions": [],
         "sources": [],
         "ratios_ns": {
-          "pe": "PER non significatif : Label Vie Groupe (LBG) est cotée depuis le 15/12/2026 en échange des actions Label Vie (8 LBG pour 11 LBV). Ses propres comptes ne sont pas encore relevés ; ceux de Label Vie, autre société, ne lui sont pas attribués. Voir « États financiers de Label Vie (LBV), avant la fusion ».",
-          "pb": "P/B non significatif : Label Vie Groupe (LBG) est cotée depuis le 15/12/2026 en échange des actions Label Vie (8 LBG pour 11 LBV). Ses propres comptes ne sont pas encore relevés ; ceux de Label Vie, autre société, ne lui sont pas attribués. Voir « États financiers de Label Vie (LBV), avant la fusion »."
+          "pe": "PER non significatif : Label Vie Groupe (LBG) est cotée depuis le 15/12/2026 en échange des actions Label Vie (8 LBG pour 11 LBV). Ses derniers comptes relevés (au 30/06/2026) datent d'avant cet échange, qui a changé son nombre d'actions ; ceux de Label Vie, autre société, ne lui sont pas attribués. Voir « États financiers de Label Vie (LBV), avant la fusion ».",
+          "pb": "P/B non significatif : Label Vie Groupe (LBG) est cotée depuis le 15/12/2026 en échange des actions Label Vie (8 LBG pour 11 LBV). Ses derniers comptes relevés (au 30/06/2026) datent d'avant cet échange, qui a changé son nombre d'actions ; ceux de Label Vie, autre société, ne lui sont pas attribués. Voir « États financiers de Label Vie (LBV), avant la fusion »."
         }
       },
       "a_savoir": [
@@ -9206,6 +9314,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 59.0,
         "echange_median_dh": 14750,
         "prix_asof": "2026-12-28",
@@ -9238,7 +9348,7 @@
           }
         ],
         "n_candles": 871,
-        "generated_at": "2026-12-28T20:42:13+00:00",
+        "generated_at": "2026-12-28T22:15:16+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 14750,
@@ -9933,6 +10043,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 1639.0,
         "echange_median_dh": 2284999,
         "prix_asof": "2026-12-28",
@@ -9965,7 +10077,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:13+00:00",
+        "generated_at": "2026-12-28T22:15:16+00:00",
         "sans_ratio": false
       },
       "code_bvc": "TQM",
@@ -10708,6 +10820,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 6.0,
         "echange_median_dh": 2184,
         "prix_asof": "2026-12-21",
@@ -10740,7 +10854,7 @@
           }
         ],
         "n_candles": 769,
-        "generated_at": "2026-12-28T20:42:13+00:00",
+        "generated_at": "2026-12-28T22:15:16+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 2184,
@@ -11361,6 +11475,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 280.5,
         "echange_median_dh": 360865,
         "prix_asof": "2026-12-28",
@@ -11393,7 +11509,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:14+00:00",
+        "generated_at": "2026-12-28T22:15:16+00:00",
         "sans_ratio": false
       },
       "code_bvc": "TMA",
@@ -12090,6 +12206,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 905.0,
         "echange_median_dh": 3111072,
         "prix_asof": "2026-12-28",
@@ -12122,7 +12240,7 @@
           }
         ],
         "n_candles": 752,
-        "generated_at": "2026-12-28T20:42:14+00:00",
+        "generated_at": "2026-12-28T22:15:17+00:00",
         "suspensions": [
           {
             "depuis": "2026-07-17",
@@ -12172,14 +12290,6 @@
             "reference_neuve": 2217.0
           }
         ],
-        "comptes_plus_recents": {
-          "date": "2026-12-01",
-          "titre": "CMT - CP relatif aux résultats de l'OPA obligatoire portant sur les actions CMT",
-          "url": "https://www.ammc.ma/sites/default/files/CP_CMT_resultats_OPA_obligatoire.pdf",
-          "source": "AMMC — liste des communiqués des émetteurs",
-          "retard_jours": 63,
-          "_lecture": "comptes déposés le 2026-12-01, nos chiffres datent du 2026-09-29 — 63 jours d'écart"
-        },
         "sans_ratio": false
       },
       "code_bvc": "CMT",
@@ -12896,6 +13006,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 9982.5,
         "echange_median_dh": 11468135,
         "prix_asof": "2026-12-28",
@@ -12928,7 +13040,7 @@
           }
         ],
         "n_candles": 873,
-        "generated_at": "2026-12-28T20:42:14+00:00",
+        "generated_at": "2026-12-28T22:15:17+00:00",
         "suspensions": [
           {
             "depuis": "2026-10-30",
@@ -12996,15 +13108,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 2.12,
-          "date": "2025-12-31",
-          "formule": "12674 ÷ 5982.0",
+          "valeur": 0.93,
+          "date": "2026-06-30",
+          "formule": "9963 ÷ (5982.0 + 6197.0 − 1442.0)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "CP_Managem_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_Managem_T2_26.pdf, p. 1 — « L'endettement consolidé du Groupe continue de baisser de manière significative, s'établissant à 9 963 à fin juin, contre 12 674 »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Managem_RFS_S1_26.pdf, p. 4 — excédent brut d'exploitation (EBE) publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Managem_RFS_S1_26.pdf, p. 4 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 10737.0,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la société écrit « endettement consolidé » au 30/06/2026, sans le mot « net », et le compare à son endettement net de fin 2025 (12 674)"
         },
         "cash_conversion": {
           "valeur": 158.0,
@@ -13016,6 +13132,16 @@
           },
           "base": "consolidé IFRS, 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 2.12,
+          "date": "2025-12-31",
+          "formule": "12674 ÷ 5982.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé IFRS, 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -13066,7 +13192,7 @@
       "adx_pdi": 14.7,
       "adx_mdi": 25.7,
       "note_fond": {
-        "note": 7.83,
+        "note": 8.08,
         "couverture": 0.6,
         "composantes": {
           "qualite": {
@@ -13085,9 +13211,10 @@
             "mesure": "PER 20.9"
           },
           "bilan": {
-            "note": 6.0,
+            "note": 7.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 2.12 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 0.93 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la société écrit « endettement consolidé » au 30/06/2026, sans le mot « net », et le compare à son endettement net de fin 2025 (12 674)"
           }
         },
         "couverture_applicable": 0.6,
@@ -13106,7 +13233,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 9572
@@ -13115,7 +13242,7 @@
       "flags": 0,
       "note_fond_metier": {
         "famille": "mines",
-        "note": 8.5,
+        "note": 8.65,
         "poids_disponible": 100,
         "motif": null,
         "partielle": false,
@@ -13184,16 +13311,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 2.12,
-            "mesure": "dette nette / EBITDA 2.12 · conversion 158 %",
-            "note": 6.0,
+            "valeur": 0.93,
+            "mesure": "dette nette / EBITDA 0.93 · conversion 158 %",
+            "note": 7.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/CP_Managem_T2_26.pdf"
             }
           }
         },
@@ -13201,8 +13328,8 @@
           "criteres": [
             "valorisation"
           ],
-          "note_sans_cote": 9.25,
-          "ecart_points": -0.75,
+          "note_sans_cote": 9.44,
+          "ecart_points": -0.79,
           "note_inexistante_sans_cote": false
         }
       },
@@ -13268,8 +13395,8 @@
           "motif": null
         },
         "liquidite": {
-          "valeur": 11895.5,
-          "quantite_mediane": 11895.5,
+          "valeur": 13687.0,
+          "quantite_mediane": 13687.0,
           "montant_median": null,
           "motif_montant": "montant échangé absent de nos chandelles : elles portent la quantité de titres seulement ; l'approcher par quantité × clôture mélangerait deux définitions",
           "seances": 120,
@@ -13500,6 +13627,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 1442.0,
+            "s1_2026": 6197.0,
+            "variation_pct": 329.8,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -13508,6 +13645,16 @@
             "variation_pct": 894.2,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 32.6,
+            "s1_2026": 52.7,
+            "variation_pts": 20.1,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -13526,6 +13673,13 @@
             "url": "https://www.ammc.ma/sites/default/files/CP_Managem_S1_26.pdf",
             "pages": "p.1",
             "releve": "datasets/resultats_s1_2026.json › titres › MNG"
+          },
+          {
+            "document": "Managem_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Managem_RFS_S1_26.pdf",
+            "pages": "p.4",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › MNG",
+            "formule": "excédent brut d'exploitation (EBE) publié par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -13732,6 +13886,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 380.5,
         "echange_median_dh": 1306394,
         "prix_asof": "2026-12-28",
@@ -13764,7 +13920,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:15+00:00",
+        "generated_at": "2026-12-28T22:15:18+00:00",
         "sans_ratio": false
       },
       "code_bvc": "SMI",
@@ -14469,6 +14625,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 5182.5,
         "echange_median_dh": 5067785,
         "prix_asof": "2026-12-28",
@@ -14501,7 +14659,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:15+00:00",
+        "generated_at": "2026-12-28T22:15:18+00:00",
         "sans_ratio": false
       },
       "code_bvc": "AKT",
@@ -14547,15 +14705,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 3.52,
-          "date": "2025-12-31",
-          "formule": "4268 ÷ 1214.0",
+          "valeur": 3.69,
+          "date": "2026-06-30",
+          "formule": "4858 ÷ (1214.0 + 634.0 − 533.0)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "Akdital_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf, p. 5 — « de 55 % du total. L’endettement net consolidé atteint 4 858 M MAD au 30 juin 2026, en hausse de 14 % par rapport à »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf, p. 4 — EBITDA consolidé publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_25.pdf, p. 4 — même indicateur, rapport du S1 2025 (MMAD)"
           },
           "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 1315.0,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la dette nette de la société compte les dettes envers les fournisseurs d'immobilisations"
         },
         "cash_conversion": {
           "valeur": 30.8,
@@ -14567,6 +14729,16 @@
           },
           "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 3.52,
+          "date": "2025-12-31",
+          "formule": "4268 ÷ 1214.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -14638,7 +14810,8 @@
           "bilan": {
             "note": 2.0,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 3.52 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 3.69 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la dette nette de la société compte les dettes envers les fournisseurs d'immobilisations"
           }
         },
         "couverture_applicable": 0.6,
@@ -14658,10 +14831,10 @@
             "niveau": "élevé",
             "theme": "Structure financière",
             "raison": "Dette nette élevée",
-            "valeur": "3.52× l'EBITDA",
+            "valeur": "3.69× l'EBITDA",
             "seuil": "alerte au-delà de 3×",
             "source": "calculé sur les comptes publiés",
-            "date": "2025-12-31"
+            "date": "2026-06-30"
           },
           {
             "niveau": "moyen",
@@ -14676,7 +14849,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 4968
@@ -14754,16 +14927,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 3.52,
-            "mesure": "dette nette / EBITDA 3.52 · conversion 30.8 %",
+            "valeur": 3.69,
+            "mesure": "dette nette / EBITDA 3.69 · conversion 30.8 %",
             "note": 2.0,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf"
             }
           }
         },
@@ -15094,6 +15267,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 533.0,
+            "s1_2026": 634.0,
+            "variation_pct": 18.9,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -15102,6 +15285,16 @@
             "variation_pct": 15.9,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 25.5,
+            "s1_2026": 25.0,
+            "variation_pts": -0.5,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -15120,6 +15313,13 @@
             "url": "https://www.ammc.ma/sites/default/files/Akdital_S1_26.pdf",
             "pages": "communiqué S1 2026 : « Le résultat net consolidé progresse de 20 % pour s'établir à 252 M MAD … le résultat net part du Groupe ressort à 225 M MAD » (Arab Invest détient 15 % d'AKDITAL International). S1 2025 part du groupe : https://www.ammc.ma/sites/default/files/Akdital_S1_25.pdf, « Résultat net de l'ensemble consolidé 214 226 312 » − « Intérêts minoritaires 20 096 114 » = 194,130. ⚠️ Le communiqué 2026 affiche 210 MDH pour le résultat consolidé du S1 2025 (214,2 déposé) : retraitement probable, non documenté",
             "releve": "datasets/resultats_s1_2026.json › titres › AKD"
+          },
+          {
+            "document": "Akdital_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf",
+            "pages": "p.4 ; S1 2025 : Akdital_RFS_S1_25.pdf p.4",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › AKD",
+            "formule": "EBITDA consolidé publié par la société (MMAD)"
           }
         ],
         "reserves": [
@@ -15273,6 +15473,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 495.5,
         "echange_median_dh": 212817,
         "prix_asof": "2026-12-28",
@@ -15305,7 +15507,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:16+00:00",
+        "generated_at": "2026-12-28T22:15:19+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ARD",
@@ -15360,15 +15562,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 5.9,
-          "date": "2025-12-31",
-          "formule": "2805 ÷ 475.236",
+          "valeur": 6.41,
+          "date": "2026-06-30",
+          "formule": "3142 ÷ (475.236 + 243.654 − 229.011)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "CP_Aradei_Capital_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf, p. 2 — « ent Center WAW. ■ L’endettement net incluant la trésorerie est de 3.142 MMAD. ■ La marge d’EBITDA de l’activité Foncière s’élè »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf, p. 3 — excédent brut d'exploitation publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf, p. 3 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 489.879,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
         },
         "cash_conversion": {
           "valeur": 78.2,
@@ -15380,6 +15586,16 @@
           },
           "base": "consolidé IFRS, 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 5.9,
+          "date": "2025-12-31",
+          "formule": "2805 ÷ 475.236",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé IFRS, 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -15451,7 +15667,8 @@
           "bilan": {
             "note": 1.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 5.9 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 6.41 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
           }
         },
         "couverture_applicable": 0.6,
@@ -15471,16 +15688,16 @@
             "niveau": "critique",
             "theme": "Structure financière",
             "raison": "Dette nette très élevée",
-            "valeur": "5.9× l'EBITDA",
+            "valeur": "6.41× l'EBITDA",
             "seuil": "alerte au-delà de 5×",
             "source": "calculé sur les comptes publiés",
-            "date": "2025-12-31"
+            "date": "2026-06-30"
           }
         ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 3359
@@ -15894,6 +16111,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 229.011,
+            "s1_2026": 243.654,
+            "variation_pct": 6.4,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -15902,6 +16129,16 @@
             "variation_pct": -44.0,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 74.2,
+            "s1_2026": 61.9,
+            "variation_pts": -12.3,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -15920,6 +16157,13 @@
             "url": "https://www.ammc.ma/sites/default/files/Aradei_Capital_S1_26.pdf",
             "pages": "état du résultat global consolidé (KMAD, point comme séparateur de milliers). ⚠️ Foncière IFRS : le résultat intègre la variation de juste valeur des immeubles (−52,1 MDH au S1 2026) — volatil par nature",
             "releve": "datasets/resultats_s1_2026.json › titres › ARD"
+          },
+          {
+            "document": "CP_Aradei_Capital_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf",
+            "pages": "p.3",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › ARD",
+            "formule": "excédent brut d'exploitation publié par la société (MMAD)"
           }
         ],
         "reserves": [
@@ -16113,6 +16357,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 28.5,
         "echange_median_dh": 90407,
         "prix_asof": "2026-12-25",
@@ -16145,19 +16391,11 @@
           }
         ],
         "n_candles": 727,
-        "generated_at": "2026-12-28T20:42:16+00:00",
+        "generated_at": "2026-12-28T22:15:19+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 90407,
           "seuil": 100000
-        },
-        "comptes_plus_recents": {
-          "date": "2026-09-30",
-          "titre": "Sanlam Maroc - Résultats financiers du 1er semestre 2026",
-          "url": "https://www.ammc.ma/sites/default/files/Sanlam_Maroc_S1_26.pdf",
-          "source": "AMMC — liste des communiqués des émetteurs",
-          "retard_jours": 100,
-          "_lecture": "comptes déposés le 2026-09-30, nos chiffres datent du 2026-06-22 — 100 jours d'écart"
         },
         "sans_ratio": true
       },
@@ -16811,6 +17049,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 3.5,
         "echange_median_dh": 3730,
         "prix_asof": "2026-12-28",
@@ -16843,7 +17083,7 @@
           }
         ],
         "n_candles": 757,
-        "generated_at": "2026-12-28T20:42:16+00:00",
+        "generated_at": "2026-12-28T22:15:19+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3730,
@@ -17604,6 +17844,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 2744.0,
         "echange_median_dh": 3629885,
         "prix_asof": "2026-12-28",
@@ -17636,7 +17878,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:16+00:00",
+        "generated_at": "2026-12-28T22:15:19+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CMA",
@@ -18356,6 +18598,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 31.5,
         "echange_median_dh": 24355,
         "prix_asof": "2026-12-28",
@@ -18388,7 +18632,7 @@
           }
         ],
         "n_candles": 865,
-        "generated_at": "2026-12-28T20:42:17+00:00",
+        "generated_at": "2026-12-28T22:15:20+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 24355,
@@ -19116,6 +19360,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 11.5,
         "echange_median_dh": 2853,
         "prix_asof": "2026-12-22",
@@ -19148,7 +19394,7 @@
           }
         ],
         "n_candles": 126,
-        "generated_at": "2026-12-28T20:42:17+00:00",
+        "generated_at": "2026-12-28T22:15:20+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 2853,
@@ -19798,6 +20044,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 130.0,
         "echange_median_dh": 40464,
         "prix_asof": "2026-12-28",
@@ -19830,7 +20078,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:17+00:00",
+        "generated_at": "2026-12-28T22:15:20+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 40464,
@@ -19881,15 +20129,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 1.09,
-          "date": "2025-12-31",
-          "formule": "833 ÷ 763.0",
+          "valeur": 0.85,
+          "date": "2026-06-30",
+          "formule": "685 ÷ (763.0 + 394.0 − 353.0)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "Sothema_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf, p. 31 — « Endettement Net  685  312  120% »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf, p. 31 — EBITDA publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf, p. 31 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 804.0,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; exercice 2025 : EBITDA publié (763), et non le pro forma (857) qui compte Soludia sur douze mois ; la dette de juin, elle, comprend cette acquisition"
         },
         "cash_conversion": {
           "valeur": 118.7,
@@ -19901,6 +20153,16 @@
           },
           "base": "consolidé IFRS, 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 1.09,
+          "date": "2025-12-31",
+          "formule": "833 ÷ 763.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé IFRS, 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -19972,7 +20234,8 @@
           "bilan": {
             "note": 7.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 1.09 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 0.85 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; exercice 2025 : EBITDA publié (763), et non le pro forma (857) qui compte Soludia sur douze mois ; la dette de juin, elle, comprend cette acquisition"
           }
         },
         "couverture_applicable": 0.6,
@@ -19996,7 +20259,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 758
@@ -20074,16 +20337,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 1.09,
-            "mesure": "dette nette / EBITDA 1.09 · conversion 118.7 %",
+            "valeur": 0.85,
+            "mesure": "dette nette / EBITDA 0.85 · conversion 118.7 %",
             "note": 7.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf"
             }
           }
         },
@@ -20414,6 +20677,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 353.0,
+            "s1_2026": 394.0,
+            "variation_pct": 11.6,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -20422,6 +20695,16 @@
             "variation_pct": 11.0,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 22.8,
+            "s1_2026": 21.9,
+            "variation_pts": -0.9,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -20440,6 +20723,13 @@
             "url": "https://www.ammc.ma/sites/default/files/CP_Sothema_S1_26.pdf",
             "pages": "https://www.ammc.ma/sites/default/files/Sothema_S1_26.pdf p.2, compte de résultat consolidé (KMAD) : « Part du groupe 215 072 193 702 » (30/06/2026, 30/06/2025) ; « Nombre d'actions 38 309 500 7 200 000 ». Le communiqué CP_Sothema_S1_26.pdf p.1 arrondit à 215 et 194. KMAD → MDH (÷ 1 000)",
             "releve": "datasets/resultats_s1_2026.json › titres › SOT"
+          },
+          {
+            "document": "Sothema_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf",
+            "pages": "p.31",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › SOT",
+            "formule": "EBITDA publié par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -20591,6 +20881,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 18723.0,
         "echange_median_dh": 14416940,
         "prix_asof": "2026-12-28",
@@ -20623,7 +20915,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:18+00:00",
+        "generated_at": "2026-12-28T22:15:21+00:00",
         "sans_ratio": false
       },
       "code_bvc": "MSA",
@@ -20678,15 +20970,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": -0.24,
-          "date": "2025-12-31",
-          "formule": "-752.628 ÷ 3192.0",
+          "valeur": -0.32,
+          "date": "2026-06-30",
+          "formule": "-1138 ÷ (3192.0 + 1873.0 − 1561.0)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "Marsa_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf, p. 24 — « -1 138 MDH  Capex payés  Gearing »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf, p. 4 — EBITDA (excédent brut d'exploitation) publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Marsa_Maroc_RFS_S1_25.pdf, p. 18 — même indicateur, rapport du S1 2025 (MMAD)"
           },
           "base": "consolidé (normes marocaines), 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 3504.0,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
         },
         "cash_conversion": {
           "valeur": 146.4,
@@ -20698,6 +20994,16 @@
           },
           "base": "consolidé (normes marocaines), 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": -0.24,
+          "date": "2025-12-31",
+          "formule": "-752.628 ÷ 3192.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé (normes marocaines), 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -20769,7 +21075,8 @@
           "bilan": {
             "note": 9.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA -0.24 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA -0.32 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
           }
         },
         "couverture_applicable": 0.6,
@@ -20788,7 +21095,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 316
@@ -20866,16 +21173,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": -0.24,
-            "mesure": "dette nette / EBITDA -0.24 · conversion 146.4 %",
+            "valeur": -0.32,
+            "mesure": "dette nette / EBITDA -0.32 · conversion 146.4 %",
             "note": 9.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf"
             }
           }
         },
@@ -21180,6 +21487,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 1561.0,
+            "s1_2026": 1873.0,
+            "variation_pct": 20.0,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -21188,6 +21505,16 @@
             "variation_pct": 12.5,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 54.9,
+            "s1_2026": 58.3,
+            "variation_pts": 3.4,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -21206,6 +21533,13 @@
             "url": "https://www.ammc.ma/sites/default/files/Marsa_S1_26.pdf",
             "pages": "p.4 (comptes consolidés)",
             "releve": "datasets/resultats_s1_2026.json › titres › MSA"
+          },
+          {
+            "document": "Marsa_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf",
+            "pages": "p.4 ; S1 2025 : Marsa_Maroc_RFS_S1_25.pdf p.18",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › MSA",
+            "formule": "EBITDA (excédent brut d'exploitation) publié par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -21352,6 +21686,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 7284.0,
         "echange_median_dh": 2408298,
         "prix_asof": "2026-12-28",
@@ -21384,7 +21720,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:18+00:00",
+        "generated_at": "2026-12-28T22:15:21+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ADI",
@@ -22148,6 +22484,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 84774.5,
         "echange_median_dh": 3169752,
         "prix_asof": "2026-12-28",
@@ -22180,7 +22518,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:18+00:00",
+        "generated_at": "2026-12-28T22:15:22+00:00",
         "sans_ratio": false
       },
       "code_bvc": "ADH",
@@ -22912,6 +23250,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 10376.5,
         "echange_median_dh": 6288478,
         "prix_asof": "2026-12-28",
@@ -22944,7 +23284,7 @@
           }
         ],
         "n_candles": 1248,
-        "generated_at": "2026-12-28T20:42:19+00:00",
+        "generated_at": "2026-12-28T22:15:22+00:00",
         "sans_ratio": false
       },
       "code_bvc": "TGC",
@@ -23735,6 +24075,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 9827.5,
         "echange_median_dh": 1867868,
         "prix_asof": "2026-12-28",
@@ -23767,7 +24109,7 @@
           }
         ],
         "n_candles": 743,
-        "generated_at": "2026-12-28T20:42:19+00:00",
+        "generated_at": "2026-12-28T22:15:22+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CFG",
@@ -24576,6 +24918,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 4449.5,
         "echange_median_dh": 923993,
         "prix_asof": "2026-12-28",
@@ -24608,7 +24952,7 @@
           }
         ],
         "n_candles": 258,
-        "generated_at": "2026-12-28T20:42:20+00:00",
+        "generated_at": "2026-12-28T22:15:23+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CAP",
@@ -25309,6 +25653,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 8670.0,
         "echange_median_dh": 4770005,
         "prix_asof": "2026-12-28",
@@ -25341,7 +25687,7 @@
           }
         ],
         "n_candles": 252,
-        "generated_at": "2026-12-28T20:42:20+00:00",
+        "generated_at": "2026-12-28T22:15:23+00:00",
         "sans_ratio": false
       },
       "code_bvc": "GTM",
@@ -26101,6 +26447,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 8145.5,
         "echange_median_dh": 1987015,
         "prix_asof": "2026-12-28",
@@ -26133,7 +26481,7 @@
           }
         ],
         "n_candles": 499,
-        "generated_at": "2026-12-28T20:42:20+00:00",
+        "generated_at": "2026-12-28T22:15:24+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CMG",
@@ -26187,7 +26535,7 @@
             "ebitda": "ratios_publies.ebitda"
           },
           "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA du S1 2025 sur un autre périmètre : il ne compte pas encore CPCM, Agrosem et Sodipire, que l'exercice 2025 semble compter en année pleine (T4 2025 implicite : 1 141 M MAD de chiffre d'affaires, contre 591 au T3 publié et 723 au T3 pro forma) ; l'EBITDA pro forma du S1 2025 n'est pas relevé, le ratio reste celui de fin 2025"
         },
         "cash_conversion": {
           "valeur": 160.8,
@@ -26271,7 +26619,7 @@
           "bilan": {
             "note": 6.0,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 2.02 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 2.02 — période : 31/12/2025 ÷ exercice 2025 — EBITDA du S1 2025 sur un autre périmètre : il ne compte pas encore CPCM, Agrosem et Sodipire, que l'exercice 2025 semble compter en année pleine (T4 2025 implicite : 1 141 M MAD de chiffre d'affaires, contre 591 au T3 publié et 723 au T3 pro forma) ; l'EBITDA pro forma du S1 2025 n'est pas relevé, le ratio reste celui de fin 2025"
           }
         },
         "couverture_applicable": 0.6,
@@ -26905,6 +27253,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 3137.5,
         "echange_median_dh": 899510,
         "prix_asof": "2026-12-28",
@@ -26937,7 +27287,7 @@
           }
         ],
         "n_candles": 355,
-        "generated_at": "2026-12-28T20:42:21+00:00",
+        "generated_at": "2026-12-28T22:15:24+00:00",
         "sans_ratio": false
       },
       "code_bvc": "VCN",
@@ -26992,15 +27342,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": -1.18,
-          "date": "2025-12-31",
-          "formule": "-311 ÷ 264.0",
+          "valeur": -0.75,
+          "date": "2026-06-30",
+          "formule": "-211 ÷ (264.0 + 144.0 − 126.0)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "Vicenne_RFS_S1_26_0.pdf — https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf, p. 4 — « DETTE NETTE -211 MDH * hors encours leasing »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf, p. 4 — EBITDA consolidé publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf, p. 4 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé (normes marocaines), 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 282.0,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette hors encours de crédit-bail, selon la société"
         },
         "cash_conversion": {
           "valeur": 41.2,
@@ -27012,6 +27366,16 @@
           },
           "base": "consolidé (normes marocaines), 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": -1.18,
+          "date": "2025-12-31",
+          "formule": "-311 ÷ 264.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé (normes marocaines), 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -27083,7 +27447,8 @@
           "bilan": {
             "note": 9.0,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA -1.18 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA -0.75 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette hors encours de crédit-bail, selon la société"
           }
         },
         "couverture_applicable": 0.6,
@@ -27102,7 +27467,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": -196
@@ -27180,16 +27545,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": -1.18,
-            "mesure": "dette nette / EBITDA -1.18 · conversion 41.2 %",
+            "valeur": -0.75,
+            "mesure": "dette nette / EBITDA -0.75 · conversion 41.2 %",
             "note": 9.0,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf"
             }
           }
         },
@@ -27520,6 +27885,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 126.0,
+            "s1_2026": 144.0,
+            "variation_pct": 14.3,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -27528,6 +27903,16 @@
             "variation_pct": 13.5,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 23.9,
+            "s1_2026": 24.4,
+            "variation_pts": 0.5,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -27546,6 +27931,13 @@
             "url": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26.pdf",
             "pages": "p.15-16 (bilan et compte de résultat consolidés) ; S1 2025 = résultat consolidé 82,433 + minoritaires 0,165",
             "releve": "datasets/resultats_s1_2026.json › titres › VCNE"
+          },
+          {
+            "document": "Vicenne_RFS_S1_26_0.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf",
+            "pages": "p.4",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › VCNE",
+            "formule": "EBITDA consolidé publié par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -27685,6 +28077,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 2652.5,
         "echange_median_dh": 792600,
         "prix_asof": "2026-12-28",
@@ -27717,7 +28111,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:21+00:00",
+        "generated_at": "2026-12-28T22:15:24+00:00",
         "sans_ratio": false
       },
       "code_bvc": "RIS",
@@ -27819,12 +28213,12 @@
       "bpa": 18.82,
       "bpa_12m": 18.68,
       "pe_capitalisation": 16.7,
-      "bpa_reserve": "Exception déclarée à la règle c : résultat 12 mois hors éléments non courants (254 + 144 − 118 = 280 MDH), et non le résultat publié (465,622 MDH, BPA 31,07). Motif : plus-value de cession du Sofitel Casablanca Tour Blanche dans le S1 2026 (+169 MDH liés aux cessions, CP_Risma_S1_26.pdf p.2) : le résultat publié (313) doublerait le bénéfice sur la foi d'une vente d'actif. Réserve : les trois termes sont des agrégats de l'émetteur, arrondis au MDH et non audités ; le 118 du S1 2025 est « hors éléments exceptionnels ET à périmètre comparable » : il inclut CMG, que l'exercice 2025 hors non-courants (254) ne compte qu'à partir de son entrée dans le périmètre.",
+      "bpa_reserve": "Exception déclarée à la règle c : résultat 12 mois hors éléments non courants (254 + 144 − 118 = 280 MDH), et non le résultat publié (465,622 MDH, BPA 31,07). Motif : plus-value de cession du Sofitel Casablanca Tour Blanche dans le S1 2026 (+169 MDH liés aux cessions, CP_Risma_S1_26.pdf p.2) : le résultat publié (313) doublerait le bénéfice sur la foi d'une vente d'actif. Réserve : les trois termes sont des agrégats de l'émetteur, arrondis au MDH et non audités ; le 118 du S1 2025 est « hors éléments exceptionnels ET à périmètre comparable » : il inclut CMG. L'exercice 2025 compte aussi cette filiale, acquise en octobre 2025, pour 222 MDH de chiffre d'affaires et 101 MDH d'EBE (RFA 2025 p. 42) ; nous en déduisons, sans que le rapport l'écrive, qu'elle y pèse une année entière.",
       "pe_exception": {
         "base": "hors éléments non courants",
         "formule": "254 + 144 − 118 = 280 MDH",
         "motif": "plus-value de cession du Sofitel Casablanca Tour Blanche dans le S1 2026 (+169 MDH liés aux cessions, CP_Risma_S1_26.pdf p.2) : le résultat publié (313) doublerait le bénéfice sur la foi d'une vente d'actif.",
-        "reserve": "les trois termes sont des agrégats de l'émetteur, arrondis au MDH et non audités ; le 118 du S1 2025 est « hors éléments exceptionnels ET à périmètre comparable » : il inclut CMG, que l'exercice 2025 hors non-courants (254) ne compte qu'à partir de son entrée dans le périmètre.",
+        "reserve": "les trois termes sont des agrégats de l'émetteur, arrondis au MDH et non audités ; le 118 du S1 2025 est « hors éléments exceptionnels ET à périmètre comparable » : il inclut CMG. L'exercice 2025 compte aussi cette filiale, acquise en octobre 2025, pour 222 MDH de chiffre d'affaires et 101 MDH d'EBE (RFA 2025 p. 42) ; nous en déduisons, sans que le rapport l'écrive, qu'elle y pèse une année entière.",
         "source": "https://www.ammc.ma/sites/default/files/CP_Risma_2025.pdf p.2 : « Le Résultat Net Part du Groupe s'élève à 270 Mdh. Hors éléments non courants, le RNPG est de 254 Mdh » ; S1 : https://www.ammc.ma/sites/default/files/CP_Risma_S1_26.pdf p.2 (144 et 118, hors éléments exceptionnels)",
         "rnpg_12m_publie": 465.622,
         "bpa_12m_publie": 31.07
@@ -28570,6 +28964,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 30019.5,
         "echange_median_dh": 5076051,
         "prix_asof": "2026-12-28",
@@ -28602,7 +28998,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:22+00:00",
+        "generated_at": "2026-12-28T22:15:25+00:00",
         "sans_ratio": false
       },
       "code_bvc": "CSR",
@@ -29332,6 +29728,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 638.0,
         "echange_median_dh": 1128036,
         "prix_asof": "2026-12-28",
@@ -29364,7 +29762,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:22+00:00",
+        "generated_at": "2026-12-28T22:15:25+00:00",
         "sans_ratio": false
       },
       "code_bvc": "SID",
@@ -29410,15 +29808,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": -0.66,
-          "date": "2025-12-31",
-          "formule": "-400 ÷ 610.0",
+          "valeur": -0.45,
+          "date": "2026-06-30",
+          "formule": "-310 ÷ (610.0 + 329.0 − 252.0)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "CP_Sonasid_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_Sonasid_T2_26.pdf, p. 1 — « Endettement net consolidé -310 -207 »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Sonasid_RFS_S1_26.pdf, p. 25 — EBITDA consolidé publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Sonasid_RFS_S1_25.pdf, p. 26 — même indicateur, rapport du S1 2025 (MMAD)"
           },
           "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 687.0,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la société imprime −207 pour la dette nette de juin 2025 dans son communiqué de juin 2026, contre −341 un an plus tôt : sa définition a pu changer, sans explication ; trésorerie nette dans tous les cas"
         },
         "cash_conversion": {
           "valeur": 71.7,
@@ -29430,6 +29832,16 @@
           },
           "base": "consolidé IFRS, 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": -0.66,
+          "date": "2025-12-31",
+          "formule": "-400 ÷ 610.0",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé IFRS, 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -29501,7 +29913,8 @@
           "bilan": {
             "note": 9.0,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA -0.66 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA -0.45 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la société imprime −207 pour la dette nette de juin 2025 dans son communiqué de juin 2026, contre −341 un an plus tôt : sa définition a pu changer, sans explication ; trésorerie nette dans tous les cas"
           }
         },
         "couverture_applicable": 0.6,
@@ -29520,7 +29933,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": -470
@@ -29598,16 +30011,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": -0.66,
-            "mesure": "dette nette / EBITDA -0.66 · conversion 71.7 %",
+            "valeur": -0.45,
+            "mesure": "dette nette / EBITDA -0.45 · conversion 71.7 %",
             "note": 9.0,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/CP_Sonasid_T2_26.pdf"
             }
           }
         },
@@ -29938,6 +30351,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 252.0,
+            "s1_2026": 329.0,
+            "variation_pct": 30.6,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -29946,6 +30369,16 @@
             "variation_pct": 72.2,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 8.3,
+            "s1_2026": 10.8,
+            "variation_pts": 2.5,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -29964,6 +30397,13 @@
             "url": "https://www.ammc.ma/sites/default/files/CP_Sonasid_S1_26.pdf",
             "pages": "p.1 (colonnes consolidées ; le social donne 3 049 contre 2 979)",
             "releve": "datasets/resultats_s1_2026.json › titres › SNA"
+          },
+          {
+            "document": "Sonasid_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Sonasid_RFS_S1_26.pdf",
+            "pages": "p.25 ; S1 2025 : Sonasid_RFS_S1_25.pdf p.26",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › SNA",
+            "formule": "EBITDA consolidé publié par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -30098,6 +30538,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 7.0,
         "echange_median_dh": 3013,
         "prix_asof": "2026-12-28",
@@ -30130,7 +30572,7 @@
           }
         ],
         "n_candles": 758,
-        "generated_at": "2026-12-28T20:42:22+00:00",
+        "generated_at": "2026-12-28T22:15:26+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3013,
@@ -30834,6 +31276,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 6437.5,
         "echange_median_dh": 1026208,
         "prix_asof": "2026-12-28",
@@ -30866,7 +31310,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:23+00:00",
+        "generated_at": "2026-12-28T22:15:26+00:00",
         "sans_ratio": false
       },
       "code_bvc": "RDS",
@@ -31567,6 +32011,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 15.0,
         "echange_median_dh": 27525,
         "prix_asof": "2026-12-28",
@@ -31599,7 +32045,7 @@
           }
         ],
         "n_candles": 777,
-        "generated_at": "2026-12-28T20:42:23+00:00",
+        "generated_at": "2026-12-28T22:15:27+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 27525,
@@ -32333,6 +32779,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 5.5,
         "echange_median_dh": 4855,
         "prix_asof": "2026-12-28",
@@ -32365,7 +32813,7 @@
           }
         ],
         "n_candles": 780,
-        "generated_at": "2026-12-28T20:42:23+00:00",
+        "generated_at": "2026-12-28T22:15:27+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 4855,
@@ -33048,6 +33496,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 0.0,
         "echange_median_dh": 0,
         "prix_asof": "2026-12-25",
@@ -33080,7 +33530,7 @@
           }
         ],
         "n_candles": 739,
-        "generated_at": "2026-12-28T20:42:24+00:00",
+        "generated_at": "2026-12-28T22:15:27+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 22752,
@@ -33695,6 +34145,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 1248.5,
         "echange_median_dh": 113614,
         "prix_asof": "2026-12-28",
@@ -33727,7 +34179,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:24+00:00",
+        "generated_at": "2026-12-28T22:15:27+00:00",
         "sans_ratio": false
       },
       "code_bvc": "IMO",
@@ -34432,6 +34884,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 109.0,
         "echange_median_dh": 36960,
         "prix_asof": "2026-12-28",
@@ -34464,7 +34918,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:24+00:00",
+        "generated_at": "2026-12-28T22:15:28+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 36960,
@@ -35165,6 +35619,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 42.5,
         "echange_median_dh": 31292,
         "prix_asof": "2026-12-28",
@@ -35197,7 +35653,7 @@
           }
         ],
         "n_candles": 791,
-        "generated_at": "2026-12-28T20:42:25+00:00",
+        "generated_at": "2026-12-28T22:15:28+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 31292,
@@ -35912,6 +36368,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 17.0,
         "echange_median_dh": 5769,
         "prix_asof": "2026-12-28",
@@ -35944,7 +36402,7 @@
           }
         ],
         "n_candles": 851,
-        "generated_at": "2026-12-28T20:42:25+00:00",
+        "generated_at": "2026-12-28T22:15:29+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5769,
@@ -36004,6 +36462,21 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
+          "valeur": 4.24,
+          "date": "2026-06-30",
+          "formule": "169.6 ÷ (37.371 + 19.904 − 17.314)",
+          "sources": {
+            "dette_nette_30_06_2026": "CP_MOX_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_MOX_T2_26.pdf, p. 1 — « Endettement financier net consolidé (MDH): 169,6 [Au 30/06/2026] »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/MOX_S1_2026_0.pdf, p. 3 — résultat opérationnel avant amortissements publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/MOX_S1_2026_0.pdf, p. 3 — même ligne, S1 2025 (MMAD)"
+          },
+          "base": "consolidé IFRS, 31/12/2025",
+          "ebitda_12m": 39.961,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette du communiqué du 2e trimestre, antérieur aux comptes semestriels"
+        },
+        "dette_nette_ebitda_31_12_2025": {
           "valeur": 3.98,
           "date": "2025-12-31",
           "formule": "148.6 ÷ 37.371",
@@ -36011,8 +36484,7 @@
             "dette_nette": "ratios_publies.dette_nette",
             "ebitda": "ratios_publies.ebitda"
           },
-          "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "base": "consolidé IFRS, 31/12/2025"
         },
         "non_calcules_2025": {
           "cash_conversion": "79 % du résultat net vient de sociétés mises en équivalence, non encaissé (5,25 MMAD de dividendes reçus) : 282 % publié, 511 % sur base corrigée — illisible (p.112) (verificateur-finance, 02/10/2026)"
@@ -36087,7 +36559,8 @@
           "bilan": {
             "note": 2.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 3.98 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 4.24 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette du communiqué du 2e trimestre, antérieur aux comptes semestriels"
           }
         },
         "couverture_applicable": 0.6,
@@ -36112,10 +36585,10 @@
             "niveau": "élevé",
             "theme": "Structure financière",
             "raison": "Dette nette élevée",
-            "valeur": "3.98× l'EBITDA",
+            "valeur": "4.24× l'EBITDA",
             "seuil": "alerte au-delà de 3×",
             "source": "calculé sur les comptes publiés",
-            "date": "2025-12-31"
+            "date": "2026-06-30"
           }
         ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
@@ -36123,7 +36596,7 @@
         "non_evalues": [
           "conversion en trésorerie"
         ],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 231.0
@@ -36201,16 +36674,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 3.98,
-            "mesure": "dette nette / EBITDA 3.98",
+            "valeur": 4.24,
+            "mesure": "dette nette / EBITDA 4.24",
             "note": 2.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/CP_MOX_T2_26.pdf"
             }
           }
         },
@@ -36530,6 +37003,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 17.314,
+            "s1_2026": 19.904,
+            "variation_pct": 15.0,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -36538,6 +37021,16 @@
             "variation_pct": -6.4,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 11.2,
+            "s1_2026": 11.9,
+            "variation_pts": 0.7,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -36556,6 +37049,13 @@
             "url": "https://www.ammc.ma/sites/default/files/MOX_S1_2026.pdf",
             "pages": "état du résultat global consolidé ; ⚠️ les comptes sociaux du même dépôt (6,79 / 7,49) sont une autre base, non utilisée",
             "releve": "datasets/resultats_s1_2026.json › titres › MOX"
+          },
+          {
+            "document": "MOX_S1_2026_0.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/MOX_S1_2026_0.pdf",
+            "pages": "p.3",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › MOX",
+            "formule": "résultat opérationnel avant amortissements publié par la société (MMAD)"
           }
         ],
         "reserves": [],
@@ -36699,6 +37199,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 190.5,
         "echange_median_dh": 24187,
         "prix_asof": "2026-12-28",
@@ -36731,7 +37233,7 @@
           }
         ],
         "n_candles": 794,
-        "generated_at": "2026-12-28T20:42:26+00:00",
+        "generated_at": "2026-12-28T22:15:29+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 24187,
@@ -37305,7 +37807,53 @@
         "motif": null,
         "motif_source": null
       },
-      "a_savoir": [],
+      "a_savoir": [
+        {
+          "date": "2026-06-30",
+          "nature": "situation_societe",
+          "titre": "Fonds propres négatifs : −339,5 MDH au 30/06/2026",
+          "texte": "Total des capitaux propres de la société seule : −339,5 MDH au 30/06/2026, contre −340,9 MDH au 31/12/2025. Au bilan, ses dettes dépassent ce qu'elle possède. Stroc ne publie pas de comptes consolidés.",
+          "source": "Stroc_industrie_S1_26.pdf",
+          "url": "https://www.ammc.ma/sites/default/files/Stroc_industrie_S1_26.pdf",
+          "pages": [
+            2
+          ],
+          "piece": null,
+          "sha256": "af7310ce400370633401cc3ea57da2276898ac9be0a72f0adc2e9c3defb75774",
+          "registre": "FAITS_SOCIETE",
+          "en_tete": true
+        },
+        {
+          "date": "2026-06-30",
+          "nature": "situation_societe",
+          "titre": "Comptes au 30/06/2026 : réserve des commissaires aux comptes",
+          "texte": "Les commissaires relèvent une incertitude sur la continuité d'exploitation. La vérification des dettes déclarées est « toujours en cours », et ses effets éventuels sur les comptes « ne sont pas encore pris en compte ». Leur conclusion est donnée « sous réserve de l'incidence de la situation décrite ».",
+          "source": "Stroc_industrie_S1_26.pdf",
+          "url": "https://www.ammc.ma/sites/default/files/Stroc_industrie_S1_26.pdf",
+          "pages": [
+            3
+          ],
+          "piece": null,
+          "sha256": "af7310ce400370633401cc3ea57da2276898ac9be0a72f0adc2e9c3defb75774",
+          "registre": "FAITS_SOCIETE",
+          "en_tete": true
+        },
+        {
+          "date": "2022-12-22",
+          "nature": "situation_societe",
+          "titre": "Redressement judiciaire : plan sur dix ans depuis le 22/12/2022",
+          "texte": "Procédure ouverte le 17/02/2022 ; plan de redressement sur dix ans accepté par le tribunal le 22/12/2022. Au 30/06/2026, les réalisations sont « nettement inférieures au plan de redressement prévisionnel », écrivent les commissaires aux comptes ; la direction dit garder confiance.",
+          "source": "Stroc_industrie_S1_26.pdf",
+          "url": "https://www.ammc.ma/sites/default/files/Stroc_industrie_S1_26.pdf",
+          "pages": [
+            3
+          ],
+          "piece": null,
+          "sha256": "af7310ce400370633401cc3ea57da2276898ac9be0a72f0adc2e9c3defb75774",
+          "registre": "FAITS_SOCIETE",
+          "en_tete": true
+        }
+      ],
       "trimestre": {
         "etat": "releve",
         "motif": null,
@@ -37408,6 +37956,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 280.5,
         "echange_median_dh": 65914,
         "prix_asof": "2026-12-28",
@@ -37440,7 +37990,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:26+00:00",
+        "generated_at": "2026-12-28T22:15:30+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 65914,
@@ -38146,6 +38696,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 75.5,
         "echange_median_dh": 31920,
         "prix_asof": "2026-12-28",
@@ -38178,7 +38730,7 @@
           }
         ],
         "n_candles": 788,
-        "generated_at": "2026-12-28T20:42:26+00:00",
+        "generated_at": "2026-12-28T22:15:30+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 31920,
@@ -38872,6 +39424,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 559.0,
         "echange_median_dh": 776610,
         "prix_asof": "2026-12-28",
@@ -38904,7 +39458,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:27+00:00",
+        "generated_at": "2026-12-28T22:15:30+00:00",
         "sans_ratio": false
       },
       "code_bvc": "JET",
@@ -39668,6 +40222,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 10.5,
         "echange_median_dh": 3696,
         "prix_asof": "2026-12-28",
@@ -39700,7 +40256,7 @@
           }
         ],
         "n_candles": 847,
-        "generated_at": "2026-12-28T20:42:27+00:00",
+        "generated_at": "2026-12-28T22:15:31+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 3696,
@@ -40415,6 +40971,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 35.5,
         "echange_median_dh": 4003,
         "prix_asof": "2026-12-28",
@@ -40447,7 +41005,7 @@
           }
         ],
         "n_candles": 866,
-        "generated_at": "2026-12-28T20:42:27+00:00",
+        "generated_at": "2026-12-28T22:15:31+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 4003,
@@ -41054,6 +41612,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 113.0,
         "echange_median_dh": 45548,
         "prix_asof": "2026-12-28",
@@ -41086,7 +41646,7 @@
           }
         ],
         "n_candles": 790,
-        "generated_at": "2026-12-28T20:42:28+00:00",
+        "generated_at": "2026-12-28T22:15:32+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 45548,
@@ -41799,6 +42359,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 294.0,
         "echange_median_dh": 21099,
         "prix_asof": "2026-12-28",
@@ -41831,7 +42393,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-28T20:42:28+00:00",
+        "generated_at": "2026-12-28T22:15:32+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 21099,
@@ -42453,6 +43015,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 10.0,
         "echange_median_dh": 12500,
         "prix_asof": "2026-12-25",
@@ -42485,7 +43049,7 @@
           }
         ],
         "n_candles": 832,
-        "generated_at": "2026-12-28T20:42:28+00:00",
+        "generated_at": "2026-12-28T22:15:32+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 12500,
@@ -43106,6 +43670,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 0.0,
         "echange_median_dh": 0,
         "prix_asof": "2026-12-10",
@@ -43138,7 +43704,7 @@
           }
         ],
         "n_candles": 819,
-        "generated_at": "2026-12-28T20:42:28+00:00",
+        "generated_at": "2026-12-28T22:15:32+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 10267,
@@ -43631,6 +44197,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 252.5,
         "echange_median_dh": 73757,
         "prix_asof": "2026-12-28",
@@ -43663,7 +44231,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:29+00:00",
+        "generated_at": "2026-12-28T22:15:33+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 73757,
@@ -44359,6 +44927,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 1.0,
         "echange_median_dh": 199,
         "prix_asof": "2026-12-28",
@@ -44391,7 +44961,7 @@
           }
         ],
         "n_candles": 823,
-        "generated_at": "2026-12-28T20:42:29+00:00",
+        "generated_at": "2026-12-28T22:15:33+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 676,
@@ -45081,6 +45651,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 0.0,
         "echange_median_dh": 0,
         "prix_asof": "2026-11-26",
@@ -45113,7 +45685,7 @@
           }
         ],
         "n_candles": 814,
-        "generated_at": "2026-12-28T20:42:29+00:00",
+        "generated_at": "2026-12-28T22:15:33+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 5621,
@@ -45745,6 +46317,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 1334.5,
         "echange_median_dh": 78051,
         "prix_asof": "2026-12-28",
@@ -45777,7 +46351,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:30+00:00",
+        "generated_at": "2026-12-28T22:15:33+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 78051,
@@ -46500,6 +47074,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 307.5,
         "echange_median_dh": 169326,
         "prix_asof": "2026-12-03",
@@ -46532,7 +47108,7 @@
           }
         ],
         "n_candles": 772,
-        "generated_at": "2026-12-28T20:42:30+00:00",
+        "generated_at": "2026-12-28T22:15:33+00:00",
         "suspensions": [
           {
             "depuis": "2026-12-04",
@@ -47218,6 +47794,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 3755.5,
         "echange_median_dh": 66569,
         "prix_asof": "2026-12-28",
@@ -47250,7 +47828,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:30+00:00",
+        "generated_at": "2026-12-28T22:15:34+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 66569,
@@ -47863,6 +48441,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 46.5,
         "echange_median_dh": 15145,
         "prix_asof": "2026-12-28",
@@ -47895,7 +48475,7 @@
           }
         ],
         "n_candles": 874,
-        "generated_at": "2026-12-28T20:42:30+00:00",
+        "generated_at": "2026-12-28T22:15:34+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 15145,
@@ -48613,6 +49193,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 18.5,
         "echange_median_dh": 14047,
         "prix_asof": "2026-12-28",
@@ -48645,7 +49227,7 @@
           }
         ],
         "n_candles": 781,
-        "generated_at": "2026-12-28T20:42:31+00:00",
+        "generated_at": "2026-12-28T22:15:35+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 14047,
@@ -49256,6 +49838,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 1552.0,
         "echange_median_dh": 350482,
         "prix_asof": "2026-12-28",
@@ -49288,7 +49872,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:31+00:00",
+        "generated_at": "2026-12-28T22:15:35+00:00",
         "sans_ratio": false
       },
       "code_bvc": "MUT",
@@ -49343,15 +49927,19 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 2.63,
-          "date": "2025-12-31",
-          "formule": "828 ÷ 315.384",
+          "valeur": 2.84,
+          "date": "2026-06-30",
+          "formule": "865 ÷ (315.384 + 152.685 − 163.161)",
           "sources": {
-            "dette_nette": "ratios_publies.dette_nette",
-            "ebitda": "ratios_publies.ebitda"
+            "dette_nette_30_06_2026": "Mutandis_RFS_S1_26_0.pdf — https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf, p. 5 — «   La dette nette bancaire au 30 juin 2026 s’établit à 865 Mdh (vs 828 Mdh au 31 décembre 2025). »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf, p. 14 — excédent brut d'exploitation (EBE) publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf, p. 14 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé IFRS, 31/12/2025",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "ebitda_12m": 304.908,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette « bancaire », que la société ne définit pas"
         },
         "cash_conversion": {
           "valeur": 207.2,
@@ -49363,6 +49951,16 @@
           },
           "base": "consolidé IFRS, 31/12/2025",
           "unite": "%"
+        },
+        "dette_nette_ebitda_31_12_2025": {
+          "valeur": 2.63,
+          "date": "2025-12-31",
+          "formule": "828 ÷ 315.384",
+          "sources": {
+            "dette_nette": "ratios_publies.dette_nette",
+            "ebitda": "ratios_publies.ebitda"
+          },
+          "base": "consolidé IFRS, 31/12/2025"
         },
         "calcule_le": "2026-09-30"
       },
@@ -49434,7 +50032,8 @@
           "bilan": {
             "note": 4.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 2.63 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 2.84 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette « bancaire », que la société ne définit pas"
           }
         },
         "couverture_applicable": 0.6,
@@ -49453,7 +50052,7 @@
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
         "date": "2026-09-30",
         "non_evalues": [],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 949
@@ -49531,16 +50130,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 2.63,
-            "mesure": "dette nette / EBITDA 2.63 · conversion 207.2 %",
+            "valeur": 2.84,
+            "mesure": "dette nette / EBITDA 2.84 · conversion 207.2 %",
             "note": 4.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf"
             }
           }
         },
@@ -49871,6 +50470,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 163.161,
+            "s1_2026": 152.685,
+            "variation_pct": -6.4,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -49879,6 +50488,16 @@
             "variation_pct": -107.6,
             "variation_motif": null,
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 18.1,
+            "s1_2026": 15.9,
+            "variation_pts": -2.2,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -49897,6 +50516,13 @@
             "url": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26.pdf",
             "pages": "p.14, compte de résultat consolidé en KMAD, colonnes « juin 2025 juin 2026 » (⚠️ 2025 à GAUCHE) : « Part du groupe 67 902 -5 152 », « Chiffre d'affaires 901 725 961 736 ». Attestation des CAC p.15 : « une perte nette consolidée de 4 694 KMAD » (total, minoritaires +458). La perte vient d'un mark-to-market IFRS de -41 MDH net sur la participation CFG Bank (p.5 : « Aucune action CFG Bank n'a été cédée ») ; résultat net courant industriel +33 MDH",
             "releve": "datasets/resultats_s1_2026.json › titres › MUT"
+          },
+          {
+            "document": "Mutandis_RFS_S1_26_0.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf",
+            "pages": "p.14",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › MUT",
+            "formule": "excédent brut d'exploitation (EBE) publié par la société (MMAD)"
           }
         ],
         "reserves": [
@@ -50069,6 +50695,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 424.0,
         "echange_median_dh": 19216,
         "prix_asof": "2026-12-28",
@@ -50101,21 +50729,13 @@
           }
         ],
         "n_candles": 800,
-        "generated_at": "2026-12-28T20:42:32+00:00",
+        "generated_at": "2026-12-28T22:15:36+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 19216,
           "seuil": 100000
         },
         "div_motif": "Dernier détachement au calendrier de la Bourse : 2,81 DH par action le 06/07/2026. Rendement non publié : ce montant n'a pas encore été rapproché de celui voté par l'émetteur.",
-        "comptes_plus_recents": {
-          "date": "2026-10-02",
-          "titre": "Ennakl Automobiles - Résultats financiers du 1er semestre 2026",
-          "url": "https://www.ammc.ma/sites/default/files/Ennakl_Automobiles_S1_26.pdf",
-          "source": "AMMC — liste des communiqués des émetteurs",
-          "retard_jours": 100,
-          "_lecture": "comptes déposés le 2026-10-02, nos chiffres datent du 2026-06-24 — 100 jours d'écart"
-        },
         "sans_ratio": false
       },
       "code_bvc": "NKL",
@@ -50817,6 +51437,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 90.0,
         "echange_median_dh": 132500,
         "prix_asof": "2026-12-24",
@@ -50849,7 +51471,7 @@
           }
         ],
         "n_candles": 785,
-        "generated_at": "2026-12-28T20:42:32+00:00",
+        "generated_at": "2026-12-28T22:15:36+00:00",
         "sans_ratio": false
       },
       "code_bvc": "EQD",
@@ -51460,6 +52082,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 7555.0,
         "echange_median_dh": 328312,
         "prix_asof": "2026-12-28",
@@ -51492,7 +52116,7 @@
           }
         ],
         "n_candles": 875,
-        "generated_at": "2026-12-28T20:42:32+00:00",
+        "generated_at": "2026-12-28T22:15:36+00:00",
         "sans_ratio": false
       },
       "code_bvc": "DHO",
@@ -52192,6 +52816,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 13.5,
         "echange_median_dh": 19688,
         "prix_asof": "2026-12-25",
@@ -52224,7 +52850,7 @@
           }
         ],
         "n_candles": 759,
-        "generated_at": "2026-12-28T20:42:32+00:00",
+        "generated_at": "2026-12-28T22:15:36+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 25822,
@@ -52871,6 +53497,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 7.5,
         "echange_median_dh": 663,
         "prix_asof": "2026-12-24",
@@ -52903,7 +53531,7 @@
           }
         ],
         "n_candles": 764,
-        "generated_at": "2026-12-28T20:42:32+00:00",
+        "generated_at": "2026-12-28T22:15:36+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 663,
@@ -53474,6 +54102,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 34.0,
         "echange_median_dh": 63846,
         "prix_asof": "2026-12-28",
@@ -53506,7 +54136,7 @@
           }
         ],
         "n_candles": 774,
-        "generated_at": "2026-12-28T20:42:33+00:00",
+        "generated_at": "2026-12-28T22:15:37+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 63846,
@@ -54251,6 +54881,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 2733.5,
         "echange_median_dh": 122293,
         "prix_asof": "2026-12-28",
@@ -54283,15 +54915,7 @@
           }
         ],
         "n_candles": 805,
-        "generated_at": "2026-12-28T20:42:33+00:00",
-        "comptes_plus_recents": {
-          "date": "2026-09-30",
-          "titre": "Stokvis Nord Afrique - Résultats financiers du 1er semestre 2026",
-          "url": "https://www.ammc.ma/sites/default/files/Stokvis_NA_S1_26.pdf",
-          "source": "AMMC — liste des communiqués des émetteurs",
-          "retard_jours": 98,
-          "_lecture": "comptes déposés le 2026-09-30, nos chiffres datent du 2026-06-24 — 98 jours d'écart"
-        },
+        "generated_at": "2026-12-28T22:15:37+00:00",
         "sans_ratio": true
       },
       "code_bvc": "SNA",
@@ -54890,6 +55514,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "pas d'échange à la séance du 28/12",
         "vol_median20": 1.0,
         "echange_median_dh": 180,
         "prix_asof": "2026-12-22",
@@ -54922,7 +55548,7 @@
           }
         ],
         "n_candles": 747,
-        "generated_at": "2026-12-28T20:42:33+00:00",
+        "generated_at": "2026-12-28T22:15:37+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 760,
@@ -54973,6 +55599,21 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
+          "valeur": 14.14,
+          "date": "2026-06-30",
+          "formule": "742 ÷ (44.473 + 24.0 − 16.0)",
+          "sources": {
+            "dette_nette_30_06_2026": "CP_Unimer_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_Unimer_T2_26.pdf, p. 1 — « Au 30 juin 2026, l'endettement net consolidé du Groupe s'établit à 742 millions de dirhams »",
+            "ebitda_exercice_2025": "ratios_publies.ebitda",
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Unimer_RFS_S1_26.pdf, p. 11 — EBITDA consolidé publié par la société, arrondi au million (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Unimer_RFS_S1_25.pdf, p. 10 — même indicateur, rapport du S1 2025 (MMAD)"
+          },
+          "base": "consolidé (normes marocaines), 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 304 714 KMAD)",
+          "ebitda_12m": 52.473,
+          "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+          "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; EBITDA semestriels arrondis au million : le ratio exact est entre 13,9 et 14,4"
+        },
+        "dette_nette_ebitda_31_12_2025": {
           "valeur": 15.87,
           "date": "2025-12-31",
           "formule": "706 ÷ 44.473",
@@ -54980,8 +55621,7 @@
             "dette_nette": "ratios_publies.dette_nette",
             "ebitda": "ratios_publies.ebitda"
           },
-          "base": "consolidé (normes marocaines), 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 304 714 KMAD)",
-          "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+          "base": "consolidé (normes marocaines), 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 304 714 KMAD)"
         },
         "non_calcules_2025": {
           "cash_conversion": "résultat net de l'ensemble (11,1) positif uniquement grâce aux mises en équivalence non encaissées (+102,1) et aux minoritaires : flux 87,8 ÷ 11,1 = 794 %, ratio sans signification"
@@ -55056,7 +55696,8 @@
           "bilan": {
             "note": 1.5,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 15.87 — période : 31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+            "mesure": "dette nette / EBITDA 14.14 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; EBITDA semestriels arrondis au million : le ratio exact est entre 13,9 et 14,4"
           }
         },
         "couverture_applicable": 0.6,
@@ -55081,10 +55722,10 @@
             "niveau": "critique",
             "theme": "Structure financière",
             "raison": "Dette nette très élevée",
-            "valeur": "15.87× l'EBITDA",
+            "valeur": "14.14× l'EBITDA",
             "seuil": "alerte au-delà de 5×",
             "source": "calculé sur les comptes publiés",
-            "date": "2025-12-31"
+            "date": "2026-06-30"
           }
         ],
         "source": "ratios calculés sur les comptes publiés (dépôts AMMC)",
@@ -55092,7 +55733,7 @@
         "non_evalues": [
           "conversion en trésorerie"
         ],
-        "dette_comptes_au": "2025-12-31",
+        "dette_comptes_au": "2026-06-30",
         "dette_recente": {
           "date": "2026-09-30",
           "valeur_mdh": 710
@@ -55170,16 +55811,16 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 15.87,
-            "mesure": "dette nette / EBITDA 15.87",
+            "valeur": 14.14,
+            "mesure": "dette nette / EBITDA 14.14",
             "note": 1.5,
             "motif": null,
-            "periode": "2025-12-31",
+            "periode": "2026-06-30",
             "base": null,
             "reference": null,
             "source": {
               "fichier": "fondamentaux.json › ratios publiés › dette_nette_ebitda",
-              "piece": null
+              "piece": "https://www.ammc.ma/sites/default/files/CP_Unimer_T2_26.pdf"
             }
           }
         },
@@ -55417,6 +56058,16 @@
             "source": 0
           },
           {
+            "cle": "ebitda",
+            "libelle": "EBITDA publié",
+            "unite": "MDH",
+            "s1_2025": 16.0,
+            "s1_2026": 24.0,
+            "variation_pct": 50.0,
+            "variation_motif": null,
+            "source": 1
+          },
+          {
             "cle": "rnpg",
             "libelle": "Résultat net part du groupe",
             "unite": "MDH",
@@ -55425,6 +56076,16 @@
             "variation_pct": null,
             "variation_motif": "base S1 2025 nulle ou négative : un pourcentage n'a pas de sens",
             "source": 0
+          },
+          {
+            "cle": "marge_ebitda",
+            "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
+            "unite": "%",
+            "s1_2025": 4.1,
+            "s1_2026": 5.4,
+            "variation_pts": 1.3,
+            "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
+            "source": 1
           },
           {
             "cle": "marge_nette",
@@ -55443,6 +56104,13 @@
             "url": "https://www.ammc.ma/sites/default/files/CP_Unimer_S1_26.pdf",
             "pages": "https://www.ammc.ma/sites/default/files/Unimer_S1_26.pdf p.2 : « Résultat net part du Groupe (10 489) (64 251) » contre « Résultat net de l'ensemble consolidé 29 123 (40 773) » (KMAD)",
             "releve": "datasets/resultats_s1_2026.json › titres › UNI"
+          },
+          {
+            "document": "Unimer_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/Unimer_RFS_S1_26.pdf",
+            "pages": "p.11 ; S1 2025 : Unimer_RFS_S1_25.pdf p.10",
+            "releve": "datasets/bilan_ebitda_s1_2026.json › titres › UNI",
+            "formule": "EBITDA consolidé publié par la société, arrondi au million (MMAD)"
           }
         ],
         "reserves": [],
@@ -55595,6 +56263,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 10.0,
         "echange_median_dh": 478,
         "prix_asof": "2026-12-28",
@@ -55627,7 +56297,7 @@
           }
         ],
         "n_candles": 785,
-        "generated_at": "2026-12-28T20:42:33+00:00",
+        "generated_at": "2026-12-28T22:15:37+00:00",
         "sans_ratio": true
       },
       "code_bvc": "IBC",
@@ -56128,6 +56798,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 4819.0,
         "echange_median_dh": 911323,
         "prix_asof": "2026-12-28",
@@ -56160,7 +56832,7 @@
           }
         ],
         "n_candles": 102,
-        "generated_at": "2026-12-28T20:42:34+00:00",
+        "generated_at": "2026-12-28T22:15:38+00:00",
         "sans_ratio": false
       },
       "code_bvc": "T2S",
@@ -56215,17 +56887,17 @@
           "origine": "publié"
         },
         "dette_nette_ebitda": {
-          "valeur": 2.04,
+          "valeur": 1.7,
           "date": "2026-06-30",
-          "formule": "781.261 ÷ (388.402 + 248.512 − 254.078)",
+          "formule": "781.261 ÷ (388.402 + 242.8856 − 170.4664)",
           "sources": {
             "dette_nette_30_06_2026": "T2S_Group_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf, p. 16 — « ENDETTEMENT FINANCIER NET INDICATIF  216 250  781 261 »",
             "ebitda_exercice_2025": "ratios_publies.ebitda",
-            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf, p. 1 — EBITDA publié par la société (MMAD)",
-            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf, p. 1 — EBITDA publié par la société (MMAD)"
+            "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf, p. 17 — EBITDA publié par la société (MMAD)",
+            "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf, p. 17 — même ligne, S1 2025 (MMAD)"
           },
           "base": "consolidé IFRS, 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 31 941 KMAD)",
-          "ebitda_12m": 382.836,
+          "ebitda_12m": 460.821,
           "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
           "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
         },
@@ -56322,7 +56994,7 @@
           "bilan": {
             "note": 6.0,
             "poids": 0.1,
-            "mesure": "dette nette / EBITDA 2.04 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+            "mesure": "dette nette / EBITDA 1.7 — période : 30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
             "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
           }
         },
@@ -56420,8 +57092,8 @@
             "etat": "present",
             "poids_nominal": 10,
             "poids_effectif": 10.0,
-            "valeur": 2.04,
-            "mesure": "dette nette / EBITDA 2.04 · conversion 150.7 %",
+            "valeur": 1.7,
+            "mesure": "dette nette / EBITDA 1.7 · conversion 150.7 %",
             "note": 6.0,
             "motif": null,
             "periode": "2026-06-30",
@@ -56738,9 +57410,9 @@
             "cle": "ebitda",
             "libelle": "EBITDA publié",
             "unite": "MDH",
-            "s1_2025": 254.078,
-            "s1_2026": 248.512,
-            "variation_pct": -2.2,
+            "s1_2025": 170.4664,
+            "s1_2026": 242.8856,
+            "variation_pct": 42.5,
             "variation_motif": null,
             "source": 1
           },
@@ -56758,9 +57430,9 @@
             "cle": "marge_ebitda",
             "libelle": "Marge d'EBITDA (EBITDA / chiffre d'affaires)",
             "unite": "%",
-            "s1_2025": 32.8,
-            "s1_2026": 25.4,
-            "variation_pts": -7.4,
+            "s1_2025": 22.0,
+            "s1_2026": 24.8,
+            "variation_pts": 2.8,
             "calcul": "EBITDA ÷ chiffre d'affaires × 100, semestre par semestre",
             "source": 1
           },
@@ -56783,9 +57455,9 @@
             "releve": "datasets/resultats_s1_2026.json › titres › T2S"
           },
           {
-            "document": "T2S_Group_S1_26.pdf",
-            "url": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf",
-            "pages": "p.1",
+            "document": "T2S_Group_RFS_S1_26.pdf",
+            "url": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf",
+            "pages": "p.17",
             "releve": "datasets/bilan_ebitda_s1_2026.json › titres › T2S",
             "formule": "EBITDA publié par la société (MMAD)"
           }
@@ -56964,6 +57636,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 298.0,
         "echange_median_dh": 6339,
         "prix_asof": "2026-12-28",
@@ -56996,7 +57670,7 @@
           }
         ],
         "n_candles": 795,
-        "generated_at": "2026-12-28T20:42:34+00:00",
+        "generated_at": "2026-12-28T22:15:38+00:00",
         "non_comparable": {
           "motif": "titre peu liquide",
           "montant_median_dh": 6339,
@@ -57729,6 +58403,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "cours d'une source qui ne donne pas les limites de la séance",
         "vol_median20": null,
         "echange_median_dh": null,
         "prix_asof": null,
@@ -57761,7 +58437,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-28T20:42:35+00:00",
+        "generated_at": "2026-12-28T22:15:39+00:00",
         "suspensions": [
           {
             "depuis": "2023-10-04",
@@ -58119,6 +58795,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": "cours d'une source qui ne donne pas les limites de la séance",
         "vol_median20": null,
         "echange_median_dh": null,
         "prix_asof": null,
@@ -58151,7 +58829,7 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-28T20:42:35+00:00",
+        "generated_at": "2026-12-28T22:15:39+00:00",
         "suspensions": [
           {
             "depuis": "2023-10-03",
@@ -58504,6 +59182,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 5411.5,
         "echange_median_dh": 1117428,
         "prix_asof": "2026-12-28",
@@ -58536,7 +59216,7 @@
           }
         ],
         "n_candles": 30,
-        "generated_at": "2026-12-28T20:42:35+00:00",
+        "generated_at": "2026-12-28T22:15:39+00:00",
         "sans_ratio": false
       },
       "code_bvc": "NRJ",
@@ -59168,6 +59848,8 @@
         "cap_releve_age_j": 4,
         "cap_releve_perime": false,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": 29538.0,
         "echange_median_dh": 9525768,
         "prix_asof": "2026-12-28",
@@ -59200,15 +59882,7 @@
           }
         ],
         "n_candles": 24,
-        "generated_at": "2026-12-28T20:42:35+00:00",
-        "comptes_plus_recents": {
-          "date": "2026-11-27",
-          "titre": "Laprophan - CP relatif aux résultats de l'introduction en bourse",
-          "url": "https://www.ammc.ma/sites/default/files/CP_Laprophan_IPO.pdf",
-          "source": "AMMC — liste des communiqués des émetteurs",
-          "retard_jours": null,
-          "_lecture": "la société a publié des comptes, et nos chiffres ne portent aucune date — impossible de dire s'ils en tiennent compte"
-        },
+        "generated_at": "2026-12-28T22:15:40+00:00",
         "sans_ratio": false
       },
       "code_bvc": "LPH",
@@ -59897,6 +60571,8 @@
         "cap_actions_source": "introduction",
         "cap_ecart_servie_pct": null,
         "cliquet_volume": false,
+        "seuils_conserves_du": null,
+        "seuils_motif": null,
         "vol_median20": null,
         "echange_median_dh": null,
         "prix_asof": "2026-12-28",
@@ -59929,19 +60605,11 @@
           }
         ],
         "n_candles": 0,
-        "generated_at": "2026-12-28T20:42:36+00:00",
+        "generated_at": "2026-12-28T22:15:40+00:00",
         "non_comparable": {
           "motif": "aucune séance échangée",
           "montant_median_dh": null,
           "seuil": 100000
-        },
-        "comptes_plus_recents": {
-          "date": "2026-12-25",
-          "titre": "WATEC - CP relatif aux résultats de l'opération d'introduction en bourse",
-          "url": "https://www.ammc.ma/sites/default/files/CP_WATEC_r%C3%A9sultats%20IPO.pdf",
-          "source": "AMMC — publication de l’émetteur",
-          "retard_jours": null,
-          "_lecture": "la société a publié des comptes, et nos chiffres ne portent aucune date — impossible de dire s'ils en tiennent compte"
         },
         "sans_ratio": true
       },
@@ -60393,11 +61061,11 @@
     "_lecture": "60 titres situés dans leur secteur. 5 écartés : cours de plus de 7 jours avant la dernière séance cotée, ou sans date. Les autres appartiennent à un secteur de moins de 4 comparables à cours récent : un rang y serait un tirage au sort."
   },
   "fondamentaux_frais": {
-    "titres_en_retard": 7,
+    "titres_en_retard": 1,
     "sur": 83,
-    "depot_le_plus_ancien": "2026-09-30",
-    "depot_le_plus_recent": "2026-12-25",
-    "_lecture": "7 société(s) ont déposé des comptes postérieurs à nos fondamentaux. Le dépôt dit QUE des chiffres plus récents existent et OÙ les lire ; il ne dit pas ce qu'ils contiennent."
+    "depot_le_plus_ancien": "2026-12-16",
+    "depot_le_plus_recent": "2026-12-16",
+    "_lecture": "1 société(s) ont déposé des comptes postérieurs à nos fondamentaux. Le dépôt dit QUE des chiffres plus récents existent et OÙ les lire ; il ne dit pas ce qu'ils contiennent."
   },
   "redondance_technique": {
     "mesurable": true,
