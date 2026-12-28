@@ -295,15 +295,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 3.52,
-        "date": "2025-12-31",
-        "formule": "4268 ÷ 1214.0",
+        "valeur": 3.69,
+        "date": "2026-06-30",
+        "formule": "4858 ÷ (1214.0 + 634.0 − 533.0)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "Akdital_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf, p. 5 — « de 55 % du total. L’endettement net consolidé atteint 4 858 M MAD au 30 juin 2026, en hausse de 14 % par rapport à »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_26.pdf, p. 4 — EBITDA consolidé publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Akdital_RFS_S1_25.pdf, p. 4 — même indicateur, rapport du S1 2025 (MMAD)"
         },
         "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 1315.0,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la dette nette de la société compte les dettes envers les fournisseurs d'immobilisations"
       },
       "cash_conversion": {
         "valeur": 30.8,
@@ -315,6 +319,16 @@
         },
         "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": 3.52,
+        "date": "2025-12-31",
+        "formule": "4268 ÷ 1214.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé (normes marocaines, avis CNC n°5), 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -412,15 +426,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 5.9,
-        "date": "2025-12-31",
-        "formule": "2805 ÷ 475.236",
+        "valeur": 6.41,
+        "date": "2026-06-30",
+        "formule": "3142 ÷ (475.236 + 243.654 − 229.011)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "CP_Aradei_Capital_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf, p. 2 — « ent Center WAW. ■ L’endettement net incluant la trésorerie est de 3.142 MMAD. ■ La marge d’EBITDA de l’activité Foncière s’élè »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf, p. 3 — excédent brut d'exploitation publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/CP_Aradei_Capital_RFS_S1_26.pdf, p. 3 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 489.879,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
       },
       "cash_conversion": {
         "valeur": 78.2,
@@ -432,6 +450,16 @@
         },
         "base": "consolidé IFRS, 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": 5.9,
+        "date": "2025-12-31",
+        "formule": "2805 ÷ 475.236",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé IFRS, 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -1461,7 +1489,7 @@
           "ebitda": "ratios_publies.ebitda"
         },
         "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA du S1 2025 sur un autre périmètre : il ne compte pas encore CPCM, Agrosem et Sodipire, que l'exercice 2025 semble compter en année pleine (T4 2025 implicite : 1 141 M MAD de chiffre d'affaires, contre 591 au T3 publié et 723 au T3 pro forma) ; l'EBITDA pro forma du S1 2025 n'est pas relevé, le ratio reste celui de fin 2025"
       },
       "cash_conversion": {
         "valeur": 160.8,
@@ -1912,7 +1940,7 @@
           "ebitda": "ratios_publies.ebitda"
         },
         "base": "consolidé IFRS, 31/12/2025 — états consolidés complets (p.104-106, pages image rendues et lues) ; communiqué p.172",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "periode": "31/12/2025 ÷ exercice 2025 — dette nette au 30/06/2026 à confirmer par la société : le communiqué imprime 215,5, le même nombre qu'au 31/12/2024, quand les lignes du bilan de juin donnent 248,4 ; le ratio reste celui de fin 2025"
       },
       "cash_conversion": {
         "valeur": 107.2,
@@ -2021,15 +2049,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 0.69,
-        "date": "2025-12-31",
-        "formule": "196 ÷ 286.0",
+        "valeur": 0.61,
+        "date": "2026-06-30",
+        "formule": "205 ÷ (286.0 + 121.9 − 69.8)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "CP_HPS_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_HPS_T2_26.pdf, p. 1 — « un endettement net contenu à 205 M MAD »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/HPS_RFS_S1_26_0.pdf, p. 8 — EBITDA publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/HPS_RFS_S1_26_0.pdf, p. 8 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 338.1,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette de juin : 205 au communiqué du 2e trimestre, 206 au communiqué des comptes ; ratio identique à deux décimales"
       },
       "cash_conversion": {
         "valeur": 225.7,
@@ -2041,6 +2073,16 @@
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": 0.69,
+        "date": "2025-12-31",
+        "formule": "196 ÷ 286.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé (normes marocaines), 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     },
@@ -2141,15 +2183,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 0.95,
-        "date": "2025-12-31",
-        "formule": "17610 ÷ 18493.0",
+        "valeur": 0.96,
+        "date": "2026-06-30",
+        "formule": "18194 ÷ (18493.0 + 9543.0 − 9082.0)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "Maroc_Telecom_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf, p. 11 — « Dette Nette  17 624  18 194  -3,2%  -2,4%  17 624  18 194  -3,2%  -2,4% »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf, p. 11 — EBITDA publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Maroc_Telecom_RFS_S1_26.pdf, p. 11 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 18954.0,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
       },
       "cash_conversion": {
         "valeur": 233.5,
@@ -2161,6 +2207,16 @@
         },
         "base": "consolidé IFRS, 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": 0.95,
+        "date": "2025-12-31",
+        "formule": "17610 ÷ 18493.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé IFRS, 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -2689,15 +2745,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 2.12,
-        "date": "2025-12-31",
-        "formule": "12674 ÷ 5982.0",
+        "valeur": 0.93,
+        "date": "2026-06-30",
+        "formule": "9963 ÷ (5982.0 + 6197.0 − 1442.0)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "CP_Managem_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_Managem_T2_26.pdf, p. 1 — « L'endettement consolidé du Groupe continue de baisser de manière significative, s'établissant à 9 963 à fin juin, contre 12 674 »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Managem_RFS_S1_26.pdf, p. 4 — excédent brut d'exploitation (EBE) publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Managem_RFS_S1_26.pdf, p. 4 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 10737.0,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la société écrit « endettement consolidé » au 30/06/2026, sans le mot « net », et le compare à son endettement net de fin 2025 (12 674)"
       },
       "cash_conversion": {
         "valeur": 158.0,
@@ -2709,6 +2769,16 @@
         },
         "base": "consolidé IFRS, 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": 2.12,
+        "date": "2025-12-31",
+        "formule": "12674 ÷ 5982.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé IFRS, 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -2806,15 +2876,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": -0.24,
-        "date": "2025-12-31",
-        "formule": "-752.628 ÷ 3192.0",
+        "valeur": -0.32,
+        "date": "2026-06-30",
+        "formule": "-1138 ÷ (3192.0 + 1873.0 − 1561.0)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "Marsa_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf, p. 24 — « -1 138 MDH  Capex payés  Gearing »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Marsa_RFS_S1_26.pdf, p. 4 — EBITDA (excédent brut d'exploitation) publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Marsa_Maroc_RFS_S1_25.pdf, p. 18 — même indicateur, rapport du S1 2025 (MMAD)"
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 3504.0,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
       },
       "cash_conversion": {
         "valeur": 146.4,
@@ -2826,6 +2900,16 @@
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": -0.24,
+        "date": "2025-12-31",
+        "formule": "-752.628 ÷ 3192.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé (normes marocaines), 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -3495,15 +3579,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": -0.66,
-        "date": "2025-12-31",
-        "formule": "-400 ÷ 610.0",
+        "valeur": -0.45,
+        "date": "2026-06-30",
+        "formule": "-310 ÷ (610.0 + 329.0 − 252.0)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "CP_Sonasid_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_Sonasid_T2_26.pdf, p. 1 — « Endettement net consolidé -310 -207 »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Sonasid_RFS_S1_26.pdf, p. 25 — EBITDA consolidé publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Sonasid_RFS_S1_25.pdf, p. 26 — même indicateur, rapport du S1 2025 (MMAD)"
         },
         "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 687.0,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; la société imprime −207 pour la dette nette de juin 2025 dans son communiqué de juin 2026, contre −341 un an plus tôt : sa définition a pu changer, sans explication ; trésorerie nette dans tous les cas"
       },
       "cash_conversion": {
         "valeur": 71.7,
@@ -3515,6 +3603,16 @@
         },
         "base": "consolidé IFRS, 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": -0.66,
+        "date": "2025-12-31",
+        "formule": "-400 ÷ 610.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé IFRS, 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -3600,15 +3698,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 1.09,
-        "date": "2025-12-31",
-        "formule": "833 ÷ 763.0",
+        "valeur": 0.85,
+        "date": "2026-06-30",
+        "formule": "685 ÷ (763.0 + 394.0 − 353.0)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "Sothema_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf, p. 31 — « Endettement Net  685  312  120% »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf, p. 31 — EBITDA publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Sothema_RFS_S1_26.pdf, p. 31 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 804.0,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; exercice 2025 : EBITDA publié (763), et non le pro forma (857) qui compte Soludia sur douze mois ; la dette de juin, elle, comprend cette acquisition"
       },
       "cash_conversion": {
         "valeur": 118.7,
@@ -3620,6 +3722,16 @@
         },
         "base": "consolidé IFRS, 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": 1.09,
+        "date": "2025-12-31",
+        "formule": "833 ÷ 763.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé IFRS, 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -3780,17 +3892,17 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 2.04,
+        "valeur": 1.7,
         "date": "2026-06-30",
-        "formule": "781.261 ÷ (388.402 + 248.512 − 254.078)",
+        "formule": "781.261 ÷ (388.402 + 242.8856 − 170.4664)",
         "sources": {
           "dette_nette_30_06_2026": "T2S_Group_RFS_S1_26.pdf — https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf, p. 16 — « ENDETTEMENT FINANCIER NET INDICATIF  216 250  781 261 »",
           "ebitda_exercice_2025": "ratios_publies.ebitda",
-          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf, p. 1 — EBITDA publié par la société (MMAD)",
-          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/T2S_Group_S1_26.pdf, p. 1 — EBITDA publié par la société (MMAD)"
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf, p. 17 — EBITDA publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/T2S_Group_RFS_S1_26.pdf, p. 17 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé IFRS, 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 31 941 KMAD)",
-        "ebitda_12m": 382.836,
+        "ebitda_12m": 460.821,
         "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
         "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle"
       },
@@ -4149,15 +4261,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": -1.18,
-        "date": "2025-12-31",
-        "formule": "-311 ÷ 264.0",
+        "valeur": -0.75,
+        "date": "2026-06-30",
+        "formule": "-211 ÷ (264.0 + 144.0 − 126.0)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "Vicenne_RFS_S1_26_0.pdf — https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf, p. 4 — « DETTE NETTE -211 MDH * hors encours leasing »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf, p. 4 — EBITDA consolidé publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Vicenne_RFS_S1_26_0.pdf, p. 4 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 282.0,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette hors encours de crédit-bail, selon la société"
       },
       "cash_conversion": {
         "valeur": 41.2,
@@ -4169,6 +4285,16 @@
         },
         "base": "consolidé (normes marocaines), 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": -1.18,
+        "date": "2025-12-31",
+        "formule": "-311 ÷ 264.0",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé (normes marocaines), 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -4332,15 +4458,19 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
-        "valeur": 2.63,
-        "date": "2025-12-31",
-        "formule": "828 ÷ 315.384",
+        "valeur": 2.84,
+        "date": "2026-06-30",
+        "formule": "865 ÷ (315.384 + 152.685 − 163.161)",
         "sources": {
-          "dette_nette": "ratios_publies.dette_nette",
-          "ebitda": "ratios_publies.ebitda"
+          "dette_nette_30_06_2026": "Mutandis_RFS_S1_26_0.pdf — https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf, p. 5 — «   La dette nette bancaire au 30 juin 2026 s’établit à 865 Mdh (vs 828 Mdh au 31 décembre 2025). »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf, p. 14 — excédent brut d'exploitation (EBE) publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Mutandis_RFS_S1_26_0.pdf, p. 14 — même ligne, S1 2025 (MMAD)"
         },
         "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "ebitda_12m": 304.908,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette « bancaire », que la société ne définit pas"
       },
       "cash_conversion": {
         "valeur": 207.2,
@@ -4352,6 +4482,16 @@
         },
         "base": "consolidé IFRS, 31/12/2025",
         "unite": "%"
+      },
+      "dette_nette_ebitda_31_12_2025": {
+        "valeur": 2.63,
+        "date": "2025-12-31",
+        "formule": "828 ÷ 315.384",
+        "sources": {
+          "dette_nette": "ratios_publies.dette_nette",
+          "ebitda": "ratios_publies.ebitda"
+        },
+        "base": "consolidé IFRS, 31/12/2025"
       },
       "calcule_le": "2026-09-30"
     }
@@ -4912,6 +5052,21 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
+        "valeur": 4.24,
+        "date": "2026-06-30",
+        "formule": "169.6 ÷ (37.371 + 19.904 − 17.314)",
+        "sources": {
+          "dette_nette_30_06_2026": "CP_MOX_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_MOX_T2_26.pdf, p. 1 — « Endettement financier net consolidé (MDH): 169,6 [Au 30/06/2026] »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/MOX_S1_2026_0.pdf, p. 3 — résultat opérationnel avant amortissements publié par la société (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/MOX_S1_2026_0.pdf, p. 3 — même ligne, S1 2025 (MMAD)"
+        },
+        "base": "consolidé IFRS, 31/12/2025",
+        "ebitda_12m": 39.961,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; dette nette du communiqué du 2e trimestre, antérieur aux comptes semestriels"
+      },
+      "dette_nette_ebitda_31_12_2025": {
         "valeur": 3.98,
         "date": "2025-12-31",
         "formule": "148.6 ÷ 37.371",
@@ -4919,8 +5074,7 @@
           "dette_nette": "ratios_publies.dette_nette",
           "ebitda": "ratios_publies.ebitda"
         },
-        "base": "consolidé IFRS, 31/12/2025",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "base": "consolidé IFRS, 31/12/2025"
       },
       "non_calcules_2025": {
         "cash_conversion": "79 % du résultat net vient de sociétés mises en équivalence, non encaissé (5,25 MMAD de dividendes reçus) : 282 % publié, 511 % sur base corrigée — illisible (p.112) (verificateur-finance, 02/10/2026)"
@@ -6234,6 +6388,21 @@
         "origine": "publié"
       },
       "dette_nette_ebitda": {
+        "valeur": 14.14,
+        "date": "2026-06-30",
+        "formule": "742 ÷ (44.473 + 24.0 − 16.0)",
+        "sources": {
+          "dette_nette_30_06_2026": "CP_Unimer_T2_26.pdf — https://www.ammc.ma/sites/default/files/CP_Unimer_T2_26.pdf, p. 1 — « Au 30 juin 2026, l'endettement net consolidé du Groupe s'établit à 742 millions de dirhams »",
+          "ebitda_exercice_2025": "ratios_publies.ebitda",
+          "ebitda_s1_2026": "https://www.ammc.ma/sites/default/files/Unimer_RFS_S1_26.pdf, p. 11 — EBITDA consolidé publié par la société, arrondi au million (MMAD)",
+          "ebitda_s1_2025": "https://www.ammc.ma/sites/default/files/Unimer_RFS_S1_25.pdf, p. 10 — même indicateur, rapport du S1 2025 (MMAD)"
+        },
+        "base": "consolidé (normes marocaines), 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 304 714 KMAD)",
+        "ebitda_12m": 52.473,
+        "periode": "30/06/2026 ÷ 12 mois glissants — bilan S1 2026 déposé et trois EBITDA sur pièce, même base",
+        "reserve": "bilan au 30/06 : la dette nette de mi-exercice porte la saisonnalité du besoin en fonds de roulement, elle n'est pas comparable terme à terme à une clôture annuelle ; EBITDA semestriels arrondis au million : le ratio exact est entre 13,9 et 14,4"
+      },
+      "dette_nette_ebitda_31_12_2025": {
         "valeur": 15.87,
         "date": "2025-12-31",
         "formule": "706 ÷ 44.473",
@@ -6241,8 +6410,7 @@
           "dette_nette": "ratios_publies.dette_nette",
           "ebitda": "ratios_publies.ebitda"
         },
-        "base": "consolidé (normes marocaines), 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 304 714 KMAD)",
-        "periode": "31/12/2025 ÷ exercice 2025 — EBITDA S1 2026 ou S1 2025 non relevé sur pièce"
+        "base": "consolidé (normes marocaines), 31/12/2025, en KMAD ; part du groupe distincte de l'ensemble (minoritaires 304 714 KMAD)"
       },
       "non_calcules_2025": {
         "cash_conversion": "résultat net de l'ensemble (11,1) positif uniquement grâce aux mises en équivalence non encaissées (+102,1) et aux minoritaires : flux 87,8 ÷ 11,1 = 794 %, ratio sans signification"

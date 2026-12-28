@@ -284,10 +284,12 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
     e25 = (eb.get("ebitda_s1_2025") or {}).get("valeur")
     e26 = (eb.get("ebitda_s1_2026") or {}).get("valeur")
     if e25 is not None or e26 is not None:
-        sources.append({"document": document_de(eb.get("source")), "url": eb.get("source"),
-                        "pages": "p." + ", p.".join(sorted({str((eb.get(k) or {}).get("page"))
-                                                            for k in ("ebitda_s1_2026", "ebitda_s1_2025")
-                                                            if (eb.get(k) or {}).get("page") is not None})),
+        d25 = eb.get("ebitda_s1_2025") or {}         # S1 2025 lu, parfois, dans son propre rapport
+        pages = "p." + ", p.".join(sorted({str(x.get("page")) for x in (eb.get("ebitda_s1_2026") or {}, d25)
+                                           if x.get("page") is not None and not x.get("source")}))
+        if d25.get("source"):
+            pages += f" ; S1 2025 : {document_de(d25['source'])} p.{d25.get('page')}"
+        sources.append({"document": document_de(eb.get("source")), "url": eb.get("source"), "pages": pages,
                         "releve": f"{SOURCE_EBITDA} › titres › {ticker}",
                         "formule": (eb.get("ebitda_s1_2026") or {}).get("formule")})
         v, m = _variation_pct(e25, e26)

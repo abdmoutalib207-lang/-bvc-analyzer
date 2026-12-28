@@ -84,7 +84,7 @@ def test_base_negative_pas_de_pourcentage_mais_un_motif():
 def test_ebitda_releve_avec_sa_propre_source():
     b = _bloc("T2S")
     e = _ligne(b, "ebitda")
-    assert (e["s1_2025"], e["s1_2026"]) == (254.078, 248.512) and e["libelle"] == "EBITDA publié"
+    assert (e["s1_2025"], e["s1_2026"]) == (170.4664, 242.8856) and e["libelle"] == "EBITDA publié"
     src = b["sources"][e["source"]]
     assert src["releve"].startswith(F.SOURCE_EBITDA) and src["pages"].startswith("p.")
     assert _ligne(b, "marge_ebitda")["unite"] == "%"

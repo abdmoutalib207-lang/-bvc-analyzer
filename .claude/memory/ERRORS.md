@@ -1742,3 +1742,17 @@ détachement AVANT la séance : la collecte du matin en a la charge.
   nom de la clé, « Regenerate token » ; cron-job.org, « BVC séance », onglet Avancé, en-tête
   `Authorization` = `Bearer`, une espace, la clé ; enregistrer ; essai attendu : 204.
 - **Règle** : un secret qui expire se note avec sa date ET un rappel programmé avant l'échéance.
+
+## Famille 50 — Un ratio juste, resté à l'ancienne date (28/12/2026)
+
+- **Ce qui s'est passé** : quinze titres gardaient dette nette / EBITDA à fin 2025 alors que la
+  dette de juin et les trois EBITDA étaient au dossier (SGTM 0,06 au lieu de 0,90 ; Managem 2,12 au
+  lieu de 0,93). Le registre `bilan_ebitda_s1_2026.json` n'avait que cinq titres et rien ne le disait.
+- **Second défaut, trouvé en croisant les deux fichiers** : T2S divisait par des semestres qui
+  comptent la cession de Varian, quand l'exercice l'exclut : 2,04 au lieu de 1,70.
+- **Garde** : `tests/test_ratios_dette_a_jour.py` relit toute la cote ; ratio de juin, ou `ecarte` motivé.
+- **Contrôle du périmètre (suite de la famille 40)** : chiffre d'affaires de l'exercice moins celui des
+  neuf mois publiés. CMGP : 1 141 au T4 contre 591 au T3, signe que l'exercice compte les acquisitions
+  en année pleine. Risma sort de la même façon. Un T4 normal n'est pas une preuve, un T4 double est un signal.
+- **Reste à lire** : EBITDA semestriels d'ADI, CSR, TQA et JET (dette de juin publiée, EBITDA non
+  relevé). LPH, NRJ, WTC et LBG ont leurs chiffres mais pas de fiche de fondamentaux, donc pas de ratio.
