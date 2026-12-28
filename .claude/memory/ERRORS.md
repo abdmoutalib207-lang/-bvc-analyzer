@@ -1774,7 +1774,8 @@ détachement AVANT la séance : la collecte du matin en a la charge.
 - **Reste à lire** : EBITDA semestriels d'ADI, CSR, TQA et JET (dette de juin publiée, EBITDA non
   relevé). LPH, NRJ, WTC et LBG ont leurs chiffres mais pas de fiche de fondamentaux, donc pas de ratio.
 
-### Un essai mieux équipé que le moteur (28/12/2026, PR #509, avant fusion)
+## Famille 53 — Un essai mieux équipé que le moteur (28/12/2026, PR #509, avant fusion)
+
 La lecture des bons du Trésor marchait en local, dans la suite et au diagnostic GitHub ; en production elle
 aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 **Cause** : l'essai installait ses propres paquets, pas ceux du moteur. **Signal** : un `pip install` écrit
