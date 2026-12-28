@@ -1959,6 +1959,45 @@ DIVIDENDES_VERSES_TABLEAU: dict = {
                       "KMAD part du groupe (-485 420 avec les minoritaires)"},
 }
 
+# ─────────────────── faits d'une société à lire avant ses chiffres, établis sur pièce ───────────────────
+# Publiés par `pipeline/fiche_comptes.py` (« À savoir ») et repris en tête de fiche. Le TITRE porte le fait
+# à lui seul : il se lit sans rien ouvrir. Chaque montant est daté et cité ; entre guillemets, les mots de la
+# pièce, jamais les nôtres. DESCRIPTIF : n'entre ni dans le Score BVC, ni dans un ratio (R8).
+# À relire à chaque nouveau dépôt de comptes : `fonds_propres_mdh` doit rester le dernier chiffre relevé dans
+# datasets/etats_financiers/<TICKER>.json (tests/test_faits_societe.py).
+_STK_S1_26 = {"source": "Stokvis_NA_S1_26.pdf", "url": "https://www.ammc.ma/sites/default/files/Stokvis_NA_S1_26.pdf",
+              "sha256": "686668d07b1e9773d964fab67f26bad4c1114c3eb9a6c4f4719bcaef73060a92", "pages": [3]}
+FAITS_SOCIETE: dict = {
+    "STK": [
+        {**_STK_S1_26, "date": "2026-06-30", "cle": "fonds_propres", "fonds_propres_mdh": -135.278,
+         "titre": "Fonds propres négatifs : −135,3 MDH au 30/06/2026",
+         "texte": "Capitaux propres part du groupe : −135,3 MDH au 30/06/2026, contre −97,2 MDH au 31/12/2025 "
+                  "(ensemble consolidé : −134,8 MDH, contre −96,5). Les commissaires aux comptes écrivent, le "
+                  "28/09/2026 : « du fait des pertes constatées […], la situation nette consolidée du groupe "
+                  "demeure négative. Une recapitalisation du groupe s'avère nécessaire. »",
+         "citations": ["Capitaux propres de l'ensemble consolidé (134.816) (96.517)",
+                       "Capitaux propres part du groupe (135.278) (97.214)"]},
+        {**_STK_S1_26, "date": "2026-06-30", "cle": "reserve_cac",
+         "titre": "Comptes au 30/06/2026 : réserve des commissaires aux comptes",
+         "texte": "Les rapports d'audit 2025 de cinq filiales font état d'une « insuffisance de provision » : "
+                  "10 MDH sur les stocks et 32,7 MDH sur les créances clients. Les commissaires formulent leur "
+                  "conclusion sur les comptes au 30/06/2026 « sous réserve de l'impact » de ces situations. Leur "
+                  "opinion sur les comptes 2025 porte la même réserve (rapport financier 2025, p. 42) ; le "
+                  "bénéfice consolidé publié pour 2025 est de 26,5 MDH.",
+         "citations": ["réserves pour insuffisance de provision se rapportant aux stocks pour un total de MAD 10 "
+                       "millions et aux créances clients pour un montant total de MAD 32,7 millions",
+                       "Stokvis_RFA_2025.pdf p.42 (sha256 c8a56cfe59a517c6dcc42ad52ab113833fa82a33ff6967910876595e53a66b2c) : "
+                       "« capitaux propres consolidés négatifs de KMAD 96 517 dont un bénéfice consolidé de KMAD 26 460 »"]},
+        {**_STK_S1_26, "date": "2026-06-30", "cle": "continuite",
+         "titre": "Stokvis Automotive (filiale) : continuité d'exploitation incertaine",
+         "texte": "Le rapport d'audit 2025 de cette filiale, détenue à 100 %, « relate une incertitude significative liée "
+                  "à la continuité d'exploitation de la société ». Les commissaires du groupe le rappellent dans leur "
+                  "attestation sur les comptes au 30/06/2026.",
+         "citations": ["Le rapport d'audit de la filiale STOKVIS AUTOMOTIVE, au titre de l'exercice 2025, relate une "
+                       "incertitude significative liée à la continuité d'exploitation de la société."]},
+    ],
+}
+
 # ─────────────────── mouvements de fonds propres hors résultat, établis sur pièce ───────────────────
 # Quand le résidu APRÈS dividende dépasse 5 % des fonds propres 2024, la moyenne est écartée. Si le
 # rapport nomme la cause, elle est inscrite ici et l'étiquette dit « cause portée sur pièce » ; sinon
