@@ -316,6 +316,13 @@ def comptes_s1(ticker: str, releve: dict | None, *, ecartes: dict | None = None,
     if e25 is not None or e26 is not None:
         lm = _ligne_marge("marge_ebitda", f"Marge d'EBITDA (EBITDA / {lib_ca.lower()})", "EBITDA",
                           e25, e26, len(sources) - 1)
+        # La marge que la société publie prime sur la nôtre : SGTM écrit 21,4 %
+        # quand le rapport des montants arrondis (1 416 ÷ 6 601) donne 21,5 %.
+        mp = eb.get("marge_ebitda_publiee")
+        if lm and mp:
+            lm.update({"s1_2025": mp["s1_2025"], "s1_2026": mp["s1_2026"],
+                       "variation_pts": round(mp["s1_2026"] - mp["s1_2025"], 1),
+                       "calcul": "marge publiée par la société"})
         if lm:
             lignes.append(lm)
     num_rn = "RNPG" if lib_rn.endswith("groupe") else "résultat net"
