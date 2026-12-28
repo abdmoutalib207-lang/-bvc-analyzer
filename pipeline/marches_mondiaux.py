@@ -12,7 +12,8 @@ sur les douze symboles. Même règle que les matières du briefing
 source sert, chaque valeur porte son HORODATAGE et son mode de diffusion
 (« delayed_streaming_600 » = différé de 10 minutes, déclaré par la source).
 Une ligne sans date est écartée ; une source muette laisse le fichier
-précédent en place.
+précédent en place. Les taux (Maroc, Fed, BCE, 10 ans américain) viennent des
+organismes qui les publient : `pipeline/taux_officiels.py`, 28/12/2026.
 
     python pipeline/marches_mondiaux.py
 """
@@ -28,6 +29,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
 
 from pipeline.seance_marche import COLONNES_TV, _post, matieres  # noqa: E402
+from pipeline.taux_officiels import relever  # noqa: E402
 
 CHEMIN = RACINE / "marches_mondiaux.json"
 TV_GLOBAL = "https://scanner.tradingview.com/global/scan"
@@ -55,14 +57,28 @@ def assembler(reponse, releve_utc: str) -> dict:
                      "de diffusion déclaré. Information de contexte : n'entre pas dans la note."}
 
 
-def mettre_a_jour(chemin=None) -> dict:
+def mettre_a_jour(chemin=None, tv=None, taux=None) -> dict:
+    """Relève et écrit la page. TradingView et les taux officiels sont indépendants :
+    l'échec de l'un garde ses valeurs précédentes, avec leurs dates."""
     chemin = Path(chemin) if chemin else CHEMIN
+    try:
+        precedent = json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        precedent = {}
     tickers = [t for _, att in GROUPES for t, _ in att]
-    rep = _post(TV_GLOBAL, {"symbols": {"tickers": tickers, "query": {"types": []}},
-                            "columns": list(COLONNES_TV)}, {})
+    demande = {"symbols": {"tickers": tickers, "query": {"types": []}}, "columns": list(COLONNES_TV)}
+    try:
+        rep = tv(demande) if tv else _post(TV_GLOBAL, demande, {})
+    except Exception as e:                                # noqa: BLE001 — les taux se relèvent quand même
+        print(f"  marches_mondiaux : TradingView indisponible ({e})", file=sys.stderr)
+        rep = None
     out = assembler(rep, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    if sum(len(g["lignes"]) for g in out["groupes"]) == 0 and precedent.get("groupes"):
+        # Source muette : ses valeurs précédentes restent, datées de leur propre relevé.
+        out = {**precedent, "groupes": [g for g in precedent["groupes"] if g.get("nature") != "taux"]}
+    out["groupes"] = (taux or relever)(precedent) + out["groupes"]
     if sum(len(g["lignes"]) for g in out["groupes"]) == 0:
-        return out                      # source muette : on ne remplace rien
+        return out                      # tout est muet : on ne remplace rien
     chemin.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return out
 

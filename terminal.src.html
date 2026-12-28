@@ -5030,6 +5030,17 @@ const Briefing=({rows,masi,ouvrir})=>{
 // relevé par le moteur à chaque passage (pipeline/marches_mondiaux.py). Chaque
 // valeur garde l'heure que la source déclare : un différé se voit. Contexte
 // seulement : rien de ceci n'entre dans la note.
+// Un taux (nature « taux », pipeline/taux_officiels.py) : écart en points, sans couleur de hausse ou de baisse.
+const LigneTaux=({l})=>(
+  <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:"2px 10px",padding:"8px 0",borderBottom:"1px solid #0a1220",flexWrap:"wrap"}}>
+    <span style={{color:"#c8d3e8",fontSize:13.5}}>{l.nom}</span>
+    <span style={{fontFamily:"monospace",whiteSpace:"nowrap"}}>
+      <span style={{color:"#e6edf7",fontSize:13.5}}>{l.bas!=null?`${nfr(l.bas)} à `:""}{nfr(l.valeur)} %</span>
+      {l.variation_pts!=null&&<span style={{color:"#8892a4",fontSize:12,marginLeft:10}}>{l.variation_pts===0?"inchangé":`${l.variation_pts>0?"+":"−"}${nfr(Math.abs(l.variation_pts))} pt`}</span>}
+    </span>
+    <span style={{flexBasis:"100%",fontSize:11,color:l.a_relever?"#ffb74d":"#8892a4"}}>{l.detail} · <a href={l.lien} target="_blank" rel="noopener noreferrer"
+      style={{color:"#4db8ff",textDecoration:"none",whiteSpace:"nowrap"}} title={`Vérifier chez la source : ${l.source}`}>Source ↗</a></span>
+  </div>);
 const MarchesMondiaux=()=>{
   const [d,setD]=useState(null);const [etat,setEtat]=useState("chargement");
   useEffect(()=>{fetch("marches_mondiaux.json?t="+Math.floor(Date.now()/600000))
@@ -5046,7 +5057,7 @@ const MarchesMondiaux=()=>{
           <div key={g.titre} className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:16}}>
             <div style={{fontSize:12,color:"#e6edf7",fontWeight:600,marginBottom:10}}>{g.titre}</div>
             {g.lignes.length===0&&<div style={{fontSize:12,color:"#8892a4"}}>Non servi par la source à ce passage.</div>}
-            {g.lignes.map(l=>(
+            {g.lignes.map(l=>g.nature==="taux"?<LigneTaux key={l.ticker} l={l}/>:(
               <div key={l.ticker} title={`${l.description_source} — ${heure(l.horodatage_utc)} — ${l.mode_source}`}
                 style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:"2px 10px",padding:"8px 0",borderBottom:"1px solid #0a1220",flexWrap:"wrap"}}>
                 <span style={{color:"#c8d3e8",fontSize:13.5}}>{l.nom}</span>
@@ -5056,9 +5067,10 @@ const MarchesMondiaux=()=>{
                 </span>
                 <span style={{flexBasis:"100%",textAlign:"right"}}><SourceCotation l={l}/></span>
               </div>))}
+            {g.mention&&<div style={{fontSize:11,color:"#8892a4",marginTop:10,lineHeight:1.5}}>{g.mention}</div>}
           </div>))}
       </div>
-      <div style={{fontSize:11,color:"#8892a4"}}>Source : TradingView (scanner public), relevé le {heure(d.releve_utc)}. Sous chaque valeur : l'heure de l'observation, le différé que la source déclare, et un lien pour la vérifier chez elle. Contexte seulement : n'entre pas dans le Score BVC.</div>
+      <div style={{fontSize:11,color:"#8892a4"}}>Indices, devises et matières premières : TradingView (scanner public), relevé le {heure(d.releve_utc)}. Sous chaque valeur : l'heure de l'observation, le différé que la source déclare, et un lien pour la vérifier chez elle. Un écart de taux se lit en points (pt). Contexte seulement : n'entre pas dans le Score BVC.</div>
     </div>);
 };
 
