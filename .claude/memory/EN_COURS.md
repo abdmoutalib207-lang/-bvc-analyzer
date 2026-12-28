@@ -80,8 +80,11 @@ Consigne écrite dans `.claude/agents/collecteur-publications.md`.
 - Bulletins de la cote introuvables en ligne : 30/06, 01, 02, 03/07 et 05/10/2026.
 - Séries courtes, mesurées le 26/12 : T2S (101 séances), ZLD (123), NRJ, LPH,
   LBG, WTC (introductions récentes) ; DLM et DIS sans bougie.
-- Comptes en attente : documents plus récents pour CMT, SAF, CAR, ENK, STK et
-  LPH ; dividendes manquants (EQD 2021 à 2024, CMT, UNI).
+- Comptes en attente : Cartier Saada, semestre clos le 30/09/2026 (avertissement du 16/12) ;
+  CMGP, comptes complets du S1 2026 désormais à l'AMMC (`CMGP_S1_26.pdf`, constaté le 28/12) ;
+  dividendes manquants (EQD 2021 à 2024, CMT, UNI).
+- ROE 12 mois : chiffres relevés mais ratio jamais tiré pour 22 sociétés, et ROE 2025 pour Med
+  Paper (constaté le 28/12). Le ROE 2025 entre dans le Score BVC : à mesurer d'abord (R8).
 - Cartier Saada : assemblée du 09/01/2027 (réduction de capital), à constater
   sur pièce (R11). Fêtes mobiles 2027 : dates officielles à confirmer.
 - **La clé GitHub de cron-job.org expire le 25/12/2027** (tâche « BVC séance »,
