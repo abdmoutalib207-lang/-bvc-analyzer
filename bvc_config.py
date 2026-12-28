@@ -1987,15 +1987,15 @@ FAITS_SOCIETE: dict = {
                   "compte ». Leur conclusion est donnée « sous réserve de l'incidence de la situation décrite ».",
          "citations": ["toujours en cours", "Les éventuels impacts sur les comptes […] ne sont pas encore pris en compte",
                        "Sous réserve de l'incidence de la situation décrite"]},
-        {"source": "Stroc_RFA_2025.pdf", "url": "https://www.ammc.ma/sites/default/files/Stroc_RFA_2025.pdf",
-         "sha256": "694046731cc6e8e43b72ee7a777c727393af72269d9643d31b68ebe3174666ee", "pages": [4, 41],
-         "date": "2022-12-22", "cle": "redressement",
+        {**_STR_S1_26, "pages": [3], "date": "2022-12-22", "cle": "redressement",
          "titre": "Redressement judiciaire : plan sur dix ans depuis le 22/12/2022",
-         "texte": "Procédure ouverte le 17/02/2022 ; plan de continuation sur dix ans approuvé par le jugement du 22/12/2022 "
-                  "(rapport financier 2025, p. 4 et p. 41).",
-         "citations": ["datasets/etats_financiers/STR.json › couverture › note : redressement judiciaire ouvert le 17 février "
-                       "2022, plan approuvé le 22 décembre 2022 (rapport 2025, p.4 et p.41)",
-                       "datasets/resultats_s1_2026.json › STR › base : plan sur dix ans, jugement du 22/12/2022"]},
+         "texte": "Procédure ouverte le 17/02/2022 ; plan de redressement sur dix ans accepté par le tribunal le 22/12/2022. "
+                  "Au 30/06/2026, les réalisations sont « nettement inférieures au plan de redressement prévisionnel », "
+                  "écrivent les commissaires aux comptes ; la direction dit garder confiance.",
+         "citations": ["Le tribunal a accepté en date du 22 décembre 2022 par un jugement définitif, le plan de redressement "
+                       "dont la durée d'exécution est prévue sur dix ans",
+                       "Au 30 juin 2026, les réalisations de l'entreprise sont nettement inférieures au plan de redressement "
+                       "prévisionnel"]},
     ],
     "STK": [
         {**_STK_S1_26, "date": "2026-06-30", "cle": "fonds_propres", "fonds_propres_mdh": -135.278,
