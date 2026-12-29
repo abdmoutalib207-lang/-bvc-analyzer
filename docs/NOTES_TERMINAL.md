@@ -329,8 +329,9 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 
 ## § 12 — Titres peu échangés (29/12/2026)
 
-- Titre `technique_neutralise` ou suspendu : une phrase en tête du bloc technique (motif, séances échangées
-  sur 60, date du dernier échange si elle est ancienne), et aucun mot sous MACD, stochastique, ADX et RSI.
+- Titre `technique_neutralise` ou suspendu : une phrase en tête du bloc technique (motif ; montant médian et
+  seuil si c'est le montant ; séances échangées sur 60 s'il en manque plus d'une sur six ; date du dernier
+  échange si elle est ancienne), et aucun mot sous MACD, stochastique, ADX et RSI.
   Les chiffres restent.
 - `echanges_60` (`{n, sur, dernier}`) vient du moteur (`pipeline/technique_fiable.py`). Aucun score ne le lit.
   `technique_neutralise.seances_echangees` ne convient pas : il plafonne à 20, où que soient ces séances.

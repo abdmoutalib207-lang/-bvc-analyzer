@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 from pipeline.risque import calendrier_seances
-from pipeline.technique_fiable import echanges_recents
+from pipeline.technique_fiable import SEUIL_DH, echanges_recents
 
 RACINE = Path(__file__).resolve().parent.parent
 INDEX = (RACINE / "index.html").read_text(encoding="utf-8")
@@ -120,15 +120,39 @@ def test_un_titre_lisible_garde_ses_mots(titres, ecran):
     assert lisibles and all(LECTURE.search(ecran[t["symbol"]]) for t in lisibles)
 
 
-def test_la_phrase_dit_le_motif_et_les_seances_echangees(titres, ecran):
+def test_la_phrase_dit_le_motif_et_ce_qui_l_explique(titres, ecran):
+    """Le montant médian et le seuil quand c'est le montant ; les séances
+    échangées quand il en manque plus d'une sur six. « Peu liquide, 60 séances
+    échangées sur 60 » se lisait comme une contradiction (contrôle du 29/12)."""
+    vus = {"montant": 0, "seances": 0}
     for t in titres:
         neu, e, x = t.get("technique_neutralise"), t["echanges_60"], ecran[t["symbol"]]
         if not neu:
             assert "non lisibles" not in x, t["symbol"]
             continue
         assert neu["motif"].lower() in x.lower(), t["symbol"]
-        if not neu["motif"].startswith(("historique", "aucune")):
-            assert re.search(rf"\b{e['n']} séances? échangées? sur les {e['sur']} dernières", x), (t["symbol"], x[:200])
+        court = neu["motif"].startswith(("historique", "aucune"))
+        montant = re.search(r"Environ ([\d ]+) DH par séance échangée \(médiane\), sous le seuil de 126 000 DH", x)
+        assert bool(montant) == ("peu liquide" in neu["motif"]), (t["symbol"], x[:250])
+        if montant:
+            dit, vrai = int(montant[1].replace(" ", "")), neu["montant_median_dh"]
+            assert dit < 126_000 and abs(dit - vrai) <= max(1000 if vrai >= 1e4 else 50, 5), (t["symbol"], dit, vrai)
+            vus["montant"] += 1
+        rare = not court and e["n"] * 6 < e["sur"] * 5
+        s60 = re.search(r"(\d+) séances? échangées? sur les (\d+) dernières", x)
+        assert bool(s60) == rare, (t["symbol"], e, x[:250])
+        if s60:
+            assert (int(s60[1]), int(s60[2])) == (e["n"], e["sur"]), t["symbol"]
+            vus["seances"] += 1
+    assert vus["montant"] >= 10 and vus["seances"] >= 5
+
+
+def test_le_seuil_de_l_ecran_est_celui_du_moteur(titres):
+    assert f"const SEUIL_LIQUIDE_DH={SEUIL_DH};" in SOURCE
+    # Juste sous le seuil : l'arrondi ne doit pas écrire « 126 000, sous 126 000 ».
+    t = next(t for t in titres if "peu liquide" in (t.get("technique_neutralise") or {}).get("motif", ""))
+    t = {**t, "technique_neutralise": {**t["technique_neutralise"], "montant_median_dh": SEUIL_DH - 1}}
+    assert "Environ 125 000 DH" in _rendre([t])[t["symbol"]]
 
 
 def test_un_dernier_echange_ancien_porte_sa_date(titres, ecran):

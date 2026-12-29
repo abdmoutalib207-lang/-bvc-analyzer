@@ -1349,6 +1349,11 @@ const zoneRSI=v=>v==null||!isFinite(v)?"":v>70?"AU-DESSUS DE 70":v<30?"SOUS 30":
 /* Titres peu échangés (29/12/2026) : quand la technique n'est pas lisible, les
    chiffres restent et AUCUN mot ne les interprète ; la phrase dit pourquoi. */
 const techniqueMuette=r=>!!(r.technique_neutralise||(r._meta||{}).suspendu);
+/* Seuil de pipeline/technique_fiable.py (SEUIL_DH), comparé par le test. Le nombre
+   de séances n'est écrit que s'il explique : un titre échangé 60 fois sur 60 est
+   peu liquide par le MONTANT (contrôle du 29/12/2026). */
+const SEUIL_LIQUIDE_DH=125947;
+const montantRond=dh=>{const p=dh>=1e4?1e3:dh>=1e3?100:10;return montantEntier(Math.min(Math.round(dh/p)*p,Math.floor(SEUIL_LIQUIDE_DH/1e3)*1e3));};
 const phraseTechnique=(r,seance)=>{
   const neu=r.technique_neutralise,e=r.echanges_60,m=r._meta||{},p=[],pl=n=>n>1?"s":"";
   const chiffres=[r.macd,r.adx,r.stoch_k,r.rsi].some(x=>x!=null);
@@ -1357,12 +1362,13 @@ const phraseTechnique=(r,seance)=>{
   else if(neu){
     const court=/^(historique|aucune)/.test(neu.motif||"");
     p.push(court?`${neu.motif[0].toUpperCase()+neu.motif.slice(1)}.`:`Indicateurs non lisibles : titre ${neu.motif||"peu échangé"}.`);
-    if(e&&e.sur>0&&!court)p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
+    if(neu.montant_median_dh<SEUIL_LIQUIDE_DH)p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), sous le seuil de ${montantEntier(Math.round(SEUIL_LIQUIDE_DH/1e3)*1e3)}.`);
+    if(e&&e.sur>0&&!court&&e.n*6<e.sur*5)p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
     p.push(sans);
   }
   const der=(e&&e.dernier)||m.prix_asof;
   if(der&&seance&&der<seance)p.push(`Dernier échange le ${jjmmaaaa(der)}${chiffres?" : tout est calculé à cette date":""}.`);
-  return p.join(" ");
+  return p.join(" ").replace(/(\d) (?=\d{3}\b|DH)/g,"$1\u00a0");   // un montant ne se coupe pas
 };
 const positionMACD=(m,s)=>m==null||s==null||!isFinite(m)||!isFinite(s)?"":m>s?"> sa moyenne":m<s?"< sa moyenne":"= sa moyenne";
 /* - Bandeau : une variation nulle s'écrivait « —0.00% », qui se lit −0,00 %

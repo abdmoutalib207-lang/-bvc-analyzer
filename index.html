@@ -1749,6 +1749,11 @@ const MACD_HISTO = "#8892a455";
 const SR_COUL = "#c8d3e8";
 const zoneRSI = v => v == null || !isFinite(v) ? "" : v > 70 ? "AU-DESSUS DE 70" : v < 30 ? "SOUS 30" : "ENTRE 30 ET 70";
 const techniqueMuette = r => !!(r.technique_neutralise || (r._meta || {}).suspendu);
+const SEUIL_LIQUIDE_DH = 125947;
+const montantRond = dh => {
+  const p = dh >= 1e4 ? 1e3 : dh >= 1e3 ? 100 : 10;
+  return montantEntier(Math.min(Math.round(dh / p) * p, Math.floor(SEUIL_LIQUIDE_DH / 1e3) * 1e3));
+};
 const phraseTechnique = (r, seance) => {
   const neu = r.technique_neutralise,
     e = r.echanges_60,
@@ -1760,12 +1765,13 @@ const phraseTechnique = (r, seance) => {
   if (m.suspendu) p.push("Titre suspendu.", sans);else if (neu) {
     const court = /^(historique|aucune)/.test(neu.motif || "");
     p.push(court ? `${neu.motif[0].toUpperCase() + neu.motif.slice(1)}.` : `Indicateurs non lisibles : titre ${neu.motif || "peu échangé"}.`);
-    if (e && e.sur > 0 && !court) p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
+    if (neu.montant_median_dh < SEUIL_LIQUIDE_DH) p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), sous le seuil de ${montantEntier(Math.round(SEUIL_LIQUIDE_DH / 1e3) * 1e3)}.`);
+    if (e && e.sur > 0 && !court && e.n * 6 < e.sur * 5) p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
     p.push(sans);
   }
   const der = e && e.dernier || m.prix_asof;
   if (der && seance && der < seance) p.push(`Dernier échange le ${jjmmaaaa(der)}${chiffres ? " : tout est calculé à cette date" : ""}.`);
-  return p.join(" ");
+  return p.join(" ").replace(/(\d) (?=\d{3}\b|DH)/g, "$1\u00a0");
 };
 const positionMACD = (m, s) => m == null || s == null || !isFinite(m) || !isFinite(s) ? "" : m > s ? "> sa moyenne" : m < s ? "< sa moyenne" : "= sa moyenne";
 const varBandeau = c => c === 0 ? "0,00 %" : `${c > 0 ? "▲" : "▼"}${Math.abs(c).toFixed(2).replace(".", ",")} %`;
