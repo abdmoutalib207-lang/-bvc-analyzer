@@ -41,6 +41,7 @@ GROUPES = (
                            ("CBOE:VIX", "VIX"), ("TVC:DXY", "Indice dollar"))),
     ("Matières premières", (("COMEX:GC1!", "Or"), ("COMEX:SI1!", "Argent"), ("ICEEUR:BRN1!", "Brent"),
                             ("COMEX:HG1!", "Cuivre"), ("ICEEUR:ATW1!", "Charbon (API2)"))),
+    ("Cryptomonnaie", (("BITSTAMP:BTCUSD", "Bitcoin"),)),
 )
 
 

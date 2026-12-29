@@ -6,8 +6,8 @@ taux est lu directement chez l'organisme qui le publie, sans intermédiaire.
 
   · Bank Al-Maghrib, taux directeur : `datasets/taux_directeur_bam.json`,
     inscrit sur pièce (communiqué du Conseil) ;
-  · Bank Al-Maghrib, taux de référence des bons du Trésor : export CSV du site,
-    un jour par requête (vide les jours sans publication) ;
+  · ministère des Finances, bons du Trésor : dernier taux retenu à
+    l'adjudication, par échéance (`pipeline/bons_tresor.py`) ;
   · Réserve fédérale de New York : fourchette cible de la Fed (JSON) ;
   · Banque centrale européenne : taux de la facilité de dépôt (CSV) ;
   · Trésor américain : taux à 10 ans de la courbe quotidienne (CSV).
@@ -17,9 +17,10 @@ RÈGLES
     précédente, avec sa date : jamais une date rafraîchie sur une vieille valeur.
   · Un écart de taux se dit en POINTS, jamais en pourcentage du taux (la Fed
     passée de 4,00 à 4,25 n'a pas fait « +6,25 % »).
-  · Le bon affiché est un bon réel, avec son échéance : le plus proche de 1, 5
-    et 10 ans. Rien n'est interpolé.
   · Contexte affiché, hors Score BVC.
+
+⚠️ Le site de Bank Al-Maghrib REFUSE GitHub (403 le 28/12/2026) : le moteur ne
+l'interroge pas. Une réunion non inscrite se voit au calendrier du registre.
 
 ⚠️ DROITS — Charte de Bank Al-Maghrib sur la diffusion des données (19/02/2024,
 § V) : réutilisation libre à des fins NON COMMERCIALES, en citant la Banque et
@@ -33,22 +34,19 @@ from __future__ import annotations
 import csv
 import io
 import json
-import re
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+
+from pipeline.bons_tresor import depart, relever_bons  # noqa: E402
+
 REGISTRE_BAM = RACINE / "datasets" / "taux_directeur_bam.json"
 FRAICHEUR = timedelta(hours=3)      # le moteur passe chaque heure ; ces taux bougent au plus une fois par jour
-JOURS_RECUL = 10                    # ponts et week-ends compris
-ECHEANCES_VISEES = (1, 5, 10)       # années
 
-BAM = "https://www.bkam.ma"
-PAGE_BONS = (BAM + "/Marches/Principaux-indicateurs/Marche-obligataire/Marche-des-bons-de-tresor/"
-             "Marche-secondaire/Taux-de-reference-des-bons-du-tresor")
-_BLOC = "e1d6b9bbf87f86f8ba53e8518e882982"
-CSV_BONS = BAM + "/export/blockcsv/2340/c3367fcefc5f524397748201aee5dab8/" + _BLOC
 URL_FED = "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json"
 PAGE_FED = "https://www.newyorkfed.org/markets/reference-rates/effr"
 URL_BCE = "https://data-api.ecb.europa.eu/service/data/FM/D.U2.EUR.4F.KR.DFR.LEV"
@@ -62,10 +60,6 @@ NOTICE_NYFED = ("“The Effective Federal Funds Rate data is subject to the Term
                 "BVC Analyzer, does not sanction or endorse any particular republication, and has no liability "
                 "for your use.”")
 
-MOIS = {m: i for i, m in enumerate(("janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout",
-                                    "septembre", "octobre", "novembre", "decembre"), 1)}
-
-
 def _jj(iso: str) -> str:
     return "/".join(reversed(iso[:10].split("-")))
 
@@ -74,58 +68,26 @@ def _fr(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
 
-def _lire(url: str, params: dict | None = None) -> str:
+def _lire(url: str, params: dict | None = None, delai: float = 20, brut: bool = False):
+    """Le contenu, en `delai` secondes AU TOTAL : le `timeout` de requests ne borne qu'un silence."""
     import requests
     from pipeline.seance_marche import UA
-    r = requests.get(url, params=params, timeout=20, headers={"User-Agent": UA})
-    if r.status_code != 200:
-        raise RuntimeError(f"{url} : HTTP {r.status_code}")
-    return r.content.decode("utf-8-sig", errors="replace")
+    fin, morceaux = time.monotonic() + delai, []
+    with requests.get(url, params=params, timeout=(10, delai), stream=True, headers={"User-Agent": UA}) as r:
+        if r.status_code != 200:
+            raise RuntimeError(f"{url} : HTTP {r.status_code}")
+        for m in r.iter_content(65536):
+            morceaux.append(m)
+            if time.monotonic() > fin:
+                raise TimeoutError(f"{url} : plus de {delai:.0f} s")
+    return b"".join(morceaux) if brut else b"".join(morceaux).decode("utf-8-sig", errors="replace")
 
 
 # ── Lecture des réponses : fonctions pures ───────────────────────────────────
 
-def bons_du_jour(texte: str, jour: str) -> dict:
-    """{échéance ISO: taux} de l'export de Bank Al-Maghrib. Vide si le jour servi n'est pas `jour`."""
-    out = {}
-    for ligne in csv.reader(io.StringIO(texte), delimiter=";"):
-        if len(ligne) != 4:
-            continue
-        ech, _, taux, valeur = (x.strip() for x in ligne)
-        t = re.fullmatch(r"(\d+,\d+) ?%", taux)
-        if t and re.fullmatch(r"\d{2}/\d{2}/\d{4}", ech) and valeur == _jj(jour):
-            out["-".join(reversed(ech.split("/")))] = float(t.group(1).replace(",", "."))
-    return out
-
-
-def lignes_bons(jour: str, bons: dict, veille: str | None, bons_veille: dict | None) -> list:
-    """Les bons réels les plus proches des échéances visées, écart en points sur la MÊME échéance."""
-    d0, vus, out = date.fromisoformat(jour), set(), []
-    for cible in ECHEANCES_VISEES:
-        if not bons:
-            break
-        ech = min(bons, key=lambda e: abs((date.fromisoformat(e) - d0).days / 365.25 - cible))
-        if ech in vus:
-            continue
-        vus.add(ech)
-        ans = (date.fromisoformat(ech) - d0).days / 365.25
-        avant = (bons_veille or {}).get(ech)
-        out.append({"ticker": f"BAM_BON_{cible}A", "nom": f"Bon du Trésor {ech[5:7]}/{ech[:4]}",
-                    "valeur": bons[ech], "unite": "%", "date": jour,
-                    "variation_pts": None if avant is None else round(bons[ech] - avant, 3),
-                    "detail": f"à {f'{ans:.1f}'.replace('.', ',')} an{'s' if ans >= 2 else ''} de l'échéance · "
-                              f"valeur du {_jj(jour)}" + (f", écart depuis le {_jj(veille)}" if avant is not None else ""),
-                    "source": "Bank Al-Maghrib", "lien": PAGE_BONS})
-    return out
-
-
-def derniere_reunion(accueil: str) -> str | None:
-    """Date de la dernière réunion du Conseil annoncée sur la page d'accueil de Bank Al-Maghrib."""
-    dates = []
-    for j, m, a in re.findall(r"Reunion-du-conseil-de-bank-al-maghrib-(\d{1,2})-([a-z]+)-(\d{4})", accueil):
-        if m in MOIS:
-            dates.append(f"{a}-{MOIS[m]:02d}-{int(j):02d}")
-    return max(dates, default=None)
+def reunion_passee(reg: dict, jour: str) -> str | None:
+    """La dernière réunion du calendrier dont le communiqué doit être paru (il l'est le jour même)."""
+    return max((r for r in reg.get("reunions_connues") or [] if r < jour), default=None)
 
 
 def ligne_bam(reg: dict, reunion: str | None) -> dict:
@@ -192,44 +154,26 @@ def ligne_us10(texte: str) -> dict | None:
 
 # ── Relevé ───────────────────────────────────────────────────────────────────
 
-def _bons(lire, jour: date) -> list:
-    trouves = []
-    for k in range(JOURS_RECUL):
-        d = jour - timedelta(days=k)
-        if d.weekday() >= 5:
-            continue
-        b = bons_du_jour(lire(CSV_BONS, {"date": d.strftime("%d/%m/%Y"), "block": _BLOC}), d.isoformat())
-        if b:
-            trouves.append((d.isoformat(), b))
-        if len(trouves) == 2:
-            break
-    if not trouves:
-        return []
-    veille = trouves[1] if len(trouves) > 1 else (None, None)
-    return lignes_bons(*trouves[0], *veille)
+def _bons(lire, jour: date, avant: list) -> list:
+    return relever_bons(lire, jour, avant)
 
 
-def _bam(lire, _jour) -> list:
+def _bam(_lire_, jour: date, _avant) -> list:
     reg = json.loads(REGISTRE_BAM.read_text(encoding="utf-8"))
-    try:
-        reunion = derniere_reunion(lire(BAM + "/", None))
-    except Exception as e:                                # noqa: BLE001 — le registre reste juste, on le publie
-        print(f"  taux_officiels : accueil de Bank Al-Maghrib illisible ({e})", file=sys.stderr)
-        reunion = None
-    return [ligne_bam(reg, reunion)]
+    return [ligne_bam(reg, reunion_passee(reg, jour.isoformat()))]
 
 
-def _fed(lire, jour: date) -> list:
+def _fed(lire, jour: date, _avant) -> list:
     return [ligne_fed(lire(URL_FED, {"startDate": (jour - timedelta(days=400)).isoformat(),
                                      "endDate": jour.isoformat()}))]
 
 
-def _bce(lire, jour: date) -> list:
+def _bce(lire, jour: date, _avant) -> list:
     return [ligne_bce(lire(URL_BCE, {"startPeriod": (jour - timedelta(days=800)).isoformat(),
                                      "format": "csvdata"}))]
 
 
-def _us(lire, jour: date) -> list:
+def _us(lire, jour: date, _avant) -> list:
     for an in (jour.year, jour.year - 1):                 # premiers jours de janvier : fichier de l'année vide
         x = ligne_us10(lire(URL_US.format(an=an), {"type": "daily_treasury_yield_curve",
                                                    "field_tdr_date_value": an, "_format": "csv"}))
@@ -239,8 +183,10 @@ def _us(lire, jour: date) -> list:
 
 
 GROUPES_TAUX = (
-    ("Taux au Maroc", (("BAM_TAUX", _bam), ("BAM_BON", _bons)),
-     "Fournisseur : Bank Al-Maghrib, copie du {copie}. Bons du Trésor : taux de référence du marché secondaire."),
+    ("Taux au Maroc", (("BAM_TAUX", _bam), ("MEF_BON", _bons)),
+     "Taux directeur : Bank Al-Maghrib, copie du {copie}. Bons du Trésor : ministère de l'Économie et des Finances, "
+     "dernier taux accepté par le Trésor à l'adjudication de chaque échéance ; il n'emprunte pas chaque semaine à "
+     "toutes : la date peut remonter à plusieurs semaines."),
     ("Taux internationaux", (("FED_", _fed), ("BCE_", _bce), ("US_", _us)),
      "Sources : Réserve fédérale de New York, Banque centrale européenne, Trésor américain, copie du {copie}. "
      + NOTICE_NYFED),
@@ -256,14 +202,14 @@ def relever(precedent: dict | None = None, maintenant: datetime | None = None, l
     for titre, sources, mention in GROUPES_TAUX:
         lignes = []
         for prefixe, fonction in sources:
-            avant = [x for x in anciennes if x["ticker"].startswith(prefixe)]
+            avant = [x for x in anciennes if x["ticker"].startswith(prefixe)] or (depart() if prefixe == "MEF_BON" else [])
             frais = avant and all(maintenant - datetime.fromisoformat(x["releve_utc"].replace("Z", "+00:00"))
                                   < FRAICHEUR for x in avant)
             if frais:
                 lignes += avant
                 continue
             try:
-                lues = [x for x in fonction(lire, maintenant.date()) if x]
+                lues = [x for x in fonction(lire, maintenant.date(), avant) if x]
             except Exception as e:                        # noqa: BLE001 — jamais bloquant pour le moteur
                 print(f"  taux_officiels : {prefixe} non relevé ({e})", file=sys.stderr)
                 lues = []
@@ -280,10 +226,17 @@ def relever(precedent: dict | None = None, maintenant: datetime | None = None, l
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(RACINE))
-    groupes = relever()
+    # Bons du Trésor : repartir de quinze jours plus tôt, pour ouvrir au moins un
+    # PDF. Sans cela, l'essai passerait même si le moteur ne savait pas les lire.
+    ici = datetime.now(timezone.utc)
+    il_y_a_15_j = (ici.date() - timedelta(days=15)).isoformat()
+    groupes = relever({"groupes": [{"nature": "taux", "lignes": [
+        {**x, "releve_utc": "2026-01-01T00:00:00Z", "lu_jusqu_au": il_y_a_15_j} for x in depart()]}]}, ici)
+    print("Adjudications lues jusqu'au", *{x["lu_jusqu_au"] for x in groupes[0]["lignes"] if "lu_jusqu_au" in x})
     for g in groupes:
         print(f"== {g['titre']}")
         for x in g["lignes"]:
             print(f"  {x['nom']} : {x.get('bas', '')} {x['valeur']} % | {x['variation_pts']} pt | {x['detail']}")
-    raise SystemExit(0 if all(g["lignes"] for g in groupes) else 1)
+    # Sept lignes, toutes relues à l'instant : une source muette fait échouer l'essai.
+    frais = [x for g in groupes for x in g["lignes"] if x["releve_utc"] == ici.strftime("%Y-%m-%dT%H:%M:%SZ")]
+    raise SystemExit(0 if len(frais) >= 7 else 1)

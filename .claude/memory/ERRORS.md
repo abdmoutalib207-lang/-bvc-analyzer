@@ -1773,3 +1773,11 @@ détachement AVANT la séance : la collecte du matin en a la charge.
   en année pleine. Risma sort de la même façon. Un T4 normal n'est pas une preuve, un T4 double est un signal.
 - **Reste à lire** : EBITDA semestriels d'ADI, CSR, TQA et JET (dette de juin publiée, EBITDA non
   relevé). LPH, NRJ, WTC et LBG ont leurs chiffres mais pas de fiche de fondamentaux, donc pas de ratio.
+
+## Famille 53 — Un essai mieux équipé que le moteur (28/12/2026, PR #509, avant fusion)
+
+La lecture des bons du Trésor marchait en local, dans la suite et au diagnostic GitHub ; en production elle
+aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
+**Cause** : l'essai installait ses propres paquets, pas ceux du moteur. **Signal** : un `pip install` écrit
+à la main dans un essai. **Correctif** : `diag_sources.yml` installe `requirements_moteur.txt`, et
+`tests/test_paquets_moteur.py` suit chaque import du moteur, même écrit dans une fonction.

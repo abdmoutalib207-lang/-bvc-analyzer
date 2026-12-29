@@ -1,5 +1,5 @@
 {
-  "_regle": "Taux directeur de Bank Al-Maghrib, inscrit sur pièce après chaque réunion du Conseil (quatre par an). La page « Historique des décisions » du site n'est pas lue automatiquement : le 28/12/2026 elle s'arrêtait à la réunion du 19/03/2026. Le moteur lit seulement la date de la dernière réunion annoncée en page d'accueil : si elle est plus récente que `derniere_reunion`, la page le dit et ce fichier est à mettre à jour.",
+  "_regle": "Taux directeur de Bank Al-Maghrib, inscrit sur pièce après chaque réunion du Conseil (quatre par an) : mettre à jour les champs ci-dessous et, en décembre, ajouter à `reunions_connues` les dates que le communiqué donne pour l'année suivante. Le site de Bank Al-Maghrib refuse GitHub (403) : c'est ce calendrier, et non sa page d'accueil, qui dit qu'une décision manque. Le lendemain d'une réunion non inscrite, la page le signale et l'état du service passe « en retard ».",
   "valeur_pct": 2.25,
   "en_vigueur_depuis": "2025-03-20",
   "valeur_precedente_pct": 2.5,
@@ -16,5 +16,13 @@
     "url": "https://www.bkam.ma/Politique-monetaire/Cadre-strategique/Decision-de-la-politique-monetaire/Historique-des-decisions",
     "lue_le": "2026-12-28",
     "citation": "20/03/2025 2,25% ; 19/12/2024 2,50%"
-  }
+  },
+  "reunions_connues": [
+    "2026-12-15",
+    "2027-03-23",
+    "2027-06-22",
+    "2027-09-21",
+    "2027-12-21"
+  ],
+  "source_reunions": "Même communiqué : réunions ordinaires de 2027 « aux 23 mars, 22 juin, 21 septembre et 21 décembre »."
 }
