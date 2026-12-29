@@ -5750,6 +5750,23 @@ def run(dry_run=False, push=False, token=""):
     except Exception as _e:                               # noqa: BLE001
         logger.warning(f"  📐 mesures de risque non calculées ({_e})")
 
+    # SÉANCES ÉCHANGÉES SUR LES 60 DERNIÈRES (29/12/2026), dites en tête du bloc
+    # technique de la fiche. Descriptif : aucun score ne lit `echanges_60`.
+    try:
+        from pipeline.risque import calendrier_seances as _cal_ech
+        from pipeline.technique_fiable import echanges_recents
+        _series_e = {**_series_courtes,
+                     **{s: df.to_dict("records") for s, df in _candles_cache.items()
+                        if df is not None}}
+        # En séance, la journée en cours ne compte pas encore comme manquée.
+        _veille_e = ((datetime.now(_tz_maroc()).date() - timedelta(days=1)).isoformat()
+                     if mkt_status == "OPEN" else "9999-12-31")
+        _cal_e = [d for d in _cal_ech(_series_e) if d <= _veille_e]
+        for x in tickers_out:
+            x["echanges_60"] = echanges_recents(_series_e.get(x["symbol"]), _cal_e)
+    except Exception as _e:                               # noqa: BLE001
+        logger.warning(f"  séances échangées non publiées ({_e})")
+
     # SÉANCES DE SUSPENSION, POUR LE GRAPHIQUE — 03/11/2026, demande d'Abd
     # Moutalib. Le registre `SUSPENSIONS`, avec les séances où le MARCHÉ a coté
     # pendant chaque période (calendrier déduit de toutes les chandelles). Le

@@ -1800,3 +1800,13 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   à l'écran, que la fiche ne compte pas (45 cas titre-séance sur 444 passages depuis le 07/11). Comparer
   courbe et fiche aussi dans ce cas : la bougie se dessine, aucun calcul ne la prend.
 - **Garde** : `tests/test_courbes_egales_fiche.py`.
+
+## Famille 56 — Le moteur sait, l'écran ne le dit pas (29/12/2026, lot 2)
+
+- **Ce qui s'est passé** : 43 titres étaient marqués « technique non lisible » par le moteur ; la fiche le
+  disait dans un bloc replié et affichait au-dessus « tendance forte ▲ » (Auto Nejma, 3 séances sur 60).
+- **Règle** : une réserve du moteur s'affiche À CÔTÉ du chiffre qu'elle concerne, et retire les mots qui la
+  contredisent.
+- **Piège de mesure** : `#sym=SNA` ouvre Stokvis (code officiel de la Bourse), pas Sonasid. Un script qui
+  parcourt les fiches passe par `code_bvc` et contrôle le nom affiché.
+- **Garde** : `tests/test_titres_peu_echanges_a_l_ecran.py`, avec contrôle négatif.
