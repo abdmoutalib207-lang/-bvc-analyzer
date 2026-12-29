@@ -638,6 +638,34 @@ def _extremes_au_cache(cache, t):
                               serie_complete=len(e["candles"]) >= (e.get("n_candles") or 10**9))
 
 
+def _bandes_recalculees(avant: dict, apres: dict) -> set:
+    """Celles des deux bandes qui valent exactement la nouvelle formule appliquée
+    à l'entrée d'avant. Tout autre écart reste une faute."""
+    import sys as _s
+    _s.path.insert(0, str(RACINE / "pipeline"))
+    from recalculer_cache import bandes_a_jour
+    neuf = bandes_a_jour(avant)
+    return {k for k in ("bb_upper", "bb_lower")
+            if neuf.get(k) != avant.get(k) and apres.get(k) == neuf.get(k)}
+
+
+def test_la_tolerance_des_bandes_n_accepte_que_le_recalcul_exact():
+    """Contrôles négatifs : un centime d'écart, une bande disparue, un autre
+    champ, ou une bande déjà à la bonne formule restent refusés."""
+    import statistics
+    c = [100.0 + (i * 37 % 11) for i in range(20)]
+    m, e19, e20 = sum(c) / 20, statistics.stdev(c), statistics.pstdev(c)
+    avant = {"candles": [{"c": x} for x in c], "ma20": round(m, 2),
+             "bb_upper": round(m + 2 * e19, 2), "bb_lower": round(m - 2 * e19, 2)}
+    bon = {**avant, "bb_upper": round(m + 2 * e20, 2), "bb_lower": round(m - 2 * e20, 2)}
+    assert bon["bb_upper"] != avant["bb_upper"]
+    assert _bandes_recalculees(avant, bon) == {"bb_upper", "bb_lower"}
+    assert _bandes_recalculees(avant, {**bon, "bb_upper": round(bon["bb_upper"] + .01, 2)}) == {"bb_lower"}
+    assert _bandes_recalculees(avant, {**bon, "bb_lower": None}) == {"bb_upper"}
+    assert _bandes_recalculees(avant, {**bon, "ma20": 1.0}) == {"bb_upper", "bb_lower"}   # ma20 jamais tolérée
+    assert _bandes_recalculees(bon, {**bon, "bb_upper": avant["bb_upper"]}) == set()      # pas de retour en arrière
+
+
 def test_hors_series_corrigees_le_cache_livre_ne_differe_que_par_le_rsi():
     """⚠️ Le contrôle sur la LIVRAISON elle-même, pas sur un bac de test."""
     import subprocess
@@ -687,7 +715,10 @@ def test_hors_series_corrigees_le_cache_livre_ne_differe_que_par_le_rsi():
         # ⚠️ 03/11/2026 — les extrêmes glissants avancent avec la date, même
         # quand la série ne change pas (`reancrer_extremes_du_cache`). Tolérés
         # SEULEMENT s'ils valent le recalcul exact à `_updated` du cache livré.
-        reste = d - toleres
+        # 29/12/2026 — Bollinger à formule unique (#512) : les deux bandes seules,
+        # et SEULEMENT si elles valent exactement `bandes_a_jour` de l'entrée de
+        # main. S'éteint d'elle-même : une fois le cache publié, plus rien ne bouge.
+        reste = d - toleres - _bandes_recalculees(base[t], livre.get(t, {}))
         if reste and reste <= _EXTREMES_GLISSANTS:
             reste = {k for k in reste
                      if livre.get(t, {}).get(k) != (_extremes_au_cache(livre, t) or {}).get(k)}
