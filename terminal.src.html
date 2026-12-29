@@ -1370,6 +1370,14 @@ const phraseTechnique=(r,seance)=>{
   if(der&&seance&&der<seance)p.push(`Dernier échange le ${jjmmaaaa(der)}${chiffres?" : tout est calculé à cette date":""}.`);
   return p.join(" ").replace(/(\d) (?=\d{3}\b|DH)/g,"$1\u00a0");   // un montant ne se coupe pas
 };
+/* OBV sur 20 séances, en titres (pipeline/volumes_lisibles.py). Le mot ne dit que
+   le signe ; rien sur un titre dont la technique n'est pas lisible. */
+const obvTitres=o=>`${o.titres>0?"+":o.titres<0?"−":""}${Math.abs(o.titres).toLocaleString("fr-FR").replace(/[\s\u202f]/g,"\u00a0")}\u00a0titre${Math.abs(o.titres)>1?"s":""}`;
+const obvPhrase=(o,muet)=>muet?"jours de hausse moins jours de baisse"
+  :o.titres?`plus de titres échangés les jours de ${o.titres>0?"hausse que de baisse":"baisse que de hausse"}`:"autant les jours de hausse que de baisse";
+/* Volumes d'avant l'export de la Bourse : dirhams ou cours recopié. Champ absent
+   (moteur pas encore passé) : la date la plus tardive, pour ne rien dessiner de faux. */
+const volumesDepuis=r=>r.volumes_ecartes===undefined?"2023-10-04":(r.volumes_ecartes||{}).avant||"";
 const positionMACD=(m,s)=>m==null||s==null||!isFinite(m)||!isFinite(s)?"":m>s?"> sa moyenne":m<s?"< sa moyenne":"= sa moyenne";
 /* - Bandeau : une variation nulle s'écrivait « —0.00% », qui se lit −0,00 %
      (8 titres le 19/11 : ARD, INV, MOX…). Zéro n'a pas de flèche. */
@@ -1430,7 +1438,7 @@ const GLOSSAIRE={
   macd:{g:"technique",terme:"MACD",def:"Écart entre les moyennes exponentielles du cours sur 12 et 26 séances, comparé à sa moyenne sur 9 séances : il décrit l'accélération ou le ralentissement du mouvement."},
   bollinger:{g:"technique",terme:"Bollinger BB(20,2)",def:"Moyenne des 20 dernières clôtures plus et moins deux écarts-types : l'enveloppe dans laquelle le cours a habituellement varié."},
   stoch:{g:"technique",terme:"STOCH (14,3)",def:"Stochastique : place de la clôture entre le plus bas et le plus haut des 14 dernières séances, de 0 (au plus bas) à 100 (au plus haut)."},
-  obv:{g:"technique",terme:"OBV",def:"On-Balance Volume : cumul des volumes, ajoutés les jours de hausse et retranchés les jours de baisse."},
+  obv:{g:"technique",terme:"OBV",def:"On-Balance Volume : titres échangés les jours de hausse, moins ceux des jours de baisse, sur les 20 dernières séances ; un jour à cours inchangé compte zéro."},
   adx:{g:"technique",terme:"ADX (14)",def:"Indice de 0 à 100 de la force d'une tendance sur 14 séances, quel qu'en soit le sens ; +DI et −DI comparent les poussées à la hausse et à la baisse."},
   volatilite:{g:"risque",terme:"Volatilité annualisée",def:"Écart-type des variations quotidiennes de l'année écoulée, ramené à un an de 250 séances : l'ampleur habituelle des mouvements du cours."},
   beta:{g:"risque",terme:"Bêta",def:"Sensibilité du titre au MASI sur l'année écoulée : à 1, il a varié en moyenne comme l'indice ; au-dessus de 1, davantage."},
@@ -2648,6 +2656,7 @@ const StockChart=({r})=>{
      change, c'est l'INDICE logique de l'axe — légende, clic Fibonacci, vue
      de départ et figures passent donc par `axe`, jamais par l'indice de
      bougie. */
+  const volDepuis=volumesDepuis(r);
   const suspJours=useMemo(()=>{
     if(!liveCandles||liveCandles.length<5)return [];
     const jours=JOURS_PERIODE[rangeMap[period]];
@@ -2736,7 +2745,7 @@ const StockChart=({r})=>{
     chartMain.current=main;
     const vol=main.addHistogramSeries({priceScaleId:"vol",priceFormat:{type:"custom",formatter:fmtVolFR,minMove:1},priceLineVisible:false,lastValueVisible:false});
     main.priceScale("vol").applyOptions({scaleMargins:{top:0.82,bottom:0},visible:false});
-    vol.setData(candles.map(c=>({time:toDate(c.x),value:c.vol||0,color:c.y[3]>=c.y[0]?"#00e5a066":"#ff4f5a66"})));
+    vol.setData(candles.map(c=>toDate(c.x)<volDepuis?{time:toDate(c.x)}:({time:toDate(c.x),value:c.vol||0,color:c.y[3]>=c.y[0]?"#00e5a066":"#ff4f5a66"})));
     const cs=main.addCandlestickSeries({upColor:"#00e5a0",downColor:"#ff4f5a",borderUpColor:"#00e5a0",borderDownColor:"#ff4f5a",wickUpColor:"#00e5a0",wickDownColor:"#ff4f5a",priceLineVisible:true,priceLineStyle:LW.LineStyle.Dotted,lastValueVisible:true});
     cs.setData(lwData);
     // Bande grise des séances de suspension, sur une échelle cachée : elle
@@ -2789,7 +2798,7 @@ const StockChart=({r})=>{
         `<div><b style="color:#fff;font-size:13px">${tk(r)}</b> <span style="color:#8892a4">${r.name?"· "+r.name:""} · J · ${dateFR(d.time)}${candles[k].live&&getMarketStatus().isOpen&&d.time===maroc().toISOString().slice(0,10)?" · en séance":""}</span></div>`+
         `<div>${lab("O")} ${val(d.open)}&nbsp; ${lab("H")} ${val(d.high)}&nbsp; ${lab("B")} ${val(d.low)}&nbsp; ${lab(enSeance?"Dernier":"C")} ${val(d.close)}`+
         (dv!=null?`&nbsp; <span style="color:${cv}">${dv>=0?"+":""}${fmtPrixFR(dv)} (${dp>=0?"+":""}${dp.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})} %)</span>`:"")+`</div>`+
-        `<div>${lab("Vol")} <span style="color:${col}">${fmtVolFR(v)}</span></div>`+
+        `<div>${lab("Vol")} ${d.time<volDepuis?`<span style="color:#8892a4">non affiché</span>`:`<span style="color:${col}">${fmtVolFR(v)}</span>`}</div>`+
         (enSeance?`<div class="legende-cours" style="color:${TONS_ETAT[lc.etat]}">${lc.texte}</div>`:"");
     };
     legende(iDerAxe);
@@ -2854,7 +2863,7 @@ const StockChart=({r})=>{
       series.current=null;
       [chartMain,chartMacd].forEach(ref=>{if(ref.current){ref.current.remove();ref.current=null;}});
     };
-  },[sym,period,liveCandles,etat,plein,axe,suspJours]);
+  },[sym,period,liveCandles,etat,plein,axe,suspJours,volDepuis]);
 
   /* Supports et résistances calculés UNE fois par série, en dehors de l'effet :
      les lignes de prix et la légende sous le graphique lisent le même résultat.
@@ -2989,6 +2998,7 @@ const StockChart=({r})=>{
         <div ref={refMain}/>
         <div ref={refTooltip} style={{position:"absolute",top:6,left:8,right:70,pointerEvents:"none",zIndex:3,fontSize:12,lineHeight:1.45,textShadow:"0 0 4px #0d1829",overflow:"hidden"}}/>
       </div>
+      {etat==="ok"&&liveCandles&&liveCandles.some(c=>toDate(c.x)<volDepuis)&&<div data-volumes="ecartes" style={{fontSize:11,color:"#8892a4",marginTop:2}}>Volumes non affichés avant le {dateFR(volDepuis)} : ces chiffres n'étaient pas des nombres de titres vérifiés.</div>}
       <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginTop:2}}>MACD (12,26,9) · <span style={{color:"#4db8ff"}}>MACD</span> · <span style={{color:"#ffd740"}}>Signal</span></div>
       <div ref={refMacd}/>
       {showSR&&etat==="ok"&&<LegendeSR sr={sr} candles={liveCandles} period={period}/>}
@@ -5841,15 +5851,14 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                     )}
                   </div>
                 )}
-                {/* OBV + ADX depuis candles OHLCV longues */}
-                {(r.obv!=null||r.adx!=null)&&(
+                {/* OBV sur 20 séances + ADX, depuis les chandelles longues */}
+                {(r.obv_20||r.adx!=null)&&(
                   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:5,marginTop:6}}>
-                    {r.obv!=null&&(
+                    {r.obv_20&&(
                       <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                        <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="obv">OBV</Terme></div>
-                        {/* Masqué le 29/12/2026 : des volumes de 2023 ne sont pas des titres. */}
-                        <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>masqué</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>volumes de 2023 à vérifier</div>
+                        <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="obv">OBV</Terme> sur 20 séances</div>
+                        <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>{obvTitres(r.obv_20)}</div>
+                        <div style={{fontSize:11,color:"#8892a4"}}>{obvPhrase(r.obv_20,muet)}</div>
                       </div>
                     )}
                     {r.adx!=null&&(
@@ -6526,7 +6535,7 @@ function App(){
           bear:t.bear,base:t.base,bull:t.bull,upside:t.upside,flags:t.flags,alertes:t.alertes,ratios_publies:t.ratios_publies,risque:t.risque,score_bvc:t.score_bvc,
           /* 09/11/2026 : « Dernier semestre » et « À savoir » de la fiche. */
           comptes_s1:t.comptes_s1,trimestre:t.trimestre,a_savoir:t.a_savoir,ratios_devise:t.ratios_devise,
-          obv:t.obv,adx:t.adx,adx_pdi:t.adx_pdi,adx_mdi:t.adx_mdi,
+          obv_20:t.obv_20,volumes_ecartes:t.volumes_ecartes,adx:t.adx,adx_pdi:t.adx_pdi,adx_mdi:t.adx_mdi,
           /* ⚠️ DEUX CHAMPS CALCULÉS QUI N'ARRIVAIENT PAS JUSQU'ICI — 25/09.
              `rang_secteur`, publié le 24/09, et `niveaux`, le 25/09 : les
              deux composants d'affichage existaient, les données ne leur

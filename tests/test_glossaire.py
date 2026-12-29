@@ -87,7 +87,7 @@ EXIGES = {
     "MA20/50/200": ("mm", "200 dernières clôtures"),
     "MACD": ("macd", "12 et 26"),
     "Bollinger": ("bollinger", "deux écarts-types"),
-    "OBV": ("obv", "cumul des volumes"),
+    "OBV": ("obv", "20 dernières séances"),
     "couv.": ("couv", "dénominateur"),
     "~hist": ("hist", "15 séances"),
     "OPA": ("opa", "visa AMMC"),

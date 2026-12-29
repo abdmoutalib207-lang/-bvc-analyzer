@@ -1829,3 +1829,14 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   lisait qu'ADH. Sa première figure a fini par commencer après : figures refusées, restées au 28/12.
 - **Règle** : un test qui relit une donnée publiée prend sa date DANS cette donnée, et lit tous les titres.
 - **Contrôle** : rejoué sur dix séances, du 31/03 au 28/12/2026.
+
+## Famille 58 — Une colonne « volume » qui change d'unité en cours de série (29/12/2026, lot 3)
+
+- **Ce qui s'est passé** : jusqu'au 22/09 ou au 03/10/2023, 29 titres portent un montant en dirhams (ou le cours
+  recopié) dans une colonne qui compte ensuite des titres. Écrasait les barres du graphique, faussait l'OBV
+  (IAM « −426 562 349 ») et, par un seuil COMMUN à tout le marché, trois fréquences publiées.
+- **Règle** : une série se vérifie dans son UNITÉ avant d'être additionnée ; un raccord entre deux sources se
+  juge titre par titre, sur pièce (la date de l'export), pas par une date unique. TGCC était bon, il est gardé.
+- **Piège** : un volume faux sur 29 titres change la mesure des autres dès qu'un seuil ou un calendrier est
+  calculé sur tout le marché.
+- **Garde** : `tests/test_volumes_lisibles.py` (OBV recalculé à part, barres dessinées, contre-épreuve).

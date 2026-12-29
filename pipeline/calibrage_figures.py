@@ -56,6 +56,7 @@ from calibrage_signaux import _dividendes, _masi  # noqa: E402
 from technical.figures import figures, indicateurs  # noqa: E402
 from technical.lignes import gaps, lignes  # noqa: E402
 from technical.regles_strictes import VOLUME_SEUIL_INFO, ratio_volume  # noqa: E402
+from volumes_lisibles import en_titres  # noqa: E402
 
 # Injectés par `main()` ou par l'appelant (`frequences.py` pose `FIN`), AVANT la
 # création du Pool. None = tout / règles les plus récentes.
@@ -88,7 +89,8 @@ def _evenements(t: str) -> list[dict]:
             div[k[0]] += e["montant_ajuste_split"]
     tr = ((c + div) / c.shift(1)).fillna(1.0).cumprod().values
     masi = _masi().reindex(df["date"]).values
-    montant = (c * df["v"]).where(df["v"] > 0).rolling(60, min_periods=10).median().values
+    # Un montant ne se calcule que sur des titres (pipeline/volumes_lisibles.py).
+    montant = (c * df["v"]).where((df["v"] > 0) & np.array(en_titres(t, b))).rolling(60, min_periods=10).median().values
     ech = df.index[df["v"] > 0].to_numpy()
     ce = c.values[ech]
     oe, he, le = (df[k].astype(float).values[ech] for k in ("o", "h", "l"))

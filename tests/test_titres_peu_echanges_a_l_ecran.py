@@ -18,6 +18,7 @@ import pytest
 
 from pipeline.risque import calendrier_seances
 from pipeline.technique_fiable import SEUIL_DH, echanges_recents
+from pipeline.volumes_lisibles import obv_recent, volumes_ecartes
 
 RACINE = Path(__file__).resolve().parent.parent
 INDEX = (RACINE / "index.html").read_text(encoding="utf-8")
@@ -75,14 +76,16 @@ def _rendre(titres, codes=None):
 
 @pytest.fixture(scope="module")
 def titres():
-    """data.json, complété de `echanges_60` si le moteur n'a pas encore tourné."""
+    """data.json, complété de `echanges_60` et `obv_20` si le moteur n'a pas encore tourné."""
     series = {}
     for t in TITRES:
         f = RACINE / "pipeline" / "candles" / f"{t['symbol']}.json"
         b = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
         series[t["symbol"]] = b if isinstance(b, list) else []
     cal = calendrier_seances(series)
-    return [{**t, "echanges_60": t.get("echanges_60") or echanges_recents(series[t["symbol"]], cal)}
+    return [{**t, "echanges_60": t.get("echanges_60") or echanges_recents(series[t["symbol"]], cal),
+             "obv_20": t["obv_20"] if "obv_20" in t else obv_recent(
+                 t["symbol"], series[t["symbol"]], cal, volumes_ecartes(t["symbol"], series[t["symbol"]]))}
             for t in TITRES]
 
 
@@ -164,11 +167,32 @@ def test_un_dernier_echange_ancien_porte_sa_date(titres, ecran):
         assert (attendu in x) if attendu else ("Dernier échange" not in x), (t["symbol"], der)
 
 
-def test_l_obv_est_masque_partout_et_l_ecran_le_dit(titres, ecran):
+def test_l_obv_dit_un_nombre_de_titres_sur_vingt_seances(titres, ecran):
+    """Lot 3 : le nombre, son unité, sa fenêtre ; une phrase sur le signe pour un
+    titre lisible, la seule définition pour les autres. Rien si rien n'est calculé."""
+    vus = {"hausse": 0, "baisse": 0, "muet": 0}
     for t in titres:
-        if t.get("obv") is not None:
-            assert "OBV masqué volumes de 2023 à vérifier" in ecran[t["symbol"]], t["symbol"]
-    assert "cumul positif" not in " ".join(ecran.values()) and "r.obv/1000" not in SOURCE
+        o, x = t["obv_20"], ecran[t["symbol"]]
+        if not o:
+            assert "OBV" not in x, t["symbol"]
+            continue
+        m = re.search(r"OBV sur 20 séances ([+−]?)([\d ]+) titres? (.*?)(?= ADX| RSI|$)", x)
+        assert m, (t["symbol"], x[:300])
+        assert int(m[2].replace(" ", "")) == abs(o["titres"]), t["symbol"]
+        assert m[1] == ("+" if o["titres"] > 0 else "−" if o["titres"] < 0 else ""), t["symbol"]
+        if _muet(t):
+            attendu, cle = "jours de hausse moins jours de baisse", "muet"
+        elif o["titres"] == 0:
+            attendu, cle = "autant les jours de hausse que de baisse", None
+        else:
+            cle, autre = ("hausse", "baisse") if o["titres"] > 0 else ("baisse", "hausse")
+            attendu = f"plus de titres échangés les jours de {cle} que de {autre}"
+        assert m[3].strip().startswith(attendu), (t["symbol"], m[3])
+        if cle:
+            vus[cle] += 1
+    assert vus["muet"] >= 10 and vus["hausse"] + vus["baisse"] >= 10
+    tout = " ".join(ecran.values())
+    assert "cumul positif" not in tout and "cumul négatif" not in tout and "masqué" not in tout
 
 
 def test_les_champs_arrivent_jusqu_a_la_fiche():

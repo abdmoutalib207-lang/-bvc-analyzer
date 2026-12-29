@@ -162,7 +162,7 @@ def test_le_macd_dit_sa_position_par_rapport_a_sa_moyenne():
 
 def test_les_valeurs_restent_affichees():
     z = _zones_fiche()["tuiles MACD, STOCH, OBV, ADX"]
-    for v in ("{r.macd!=null?fmt(r.macd):\"\"}", "{r.stoch_k?.toFixed(0)}", "masqué",
+    for v in ("{r.macd!=null?fmt(r.macd):\"\"}", "{r.stoch_k?.toFixed(0)}", "{obvTitres(r.obv_20)}",
               "zoneStoch(r.stoch_k)}", "positionMACD(r.macd,r.macd_signal)}"):
         assert v in z, v
     j = _zones_fiche()["jauge RSI"]
