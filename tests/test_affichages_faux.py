@@ -60,7 +60,7 @@ def test_stochastique_dit_la_zone_dans_le_bon_sens():
 
 def test_stochastique_sans_vocabulaire_interpretatif():
     assert 'r.stoch_k>80?"survente"' not in ECRAN
-    assert "{zoneStoch(r.stoch_k)}" in _composant("Detail")
+    assert "zoneStoch(r.stoch_k)}" in _composant("Detail")
     ligne = next(l for l in ECRAN.splitlines() if l.startswith("const zoneStoch="))
     assert "survente" not in ligne and "surachat" not in ligne
 

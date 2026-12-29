@@ -17,7 +17,7 @@ historique** — cela recréerait une référence exposée.
 | Lot | Contenu | État |
 |---|---|---|
 | 1 Courbes | calcul sur toute la série, 5J = 5 séances, Bollinger /20, CMT | fait, #512 en ligne ; garde du moteur adaptée : PR #513 |
-| 2 Titres non lisibles | avertissement et séances échangées en tête, pas de « tendance », date sur chaque indicateur, OBV masqué | à faire |
+| 2 Titres non lisibles | avertissement et séances échangées en tête, pas de « tendance », date du dernier échange, OBV masqué | PR #514, attend le contrôle |
 | 3 Volumes de 2023 | écartés de l'affichage et de l'OBV, dit à l'écran, jamais réécrits ; OBV en variation sur 20 séances | à faire |
 | 4 Niveaux | signe des distances, pas de bornes pour un titre suspendu, pivots de la dernière séance close | à faire |
 | 5 Périodes et Fibonacci | Watec tracé, message quand une courbe est vide, points 0 et 1 selon le mouvement (sens inchangé) | à faire |

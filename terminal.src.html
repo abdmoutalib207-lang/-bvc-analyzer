@@ -1346,6 +1346,30 @@ const zoneRSI=v=>v==null||!isFinite(v)?"":v>70?"AU-DESSUS DE 70":v<30?"SOUS 30":
    « haussier » n'exigeait pas seulement d'être au-dessus. Écrit court : la
    tuile fait 52 px de large à 390 px, « au-dessous de sa moyenne » y
    prenait quatre lignes (mesuré au navigateur, SMI). */
+/* Titres peu échangés (29/12/2026) : quand la technique n'est pas lisible, les
+   chiffres restent et AUCUN mot ne les interprète ; la phrase dit pourquoi. */
+const techniqueMuette=r=>!!(r.technique_neutralise||(r._meta||{}).suspendu);
+/* Seuil de pipeline/technique_fiable.py (SEUIL_DH), comparé par le test. Le nombre
+   de séances n'est écrit que s'il explique : un titre échangé 60 fois sur 60 est
+   peu liquide par le MONTANT (contrôle du 29/12/2026). */
+const SEUIL_LIQUIDE_DH=125947;
+const montantRond=dh=>{const p=dh>=1e4?1e3:dh>=1e3?100:10;return montantEntier(Math.min(Math.round(dh/p)*p,Math.floor(SEUIL_LIQUIDE_DH/1e3)*1e3));};
+const phraseTechnique=(r,seance)=>{
+  const neu=r.technique_neutralise,e=r.echanges_60,m=r._meta||{},p=[],pl=n=>n>1?"s":"";
+  const chiffres=[r.macd,r.adx,r.stoch_k,r.rsi].some(x=>x!=null);
+  const sans=chiffres?"Les chiffres sont donnés sans lecture.":"Aucun indicateur n'est calculé.";
+  if(m.suspendu)p.push("Titre suspendu.",sans);
+  else if(neu){
+    const court=/^(historique|aucune)/.test(neu.motif||"");
+    p.push(court?`${neu.motif[0].toUpperCase()+neu.motif.slice(1)}.`:`Indicateurs non lisibles : titre ${neu.motif||"peu échangé"}.`);
+    if(neu.montant_median_dh<SEUIL_LIQUIDE_DH)p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), sous le seuil de ${montantEntier(Math.round(SEUIL_LIQUIDE_DH/1e3)*1e3)}.`);
+    if(e&&e.sur>0&&!court&&e.n*6<e.sur*5)p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
+    p.push(sans);
+  }
+  const der=(e&&e.dernier)||m.prix_asof;
+  if(der&&seance&&der<seance)p.push(`Dernier échange le ${jjmmaaaa(der)}${chiffres?" : tout est calculé à cette date":""}.`);
+  return p.join(" ").replace(/(\d) (?=\d{3}\b|DH)/g,"$1\u00a0");   // un montant ne se coupe pas
+};
 const positionMACD=(m,s)=>m==null||s==null||!isFinite(m)||!isFinite(s)?"":m>s?"> sa moyenne":m<s?"< sa moyenne":"= sa moyenne";
 /* - Bandeau : une variation nulle s'écrivait « —0.00% », qui se lit −0,00 %
      (8 titres le 19/11 : ARD, INV, MOX…). Zéro n'a pas de flèche. */
@@ -1899,7 +1923,7 @@ function CompanyLogo({sym,logo,sector,size=32}){
   );
 }
 
-const RSIGauge=({value,asof})=>{
+const RSIGauge=({value,asof,muet})=>{
   /* ⚠️ UN RSI ABSENT N'EST PAS UN RSI DE 50 — 29/09/2026. `value||50`
      dessinait une jauge « NEUTRE » pour un titre sans historique, et
      transformait au passage un vrai RSI de 0 en 50. */
@@ -1914,7 +1938,7 @@ const RSIGauge=({value,asof})=>{
      qu'il mesure est dans le glossaire (« RSI (14) », sous la jauge). */
   const v=Math.min(100,Math.max(0,value));
   const color=RSI_JAUGE;
-  const label=zoneRSI(v);
+  const label=muet?"":zoneRSI(v);
   const a=-Math.PI+Math.PI*(v/100);
   const cx=60,cy=58,r=44;
   const ex=cx+r*Math.cos(a),ey=cy+r*Math.sin(a);
@@ -1922,7 +1946,7 @@ const RSIGauge=({value,asof})=>{
     return <line key={s} x1={cx+(r-7)*Math.cos(b)} y1={cy+(r-7)*Math.sin(b)} x2={cx+(r+7)*Math.cos(b)} y2={cy+(r+7)*Math.sin(b)} stroke="#8892a4" strokeWidth="1.5"/>;};
   return(
     <div style={{textAlign:"center"}}>
-      <svg width="120" height="70" viewBox="0 0 120 75" role="img" aria-label={`RSI sur 14 séances : ${v.toFixed(0)}, ${label}`}>
+      <svg width="120" height="70" viewBox="0 0 120 75" role="img" aria-label={`RSI sur 14 séances : ${v.toFixed(0)}${label?`, ${label}`:""}`}>
         <path d={`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}`} fill="none" stroke="#1a2540" strokeWidth="10" strokeLinecap="round"/>
         <path d={`M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${ex} ${ey}`} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round"/>
         {[30,70].map(seuil)}
@@ -2094,12 +2118,14 @@ const SignauxTechniques=({r})=>{
       <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",marginBottom:8}}>
         <span style={{fontSize:11,color:"#8892a4",letterSpacing:1,textTransform:"uppercase"}}>Signaux techniques</span>
         <span style={{fontSize:11,color:"#ffd740",border:"1px solid rgba(255,215,64,.4)",borderRadius:3,padding:"1px 6px"}}>EN ESSAI · n'entre pas dans le Score BVC</span>
-        {reg&&<span title={`MASI ${reg.masi_sur_ma200?"au-dessus":"au-dessous"} de sa moyenne 200 séances · ${reg.part_titres_liquides_sur_ma200!=null?Math.round(reg.part_titres_liquides_sur_ma200*100)+" % des titres liquides au-dessus de la leur":"largeur inconnue"}`}
+        {reg&&!techniqueMuette(r)&&<span title={`MASI ${reg.masi_sur_ma200?"au-dessus":"au-dessous"} de sa moyenne 200 séances · ${reg.part_titres_liquides_sur_ma200!=null?Math.round(reg.part_titres_liquides_sur_ma200*100)+" % des titres liquides au-dessus de la leur":"largeur inconnue"}`}
           style={{marginLeft:"auto",fontSize:11,fontWeight:700,color:"#c8d3e8"}}>
           Marché {reg.tendance?"EN TENDANCE":"HORS TENDANCE"}</span>}
       </div>
       {neu?(
         <div style={{fontSize:12,color:"#8892a4"}}>Technique non lisible sur ce titre ({neu.motif}) : avec si peu d'échanges, le graphique mesure surtout le bruit de la cotation.</div>
+      ):(r._meta||{}).suspendu?(
+        <div style={{fontSize:12,color:"#8892a4"}}>Titre suspendu : aucun signal n'est lu.</div>
       ):!v2?(
         <div style={{fontSize:12,color:"#8892a4"}}>Pas assez d'historique pour lire les signaux.</div>
       ):(<>
@@ -5674,7 +5700,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
   const r=rows.find(x=>(x.symbol||x.ticker)===sel)||rows[0];
   const price=r.price||r.prix;
   const sym=r.symbol||r.ticker;
-  const rsiVal=r.rsi??r.rsi14??null;
+  const rsiVal=r.rsi??r.rsi14??null, muet=techniqueMuette(r);
   const etats=useEtats(sym),semestre=feSemestre(r,etats),deux=fePerimetres(r,etats);   // fiche_essentiel.js
   /* Dernière séance cotée : la plus récente des dates de cours publiées. */
   const seance=useMemo(()=>rows.reduce((a,x)=>{const d=meta(x).asof;return d&&d>a?d:a;},""),[rows]);
@@ -5685,6 +5711,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
      du classement, la trier en place la réordonnerait aussi dans l'onglet
      CLASSEMENT. Le tri porte sur le code AFFICHÉ (`tk`), pas sur le symbole
      interne, sinon l'œil ne suit pas. */
+  const phraseTech=phraseTechnique(r,seance);
   const visRows=(detSearch.trim()
     ? rows.filter(d=>{const q=detSearch.trim().toUpperCase();return (d.symbol||d.ticker||"").includes(q)||tk(d).includes(q)||(d.name||"").toUpperCase().includes(q);})
     : [...rows]).sort((a,b)=>tk(a).localeCompare(tk(b)));
@@ -5781,12 +5808,13 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           {/* Chart */}
           {!tel&&graphique}
 
-          <Pli titre="Indicateurs techniques et niveaux">
+          <Pli titre="Indicateurs techniques et niveaux" resume={muet?((r._meta||{}).suspendu?"titre suspendu":"non lisibles"):null}>
           {/* RSI */}
           <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
+            <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginBottom:6,textTransform:"uppercase"}}>Indicateurs Techniques</div>
+            {phraseTech&&<div data-technique="phrase" style={{fontSize:13,lineHeight:1.5,color:"#c8d3e8",background:"#0a1220",borderLeft:"3px solid #4db8ff",borderRadius:4,padding:"8px 10px",marginBottom:8}}>{phraseTech}</div>}
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
               <div>
-                <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginBottom:6,textTransform:"uppercase"}}>Indicateurs Techniques</div>
                 {/* Indicateurs avancés si disponibles dans data.json */}
                 {(r.macd!=null||r.bb_upper!=null||r.stoch_k!=null)&&(
                   <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:5,marginTop:6}}>
@@ -5794,7 +5822,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                       <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
                         <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="macd">MACD</Terme></div>
                         <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>{r.macd>0?"+":""}{r.macd!=null?fmt(r.macd):""}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{positionMACD(r.macd,r.macd_signal)}</div>
+                        <div style={{fontSize:11,color:"#8892a4"}}>{muet?"":positionMACD(r.macd,r.macd_signal)}</div>
                       </div>
                     )}
                     {r.bb_upper!=null&&(
@@ -5808,7 +5836,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                       <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
                         <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="stoch">STOCH</Terme></div>
                         <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>{r.stoch_k?.toFixed(0)}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{zoneStoch(r.stoch_k)}</div>
+                        <div style={{fontSize:11,color:"#8892a4"}}>{muet?"":zoneStoch(r.stoch_k)}</div>
                       </div>
                     )}
                   </div>
@@ -5819,21 +5847,22 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                     {r.obv!=null&&(
                       <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
                         <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="obv">OBV</Terme></div>
-                        <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>{r.obv>0?"+":""}{(r.obv/1000).toFixed(0)}K</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{r.obv>0?"cumul positif":"cumul négatif"}</div>
+                        {/* Masqué le 29/12/2026 : des volumes de 2023 ne sont pas des titres. */}
+                        <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>masqué</div>
+                        <div style={{fontSize:11,color:"#8892a4"}}>volumes de 2023 à vérifier</div>
                       </div>
                     )}
                     {r.adx!=null&&(
                       <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
                         <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="adx">ADX(14)</Terme></div>
-                        <div style={{fontSize:11,color:r.adx>25?"#ffd740":"#8892a4",fontWeight:700}}>{r.adx?.toFixed(0)}{r.adx_pdi!=null?` +${r.adx_pdi?.toFixed(0)}`:""}{r.adx_mdi!=null?`/-${r.adx_mdi?.toFixed(0)}`:""}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{r.adx>40?"tendance forte":r.adx>25?"tendance":r.adx>20?"émergente":"range"}{r.adx_pdi>r.adx_mdi?" ▲":" ▼"}</div>
+                        <div style={{fontSize:11,color:muet?"#c8d3e8":r.adx>25?"#ffd740":"#8892a4",fontWeight:700}}>{r.adx?.toFixed(0)}{r.adx_pdi!=null?` +${r.adx_pdi?.toFixed(0)}`:""}{r.adx_mdi!=null?`/-${r.adx_mdi?.toFixed(0)}`:""}</div>
+                        <div style={{fontSize:11,color:"#8892a4"}}>{muet?"":(r.adx>40?"tendance forte":r.adx>25?"tendance":r.adx>20?"émergente":"range")+(r.adx_pdi>r.adx_mdi?" ▲":" ▼")}</div>
                       </div>
                     )}
                   </div>
                 )}
               </div>
-              <RSIGauge value={rsiVal} asof={meta(r).asof}/>
+              <RSIGauge value={rsiVal} asof={meta(r).asof} muet={muet}/>
             </div>
           </div>
           {r.niveaux&&<div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
@@ -6523,7 +6552,7 @@ function App(){
           echange_dh:t.echange_dh, seuil_bas:t.seuil_bas, seuil_haut:t.seuil_haut,
           /* Calibrage technique, 03/10/2026 : nouveau pilier EN ESSAI (mode
              ombre) et motif de neutralisation de l'ancien. */
-          score_tech_v2:t.score_tech_v2, technique_neutralise:t.technique_neutralise
+          score_tech_v2:t.score_tech_v2, technique_neutralise:t.technique_neutralise, echanges_60:t.echanges_60
         };});
         REGIME_TECH=d.regime_technique||null;
         mergeLive(m,true);

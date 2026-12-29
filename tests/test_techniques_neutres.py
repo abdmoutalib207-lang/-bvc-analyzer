@@ -162,11 +162,11 @@ def test_le_macd_dit_sa_position_par_rapport_a_sa_moyenne():
 
 def test_les_valeurs_restent_affichees():
     z = _zones_fiche()["tuiles MACD, STOCH, OBV, ADX"]
-    for v in ("{r.macd!=null?fmt(r.macd):\"\"}", "{r.stoch_k?.toFixed(0)}", "{(r.obv/1000).toFixed(0)}K",
-              "{zoneStoch(r.stoch_k)}", "{positionMACD(r.macd,r.macd_signal)}"):
+    for v in ("{r.macd!=null?fmt(r.macd):\"\"}", "{r.stoch_k?.toFixed(0)}", "masqué",
+              "zoneStoch(r.stoch_k)}", "positionMACD(r.macd,r.macd_signal)}"):
         assert v in z, v
     j = _zones_fiche()["jauge RSI"]
-    assert "{v.toFixed(0)}" in j and "{label}" in j and "const label=zoneRSI(v);" in j
+    assert "{v.toFixed(0)}" in j and "{label}" in j and "const label=muet?\"\":zoneRSI(v);" in j
     assert "[30,70].map(seuil)" in j            # les seuils sont tracés, pas peints
 
 
