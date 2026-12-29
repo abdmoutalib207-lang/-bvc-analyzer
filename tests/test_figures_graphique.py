@@ -611,26 +611,38 @@ console.log(JSON.stringify(r));
 
 
 def test_un_clic_dans_la_legende_met_l_element_en_evidence():
-    sortie = _node(_harnais("""
-const v=FP.titres.ADH,dates=[];
-for(let d=new Date('2026-01-02');d<=new Date('2026-10-21');d.setDate(d.getDate()+1))dates.push(d.toISOString().slice(0,10));
-const el=figElements(v,dates[0],{fig:true,tend:true,gap:true});
-const id=el.pris[0][2],f=figFormes(el.pris,dates,v,id);
-console.log(JSON.stringify({id,vu:f.filter(x=>x.id===id).map(x=>[x.k,x.al]),autres:f.filter(x=>x.id!==id).map(x=>[x.k,x.al])}));
+    """Sur chaque titre qui porte au moins deux éléments, l'axe allant jusqu'à la
+    dernière séance du fichier publié.
+
+    ⚠️ 29/12/2026 : l'axe s'arrêtait au 21/10/2026, écrit en dur, et le test ne
+    lisait qu'ADH. Le jour où sa première figure a commencé après cette date,
+    rien n'était dessiné : les figures régénérées ont été refusées et le site
+    est resté à celles du 28/12."""
+    sorties = _node(_harnais("""
+const fin=FP.derniere_seance_du_marche,dates=[],out={};
+const d=new Date(fin);d.setFullYear(d.getFullYear()-1);
+for(;d<=new Date(fin);d.setDate(d.getDate()+1))dates.push(d.toISOString().slice(0,10));
+for(const [t,v] of Object.entries(FP.titres)){
+  const el=figElements(v,dates[0],{fig:true,tend:true,gap:true});if(el.pris.length<2)continue;
+  const id=el.pris[0][2],f=figFormes(el.pris,dates,v,id);
+  out[t]={id,vu:f.filter(x=>x.id===id).map(x=>[x.k,x.al]),autres:f.filter(x=>x.id!==id).map(x=>[x.k,x.al])};}
+console.log(JSON.stringify(out));
 """))
-    # ⚠️ 03/11/2026 — le remplissage d'une figure (`aire`) est volontairement
-    # pâle (0,1) même mis en évidence : il ne se compare pas aux traits. Le
-    # comparer faisait échouer le test dès que la première figure d'ADH
-    # portait une aire — arrivé à la régénération du soir du 02/11, ce qui a
-    # bloqué tous les passages du soir.
-    vu = [al for k, al in sortie["vu"] if k != "aire"]
-    autres = [al for k, al in sortie["autres"]]
-    assert vu and autres and max(autres) < min(vu), sortie
-    # Et une aire mise en évidence reste plus visible qu'une aire éteinte.
-    aires_vu = [al for k, al in sortie["vu"] if k == "aire"]
-    aires_autres = [al for k, al in sortie["autres"] if k == "aire"]
-    if aires_vu and aires_autres:
-        assert max(aires_autres) < min(aires_vu), sortie
+    assert len(sorties) >= 10, sorted(sorties)      # sinon le contrôle ne contrôle rien
+    for t, sortie in sorties.items():
+        # ⚠️ 03/11/2026 — le remplissage d'une figure (`aire`) est volontairement
+        # pâle (0,1) même mis en évidence : il ne se compare pas aux traits. Le
+        # comparer faisait échouer le test dès que la première figure d'ADH
+        # portait une aire — arrivé à la régénération du soir du 02/11, ce qui a
+        # bloqué tous les passages du soir.
+        vu = [al for k, al in sortie["vu"] if k != "aire"]
+        autres = [al for k, al in sortie["autres"]]
+        assert vu and autres and max(autres) < min(vu), (t, sortie)
+        # Et une aire mise en évidence reste plus visible qu'une aire éteinte.
+        aires_vu = [al for k, al in sortie["vu"] if k == "aire"]
+        aires_autres = [al for k, al in sortie["autres"] if k == "aire"]
+        if aires_vu and aires_autres:
+            assert max(aires_autres) < min(aires_vu), (t, sortie)
     leg = _entre(_source(), "const LegendeFigures=", "const StockChart=")
     assert "onClick={()=>choisir&&choisir(id)}" in leg and "aria-pressed" in leg
 
