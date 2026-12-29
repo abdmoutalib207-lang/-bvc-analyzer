@@ -1839,4 +1839,7 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   de nature.
 - **Règle** : un seuil d'entrée dans un cache vit dans UNE fonction, par laquelle passent toutes les entrées ; et
   un rejeu se compare entre premier et second passage, pas seulement entre avant et après.
+- **Piège du correctif** : ranger ces séries ailleurs a d'abord fait lire au score descriptif le fichier de la
+  veille ; suite et CI vertes, mais la garde refusait de publier. Seul le rejeu complet, avec une bougie nouvelle, l'a
+  vu : le faire AVANT d'ouvrir la PR.
 - **Garde** : `tests/test_serie_courte_du_jour.py`.

@@ -4393,6 +4393,18 @@ def _ranger_serie(sym: str, serie: list, longues: dict, courtes: dict) -> None:
         courtes[sym] = serie
 
 
+def _serie_entiere(sym: str, longues: dict, courtes: dict) -> list:
+    """Toutes les bougies d'un titre, même moins de 20, séance du jour comprise.
+
+    ⚠️ La série courte vient d'abord de `courtes`, jamais du fichier : pendant un
+    passage, le fichier n'a pas encore la bougie du jour. Le lire publiait un score
+    descriptif « cours en désaccord avec la dernière clôture », que la garde refuse.
+    """
+    if longues.get(sym) is not None:
+        return longues[sym].to_dict("records")
+    return list(courtes.get(sym) or [])
+
+
 def non_comparable(tech_nf) -> dict | None:
     """Règle A (27/10/2026, accord R8) : le bloc `_meta.non_comparable`, ou None.
 
@@ -5823,16 +5835,9 @@ def run(dry_run=False, push=False, token=""):
     # JET ENERGY, introduite le 16/11, en a une. Le score se calculait alors
     # sans aucune bougie (« cours en désaccord avec la dernière clôture ») et
     # le contrôle, qui relit le fichier, trouvait un autre résultat. Même
-    # série des deux côtés : le fichier, quand le cache ne l'a pas.
+    # série des deux côtés : `_series_courtes`, quand le cache ne l'a pas.
     def _bougies_du_score(s):
-        if _candles_cache.get(s) is not None:
-            return _candles_cache[s].to_dict("records")
-        f = Path(__file__).parent / "pipeline" / "candles" / f"{s}.json"
-        try:
-            brut = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
-        except (OSError, ValueError):
-            return []
-        return brut if isinstance(brut, list) else []
+        return _serie_entiere(s, _candles_cache, _series_courtes)
 
     # Lot 2, 19/12/2026 (Ennakl) : PER, P/B et ROE dans la monnaie des comptes
     # (TND), au taux BCT daté (règle g, option 2). Champ `ratios_devise`,
