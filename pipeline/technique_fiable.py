@@ -65,3 +65,24 @@ def technique_non_fiable(bougies) -> dict | None:
         return None
     return {"motif": " et ".join(motifs), "montant_median_dh": round(median),
             "seances_plates": plates, "seances_echangees": len(ech)}
+
+
+FENETRE_ECHANGES = 60
+
+
+def echanges_recents(bougies, calendrier, fenetre: int = FENETRE_ECHANGES) -> dict | None:
+    """Sur combien des dernières séances du MARCHÉ ce titre s'est-il échangé ?
+
+    29/12/2026 : `seances_echangees` ci-dessus vaut 20 sur presque tous les titres
+    neutralisés (il compte 20 séances échangées, où qu'elles soient) ; il ne dit pas
+    qu'Auto Nejma s'est échangée 3 fois en 60 séances. `calendrier` : les séances du
+    marché, triées (`pipeline.risque.calendrier_seances`). Un titre coté depuis peu
+    se compte depuis sa première bougie. None si le titre n'a aucune bougie."""
+    lignes = [b for b in bougies or [] if b.get("d")]
+    if not lignes:
+        return None
+    echangees = {str(b["d"])[:10] for b in lignes if (b.get("v") or 0) > 0}
+    premiere = min(str(b["d"])[:10] for b in lignes)
+    seances = [d for d in list(calendrier)[-fenetre:] if d >= premiere]
+    return {"n": sum(d in echangees for d in seances), "sur": len(seances),
+            "dernier": max(echangees, default=None)}

@@ -1812,3 +1812,13 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   séance du jour qui s'ajoute, puis la garde entière. C'est le passage du lendemain matin.
 - **Garde** : tolérance limitée à `bandes_a_jour(entrée de main)`, au centime près ;
   `tests/test_serie_et_cache.py::test_la_tolerance_des_bandes_n_accepte_que_le_recalcul_exact`.
+
+## Famille 56 — Le moteur sait, l'écran ne le dit pas (29/12/2026, lot 2)
+
+- **Ce qui s'est passé** : 43 titres étaient marqués « technique non lisible » par le moteur ; la fiche le
+  disait dans un bloc replié et affichait au-dessus « tendance forte ▲ » (Auto Nejma, 3 séances sur 60).
+- **Règle** : une réserve du moteur s'affiche À CÔTÉ du chiffre qu'elle concerne, et retire les mots qui la
+  contredisent.
+- **Piège de mesure** : `#sym=SNA` ouvre Stokvis (code officiel de la Bourse), pas Sonasid. Un script qui
+  parcourt les fiches passe par `code_bvc` et contrôle le nom affiché.
+- **Garde** : `tests/test_titres_peu_echanges_a_l_ecran.py`, avec contrôle négatif.

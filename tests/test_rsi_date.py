@@ -12,8 +12,8 @@ SRC = (Path(__file__).resolve().parent.parent / "terminal.src.html").read_text(e
 
 
 def test_jauge_datee():
-    assert "const RSIGauge=({value,asof})=>" in SRC
-    assert "<RSIGauge value={rsiVal} asof={meta(r).asof}/>" in SRC
+    assert "const RSIGauge=({value,asof,muet})=>" in SRC
+    assert "<RSIGauge value={rsiVal} asof={meta(r).asof} muet={muet}/>" in SRC
 
 
 def test_ligne_graphique_datee():
