@@ -1822,3 +1822,10 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Piège de mesure** : `#sym=SNA` ouvre Stokvis (code officiel de la Bourse), pas Sonasid. Un script qui
   parcourt les fiches passe par `code_bvc` et contrôle le nom affiché.
 - **Garde** : `tests/test_titres_peu_echanges_a_l_ecran.py`, avec contrôle négatif.
+
+## Famille 57 — Une date écrite en dur dans un test qui bloque (29/12/2026)
+
+- **Ce qui s'est passé** : `test_un_clic_dans_la_legende…` dessinait sur un axe arrêté au 21/10/2026 et ne
+  lisait qu'ADH. Sa première figure a fini par commencer après : figures refusées, restées au 28/12.
+- **Règle** : un test qui relit une donnée publiée prend sa date DANS cette donnée, et lit tous les titres.
+- **Contrôle** : rejoué sur dix séances, du 31/03 au 28/12/2026.
