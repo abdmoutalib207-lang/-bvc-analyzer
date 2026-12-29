@@ -335,5 +335,17 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
   Les chiffres restent.
 - `echanges_60` (`{n, sur, dernier}`) vient du moteur (`pipeline/technique_fiable.py`). Aucun score ne le lit.
   `technique_neutralise.seances_echangees` ne convient pas : il plafonne à 20, où que soient ces séances.
-- OBV masqué sur tous les titres, et l'écran le dit, jusqu'au lot 3 (volumes de 2023 qui ne sont pas des titres).
+- OBV : voir § 13.
 - Garde : `tests/test_titres_peu_echanges_a_l_ecran.py`, qui exécute la fiche publiée sur les 83 titres.
+
+## § 13 — Volumes de 2023 et OBV (29/12/2026)
+
+- Avant l'export de l'opérateur (25/09 ou 04/10/2023 selon le titre), 29 titres portent des montants en
+  dirhams ou le cours recopié. Critère et preuve titre par titre : `pipeline/volumes_lisibles.py`.
+- `volumes_ecartes` (`{avant, n}`, ou nul) : aucune barre avant cette date, « non affiché » au survol, une ligne
+  sous le graphique. Champ absent : repli au 04/10/2023, la date la plus tardive.
+- `obv_20` (`{titres, seances, du, au}`) : titres échangés les jours de hausse moins ceux des jours de baisse, 20
+  séances du marché. Titre suspendu : arrêté à sa dernière séance. L'ancien champ `obv` n'est lu par aucun écran.
+- Les chandelles ne sont pas réécrites ; `c.vol` reste lu par les supports et résistances (lot 4).
+- Qui d'autre lit ces volumes : `docs/revue/VOLUMES_LECTEURS_2026-12-29.md`.
+- Garde : `tests/test_volumes_lisibles.py`.

@@ -1773,6 +1773,9 @@ const phraseTechnique = (r, seance) => {
   if (der && seance && der < seance) p.push(`Dernier échange le ${jjmmaaaa(der)}${chiffres ? " : tout est calculé à cette date" : ""}.`);
   return p.join(" ").replace(/(\d) (?=\d{3}\b|DH)/g, "$1\u00a0");
 };
+const obvTitres = o => `${o.titres > 0 ? "+" : o.titres < 0 ? "−" : ""}${Math.abs(o.titres).toLocaleString("fr-FR").replace(/[\s\u202f]/g, "\u00a0")}\u00a0titre${Math.abs(o.titres) > 1 ? "s" : ""}`;
+const obvPhrase = (o, muet) => muet ? "jours de hausse moins jours de baisse" : o.titres ? `plus de titres échangés les jours de ${o.titres > 0 ? "hausse que de baisse" : "baisse que de hausse"}` : "autant les jours de hausse que de baisse";
+const volumesDepuis = r => r.volumes_ecartes === undefined ? "2023-10-04" : (r.volumes_ecartes || {}).avant || "";
 const positionMACD = (m, s) => m == null || s == null || !isFinite(m) || !isFinite(s) ? "" : m > s ? "> sa moyenne" : m < s ? "< sa moyenne" : "= sa moyenne";
 const varBandeau = c => c === 0 ? "0,00 %" : `${c > 0 ? "▲" : "▼"}${Math.abs(c).toFixed(2).replace(".", ",")} %`;
 const divClassement = d => d == null || !isFinite(d) ? "—" : `${(+d).toFixed(1).replace(".", ",")} %`;
@@ -1949,7 +1952,7 @@ const GLOSSAIRE = {
   obv: {
     g: "technique",
     terme: "OBV",
-    def: "On-Balance Volume : cumul des volumes, ajoutés les jours de hausse et retranchés les jours de baisse."
+    def: "On-Balance Volume : titres échangés les jours de hausse, moins ceux des jours de baisse, sur les 20 dernières séances ; un jour à cours inchangé compte zéro."
   },
   adx: {
     g: "technique",
@@ -4615,6 +4618,7 @@ const StockChart = ({
     } catch {}
     return n;
   });
+  const volDepuis = volumesDepuis(r);
   const suspJours = useMemo(() => {
     if (!liveCandles || liveCandles.length < 5) return [];
     const jours = JOURS_PERIODE[rangeMap[period]];
@@ -4790,11 +4794,13 @@ const StockChart = ({
       },
       visible: false
     });
-    vol.setData(candles.map(c => ({
+    vol.setData(candles.map(c => toDate(c.x) < volDepuis ? {
+      time: toDate(c.x)
+    } : {
       time: toDate(c.x),
       value: c.vol || 0,
       color: c.y[3] >= c.y[0] ? "#00e5a066" : "#ff4f5a66"
-    })));
+    }));
     const cs = main.addCandlestickSeries({
       upColor: "#00e5a0",
       downColor: "#ff4f5a",
@@ -4910,7 +4916,7 @@ const StockChart = ({
       refTooltip.current.innerHTML = `<div><b style="color:#fff;font-size:13px">${tk(r)}</b> <span style="color:#8892a4">${r.name ? "· " + r.name : ""} · J · ${dateFR(d.time)}${candles[k].live && getMarketStatus().isOpen && d.time === maroc().toISOString().slice(0, 10) ? " · en séance" : ""}</span></div>` + `<div>${lab("O")} ${val(d.open)}&nbsp; ${lab("H")} ${val(d.high)}&nbsp; ${lab("B")} ${val(d.low)}&nbsp; ${lab(enSeance ? "Dernier" : "C")} ${val(d.close)}` + (dv != null ? `&nbsp; <span style="color:${cv}">${dv >= 0 ? "+" : ""}${fmtPrixFR(dv)} (${dp >= 0 ? "+" : ""}${dp.toLocaleString("fr-FR", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
-      })} %)</span>` : "") + `</div>` + `<div>${lab("Vol")} <span style="color:${col}">${fmtVolFR(v)}</span></div>` + (enSeance ? `<div class="legende-cours" style="color:${TONS_ETAT[lc.etat]}">${lc.texte}</div>` : "");
+      })} %)</span>` : "") + `</div>` + `<div>${lab("Vol")} ${d.time < volDepuis ? `<span style="color:#8892a4">non affiché</span>` : `<span style="color:${col}">${fmtVolFR(v)}</span>`}</div>` + (enSeance ? `<div class="legende-cours" style="color:${TONS_ETAT[lc.etat]}">${lc.texte}</div>` : "");
     };
     legende(iDerAxe);
     main.subscribeCrosshairMove(prm => legende(prm && prm.point && prm.logical != null ? Math.round(prm.logical) : iDerAxe));
@@ -5017,7 +5023,7 @@ const StockChart = ({
         }
       });
     };
-  }, [sym, period, liveCandles, etat, plein, axe, suspJours]);
+  }, [sym, period, liveCandles, etat, plein, axe, suspJours, volDepuis]);
   const sr = useMemo(() => {
     if (!showSR || etat !== "ok" || !liveCandles || liveCandles.length < 5) return null;
     return calcSR(liveCandles, liveCandles[liveCandles.length - 1].y[3] || 0);
@@ -5351,7 +5357,14 @@ const StockChart = ({
       textShadow: "0 0 4px #0d1829",
       overflow: "hidden"
     }
-  })), React.createElement("div", {
+  })), etat === "ok" && liveCandles && liveCandles.some(c => toDate(c.x) < volDepuis) && React.createElement("div", {
+    "data-volumes": "ecartes",
+    style: {
+      fontSize: 11,
+      color: "#8892a4",
+      marginTop: 2
+    }
+  }, "Volumes non affich\xE9s avant le ", dateFR(volDepuis), " : ces chiffres n'\xE9taient pas des nombres de titres v\xE9rifi\xE9s."), React.createElement("div", {
     style: {
       fontSize: 11,
       color: "#8892a4",
@@ -13276,14 +13289,14 @@ const Detail = ({
       fontSize: 11,
       color: "#8892a4"
     }
-  }, muet ? "" : zoneStoch(r.stoch_k)))), (r.obv != null || r.adx != null) && React.createElement("div", {
+  }, muet ? "" : zoneStoch(r.stoch_k)))), (r.obv_20 || r.adx != null) && React.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "1fr 1fr",
       gap: 5,
       marginTop: 6
     }
-  }, r.obv != null && React.createElement("div", {
+  }, r.obv_20 && React.createElement("div", {
     style: {
       background: "#0a1220",
       borderRadius: 4,
@@ -13297,18 +13310,18 @@ const Detail = ({
     }
   }, React.createElement(Terme, {
     id: "obv"
-  }, "OBV")), React.createElement("div", {
+  }, "OBV"), " sur 20 s\xE9ances"), React.createElement("div", {
     style: {
       fontSize: 11,
       color: "#c8d3e8",
       fontWeight: 700
     }
-  }, "masqu\xE9"), React.createElement("div", {
+  }, obvTitres(r.obv_20)), React.createElement("div", {
     style: {
       fontSize: 11,
       color: "#8892a4"
     }
-  }, "volumes de 2023 \xE0 v\xE9rifier")), r.adx != null && React.createElement("div", {
+  }, obvPhrase(r.obv_20, muet))), r.adx != null && React.createElement("div", {
     style: {
       background: "#0a1220",
       borderRadius: 4,
@@ -14696,7 +14709,8 @@ function App() {
             trimestre: t.trimestre,
             a_savoir: t.a_savoir,
             ratios_devise: t.ratios_devise,
-            obv: t.obv,
+            obv_20: t.obv_20,
+            volumes_ecartes: t.volumes_ecartes,
             adx: t.adx,
             adx_pdi: t.adx_pdi,
             adx_mdi: t.adx_mdi,

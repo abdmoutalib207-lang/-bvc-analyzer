@@ -4982,7 +4982,12 @@ def run(dry_run=False, push=False, token=""):
                 _ll = pd.to_numeric(_df_c["l"], errors="coerce").dropna()
                 _vv = pd.to_numeric(_df_c["v"], errors="coerce").fillna(0)
                 if len(_cc) >= 20:
-                    obv_val = calc_obv(_cc, _vv)
+                    # Les volumes d'avant l'export de l'opérateur ne sont pas des
+                    # titres : jamais additionnés (pipeline/volumes_lisibles.py).
+                    from pipeline.volumes_lisibles import volumes_ecartes
+                    _ec = volumes_ecartes(ticker, _df_c.to_dict("records"))
+                    obv_val = calc_obv(_cc, _vv.where(_df_c["d"].astype(str) >= _ec["avant"], 0)
+                                       if _ec else _vv)
                 if len(_cc) >= 30:
                     adx_val, pdi_val, mdi_val = calc_adx(_hh, _ll, _cc)
             except Exception as _err:  # noqa: BLE001
@@ -5766,6 +5771,26 @@ def run(dry_run=False, push=False, token=""):
             x["echanges_60"] = echanges_recents(_series_e.get(x["symbol"]), _cal_e)
     except Exception as _e:                               # noqa: BLE001
         logger.warning(f"  séances échangées non publiées ({_e})")
+
+    # OBV SUR 20 SÉANCES ET VOLUMES ÉCARTÉS (29/12/2026, lot 3). Le graphique ne
+    # dessine pas un volume d'avant `volumes_ecartes.avant`. Descriptif : aucun
+    # score ne lit ces deux champs. Un titre suspendu s'arrête à sa dernière bougie.
+    try:
+        from pipeline.risque import calendrier_seances as _cal_obv
+        from pipeline.volumes_lisibles import obv_recent, volumes_ecartes
+        _series_o = {**_series_courtes,
+                     **{s: df.to_dict("records") for s, df in _candles_cache.items()
+                        if df is not None}}
+        _cal_o = _cal_obv(_series_o)
+        for x in tickers_out:
+            _b = _series_o.get(x["symbol"]) or []
+            _fin = (str(_b[-1]["d"])[:10] if _b and (x.get("_meta") or {}).get("suspendu")
+                    else "9999-12-31")
+            x["volumes_ecartes"] = volumes_ecartes(x["symbol"], _b)
+            x["obv_20"] = obv_recent(x["symbol"], _b, [d for d in _cal_o if d <= _fin],
+                                     x["volumes_ecartes"])
+    except Exception as _e:                               # noqa: BLE001
+        logger.warning(f"  OBV sur 20 séances non publié ({_e})")
 
     # SÉANCES DE SUSPENSION, POUR LE GRAPHIQUE — 03/11/2026, demande d'Abd
     # Moutalib. Le registre `SUSPENSIONS`, avec les séances où le MARCHÉ a coté

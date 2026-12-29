@@ -35,6 +35,54 @@
    },
    "motif_court": "volumes corrigés au bulletin de la Bourse",
    "cause": "58 volumes corrigés au bulletin de la cote (22/09 au 14/12/2026) déplacent le seuil de liquidité commun à tout le marché ; deux signaux de Managem de début 2025 se décalent de quelques séances. Les trois autres fréquences sont inchangées."
+  },
+  {
+   "date": "2026-12-29",
+   "frequence": "cassure",
+   "avant": {
+    "n": 136,
+    "pct_gagnants": 52.9,
+    "alpha_moyen_pct": 7.07
+   },
+   "apres": {
+    "n": 139,
+    "pct_gagnants": 54.0,
+    "alpha_moyen_pct": 7.14
+   },
+   "motif_court": "volumes de 2023 en dirhams écartés",
+   "cause": "avant l'export de l'opérateur (25/09 ou 04/10/2023), les volumes de 30 titres étaient des montants en dirhams, multipliés une seconde fois par le cours : le seuil de liquidité commun à tout le marché était trop haut (125 947 DH, 113 204 sans eux). Quelques cas de titres moins échangés entrent dans la mesure. La fréquence hors tendance est inchangée."
+  },
+  {
+   "date": "2026-12-29",
+   "frequence": "surachat",
+   "avant": {
+    "n": 137,
+    "pct_gagnants": 49.6,
+    "alpha_moyen_pct": 5.59
+   },
+   "apres": {
+    "n": 140,
+    "pct_gagnants": 50.7,
+    "alpha_moyen_pct": 7.4
+   },
+   "motif_court": "volumes de 2023 en dirhams écartés",
+   "cause": "avant l'export de l'opérateur (25/09 ou 04/10/2023), les volumes de 30 titres étaient des montants en dirhams, multipliés une seconde fois par le cours : le seuil de liquidité commun à tout le marché était trop haut (125 947 DH, 113 204 sans eux). Quelques cas de titres moins échangés entrent dans la mesure. La fréquence hors tendance est inchangée."
+  },
+  {
+   "date": "2026-12-29",
+   "frequence": "pullback_on",
+   "avant": {
+    "n": 200,
+    "pct_gagnants": 44.0,
+    "alpha_moyen_pct": 2.8
+   },
+   "apres": {
+    "n": 201,
+    "pct_gagnants": 43.8,
+    "alpha_moyen_pct": 2.71
+   },
+   "motif_court": "volumes de 2023 en dirhams écartés",
+   "cause": "avant l'export de l'opérateur (25/09 ou 04/10/2023), les volumes de 30 titres étaient des montants en dirhams, multipliés une seconde fois par le cours : le seuil de liquidité commun à tout le marché était trop haut (125 947 DH, 113 204 sans eux). Quelques cas de titres moins échangés entrent dans la mesure. La fréquence hors tendance est inchangée."
   }
  ],
  "frequences": {
@@ -52,16 +100,16 @@
    "univers": "titres liquides (deux tiers supérieurs du montant médian échangé)",
    "mesure": "alpha = rendement total du titre moins rendement du MASI, à 60 séances",
    "frais_inclus": false,
-   "n": 136,
-   "gagnants_k": 72,
-   "pct_gagnants": 52.9,
+   "n": 139,
+   "gagnants_k": 75,
+   "pct_gagnants": 54.0,
    "ic95_gagnants": [
-    44.6,
-    61.1
+    45.7,
+    62.0
    ],
-   "alpha_moyen_pct": 7.07,
-   "alpha_median_pct": 0.77,
-   "rendement_net_frais_moyen_pct": 7.74,
+   "alpha_moyen_pct": 7.14,
+   "alpha_median_pct": 1.16,
+   "rendement_net_frais_moyen_pct": 8.0,
    "source": {
     "fichier": "datasets/calibrage_technique/etape2_regime_2026-10-03.json",
     "commit": "5e66f6151"
@@ -81,16 +129,16 @@
    "univers": "titres liquides (deux tiers supérieurs du montant médian échangé)",
    "mesure": "alpha = rendement total du titre moins rendement du MASI, à 60 séances",
    "frais_inclus": false,
-   "n": 137,
-   "gagnants_k": 68,
-   "pct_gagnants": 49.6,
+   "n": 140,
+   "gagnants_k": 71,
+   "pct_gagnants": 50.7,
    "ic95_gagnants": [
-    41.4,
-    57.9
+    42.5,
+    58.9
    ],
-   "alpha_moyen_pct": 5.59,
-   "alpha_median_pct": -0.02,
-   "rendement_net_frais_moyen_pct": 6.21,
+   "alpha_moyen_pct": 7.4,
+   "alpha_median_pct": 0.5,
+   "rendement_net_frais_moyen_pct": 8.14,
    "source": {
     "fichier": "datasets/calibrage_technique/etape2_regime_2026-10-03.json",
     "commit": "5e66f6151"
@@ -110,16 +158,16 @@
    "univers": "titres liquides (deux tiers supérieurs du montant médian échangé)",
    "mesure": "alpha = rendement total du titre moins rendement du MASI, à 60 séances",
    "frais_inclus": false,
-   "n": 200,
+   "n": 201,
    "gagnants_k": 88,
-   "pct_gagnants": 44.0,
+   "pct_gagnants": 43.8,
    "ic95_gagnants": [
-    37.3,
-    50.9
+    37.1,
+    50.7
    ],
-   "alpha_moyen_pct": 2.8,
+   "alpha_moyen_pct": 2.71,
    "alpha_median_pct": -1.46,
-   "rendement_net_frais_moyen_pct": 4.38,
+   "rendement_net_frais_moyen_pct": 4.36,
    "source": {
     "fichier": "datasets/calibrage_technique/etape2_regime_2026-10-03.json",
     "commit": "5e66f6151"
@@ -159,52 +207,52 @@
   {
    "signal": "cassure90",
    "en_tendance": {
-    "n": 136,
-    "gagnants_k": 72,
-    "pct_gagnants": 52.9
+    "n": 139,
+    "gagnants_k": 75,
+    "pct_gagnants": 54.0
    },
    "hors_tendance": {
     "n": 15,
     "gagnants_k": 10,
     "pct_gagnants": 66.7
    },
-   "ecart_points": -13.7,
-   "z": -1.01,
-   "p": 0.311,
+   "ecart_points": -12.7,
+   "z": -0.94,
+   "p": 0.347,
    "verdict": "effectif trop faible pour conclure (un groupe < 30 cas)"
   },
   {
    "signal": "rsi_sortie_surachat",
    "en_tendance": {
-    "n": 137,
-    "gagnants_k": 68,
-    "pct_gagnants": 49.6
+    "n": 140,
+    "gagnants_k": 71,
+    "pct_gagnants": 50.7
    },
    "hors_tendance": {
     "n": 19,
     "gagnants_k": 11,
     "pct_gagnants": 57.9
    },
-   "ecart_points": -8.3,
-   "z": -0.67,
-   "p": 0.5,
+   "ecart_points": -7.2,
+   "z": -0.59,
+   "p": 0.557,
    "verdict": "effectif trop faible pour conclure (un groupe < 30 cas)"
   },
   {
    "signal": "pullback",
    "en_tendance": {
-    "n": 200,
+    "n": 201,
     "gagnants_k": 88,
-    "pct_gagnants": 44.0
+    "pct_gagnants": 43.8
    },
    "hors_tendance": {
     "n": 60,
     "gagnants_k": 16,
     "pct_gagnants": 26.7
    },
-   "ecart_points": 17.3,
-   "z": 2.4,
-   "p": 0.0162,
+   "ecart_points": 17.1,
+   "z": 2.38,
+   "p": 0.0175,
    "verdict": "distingue les deux situations (p < 0,05, indépendance supposée)"
   }
  ]

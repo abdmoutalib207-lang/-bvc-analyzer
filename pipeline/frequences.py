@@ -189,6 +189,13 @@ def _commit(chemin: str) -> str | None:
         return None
 
 
+_CAUSE_VOLUMES_2023 = (
+    "avant l'export de l'opérateur (25/09 ou 04/10/2023), les volumes de 30 titres étaient "
+    "des montants en dirhams, multipliés une seconde fois par le cours : le seuil de "
+    "liquidité commun à tout le marché était trop haut (125 947 DH, 113 204 sans eux). "
+    "Quelques cas de titres moins échangés entrent dans la mesure. La fréquence hors "
+    "tendance est inchangée.")
+
 # ⚠️ ERRATA — chaque correction d'une fréquence déjà publiée est inscrite ici
 # et publiée avec le fichier : un chiffre affiché qui change sans le dire
 # ruine la confiance dans tous les autres.
@@ -208,6 +215,21 @@ ERRATA = [
                "le seuil de liquidité commun à tout le marché ; deux signaux de Managem de "
                "début 2025 se décalent de quelques séances. Les trois autres fréquences "
                "sont inchangées.")},
+    {"date": "2026-12-29", "frequence": "cassure",
+     "avant": {"n": 136, "pct_gagnants": 52.9, "alpha_moyen_pct": 7.07},
+     "apres": {"n": 139, "pct_gagnants": 54.0, "alpha_moyen_pct": 7.14},
+     "motif_court": "volumes de 2023 en dirhams écartés",
+     "cause": _CAUSE_VOLUMES_2023},
+    {"date": "2026-12-29", "frequence": "surachat",
+     "avant": {"n": 137, "pct_gagnants": 49.6, "alpha_moyen_pct": 5.59},
+     "apres": {"n": 140, "pct_gagnants": 50.7, "alpha_moyen_pct": 7.4},
+     "motif_court": "volumes de 2023 en dirhams écartés",
+     "cause": _CAUSE_VOLUMES_2023},
+    {"date": "2026-12-29", "frequence": "pullback_on",
+     "avant": {"n": 200, "pct_gagnants": 44.0, "alpha_moyen_pct": 2.8},
+     "apres": {"n": 201, "pct_gagnants": 43.8, "alpha_moyen_pct": 2.71},
+     "motif_court": "volumes de 2023 en dirhams écartés",
+     "cause": _CAUSE_VOLUMES_2023},
 ]
 
 
