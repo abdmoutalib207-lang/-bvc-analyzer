@@ -4672,10 +4672,11 @@ const StockChart = ({
     if (refTooltip.current) refTooltip.current.innerHTML = "";
     if (etat !== "ok" || !liveCandles || liveCandles.length < 5) return;
     const candles = liveCandles;
-    const tout = serie.tout,
-      closes = tout.map(c => c.y[3]),
-      coupe = v => v.slice(-candles.length);
-    const curPrice = closes[closes.length - 1] || 0;
+    const tout = serie.tout.filter(c => !c.live),
+      sans = serie.tout.slice(tout.length).map(() => null);
+    const closes = tout.map(c => c.y[3]),
+      coupe = v => v.concat(sans).slice(-candles.length);
+    const curPrice = candles[candles.length - 1].y[3] || 0;
     const neuve = ((r._meta || {}).suspensions || []).filter(p => p.reference_neuve).map(p => p.reprise).pop();
     const k0 = neuve ? tout.findIndex(c => toDate(c.x) >= neuve) : -1;
     const net = (v, p) => coupe(v.map((x, i) => k0 > 0 && i >= k0 && i - p + 1 < k0 ? null : x));

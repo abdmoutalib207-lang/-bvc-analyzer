@@ -14,6 +14,7 @@ MACD et signal 0,00011, arrondi à 0,0001. L'amorce du MACD est la même que
 celle du moteur (première clôture) : aucun écart d'amorce n'est toléré.
 """
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -31,6 +32,7 @@ from pipeline import score_bvc as sb  # noqa: E402
 from pipeline.seance import suspensions_publiees  # noqa: E402
 
 SRC = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+MOTEUR = "BVC Data Update"        # nom du workflow update_bvc.yml
 PERIODES = ["5d", "1mo", "3mo", "6mo", "1y", "3y", "max"]
 
 
@@ -42,7 +44,7 @@ def _entre(debut, fin):
 FONCTIONS = (_entre("function calcMA(", "/* ⚠️ CONVENTION TRADINGVIEW")
              + _entre("// Même amorce que le moteur", "/* Note : docs/NOTES_TERMINAL.md § 1")
              + _entre("const JOURS_PERIODE=", "async function fetchChart("))
-DESSIN = _entre("const tout=serie.tout", "const lwData=")
+DESSIN = _entre("const tout=serie.tout.filter", "const lwData=")
 
 
 def _node(script, entree):
@@ -62,10 +64,10 @@ def _courbes(series, maintenant):
     const toDate=ts=>new Date(ts).toISOString().slice(0,10);
     for(const [t,x] of Object.entries(E.series)){
       out[t]={};
-      const complet=x.b.map(c=>({x:Date.parse(c.d),y:[c.o,c.h,c.l,c.c],vol:c.v||0}));
+      const complet=x.b.map(c=>({x:Date.parse(c.d),y:[c.o,c.h,c.l,c.c],vol:c.v||0,live:!!c.live}));
       const r={_meta:{suspensions:x.s}};
       for(const p of E.periodes){
-        const vue=complet.slice(debutPeriode(complet,p,E.maintenant));
+        const vue=complet.length?complet.slice(debutPeriode(complet,p,E.maintenant)):[];
         const serie={tout:complet,vue},candles=vue;
         const res=(()=>{""" + DESSIN + """
           return{ma20:maSeries[20],ma50:maSeries[50],ma200:maSeries[200],macd:macdData.macd,macd_signal:macdData.signal,
@@ -73,7 +75,10 @@ def _courbes(series, maintenant):
         const der={};
         for(const [k,v] of Object.entries(res)){
           if(v.length!==vue.length)throw new Error(t+" "+p+" "+k+" : "+v.length+" points pour "+vue.length+" séances");
-          der[k]=v.length?v[v.length-1]:null;}
+          // une bougie `live` ne porte aucun point : la courbe finit la veille
+          const i=v.length-1-(vue[vue.length-1].live?1:0);
+          if(i!==v.length-1&&v[v.length-1]!=null)throw new Error(t+" "+p+" "+k+" : point sur la bougie live");
+          der[k]=i>=0?v[i]:null;}
         out[t][p]={n:vue.length,der};
       }
     }
@@ -114,7 +119,13 @@ def test_toute_la_cote_est_controlee(cote):
 
 
 def test_la_fiche_publiee_est_bien_celle_que_la_courbe_rejoint(cote):
-    """data.json lui-même, et non notre recalcul : moyennes, MACD et signal."""
+    """data.json lui-même, et non notre recalcul : moyennes, MACD et signal.
+
+    Bloquant sur chaque PR, passé dans le passage du moteur : une vieille bougie
+    corrigée sans recalcul du cache doit arrêter la correction, pas les cours
+    du jour des 82 autres titres."""
+    if os.environ.get("GITHUB_WORKFLOW", "").startswith(MOTEUR):
+        pytest.skip("contrôle des PR : ne retient pas la publication des cours")
     series, fiche, _, _ = cote
     publie = {x["symbol"]: x for x in json.loads((RACINE / "data.json").read_text(encoding="utf-8"))["tickers"]}
     ecarts = []
@@ -143,6 +154,21 @@ def test_le_dernier_point_de_chaque_courbe_est_la_valeur_de_la_fiche(cote, champ
                 if (a is None) != (b is None) or (a is not None and abs(a - b) > tol):
                     ecarts.append((t, p, c, a, b))
     assert not ecarts, f"{len(ecarts)} écarts : {ecarts[:8]}"
+
+
+def test_une_bougie_live_ne_deplace_aucune_courbe(cote):
+    """Cours publié sans chandelle enregistrée (M2M, WAF les 11 et 23/12/2026) :
+    la bougie s'affiche, la fiche ne la compte pas, la courbe non plus."""
+    series, fiche, now, courbes = cote
+    avec = {}
+    for t, x in series.items():
+        d = x["b"][-1]
+        c = round(d["c"] * 1.08, 2)
+        avec[t] = {"b": x["b"] + [{"d": "2099-01-01", "o": c, "h": c, "l": c, "c": c, "v": 0, "live": True}], "s": x["s"]}
+    apres = _courbes(avec, now)
+    for t in series:
+        for p in ("3mo", "1y", "max"):
+            assert apres[t][p]["der"] == courbes[t][p]["der"], (t, p)
 
 
 def test_tenkan_et_kijun_finissent_sur_la_derniere_seance(cote):
@@ -200,7 +226,7 @@ def test_une_moyenne_reprend_a_la_seance_exacte_apres_une_reference_neuve():
 def test_aucun_trait_ne_traverse_la_suspension():
     """Toutes les courbes passent par `trait`, qui efface le segment partant de
     la dernière séance d'avant la reprise (Minière Touissit, 16/09/2026)."""
-    bloc = _entre("const tout=serie.tout", "MACD_HISTO}:null")
+    bloc = _entre("const tout=serie.tout.filter", "MACD_HISTO}:null")
     assert 'd.time===fin?{...d,color:"transparent"}:d' in bloc
     assert "setData(mapS(" not in bloc
 

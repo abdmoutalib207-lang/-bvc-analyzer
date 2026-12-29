@@ -2673,8 +2673,11 @@ const StockChart=({r})=>{
 
     const candles=liveCandles;
     // Calcul sur la série entière, puis coupe : la courbe finit sur la fiche.
-    const tout=serie.tout,closes=tout.map(c=>c.y[3]),coupe=v=>v.slice(-candles.length);
-    const curPrice=closes[closes.length-1]||0;
+    // La bougie `live` (cours sans chandelle enregistrée) se dessine mais n'entre
+    // dans aucun calcul, comme dans le moteur : rien n'est tracé à sa date.
+    const tout=serie.tout.filter(c=>!c.live),sans=serie.tout.slice(tout.length).map(()=>null);
+    const closes=tout.map(c=>c.y[3]),coupe=v=>v.concat(sans).slice(-candles.length);
+    const curPrice=candles[candles.length-1].y[3]||0;
     // Référence remise à neuf (CMT) : pas de moyenne à cheval sur la reprise.
     const neuve=((r._meta||{}).suspensions||[]).filter(p=>p.reference_neuve).map(p=>p.reprise).pop();
     const k0=neuve?tout.findIndex(c=>toDate(c.x)>=neuve):-1;

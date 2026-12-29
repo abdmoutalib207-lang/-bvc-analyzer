@@ -5289,12 +5289,12 @@ def run(dry_run=False, push=False, token=""):
         _bg_ma = _candles_cache.get(ticker)
         if _bg_ma is not None:
             from pipeline.score_bvc import moyennes_apres_reprise
-            _ma20_lue = ma20
+            _bandes_a_part = ma20 is not None or _seances_depuis_reprise is not None
             ma20, ma50, ma200 = moyennes_apres_reprise(
                 ticker, [{"d": str(d)[:10]} for d in _bg_ma["d"]], ma20, ma50, ma200)
             # Les bandes de Bollinger sont bâties sur ces vingt mêmes clôtures :
             # elles s'absentent avec la MA20, sur la fiche comme sur la courbe.
-            if ma20 is None and _ma20_lue is not None:
+            if ma20 is None and _bandes_a_part:
                 bb_upper = bb_mid = bb_lower = None
 
         # ⚠️ 06/11/2026 (lot 2) : plus de score technique v5.3

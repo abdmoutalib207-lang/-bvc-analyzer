@@ -1796,4 +1796,7 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   Changer une formule oblige à reconnaître l'ancienne valeur (`bandes_a_jour`), sans toucher aux corrections.
 - **« Cinq jours » n'est pas cinq séances** : avant le premier passage du matin, sept jours calendaires
   n'en contenaient que quatre, et 79 graphiques sur 80 en montraient vingt.
+- **Trouvé par la relecture indépendante** : un cours publié sans chandelle enregistrée ajoute une bougie
+  à l'écran, que la fiche ne compte pas (45 cas titre-séance sur 444 passages depuis le 07/11). Comparer
+  courbe et fiche aussi dans ce cas : la bougie se dessine, aucun calcul ne la prend.
 - **Garde** : `tests/test_courbes_egales_fiche.py`.
