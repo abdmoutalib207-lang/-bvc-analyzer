@@ -16,6 +16,6 @@ Une ligne par tâche répétitive. État : manuel, assisté (préparé puis relu
 | Relevé des nouveaux comptes | chaque soir | assisté (PR jamais fusionnée seule) | contre-lecture | — |
 | Reprise après une limite d'usage | toutes les 2 h pendant une mission | automatique | la tâche est supprimée en fin de mission | — |
 | PER après une augmentation de capital ou une introduction | chaque passage | automatique, registre rempli sur pièce | `tests/test_per_capital_actuel.py`, garde avant publication | — |
-| Taux de la Fed, de la BCE, à 10 ans américain, bons du Trésor marocains | une fois par jour | automatique, dernière valeur gardée et datée si la source est muette | `tests/test_taux_officiels.py`, alerte sur la page après 7 jours sans lecture | — |
-| Taux directeur de Bank Al-Maghrib | après chaque réunion du Conseil (4 par an) | manuel : une entrée dans `datasets/taux_maroc.json` | alerte sur la page et « en retard » dans l'état du service dès le lendemain d'une réunion | — |
+| Taux de la Fed, de la BCE, à 10 ans américain, bons du Trésor marocains | au plus toutes les 3 h | automatique, dernière valeur gardée et datée si la source est muette | `tests/test_taux_officiels.py`, `tests/test_bons_tresor.py` | — |
+| Taux directeur de Bank Al-Maghrib | après chaque réunion du Conseil (4 par an) | manuel : `datasets/taux_directeur_bam.json` | alerte sur la page et « en retard » dans l'état du service dès le lendemain d'une réunion | — |
 | Erreurs avalées dans le code | chaque PR | automatique (bloque) | `tests/test_erreurs_visibles.py` | — |

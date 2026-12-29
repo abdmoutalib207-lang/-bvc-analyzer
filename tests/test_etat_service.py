@@ -182,8 +182,8 @@ def _racine(tmp_path, news="2026-11-19T20:00:00+00:00", bougie="2026-11-19"):
     (tmp_path / "briefing_cloture.json").write_text(json.dumps({"seance": "2026-11-18"}))
     (tmp_path / "financial_data.json").write_text(json.dumps({"timestamp": "2026-11-19T22:26:07Z"}))
     (tmp_path / "datasets").mkdir()
-    (tmp_path / "datasets" / "taux_maroc.json").write_text(json.dumps({"taux_directeur": {
-        "decisions": [{"reunion": "2026-09-22", "taux": 2.25}], "reunions_connues": ["2026-09-22", "2026-12-15"]}}))
+    (tmp_path / "datasets" / "taux_directeur_bam.json").write_text(json.dumps(
+        {"derniere_reunion": "2026-09-22", "reunions_connues": ["2026-09-22", "2026-12-15"]}))
     return tmp_path
 
 

@@ -90,7 +90,7 @@ def test_le_chemin_est_vraiment_suivi():
     """Sans cela, un suivi cassé ne trouverait plus rien et passerait toujours."""
     tiers, vus = _importes("update_data.py")
     assert _paquets() <= set(tiers), "un paquet installé pour rien, ou un import non vu"
-    assert RACINE / "pipeline/taux_officiels.py" in vus and len(vus) > 40
+    assert RACINE / "pipeline/bons_tresor.py" in vus and len(vus) > 40
 
 
 def test_le_diagnostic_installe_les_paquets_du_moteur_et_rien_d_autre():

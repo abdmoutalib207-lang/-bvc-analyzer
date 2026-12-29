@@ -12,12 +12,8 @@ sur les douze symboles. Même règle que les matières du briefing
 source sert, chaque valeur porte son HORODATAGE et son mode de diffusion
 (« delayed_streaming_600 » = différé de 10 minutes, déclaré par la source).
 Une ligne sans date est écartée ; une source muette laisse le fichier
-précédent en place.
-
-28/12/2026, demande d'Abd Moutalib : un bloc Maroc en tête, les taux de la Fed,
-de la BCE et le taux américain à 10 ans, le Bitcoin en dernier. Les taux ne
-viennent pas de TradingView (il leur donne une « variation en % » qui n'a pas de
-sens) mais de leurs émetteurs, une fois par jour : `pipeline/taux_officiels.py`.
+précédent en place. Les taux (Maroc, Fed, BCE, 10 ans américain) viennent des
+organismes qui les publient : `pipeline/taux_officiels.py`, 28/12/2026.
 
     python pipeline/marches_mondiaux.py
 """
@@ -62,35 +58,28 @@ def assembler(reponse, releve_utc: str) -> dict:
                      "de diffusion déclaré. Information de contexte : n'entre pas dans la note."}
 
 
-def _publie(chemin: Path) -> dict:
-    try:
-        x = json.loads(chemin.read_text(encoding="utf-8"))
-        return x if isinstance(x, dict) else {}
-    except (OSError, ValueError):
-        return {}
-
-
-def mettre_a_jour(chemin=None, maintenant=None, poster=None, sources=None) -> dict:
-    """Les cotations à chaque passage, les taux une fois par jour. Les deux
-    sont indépendants : l'un muet, l'autre se met à jour quand même."""
+def mettre_a_jour(chemin=None, tv=None, taux=None) -> dict:
+    """Relève et écrit la page. TradingView et les taux officiels sont indépendants :
+    l'échec de l'un garde ses valeurs précédentes, avec leurs dates."""
     chemin = Path(chemin) if chemin else CHEMIN
-    maintenant = maintenant or datetime.now(timezone.utc)
-    ancien = _publie(chemin)
-    out = {"groupes": []}
     try:
-        tickers = [t for _, att in GROUPES for t, _ in att]
-        rep = (poster or _post)(TV_GLOBAL, {"symbols": {"tickers": tickers, "query": {"types": []}},
-                                            "columns": list(COLONNES_TV)}, {})
-        out = assembler(rep, maintenant.strftime("%Y-%m-%dT%H:%M:%SZ"))
-    except Exception as e:  # noqa: BLE001 — les taux partent sans les cotations
-        print(f"marches_mondiaux : cotations non relevées ({type(e).__name__}: {str(e)[:120]})", file=sys.stderr)
+        precedent = json.loads(chemin.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        precedent = {}
+    tickers = [t for _, att in GROUPES for t, _ in att]
+    demande = {"symbols": {"tickers": tickers, "query": {"types": []}}, "columns": list(COLONNES_TV)}
+    try:
+        rep = tv(demande) if tv else _post(TV_GLOBAL, demande, {})
+    except Exception as e:                                # noqa: BLE001 — les taux se relèvent quand même
+        print(f"  marches_mondiaux : TradingView indisponible ({e})", file=sys.stderr)
+        rep = None
+    out = assembler(rep, datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    if sum(len(g["lignes"]) for g in out["groupes"]) == 0 and precedent.get("groupes"):
+        # Source muette : ses valeurs précédentes restent, datées de leur propre relevé.
+        out = {**precedent, "groupes": [g for g in precedent["groupes"] if g.get("nature") != "taux"]}
+    out["groupes"] = (taux or relever)(precedent) + out["groupes"]
     if sum(len(g["lignes"]) for g in out["groupes"]) == 0:
-        # Source muette : les cotations publiées restent, avec leur heure.
-        titres = {t for t, _ in GROUPES}
-        out = {**ancien, "groupes": [g for g in ancien.get("groupes") or [] if g.get("titre") in titres]}
-    taux, suivi = relever(ancien, maintenant, sources)
-    out["groupes"] = [*taux, *out["groupes"]]
-    out["sources_taux"] = suivi
+        return out                      # tout est muet : on ne remplace rien
     chemin.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return out
 

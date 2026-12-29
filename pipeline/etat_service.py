@@ -353,19 +353,24 @@ def taches(racine: Path, pub: dict, vs: list[dict], echue: date) -> list[dict]:
 
 def tache_taux_directeur(racine: Path, jour: date) -> dict:
     """« À jour » tant qu'aucune réunion passée du Conseil n'attend sa décision."""
-    from pipeline.taux_officiels import etat_registre, lire_registre
-    e = etat_registre(lire_registre(racine / "datasets" / "taux_maroc.json"), jour.isoformat())
-    if e["reunion"]:
-        retard, statut = True, f"décision du {_jjmm(e['reunion'])} à inscrire"
-    elif not e["derniere"]:
+    from pipeline.taux_officiels import reunion_passee
+    try:
+        reg = json.loads((racine / "datasets" / "taux_directeur_bam.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        reg = {}
+    derniere, passee = reg.get("derniere_reunion"), reunion_passee(reg, jour.isoformat())
+    suivante = min((r for r in reg.get("reunions_connues") or [] if r >= jour.isoformat()), default=None)
+    if not derniere:
         retard, statut = True, "état inconnu"
-    elif not e["prochaine"]:
+    elif passee and passee > derniere:
+        retard, statut = True, f"décision du {_jjmm(passee)} à inscrire"
+    elif not suivante:
         retard, statut = True, "dates des prochaines réunions à inscrire"
     else:
         retard, statut = False, "à jour"
-    return {"nom": "Taux directeur (Bank Al-Maghrib)", "derniere": e["derniere"], "en_retard": retard,
-            "statut": statut, "detail": "dernière décision inscrite dans datasets/taux_maroc.json"
-            + (f", prochaine réunion le {_jjmm(e['prochaine'])}" if e["prochaine"] else "")}
+    return {"nom": "Taux directeur (Bank Al-Maghrib)", "derniere": derniere, "en_retard": retard, "statut": statut,
+            "detail": "dernière décision inscrite dans datasets/taux_directeur_bam.json"
+            + (f", prochaine réunion le {_jjmm(suivante)}" if suivante else "")}
 
 
 def jours_ouvres_entre(debut, fin) -> int:
