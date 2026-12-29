@@ -1800,3 +1800,15 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   à l'écran, que la fiche ne compte pas (45 cas titre-séance sur 444 passages depuis le 07/11). Comparer
   courbe et fiche aussi dans ce cas : la bougie se dessine, aucun calcul ne la prend.
 - **Garde** : `tests/test_courbes_egales_fiche.py`.
+
+## Famille 55 — Une PR verte, main rouge une heure après (29/12/2026, #512)
+
+- **Ce qui s'est passé** : la nouvelle formule de Bollinger change deux champs du cache sur 81 titres. La
+  garde du moteur refuse tout champ modifié sur un titre dont la série n'a pas bougé : au premier passage
+  avec une chandelle nouvelle, publication bloquée (plafond de 3 titres).
+- **Pourquoi la PR était verte** : ce contrôle compare à `origin/main`, absent du clone d'une PR (il se
+  saute), et aucune chandelle n'avait bougé, donc le cache n'était pas réécrit. La relecture ne l'a pas vu.
+- **Règle** : une PR qui change une formule du cache se rejoue sur l'état de la VEILLE au soir, avec la
+  séance du jour qui s'ajoute, puis la garde entière. C'est le passage du lendemain matin.
+- **Garde** : tolérance limitée à `bandes_a_jour(entrée de main)`, au centime près ;
+  `tests/test_serie_et_cache.py::test_la_tolerance_des_bandes_n_accepte_que_le_recalcul_exact`.
