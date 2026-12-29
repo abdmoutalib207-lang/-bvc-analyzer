@@ -83,3 +83,12 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
 - Quand l'accueil répond 502, les fichiers PDF (`/sites/default/files/avis/…`,
   `/bulletins/…`) se lisent quand même avec `page.request.get` de Playwright, TLS
   vérifié. → Règle : essayer le fichier directement avant de dire le site injoignable.
+
+## 29/12/2026
+
+- Avis de la Bourse : 156, 157 et 158 répondent 404. Reprendre à 156.
+- AMMC : aucune publication nouvelle depuis le 25/12 (315 entrées, liste identique
+  à celle de la veille) ; aucun compte annuel ou semestriel à lire.
+- `tools/telecharger_bulletin_cote.js` échoue si l'accueil répond 502, alors que le
+  PDF du bulletin se lit directement (deuxième matin de suite). → Règle : passer à
+  la lecture directe du fichier sans attendre ; l'outil devrait le faire seul.
