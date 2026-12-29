@@ -311,3 +311,18 @@ capital a été augmenté depuis le début de l'exercice (`pipeline/per_capital_
 La fiche écrit « sur les N actions actuelles », l'explication donne le calcul et l'ancien
 chiffre ; le classement par PER l'indique sous la valeur. Sans `per_bpa` (fichier d'avant le
 passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBourse DATA+ » est retiré.
+
+## § 11 — Courbes du graphique = valeurs de la fiche (29/12/2026)
+
+- **Calcul sur la série entière, puis coupe** : `serie.tout` porte toutes les séances (celle du
+  jour comprise), `serie.vue` la période choisie. `debutPeriode` est la seule coupe des sept boutons.
+- **5J = cinq dernières séances**, comptées et non déduites de sept jours calendaires. Le choix du
+  26/12/2026 (#491) reste pour 1M à 1A : un titre qui a moins de cinq séances dans la période en
+  montre vingt, l'axe porte leurs dates.
+- **MACD** : même amorce que le moteur (première clôture), rien sous 35 clôtures, arrondi à la fin.
+- **Bollinger** : écart-type divisé par 20 partout, moteur compris.
+- **Reprise à référence neuve (CMT)** : moyennes et bandes absentes tant que leur fenêtre contient
+  une séance d'avant la reprise ; aucun trait ne traverse la suspension. Le MACD, moyenne
+  exponentielle, garde une trace de l'ancien cours : c'est la valeur de la fiche, inchangée ici.
+- **Supports, résistances, Fibonacci et figures** restent calculés sur la période affichée.
+- Garde-fou : `tests/test_courbes_egales_fiche.py` (toute la cote, sept périodes).

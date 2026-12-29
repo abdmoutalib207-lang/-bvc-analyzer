@@ -107,6 +107,9 @@ def test_construction_candidate_preserve_les_fichiers_servis(tmp_path, donnees):
             # l'identique, le RSI seul est vérifié dans ses bornes.
             assert 0 <= obtenu.pop("rsi") <= 100
             archive.pop("rsi")
+            # Bandes de Bollinger : formule du 29/12/2026, même principe.
+            from pipeline.recalculer_cache import bandes_a_jour
+            archive = bandes_a_jour(archive)
         assert obtenu == archive, name
     with pytest.raises(ValueError, match="existe déjà"):
         msa.preparer(root, msa.LOT, result, "2026-09-13")

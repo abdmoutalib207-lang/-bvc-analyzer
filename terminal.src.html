@@ -769,15 +769,23 @@ async function fetchMed24Raw(sym,days){
 const DECALAGES_MAROC=[["2018-10-28",1],["2026-02-08",0],["2026-03-29",1],["2026-09-20",0]];
 const decalageMaroc=d=>{const j=new Date(d).toISOString().slice(0,10);let o=DECALAGES_MAROC[0][1];for(const [x,v] of DECALAGES_MAROC)if(j>=x)o=v;return o;};
 const maroc=d=>{const t=d==null?new Date():new Date(d);return new Date(t.getTime()+decalageMaroc(t)*3600000);};
-async function fetchChart(sym,range){
-  /* ⚠️ La fenêtre la plus longue s'arrêtait à 365 jours alors que les fichiers
-     de pipeline/candles/ en portent bien davantage — 802 séances pour 31 titres
-     (depuis juin 2023) et 1 175 pour TGCC (depuis décembre 2021), médiane 548.
-     Plus de la moitié de l'historique collecté était donc invisible à l'écran.
-     `null` = aucune borne : on montre ce que le fichier contient, sans jamais
-     prolonger la série au-delà. */
-  const daysMap={"5d":7,"1mo":30,"3mo":90,"6mo":180,"1y":365,"3y":1095,"max":null};
-  const days=range in daysMap?daysMap[range]:90;
+/* La période coupe l'AFFICHAGE, jamais le calcul : indice de la première
+   séance montrée. « 5j » compte des séances et non des jours : avant le premier
+   passage du matin, ou après un férié, sept jours n'en contiennent que quatre.
+   Ailleurs, un titre rarement coté garde ses vingt dernières séances (26/12). */
+const JOURS_PERIODE={"1mo":30,"3mo":90,"6mo":180,"1y":365,"3y":1095,"max":null};
+function debutPeriode(tout,range,maintenant=Date.now()){
+  const n=tout.length;
+  if(range==="5d")return Math.max(0,n-5);
+  const j=range in JOURS_PERIODE?JOURS_PERIODE[range]:90;
+  if(j==null)return 0;
+  const borne=maintenant-j*86400000;
+  let i=tout.findIndex(c=>c.x>=borne);if(i<0)i=n;
+  return n-i<5?Math.max(0,n-20):i;
+}
+async function fetchChart(sym){
+  /* ⚠️ Rend TOUT ce que le fichier contient (jusqu'à 1 200 séances) : la fenêtre
+     la plus longue s'arrêtait jadis à 365 jours. `debutPeriode` coupe ensuite. */
   const _dCas=new Date(maroc().toLocaleString("en-US",{timeZone:"UTC"}));
   const todayStr=`${_dCas.getFullYear()}-${String(_dCas.getMonth()+1).padStart(2,"0")}-${String(_dCas.getDate()).padStart(2,"0")}`;
 
@@ -812,26 +820,17 @@ async function fetchChart(sym,range){
     }catch{}
   }
 
-  // 3. Filtrer par fenêtre temporelle et convertir au format ApexCharts
+  // 3. Convertir au format du graphique (série entière)
   if(local.length>=5){
-    let filtered=local;
-    if(days!=null){
-      const cutoff=new Date();cutoff.setDate(cutoff.getDate()-days);
-      filtered=local.filter(c=>new Date(c.d)>=cutoff);
-      // Titre rarement coté (26/12/2026) : ses vingt dernières séances, l'axe porte leurs dates.
-      if(filtered.length<5)filtered=local.slice(-20);
-    }
-    if(filtered.length>=5){
-      let prevClose=null;
-      return filtered.map(c=>{
-        const o=c.o!=null?c.o:(prevClose!=null?prevClose:c.c);
-        const h=c.h!=null?c.h:Math.max(o,c.c);
-        const l=c.l!=null?c.l:Math.min(o,c.c);
-        const ts=new Date(c.d).getTime();
-        prevClose=c.c;
-        return{x:ts,y:[o,h,l,c.c],vol:c.v||0};
-      });
-    }
+    let prevClose=null;
+    return local.map(c=>{
+      const o=c.o!=null?c.o:(prevClose!=null?prevClose:c.c);
+      const h=c.h!=null?c.h:Math.max(o,c.c);
+      const l=c.l!=null?c.l:Math.min(o,c.c);
+      const ts=new Date(c.d).getTime();
+      prevClose=c.c;
+      return{x:ts,y:[o,h,l,c.c],vol:c.v||0};
+    });
   }
 
   // 4. Secours total : Médias24 (close uniquement)
@@ -839,7 +838,7 @@ async function fetchChart(sym,range){
   // autre source, d'une autre date, ouverture reconstituée sur la clôture
   // précédente. Sans historique local, le graphique reste vide plutôt que faux.
   if(!LIVE_ACTIF)return [];
-  return fetchMed24History(sym,days!=null?days:1825);
+  return fetchMed24History(sym,1825);
 }
 
 // ── MARKET STATUS (BVC Casablanca, UTC+1 toute l'année) ───────────────────────
@@ -1079,8 +1078,10 @@ function calcRSI(closes,p=14){
   return al===0?100:+(100-100/(1+ag/al)).toFixed(1);
 }
 
+/* Courbes = fiche (29/12/2026) : mêmes conventions que le moteur, séance du
+   jour incluse, jamais moins de p clôtures. docs/NOTES_TERMINAL.md § 11. */
 function calcMA(closes,p){
-  return closes.map((_,i)=>i<p?null:+(closes.slice(i-p,i).reduce((a,b)=>a+b,0)/p).toFixed(2));
+  return closes.map((_,i)=>i<p-1?null:+(closes.slice(i-p+1,i+1).reduce((a,b)=>a+b,0)/p).toFixed(2));
 }
 
 /* ⚠️ CONVENTION TRADINGVIEW (corrigée le 04/10/2026, relevée par Noure sur
@@ -1096,24 +1097,19 @@ function calcFib(p0,p1,ratios=FIB_RETRACEMENTS){
   return ratios.map(r=>[r,+(p0+(p1-p0)*r).toFixed(2)]);
 }
 
+// Même amorce que le moteur (première clôture) ; aucun arrondi avant la fin.
 function calcEMA(arr,p){
-  if(arr.length<p)return arr.map(()=>null);
-  const k=2/(p+1);const res=new Array(p-1).fill(null);
-  let ema=arr.slice(0,p).reduce((a,b)=>a+b,0)/p;
-  res.push(+ema.toFixed(3));
-  for(let i=p;i<arr.length;i++){ema=arr[i]*k+ema*(1-k);res.push(+ema.toFixed(3));}
-  return res;
+  const k=2/(p+1);let e=arr[0];
+  return arr.map((x,i)=>e=i?x*k+e*(1-k):x);
 }
 
+// Rien sous 35 clôtures, comme le moteur : MACD et signal paraissent ensemble.
 function calcMACD(closes,fast=12,slow=26,sig=9){
+  if(closes.length<slow+sig){const v=closes.map(()=>null);return{macd:v,signal:v,hist:v};}
   const emaF=calcEMA(closes,fast),emaS=calcEMA(closes,slow);
-  const macdLine=emaF.map((f,i)=>f!==null&&emaS[i]!==null?+(f-emaS[i]).toFixed(3):null);
-  const validPairs=macdLine.map((v,i)=>({v,i})).filter(x=>x.v!==null);
-  const sigEma=calcEMA(validPairs.map(x=>x.v),sig);
-  const sigLine=new Array(macdLine.length).fill(null);
-  validPairs.forEach((x,j)=>{if(sigEma[j]!==null)sigLine[x.i]=sigEma[j];});
-  const hist=macdLine.map((m,i)=>m!==null&&sigLine[i]!==null?+(m-sigLine[i]).toFixed(3):null);
-  return{macd:macdLine,signal:sigLine,hist};
+  const brut=emaF.map((f,i)=>f-emaS[i]),sg=calcEMA(brut,sig);
+  const vu=(v,i)=>i<slow+sig-1?null:+v.toFixed(4);
+  return{macd:brut.map(vu),signal:sg.map(vu),hist:brut.map((m,i)=>vu(m-sg[i],i))};
 }
 
 function calcBollinger(closes,period=20,mult=2){
@@ -2546,7 +2542,9 @@ const StockChart=({r})=>{
   // recréait les trois graphiques : flash, et perte du zoom en cours.
   const series=useRef(null);
   const [period,setPeriod]=useState(()=>lsLire("bvc_period","3M"));
-  const [liveCandles,setLiveCandles]=useState(null);
+  // `tout` : la série entière, pour les calculs ; `vue` : la période affichée.
+  const [serie,setSerie]=useState(null);
+  const liveCandles=serie&&serie.vue;
   const [isLive,setIsLive]=useState(false);
   /* ⚠️ ÉTAT EXPLICITE DU GRAPHIQUE. Auparavant, l'absence de chandelles
      s'écrivait en `innerHTML` DANS le conteneur du graphique — et personne ne
@@ -2626,7 +2624,7 @@ const StockChart=({r})=>{
      bougie. */
   const suspJours=useMemo(()=>{
     if(!liveCandles||liveCandles.length<5)return [];
-    const jours={"5d":7,"1mo":30,"3mo":90,"6mo":180,"1y":365,"3y":1095}[rangeMap[period]];
+    const jours=JOURS_PERIODE[rangeMap[period]];
     let debut=toDate(liveCandles[0].x);
     if(jours){const c=new Date();c.setDate(c.getDate()-jours);debut=c.toISOString().slice(0,10);}
     const vus=new Set(liveCandles.map(c=>toDate(c.x))),out=[];
@@ -2638,8 +2636,8 @@ const StockChart=({r})=>{
 
   useEffect(()=>{
     let alive=true;
-    setLiveCandles(null);setIsLive(false);setEtat("chargement");
-    fetchChart(sym,rangeMap[period]||"3mo").then(c=>{
+    setSerie(null);setIsLive(false);setEtat("chargement");
+    fetchChart(sym).then(c=>{
       if(!alive)return;
       if(c){
         /* 25/12/2026 : la bougie ajoutée porte la SÉANCE du cours publié
@@ -2653,12 +2651,13 @@ const StockChart=({r})=>{
             c.push({x:Date.parse(asof),y:[+o.toFixed(2),+Math.max(o,cur).toFixed(2),+Math.min(o,cur).toFixed(2),+cur.toFixed(2)],vol:r.vol||0,live:true});
           }
         }
-        setLiveCandles(c);setIsLive(true);
-        setEtat(c.length>=5?"ok":(c.length>0?"court":"vide"));setSerieDe(sym+"|"+period);
+        const vue=c.slice(debutPeriode(c,rangeMap[period]));
+        setSerie({tout:c,vue});setIsLive(true);
+        setEtat(vue.length>=5?"ok":(vue.length>0?"court":"vide"));setSerieDe(sym+"|"+period);
       }else{
-        setLiveCandles([]);setEtat("vide");setSerieDe(sym+"|"+period);
+        setSerie({tout:[],vue:[]});setEtat("vide");setSerieDe(sym+"|"+period);
       }
-    }).catch(()=>{if(alive){setLiveCandles([]);setEtat("vide");setSerieDe(sym+"|"+period);}});
+    }).catch(()=>{if(alive){setSerie({tout:[],vue:[]});setEtat("vide");setSerieDe(sym+"|"+period);}});
     return()=>{alive=false;};
   },[sym,period,r.live,r.price,r.vol,meta(r).asof]);
 
@@ -2673,16 +2672,23 @@ const StockChart=({r})=>{
     if(etat!=="ok"||!liveCandles||liveCandles.length<5)return;
 
     const candles=liveCandles;
-    const closes=candles.map(c=>c.y[3]);
-    const curPrice=closes[closes.length-1]||0;
+    // Calcul sur la série entière, puis coupe : la courbe finit sur la fiche.
+    // La bougie `live` (cours sans chandelle enregistrée) se dessine mais n'entre
+    // dans aucun calcul, comme dans le moteur : rien n'est tracé à sa date.
+    const tout=serie.tout.filter(c=>!c.live),sans=serie.tout.slice(tout.length).map(()=>null);
+    const closes=tout.map(c=>c.y[3]),coupe=v=>v.concat(sans).slice(-candles.length);
+    const curPrice=candles[candles.length-1].y[3]||0;
     // Référence remise à neuf (CMT) : pas de moyenne à cheval sur la reprise.
     const neuve=((r._meta||{}).suspensions||[]).filter(p=>p.reference_neuve).map(p=>p.reprise).pop();
-    const k0=neuve?candles.findIndex(c=>toDate(c.x)>=neuve):-1;
-    const net=(v,p)=>v.map((x,i)=>k0>0&&i>=k0&&i-p<k0?null:x);
+    const k0=neuve?tout.findIndex(c=>toDate(c.x)>=neuve):-1;
+    const net=(v,p)=>coupe(v.map((x,i)=>k0>0&&i>=k0&&i-p+1<k0?null:x));
     const maSeries={20:net(calcMA(closes,20),20),50:net(calcMA(closes,50),50),200:net(calcMA(closes,200),200)};
-    const macdData=calcMACD(closes);
-    const bbData=calcBollinger(closes);
-    const ichiData=calcIchimoku(candles);
+    const M=calcMACD(closes),B=calcBollinger(closes),I=calcIchimoku(tout);
+    const macdData={macd:coupe(M.macd),signal:coupe(M.signal),hist:coupe(M.hist)};
+    const bbData={upper:net(B.upper,20),lower:net(B.lower,20)};
+    const ichiData={tenkan:coupe(I.tenkan),kijun:coupe(I.kijun)};
+    // Aucun trait par-dessus la suspension : le segment qui part de la veille est effacé.
+    const fin=k0>0?toDate(tout[k0-1].x):null,trait=f=>mapS(f).map(d=>d.time===fin?{...d,color:"transparent"}:d);
 
     const lwData=candles.map(c=>({time:toDate(c.x),open:c.y[0],high:c.y[1],low:c.y[2],close:c.y[3]}));
     const n=lwData.length;
@@ -2715,11 +2721,9 @@ const StockChart=({r})=>{
       b.setData(suspJours.map(x=>({time:x.d,value:1,color:"#8892a42e"})));};
     bandeSusp(main);
     const COULEUR_MA={20:"#4db8ff",50:"#b388ff",200:"#ff9800"};
-    const ligne=(opts,f)=>{const x=main.addLineSeries({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,visible:false,...opts});x.setData(mapS(f));return x;};
+    const ligne=(opts,f)=>{const x=main.addLineSeries({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,visible:false,...opts});x.setData(trait(f));return x;};
     const ma={};
-    [20,50,200].forEach(p=>{ma[p]=ligne({color:COULEUR_MA[p],lineWidth:1.5,lineStyle:p===50?LW.LineStyle.Dashed:LW.LineStyle.Solid},i=>maSeries[p][i]);
-      // Le trait ne traverse pas le vide laissé par la reprise.
-      if(k0>0){const fin=toDate(candles[k0-1].x);ma[p].setData(mapS(j=>maSeries[p][j]).map(d=>d.time===fin?{...d,color:"transparent"}:d));}});
+    [20,50,200].forEach(p=>{ma[p]=ligne({color:COULEUR_MA[p],lineWidth:1.5,lineStyle:p===50?LW.LineStyle.Dashed:LW.LineStyle.Solid},i=>maSeries[p][i]);});
     const bb=[ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.upper[i]),
               ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.lower[i])];
     const ichi=[ligne({color:"#ff6f40",lineWidth:1.5},i=>ichiData.tenkan[i]),
@@ -2782,8 +2786,8 @@ const StockChart=({r})=>{
     chartMacd.current=macdChart;
     bandeSusp(macdChart);   // mêmes créneaux que le cadre principal : axes alignés
     macdChart.__s=macdChart.addLineSeries({color:"#4db8ff",lineWidth:1.5,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
-    macdChart.__s.setData(mapS(i=>macdData.macd[i]));
-    macdChart.addLineSeries({color:"#ffd740",lineWidth:1.5,lineStyle:LW.LineStyle.Dashed,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}).setData(mapS(i=>macdData.signal[i]));
+    macdChart.__s.setData(trait(i=>macdData.macd[i]));
+    macdChart.addLineSeries({color:"#ffd740",lineWidth:1.5,lineStyle:LW.LineStyle.Dashed,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}).setData(trait(i=>macdData.signal[i]));
     macdChart.addHistogramSeries({priceLineVisible:false,lastValueVisible:false}).setData(
       candles.map((c,i)=>macdData.hist[i]!=null?{time:toDate(c.x),value:macdData.hist[i],color:MACD_HISTO}:null).filter(Boolean)
     );

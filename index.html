@@ -1074,17 +1074,25 @@ const maroc = d => {
   const t = d == null ? new Date() : new Date(d);
   return new Date(t.getTime() + decalageMaroc(t) * 3600000);
 };
-async function fetchChart(sym, range) {
-  const daysMap = {
-    "5d": 7,
-    "1mo": 30,
-    "3mo": 90,
-    "6mo": 180,
-    "1y": 365,
-    "3y": 1095,
-    "max": null
-  };
-  const days = range in daysMap ? daysMap[range] : 90;
+const JOURS_PERIODE = {
+  "1mo": 30,
+  "3mo": 90,
+  "6mo": 180,
+  "1y": 365,
+  "3y": 1095,
+  "max": null
+};
+function debutPeriode(tout, range, maintenant = Date.now()) {
+  const n = tout.length;
+  if (range === "5d") return Math.max(0, n - 5);
+  const j = range in JOURS_PERIODE ? JOURS_PERIODE[range] : 90;
+  if (j == null) return 0;
+  const borne = maintenant - j * 86400000;
+  let i = tout.findIndex(c => c.x >= borne);
+  if (i < 0) i = n;
+  return n - i < 5 ? Math.max(0, n - 20) : i;
+}
+async function fetchChart(sym) {
   const _dCas = new Date(maroc().toLocaleString("en-US", {
     timeZone: "UTC"
   }));
@@ -1112,31 +1120,22 @@ async function fetchChart(sym, range) {
     } catch {}
   }
   if (local.length >= 5) {
-    let filtered = local;
-    if (days != null) {
-      const cutoff = new Date();
-      cutoff.setDate(cutoff.getDate() - days);
-      filtered = local.filter(c => new Date(c.d) >= cutoff);
-      if (filtered.length < 5) filtered = local.slice(-20);
-    }
-    if (filtered.length >= 5) {
-      let prevClose = null;
-      return filtered.map(c => {
-        const o = c.o != null ? c.o : prevClose != null ? prevClose : c.c;
-        const h = c.h != null ? c.h : Math.max(o, c.c);
-        const l = c.l != null ? c.l : Math.min(o, c.c);
-        const ts = new Date(c.d).getTime();
-        prevClose = c.c;
-        return {
-          x: ts,
-          y: [o, h, l, c.c],
-          vol: c.v || 0
-        };
-      });
-    }
+    let prevClose = null;
+    return local.map(c => {
+      const o = c.o != null ? c.o : prevClose != null ? prevClose : c.c;
+      const h = c.h != null ? c.h : Math.max(o, c.c);
+      const l = c.l != null ? c.l : Math.min(o, c.c);
+      const ts = new Date(c.d).getTime();
+      prevClose = c.c;
+      return {
+        x: ts,
+        y: [o, h, l, c.c],
+        vol: c.v || 0
+      };
+    });
   }
   if (!LIVE_ACTIF) return [];
-  return fetchMed24History(sym, days != null ? days : 1825);
+  return fetchMed24History(sym, 1825);
 }
 function getMarketStatus() {
   const d = new Date(maroc().toLocaleString("en-US", {
@@ -1448,7 +1447,7 @@ function calcRSI(closes, p = 14) {
   return al === 0 ? 100 : +(100 - 100 / (1 + ag / al)).toFixed(1);
 }
 function calcMA(closes, p) {
-  return closes.map((_, i) => i < p ? null : +(closes.slice(i - p, i).reduce((a, b) => a + b, 0) / p).toFixed(2));
+  return closes.map((_, i) => i < p - 1 ? null : +(closes.slice(i - p + 1, i + 1).reduce((a, b) => a + b, 0) / p).toFixed(2));
 }
 const FIB_RETRACEMENTS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
 const FIB_EXTENSIONS = [1.272, 1.414, 1.618];
@@ -1456,35 +1455,28 @@ function calcFib(p0, p1, ratios = FIB_RETRACEMENTS) {
   return ratios.map(r => [r, +(p0 + (p1 - p0) * r).toFixed(2)]);
 }
 function calcEMA(arr, p) {
-  if (arr.length < p) return arr.map(() => null);
   const k = 2 / (p + 1);
-  const res = new Array(p - 1).fill(null);
-  let ema = arr.slice(0, p).reduce((a, b) => a + b, 0) / p;
-  res.push(+ema.toFixed(3));
-  for (let i = p; i < arr.length; i++) {
-    ema = arr[i] * k + ema * (1 - k);
-    res.push(+ema.toFixed(3));
-  }
-  return res;
+  let e = arr[0];
+  return arr.map((x, i) => e = i ? x * k + e * (1 - k) : x);
 }
 function calcMACD(closes, fast = 12, slow = 26, sig = 9) {
+  if (closes.length < slow + sig) {
+    const v = closes.map(() => null);
+    return {
+      macd: v,
+      signal: v,
+      hist: v
+    };
+  }
   const emaF = calcEMA(closes, fast),
     emaS = calcEMA(closes, slow);
-  const macdLine = emaF.map((f, i) => f !== null && emaS[i] !== null ? +(f - emaS[i]).toFixed(3) : null);
-  const validPairs = macdLine.map((v, i) => ({
-    v,
-    i
-  })).filter(x => x.v !== null);
-  const sigEma = calcEMA(validPairs.map(x => x.v), sig);
-  const sigLine = new Array(macdLine.length).fill(null);
-  validPairs.forEach((x, j) => {
-    if (sigEma[j] !== null) sigLine[x.i] = sigEma[j];
-  });
-  const hist = macdLine.map((m, i) => m !== null && sigLine[i] !== null ? +(m - sigLine[i]).toFixed(3) : null);
+  const brut = emaF.map((f, i) => f - emaS[i]),
+    sg = calcEMA(brut, sig);
+  const vu = (v, i) => i < slow + sig - 1 ? null : +v.toFixed(4);
   return {
-    macd: macdLine,
-    signal: sigLine,
-    hist
+    macd: brut.map(vu),
+    signal: sg.map(vu),
+    hist: brut.map((m, i) => vu(m - sg[i], i))
   };
 }
 function calcBollinger(closes, period = 20, mult = 2) {
@@ -4483,7 +4475,8 @@ const StockChart = ({
   const syncing = useRef(false);
   const series = useRef(null);
   const [period, setPeriod] = useState(() => lsLire("bvc_period", "3M"));
-  const [liveCandles, setLiveCandles] = useState(null);
+  const [serie, setSerie] = useState(null);
+  const liveCandles = serie && serie.vue;
   const [isLive, setIsLive] = useState(false);
   const [etatBrut, setEtat] = useState("chargement");
   const [serieDe, setSerieDe] = useState(null);
@@ -4593,14 +4586,7 @@ const StockChart = ({
   });
   const suspJours = useMemo(() => {
     if (!liveCandles || liveCandles.length < 5) return [];
-    const jours = {
-      "5d": 7,
-      "1mo": 30,
-      "3mo": 90,
-      "6mo": 180,
-      "1y": 365,
-      "3y": 1095
-    }[rangeMap[period]];
+    const jours = JOURS_PERIODE[rangeMap[period]];
     let debut = toDate(liveCandles[0].x);
     if (jours) {
       const c = new Date();
@@ -4623,10 +4609,10 @@ const StockChart = ({
   const axe = useMemo(() => liveCandles ? [...new Set([...liveCandles.map(c => toDate(c.x)), ...suspJours.map(x => x.d)])].sort() : [], [liveCandles, suspJours]);
   useEffect(() => {
     let alive = true;
-    setLiveCandles(null);
+    setSerie(null);
     setIsLive(false);
     setEtat("chargement");
-    fetchChart(sym, rangeMap[period] || "3mo").then(c => {
+    fetchChart(sym).then(c => {
       if (!alive) return;
       if (c) {
         const cur = r.price || r.prix || 0,
@@ -4643,18 +4629,28 @@ const StockChart = ({
             });
           }
         }
-        setLiveCandles(c);
+        const vue = c.slice(debutPeriode(c, rangeMap[period]));
+        setSerie({
+          tout: c,
+          vue
+        });
         setIsLive(true);
-        setEtat(c.length >= 5 ? "ok" : c.length > 0 ? "court" : "vide");
+        setEtat(vue.length >= 5 ? "ok" : vue.length > 0 ? "court" : "vide");
         setSerieDe(sym + "|" + period);
       } else {
-        setLiveCandles([]);
+        setSerie({
+          tout: [],
+          vue: []
+        });
         setEtat("vide");
         setSerieDe(sym + "|" + period);
       }
     }).catch(() => {
       if (alive) {
-        setLiveCandles([]);
+        setSerie({
+          tout: [],
+          vue: []
+        });
         setEtat("vide");
         setSerieDe(sym + "|" + period);
       }
@@ -4676,19 +4672,40 @@ const StockChart = ({
     if (refTooltip.current) refTooltip.current.innerHTML = "";
     if (etat !== "ok" || !liveCandles || liveCandles.length < 5) return;
     const candles = liveCandles;
-    const closes = candles.map(c => c.y[3]);
-    const curPrice = closes[closes.length - 1] || 0;
+    const tout = serie.tout.filter(c => !c.live),
+      sans = serie.tout.slice(tout.length).map(() => null);
+    const closes = tout.map(c => c.y[3]),
+      coupe = v => v.concat(sans).slice(-candles.length);
+    const curPrice = candles[candles.length - 1].y[3] || 0;
     const neuve = ((r._meta || {}).suspensions || []).filter(p => p.reference_neuve).map(p => p.reprise).pop();
-    const k0 = neuve ? candles.findIndex(c => toDate(c.x) >= neuve) : -1;
-    const net = (v, p) => v.map((x, i) => k0 > 0 && i >= k0 && i - p < k0 ? null : x);
+    const k0 = neuve ? tout.findIndex(c => toDate(c.x) >= neuve) : -1;
+    const net = (v, p) => coupe(v.map((x, i) => k0 > 0 && i >= k0 && i - p + 1 < k0 ? null : x));
     const maSeries = {
       20: net(calcMA(closes, 20), 20),
       50: net(calcMA(closes, 50), 50),
       200: net(calcMA(closes, 200), 200)
     };
-    const macdData = calcMACD(closes);
-    const bbData = calcBollinger(closes);
-    const ichiData = calcIchimoku(candles);
+    const M = calcMACD(closes),
+      B = calcBollinger(closes),
+      I = calcIchimoku(tout);
+    const macdData = {
+      macd: coupe(M.macd),
+      signal: coupe(M.signal),
+      hist: coupe(M.hist)
+    };
+    const bbData = {
+      upper: net(B.upper, 20),
+      lower: net(B.lower, 20)
+    };
+    const ichiData = {
+      tenkan: coupe(I.tenkan),
+      kijun: coupe(I.kijun)
+    };
+    const fin = k0 > 0 ? toDate(tout[k0 - 1].x) : null,
+      trait = f => mapS(f).map(d => d.time === fin ? {
+        ...d,
+        color: "transparent"
+      } : d);
     const lwData = candles.map(c => ({
       time: toDate(c.x),
       open: c.y[0],
@@ -4794,7 +4811,7 @@ const StockChart = ({
         visible: false,
         ...opts
       });
-      x.setData(mapS(f));
+      x.setData(trait(f));
       return x;
     };
     const ma = {};
@@ -4804,13 +4821,6 @@ const StockChart = ({
         lineWidth: 1.5,
         lineStyle: p === 50 ? LW.LineStyle.Dashed : LW.LineStyle.Solid
       }, i => maSeries[p][i]);
-      if (k0 > 0) {
-        const fin = toDate(candles[k0 - 1].x);
-        ma[p].setData(mapS(j => maSeries[p][j]).map(d => d.time === fin ? {
-          ...d,
-          color: "transparent"
-        } : d));
-      }
     });
     const bb = [ligne({
       color: "#ffd740",
@@ -4914,7 +4924,7 @@ const StockChart = ({
       lastValueVisible: false,
       crosshairMarkerVisible: false
     });
-    macdChart.__s.setData(mapS(i => macdData.macd[i]));
+    macdChart.__s.setData(trait(i => macdData.macd[i]));
     macdChart.addLineSeries({
       color: "#ffd740",
       lineWidth: 1.5,
@@ -4922,7 +4932,7 @@ const StockChart = ({
       priceLineVisible: false,
       lastValueVisible: false,
       crosshairMarkerVisible: false
-    }).setData(mapS(i => macdData.signal[i]));
+    }).setData(trait(i => macdData.signal[i]));
     macdChart.addHistogramSeries({
       priceLineVisible: false,
       lastValueVisible: false

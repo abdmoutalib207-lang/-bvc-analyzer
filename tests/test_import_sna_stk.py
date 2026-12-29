@@ -206,7 +206,9 @@ def test_le_cache_est_exactement_recalculable_par_le_producteur(monkeypatch):
         "stoch_k", "stoch_d", "last_close", "last_date", "n_candles", "candles",
     )
     for t in ("SNA", "STK"):
-        assert {k: livre[t].get(k) for k in champs} == {
+        # 29/12/2026 : un cache écrit avant la formule unique de Bollinger se
+        # compare une fois mis à jour, comme le moteur le fait en le lisant.
+        assert {k: rc.bandes_a_jour(livre[t]).get(k) for k in champs} == {
             k: recalcule[t].get(k) for k in champs
         }, f"{t}: historical_data.json ne décrit pas la série publiée"
 

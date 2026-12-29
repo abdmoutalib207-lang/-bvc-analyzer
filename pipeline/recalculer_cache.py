@@ -152,6 +152,26 @@ def extremes_glissants(candles: list, maintenant=None, serie_complete: bool = Fa
             "h90": round(float(max(x[1] for x in f90)), 2), "l90": round(float(min(x[2] for x in f90)), 2)}
 
 
+def bandes_a_jour(entree: dict) -> dict:
+    """L'entrée avec ses bandes de Bollinger à la formule du 29/12/2026.
+
+    ⚠️ UNE FORMULE QUI CHANGE N'EST PAS UNE CORRECTION À PROTÉGER. L'écart-type
+    se divise désormais par 20, et non 19. La synchronisation garde ce qu'elle
+    ne sait pas recalculer : sans ce passage, les anciennes bandes seraient
+    restées figées. Seule une valeur RECONNUE à l'ancienne formule avance ;
+    une vraie correction reste protégée. Sans effet sur une entrée à jour.
+    """
+    import statistics
+    c = [float(b["c"]) for b in (entree.get("candles") or [])[-20:] if b.get("c") is not None]
+    h, b = entree.get("bb_upper"), entree.get("bb_lower")
+    if len(c) < 20 or h is None or b is None:
+        return entree
+    m, avant, apres = sum(c) / 20, 2 * statistics.stdev(c), 2 * statistics.pstdev(c)
+    if abs(h - (m + avant)) >= 0.011 or abs(b - (m - avant)) >= 0.011:
+        return entree
+    return {**entree, "bb_upper": round(m + apres, 2), "bb_lower": round(m - apres, 2)}
+
+
 def _synchroniser_un_ajout(t: str, entree: dict, serie: list, m, maintenant=None):
     """Synchronise un append ou le remplacement de la dernière bougie.
 
@@ -190,6 +210,7 @@ def _synchroniser_un_ajout(t: str, entree: dict, serie: list, m, maintenant=None
                       "motif": (f"série de {len(serie)} séance(s) — trop courte "
                                 f"pour porter des indicateurs ; rien à "
                                 f"synchroniser")}
+    entree = bandes_a_jour(entree)
     ancienne_date = str(entree.get("last_date") or "")[:10]
     if not ancienne_date:
         return None, {"ticker": t, "motif": "cache sans last_date"}
