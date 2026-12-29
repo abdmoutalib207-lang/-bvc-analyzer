@@ -59,6 +59,10 @@ def test_condition_technique_neutralisee_et_mediane_sous_le_seuil():
     # Sans séance échangée, la médiane est absente : comptée 0 (convention de la mesure).
     sans = U.non_comparable({"motif": "aucune séance échangée", "seances_echangees": 0})
     assert sans == {"motif": "aucune séance échangée", "montant_median_dh": None, "seuil": 100_000}
+    # Un titre introduit depuis peu s'échange : on ne publie pas le contraire (Watec, 29/12/2026).
+    court = U.non_comparable({"motif": "historique trop court : 4 séances depuis le 24/12/2026, il en faut 20",
+                              "seances_echangees": 4})
+    assert court == {"motif": "historique trop court", "montant_median_dh": None, "seuil": 100_000}
 
 
 # ── La précédence (dans le champ, depuis le retrait du signal) ─────────────

@@ -4373,6 +4373,26 @@ def _entrees_depots_ammc() -> list:
         return _ammc.charger()
 
 
+SEANCES_MIN_SERIE = 20
+
+
+def _ranger_serie(sym: str, serie: list, longues: dict, courtes: dict) -> None:
+    """Range une série de chandelles : `longues` (calculs) ou `courtes` (< 20 bougies).
+
+    29/12/2026 — la série du jour (`_series_cotations`) entrait dans le cache sans ce
+    contrôle. Tout passage qui ajoutait une bougie publiait Watec (4 séances) comme
+    lisible, confiance 4 ; le passage suivant, sans bougie nouvelle, la disait trop
+    courte, confiance 2. Même va-et-vient pour LBG (10 séances). Les fichiers et la
+    série du jour passent maintenant par ici, et par ici seulement.
+    """
+    longues.pop(sym, None)
+    courtes.pop(sym, None)
+    if len(serie) >= SEANCES_MIN_SERIE:
+        longues[sym] = pd.DataFrame(serie)
+    else:
+        courtes[sym] = serie
+
+
 def non_comparable(tech_nf) -> dict | None:
     """Règle A (27/10/2026, accord R8) : le bloc `_meta.non_comparable`, ou None.
 
@@ -4389,7 +4409,10 @@ def non_comparable(tech_nf) -> dict | None:
     med = tech_nf.get("montant_median_dh")
     if (med if med is not None else 0) >= SEUIL_NON_COMPARABLE_DH:
         return None
-    return {"motif": "titre peu liquide" if med is not None else "aucune séance échangée",
+    # 29/12/2026 : Watec, 4 séances échangées, portait « aucune séance échangée ».
+    court = str(tech_nf.get("motif") or "").startswith("historique trop court")
+    return {"motif": ("titre peu liquide" if med is not None
+                      else "historique trop court" if court else "aucune séance échangée"),
             "montant_median_dh": med, "seuil": SEUIL_NON_COMPARABLE_DH}
 
 
@@ -4780,12 +4803,10 @@ def run(dry_run=False, push=False, token=""):
             for _jf in _candles_dir.glob("*.json"):
                 _sym = _jf.stem.upper()
                 _raw = json.loads(_jf.read_text(encoding="utf-8"))
-                if isinstance(_raw, list) and len(_raw) >= 20:
-                    _candles_cache[_sym] = pd.DataFrame(_raw)
-                elif isinstance(_raw, list) and _raw:
-                    _series_courtes[_sym] = _raw
+                if isinstance(_raw, list) and _raw:
+                    _ranger_serie(_sym, _raw, _candles_cache, _series_courtes)
         for _sym, _serie in _series_cotations.items():
-            _candles_cache[_sym] = pd.DataFrame(_serie)
+            _ranger_serie(_sym, _serie, _candles_cache, _series_courtes)
         if _candles_cache:
             logger.info(f"  Candles OHLCV chargées : {len(_candles_cache)} tickers")
     except Exception as _e:

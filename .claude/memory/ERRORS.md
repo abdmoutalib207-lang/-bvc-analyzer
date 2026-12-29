@@ -1829,3 +1829,14 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   lisait qu'ADH. Sa première figure a fini par commencer après : figures refusées, restées au 28/12.
 - **Règle** : un test qui relit une donnée publiée prend sa date DANS cette donnée, et lit tous les titres.
 - **Contrôle** : rejoué sur dix séances, du 31/03 au 28/12/2026.
+
+## Famille 59 — Un contrôle posé à une entrée et pas à l'autre (29/12/2026, Watec et LBG)
+
+- **Ce qui s'est passé** : le moteur écarte les séries de moins de 20 bougies en lisant les fichiers, mais la
+  série du jour entrait dans le même cache sans ce contrôle. À chaque passage qui ajoutait une bougie, Watec
+  (4 séances) devenait « lisible », confiance 4 ; au passage suivant, confiance 2.
+- **Signal** : un état publié qui change d'un passage à l'autre alors que les données du titre n'ont pas changé
+  de nature.
+- **Règle** : un seuil d'entrée dans un cache vit dans UNE fonction, par laquelle passent toutes les entrées ; et
+  un rejeu se compare entre premier et second passage, pas seulement entre avant et après.
+- **Garde** : `tests/test_serie_courte_du_jour.py`.
