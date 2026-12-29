@@ -12,6 +12,20 @@ historique** — cela recréerait une référence exposée.
 
 # En cours — à lire au démarrage de chaque session
 
+## ▶ 29/12/2026 — Indicateurs techniques, six lots (une PR par lot, contrôle entre chaque)
+
+| Lot | Contenu | État |
+|---|---|---|
+| 1 Courbes | calcul sur toute la série, 5J = 5 séances, Bollinger /20, CMT | PR #512, attend le contrôle |
+| 2 Titres non lisibles | avertissement et séances échangées en tête, pas de « tendance », date sur chaque indicateur, OBV masqué | à faire |
+| 3 Volumes de 2023 | écartés de l'affichage et de l'OBV, dit à l'écran, jamais réécrits ; OBV en variation sur 20 séances | à faire |
+| 4 Niveaux | signe des distances, pas de bornes pour un titre suspendu, pivots de la dernière séance close | à faire |
+| 5 Périodes et Fibonacci | Watec tracé, message quand une courbe est vide, points 0 et 1 selon le mouvement (sens inchangé) | à faire |
+| 6 Lecture | bulles au toucher, couleurs, phrase de synthèse ; rendu à montrer avant | à faire |
+
+Point ouvert, hors lot 1 : le MACD de CMT garde une trace du cours d'avant l'OPA (84,7 publié contre
+65,8 en repartant de la reprise, au 29/12) ; il compte dans le Score BVC, donc rien n'est touché (R8).
+
 ## ▶ 26/12/2026 — Réparations d'après l'audit indépendant (une PR par lot)
 
 Rapport lu en entier ; il n'est pas à relire, chaque anomalie est ci-dessous.

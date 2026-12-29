@@ -485,7 +485,7 @@ def calc_bollinger(closes: pd.Series, period: int = 20, n_std: float = 2.0):
         return None, None, None
     tail = closes.tail(period)
     mid  = tail.mean()
-    std  = tail.std(ddof=1)
+    std  = tail.std(ddof=0)
     return (
         round(float(mid + n_std * std), 2),
         round(float(mid), 2),

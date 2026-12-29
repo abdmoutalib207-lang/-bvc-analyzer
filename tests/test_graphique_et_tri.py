@@ -117,7 +117,10 @@ def _lancer_fetchchart(n_bougies: int, periodes: list[str]):
     et les deux secours Médias24 rendent du vide. Si le code publié se mettait
     à dépendre d'eux, le test le verrait — il rendrait 0 bougie.
     """
-    code = _avec_heure(_bloc(_source(), "async function fetchChart("))
+    # 29/12/2026 : fetchChart rend la série entière, `debutPeriode` la coupe.
+    code = _avec_heure("\n".join([_instruction(_source(), "const JOURS_PERIODE="),
+                                  _bloc(_source(), "function debutPeriode("),
+                                  _bloc(_source(), "async function fetchChart(")]))
     script = textwrap.dedent("""
         %s
         const N = %d;
@@ -136,7 +139,8 @@ def _lancer_fetchchart(n_bougies: int, periodes: list[str]):
         globalThis.LIVE_ACTIF = %s;
         (async () => {
           const out = {};
-          for (const p of %s) out[p] = (await fetchChart("XXX", p)).length;
+          const tout = await fetchChart("XXX");
+          for (const p of %s) out[p] = tout.length - debutPeriode(tout, p);
           console.log(JSON.stringify(out));
         })();
     """) % (code, n_bougies,
@@ -283,7 +287,7 @@ def test_sans_historique_local_aucun_secours_exterieur_n_est_appele():
         globalThis.fetchMed24Raw = async () => { appels++; return null; };
         globalThis.fetchMed24History = async () => { appels++; return [{x: 1, y: [1, 1, 1, 1]}]; };
         (async () => {
-          const r = await fetchChart("XXX", "1y");
+          const r = await fetchChart("XXX");
           console.log(JSON.stringify({n: r.length, appels}));
         })();
     """) % (code, "true" if "const LIVE_ACTIF = true;" in _source() else "false")

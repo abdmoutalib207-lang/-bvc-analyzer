@@ -1781,3 +1781,19 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 **Cause** : l'essai installait ses propres paquets, pas ceux du moteur. **Signal** : un `pip install` écrit
 à la main dans un essai. **Correctif** : `diag_sources.yml` installe `requirements_moteur.txt`, et
 `tests/test_paquets_moteur.py` suit chaque import du moteur, même écrit dans une fonction.
+
+## Famille 54 — Deux calculs pour un même chiffre à l'écran (29/12/2026)
+
+- **Ce qui s'est passé** : la fiche venait du moteur, la courbe d'un second calcul écrit dans le
+  terminal, sur la seule période affichée. Moyennes en retard d'une séance sur 79 titres, MA200 allumée
+  sans trait de 5J à 6M sur 74 titres, MACD de sens contraire à la fiche en 3M (CAP, RDS, MDP), bandes
+  2,5 % plus étroites. La fiche était juste ; aucun test ne comparait les deux.
+- **Signal** : un indicateur qui change de valeur quand on change de période ; un bouton allumé sans trait.
+- **Règle** : une période coupe l'affichage, jamais le calcul. Deux calculs d'un même chiffre se
+  comparent sur toute la cote, code publié exécuté, absences comprises.
+- **Second piège, évité avant fusion** : `recalculer_cache` garde ce qu'il ne sait pas recalculer. En
+  changeant la formule de Bollinger, les 81 bandes du cache seraient restées figées pour toujours.
+  Changer une formule oblige à reconnaître l'ancienne valeur (`bandes_a_jour`), sans toucher aux corrections.
+- **« Cinq jours » n'est pas cinq séances** : avant le premier passage du matin, sept jours calendaires
+  n'en contenaient que quatre, et 79 graphiques sur 80 en montraient vingt.
+- **Garde** : `tests/test_courbes_egales_fiche.py`.

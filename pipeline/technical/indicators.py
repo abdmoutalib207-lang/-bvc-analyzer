@@ -178,7 +178,7 @@ def _bollinger(closes: pd.Series, period=20, n_std=2.0) -> tuple:
         return None, None, None
     tail   = closes.tail(period)
     mid    = float(tail.mean())
-    std    = float(tail.std(ddof=1))
+    std    = float(tail.std(ddof=0))
     return (
         round(mid + n_std * std, 2),
         round(mid,               2),

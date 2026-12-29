@@ -93,7 +93,9 @@ def test_le_graphique_ne_trace_pas_de_moyenne_a_cheval():
     from pipeline.seance import suspensions_publiees
     assert suspensions_publiees(SUSPENSIONS["CMT"], [])[0]["reference_neuve"] == 2217.0
     assert all("reference_neuve" not in p for p in suspensions_publiees(SUSPENSIONS["MNG"], []))
-    assert "k0>0&&i>=k0&&i-p<k0?null:x" in ECRAN
+    # 29/12/2026 : la moyenne inclut la séance du jour, sa fenêtre commence à i-p+1.
+    # tests/test_courbes_egales_fiche.py exécute ce code sur la cote.
+    assert "k0>0&&i>=k0&&i-p+1<k0?null:x" in ECRAN
 
 
 def test_le_classement_dit_la_couverture_et_plus_la_rupture():

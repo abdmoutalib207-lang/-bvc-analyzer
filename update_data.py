@@ -2270,7 +2270,7 @@ def calc_bollinger(closes: pd.Series, period=20, n_std=2.0) -> tuple:
         return None, None, None
     tail    = closes.tail(period)
     middle  = tail.mean()
-    std     = tail.std(ddof=1)
+    std     = tail.std(ddof=0)
     return (
         round(float(middle + n_std * std), 2),
         round(float(middle), 2),
@@ -4802,6 +4802,9 @@ def run(dry_run=False, push=False, token=""):
         if _p.exists():
             _hd_all = json.loads(_p.read_text(encoding="utf-8"))
             logger.info(f"  historical_data.json préchargé : {len(_hd_all)} tickers")
+            # Bollinger, formule du 29/12/2026 : toute la cote, cotée ou non ce jour.
+            from recalculer_cache import bandes_a_jour
+            _hd_all = {k: bandes_a_jour(v) if isinstance(v, dict) else v for k, v in _hd_all.items()}
     except Exception as _e:
         logger.warning(f"  historical_data.json : {_e}")
     # Calculer AVANT le tableau de bord sur la même série que son graphique.
@@ -5286,8 +5289,13 @@ def run(dry_run=False, push=False, token=""):
         _bg_ma = _candles_cache.get(ticker)
         if _bg_ma is not None:
             from pipeline.score_bvc import moyennes_apres_reprise
+            _ma20_lue = ma20
             ma20, ma50, ma200 = moyennes_apres_reprise(
                 ticker, [{"d": str(d)[:10]} for d in _bg_ma["d"]], ma20, ma50, ma200)
+            # Les bandes de Bollinger sont bâties sur ces vingt mêmes clôtures :
+            # elles s'absentent avec la MA20, sur la fiche comme sur la courbe.
+            if ma20 is None and _ma20_lue is not None:
+                bb_upper = bb_mid = bb_lower = None
 
         # ⚠️ 06/11/2026 (lot 2) : plus de score technique v5.3
         # (`calc_score_tech`) ni de note composée. La note fondamentale
@@ -5884,6 +5892,8 @@ def run(dry_run=False, push=False, token=""):
             "disponibles — jamais une moyenne sur ce qu'on a."),
         "rsi": "RSI(14) de Wilder, amorçage par moyenne arithmétique.",
         "macd": "MACD(12, 26, 9) sur moyennes exponentielles.",
+        "bollinger": ("moyenne des 20 dernières clôtures ± 2 écarts-types, écart-type "
+                      "divisé par 20 (population) : la même formule que le graphique."),
         "stochastique": "%K(14) et %D(3) sur les extrêmes de la fenêtre.",
         "adx": "ADX(14) de Wilder — mesure la FORCE d'une tendance, pas son "
                "sens. Sous 20, il n'y a pas de tendance à suivre.",

@@ -19,7 +19,7 @@ NODE = shutil.which("node")
 
 
 def _bougies(asof, derniere="2026-12-24", cours=325):
-    bloc = SRC.split("const cur=r.price||r.prix||0,asof=meta(r).asof;")[1].split("setLiveCandles(c);setIsLive(true);")[0]
+    bloc = SRC.split("const cur=r.price||r.prix||0,asof=meta(r).asof;")[1].split("const vue=c.slice(debutPeriode(")[0]
     script = f"""
 const toDate=ts=>new Date(ts).toISOString().slice(0,10);
 const r={{price:{cours},open:328.75,vol:6644}},asof={json.dumps(asof)},cur=r.price;
