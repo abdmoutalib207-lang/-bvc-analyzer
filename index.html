@@ -1749,10 +1749,9 @@ const MACD_HISTO = "#8892a455";
 const SR_COUL = "#c8d3e8";
 const zoneRSI = v => v == null || !isFinite(v) ? "" : v > 70 ? "AU-DESSUS DE 70" : v < 30 ? "SOUS 30" : "ENTRE 30 ET 70";
 const techniqueMuette = r => !!(r.technique_neutralise || (r._meta || {}).suspendu);
-const SEUIL_LIQUIDE_DH = 125947;
 const montantRond = dh => {
   const p = dh >= 1e4 ? 1e3 : dh >= 1e3 ? 100 : 10;
-  return montantEntier(Math.min(Math.round(dh / p) * p, Math.floor(SEUIL_LIQUIDE_DH / 1e3) * 1e3));
+  return montantEntier(Math.min(Math.round(dh / p) * p, (Math.ceil(SEUIL_LIQUIDE_DH / 1e3) - 1) * 1e3));
 };
 const phraseTechnique = (r, seance) => {
   const neu = r.technique_neutralise,
@@ -3510,6 +3509,7 @@ const PleinEcran = ({
     }
   }, "\u2715 Fermer")), children), document.body);
 };
+const SEUIL_LIQUIDE_DH = 100000;
 let REGIME_TECH = null;
 let FREQ_PUB = null,
   FREQ_PUB_P = null;
@@ -5827,7 +5827,7 @@ const Intro = () => {
   }, phase === "attente" ? "TOUCHER POUR ENTRER" : "\u00a0"));
 };
 const echangeDH = r => r.echange_dh != null ? r.echange_dh : (r.vol || 0) * (r.price || 0);
-const peuEchange = r => echangeDH(r) < 100000;
+const peuEchange = r => echangeDH(r) < SEUIL_LIQUIDE_DH;
 const Tuile = ({
   r,
   score,
@@ -7583,7 +7583,7 @@ const Ranking = ({
           color: "#8892a4"
         }
       }, lex("—", "Aucun échange relevé à cette séance."));
-      const bas = (dh != null ? dh : v * (r.price || 0)) < 100000;
+      const bas = (dh != null ? dh : v * (r.price || 0)) < SEUIL_LIQUIDE_DH;
       return React.createElement(React.Fragment, null, React.createElement("div", {
         style: {
           color: bas ? "#ff8f00" : "#c8d3e8",

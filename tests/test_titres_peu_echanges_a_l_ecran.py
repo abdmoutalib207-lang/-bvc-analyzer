@@ -16,8 +16,9 @@ from pathlib import Path
 
 import pytest
 
+from bvc_config import SEUIL_LIQUIDITE_DH
 from pipeline.risque import calendrier_seances
-from pipeline.technique_fiable import SEUIL_DH, echanges_recents
+from pipeline.technique_fiable import SEUIL_DH, echanges_recents, technique_non_fiable
 from pipeline.volumes_lisibles import obv_recent, volumes_ecartes
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -83,7 +84,15 @@ def titres():
         b = json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
         series[t["symbol"]] = b if isinstance(b, list) else []
     cal = calendrier_seances(series)
-    return [{**t, "echanges_60": t.get("echanges_60") or echanges_recents(series[t["symbol"]], cal),
+
+    def neutralise(t):
+        """Seuil passé de 125 947 à 100 000 DH le 29/12/2026 : un bloc publié avec
+        l'ancien seuil est recalculé ; sans effet après un passage du moteur."""
+        n = t.get("technique_neutralise")
+        ancien = n and "peu liquide" in n["motif"] and n["montant_median_dh"] >= SEUIL_DH
+        return technique_non_fiable(series[t["symbol"]]) if ancien else n
+
+    return [{**t, "technique_neutralise": neutralise(t), "echanges_60": t.get("echanges_60") or echanges_recents(series[t["symbol"]], cal),
              "obv_20": t["obv_20"] if "obv_20" in t else obv_recent(
                  t["symbol"], series[t["symbol"]], cal, volumes_ecartes(t["symbol"], series[t["symbol"]]))}
             for t in TITRES]
@@ -135,11 +144,11 @@ def test_la_phrase_dit_le_motif_et_ce_qui_l_explique(titres, ecran):
             continue
         assert neu["motif"].lower() in x.lower(), t["symbol"]
         court = neu["motif"].startswith(("historique", "aucune"))
-        montant = re.search(r"Environ ([\d ]+) DH par séance échangée \(médiane\), sous le seuil de 126 000 DH", x)
+        montant = re.search(r"Environ ([\d ]+) DH par séance échangée \(médiane\), sous le seuil de 100 000 DH", x)
         assert bool(montant) == ("peu liquide" in neu["motif"]), (t["symbol"], x[:250])
         if montant:
             dit, vrai = int(montant[1].replace(" ", "")), neu["montant_median_dh"]
-            assert dit < 126_000 and abs(dit - vrai) <= max(1000 if vrai >= 1e4 else 50, 5), (t["symbol"], dit, vrai)
+            assert dit < 100_000 and abs(dit - vrai) <= max(1000 if vrai >= 1e4 else 50, 5), (t["symbol"], dit, vrai)
             vus["montant"] += 1
         rare = not court and e["n"] * 6 < e["sur"] * 5
         s60 = re.search(r"(\d+) séances? échangées? sur les (\d+) dernières", x)
@@ -151,11 +160,39 @@ def test_la_phrase_dit_le_motif_et_ce_qui_l_explique(titres, ecran):
 
 
 def test_le_seuil_de_l_ecran_est_celui_du_moteur(titres):
-    assert f"const SEUIL_LIQUIDE_DH={SEUIL_DH};" in SOURCE
-    # Juste sous le seuil : l'arrondi ne doit pas écrire « 126 000, sous 126 000 ».
+    assert SEUIL_DH == SEUIL_LIQUIDITE_DH == 100_000
+    assert "const SEUIL_LIQUIDE_DH=__SEUIL_LIQUIDITE_DH__;" in SOURCE       # écrit à la compilation
+    assert f"const SEUIL_LIQUIDE_DH = {SEUIL_DH};" in INDEX and "__SEUIL_LIQUIDITE_DH__" not in INDEX
+    # Juste sous le seuil : l'arrondi ne doit pas écrire « 100 000, sous 100 000 ».
     t = next(t for t in titres if "peu liquide" in (t.get("technique_neutralise") or {}).get("motif", ""))
     t = {**t, "technique_neutralise": {**t["technique_neutralise"], "montant_median_dh": SEUIL_DH - 1}}
-    assert "Environ 125 000 DH" in _rendre([t])[t["symbol"]]
+    assert "Environ 99 000 DH" in _rendre([t])[t["symbol"]]
+
+
+def _fiche_a(titre, montant):
+    """La fiche d'un titre dont chaque séance échange `montant` DH, moteur puis écran."""
+    b = [{"d": f"2026-11-{i + 1:02d}", "o": 100.0, "h": 102.0, "l": 98.0, "c": 100.0, "v": montant / 100}
+         for i in range(20)]
+    return _rendre([{**titre, "technique_neutralise": technique_non_fiable(b)}])[titre["symbol"]]
+
+
+def test_un_titre_juste_sous_et_un_juste_au_dessus_de_100_000(titres):
+    t = next(t for t in titres if not _muet(t) and t.get("adx") and t.get("rsi") and t.get("macd"))
+    sous, pile, dessus = (_fiche_a(t, m) for m in (99_900, 100_000, 100_100))
+    assert "titre peu liquide" in sous and "Environ 99 000 DH" in sous and "sous le seuil de 100 000 DH" in sous
+    assert not LECTURE.search(_sans_phrase(sous))
+    for x in (pile, dessus):
+        assert "non lisibles" not in x and "seuil" not in x and LECTURE.search(x)
+
+
+def test_le_seuil_n_est_ecrit_qu_une_fois():
+    """Aucune autre copie, ni dans le moteur, ni dans la source de l'écran."""
+    copie = re.compile(r"(?<![\d_])(?:100_000|100000|125_947|125947)(?![\d_])")
+    code = lambda p: re.sub(r"#.*", "", (RACINE / p).read_text(encoding="utf-8"))   # noqa: E731
+    assert copie.findall(code("bvc_config.py")) == ["100_000"]
+    assert not copie.findall(code("pipeline/technique_fiable.py"))
+    assert not re.search(r"echange\w*[^\n]*(?:<|>=) *100_000", code("update_data.py"))
+    assert not re.search(r"< *(?:100000|125947)\b", SOURCE)
 
 
 def test_un_dernier_echange_ancien_porte_sa_date(titres, ecran):
