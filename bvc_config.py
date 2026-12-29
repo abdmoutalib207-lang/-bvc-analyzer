@@ -404,6 +404,14 @@ IDB_TICKER_MAP: dict = {
 #   Les fréquences publiées gardent leur seuil calculé (`pipeline/frequences.py`).
 SEUIL_LIQUIDITE_DH = 100_000
 
+# Bande autour du seuil, pour la LECTURE de la technique seulement (29/12/2026,
+# accord d'Abd Moutalib) : un titre devient lisible à partir de 110 000 DH, cesse
+# de l'être sous 90 000 DH, garde son état entre les deux. Sans elle, un titre
+# proche du seuil changeait d'état jusqu'à 6 fois en 60 séances. Convention, comme
+# le seuil. La confiance et la liquidité du jour restent jugées à 100 000 DH.
+SEUIL_LISIBLE_DH = 110_000
+SEUIL_NON_LISIBLE_DH = 90_000
+
 # ⚠️ RÈGLE A — TITRES TRÈS PEU LIQUIDES NON COMPARABLES (27/10/2026, accord R8
 # d'Abd Moutalib). Quand le pilier technique est neutralisé faute d'échanges
 # (`technique_neutralise` publié) ET que son `montant_median_dh` est sous ce

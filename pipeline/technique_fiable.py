@@ -24,6 +24,7 @@ Un titre sans aucune séance échangée est traité comme peu liquide.
 from __future__ import annotations
 
 from bvc_config import SEUIL_LIQUIDITE_DH as SEUIL_DH
+from bvc_config import SEUIL_LISIBLE_DH, SEUIL_NON_LISIBLE_DH
 
 FENETRE = 20
 
@@ -43,6 +44,32 @@ def motif_serie_courte(bougies) -> dict | None:
             "seances_echangees": sum(1 for b in lignes if (b.get("v") or 0) > 0)}
 
 
+def _mediane(valeurs: list) -> float:
+    v = sorted(valeurs)
+    m = len(v)
+    return v[m // 2] if m % 2 else (v[m // 2 - 1] + v[m // 2]) / 2
+
+
+def assez_liquide(montants: list) -> bool:
+    """Liquidité avec bande : l'état du titre, rejoué depuis le début de sa série.
+
+    `montants` : DH échangés à chaque séance échangée, dans l'ordre. Lisible à partir
+    de SEUIL_LISIBLE_DH, non lisible sous SEUIL_NON_LISIBLE_DH, état conservé entre
+    les deux ; le premier état se juge à SEUIL_DH. Rien n'est mémorisé entre deux
+    passages : la même série donne toujours la même réponse.
+    """
+    etat = None
+    for i in range(min(FENETRE, len(montants)), len(montants) + 1):
+        med = _mediane(montants[max(0, i - FENETRE):i])
+        if etat is None:
+            etat = med >= SEUIL_DH
+        elif med >= SEUIL_LISIBLE_DH:
+            etat = True
+        elif med < SEUIL_NON_LISIBLE_DH:
+            etat = False
+    return bool(etat)
+
+
 def technique_non_fiable(bougies) -> dict | None:
     """Motif si le pilier technique doit être neutralisé, sinon None.
 
@@ -52,16 +79,18 @@ def technique_non_fiable(bougies) -> dict | None:
     if bougies is None:
         return {"motif": "aucune chandelle", "seances_echangees": 0}
     lignes = bougies.to_dict("records") if hasattr(bougies, "to_dict") else list(bougies)
-    ech = [b for b in lignes if (b.get("v") or 0) > 0][-FENETRE:]
+    toutes = [b for b in lignes if (b.get("v") or 0) > 0]
+    ech = toutes[-FENETRE:]
     if not ech:
         return {"motif": "aucune séance échangée", "seances_echangees": 0}
     plates = sum(1 for b in ech if b.get("o") == b.get("h") == b.get("l") == b.get("c"))
-    montants = sorted(float(b["c"]) * float(b["v"]) for b in ech)
-    m = len(montants)
-    median = montants[m // 2] if m % 2 else (montants[m // 2 - 1] + montants[m // 2]) / 2
+    montants = [float(b["c"]) * float(b["v"]) for b in toutes]
+    median = _mediane(montants[-FENETRE:])
     motifs, arrondi = [], round(median)
-    if median < SEUIL_DH:
-        arrondi = min(arrondi, SEUIL_DH - 1)      # 99 999,6 ne se publie pas « 100 000 »
+    if not assez_liquide(montants):
+        # Un montant sous une borne ne se publie pas arrondi à cette borne.
+        borne = next((s for s in (SEUIL_NON_LISIBLE_DH, SEUIL_DH) if median < s), SEUIL_LISIBLE_DH)
+        arrondi = min(arrondi, borne - 1)
         motifs.append("peu liquide")
     if plates * 2 > len(ech):
         motifs.append("coté au fixing")
