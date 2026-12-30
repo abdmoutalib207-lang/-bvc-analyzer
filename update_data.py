@@ -336,6 +336,15 @@ def _cloture_precedente(df, asof):
     return float(serie.iloc[-1]) if len(serie) else None
 
 
+def _idb_cours(valeur):
+    """« 1 742,00 » → 1742.0 ; vide, « - », nul ou illisible → None."""
+    s = re.sub(r"\s", "", str(valeur or "")).replace(",", ".")
+    try:
+        return float(s) or None
+    except ValueError:
+        return None
+
+
 def fetch_all_idb():
     """Toutes les cotations IDBourse en un seul appel.
 
@@ -420,6 +429,8 @@ def fetch_all_idb():
                 "price": float(d["dernier_cours"]),
                 "chg":   float(d.get("variation") or 0),
                 "open":  opn_val,
+                "high":  _idb_cours(d.get("haut")),
+                "low":   _idb_cours(d.get("bas")),
                 "vol":   vol_int,
                 "cap":   cap_mdh,
                 "asof":  str(d.get("updated_at") or "")[:10],
@@ -849,6 +860,8 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
     """
     if cdg is None:
         cdg = fetch_all_cdg()
+        if not cdg:
+            cdg, lignes_cdg = _relais_officiel()
     if derniere_bougie is None:
         derniere_bougie = _derniere_bougie_stockee
     cdg_asof = ""
@@ -859,7 +872,7 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             idb = live_prices.get(sym) or {}
             # La capitalisation vient d'IDBourse quoi qu'il arrive : CDG ne la
             # publie pas, et la perdre viderait le classement par taille.
-            fusion = {**v, "src": "cdg", "cap": idb.get("cap")}
+            fusion = {**v, "src": v.get("src") or "cdg", "cap": idb.get("cap")}
             if v["asof"] >= (idb.get("asof") or ""):
                 live_prices[sym] = fusion
                 repris += 1
@@ -879,6 +892,7 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             idb_asof = cdg_asof
     else:
         logger.warning("CDG Capital Bourse muette — IDBourse reste la source de tête")
+        _relais_idbourse(live_prices, idb_asof, derniere_bougie)
 
     # BMCE n'est interrogée que si CDG a répondu : ses libellés sont appariés
     # contre la table officielle que CDG fournit. Sans elle, l'appariement par
@@ -958,7 +972,7 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             # fournit. Un appariement par nom est ce qui a mis les cours de
             # Marsa Maroc dans Maroc Leasing (voir ERRORS.md, famille 13) : à
             # information égale, on préfère celle qui porte un code.
-            if v["asof"] == a_act and actuel.get("src") == "cdg":
+            if v["asof"] == a_act and actuel.get("src") in SOURCES_TETE:
                 continue
 
             # ⚠️ ET QUAND BMCE EST STRICTEMENT PLUS FRAÎCHE, ELLE PREND LA MAIN.
@@ -986,7 +1000,7 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
                 continue
 
             live_prices[sym] = {**v, "src": "bmce", "cap": actuel.get("cap")}
-            if actuel.get("src") == "cdg":
+            if actuel.get("src") in SOURCES_TETE:
                 double += 1
             else:
                 comble += 1
@@ -1015,7 +1029,7 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             redatees = []
             for sym in sorted(non_cotes_cdg):
                 v = live_prices.get(sym)
-                if not v or v.get("src") == "cdg" or str(v.get("asof") or "")[:10] < cdg_asof:
+                if not v or v.get("src") in SOURCES_TETE or str(v.get("asof") or "")[:10] < cdg_asof:
                     continue
                 b = derniere_bougie(sym)
                 vraie = (str(b.get("d") or "")[:10]
@@ -1039,6 +1053,92 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             idb_asof = bmce_asof
 
     return idb_asof
+
+
+# La source de tête, et le site de l'opérateur qui la relaie quand elle est
+# muette : une ligne par titre échangé, les non-cotés déclarés comme tels.
+SOURCES_TETE = ("cdg", "bourse_officielle")
+
+# None hors d'un passage du moteur : un test n'atteint jamais le réseau par ce
+# chemin. `run()` l'arme ; la page est lue une seule fois par passage.
+_RELAIS_OFFICIEL = None
+
+
+def _relais_officiel():
+    """(cotations, lignes) du site officiel de la Bourse, ou ({}, []).
+
+    Décision du product owner du 30/12/2026, le temps que la source de tête
+    revienne. Détail et limites : `pipeline/bourse_officielle.py`."""
+    if _RELAIS_OFFICIEL is None:
+        return {}, []
+    if "cotations" not in _RELAIS_OFFICIEL:
+        from pipeline.bourse_officielle import cotations, lire
+        bloc = lire("actions")
+        _RELAIS_OFFICIEL["actions"] = bloc.get("actions") or []
+        _RELAIS_OFFICIEL["cotations"] = cotations(
+            IDB_TICKER_INV, _derniere_bougie_stockee, _jour_sans_seance, bloc=bloc)
+    return _RELAIS_OFFICIEL["cotations"]
+
+
+def _indice_officiel(code):
+    """`MASI` ou `MSI20` du site officiel, daté de la séance des actions."""
+    cotes, _ = _relais_officiel()
+    if not cotes:
+        return None
+    from pipeline.bourse_officielle import indice, lire, synthese
+    if "indices" not in _RELAIS_OFFICIEL:
+        _RELAIS_OFFICIEL["indices"] = lire("indices")
+    seance = max(v["asof"] for v in cotes.values())
+    i = indice(code, seance, _RELAIS_OFFICIEL["indices"])
+    if i and code == "MASI" and ECRITURE_AUTORISEE:
+        try:
+            from pipeline.marche_history import enregistrer
+            enregistrer(synthese(_RELAIS_OFFICIEL["actions"], i), seance)
+        except Exception as _e:                           # noqa: BLE001
+            logger.warning(f"état du marché non enregistré ({_e})")
+    return i
+
+
+def _relais_idbourse(live_prices, seance, derniere_bougie):
+    """La source de tête ne répond pas : IDBourse la relaie, chandelles comprises.
+
+    ⚠️ 30/12/2026. Le serveur de la source de tête était en panne (HTTP 521) et
+    BMCE injoignable. Les cours d'IDBourse passaient, mais sans chandelle :
+    cours et dernière bougie se contredisaient sur tout le marché, et la garde
+    aurait refusé la séance entière. Mesuré le même jour sur la séance du
+    29/12 : ouverture, extrêmes, clôture et quantité d'IDBourse sont égaux aux
+    nôtres sur 62 titres sur 62.
+
+    Deux cas, par titre daté de la séance :
+      — il a échangé : la ligne reçoit `relais`, que `session_candles.preparer`
+        exige pour écrire une bougie depuis cette source ;
+      — il n'a pas échangé (quantité nulle), ou la ligne recopie une séance
+        antérieure (ouverture, extrêmes et quantité identiques) : IDBourse date
+        TOUTE sa liste du jour. La ligne est redatée de notre dernière bougie si
+        le cours y correspond, sinon laissée sans date — comme le fait la fusion
+        quand la source de tête déclare un titre non coté.
+    """
+    if not seance:
+        return
+    relayes, redatees = 0, []
+    for sym, v in live_prices.items():
+        if v.get("src") or str(v.get("asof") or "")[:10] != seance:
+            continue
+        b = derniere_bougie(sym) or {}
+        jour = str(b.get("d") or "")[:10]
+        copie = bool(jour and jour < seance and (v.get("vol") or 0) > 0 and all(
+            b.get(c) == v.get(k) for c, k in
+            (("o", "open"), ("h", "high"), ("l", "low"), ("v", "vol"))))
+        if (v.get("vol") or 0) > 0 and not copie:
+            v["relais"] = True
+            relayes += 1
+        elif jour < seance:
+            v["asof"] = jour if b.get("c") == v.get("price") else ""
+            v["rediffusion"] = True
+            redatees.append(f"{sym} → {v['asof'] or 'sans date'}")
+    logger.warning(f"Relais IDBourse : {relayes} titres échangés le {seance}"
+                   + (f", {len(redatees)} non cotés redatés : {', '.join(redatees)}"
+                      if redatees else ""))
 
 
 def _derniere_bougie_stockee(sym):
@@ -2029,7 +2129,7 @@ def fetch_masi():
     est aujourd'hui la source de référence, mais si elle prend du retard un
     jour, IDBourse reprend la main d'elle-même.
     """
-    cdg = fetch_masi_cdg()
+    cdg = fetch_masi_cdg() or _indice_officiel("MASI")
 
     # 45 s et non les 10 s par défaut : mesuré le 12/08, cet endpoint répond en
     # 33 secondes. Il échouait donc à chaque run et l'indice restait à zéro dans
@@ -3251,7 +3351,7 @@ TOL_COURS_IMPLICITE_VEILLE = 0.005
 
 # Les provenances où le cours est celui de la séance en cours. Partout
 # ailleurs, il est recopié d'un passé plus ou moins lointain.
-SOURCES_PRIX_VIVANTES = {"idbourse", "cdg", "bmce", "medias24"}
+SOURCES_PRIX_VIVANTES = {"idbourse", "cdg", "bourse_officielle", "bmce", "medias24"}
 
 
 def _arrondi_cap(mdh):
@@ -3930,7 +4030,9 @@ def fetch_masi20():
     try:
         ligne = _ligne_indice_cdg("MSI20")
         if not ligne:
-            return None
+            o = _indice_officiel("MSI20")
+            return o and {"value": o["value"], "change_pct": o["chg"],
+                          "ytd_pct": o["ytd_pct"], "asof": o["asof"], "libelle": "MASI 20"}
         from pipeline.marche_history import extraire
         e = extraire(ligne)
         brut = str(ligne.get("DateCotation") or "")
@@ -3964,7 +4066,7 @@ def fetch_masi20():
 # capitalisation mais pas la contrepartie en dirhams, et les chandelles n'ont
 # jamais eu ces champs. Élargir cette liste sans vérifier ce que la source
 # envoie vraiment ferait publier des `None` là où on croit avoir un montant.
-SOURCES_MONTANT = ("cdg", "bmce")
+SOURCES_MONTANT = ("cdg", "bourse_officielle", "bmce")
 
 
 def non_cote_a_la_seance(prix_asof, seance_reference) -> bool:
@@ -4049,17 +4151,22 @@ def _echange_rapprochable(ligne, src_prix, prix_asof, lp_asof):
     return (l.get("echange_dh"), l.get("seuil_bas"), l.get("seuil_haut"))
 
 
-def _etat_marche():
-    """L'état du marché de la dernière séance, ou None.
+def _etat_marche(seance=None):
+    """L'état du marché de la séance de l'indice, ou None.
 
     ⚠️ Lecture seule et sans effet : si le fichier manque ou que la séance
     enregistrée n'est pas celle du jour, on ne publie rien plutôt qu'un état
     périmé. Un chiffre de largeur daté de la veille, affiché à côté d'un indice
     du jour, se lirait comme celui du jour.
+
+    ⚠️ 30/12/2026 : la promesse ci-dessus n'était pas tenue, rien ne comparait
+    les dates. Source de tête en panne, « 38 hausses contre 22 baisses » et
+    958,7 M DH du 29/12 se publiaient à côté du MASI du 30/12.
     """
     try:
         from pipeline.marche_history import dernier
-        return dernier()
+        e = dernier()
+        return e if e and e["date"] == str(seance or "")[:10] else None
     except Exception:
         return None
 
@@ -4530,8 +4637,9 @@ def note_metier_du_run(tickers_out: list, passe1: dict, *, fondamentaux: dict, b
 def run(dry_run=False, push=False, token=""):
     # IDB_ASOF est réécrit ici quand CDG Capital Bourse fournit une séance
     # plus fraîche qu'IDBourse.
-    global IDB_ASOF, ECRITURE_AUTORISEE
+    global IDB_ASOF, ECRITURE_AUTORISEE, _RELAIS_OFFICIEL
     ECRITURE_AUTORISEE = not dry_run
+    _RELAIS_OFFICIEL = {}       # armé pour ce passage, voir `_relais_officiel`
     ts_start = time.time()
     logger.info("═" * 60)
     logger.info("BVC ANALYZER — update_data.py v6.3")
@@ -4961,7 +5069,7 @@ def run(dry_run=False, push=False, token=""):
         # CDG, jamais déduit du pourcentage arrondi (qui donnerait 1 579,93).
         # Même règle que le montant : même source, même séance.
         _reference = (lp.get("reference")
-                      if src_prix == "cdg" and prix_asof and prix_asof == lp_asof
+                      if src_prix in SOURCES_TETE and prix_asof and prix_asof == lp_asof
                       else None)
         macd_val = macd_sig = macd_hist = None
         bb_upper = bb_mid = bb_lower = None
@@ -5685,7 +5793,7 @@ def run(dry_run=False, push=False, token=""):
                 # RECALCULÉ depuis la clôture et l'ancrage du 31/12 : le champ
                 # tout fait de la source décrit la veille (cf. `_ytd()`).
                 "ytd_pct": e.get("ytd_pct"),
-            })(_etat_marche()),
+            })(_etat_marche(masi.get("asof"))),
         },
         # ⚠️ LE MASI 20 — ajouté le 25/09/2026, à côté du MASI et non à sa
         # place. Le MASI est pondéré par les capitalisations ; le MASI 20 ne
@@ -6228,8 +6336,12 @@ def run(dry_run=False, push=False, token=""):
     try:
         _vc = volume_indice_coherent(output.get("masi") or {}, tickers_out)
         if _vc:
+            # Relais : le montant EST la somme des lignes du site officiel, pas
+            # la synthèse de la source de tête. La provenance publiée le dit.
+            if (_etat_marche(masi.get("asof")) or {}).get("source") == "bourse_officielle":
+                _vc["volume_source"] = "somme_des_titres_bourse_officielle"
             output["masi"].update(_vc)
-            if _vc.get("volume_source") != "indice_cdg":
+            if _vc.get("volume_source") not in ("indice_cdg", "somme_des_titres_bourse_officielle"):
                 logger.warning(f"volume global : {_vc['volume_source']} — "
                                f"indice {_vc.get('volume_mad_indice_cdg') or output['masi'].get('volume_mad')} DH, "
                                f"titres {_vc.get('volume_titres_dh')} DH")

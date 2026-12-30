@@ -1840,3 +1840,50 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Piège** : un volume faux sur 29 titres change la mesure des autres dès qu'un seuil ou un calendrier est
   calculé sur tout le marché.
 - **Garde** : `tests/test_volumes_lisibles.py` (OBV recalculé à part, barres dessinées, contre-épreuve).
+
+## Famille 61 — La source de tête tombe, et son relais n'écrit pas de chandelle (30/12/2026)
+
+**Ce qui s'est passé.** Le serveur de la source de tête a répondu HTTP 403 vers
+00h38 (relevé depuis le conteneur seulement), puis HTTP 521 (serveur éteint) à
+partir de 08h48, depuis GitHub comme depuis le conteneur. BMCE était injoignable depuis
+le 28/12 au moins. Le moteur ne s'est pas arrêté : ses passages réussissaient,
+mais en « sans séance », IDBourse n'étant rafraîchie qu'APRÈS la clôture.
+
+**Ce qui allait casser.** Au premier cours daté du jour, IDBourse aurait fourni
+les prix sans les chandelles : cours et dernière bougie en désaccord sur tout
+le marché, donc garde en refus et séance entière perdue (rejoué le 30/12 :
+8 titres comparables pour 20 exigés). Et 9 titres sans échange portaient déjà
+la date du 29/12, IDBourse datant toute sa liste du jour.
+
+**Mesure avant de corriger.** Séance du 29/12 : ouverture, extrêmes, clôture et
+quantité d'IDBourse égaux aux nôtres sur 62 titres sur 62.
+
+**Parade.** `update_data._relais_idbourse` : seulement quand la source de tête
+est muette, une ligne IDBourse échangée peut écrire sa bougie ; une ligne sans
+échange, ou qui recopie la veille, est redatée. `tests/test_relais_idbourse.py`.
+
+**Ce que le relais ne donne pas.** Les titres absents d'IDBourse ou périmés chez
+elle (LHM, STR, NRJ, LPH, WTC, LBG le 29/12), le montant échangé, les limites
+de séance. En séance, IDBourse sert encore la veille : le site attend la clôture.
+
+**Signal.** « CDG Capital Bourse muette » au journal, puis « Relais IDBourse :
+N titres échangés ».
+
+**Règle : une chaîne de repli se teste maillon coupé, jusqu'à la publication —
+pas seulement jusqu'au prix.**
+
+**Suite, le même jour : le site officiel passe devant IDBourse.** Décision du
+product owner. `pipeline/bourse_officielle.py` lit la page des actions de la
+Bourse, seulement quand la source de tête est muette. Trois leçons :
+
+- **« Injoignable depuis Actions » était faux.** Le serveur répond ; il n'envoie
+  pas son certificat intermédiaire, et `curl` l'affichait comme une panne (000).
+  Certificat fourni dans `pipeline/certs/`, vérification TLS entière : 84
+  actions lues depuis GitHub le 30/12. Un code 000 ne dit pas QUI a échoué.
+- **La page dit le jour où on la lit, pas la séance qu'elle montre.** La date se
+  prouve sur le contenu (`dater`) : copie de nos bougies, ou séance ouverte.
+- **Un état du marché se compare à la date de l'indice avant d'être publié.** La
+  docstring de `_etat_marche` le promettait, le code ne le faisait pas : la
+  largeur et le montant du 29/12 sortaient à côté du MASI du 30/12.
+- **Droits** : les mentions légales du site exigent un accord écrit. Le relais
+  est provisoire et la demande reste à faire.

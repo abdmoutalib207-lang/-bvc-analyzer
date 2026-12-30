@@ -2241,7 +2241,7 @@ const Perime = ({
   return React.createElement(Terme, {
     id: "date_ancienne",
     nu: true,
-    detail: `Cours du ${m.asof ? jjmm(m.asof) : "dernier run"} · source ${m.src === "cdg" ? "société de bourse agréée" : m.src}`,
+    detail: `Cours du ${m.asof ? jjmm(m.asof) : "dernier run"} · source ${m.src === "cdg" ? "société de bourse agréée" : m.src === "bourse_officielle" ? "Bourse de Casablanca, différé 15 min" : m.src}`,
     style: {
       marginLeft: ml,
       verticalAlign: "middle"

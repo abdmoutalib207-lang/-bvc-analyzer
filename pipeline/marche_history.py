@@ -119,6 +119,8 @@ def extraire(ligne: dict) -> dict:
     etat = {nom: _nombre(ligne.get(src), nom in ENTIERS)
             for nom, src in CHAMPS.items()}
     etat["ytd_pct"] = _ytd(etat)
+    if ligne.get("_source"):                 # relais, quand la source de tête est muette
+        etat["source"] = ligne["_source"]
     # ⚠️ 14/10/2026 — SYNTHÈSE PAS ENCORE CONSOLIDÉE. Relevé à 09:46, seize
     # minutes après l'ouverture : MASI +0,69 %, 142 transactions comptées, mais
     # `Volume` = 0, `NbrValeur` = 0, `NbrHausse` = `NbrBaisse` = 0 et
