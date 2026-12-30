@@ -1072,9 +1072,11 @@ def _relais_officiel():
     if _RELAIS_OFFICIEL is None:
         return {}, []
     if "cotations" not in _RELAIS_OFFICIEL:
-        from pipeline.bourse_officielle import cotations
+        from pipeline.bourse_officielle import cotations, lire
+        bloc = lire("actions")
+        _RELAIS_OFFICIEL["actions"] = bloc.get("actions") or []
         _RELAIS_OFFICIEL["cotations"] = cotations(
-            IDB_TICKER_INV, _derniere_bougie_stockee, _jour_sans_seance)
+            IDB_TICKER_INV, _derniere_bougie_stockee, _jour_sans_seance, bloc=bloc)
     return _RELAIS_OFFICIEL["cotations"]
 
 
@@ -1083,10 +1085,18 @@ def _indice_officiel(code):
     cotes, _ = _relais_officiel()
     if not cotes:
         return None
-    from pipeline.bourse_officielle import indice, lire
+    from pipeline.bourse_officielle import indice, lire, synthese
     if "indices" not in _RELAIS_OFFICIEL:
         _RELAIS_OFFICIEL["indices"] = lire("indices")
-    return indice(code, max(v["asof"] for v in cotes.values()), _RELAIS_OFFICIEL["indices"])
+    seance = max(v["asof"] for v in cotes.values())
+    i = indice(code, seance, _RELAIS_OFFICIEL["indices"])
+    if i and code == "MASI" and ECRITURE_AUTORISEE:
+        try:
+            from pipeline.marche_history import enregistrer
+            enregistrer(synthese(_RELAIS_OFFICIEL["actions"], i), seance)
+        except Exception as _e:                           # noqa: BLE001
+            logger.warning(f"état du marché non enregistré ({_e})")
+    return i
 
 
 def _relais_idbourse(live_prices, seance, derniere_bougie):
@@ -4141,17 +4151,22 @@ def _echange_rapprochable(ligne, src_prix, prix_asof, lp_asof):
     return (l.get("echange_dh"), l.get("seuil_bas"), l.get("seuil_haut"))
 
 
-def _etat_marche():
-    """L'état du marché de la dernière séance, ou None.
+def _etat_marche(seance=None):
+    """L'état du marché de la séance de l'indice, ou None.
 
     ⚠️ Lecture seule et sans effet : si le fichier manque ou que la séance
     enregistrée n'est pas celle du jour, on ne publie rien plutôt qu'un état
     périmé. Un chiffre de largeur daté de la veille, affiché à côté d'un indice
     du jour, se lirait comme celui du jour.
+
+    ⚠️ 30/12/2026 : la promesse ci-dessus n'était pas tenue, rien ne comparait
+    les dates. Source de tête en panne, « 38 hausses contre 22 baisses » et
+    958,7 M DH du 29/12 se publiaient à côté du MASI du 30/12.
     """
     try:
         from pipeline.marche_history import dernier
-        return dernier()
+        e = dernier()
+        return e if e and e["date"] == str(seance or "")[:10] else None
     except Exception:
         return None
 
@@ -5778,7 +5793,7 @@ def run(dry_run=False, push=False, token=""):
                 # RECALCULÉ depuis la clôture et l'ancrage du 31/12 : le champ
                 # tout fait de la source décrit la veille (cf. `_ytd()`).
                 "ytd_pct": e.get("ytd_pct"),
-            })(_etat_marche()),
+            })(_etat_marche(masi.get("asof"))),
         },
         # ⚠️ LE MASI 20 — ajouté le 25/09/2026, à côté du MASI et non à sa
         # place. Le MASI est pondéré par les capitalisations ; le MASI 20 ne

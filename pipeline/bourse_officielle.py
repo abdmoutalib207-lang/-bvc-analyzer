@@ -151,9 +151,8 @@ def dater(cotes: dict, session: dict, derniere_bougie, sans_seance) -> str:
     return "" if sans_seance(jour) or heure < OUVERTURE else jour
 
 
-def cotations(traduire: dict, derniere_bougie, sans_seance, bloc: dict | None = None):
+def cotations(traduire: dict, derniere_bougie, sans_seance, bloc: dict):
     """(cotations datées, lignes brutes) ; ({}, []) si la page est inutilisable."""
-    bloc = lire("actions") if bloc is None else bloc
     actions = bloc.get("actions") or []
     if len(actions) < MIN_ACTIONS:
         if bloc:
@@ -170,14 +169,36 @@ def cotations(traduire: dict, derniere_bougie, sans_seance, bloc: dict | None = 
     return cotes, lignes_brutes(actions)
 
 
-def indice(code: str, seance: str, bloc: dict | None = None):
-    """{value, chg, asof} pour `MASI` ou `MSI20`, daté de la séance des actions."""
+def synthese(actions: list, masi: dict) -> dict:
+    """L'état du marché, au format attendu par `marche_history.enregistrer`.
+
+    Compté sur TOUTES les lignes échangées, hors registre comprises. Méthode
+    vérifiée sur le 29/12/2026 avec les lignes de la source de tête : 38
+    hausses, 22 baisses, 8 inchangés, 958 700 907,80 DH, 2 250 058 titres —
+    exactement sa synthèse. Le nombre de transactions et les extrêmes de
+    l'indice restent inconnus : rien ne dit que la page les compte pareil.
+    """
+    t = [a for a in actions or [] if (_nombre(a.get("quantite")) or 0) > 0]
+    var = [round(_nombre(a.get("variation")) or 0, 2) for a in t]
+    base = None
+    if masi.get("ytd_exact") is not None:
+        base = round(masi["value"] / (1 + masi["ytd_exact"] / 100), 4)
+    return {"Cours": masi["value"], "VariationP": round(masi["chg"], 2),
+            "NbrHausse": sum(v > 0 for v in var), "NbrBaisse": sum(v < 0 for v in var),
+            "NbrInchange": sum(v == 0 for v in var), "NbrValeur": len(t),
+            "QteEchange": sum(_nombre(a["quantite"]) for a in t),
+            "Volume": round(sum(_nombre(a.get("volume")) or 0 for a in t), 2),
+            "CoursPremiereCotation": base, "_source": SOURCE}
+
+
+def indice(code: str, seance: str, bloc: dict):
+    """{value, chg, ytd_pct, asof} de `MASI` ou `MSI20`, daté de la séance des actions."""
     if not seance:
         return None
-    bloc = lire("indices") if bloc is None else bloc
     for x in (bloc.get("indices") or {}).get("principaux") or []:
         if x.get("code") == code and (_nombre(x.get("value")) or 0) > 0:
             ytd = _nombre(x.get("change_ytd"))
             return {"value": _nombre(x["value"]), "chg": _nombre(x.get("change_pct")) or 0.0,
-                    "ytd_pct": None if ytd is None else round(ytd, 2), "asof": seance}
+                    "ytd_pct": None if ytd is None else round(ytd, 2), "ytd_exact": ytd,
+                    "asof": seance}
     return None
