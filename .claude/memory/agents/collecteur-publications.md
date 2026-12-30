@@ -92,3 +92,13 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
 - `tools/telecharger_bulletin_cote.js` échoue si l'accueil répond 502, alors que le
   PDF du bulletin se lit directement (deuxième matin de suite). → Règle : passer à
   la lecture directe du fichier sans attendre ; l'outil devrait le faire seul.
+
+## 30/12/2026
+
+- Avis de la Bourse : 156 à 159 répondent 404 (adresse exacte :
+  `/sites/default/files/avis/2026-12/av-2026-<n>_fr.pdf` ; toute autre forme répond 404 même
+  pour un avis existant). → Règle : lire d'abord 155 comme témoin. Reprendre à 156.
+- `tools/telecharger_bulletin_cote.js` : troisième matin d'échec sur l'accueil en 502, bulletin
+  lu directement du premier coup. Proposition à transformer en correctif de l'outil.
+- AMMC : un seul document nouveau, l'avis d'AGO d'Eqdom (29/01/2027), uniquement des mandats
+  d'administrateurs : ni dividende ni opération sur titres, rien aux registres.
