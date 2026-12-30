@@ -1,14 +1,14 @@
 {
  "schema": "etat_service/1",
  "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py dans le commit de data.json ; ne pas éditer.",
- "genere_a": "2026-12-30T08:55:50+00:00",
+ "genere_a": "2026-12-30T13:15:06+00:00",
  "derniere_publication": {
-  "ecrit_a": "2026-12-30T08:48:49+0000",
-  "seance": "2026-12-29",
-  "titres_seance": 75,
+  "ecrit_a": "2026-12-30T13:08:32+0000",
+  "seance": "2026-12-30",
+  "titres_seance": 57,
   "titres": 83,
-  "cloture": true,
-  "motif": "conforme"
+  "cloture": false,
+  "motif": "écrit avant la clôture de 15h30"
  },
  "derniere_cloture": {
   "seance": "2026-12-29",
@@ -29,14 +29,14 @@
   },
   {
    "nom": "Indice MASI",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de l'indice dans data.json"
   },
   {
    "nom": "Chandelles (pipeline/candles)",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "dernière séance portée par au moins 50 titres"
@@ -64,10 +64,10 @@
   },
   {
    "nom": "Sources de prix réelles",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
-   "detail": "idbourse 72 · candles 7 · data_json_precedent 2 · derniere_cotation_avant_suspension 1 · idbourse_perime 1"
+   "detail": "bourse_officielle 57 · candles 24 · idbourse_perime 2"
   },
   {
    "nom": "Contrôle du soir (verifier_seance)",
@@ -298,7 +298,7 @@
    "de": "2026-11-17",
    "a": "2026-12-29",
    "mesure": "complete",
-   "passages": 622,
+   "passages": 628,
    "passages_bloques": 36,
    "jours_touches": 10,
    "par_motif": {
@@ -791,6 +791,10 @@
       "a": "2026-12-29T09:55:01Z"
      }
     }
+   },
+   "2026-12-30": {
+    "passages": 6,
+    "bloques": {}
    }
   }
  },
