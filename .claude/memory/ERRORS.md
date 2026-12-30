@@ -1852,3 +1852,8 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Piège** : un volume égal au cours, avant l'export de 2023, est un jour sans échange (525 séances) ; il
   faisait de faux contacts dans les supports et résistances de la période TOUT.
 - **Garde** : `tests/test_niveaux.py` (`_fautes`, tous les titres, avec contrôle négatif).
+
+**Piège d'essai (30/12/2026)** : un rejeu du moteur dépend des sources du moment. La première source répondant
+403, aucune chandelle n'a été écrite, et la garde a refusé « 8 titres comparables » : ni le code ni minuit
+n'étaient en cause. Lire les avertissements de source du journal AVANT de chercher un défaut du code. En
+production, le même refus après la clôture bloquerait la publication (à traiter à part).
