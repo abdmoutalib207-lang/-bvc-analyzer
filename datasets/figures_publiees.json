@@ -4,8 +4,8 @@
  "_r8": "Mode ombre : aucune note ne dépend de ce fichier.",
  "_avertissement": "Fréquences passées, pas des promesses. Observations chevauchantes (un même mouvement compte plusieurs fois) et un seul régime de marché par période : les écarts affichés sont optimistes. Les parts sont brutes de frais (2 % d'aller-retour non déduits) : la part « dans le bon sens » est mesurée sur l'alpha avant frais. Une figure armée n'a pas de fréquence propre : la fréquence décrit ce qui suit une CASSURE (frequence_condition = apres_cassure).",
  "regles": "2026-10-21",
- "derniere_seance_du_marche": "2026-12-29",
- "entree_sha256": "e479afb0eecf5561727ccbfd1459541080f42ccb055144e4f6ff23f0673e3a6c",
+ "derniere_seance_du_marche": "2026-12-30",
+ "entree_sha256": "6bb453da8a2cb9f6e9fc8fc0d64255a236dc97d0e91a05765116672a60297c26",
  "methode": {
   "donnees": "pipeline/candles/, séances à volume > 0 uniquement",
   "fenetre_seances": 60,
@@ -1128,9 +1128,9 @@
  },
  "titres": {
   "ADH": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 876,
-   "montant_median_60_dh": 7012841,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 877,
+   "montant_median_60_dh": 7422572,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -1230,7 +1230,7 @@
      "zone_basse": 31.2,
      "date_retour_dans_la_zone": null,
      "date_comblement": null,
-     "age_seances": 53,
+     "age_seances": 54,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -1244,7 +1244,7 @@
      "zone_basse": 38.7,
      "date_retour_dans_la_zone": "2026-11-11",
      "date_comblement": "2026-11-11",
-     "age_seances": 35,
+     "age_seances": 36,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -1258,7 +1258,7 @@
      "zone_basse": 38.0,
      "date_retour_dans_la_zone": "2026-12-01",
      "date_comblement": "2026-12-02",
-     "age_seances": 21,
+     "age_seances": 22,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -1272,9 +1272,9 @@
    }
   },
   "ADI": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 876,
-   "montant_median_60_dh": 2650947,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 877,
+   "montant_median_60_dh": 2769094,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -1338,29 +1338,14 @@
    }
   },
   "AFI": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 850,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 851,
    "montant_median_60_dh": 28809,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [],
    "lignes": [],
-   "gaps": [
-    {
-     "type": "gap_haussier",
-     "libelle": "Gap au-dessus du plus haut de la veille",
-     "date": "2026-10-01",
-     "statut": "comble",
-     "zone_haute": 332.9,
-     "zone_basse": 328.15,
-     "date_retour_dans_la_zone": "2026-10-02",
-     "date_comblement": "2026-10-05",
-     "age_seances": 61,
-     "frequence_ref": [
-      "gap_haussier"
-     ]
-    }
-   ],
+   "gaps": [],
    "ecartes": {
     "traversent_une_rupture": 0,
     "gaps_interrompus_par_une_rupture": 0,
@@ -1385,21 +1370,67 @@
    }
   },
   "AGM": {
-   "statut_titre": "inactif",
-   "figures": [],
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 303,
+   "montant_median_60_dh": 13560,
+   "liquide": false,
+   "statut_titre": "analyse",
+   "figures": [
+    {
+     "type": "double_sommet",
+     "libelle": "Double sommet",
+     "orientation_classique": "baissiere",
+     "statut": "invalidee",
+     "pivots": [
+      {
+       "date": "2025-09-01",
+       "prix": 6900.0,
+       "type": "sommet",
+       "date_confirmation": "2025-09-26"
+      },
+      {
+       "date": "2025-09-26",
+       "prix": 6130.0,
+       "type": "creux",
+       "date_confirmation": "2025-10-17"
+      },
+      {
+       "date": "2025-11-21",
+       "prix": 6798.0,
+       "type": "sommet",
+       "date_confirmation": "2025-12-10"
+      }
+     ],
+     "date_confirmation": "2025-12-10",
+     "niveau_declenchement": {
+      "forme": "horizontal",
+      "prix": 6130.0
+     },
+     "niveau_declenchement_bas": null,
+     "niveau_invalidation": {
+      "sur": 7107.0
+     },
+     "date_cassure": null,
+     "date_fin": "2026-04-13",
+     "signal": "double_sommet",
+     "frequence_ref": [
+      "double_sommet"
+     ]
+    }
+   ],
    "lignes": [],
    "gaps": [],
-   "ecartes": {},
-   "derniere_seance_echangee": "2026-12-10",
-   "n_seances_echangees": 302,
-   "montant_median_60_dh": 13360,
-   "liquide": false,
-   "raison": "aucun échange depuis plus de 10 séances de la place"
+   "ecartes": {
+    "traversent_une_rupture": 0,
+    "gaps_interrompus_par_une_rupture": 0,
+    "gaps_anterieurs_a_une_rupture": 0,
+    "anterieures_a_une_rupture": 0
+   }
   },
   "AKD": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 806,
-   "montant_median_60_dh": 5424228,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 807,
+   "montant_median_60_dh": 5042076,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -1414,7 +1445,7 @@
      "zone_basse": 1035.0,
      "date_retour_dans_la_zone": "2026-03-12",
      "date_comblement": "2026-10-06",
-     "age_seances": 194,
+     "age_seances": 195,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -1428,7 +1459,7 @@
      "zone_basse": 1050.0,
      "date_retour_dans_la_zone": "2026-11-11",
      "date_comblement": "2026-11-25",
-     "age_seances": 35,
+     "age_seances": 36,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -1442,9 +1473,9 @@
    }
   },
   "ALU": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 652,
-   "montant_median_60_dh": 27442,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 653,
+   "montant_median_60_dh": 27525,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -1646,7 +1677,7 @@
      "zone_basse": 1949.0,
      "date_retour_dans_la_zone": "2026-06-16",
      "date_comblement": "2026-10-06",
-     "age_seances": 114,
+     "age_seances": 115,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -1660,7 +1691,7 @@
      "zone_basse": 1823.0,
      "date_retour_dans_la_zone": "2026-09-16",
      "date_comblement": "2026-09-23",
-     "age_seances": 50,
+     "age_seances": 51,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -1674,9 +1705,9 @@
    }
   },
   "ARD": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 867,
-   "montant_median_60_dh": 193128,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 868,
+   "montant_median_60_dh": 192274,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -1690,9 +1721,9 @@
    }
   },
   "ATL": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 870,
-   "montant_median_60_dh": 185862,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 871,
+   "montant_median_60_dh": 164422,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -1760,7 +1791,7 @@
        "prix": 121.0
       }
      ],
-     "prix_a_la_derniere_seance": 115.5964,
+     "prix_a_la_derniere_seance": 115.4375,
      "date_confirmation": "2026-11-13",
      "niveau_invalidation": {
       "sous": 110.0
@@ -1783,8 +1814,8 @@
    }
   },
   "ATW": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 876,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 877,
    "montant_median_60_dh": 21209777,
    "liquide": true,
    "statut_titre": "analyse",
@@ -1947,14 +1978,29 @@
    }
   },
   "BCP": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 876,
-   "montant_median_60_dh": 5064925,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 877,
+   "montant_median_60_dh": 5175066,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
    "lignes": [],
-   "gaps": [],
+   "gaps": [
+    {
+     "type": "gap_baissier",
+     "libelle": "Gap au-dessous du plus bas de la veille",
+     "date": "2026-07-09",
+     "statut": "comble",
+     "zone_haute": 260.0,
+     "zone_basse": 255.0,
+     "date_retour_dans_la_zone": "2026-11-09",
+     "date_comblement": "2026-12-30",
+     "age_seances": 115,
+     "frequence_ref": [
+      "gap_baissier"
+     ]
+    }
+   ],
    "ecartes": {
     "traversent_une_rupture": 0,
     "gaps_interrompus_par_une_rupture": 0,
@@ -1975,8 +2021,8 @@
    "raison": "aucun échange depuis plus de 10 séances de la place"
   },
   "BOA": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 874,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 875,
    "montant_median_60_dh": 3462594,
    "liquide": true,
    "statut_titre": "analyse",
@@ -1991,9 +2037,9 @@
    }
   },
   "CAR": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 773,
-   "montant_median_60_dh": 98705,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 774,
+   "montant_median_60_dh": 96680,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -2057,8 +2103,8 @@
    }
   },
   "CASH": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 259,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 260,
    "montant_median_60_dh": 494285,
    "liquide": true,
    "statut_titre": "analyse",
@@ -2073,9 +2119,9 @@
    }
   },
   "CDM": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 743,
-   "montant_median_60_dh": 2191617,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 744,
+   "montant_median_60_dh": 2041477,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -2133,7 +2179,7 @@
      "zone_basse": 930.0,
      "date_retour_dans_la_zone": "2026-12-02",
      "date_comblement": "2026-12-02",
-     "age_seances": 20,
+     "age_seances": 21,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -2147,7 +2193,7 @@
      "zone_basse": 940.1,
      "date_retour_dans_la_zone": "2026-12-03",
      "date_comblement": "2026-12-07",
-     "age_seances": 18,
+     "age_seances": 19,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -2161,8 +2207,8 @@
    }
   },
   "CFGB": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 744,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 745,
    "montant_median_60_dh": 1029792,
    "liquide": true,
    "statut_titre": "analyse",
@@ -2177,8 +2223,8 @@
    }
   },
   "CIH": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 864,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 865,
    "montant_median_60_dh": 1729607,
    "liquide": true,
    "statut_titre": "analyse",
@@ -2193,9 +2239,9 @@
    }
   },
   "CIM": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 785,
-   "montant_median_60_dh": 2201602,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 786,
+   "montant_median_60_dh": 2242638,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -2209,8 +2255,8 @@
    }
   },
   "CMGP": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 500,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 501,
    "montant_median_60_dh": 1132416,
    "liquide": true,
    "statut_titre": "analyse",
@@ -2226,7 +2272,7 @@
      "zone_basse": 272.0,
      "date_retour_dans_la_zone": "2026-11-12",
      "date_comblement": "2026-11-12",
-     "age_seances": 34,
+     "age_seances": 35,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -2240,9 +2286,9 @@
    }
   },
   "CMT": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 753,
-   "montant_median_60_dh": 2413150,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 754,
+   "montant_median_60_dh": 2569888,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -2391,9 +2437,9 @@
    }
   },
   "COL": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 860,
-   "montant_median_60_dh": 20208,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 861,
+   "montant_median_60_dh": 19869,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [],
@@ -2408,7 +2454,7 @@
      "zone_basse": 75.03,
      "date_retour_dans_la_zone": "2025-08-18",
      "date_comblement": "2026-10-06",
-     "age_seances": 335,
+     "age_seances": 336,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -2422,7 +2468,7 @@
      "zone_basse": 70.1,
      "date_retour_dans_la_zone": "2026-12-29",
      "date_comblement": "2026-12-29",
-     "age_seances": 1,
+     "age_seances": 2,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -2436,8 +2482,8 @@
    }
   },
   "CSR": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 874,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 875,
    "montant_median_60_dh": 1242233,
    "liquide": true,
    "statut_titre": "analyse",
@@ -2615,8 +2661,8 @@
    }
   },
   "DHO": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 864,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 865,
    "montant_median_60_dh": 252490,
    "liquide": true,
    "statut_titre": "analyse",
@@ -2632,7 +2678,7 @@
      "zone_basse": 45.0,
      "date_retour_dans_la_zone": "2026-11-25",
      "date_comblement": "2026-11-25",
-     "age_seances": 36,
+     "age_seances": 37,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -2664,8 +2710,8 @@
    "raison": "moins de 80 séances échangées (seuil du banc d'essai)"
   },
   "DSW": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 736,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 737,
    "montant_median_60_dh": 35760,
    "liquide": false,
    "statut_titre": "analyse",
@@ -2722,9 +2768,9 @@
    }
   },
   "DTT": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 792,
-   "montant_median_60_dh": 54823,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 793,
+   "montant_median_60_dh": 50900,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -2821,8 +2867,8 @@
    }
   },
   "ENK": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 788,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 789,
    "montant_median_60_dh": 29171,
    "liquide": false,
    "statut_titre": "analyse",
@@ -3064,8 +3110,8 @@
    }
   },
   "FNB": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 775,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 776,
    "montant_median_60_dh": 107399,
    "liquide": false,
    "statut_titre": "analyse",
@@ -3165,7 +3211,7 @@
      "zone_basse": 315.0,
      "date_retour_dans_la_zone": "2026-11-04",
      "date_comblement": "2026-11-05",
-     "age_seances": 40,
+     "age_seances": 41,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3179,7 +3225,7 @@
      "zone_basse": 282.0,
      "date_retour_dans_la_zone": "2026-12-17",
      "date_comblement": "2026-12-17",
-     "age_seances": 10,
+     "age_seances": 11,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3350,9 +3396,9 @@
    }
   },
   "HAL": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 806,
-   "montant_median_60_dh": 108715,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 807,
+   "montant_median_60_dh": 107604,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [],
@@ -3366,9 +3412,9 @@
    }
   },
   "HPS": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 876,
-   "montant_median_60_dh": 1003273,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 877,
+   "montant_median_60_dh": 916140,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -3383,7 +3429,7 @@
      "zone_basse": 530.0,
      "date_retour_dans_la_zone": null,
      "date_comblement": null,
-     "age_seances": 10,
+     "age_seances": 11,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3397,9 +3443,9 @@
    }
   },
   "IAM": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 875,
-   "montant_median_60_dh": 5951899,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 876,
+   "montant_median_60_dh": 6127224,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -3407,7 +3453,7 @@
      "type": "double_creux",
      "libelle": "Double creux",
      "orientation_classique": "haussiere",
-     "statut": "armee",
+     "statut": "declenchee",
      "pivots": [
       {
        "date": "2026-10-30",
@@ -3437,13 +3483,13 @@
      "niveau_invalidation": {
       "sous": 80.51
      },
-     "date_cassure": null,
+     "date_cassure": "2026-12-30",
      "date_fin": null,
      "signal": "double_creux",
      "frequence_ref": [
       "double_creux"
      ],
-     "frequence_condition": "apres_cassure"
+     "volume_cassure_ratio": 4.91
     }
    ],
    "lignes": [],
@@ -3456,8 +3502,8 @@
    }
   },
   "IBM": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 663,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 664,
    "montant_median_60_dh": 903,
    "liquide": false,
    "statut_titre": "analyse",
@@ -3473,7 +3519,7 @@
      "zone_basse": 49.49,
      "date_retour_dans_la_zone": "2026-10-06",
      "date_comblement": "2026-10-06",
-     "age_seances": 49,
+     "age_seances": 50,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3487,7 +3533,7 @@
      "zone_basse": 49.49,
      "date_retour_dans_la_zone": "2026-10-07",
      "date_comblement": "2026-11-05",
-     "age_seances": 48,
+     "age_seances": 49,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -3501,7 +3547,7 @@
      "zone_basse": 52.1,
      "date_retour_dans_la_zone": "2026-10-29",
      "date_comblement": "2026-10-29",
-     "age_seances": 39,
+     "age_seances": 40,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3515,9 +3561,9 @@
    }
   },
   "IMI": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 793,
-   "montant_median_60_dh": 103955,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 794,
+   "montant_median_60_dh": 99575,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [],
@@ -3531,9 +3577,9 @@
    }
   },
   "INV": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 781,
-   "montant_median_60_dh": 14776,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 782,
+   "montant_median_60_dh": 13446,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -3642,7 +3688,7 @@
        "prix": 117.05
       }
      ],
-     "prix_a_la_derniere_seance": 107.7958,
+     "prix_a_la_derniere_seance": 107.4398,
      "date_confirmation": "2026-11-23",
      "niveau_invalidation": {
       "sous": 105.0
@@ -3666,7 +3712,7 @@
      "zone_basse": 118.0,
      "date_retour_dans_la_zone": "2026-10-08",
      "date_comblement": "2026-10-08",
-     "age_seances": 49,
+     "age_seances": 50,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3680,7 +3726,7 @@
      "zone_basse": 115.1,
      "date_retour_dans_la_zone": "2026-10-13",
      "date_comblement": "2026-10-20",
-     "age_seances": 47,
+     "age_seances": 48,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3694,7 +3740,7 @@
      "zone_basse": 116.0,
      "date_retour_dans_la_zone": "2026-10-21",
      "date_comblement": "2026-10-21",
-     "age_seances": 40,
+     "age_seances": 41,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -3708,7 +3754,7 @@
      "zone_basse": 115.2,
      "date_retour_dans_la_zone": "2026-10-29",
      "date_comblement": "2026-10-29",
-     "age_seances": 36,
+     "age_seances": 37,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -3722,7 +3768,7 @@
      "zone_basse": 110.5,
      "date_retour_dans_la_zone": "2026-12-09",
      "date_comblement": "2026-12-09",
-     "age_seances": 17,
+     "age_seances": 18,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3736,7 +3782,7 @@
      "zone_basse": 109.0,
      "date_retour_dans_la_zone": null,
      "date_comblement": null,
-     "age_seances": 12,
+     "age_seances": 13,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3750,7 +3796,7 @@
      "zone_basse": 103.5,
      "date_retour_dans_la_zone": "2026-12-17",
      "date_comblement": "2026-12-17",
-     "age_seances": 10,
+     "age_seances": 11,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3764,7 +3810,7 @@
      "zone_basse": 96.0,
      "date_retour_dans_la_zone": "2026-12-24",
      "date_comblement": "2026-12-24",
-     "age_seances": 4,
+     "age_seances": 5,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -3778,7 +3824,7 @@
      "zone_basse": 96.0,
      "date_retour_dans_la_zone": "2026-12-25",
      "date_comblement": null,
-     "age_seances": 3,
+     "age_seances": 4,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -3792,8 +3838,8 @@
    }
   },
   "JET": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 864,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 865,
    "montant_median_60_dh": 2645654,
    "liquide": true,
    "statut_titre": "analyse",
@@ -3809,7 +3855,7 @@
      "zone_basse": 1460.0,
      "date_retour_dans_la_zone": "2024-10-31",
      "date_comblement": "2026-10-15",
-     "age_seances": 531,
+     "age_seances": 532,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -3828,7 +3874,7 @@
    "lignes": [],
    "gaps": [],
    "ecartes": {},
-   "n_seances_echangees": 10,
+   "n_seances_echangees": 11,
    "raison": "moins de 80 séances échangées (seuil du banc d'essai)"
   },
   "LES": {
@@ -3968,9 +4014,9 @@
    }
   },
   "LHM": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 864,
-   "montant_median_60_dh": 3987300,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 865,
+   "montant_median_60_dh": 4328760,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -4074,7 +4120,7 @@
    "lignes": [],
    "gaps": [],
    "ecartes": {},
-   "n_seances_echangees": 25,
+   "n_seances_echangees": 26,
    "raison": "moins de 80 séances échangées (seuil du banc d'essai)"
   },
   "M2M": {
@@ -4313,9 +4359,9 @@
    }
   },
   "MDP": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 787,
-   "montant_median_60_dh": 12612,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 788,
+   "montant_median_60_dh": 13617,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [],
@@ -4330,7 +4376,7 @@
      "zone_basse": 21.72,
      "date_retour_dans_la_zone": "2026-11-23",
      "date_comblement": "2026-11-23",
-     "age_seances": 27,
+     "age_seances": 28,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -4344,9 +4390,9 @@
    }
   },
   "MGL": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 350,
-   "montant_median_60_dh": 4910,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 351,
+   "montant_median_60_dh": 4905,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -4402,8 +4448,8 @@
    }
   },
   "MIC": {
-   "derniere_seance_echangee": "2026-12-28",
-   "n_seances_echangees": 666,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 667,
    "montant_median_60_dh": 19794,
    "liquide": false,
    "statut_titre": "analyse",
@@ -4638,7 +4684,7 @@
      "zone_basse": 733.1,
      "date_retour_dans_la_zone": "2026-09-24",
      "date_comblement": "2026-12-11",
-     "age_seances": 52,
+     "age_seances": 53,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -4652,7 +4698,7 @@
      "zone_basse": 766.0,
      "date_retour_dans_la_zone": "2026-10-06",
      "date_comblement": "2026-10-23",
-     "age_seances": 45,
+     "age_seances": 46,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -4666,7 +4712,7 @@
      "zone_basse": 738.1,
      "date_retour_dans_la_zone": "2026-10-30",
      "date_comblement": "2026-12-11",
-     "age_seances": 35,
+     "age_seances": 36,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -4680,7 +4726,7 @@
      "zone_basse": 761.0,
      "date_retour_dans_la_zone": "2026-11-05",
      "date_comblement": "2026-11-05",
-     "age_seances": 31,
+     "age_seances": 32,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -4694,8 +4740,8 @@
    }
   },
   "MNG": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 866,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 867,
    "montant_median_60_dh": 17418201,
    "liquide": true,
    "statut_titre": "analyse",
@@ -4711,7 +4757,7 @@
      "zone_basse": 1340.0,
      "date_retour_dans_la_zone": null,
      "date_comblement": null,
-     "age_seances": 28,
+     "age_seances": 29,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -4725,9 +4771,9 @@
    }
   },
   "MOX": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 624,
-   "montant_median_60_dh": 2751,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 625,
+   "montant_median_60_dh": 3385,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -4781,7 +4827,7 @@
         "prix": 348.0
        }
       ],
-      "prix_a_la_derniere_seance": 340.6364
+      "prix_a_la_derniere_seance": 340.3636
      },
      "niveau_declenchement_bas": null,
      "niveau_invalidation": {
@@ -4806,9 +4852,9 @@
    }
   },
   "MRL": {
-   "derniere_seance_echangee": "2026-12-21",
-   "n_seances_echangees": 276,
-   "montant_median_60_dh": 1650,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 277,
+   "montant_median_60_dh": 1500,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -5038,9 +5084,9 @@
    }
   },
   "MSA": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 796,
-   "montant_median_60_dh": 11299515,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 797,
+   "montant_median_60_dh": 11278822,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -5054,9 +5100,9 @@
    }
   },
   "MUT": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 806,
-   "montant_median_60_dh": 252984,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 807,
+   "montant_median_60_dh": 250414,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -5139,7 +5185,7 @@
    "lignes": [],
    "gaps": [],
    "ecartes": {},
-   "n_seances_echangees": 31,
+   "n_seances_echangees": 32,
    "raison": "moins de 80 séances échangées (seuil du banc d'essai)"
   },
   "OUL": {
@@ -5324,9 +5370,9 @@
    }
   },
   "RDS": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 796,
-   "montant_median_60_dh": 1482740,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 797,
+   "montant_median_60_dh": 1308018,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -5438,7 +5484,7 @@
      "zone_basse": 170.0,
      "date_retour_dans_la_zone": "2026-11-13",
      "date_comblement": "2026-11-20",
-     "age_seances": 36,
+     "age_seances": 37,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -5452,8 +5498,8 @@
    }
   },
   "REB": {
-   "derniere_seance_echangee": "2026-12-24",
-   "n_seances_echangees": 363,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 364,
    "montant_median_60_dh": 957,
    "liquide": false,
    "statut_titre": "analyse",
@@ -5512,9 +5558,9 @@
    }
   },
   "RIS": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 796,
-   "montant_median_60_dh": 536445,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 797,
+   "montant_median_60_dh": 500884,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -5571,8 +5617,8 @@
    }
   },
   "S2M": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 646,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 647,
    "montant_median_60_dh": 66146,
    "liquide": false,
    "statut_titre": "analyse",
@@ -5631,7 +5677,7 @@
      "zone_basse": 472.0,
      "date_retour_dans_la_zone": "2026-11-20",
      "date_comblement": "2026-11-20",
-     "age_seances": 26,
+     "age_seances": 27,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -5645,7 +5691,7 @@
      "zone_basse": 421.05,
      "date_retour_dans_la_zone": "2026-12-21",
      "date_comblement": "2026-12-21",
-     "age_seances": 8,
+     "age_seances": 9,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -5659,9 +5705,9 @@
    }
   },
   "SAF": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 518,
-   "montant_median_60_dh": 50498,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 519,
+   "montant_median_60_dh": 54570,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -5885,9 +5931,9 @@
    }
   },
   "SBS": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 621,
-   "montant_median_60_dh": 31120,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 622,
+   "montant_median_60_dh": 31205,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [
@@ -5992,7 +6038,7 @@
      "zone_basse": 1935.0,
      "date_retour_dans_la_zone": "2025-07-03",
      "date_comblement": "2026-10-06",
-     "age_seances": 278,
+     "age_seances": 279,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6006,7 +6052,7 @@
      "zone_basse": 1956.0,
      "date_retour_dans_la_zone": "2026-12-07",
      "date_comblement": "2026-12-07",
-     "age_seances": 14,
+     "age_seances": 15,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -6020,9 +6066,9 @@
    }
   },
   "SGTM": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 253,
-   "montant_median_60_dh": 4851432,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 254,
+   "montant_median_60_dh": 4910450,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -6080,7 +6126,7 @@
      "zone_basse": 549.0,
      "date_retour_dans_la_zone": "2026-12-11",
      "date_comblement": "2026-12-15",
-     "age_seances": 36,
+     "age_seances": 37,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6094,8 +6140,8 @@
    }
   },
   "SLM": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 579,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 580,
    "montant_median_60_dh": 30770,
    "liquide": false,
    "statut_titre": "analyse",
@@ -6110,9 +6156,9 @@
    }
   },
   "SMI": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 751,
-   "montant_median_60_dh": 1864594,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 752,
+   "montant_median_60_dh": 1774798,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -6127,7 +6173,7 @@
      "zone_basse": 3300.0,
      "date_retour_dans_la_zone": "2026-12-18",
      "date_comblement": "2026-12-18",
-     "age_seances": 249,
+     "age_seances": 250,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6141,7 +6187,7 @@
      "zone_basse": 3455.0,
      "date_retour_dans_la_zone": "2026-12-08",
      "date_comblement": "2026-12-18",
-     "age_seances": 248,
+     "age_seances": 249,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6155,7 +6201,7 @@
      "zone_basse": 4750.0,
      "date_retour_dans_la_zone": "2026-11-03",
      "date_comblement": "2026-11-19",
-     "age_seances": 234,
+     "age_seances": 235,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6169,7 +6215,7 @@
      "zone_basse": 4939.0,
      "date_retour_dans_la_zone": "2026-11-09",
      "date_comblement": "2026-11-13",
-     "age_seances": 37,
+     "age_seances": 38,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6183,7 +6229,7 @@
      "zone_basse": 4706.0,
      "date_retour_dans_la_zone": null,
      "date_comblement": null,
-     "age_seances": 28,
+     "age_seances": 29,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -6197,7 +6243,7 @@
      "zone_basse": 4501.0,
      "date_retour_dans_la_zone": "2026-11-23",
      "date_comblement": "2026-11-23",
-     "age_seances": 27,
+     "age_seances": 28,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -6211,9 +6257,9 @@
    }
   },
   "SNA": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 800,
-   "montant_median_60_dh": 770060,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 801,
+   "montant_median_60_dh": 848057,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -6228,7 +6274,7 @@
      "zone_basse": 1594.0,
      "date_retour_dans_la_zone": "2026-10-12",
      "date_comblement": "2026-10-30",
-     "age_seances": 433,
+     "age_seances": 434,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6242,7 +6288,7 @@
      "zone_basse": 1651.0,
      "date_retour_dans_la_zone": "2026-11-25",
      "date_comblement": null,
-     "age_seances": 35,
+     "age_seances": 36,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6256,7 +6302,7 @@
      "zone_basse": 1850.0,
      "date_retour_dans_la_zone": "2026-11-16",
      "date_comblement": "2026-11-30",
-     "age_seances": 31,
+     "age_seances": 32,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -6270,8 +6316,8 @@
    }
   },
   "SNP": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 791,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 792,
    "montant_median_60_dh": 127549,
    "liquide": true,
    "statut_titre": "analyse",
@@ -6331,7 +6377,7 @@
      "zone_basse": 286.0,
      "date_retour_dans_la_zone": "2026-10-14",
      "date_comblement": "2026-10-14",
-     "age_seances": 53,
+     "age_seances": 54,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6345,7 +6391,7 @@
      "zone_basse": 255.0,
      "date_retour_dans_la_zone": "2026-11-03",
      "date_comblement": "2026-11-05",
-     "age_seances": 39,
+     "age_seances": 40,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -6462,9 +6508,9 @@
    }
   },
   "STK": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 805,
-   "montant_median_60_dh": 157946,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 806,
+   "montant_median_60_dh": 147367,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -6516,27 +6562,13 @@
     {
      "type": "gap_haussier",
      "libelle": "Gap au-dessus du plus haut de la veille",
-     "date": "2025-03-26",
-     "statut": "comble",
-     "zone_haute": 48.5,
-     "zone_basse": 45.07,
-     "date_retour_dans_la_zone": "2026-10-02",
-     "date_comblement": "2026-10-05",
-     "age_seances": 429,
-     "frequence_ref": [
-      "gap_haussier"
-     ]
-    },
-    {
-     "type": "gap_haussier",
-     "libelle": "Gap au-dessus du plus haut de la veille",
      "date": "2026-11-05",
      "statut": "comble",
      "zone_haute": 47.0,
      "zone_basse": 46.3,
      "date_retour_dans_la_zone": "2026-11-20",
      "date_comblement": "2026-11-20",
-     "age_seances": 36,
+     "age_seances": 37,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6550,9 +6582,9 @@
    }
   },
   "STR": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 767,
-   "montant_median_60_dh": 30248,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 768,
+   "montant_median_60_dh": 29714,
    "liquide": false,
    "statut_titre": "analyse",
    "figures": [],
@@ -6567,7 +6599,7 @@
      "zone_basse": 130.0,
      "date_retour_dans_la_zone": "2026-12-14",
      "date_comblement": "2026-12-14",
-     "age_seances": 374,
+     "age_seances": 375,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6581,7 +6613,7 @@
      "zone_basse": 154.0,
      "date_retour_dans_la_zone": "2026-10-14",
      "date_comblement": "2026-10-14",
-     "age_seances": 52,
+     "age_seances": 53,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6595,7 +6627,7 @@
      "zone_basse": 148.0,
      "date_retour_dans_la_zone": "2026-11-26",
      "date_comblement": "2026-11-26",
-     "age_seances": 23,
+     "age_seances": 24,
      "frequence_ref": [
       "gap_baissier"
      ]
@@ -6609,9 +6641,9 @@
    }
   },
   "T2S": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 103,
-   "montant_median_60_dh": 1390458,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 104,
+   "montant_median_60_dh": 1439383,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -6722,8 +6754,8 @@
    }
   },
   "TGCC": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 1248,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 1249,
    "montant_median_60_dh": 7634698,
    "liquide": true,
    "statut_titre": "analyse",
@@ -6739,7 +6771,7 @@
      "zone_basse": 608.0,
      "date_retour_dans_la_zone": "2026-12-01",
      "date_comblement": "2026-12-01",
-     "age_seances": 35,
+     "age_seances": 36,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6753,9 +6785,9 @@
    }
   },
   "TMA": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 768,
-   "montant_median_60_dh": 386794,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 769,
+   "montant_median_60_dh": 441316,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -6812,7 +6844,7 @@
      "zone_basse": 1330.0,
      "date_retour_dans_la_zone": "2026-11-20",
      "date_comblement": "2026-11-23",
-     "age_seances": 36,
+     "age_seances": 37,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6826,9 +6858,9 @@
    }
   },
   "TQA": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 793,
-   "montant_median_60_dh": 840128,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 794,
+   "montant_median_60_dh": 788515,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [
@@ -6900,9 +6932,9 @@
    }
   },
   "VCNE": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 356,
-   "montant_median_60_dh": 962624,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 357,
+   "montant_median_60_dh": 928074,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -6916,9 +6948,9 @@
    }
   },
   "WAF": {
-   "derniere_seance_echangee": "2026-12-29",
-   "n_seances_echangees": 606,
-   "montant_median_60_dh": 825000,
+   "derniere_seance_echangee": "2026-12-30",
+   "n_seances_echangees": 607,
+   "montant_median_60_dh": 810150,
    "liquide": true,
    "statut_titre": "analyse",
    "figures": [],
@@ -6933,7 +6965,7 @@
      "zone_basse": 4952.0,
      "date_retour_dans_la_zone": "2026-10-21",
      "date_comblement": "2026-12-11",
-     "age_seances": 38,
+     "age_seances": 39,
      "frequence_ref": [
       "gap_haussier"
      ]
@@ -6952,7 +6984,7 @@
    "lignes": [],
    "gaps": [],
    "ecartes": {},
-   "n_seances_echangees": 4,
+   "n_seances_echangees": 5,
    "raison": "moins de 80 séances échangées (seuil du banc d'essai)"
   },
   "ZLD": {
