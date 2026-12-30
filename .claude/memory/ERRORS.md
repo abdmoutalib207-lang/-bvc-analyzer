@@ -1830,6 +1830,20 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Règle** : un test qui relit une donnée publiée prend sa date DANS cette donnée, et lit tous les titres.
 - **Contrôle** : rejoué sur dix séances, du 31/03 au 28/12/2026.
 
+## Famille 59 — Un contrôle posé à une entrée et pas à l'autre (29/12/2026, Watec et LBG)
+
+- **Ce qui s'est passé** : le moteur écarte les séries de moins de 20 bougies en lisant les fichiers, mais la
+  série du jour entrait dans le même cache sans ce contrôle. À chaque passage qui ajoutait une bougie, Watec
+  (4 séances) devenait « lisible », confiance 4 ; au passage suivant, confiance 2.
+- **Signal** : un état publié qui change d'un passage à l'autre alors que les données du titre n'ont pas changé
+  de nature.
+- **Règle** : un seuil d'entrée dans un cache vit dans UNE fonction, par laquelle passent toutes les entrées ; et
+  un rejeu se compare entre premier et second passage, pas seulement entre avant et après.
+- **Piège du correctif** : ranger ces séries ailleurs a d'abord fait lire au score descriptif le fichier de la
+  veille ; suite et CI vertes, mais la garde refusait de publier. Seul le rejeu complet, avec une bougie nouvelle, l'a
+  vu : le faire AVANT d'ouvrir la PR.
+- **Garde** : `tests/test_serie_courte_du_jour.py`.
+
 ## Famille 58 — Une colonne « volume » qui change d'unité en cours de série (29/12/2026, lot 3)
 
 - **Ce qui s'est passé** : jusqu'au 22/09 ou au 03/10/2023, 29 titres portent un montant en dirhams (ou le cours
@@ -1840,6 +1854,23 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Piège** : un volume faux sur 29 titres change la mesure des autres dès qu'un seuil ou un calendrier est
   calculé sur tout le marché.
 - **Garde** : `tests/test_volumes_lisibles.py` (OBV recalculé à part, barres dessinées, contre-épreuve).
+
+## Famille 60 — Un nombre juste, lu à l'envers ou au mauvais moment (30/12/2026, lot 4)
+
+- **Ce qui s'est passé** : l'écart allait du cours vers le niveau, le mot disait l'inverse : « cours en
+  dessous · +114,6 % » (SMI). 229 moyennes publiées sur 230, l'autre étant égale au cours. Trois titres suspendus annonçaient les bornes de leur « prochaine
+  séance » ; à 11h59, 53 pivots étaient calculés sur une séance en cours.
+- **Pourquoi aucun test ne l'a vu** : le test figeait le signe (« 3,04 ») sans le confronter au mot.
+- **Règle** : un nombre signé posé à côté d'un mot se teste AVEC ce mot. Un calcul « de la dernière séance »
+  dit laquelle, et elle est terminée. Un titre suspendu n'a pas de séance suivante.
+- **Piège** : un volume égal au cours, avant l'export de 2023, est un jour sans échange (525 séances) ; il
+  faisait de faux contacts dans les supports et résistances de la période TOUT.
+- **Garde** : `tests/test_niveaux.py` (`_fautes`, tous les titres, avec contrôle négatif).
+
+**Piège d'essai (30/12/2026)** : un rejeu du moteur dépend des sources du moment. La première source répondant
+403, aucune chandelle n'a été écrite, et la garde a refusé « 8 titres comparables » : ni le code ni minuit
+n'étaient en cause. Lire les avertissements de source du journal AVANT de chercher un défaut du code. En
+production, le même refus après la clôture bloquerait la publication (à traiter à part).
 
 ## Famille 61 — La source de tête tombe, et son relais n'écrit pas de chandelle (30/12/2026)
 
@@ -1887,37 +1918,6 @@ Bourse, seulement quand la source de tête est muette. Trois leçons :
   largeur et le montant du 29/12 sortaient à côté du MASI du 30/12.
 - **Droits** : les mentions légales du site exigent un accord écrit. Le relais
   est provisoire et la demande reste à faire.
-
-## Famille 59 — Un contrôle posé à une entrée et pas à l'autre (29/12/2026, Watec et LBG)
-
-- **Ce qui s'est passé** : le moteur écarte les séries de moins de 20 bougies en lisant les fichiers, mais la
-  série du jour entrait dans le même cache sans ce contrôle. À chaque passage qui ajoutait une bougie, Watec
-  (4 séances) devenait « lisible », confiance 4 ; au passage suivant, confiance 2.
-- **Signal** : un état publié qui change d'un passage à l'autre alors que les données du titre n'ont pas changé
-  de nature.
-- **Règle** : un seuil d'entrée dans un cache vit dans UNE fonction, par laquelle passent toutes les entrées ; et
-  un rejeu se compare entre premier et second passage, pas seulement entre avant et après.
-- **Piège du correctif** : ranger ces séries ailleurs a d'abord fait lire au score descriptif le fichier de la
-  veille ; suite et CI vertes, mais la garde refusait de publier. Seul le rejeu complet, avec une bougie nouvelle, l'a
-  vu : le faire AVANT d'ouvrir la PR.
-- **Garde** : `tests/test_serie_courte_du_jour.py`.
-
-## Famille 60 — Un nombre juste, lu à l'envers ou au mauvais moment (30/12/2026, lot 4)
-
-- **Ce qui s'est passé** : l'écart allait du cours vers le niveau, le mot disait l'inverse : « cours en
-  dessous · +114,6 % » (SMI). 229 moyennes publiées sur 230, l'autre étant égale au cours. Trois titres suspendus annonçaient les bornes de leur « prochaine
-  séance » ; à 11h59, 53 pivots étaient calculés sur une séance en cours.
-- **Pourquoi aucun test ne l'a vu** : le test figeait le signe (« 3,04 ») sans le confronter au mot.
-- **Règle** : un nombre signé posé à côté d'un mot se teste AVEC ce mot. Un calcul « de la dernière séance »
-  dit laquelle, et elle est terminée. Un titre suspendu n'a pas de séance suivante.
-- **Piège** : un volume égal au cours, avant l'export de 2023, est un jour sans échange (525 séances) ; il
-  faisait de faux contacts dans les supports et résistances de la période TOUT.
-- **Garde** : `tests/test_niveaux.py` (`_fautes`, tous les titres, avec contrôle négatif).
-
-**Piège d'essai (30/12/2026)** : un rejeu du moteur dépend des sources du moment. La première source répondant
-403, aucune chandelle n'a été écrite, et la garde a refusé « 8 titres comparables » : ni le code ni minuit
-n'étaient en cause. Lire les avertissements de source du journal AVANT de chercher un défaut du code. En
-production, le même refus après la clôture bloquerait la publication (à traiter à part).
 
 ## Famille 62 — Un outil de tracé qui ne regarde pas le mouvement (30/12/2026, lot 5)
 
