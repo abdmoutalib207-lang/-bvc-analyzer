@@ -100,10 +100,8 @@ jobs:
 
       # Le site de la Bourse n'envoie pas son certificat intermédiaire : `curl`
       # ci-dessus échoue même quand il répond. On passe donc par le lecteur.
-      - uses: actions/checkout@v4
       - name: Bourse de Casablanca, par le lecteur du projet
         run: |
-          pip install --quiet requests certifi
           python3 - <<'PY'
           import logging
           logging.basicConfig(level=logging.INFO)

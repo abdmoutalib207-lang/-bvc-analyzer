@@ -37,8 +37,8 @@ MIN_ACTIONS = 60
 
 def _magasin() -> str:
     """Les racines habituelles plus l'intermédiaire manquant, dans un fichier."""
-    import certifi
-    racines = Path(os.environ.get("REQUESTS_CA_BUNDLE") or certifi.where())
+    from requests.certs import where
+    racines = Path(os.environ.get("REQUESTS_CA_BUNDLE") or where())
     f = tempfile.NamedTemporaryFile("w", suffix=".pem", delete=False, encoding="utf-8")
     with f:
         f.write(racines.read_text(encoding="utf-8") + "\n"

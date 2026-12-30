@@ -1871,3 +1871,19 @@ N titres échangés ».
 
 **Règle : une chaîne de repli se teste maillon coupé, jusqu'à la publication —
 pas seulement jusqu'au prix.**
+
+**Suite, le même jour : le site officiel passe devant IDBourse.** Décision du
+product owner. `pipeline/bourse_officielle.py` lit la page des actions de la
+Bourse, seulement quand la source de tête est muette. Trois leçons :
+
+- **« Injoignable depuis Actions » était faux.** Le serveur répond ; il n'envoie
+  pas son certificat intermédiaire, et `curl` l'affichait comme une panne (000).
+  Certificat fourni dans `pipeline/certs/`, vérification TLS entière : 84
+  actions lues depuis GitHub le 30/12. Un code 000 ne dit pas QUI a échoué.
+- **La page dit le jour où on la lit, pas la séance qu'elle montre.** La date se
+  prouve sur le contenu (`dater`) : copie de nos bougies, ou séance ouverte.
+- **Un état du marché se compare à la date de l'indice avant d'être publié.** La
+  docstring de `_etat_marche` le promettait, le code ne le faisait pas : la
+  largeur et le montant du 29/12 sortaient à côté du MASI du 30/12.
+- **Droits** : les mentions légales du site exigent un accord écrit. Le relais
+  est provisoire et la demande reste à faire.

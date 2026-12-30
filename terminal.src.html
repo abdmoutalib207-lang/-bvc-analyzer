@@ -1554,7 +1554,7 @@ const BandeauOffre=({r,cours})=>{const o=meta(r).offre_publique;if(!o)return nul
    même pastille, plus grande, quand la date précède la dernière séance cotée
    même si le moteur n'a pas posé `stale`. Sans ces props : inchangée. */
 const Perime=({r,force=false,prefixe="",sz=9,ml=5})=>{const m=meta(r);if(!m.stale&&!force)return null;
-  return <Terme id="date_ancienne" nu detail={`Cours du ${m.asof?jjmm(m.asof):"dernier run"} · source ${m.src==="cdg"?"société de bourse agréée":m.src}`}
+  return <Terme id="date_ancienne" nu detail={`Cours du ${m.asof?jjmm(m.asof):"dernier run"} · source ${m.src==="cdg"?"société de bourse agréée":m.src==="bourse_officielle"?"Bourse de Casablanca, différé 15 min":m.src}`}
     style={{marginLeft:ml,verticalAlign:"middle"}}><span
     style={{fontSize:sz,fontWeight:700,color:"#ffd740",border:"1px solid rgba(255,215,64,.45)",
             borderRadius:3,padding:"1px 4px",whiteSpace:"nowrap"}}>

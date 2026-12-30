@@ -91,6 +91,8 @@ fermé code 1006 — ce n'est pas testable d'ici, seulement de là-bas).
   ⚠️ Et c'est ce même recoupement qui a révélé l'incohérence OHLC — cf.
   `ERRORS.md`, famille 7 : ce qu'on cherche à confirmer n'est pas toujours ce
   qu'on trouve.
+- **30/12/2026 — et depuis GitHub Actions aussi**, avec le certificat fourni par
+  `pipeline/certs/sectigo_dv_r36.pem` (lecteur : `pipeline/bourse_officielle.py`).
 - ⚠️ **29/10/2026 — le domaine est joignable depuis le conteneur ; c'est sa
   chaîne TLS qui est incomplète.** Le serveur n'envoie que son certificat
   (`*.casablanca-bourse.com`, émis par « Sectigo Public Server Authentication

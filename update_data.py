@@ -6336,8 +6336,12 @@ def run(dry_run=False, push=False, token=""):
     try:
         _vc = volume_indice_coherent(output.get("masi") or {}, tickers_out)
         if _vc:
+            # Relais : le montant EST la somme des lignes du site officiel, pas
+            # la synthèse de la source de tête. La provenance publiée le dit.
+            if (_etat_marche(masi.get("asof")) or {}).get("source") == "bourse_officielle":
+                _vc["volume_source"] = "somme_des_titres_bourse_officielle"
             output["masi"].update(_vc)
-            if _vc.get("volume_source") != "indice_cdg":
+            if _vc.get("volume_source") not in ("indice_cdg", "somme_des_titres_bourse_officielle"):
                 logger.warning(f"volume global : {_vc['volume_source']} — "
                                f"indice {_vc.get('volume_mad_indice_cdg') or output['masi'].get('volume_mad')} DH, "
                                f"titres {_vc.get('volume_titres_dh')} DH")
