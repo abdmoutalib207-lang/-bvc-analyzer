@@ -336,6 +336,15 @@ def _cloture_precedente(df, asof):
     return float(serie.iloc[-1]) if len(serie) else None
 
 
+def _idb_cours(valeur):
+    """« 1 742,00 » → 1742.0 ; vide, « - », nul ou illisible → None."""
+    s = re.sub(r"\s", "", str(valeur or "")).replace(",", ".")
+    try:
+        return float(s) or None
+    except ValueError:
+        return None
+
+
 def fetch_all_idb():
     """Toutes les cotations IDBourse en un seul appel.
 
@@ -420,6 +429,8 @@ def fetch_all_idb():
                 "price": float(d["dernier_cours"]),
                 "chg":   float(d.get("variation") or 0),
                 "open":  opn_val,
+                "high":  _idb_cours(d.get("haut")),
+                "low":   _idb_cours(d.get("bas")),
                 "vol":   vol_int,
                 "cap":   cap_mdh,
                 "asof":  str(d.get("updated_at") or "")[:10],
@@ -879,6 +890,7 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             idb_asof = cdg_asof
     else:
         logger.warning("CDG Capital Bourse muette — IDBourse reste la source de tête")
+        _relais_idbourse(live_prices, idb_asof, derniere_bougie)
 
     # BMCE n'est interrogée que si CDG a répondu : ses libellés sont appariés
     # contre la table officielle que CDG fournit. Sans elle, l'appariement par
@@ -1039,6 +1051,48 @@ def fusionner_cotations(live_prices, idb_asof, cdg=None, bmce=None, lignes_cdg=N
             idb_asof = bmce_asof
 
     return idb_asof
+
+
+def _relais_idbourse(live_prices, seance, derniere_bougie):
+    """La source de tête ne répond pas : IDBourse la relaie, chandelles comprises.
+
+    ⚠️ 30/12/2026. Le serveur de la source de tête était en panne (HTTP 521) et
+    BMCE injoignable. Les cours d'IDBourse passaient, mais sans chandelle :
+    cours et dernière bougie se contredisaient sur tout le marché, et la garde
+    aurait refusé la séance entière. Mesuré le même jour sur la séance du
+    29/12 : ouverture, extrêmes, clôture et quantité d'IDBourse sont égaux aux
+    nôtres sur 62 titres sur 62.
+
+    Deux cas, par titre daté de la séance :
+      — il a échangé : la ligne reçoit `relais`, que `session_candles.preparer`
+        exige pour écrire une bougie depuis cette source ;
+      — il n'a pas échangé (quantité nulle), ou la ligne recopie une séance
+        antérieure (ouverture, extrêmes et quantité identiques) : IDBourse date
+        TOUTE sa liste du jour. La ligne est redatée de notre dernière bougie si
+        le cours y correspond, sinon laissée sans date — comme le fait la fusion
+        quand la source de tête déclare un titre non coté.
+    """
+    if not seance:
+        return
+    relayes, redatees = 0, []
+    for sym, v in live_prices.items():
+        if v.get("src") or str(v.get("asof") or "")[:10] != seance:
+            continue
+        b = derniere_bougie(sym) or {}
+        jour = str(b.get("d") or "")[:10]
+        copie = bool(jour and jour < seance and (v.get("vol") or 0) > 0 and all(
+            b.get(c) == v.get(k) for c, k in
+            (("o", "open"), ("h", "high"), ("l", "low"), ("v", "vol"))))
+        if (v.get("vol") or 0) > 0 and not copie:
+            v["relais"] = True
+            relayes += 1
+        elif jour < seance:
+            v["asof"] = jour if b.get("c") == v.get("price") else ""
+            v["rediffusion"] = True
+            redatees.append(f"{sym} → {v['asof'] or 'sans date'}")
+    logger.warning(f"Relais IDBourse : {relayes} titres échangés le {seance}"
+                   + (f", {len(redatees)} non cotés redatés : {', '.join(redatees)}"
+                      if redatees else ""))
 
 
 def _derniere_bougie_stockee(sym):
