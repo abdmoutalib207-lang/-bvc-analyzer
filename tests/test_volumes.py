@@ -118,7 +118,7 @@ def test_la_liste_des_sources_est_nommee_et_non_deduite():
     et les chandelles n'ont jamais eu ces champs. Élargir à « toute source
     vivante » ferait publier des `None` là où on croit avoir un montant."""
     from update_data import SOURCES_MONTANT
-    assert set(SOURCES_MONTANT) == {"cdg", "bmce"}
+    assert set(SOURCES_MONTANT) == {"cdg", "bourse_officielle", "bmce"}
 
 
 # ── ⚠️ Le volume global de l'indice ────────────────────────────────────────
