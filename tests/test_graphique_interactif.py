@@ -124,18 +124,20 @@ def test_le_conteneur_du_graphique_ne_recoit_jamais_de_texte():
             "collé au-dessus d'un graphique qui marchait")
 
 
-def test_les_quatre_etats_du_graphique_sont_distingues():
-    """« En chargement » n'est pas « indisponible », et « trop court » non plus.
+def test_les_etats_du_graphique_sont_distingues():
+    """« En chargement » n'est pas « indisponible ».
 
     L'ancien code rendait le même message dans les trois cas. Un utilisateur qui
     lit « indisponible » pendant que ça charge conclut que le titre n'a pas
     d'historique.
     """
     chart = _bloc(_source(), "const StockChart=({r})=>{")
-    for etat in ("chargement", "court", "vide"):
+    # « trop court » a disparu le 30/12/2026 : une seule séance se dessine
+    # (Watec, coté depuis cinq séances, n'avait pas de graphique).
+    for etat in ("chargement", "vide"):
         assert f'"{etat}"' in chart or f"'{etat}'" in chart, (
             f"l'état « {etat} » a disparu du graphique")
-    assert "MESSAGES" in chart, "les trois messages ne sont plus distincts"
+    assert "MESSAGES" in chart, "les messages ne sont plus distincts"
     # Et le message ne doit plus occuper la hauteur d'un graphique : il en
     # faisait 220, autant que le graphique lui-même.
     hauteur = re.search(r"msg&&\(\s*<div style=\{\{height:(\d+)", chart)
@@ -200,8 +202,8 @@ def test_fibonacci_se_trace_sur_le_graphique():
     bloc_fib = chart[chart.index("if(showFib)"):]
     assert "calcFib(" in bloc_fib[:600], "Fibonacci n'est pas calculé"
     assert "createPriceLine" in bloc_fib[:600], "Fibonacci n'est pas tracé"
-    assert "c.y[1]" in bloc_fib[:600] and "c.y[2]" in bloc_fib[:600], (
-        "Fibonacci ne se calcule pas sur les extrêmes des chandelles affichées")
+    assert "fibMouvement(liveCandles.filter(" in chart, (
+        "Fibonacci ne se calcule pas sur les chandelles affichées")
 
 
 def test_fibonacci_suit_la_convention_tradingview():

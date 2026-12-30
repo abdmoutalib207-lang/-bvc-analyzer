@@ -821,7 +821,7 @@ async function fetchChart(sym){
   }
 
   // 3. Convertir au format du graphique (série entière)
-  if(local.length>=5){
+  if(local.length){
     let prevClose=null;
     return local.map(c=>{
       const o=c.o!=null?c.o:(prevClose!=null?prevClose:c.c);
@@ -1094,7 +1094,17 @@ function calcMA(closes,p){
 const FIB_RETRACEMENTS=[0,0.236,0.382,0.5,0.618,0.786,1];
 const FIB_EXTENSIONS=[1.272,1.414,1.618];
 function calcFib(p0,p1,ratios=FIB_RETRACEMENTS){
-  return ratios.map(r=>[r,+(p0+(p1-p0)*r).toFixed(2)]);
+  return ratios.map(r=>[r,+(p0+(p1-p0)*r).toFixed(2)]).filter(([,v])=>v>0);   // aucun cours sous zéro
+}
+/* Le mouvement de la fenêtre décide des points, pas du sens (30/12/2026) : 0 au
+   DERNIER des deux extrêmes, 1 au premier. Notes : docs/NOTES_TERMINAL.md § 16. */
+function fibMouvement(candles){
+  let h=-1,b=-1;
+  candles.forEach((c,i)=>{if(h<0||c.y[1]>=candles[h].y[1])h=i;if(b<0||c.y[2]<=candles[b].y[2])b=i;});
+  if(h<0||!(candles[h].y[1]>candles[b].y[2]))return null;
+  const hausse=b<h||(b===h&&candles[h].y[3]>=candles[h].y[0]);
+  const H={p:candles[h].y[1],x:candles[h].x},B={p:candles[b].y[2],x:candles[b].x},[f,d]=hausse?[H,B]:[B,H];
+  return{hausse,p0:f.p,p1:d.p,d0:f.x,d1:d.x};
 }
 
 // Même amorce que le moteur (première clôture) ; aucun arrondi avant la fin.
@@ -2557,6 +2567,7 @@ const LegendeFigures=({vue,etatF,fp,show,period,passees,basculePassees,focus,cho
   const TAG={figures:"FIG",lignes:"TEND",gaps:"GAP"};
   return boite(<>
     {pris.length===0&&<div style={{color:"#8892a4"}}>Aucun élément sur la fenêtre {period}{hors>0?` — ${hors} plus ancien${hors>1?"s":""} : élargir la fenêtre`:""}.</div>}
+    {pris.length>0&&[["figures",show.fig],["lignes",show.tend],["gaps",show.gap]].filter(([k,on])=>on&&!pris.some(p=>p[0]===k)).map(([k])=><div key={k} data-famille-vide={TAG[k]} style={{color:"#8892a4"}}>{TAG[k]} : aucun élément sur la fenêtre {period}.</div>)}
     {pris.map(([k,e,id],n)=>{
       const faible=e.statut==="invalidee"||e.statut==="expiree"||e.statut==="comble";
       const estompe=focusVu!=null&&focusVu!==id;
@@ -2669,8 +2680,12 @@ const StockChart=({r})=>{
      de départ et figures passent donc par `axe`, jamais par l'indice de
      bougie. */
   const volDepuis=volumesDepuis(r);
+  const neuve=((r._meta||{}).suspensions||[]).filter(p=>p.reference_neuve).map(p=>p.reprise).pop();
+  const [vides,setVides]=useState([]);             // calques sans aucun point sur la fenêtre
+  // Pas de mouvement à cheval sur une référence remise à neuf : les bougies d'avant sont ignorées.
+  const fibAuto=useMemo(()=>showFib&&liveCandles?fibMouvement(liveCandles.filter(c=>!neuve||toDate(c.x)>=neuve)):null,[showFib,liveCandles,neuve]);
   const suspJours=useMemo(()=>{
-    if(!liveCandles||liveCandles.length<5)return [];
+    if(!liveCandles||!liveCandles.length)return [];
     const jours=JOURS_PERIODE[rangeMap[period]];
     let debut=toDate(liveCandles[0].x);
     if(jours){const c=new Date();c.setDate(c.getDate()-jours);debut=c.toISOString().slice(0,10);}
@@ -2700,7 +2715,7 @@ const StockChart=({r})=>{
         }
         const vue=c.slice(debutPeriode(c,rangeMap[period]));
         setSerie({tout:c,vue});setIsLive(true);
-        setEtat(vue.length>=5?"ok":(vue.length>0?"court":"vide"));setSerieDe(sym+"|"+period);
+        setEtat(vue.length?"ok":"vide");setSerieDe(sym+"|"+period);
       }else{
         setSerie({tout:[],vue:[]});setEtat("vide");setSerieDe(sym+"|"+period);
       }
@@ -2716,7 +2731,7 @@ const StockChart=({r})=>{
     // au-dessus du graphique.
     refMain.current.innerHTML="";refMacd.current.innerHTML="";
     if(refTooltip.current)refTooltip.current.innerHTML="";   // jamais la légende de l'ancien titre
-    if(etat!=="ok"||!liveCandles||liveCandles.length<5)return;
+    if(etat!=="ok"||!liveCandles||!liveCandles.length)return;
 
     const candles=liveCandles;
     // Calcul sur la série entière, puis coupe : la courbe finit sur la fiche.
@@ -2726,7 +2741,6 @@ const StockChart=({r})=>{
     const closes=tout.map(c=>c.y[3]),coupe=v=>v.concat(sans).slice(-candles.length);
     const curPrice=candles[candles.length-1].y[3]||0;
     // Référence remise à neuf (CMT) : pas de moyenne à cheval sur la reprise.
-    const neuve=((r._meta||{}).suspensions||[]).filter(p=>p.reference_neuve).map(p=>p.reprise).pop();
     const k0=neuve?tout.findIndex(c=>toDate(c.x)>=neuve):-1;
     const net=(v,p)=>coupe(v.map((x,i)=>k0>0&&i>=k0&&i-p+1<k0?null:x));
     const maSeries={20:net(calcMA(closes,20),20),50:net(calcMA(closes,50),50),200:net(calcMA(closes,200),200)};
@@ -2738,6 +2752,9 @@ const StockChart=({r})=>{
     const fin=k0>0?toDate(tout[k0-1].x):null,trait=f=>mapS(f).map(d=>d.time===fin?{...d,color:"transparent"}:d);
 
     const lwData=candles.map(c=>({time:toDate(c.x),open:c.y[0],high:c.y[1],low:c.y[2],close:c.y[3]}));
+    const sec=v=>!v.some(x=>x!=null),nb=closes.length,nr=k0>0?nb-k0:nb;
+    setVides([["MA20",20,maSeries[20],nr],["MA50",50,maSeries[50],nr],["MA200",200,maSeries[200],nr],["BB",20,bbData.upper,nr],
+      ["ICHI (Tenkan)",9,ichiData.tenkan,nb],["ICHI (Kijun)",26,ichiData.kijun,nb],["MACD",35,macdData.macd,nb]].filter(c=>sec(c[2])).map(([nom,faut,,a])=>({nom,faut,a,reprise:a<nb})));
     const n=lwData.length;
     // Axe commun (bougies + séances de suspension) : indice logique → date.
     const nAxe=axe.length||n,iBougie={},suspDe={};
@@ -2882,7 +2899,7 @@ const StockChart=({r})=>{
      ⚠️ Déclaré AVANT l'effet qui le cite dans ses dépendances — une constante
      lue avant sa déclaration casse tout le terminal (« Erreur de rendu »). */
   const sr=useMemo(()=>{
-    if(!showSR||etat!=="ok"||!liveCandles||liveCandles.length<5)return null;
+    if(!showSR||etat!=="ok"||!liveCandles||!liveCandles.length)return null;
     return calcSR(srSansRecopie(liveCandles,volDepuis),liveCandles[liveCandles.length-1].y[3]||0);
   },[showSR,etat,liveCandles,volDepuis]);
 
@@ -2896,17 +2913,10 @@ const StockChart=({r})=>{
     ichi.forEach(s=>s.applyOptions({visible:!!showIchi}));
     x.lignes.forEach(l=>{try{cs.removePriceLine(l);}catch(e){}});
     x.lignes=[];
-    /* ⚠️ FIBONACCI SUR LA FENÊTRE AFFICHÉE, et c'est délibéré. Le tableau de
-       la fiche, lui, retrace une plage de 90 jours figée dans data.json. Les
-       deux ne peuvent pas coïncider dès qu'on regarde autre chose que trois
-       mois — les faire passer pour la même chose tromperait l'œil. Chacun
-       porte donc sa plage en toutes lettres. */
+    /* Fibonacci : le mouvement de la fenêtre affichée (`fibAuto`), ou l'ancrage
+       choisi au clic (point 1 puis point 0, comme TradingView). */
     if(showFib){
-      const hh=candles.reduce((m,c)=>Math.max(m,c.y[1]),-Infinity);
-      const ll=candles.reduce((m,c)=>Math.min(m,c.y[2]), Infinity);
-      // Ancrage choisi au clic (point 1 puis point 0, comme TradingView),
-      // sinon les extrêmes de la fenêtre affichée.
-      const a=fibAncres||(isFinite(hh)&&isFinite(ll)&&hh>ll?{p0:hh,p1:ll}:null);
+      const a=fibAncres||fibAuto;
       if(a){
         const trace=(ratios,color)=>calcFib(a.p0,a.p1,ratios).forEach(([ratio,val])=>x.lignes.push(cs.createPriceLine({price:val,color,lineWidth:1,lineStyle:LW.LineStyle.Dotted,axisLabelVisible:true,title:`Fib ${ratio===0?"0.0":ratio===1?"1.0":ratio}`})));
         trace(FIB_RETRACEMENTS,"#ffd74070");
@@ -2919,7 +2929,7 @@ const StockChart=({r})=>{
     const srData=(showSR&&sr)||{sup:[],res:[]};
     srData.sup.forEach(L=>x.lignes.push(cs.createPriceLine({price:L.niveau,color:SR_COUL+"60",lineWidth:1,lineStyle:LW.LineStyle.Dashed,title:`S ${fmtPrixFR(L.niveau)} · ${L.contacts}×`})));
     srData.res.forEach(L=>x.lignes.push(cs.createPriceLine({price:L.niveau,color:SR_COUL+"60",lineWidth:1,lineStyle:LW.LineStyle.Dashed,title:`R ${fmtPrixFR(L.niveau)} · ${L.contacts}×`})));
-  },[sym,period,liveCandles,etat,plein,showBB,showIchi,showSR,showFib,fibAncres,fibAttente,mas,sr]);
+  },[sym,period,liveCandles,etat,plein,showBB,showIchi,showSR,showFib,fibAncres,fibAuto,fibAttente,mas,sr]);
 
   /* Ce que FIG · TEND · GAP montrent sur la fenêtre affichée — calculé une
      fois, lu par le dessin ET par la légende. ⚠️ Déclaré AVANT l'effet qui le
@@ -2927,7 +2937,7 @@ const StockChart=({r})=>{
   // ⚠️ Après `const sym` : le citer plus haut casse tout le terminal (vu le 22/10).
   useEffect(()=>{setFigFocus(null);},[sym,period]);
   const figVue=useMemo(()=>{
-    if(!(showFig||showTend||showGap)||!figPub||etat!=="ok"||!liveCandles||liveCandles.length<5)return null;
+    if(!(showFig||showTend||showGap)||!figPub||etat!=="ok"||!liveCandles||!liveCandles.length)return null;
     const dates=axe.length?axe:liveCandles.map(c=>toDate(c.x));   // indices de l'axe commun
     const t=(figPub.titres||{})[sym]||null;
     return{t,dates,el:figElements(t,dates[0],{fig:showFig,tend:showTend,gap:showGap,passees:figPassees})};
@@ -2949,14 +2959,17 @@ const StockChart=({r})=>{
     <button className="btn-graphe" onClick={onClick} title={titre} style={{background:on?`${c}26`:"transparent",border:`1px solid ${on?c+"66":"#1a2540"}`,color:on?c:"#8892a4",padding:"2px 8px",borderRadius:3,fontSize:11,cursor:"pointer",fontFamily:"var(--font)"}}>{children}</button>
   );
 
-  /* Ce que l'on montre quand il n'y a pas de graphique. Trois phrases
-     différentes pour trois situations différentes — et sur 34 pixels, pas 220. */
+  /* Ce que l'on montre quand il n'y a pas de graphique. Une phrase par
+     situation — et sur 34 pixels, pas 220. */
   const MESSAGES={
     chargement:["Chargement de l'historique…","#8892a4"],
-    court:[`Moins de 5 séances sur « ${period} » — élargir la fenêtre`,"#ffd740"],
     vide:["Aucune chandelle pour ce titre","#8892a4"],
   };
   const msg=etat!=="ok"?MESSAGES[etat]:null;
+  const fibA=showFib&&(fibAncres||fibAuto),fibR=[...FIB_RETRACEMENTS,...FIB_EXTENSIONS],fibCaches=fibA?fibR.length-calcFib(fibA.p0,fibA.p1,fibR).length:0;
+  // Tout bouton allumé trace ou explique ; le cadre du MACD, toujours là, s'explique toujours.
+  const allume={MA20:mas[20],MA50:mas[50],MA200:mas[200],BB:showBB,"ICHI (Tenkan)":showIchi,"ICHI (Kijun)":showIchi,MACD:true};
+  const muets=etat==="ok"?vides.filter(v=>allume[v.nom]):[];
 
   const corps=(
     <div>
@@ -2973,7 +2986,7 @@ const StockChart=({r})=>{
         <Btn on={showBB} c="#ffd740" titre="Bandes de Bollinger (20, 2σ)" onClick={()=>setShowBB(v=>!v)}>BB</Btn>
         <Btn on={showIchi} c="#ff6f40" titre="Ichimoku (Tenkan 9 / Kijun 26)" onClick={()=>setShowIchi(v=>!v)}>ICHI</Btn>
         <Btn on={showSR} c={SR_COUL} titre="Supports et résistances : sommets et creux des séances échangées, tracés s'ils ont été touchés au moins 2 fois — détail daté sous le graphique" onClick={()=>setShowSR(v=>!v)}>S/R</Btn>
-        <Btn on={showFib} c="#ffd740" titre="Fibonacci façon TradingView : extrêmes de la fenêtre affichée, ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 · 1,414 · 1,618 en violet." onClick={()=>setShowFib(v=>!v)}>FIB</Btn>
+        <Btn on={showFib} c="#ffd740" titre="Fibonacci façon TradingView : dernier mouvement entre les extrêmes de la fenêtre affichée (0 à son arrivée, 1 à son départ), ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 · 1,414 · 1,618 en violet." onClick={()=>setShowFib(v=>!v)}>FIB</Btn>
         <Btn on={showFig} c="#b388ff" titre="Figures chartistes — épaule-tête-épaule (ETE) et ETE inversée, double creux (2C), double sommet (2S), triangles, tasse avec anse, rebonds de Fibonacci : motifs constatés sur les 60 dernières séances échangées, avec leurs dates. Détail et fréquences passées sous le graphique." onClick={()=>basculeFig(setShowFig)}>FIG</Btn>
         <Btn on={showTend} c="#4db8ff" titre="Lignes de tendance — obliques (droite par deux sommets descendants, ou deux creux montants) et canaux ascendants (la droite et sa parallèle), prolongées jusqu'à la dernière séance. Détail daté sous le graphique." onClick={()=>basculeFig(setShowTend)}>TEND</Btn>
         <Btn on={showGap} c="#ffb74d" titre="Gaps — trous de cotation : séance entièrement au-dessus du plus haut de la veille (ou au-dessous du plus bas) d'au moins 1 %. Zone hachurée jusqu'à son comblement. Détail daté sous le graphique." onClick={()=>basculeFig(setShowGap)}>GAP</Btn>
@@ -2996,14 +3009,14 @@ const StockChart=({r})=>{
           <span style={{color:"#ffd740"}}>FIB</span>
           <span>{fibAttente!=null?`point 1 à ${px(fibAttente)} — cliquez le point 0`
             :fibAncres?`ancré ${px(fibAncres.p0)} (0) → ${px(fibAncres.p1)} (1)`
-            :"extrêmes de la fenêtre · cliquez deux points (1 puis 0) pour ancrer sur un mouvement"}</span>
+            :fibAuto?`${fibAuto.hausse?"hausse":"baisse"} de la fenêtre : ${px(fibAuto.p1)} (1) le ${dateFR(toDate(fibAuto.d1))} → ${px(fibAuto.p0)} (0) le ${dateFR(toDate(fibAuto.d0))} · ou cliquez deux points (1 puis 0)`
+            :"aucun mouvement sur cette fenêtre : rien n'est tracé"}{fibCaches>0?` · ${fibCaches} niveau${fibCaches>1?"x":""} sous zéro, non tracé${fibCaches>1?"s":""}`:""}</span>
           {(fibAncres||fibAttente!=null)&&<button onClick={()=>{fibRef.current.premier=null;setFibAttente(null);setFibAncres(null);}} style={{fontSize:11,padding:"1px 6px",borderRadius:3,border:"1px solid #1a2540",background:"transparent",color:"#8892a4",cursor:"pointer",fontFamily:"var(--font)"}}>✕ effacer</button>}
         </div>
       )}
       {msg&&(
         <div style={{height:34,display:"flex",alignItems:"center",gap:8,padding:"0 10px",background:"#0a1220",border:"1px solid #1a2540",borderRadius:4,fontSize:11,color:msg[1],marginBottom:6}}>
           <span>{etat==="chargement"?"⏳":"⚠️"}</span><span>{msg[0]}</span>
-          {etat==="court"&&<button onClick={()=>changePeriod("TOUT")} style={{marginLeft:"auto",fontSize:11,padding:"2px 8px",borderRadius:3,border:"1px solid rgba(77,184,255,.4)",background:"rgba(77,184,255,.15)",color:"#4db8ff",cursor:"pointer",fontFamily:"var(--font)"}}>Tout l'historique</button>}
         </div>
       )}
       <div style={{position:"relative"}}>
@@ -3013,6 +3026,7 @@ const StockChart=({r})=>{
       {etat==="ok"&&liveCandles&&liveCandles.some(c=>toDate(c.x)<volDepuis)&&<div data-volumes="ecartes" style={{fontSize:11,color:"#8892a4",marginTop:2}}>Volumes non affichés avant le {dateFR(volDepuis)} : ces chiffres n'étaient pas des nombres de titres vérifiés.</div>}
       <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginTop:2}}>MACD (12,26,9) · <span style={{color:"#4db8ff"}}>MACD</span> · <span style={{color:"#ffd740"}}>Signal</span></div>
       <div ref={refMacd}/>
+      {muets.length>0&&<div data-calques="vides" style={{fontSize:11,color:"#8892a4",marginTop:4}}>{[false,true].map(rep=>[rep,muets.filter(v=>v.reprise===rep)]).filter(g=>g[1].length).map(([rep,g])=><div key={rep?1:0}>{g[0].a} séance{g[0].a>1?"s":""} enregistrée{g[0].a>1?"s":""}{rep?` depuis la reprise du ${dateFR(neuve)}`:""}, trop peu pour tracer : {g.map(v=>`${v.nom} (il en faut ${v.faut})`).join(" · ")}.</div>)}</div>}
       {showSR&&etat==="ok"&&<LegendeSR sr={sr} candles={liveCandles} period={period}/>}
       {(showFig||showTend||showGap)&&etat==="ok"&&<LegendeFigures vue={figVue} etatF={figEtat} fp={figPub} show={{fig:showFig,tend:showTend,gap:showGap}} period={period}
         passees={figPassees} basculePassees={basculePassees} focus={figFocus} choisir={id=>setFigFocus(f=>f===id?null:id)}/>}
