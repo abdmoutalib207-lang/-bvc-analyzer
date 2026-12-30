@@ -36,14 +36,18 @@ if (B.version !== BABEL_VERSION) {
 
 const src = fs.readFileSync(path.join(RACINE, "terminal.src.html"), "utf8");
 // Le seuil de liquidité n'est écrit qu'une fois, dans bvc_config.py : l'écran le reçoit ici.
-const seuil = fs.readFileSync(path.join(RACINE, "bvc_config.py"), "utf8").match(/^SEUIL_LIQUIDITE_DH = ([\d_]+)$/m);
-if (!seuil || !src.includes("__SEUIL_LIQUIDITE_DH__")) { console.error("seuil de liquidité introuvable"); process.exit(1); }
+const config = fs.readFileSync(path.join(RACINE, "bvc_config.py"), "utf8");
+const seuils = ["SEUIL_LIQUIDITE_DH", "SEUIL_LISIBLE_DH", "SEUIL_NON_LISIBLE_DH"].map((nom) => {
+  const v = config.match(new RegExp(`^${nom} = ([\\d_]+)$`, "m"));
+  if (!v || !src.includes(`__${nom}__`)) { console.error(`${nom} introuvable`); process.exit(1); }
+  return [`__${nom}__`, v[1].replaceAll("_", "")];
+});
 let n = 0;
 let out = src.replace(
   /<script([^>]*)type="text\/babel"([^>]*)>([\s\S]*?)<\/script>/g,
   (_, a, b, code) => {
     n += 1;
-    const js = B.transform(code.replaceAll("__SEUIL_LIQUIDITE_DH__", seuil[1].replaceAll("_", "")), { presets: ["react"], comments: false }).code;
+    const js = B.transform(seuils.reduce((c, [nom, v]) => c.replaceAll(nom, v), code), { presets: ["react"], comments: false }).code;
     return `<script>${js}</script>`;
   });
 if (n === 0) { console.error("aucun bloc JSX trouvé"); process.exit(1); }

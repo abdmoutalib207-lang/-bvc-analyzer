@@ -1751,7 +1751,7 @@ const zoneRSI = v => v == null || !isFinite(v) ? "" : v > 70 ? "AU-DESSUS DE 70"
 const techniqueMuette = r => !!(r.technique_neutralise || (r._meta || {}).suspendu);
 const montantRond = dh => {
   const p = dh >= 1e4 ? 1e3 : dh >= 1e3 ? 100 : 10;
-  return montantEntier(Math.min(Math.round(dh / p) * p, (Math.ceil(SEUIL_LIQUIDE_DH / 1e3) - 1) * 1e3));
+  return montantEntier(Math.min(Math.round(dh / p) * p, (dh < NON_LISIBLE_DH ? NON_LISIBLE_DH : LISIBLE_DH) - 1e3));
 };
 const phraseTechnique = (r, seance) => {
   const neu = r.technique_neutralise,
@@ -1764,7 +1764,7 @@ const phraseTechnique = (r, seance) => {
   if (m.suspendu) p.push("Titre suspendu.", sans);else if (neu) {
     const court = /^(historique|aucune)/.test(neu.motif || "");
     p.push(court ? `${neu.motif[0].toUpperCase() + neu.motif.slice(1)}.` : `Indicateurs non lisibles : titre ${neu.motif || "peu échangé"}.`);
-    if (neu.montant_median_dh < SEUIL_LIQUIDE_DH) p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), sous le seuil de ${montantEntier(Math.round(SEUIL_LIQUIDE_DH / 1e3) * 1e3)}.`);
+    if (/peu liquide/.test(neu.motif || "")) p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), ${neu.montant_median_dh < NON_LISIBLE_DH ? `sous le seuil de ${montantEntier(NON_LISIBLE_DH)}` : `il en faut ${montantEntier(LISIBLE_DH)} pour redevenir lisible`}.`);
     if (e && e.sur > 0 && !court && e.n * 6 < e.sur * 5) p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
     p.push(sans);
   }
@@ -3509,7 +3509,9 @@ const PleinEcran = ({
     }
   }, "\u2715 Fermer")), children), document.body);
 };
-const SEUIL_LIQUIDE_DH = 100000;
+const SEUIL_LIQUIDE_DH = 100000,
+  LISIBLE_DH = 110000,
+  NON_LISIBLE_DH = 90000;
 let REGIME_TECH = null;
 let FREQ_PUB = null,
   FREQ_PUB_P = null;

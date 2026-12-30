@@ -24,6 +24,7 @@ historique** — cela recréerait une référence exposée.
 | 6 Lecture | bulles au toucher, couleurs, phrase de synthèse ; rendu à montrer avant | à faire |
 
 Seuil de liquidité unique à 100 000 DH (décision du 29/12) : PR #517, bâtie sur la #516, attend le contrôle.
+Bande de lecture 90 000 / 110 000 DH : PR #519, bâtie sur la #517, attend le contrôle.
 Allers-retours autour du seuil : bande 90 000 / 110 000 proposée, à décider.
 
 Point ouvert, hors lot 1 : le MACD de CMT garde une trace du cours d'avant l'OPA (84,7 publié contre

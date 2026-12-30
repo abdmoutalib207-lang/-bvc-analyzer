@@ -42,6 +42,25 @@ def test_un_titre_peu_liquide_est_neutralise():
     assert technique_non_fiable(_bougies(20, 1.0, 99_999.7))["montant_median_dh"] == 99_999
 
 
+def test_la_bande_rejoue_le_passe_et_ne_memorise_rien():
+    """90 000 / 110 000 DH (29/12/2026) : l'état se déduit de la seule série."""
+    s = lambda *m: [x for m_ in m for x in _bougies(20, 100.0, m_ / 100)]       # noqa: E731
+    assert technique_non_fiable(s(200_000, 95_000)) is None
+    m = technique_non_fiable(s(50_000, 105_000))
+    assert m["motif"] == "peu liquide" and m["montant_median_dh"] == 105_000
+    # Trois allers-retours entre 95 000 et 105 000 : aucun changement d'état.
+    for debut, attendu in ((200_000, True), (50_000, False)):
+        serie, etats = s(debut), set()
+        for v in (95_000, 105_000) * 3:
+            for b in s(v):
+                serie.append(b)
+                if len(serie) >= 40:
+                    etats.add(technique_non_fiable(serie) is None)
+        assert etats == {attendu}
+    # L'arrondi ne publie jamais une borne pour un titre jugé dessous.
+    assert technique_non_fiable(s(200_000) + _bougies(20, 1.0, 89_999.7))["montant_median_dh"] == 89_999
+
+
 def test_un_titre_au_fixing_est_neutralise_meme_s_il_echange_beaucoup():
     m = technique_non_fiable(_bougies(20, 100.0, 50_000, plate=True))
     assert m["motif"] == "coté au fixing" and m["seances_plates"] == 20
