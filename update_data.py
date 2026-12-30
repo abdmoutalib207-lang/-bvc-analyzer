@@ -58,7 +58,7 @@ try:
 except NameError:
     OUTPUT = Path("data.json")  # Colab : dossier courant
 
-from bvc_config import decalage_maroc
+from bvc_config import SEUIL_LIQUIDITE_DH, decalage_maroc
 from bvc_config import (ISIN_MAP, IDB_NAME_MAP, IDB_TICKER_MAP, TICKERS_ALL,
                         COMPANY_NAMES, COMPANY_SECTORS, est_ferie_fixe, est_ferie_prevu,
                         est_suspendu, SPLITS, SUSPENSIONS, sans_comptes,
@@ -3803,7 +3803,7 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
         ("Au moins 15 séances échangées (historique suffisant)", n_echangees >= 15),
         ("Dernier semestre relevé dans un document officiel", _releves["semestriel"]),
         ("Au moins 100 000 DH échangés par séance (médiane 20 séances)",
-         (_echange_median_dh(df_candles) or 0) >= 100_000),
+         (_echange_median_dh(df_candles) or 0) >= SEUIL_LIQUIDITE_DH),
     ]
     confiance = sum(1 for _, ok in _garanties if ok)
     if isin_suspect:
@@ -3843,7 +3843,7 @@ def _meta_ticker(ticker, src_prix, prix_asof, df_candles,
     # ⚠️ Le plafond à 2 est conservé, pas durci : un titre peu liquide n'a pas
     # une donnée fausse, il a un signal inactionnable. La nuance est celle
     # entre « je ne sais pas » et « vous ne pourrez pas ».
-    if echange_dh is not None and echange_dh < 100_000:
+    if echange_dh is not None and echange_dh < SEUIL_LIQUIDITE_DH:
         confiance = min(confiance, 2)
     elif echange_dh is None and (vol_median is None or vol_median < 10):
         # Montant non calculable : le volume tranche ; aucun échange mesuré

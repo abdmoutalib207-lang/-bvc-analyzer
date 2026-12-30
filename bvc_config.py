@@ -392,6 +392,18 @@ IDB_TICKER_MAP: dict = {
 # partielle ») est RETIRÉ le 06/11/2026 avec le signal de la note v5.3 (lot 2).
 # La couverture applicable reste publiée dans `note_fond.couverture_applicable`.
 
+# ⚠️ SEUIL DE LIQUIDITÉ, UNIQUE (décision du 29/12/2026) : 100 000 DH par séance,
+# pour tous les titres. Lu par la technique (`pipeline/technique_fiable.py` :
+# montant médian des 20 dernières séances échangées), la règle A ci-dessous, la
+# confiance (`update_data.py`) et l'écran (`tools/compiler_terminal.js` l'écrit
+# dans index.html : recompiler après l'avoir changé).
+#   ⚠️ C'est une CONVENTION choisie, pas un résultat de mesure. Du 03/10 au
+#   29/12/2026, la technique avait son propre seuil, 125 947 DH : la borne du tiers
+#   le moins liquide à l'étape 0 du calibrage. Ce calibrage reste en archive, non
+#   réécrit (`datasets/calibrage_technique/LISEZ_MOI_SEUIL.md`).
+#   Les fréquences publiées gardent leur seuil calculé (`pipeline/frequences.py`).
+SEUIL_LIQUIDITE_DH = 100_000
+
 # ⚠️ RÈGLE A — TITRES TRÈS PEU LIQUIDES NON COMPARABLES (27/10/2026, accord R8
 # d'Abd Moutalib). Quand le pilier technique est neutralisé faute d'échanges
 # (`technique_neutralise` publié) ET que son `montant_median_dh` est sous ce
@@ -405,10 +417,8 @@ IDB_TICKER_MAP: dict = {
 #     préalable, gardée telle quelle. Ce n'est pas `_meta.echange_median_dh`
 #     (point « liquidité » de la confiance), calculé autrement.
 #   · Sans aucune séance échangée, la médiane est absente : traitée comme 0.
-#   · 100 000 DH est le seuil du point « liquidité » de la confiance ; il est
-#     sous celui de la neutralisation technique (125 947 DH). Pas une frontière
-#     validée par mesure de performance : une convention de lisibilité.
-SEUIL_NON_COMPARABLE_DH = 100_000
+#   · Même seuil que la technique et la confiance, depuis le 29/12/2026.
+SEUIL_NON_COMPARABLE_DH = SEUIL_LIQUIDITE_DH
 
 
 def code_affiche(sym: str) -> str:

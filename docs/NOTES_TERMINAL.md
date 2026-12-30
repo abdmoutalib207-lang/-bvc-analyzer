@@ -349,3 +349,13 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 - Les chandelles ne sont pas réécrites ; `c.vol` reste lu par les supports et résistances (lot 4).
 - Qui d'autre lit ces volumes : `docs/revue/VOLUMES_LECTEURS_2026-12-29.md`.
 - Garde : `tests/test_volumes_lisibles.py`.
+
+## § 14 — Seuil de liquidité : 100 000 DH (29/12/2026)
+
+- Une seule valeur, `bvc_config.SEUIL_LIQUIDITE_DH`, pour la technique, la règle « non comparable », la confiance
+  et l'écran. `tools/compiler_terminal.js` l'écrit dans index.html : recompiler après tout changement.
+- **Convention choisie, pas un résultat de mesure.** Le calibrage à 125 947 DH reste en archive
+  (`datasets/calibrage_technique/LISEZ_MOI_SEUIL.md`).
+- La confiance lit une autre médiane que la technique (`_meta.echange_median_dh`, 20 dernières chandelles, séances
+  sans échange comprises ; la technique ne prend que les séances échangées) : même seuil, deux mesures.
+- Effets et variantes contre les allers-retours : `docs/revue/SEUIL_LIQUIDITE_100000_2026-12-29.md`.

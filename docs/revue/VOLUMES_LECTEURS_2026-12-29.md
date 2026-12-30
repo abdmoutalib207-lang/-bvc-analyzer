@@ -11,7 +11,7 @@ recopié. Liste : `VOLUMES_ECARTES_PAR_TITRE_2026-12-29.csv`. Critère : `pipeli
 | Fréquences publiées (seuil de liquidité commun) | cassure 52,9 → 54,0 % ; surachat 49,6 → 50,7 % ; repli en tendance 44,0 → 43,8 % ; hors tendance inchangé | corrigé, errata publiés |
 | Score BVC affiché | 0 titre sur 83 (il lit les 20 dernières séances) | rien à faire |
 | Mesure passée du Score BVC (backtest hebdomadaire) | 9 641 → 9 377 observations, taux de base 32,56 → 32,61 % ; aucune tranche ne devient distincte. Par titre : `VOLUMES_OBV_AVANT_APRES_2026-12-29.csv` | **non modifié (R8)**, à décider |
-| Seuil « technique lisible » (125 947 DH) | recalculé sans ces volumes : 113 204 DH ; trois titres sont entre les deux (IMI, SLM, STK) | non modifié, à décider |
+| Seuil « technique lisible » (125 947 DH) | recalculé sans ces volumes : 113 204 DH ; trois titres sont entre les deux (IMI, SLM, STK) | décidé le 29/12 : 100 000 DH par convention, PR #517 |
 | Figures publiées | aucune figure, ligne ni gap ne change ; seul le nombre de séances retenues change, et NEJ passerait « historique insuffisant » (149 → 74 séances échangées) | non modifié : `serie_propre.py` est partagé avec le backtest du score |
 | Supports et résistances en 3A et TOUT | une séance au cours recopié y compte comme échangée ; nombre de niveaux touchés non mesuré | proposé pour le lot 4 |
 | Risque (120 et 250 séances), séances échangées sur 60, briefings, radar | fenêtres récentes, postérieures à 2023 | rien à faire |

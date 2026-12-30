@@ -13,15 +13,18 @@ saute d'un côté à l'autre du carnet et revient : le pilier lit ce bruit comme
 une tendance. Sur ces titres, sa part revient au fondamental (accord d'Abd
 Moutalib, R8), jusqu'au nouveau pilier technique.
 
-⚠️ RÈGLE FIXÉE AVANT LA MESURE, établie À LA DATE depuis les chandelles :
+⚠️ LA RÈGLE, établie À LA DATE depuis les chandelles :
   · peu liquide : montant médian échangé sur les 20 dernières séances
-    ÉCHANGÉES < 125 947 DH (seuil du tiers le moins liquide, étape 0) ;
+    ÉCHANGÉES < 100 000 DH (`bvc_config.SEUIL_LIQUIDITE_DH`). ⚠️ Convention choisie
+    le 29/12/2026, PAS un résultat de mesure : l'étape 0 et la mesure publiée
+    ont été faites à 125 947 DH (tiers le moins liquide), et restent telles ;
   · au fixing : la majorité de ces 20 séances sont plates (O = H = B = C).
 Un titre sans aucune séance échangée est traité comme peu liquide.
 """
 from __future__ import annotations
 
-SEUIL_DH = 125_947
+from bvc_config import SEUIL_LIQUIDITE_DH as SEUIL_DH
+
 FENETRE = 20
 
 
@@ -56,14 +59,15 @@ def technique_non_fiable(bougies) -> dict | None:
     montants = sorted(float(b["c"]) * float(b["v"]) for b in ech)
     m = len(montants)
     median = montants[m // 2] if m % 2 else (montants[m // 2 - 1] + montants[m // 2]) / 2
-    motifs = []
+    motifs, arrondi = [], round(median)
     if median < SEUIL_DH:
+        arrondi = min(arrondi, SEUIL_DH - 1)      # 99 999,6 ne se publie pas « 100 000 »
         motifs.append("peu liquide")
     if plates * 2 > len(ech):
         motifs.append("coté au fixing")
     if not motifs:
         return None
-    return {"motif": " et ".join(motifs), "montant_median_dh": round(median),
+    return {"motif": " et ".join(motifs), "montant_median_dh": arrondi,
             "seances_plates": plates, "seances_echangees": len(ech)}
 
 

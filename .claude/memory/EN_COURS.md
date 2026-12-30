@@ -23,6 +23,9 @@ historique** — cela recréerait une référence exposée.
 | 5 Périodes et Fibonacci | Watec tracé, message quand une courbe est vide, points 0 et 1 selon le mouvement (sens inchangé) | à faire |
 | 6 Lecture | bulles au toucher, couleurs, phrase de synthèse ; rendu à montrer avant | à faire |
 
+Seuil de liquidité unique à 100 000 DH (décision du 29/12) : PR #517, bâtie sur la #516, attend le contrôle.
+Allers-retours autour du seuil : bande 90 000 / 110 000 proposée, à décider.
+
 Point ouvert, hors lot 1 : le MACD de CMT garde une trace du cours d'avant l'OPA (84,7 publié contre
 65,8 en repartant de la reprise, au 29/12) ; il compte dans le Score BVC, donc rien n'est touché (R8).
 
