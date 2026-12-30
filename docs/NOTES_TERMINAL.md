@@ -363,3 +363,15 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 - La confiance lit une autre médiane que la technique (`_meta.echange_median_dh`, 20 dernières chandelles, séances
   sans échange comprises ; la technique ne prend que les séances échangées) : même seuil, deux mesures.
 - Effets et variantes contre les allers-retours : `docs/revue/SEUIL_LIQUIDITE_100000_2026-12-29.md`.
+
+## § 15 — Niveaux (30/12/2026)
+
+- `ecart_cours_pct` = cours ÷ niveau − 1. « + » : le cours est au-dessus. L'écran le recalcule si
+  `data.json` date d'avant ce champ ; l'ancien `distance_pct` n'est plus lu.
+- Titre suspendu : ni bornes ni pivots (R11, la reprise peut se faire sur une référence neuve). Les moyennes
+  et les extrêmes restent, datés par la fiche.
+- Pivots : dernière séance TERMINÉE, prise dans la série du passage et non dans le fichier de chandelles.
+- En séance, les bornes sont celles de la séance en cours, autour du cours de référence ; après la
+  clôture, celles de la prochaine.
+- Supports et résistances : avant l'export de la Bourse, une séance dont le volume égale le cours est un jour
+  sans échange (`srSansRecopie`). Effet sur la seule période TOUT : 14 titres.

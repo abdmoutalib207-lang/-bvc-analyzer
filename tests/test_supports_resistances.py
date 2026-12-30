@@ -496,3 +496,23 @@ console.log(JSON.stringify({vus,viol}));
     out = json.loads(r.stdout)
     assert out["vus"] >= 150, out["vus"]
     assert out["viol"] == [], out["viol"][:10]
+
+
+# ── Le cours recopié à la place du volume (30/12/2026) ─────────────────────
+
+def test_une_seance_au_cours_recopie_ne_fait_pas_un_contact():
+    """Avant l'export de la Bourse (2023), un jour sans échange porte le cours en guise de
+    volume : Auto Nejma, 74 séances sur 75. Un vrai échange d'une action au même montant,
+    APRÈS l'export, reste compté."""
+    t0 = 1_690_000_000_000                                        # 22/07/2023
+    c = [{"x": t0 + i * JOUR, "vol": v, "y": [100, 100, 100, 100]}
+         for i, v in enumerate([100, 100.6, 5000, 0, 100])]
+    code = _instruction(SRC, "const srCotee=") + "\n" + _instruction(SRC, "const srSansRecopie=")
+    vu = _node(code + f"const c={json.dumps(c)};console.log(JSON.stringify("
+               "[srSansRecopie(c,'2023-07-26').map(srCotee),srSansRecopie(c,'').map(srCotee)]));")
+    # Les deux premières sont recopiées ; la dernière est au jour de l'export.
+    assert vu == [[False, False, True, False, True], [True, True, True, False, True]]
+
+
+def test_le_graphique_ecarte_les_seances_recopiees():
+    assert "calcSR(srSansRecopie(liveCandles,volDepuis)," in SRC
