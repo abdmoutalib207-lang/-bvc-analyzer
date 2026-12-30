@@ -1887,3 +1887,17 @@ Bourse, seulement quand la source de tête est muette. Trois leçons :
   largeur et le montant du 29/12 sortaient à côté du MASI du 30/12.
 - **Droits** : les mentions légales du site exigent un accord écrit. Le relais
   est provisoire et la demande reste à faire.
+
+## Famille 59 — Un contrôle posé à une entrée et pas à l'autre (29/12/2026, Watec et LBG)
+
+- **Ce qui s'est passé** : le moteur écarte les séries de moins de 20 bougies en lisant les fichiers, mais la
+  série du jour entrait dans le même cache sans ce contrôle. À chaque passage qui ajoutait une bougie, Watec
+  (4 séances) devenait « lisible », confiance 4 ; au passage suivant, confiance 2.
+- **Signal** : un état publié qui change d'un passage à l'autre alors que les données du titre n'ont pas changé
+  de nature.
+- **Règle** : un seuil d'entrée dans un cache vit dans UNE fonction, par laquelle passent toutes les entrées ; et
+  un rejeu se compare entre premier et second passage, pas seulement entre avant et après.
+- **Piège du correctif** : ranger ces séries ailleurs a d'abord fait lire au score descriptif le fichier de la
+  veille ; suite et CI vertes, mais la garde refusait de publier. Seul le rejeu complet, avec une bougie nouvelle, l'a
+  vu : le faire AVANT d'ouvrir la PR.
+- **Garde** : `tests/test_serie_courte_du_jour.py`.
