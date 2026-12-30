@@ -6115,18 +6115,13 @@ def run(dry_run=False, push=False, token=""):
     #
     # ⚠️ Aucun n'entre dans le score (R8), et aucun ne dit quoi faire.
     try:
-        from pipeline.niveaux import composer as _niv
+        from pipeline.niveaux import composer as _niv, derniere_seance_close as _close
+        _ouvert, _auj = mkt_status == "OPEN", datetime.now(_tz_maroc()).date().isoformat()
         _n_ok = 0
         for _t in tickers_out:
-            _sym = _t.get("symbol")
-            _b = None
-            try:
-                _f = Path(__file__).parent / "pipeline" / "candles" / f"{_sym}.json"
-                _s = json.loads(_f.read_text(encoding="utf-8"))
-                _b = _s[-1] if isinstance(_s, list) and _s else None
-            except Exception:                             # noqa: BLE001
-                _b = None
-            _v = _niv(_t, _b)
+            # ⚠️ La série du passage, pas le fichier : il n'a pas encore la séance du
+            # jour, et les pivots du soir restaient ceux d'un passage plus tôt.
+            _v = _niv(_t, _close(_bougies_du_score(_t.get("symbol")), _auj, _ouvert), _ouvert)
             if _v:
                 _t["niveaux"] = _v
                 _n_ok += 1

@@ -59,6 +59,27 @@ def _n(v):
     return f if f == f and f > 0 else None
 
 
+def ecart_cours_pct(cours: float, niveau: float) -> float:
+    """Écart du COURS au niveau, en %. « + » : le cours est au-dessus.
+
+    ⚠️ 29/12/2026 : l'écart était pris dans l'autre sens (du cours vers le niveau).
+    Les 230 moyennes publiées disaient donc l'inverse de leur texte : « cours en
+    dessous · +114,6 % » pour SMI, dont le cours était 53,4 % sous sa MA200.
+    """
+    return round((cours / niveau - 1) * 100, 2) + 0.0
+
+
+def derniere_seance_close(bougies, jour: str, en_seance: bool) -> dict | None:
+    """La dernière séance TERMINÉE d'une série, ou None. Fonction pure.
+
+    ⚠️ 29/12/2026, 11h59 : les pivots de 53 titres étaient calculés sur la séance en
+    cours, dont le plus-haut, le plus-bas et la clôture n'existaient pas encore.
+    """
+    closes = [b for b in bougies or [] if isinstance(b, dict) and b.get("d")
+              and not (en_seance and str(b["d"])[:10] >= jour)]
+    return max(closes, key=lambda b: b["d"]) if closes else None
+
+
 def bornes_reglementaires(cloture, ticker: str | None = None, seance: str | None = None) -> dict | None:
     """Le plafond et le plancher de la PROCHAINE séance. Un FAIT, pas un avis.
 
@@ -174,8 +195,8 @@ def pivots(bougie: dict) -> dict | None:
 def extremes(ticker: dict) -> dict | None:
     """Les extrêmes réellement atteints. Des FAITS.
 
-    ⚠️ Publiés avec la distance au cours, parce que « 804 » ne dit rien seul
-    quand le titre vaut 680 : c'est « 18 % au-dessus » qui informe.
+    ⚠️ Publiés avec l'écart du cours, parce que « 804 » ne dit rien seul
+    quand le titre vaut 680 : c'est « cours 15,4 % en dessous » qui informe.
     """
     p = _n(ticker.get("price"))
     if p is None:
@@ -185,13 +206,12 @@ def extremes(ticker: dict) -> dict | None:
                      ("h90", "plus_haut_90j"), ("l90", "plus_bas_90j")):
         v = _n(ticker.get(cle))
         if v is not None:
-            out[nom] = {"niveau": round(v, 2),
-                        "distance_pct": round((v / p - 1) * 100, 2)}
+            out[nom] = {"niveau": round(v, 2), "ecart_cours_pct": ecart_cours_pct(p, v)}
     if not out:
         return None
     out["_methode"] = ("extrêmes RÉELLEMENT atteints sur la fenêtre, lus dans "
-                       "les chandelles. La distance est exprimée depuis le "
-                       "cours publié.")
+                       "les chandelles. L'écart est celui du cours au niveau : "
+                       "« + », le cours est au-dessus.")
     return out
 
 
@@ -212,8 +232,8 @@ def moyennes(ticker: dict) -> dict | None:
         if v is None or n < mini:
             continue
         out[cle] = {"niveau": round(v, 2),
-                    "distance_pct": round((v / p - 1) * 100, 2),
-                    "position": "au-dessus" if p > v else "en dessous"}
+                    "ecart_cours_pct": ecart_cours_pct(p, v),
+                    "position": "au-dessus" if p > v else "en dessous" if p < v else "au niveau"}
     if not out:
         return None
     out["_methode"] = ("moyennes arithmétiques des N dernières clôtures, "
@@ -223,8 +243,15 @@ def moyennes(ticker: dict) -> dict | None:
     return out
 
 
-def composer(ticker: dict, bougie: dict | None = None) -> dict | None:
+def composer(ticker: dict, bougie: dict | None = None, en_seance: bool = False) -> dict | None:
     """Tous les niveaux d'un titre, rangés par nature. Fonction pure.
+
+    `bougie` : la dernière séance TERMINÉE (`derniere_seance_close`).
+
+    ⚠️ 30/12/2026 — ni bornes ni pivots pour un titre SUSPENDU : il n'a pas de
+    prochaine séance connue, et sa reprise peut se faire sur une référence neuve
+    (R11). Pendant la séance, les bornes sont celles de la séance EN COURS, autour
+    du cours de référence ; celles de la suivante attendent la clôture.
 
     ⚠️ LES DEUX FAMILLES SONT SÉPARÉES DANS LA SORTIE, pas mélangées. Un
     lecteur doit pouvoir voir d'un coup d'œil ce qui est établi et ce qui est
@@ -234,10 +261,15 @@ def composer(ticker: dict, bougie: dict | None = None) -> dict | None:
     if not isinstance(ticker, dict):
         return None
     faits, conventions = {}, {}
+    meta = ticker.get("_meta") or {}
+    suspendu = bool(meta.get("suspendu"))
 
-    b = bornes_reglementaires(ticker.get("price"), ticker.get("symbol"),
-                              (ticker.get("_meta") or {}).get("prix_asof"))
+    base, seance = ticker.get("price"), meta.get("prix_asof")
+    if en_seance and bougie:
+        base, seance = _n(ticker.get("reference")) or bougie.get("c"), str(bougie.get("d"))[:10]
+    b = None if suspendu else bornes_reglementaires(base, ticker.get("symbol"), seance)
     if b:
+        b["seance"] = "en cours" if en_seance else "prochaine"
         faits["bornes_seance"] = b
     e = extremes(ticker)
     if e:
@@ -246,7 +278,7 @@ def composer(ticker: dict, bougie: dict | None = None) -> dict | None:
     if m:
         faits["moyennes"] = m
 
-    pv = pivots(bougie or {})
+    pv = None if suspendu else pivots(bougie or {})
     if pv:
         conventions["pivots"] = pv
 

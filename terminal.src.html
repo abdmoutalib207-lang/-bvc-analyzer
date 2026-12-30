@@ -1139,6 +1139,10 @@ function calcIchimoku(candles){
 /* Note : docs/NOTES_TERMINAL.md § 1 — ⚠️ SUPPORTS ET RÉSISTANCES — DES FAITS DATÉS, 21/10/2026.. */
 const SR_TOL=0.012, SR_LB=3, SR_MIN_CONTACTS=2, SR_PAR_COTE=3, SR_ATR=14, SR_PROCHE_ATR=2;
 const srCotee=c=>(c.vol||0)>0&&!c.live;
+/* 30/12/2026 — avant l'export de la Bourse (2023), un jour SANS échange porte le cours
+   recopié en guise de volume : 525 séances plates, 21 titres. Lues comme échangées,
+   elles fabriquaient des creux et des sommets que personne n'a touchés. */
+const srSansRecopie=(candles,depuis)=>(candles||[]).map(c=>new Date(c.x).toISOString().slice(0,10)<depuis&&Math.abs((c.vol||0)-c.y[3])<=1?{...c,vol:0}:c);
 /* ATR(SR_ATR) relatif des séances cotées : moyenne des dernières étendues
    vraies (plus-haut − plus-bas, élargi à la clôture cotée précédente),
    rapportée à la dernière clôture cotée. null sans deux séances cotées. */
@@ -1527,6 +1531,12 @@ const jjmm=d=>{const p=String(d||"").slice(0,10).split("-");return p.length===3?
    n'apparaissait que dans le fil d'actualités. Phrase FACTUELLE : prix,
    période, pièces, et l'écart du prix de l'offre au cours publié, calculé ici.
    Aucun mot d'action, aucun effet sur la note. */
+/* 30/12/2026 — écart du COURS au niveau : « + » = cours au-dessus. Le recalcul ne sert
+   qu'à un data.json d'avant le champ `ecart_cours_pct`. */
+const ecartCours=(v,p)=>{const e=v.ecart_cours_pct!=null?v.ecart_cours_pct:p>0&&v.niveau>0?(p/v.niveau-1)*100:null;
+  if(e==null)return "—";
+  const m=Math.abs(e).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  return m==="0,0"?"cours au niveau":`cours ${e>0?"au-dessus · +":"en dessous · −"}${m} %`;};
 const jjmmaaaa=d=>{const s=String(d||"").slice(0,10);return s.length===10?`${jjmm(s)}/${s.slice(0,4)}`:"";};
 const ecartOffre=(o,cours)=>{if(!o||!(cours>0)||!(o.prix>0))return null;
   const e=(o.prix-cours)/cours*100;return `${e<0?"−":"+"}${Math.abs(e).toFixed(1).replace(".",",")} %`;};
@@ -2871,8 +2881,8 @@ const StockChart=({r})=>{
      lue avant sa déclaration casse tout le terminal (« Erreur de rendu »). */
   const sr=useMemo(()=>{
     if(!showSR||etat!=="ok"||!liveCandles||liveCandles.length<5)return null;
-    return calcSR(liveCandles,liveCandles[liveCandles.length-1].y[3]||0);
-  },[showSR,etat,liveCandles]);
+    return calcSR(srSansRecopie(liveCandles,volDepuis),liveCandles[liveCandles.length-1].y[3]||0);
+  },[showSR,etat,liveCandles,volDepuis]);
 
   // ── Indicateurs : montrés ou cachés sans recréer le graphique ──
   useEffect(()=>{
@@ -5885,7 +5895,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                 PAR LA LOI (R10), pas par une opinion.
                 ⚠️ Aucun n'entre dans le score (R8) et aucun ne dit quoi faire. */}
             {(()=>{const nv=r.niveaux; if(!nv) return null;
-              const f=nv.faits||{}, cv=nv.conventions||{}, bs=f.bornes_seance;
+              const f=nv.faits||{}, cv=nv.conventions||{}, bs=f.bornes_seance, susp=(r._meta||{}).suspendu;
               const L=(lbl,val,extra,coul)=>(
                 <div key={lbl} style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",fontSize:11.5,padding:"2px 0"}}>
                   <span style={{color:"#8892a4"}}>{lbl}</span>
@@ -5902,24 +5912,26 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                       « Conventionnels » ; bornes dans le gris clair des niveaux. */}
                   <div style={{fontSize:11,color:"#4db8ff",textTransform:"uppercase",letterSpacing:.6,marginBottom:5}}>
                     Établis · ce que le marché a fait, ou ce que la règle interdit</div>
-                  {bs&&L(`Prochaine séance, bornes ±${bs.pct!=null?String(bs.pct).replace(".",","):"10"} %`,`${fr(bs.plancher)} — ${fr(bs.plafond)}`,bs.groupe?`groupe ${bs.groupe} (${bs.cycle}), seuil AMMC`:"seuil AMMC")}
+                  {bs&&!susp&&L(`${bs.seance==="en cours"?"Séance en cours":"Prochaine séance"}, bornes ±${bs.pct!=null?String(bs.pct).replace(".",","):"10"} %`,`${fr(bs.plancher)} — ${fr(bs.plafond)}`,bs.groupe?`groupe ${bs.groupe} (${bs.cycle}), seuil AMMC`:"seuil AMMC")}
                   {Object.entries(f.moyennes||{}).filter(([k])=>!k.startsWith("_")).map(([k,v])=>
-                    L(k.toUpperCase(),fr(v.niveau),`cours ${v.position} · ${v.distance_pct>0?"+":""}${fr(v.distance_pct,1)} %`))}
+                    L(k.toUpperCase(),fr(v.niveau),ecartCours(v,r.price)))}
                   {Object.entries(f.extremes||{}).filter(([k])=>!/^_|_52s$/.test(k)).map(([k,v])=>
-                    L(k.replace(/_/g," "),fr(v.niveau),`${v.distance_pct>0?"+":""}${fr(v.distance_pct,1)} %`))}
+                    L(k.replace(/_/g," "),fr(v.niveau),ecartCours(v,r.price)))}
                 </div>
 
-                {cv.pivots&&
+                {cv.pivots&&!susp&&
                   <div style={{background:"#0a1220",border:"1px dashed #2a3550",borderRadius:4,padding:"8px 10px"}}>
                     <div style={{fontSize:11,color:"#ffd740",textTransform:"uppercase",letterSpacing:.6,marginBottom:2}}>
                       Conventionnels · arithmétique sur une séance</div>
                     <div style={{fontSize:11,color:"#8892a4",marginBottom:5}}>
                       Largement employés, mais ils ne mesurent rien par eux-mêmes.</div>
                     {L("R2 · R1",`${fr(cv.pivots.r2)} · ${fr(cv.pivots.r1)}`)}
-                    {L("Pivot",fr(cv.pivots.pivot),`séance du ${cv.pivots._seance||"—"}`,"#ffd740")}
+                    {L("Pivot",fr(cv.pivots.pivot),`séance du ${cv.pivots._seance?jjmmaaaa(cv.pivots._seance):"—"}`,"#ffd740")}
                     {L("S1 · S2",`${fr(cv.pivots.s1)} · ${fr(cv.pivots.s2)}`)}
                   </div>}
-                {!cv.pivots&&
+                {susp&&<div style={{fontSize:11,color:"#8892a4",fontStyle:"italic"}}>
+                    Titre suspendu : ni bornes ni pivots, la date et le cours de reprise ne sont pas connus.</div>}
+                {!cv.pivots&&!susp&&
                   <div style={{fontSize:11,color:"#8892a4",fontStyle:"italic"}}>
                     Pivots non publiés : la dernière séance a une amplitude nulle —
                     le titre a coté à un prix unique, ou n'a pas coté.
