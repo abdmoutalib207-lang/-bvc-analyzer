@@ -1536,7 +1536,7 @@ const jjmm=d=>{const p=String(d||"").slice(0,10).split("-");return p.length===3?
 const ecartCours=(v,p)=>{const e=v.ecart_cours_pct!=null?v.ecart_cours_pct:p>0&&v.niveau>0?(p/v.niveau-1)*100:null;
   if(e==null)return "—";
   const m=Math.abs(e).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1});
-  return m==="0,0"?"cours au niveau":`cours ${e>0?"au-dessus · +":"en dessous · −"}${m} %`;};
+  return m==="0,0"?"cours au niveau":`cours ${e>0?"au-dessus +":"en dessous −"}${m}\u00a0%`;};
 const jjmmaaaa=d=>{const s=String(d||"").slice(0,10);return s.length===10?`${jjmm(s)}/${s.slice(0,4)}`:"";};
 const ecartOffre=(o,cours)=>{if(!o||!(cours>0)||!(o.prix>0))return null;
   const e=(o.prix-cours)/cours*100;return `${e<0?"−":"+"}${Math.abs(e).toFixed(1).replace(".",",")} %`;};
@@ -5916,7 +5916,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                   {Object.entries(f.moyennes||{}).filter(([k])=>!k.startsWith("_")).map(([k,v])=>
                     L(k.toUpperCase(),fr(v.niveau),ecartCours(v,r.price)))}
                   {Object.entries(f.extremes||{}).filter(([k])=>!/^_|_52s$/.test(k)).map(([k,v])=>
-                    L(k.replace(/_/g," "),fr(v.niveau),ecartCours(v,r.price)))}
+                    L(k.replace("plus_","").replace("_90j"," 90\u00a0j"),fr(v.niveau),ecartCours(v,r.price)))}
                 </div>
 
                 {cv.pivots&&!susp&&

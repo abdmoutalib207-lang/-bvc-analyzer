@@ -2186,7 +2186,7 @@ const ecartCours = (v, p) => {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1
   });
-  return m === "0,0" ? "cours au niveau" : `cours ${e > 0 ? "au-dessus · +" : "en dessous · −"}${m} %`;
+  return m === "0,0" ? "cours au niveau" : `cours ${e > 0 ? "au-dessus +" : "en dessous −"}${m}\u00a0%`;
 };
 const jjmmaaaa = d => {
   const s = String(d || "").slice(0, 10);
@@ -13431,7 +13431,7 @@ const Detail = ({
         letterSpacing: .6,
         marginBottom: 5
       }
-    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && !susp && L(`${bs.seance === "en cours" ? "Séance en cours" : "Prochaine séance"}, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), ecartCours(v, r.price))), Object.entries(f.extremes || {}).filter(([k]) => !/^_|_52s$/.test(k)).map(([k, v]) => L(k.replace(/_/g, " "), fr(v.niveau), ecartCours(v, r.price)))), cv.pivots && !susp && React.createElement("div", {
+    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && !susp && L(`${bs.seance === "en cours" ? "Séance en cours" : "Prochaine séance"}, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), ecartCours(v, r.price))), Object.entries(f.extremes || {}).filter(([k]) => !/^_|_52s$/.test(k)).map(([k, v]) => L(k.replace("plus_", "").replace("_90j", " 90\u00a0j"), fr(v.niveau), ecartCours(v, r.price)))), cv.pivots && !susp && React.createElement("div", {
       style: {
         background: "#0a1220",
         border: "1px dashed #2a3550",

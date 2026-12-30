@@ -282,7 +282,7 @@ def test_l_ecran_ecrit_le_signe_de_la_position():
       console.log(JSON.stringify([ecartCours({niveau:100,ecart_cours_pct:7.5},107.5),
         ecartCours({niveau:6460.68,distance_pct:114.64,position:"en dessous"},3010),
         ecartCours({niveau:100,ecart_cours_pct:-0.01},99.99), ecartCours({niveau:100},null)]));""")
-    assert vu == ["cours au-dessus · +7,5 %", "cours en dessous · −53,4 %", "cours au niveau", "—"]
+    assert vu == ["cours au-dessus +7,5\u00a0%", "cours en dessous −53,4\u00a0%", "cours au niveau", "—"]
     assert "distance_pct" not in ecran
 
 
