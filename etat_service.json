@@ -1,73 +1,73 @@
 {
  "schema": "etat_service/1",
  "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py dans le commit de data.json ; ne pas éditer.",
- "genere_a": "2026-12-29T22:02:34+00:00",
+ "genere_a": "2026-12-30T23:33:31+00:00",
  "derniere_publication": {
-  "ecrit_a": "2026-12-29T21:56:29+0000",
-  "seance": "2026-12-29",
-  "titres_seance": 68,
+  "ecrit_a": "2026-12-30T23:28:17+0000",
+  "seance": "2026-12-30",
+  "titres_seance": 65,
   "titres": 83,
   "cloture": true,
   "motif": "conforme"
  },
  "derniere_cloture": {
-  "seance": "2026-12-29",
-  "publiee_a": "2026-12-29T15:57:15+0000",
-  "titres": 68
+  "seance": "2026-12-30",
+  "publiee_a": "2026-12-30T15:56:21+0000",
+  "titres": 65
  },
- "prochaine_echeance": "2026-12-31T08:00:00+00:00",
- "seance_attendue_ensuite": "2026-12-30",
+ "prochaine_echeance": "2027-01-04T08:00:00+00:00",
+ "seance_attendue_ensuite": "2026-12-31",
  "statut": "à jour",
  "en_retard": [],
  "taches": [
   {
    "nom": "Publication de la clôture (update_bvc)",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "séance de la dernière clôture publiée à temps"
   },
   {
    "nom": "Indice MASI",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de l'indice dans data.json"
   },
   {
    "nom": "Chandelles (pipeline/candles)",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "dernière séance portée par au moins 50 titres"
   },
   {
    "nom": "Actualités (news.json)",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de collecte"
   },
   {
    "nom": "Briefing de clôture",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "séance du dernier briefing de clôture"
   },
   {
    "nom": "Pipeline v9 (financial_data.json)",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date d'écriture"
   },
   {
    "nom": "Sources de prix réelles",
-   "derniere": "2026-12-29",
+   "derniere": "2026-12-30",
    "en_retard": false,
    "statut": "à jour",
-   "detail": "cdg 68 · candles 13 · idbourse 1 · idbourse_perime 1"
+   "detail": "cdg 65 · candles 16 · idbourse 1 · idbourse_perime 1"
   },
   {
    "nom": "Contrôle du soir (verifier_seance)",
@@ -98,19 +98,13 @@
  "compteur": {
   "nom": "jours ouvrés consécutifs avec une clôture publiée à temps",
   "definition": "Jours ouvrés consécutifs, en remontant depuis la dernière séance échue, pour lesquels data.json a publié la clôture à temps : au moins 50 titres au prix de la séance, fichier écrit après la clôture de 15h30 et MASI daté de la séance, avant 8h00 (Casablanca) le jour ouvré suivant. Jour ouvré : du lundi au vendredi, hors fériés à date fixe et dates inscrites au registre (SEANCES_SANS_COTATION, SEANCES_ANNULEES). Une séance dont l'échéance n'est pas passée est en attente : elle ne compte ni ne rompt. Ce n'est PAS le verdict de verifier_seance, qui n'est lisible que dans GitHub Actions.",
-  "valeur": 56,
+  "valeur": 57,
   "au_moins": true,
   "derniere_rupture": null,
   "objectif": 30,
   "controle_du_soir": "non mesuré : le verdict de verifier_seance n'est lisible que par l'API GitHub"
  },
  "seances": [
-  {
-   "seance": "2026-11-17",
-   "statut": "a_temps",
-   "publiee_a": "2026-11-17T15:56:23+0000",
-   "passages_bloques": 1
-  },
   {
    "seance": "2026-11-19",
    "statut": "a_temps",
@@ -290,19 +284,25 @@
    "statut": "a_temps",
    "publiee_a": "2026-12-29T15:57:15+0000",
    "passages_bloques": 2
+  },
+  {
+   "seance": "2026-12-30",
+   "statut": "a_temps",
+   "publiee_a": "2026-12-30T15:56:21+0000",
+   "passages_bloques": 0
   }
  ],
  "blocages": {
   "definition": "Passages d'update_bvc qui n'ont pas publié : refusés par les contrôles bloquants (refus_garde), coupés avant la publication (coupure), en échec au commit (echec_publication) ou à une autre étape (echec_moteur). Un passage coupé APRÈS avoir publié n'en est pas un. Jour : date du passage à l'heure de Casablanca. Source : API GitHub Actions.",
   "sur_30_seances": {
-   "de": "2026-11-17",
-   "a": "2026-12-29",
+   "de": "2026-11-19",
+   "a": "2026-12-30",
    "mesure": "complete",
-   "passages": 618,
-   "passages_bloques": 36,
-   "jours_touches": 10,
+   "passages": 604,
+   "passages_bloques": 35,
+   "jours_touches": 9,
    "par_motif": {
-    "refus_garde": 35,
+    "refus_garde": 34,
     "coupure": 0,
     "echec_publication": 1,
     "echec_moteur": 0
@@ -778,7 +778,7 @@
     "bloques": {}
    },
    "2026-12-29": {
-    "passages": 21,
+    "passages": 25,
     "bloques": {
      "5231": {
       "motif": "refus_garde",
@@ -791,6 +791,10 @@
       "a": "2026-12-29T09:55:01Z"
      }
     }
+   },
+   "2026-12-30": {
+    "passages": 23,
+    "bloques": {}
    }
   }
  },
@@ -1029,6 +1033,10 @@
   "2026-12-29": {
    "publiee_a": "2026-12-29T15:57:15+0000",
    "titres": 68
+  },
+  "2026-12-30": {
+   "publiee_a": "2026-12-30T15:56:21+0000",
+   "titres": 65
   }
  }
 }

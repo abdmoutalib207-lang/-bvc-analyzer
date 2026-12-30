@@ -69,6 +69,7 @@ sys.path.insert(0, str(RACINE))
 sys.path.insert(0, str(RACINE / "pipeline"))
 
 from bvc_config import COMPANY_SECTORS  # noqa: E402
+from volumes_lisibles import en_titres  # noqa: E402
 
 DEBUT = "2023-10-04"
 COUPURE = "2025-01-01"
@@ -146,7 +147,8 @@ def _titre(t: str) -> pd.DataFrame | None:
     f["volat60"] = ret.rolling(60).std()
     cov = ret.rolling(250).cov(rm)
     f["beta250"] = cov / rm.rolling(250).var()
-    ech = (c * v).where(v > 0)
+    # Un montant ne se calcule que sur des titres (pipeline/volumes_lisibles.py).
+    ech = (c * v).where((v > 0) & np.array(en_titres(t, b)))
     f["montant_median"] = ech.rolling(60, min_periods=10).median()
     for hz in HORIZONS:
         r = tr.shift(-hz) / tr - 1

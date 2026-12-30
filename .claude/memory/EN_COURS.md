@@ -17,11 +17,15 @@ historique** — cela recréerait une référence exposée.
 | Lot | Contenu | État |
 |---|---|---|
 | 1 Courbes | calcul sur toute la série, 5J = 5 séances, Bollinger /20, CMT | fait, #512 en ligne ; garde du moteur adaptée : PR #513 |
-| 2 Titres non lisibles | avertissement et séances échangées en tête, pas de « tendance », date du dernier échange, OBV masqué | PR #514, attend le contrôle |
-| 3 Volumes de 2023 | écartés de l'affichage et de l'OBV, dit à l'écran, jamais réécrits ; OBV en variation sur 20 séances | à faire |
+| 2 Titres non lisibles | avertissement et séances échangées en tête, pas de « tendance », date du dernier échange, OBV masqué | fait, #514 en ligne (et #515, test des figures) |
+| 3 Volumes de 2023 | écartés de l'affichage et de l'OBV, dit à l'écran, jamais réécrits ; OBV en variation sur 20 séances | PR #516, attend le contrôle |
 | 4 Niveaux | signe des distances, pas de bornes pour un titre suspendu, pivots de la dernière séance close | à faire |
 | 5 Périodes et Fibonacci | Watec tracé, message quand une courbe est vide, points 0 et 1 selon le mouvement (sens inchangé) | à faire |
 | 6 Lecture | bulles au toucher, couleurs, phrase de synthèse ; rendu à montrer avant | à faire |
+
+Seuil de liquidité unique à 100 000 DH (décision du 29/12) : PR #517, bâtie sur la #516, attend le contrôle.
+Bande de lecture 90 000 / 110 000 DH : PR #519, bâtie sur la #517, attend le contrôle.
+Allers-retours autour du seuil : bande 90 000 / 110 000 proposée, à décider.
 
 Point ouvert, hors lot 1 : le MACD de CMT garde une trace du cours d'avant l'OPA (84,7 publié contre
 65,8 en repartant de la reprise, au 29/12) ; il compte dans le Score BVC, donc rien n'est touché (R8).

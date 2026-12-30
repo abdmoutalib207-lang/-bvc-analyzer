@@ -18,4 +18,4 @@ def test_scripts_externes_figes_et_verifies():
 def test_seance_manquante_et_peu_echange_a_l_ecran():
     src = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
     assert "<SeanceManquante seance={seanceCotee}/>" in src and "!lu.depasse)return null" in src
-    assert "echangeDH(r)<100000" in src and "peu échangé" in src
+    assert "echangeDH(r)<SEUIL_LIQUIDE_DH" in src and "peu échangé" in src
