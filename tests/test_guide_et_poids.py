@@ -149,7 +149,7 @@ def test_le_guide_decrit_le_score_bvc_et_non_la_note_v53():
 def test_criteres_de_confiance_sont_ceux_du_moteur():
     meta = _entre(MOTEUR, "def _meta_ticker(", "\ndef ")
     assert "n_echangees >= 15" in meta
-    assert ">= 100_000" in meta
+    assert ">= SEUIL_LIQUIDITE_DH" in meta
     assert "confiance = min(confiance, 2)" in meta       # plafond peu liquide
     for critere in ("prix de la dernière séance", "dernier exercice relevé",
                     "≥ 15 séances échangées", "dernier semestre relevé",

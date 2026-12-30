@@ -1830,6 +1830,20 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Règle** : un test qui relit une donnée publiée prend sa date DANS cette donnée, et lit tous les titres.
 - **Contrôle** : rejoué sur dix séances, du 31/03 au 28/12/2026.
 
+## Famille 59 — Un contrôle posé à une entrée et pas à l'autre (29/12/2026, Watec et LBG)
+
+- **Ce qui s'est passé** : le moteur écarte les séries de moins de 20 bougies en lisant les fichiers, mais la
+  série du jour entrait dans le même cache sans ce contrôle. À chaque passage qui ajoutait une bougie, Watec
+  (4 séances) devenait « lisible », confiance 4 ; au passage suivant, confiance 2.
+- **Signal** : un état publié qui change d'un passage à l'autre alors que les données du titre n'ont pas changé
+  de nature.
+- **Règle** : un seuil d'entrée dans un cache vit dans UNE fonction, par laquelle passent toutes les entrées ; et
+  un rejeu se compare entre premier et second passage, pas seulement entre avant et après.
+- **Piège du correctif** : ranger ces séries ailleurs a d'abord fait lire au score descriptif le fichier de la
+  veille ; suite et CI vertes, mais la garde refusait de publier. Seul le rejeu complet, avec une bougie nouvelle, l'a
+  vu : le faire AVANT d'ouvrir la PR.
+- **Garde** : `tests/test_serie_courte_du_jour.py`.
+
 ## Famille 58 — Une colonne « volume » qui change d'unité en cours de série (29/12/2026, lot 3)
 
 - **Ce qui s'est passé** : jusqu'au 22/09 ou au 03/10/2023, 29 titres portent un montant en dirhams (ou le cours
@@ -1857,3 +1871,50 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 403, aucune chandelle n'a été écrite, et la garde a refusé « 8 titres comparables » : ni le code ni minuit
 n'étaient en cause. Lire les avertissements de source du journal AVANT de chercher un défaut du code. En
 production, le même refus après la clôture bloquerait la publication (à traiter à part).
+
+## Famille 61 — La source de tête tombe, et son relais n'écrit pas de chandelle (30/12/2026)
+
+**Ce qui s'est passé.** Le serveur de la source de tête a répondu HTTP 403 vers
+00h38 (relevé depuis le conteneur seulement), puis HTTP 521 (serveur éteint) à
+partir de 08h48, depuis GitHub comme depuis le conteneur. BMCE était injoignable depuis
+le 28/12 au moins. Le moteur ne s'est pas arrêté : ses passages réussissaient,
+mais en « sans séance », IDBourse n'étant rafraîchie qu'APRÈS la clôture.
+
+**Ce qui allait casser.** Au premier cours daté du jour, IDBourse aurait fourni
+les prix sans les chandelles : cours et dernière bougie en désaccord sur tout
+le marché, donc garde en refus et séance entière perdue (rejoué le 30/12 :
+8 titres comparables pour 20 exigés). Et 9 titres sans échange portaient déjà
+la date du 29/12, IDBourse datant toute sa liste du jour.
+
+**Mesure avant de corriger.** Séance du 29/12 : ouverture, extrêmes, clôture et
+quantité d'IDBourse égaux aux nôtres sur 62 titres sur 62.
+
+**Parade.** `update_data._relais_idbourse` : seulement quand la source de tête
+est muette, une ligne IDBourse échangée peut écrire sa bougie ; une ligne sans
+échange, ou qui recopie la veille, est redatée. `tests/test_relais_idbourse.py`.
+
+**Ce que le relais ne donne pas.** Les titres absents d'IDBourse ou périmés chez
+elle (LHM, STR, NRJ, LPH, WTC, LBG le 29/12), le montant échangé, les limites
+de séance. En séance, IDBourse sert encore la veille : le site attend la clôture.
+
+**Signal.** « CDG Capital Bourse muette » au journal, puis « Relais IDBourse :
+N titres échangés ».
+
+**Règle : une chaîne de repli se teste maillon coupé, jusqu'à la publication —
+pas seulement jusqu'au prix.**
+
+**Suite, le même jour : le site officiel passe devant IDBourse.** Décision du
+product owner. `pipeline/bourse_officielle.py` lit la page des actions de la
+Bourse, seulement quand la source de tête est muette. Trois leçons :
+
+- **« Injoignable depuis Actions » était faux.** Le serveur répond ; il n'envoie
+  pas son certificat intermédiaire, et `curl` l'affichait comme une panne (000).
+  Certificat fourni dans `pipeline/certs/`, vérification TLS entière : 84
+  actions lues depuis GitHub le 30/12. Un code 000 ne dit pas QUI a échoué.
+- **La page dit le jour où on la lit, pas la séance qu'elle montre.** La date se
+  prouve sur le contenu (`dater`) : copie de nos bougies, ou séance ouverte.
+- **Un état du marché se compare à la date de l'indice avant d'être publié.** La
+  docstring de `_etat_marche` le promettait, le code ne le faisait pas : la
+  largeur et le montant du 29/12 sortaient à côté du MASI du 30/12.
+- **Droits** : les mentions légales du site exigent un accord écrit. Le relais
+  est provisoire et la demande reste à faire.

@@ -361,3 +361,17 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
   clôture, celles de la prochaine.
 - Supports et résistances : avant l'export de la Bourse, une séance dont le volume égale le cours est un jour
   sans échange (`srSansRecopie`). Effet sur la seule période TOUT : 14 titres.
+
+## § 14 — Seuil de liquidité : 100 000 DH (29/12/2026)
+
+- Une seule valeur, `bvc_config.SEUIL_LIQUIDITE_DH`, pour la technique, la règle « non comparable », la confiance
+  et l'écran. `tools/compiler_terminal.js` l'écrit dans index.html : recompiler après tout changement.
+- **Lecture de la technique : deux bornes.** Un titre devient lisible à partir de 110 000 DH
+  (`SEUIL_LISIBLE_DH`), cesse de l'être sous 90 000 DH (`SEUIL_NON_LISIBLE_DH`), garde son état entre les deux.
+  L'état est rejoué depuis le début de la série à chaque passage (`technique_fiable.assez_liquide`) : rien n'est
+  mémorisé. La phrase de la fiche dit la borne qui joue. La confiance et les listes du jour restent à 100 000 DH.
+- **Convention choisie, pas un résultat de mesure.** Le calibrage à 125 947 DH reste en archive
+  (`datasets/calibrage_technique/LISEZ_MOI_SEUIL.md`).
+- La confiance lit une autre médiane que la technique (`_meta.echange_median_dh`, 20 dernières chandelles, séances
+  sans échange comprises ; la technique ne prend que les séances échangées) : même seuil, deux mesures.
+- Effets et variantes contre les allers-retours : `docs/revue/SEUIL_LIQUIDITE_100000_2026-12-29.md`.

@@ -1353,11 +1353,11 @@ const zoneRSI=v=>v==null||!isFinite(v)?"":v>70?"AU-DESSUS DE 70":v<30?"SOUS 30":
 /* Titres peu échangés (29/12/2026) : quand la technique n'est pas lisible, les
    chiffres restent et AUCUN mot ne les interprète ; la phrase dit pourquoi. */
 const techniqueMuette=r=>!!(r.technique_neutralise||(r._meta||{}).suspendu);
-/* Seuil de pipeline/technique_fiable.py (SEUIL_DH), comparé par le test. Le nombre
+/* Deux bornes (29/12/2026) : lisible à partir de LISIBLE_DH, non lisible sous
+   NON_LISIBLE_DH, état conservé entre les deux. La phrase dit celle qui joue. Le nombre
    de séances n'est écrit que s'il explique : un titre échangé 60 fois sur 60 est
    peu liquide par le MONTANT (contrôle du 29/12/2026). */
-const SEUIL_LIQUIDE_DH=125947;
-const montantRond=dh=>{const p=dh>=1e4?1e3:dh>=1e3?100:10;return montantEntier(Math.min(Math.round(dh/p)*p,Math.floor(SEUIL_LIQUIDE_DH/1e3)*1e3));};
+const montantRond=dh=>{const p=dh>=1e4?1e3:dh>=1e3?100:10;return montantEntier(Math.min(Math.round(dh/p)*p,(dh<NON_LISIBLE_DH?NON_LISIBLE_DH:LISIBLE_DH)-1e3));};
 const phraseTechnique=(r,seance)=>{
   const neu=r.technique_neutralise,e=r.echanges_60,m=r._meta||{},p=[],pl=n=>n>1?"s":"";
   const chiffres=[r.macd,r.adx,r.stoch_k,r.rsi].some(x=>x!=null);
@@ -1366,7 +1366,7 @@ const phraseTechnique=(r,seance)=>{
   else if(neu){
     const court=/^(historique|aucune)/.test(neu.motif||"");
     p.push(court?`${neu.motif[0].toUpperCase()+neu.motif.slice(1)}.`:`Indicateurs non lisibles : titre ${neu.motif||"peu échangé"}.`);
-    if(neu.montant_median_dh<SEUIL_LIQUIDE_DH)p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), sous le seuil de ${montantEntier(Math.round(SEUIL_LIQUIDE_DH/1e3)*1e3)}.`);
+    if(/peu liquide/.test(neu.motif||""))p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), ${neu.montant_median_dh<NON_LISIBLE_DH?`sous le seuil de ${montantEntier(NON_LISIBLE_DH)}`:`il en faut ${montantEntier(LISIBLE_DH)} pour redevenir lisible`}.`);
     if(e&&e.sur>0&&!court&&e.n*6<e.sur*5)p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
     p.push(sans);
   }
@@ -1564,7 +1564,7 @@ const BandeauOffre=({r,cours})=>{const o=meta(r).offre_publique;if(!o)return nul
    même pastille, plus grande, quand la date précède la dernière séance cotée
    même si le moteur n'a pas posé `stale`. Sans ces props : inchangée. */
 const Perime=({r,force=false,prefixe="",sz=9,ml=5})=>{const m=meta(r);if(!m.stale&&!force)return null;
-  return <Terme id="date_ancienne" nu detail={`Cours du ${m.asof?jjmm(m.asof):"dernier run"} · source ${m.src==="cdg"?"société de bourse agréée":m.src}`}
+  return <Terme id="date_ancienne" nu detail={`Cours du ${m.asof?jjmm(m.asof):"dernier run"} · source ${m.src==="cdg"?"société de bourse agréée":m.src==="bourse_officielle"?"Bourse de Casablanca, différé 15 min":m.src}`}
     style={{marginLeft:ml,verticalAlign:"middle"}}><span
     style={{fontSize:sz,fontWeight:700,color:"#ffd740",border:"1px solid rgba(255,215,64,.45)",
             borderRadius:3,padding:"1px 4px",whiteSpace:"nowrap"}}>
@@ -2102,6 +2102,8 @@ const PleinEcran=({titre,fermer,children})=>{
    chiffre en dur ici (06/10/2026) : effectif, période, IC de Wilson 95 % du
    % gagnants viennent du fichier. Titres liquides, écart au MASI à 60 séances
    en rendement total, frais non inclus. */
+/* Seuil de liquidité, écrit par tools/compiler_terminal.js depuis bvc_config.py. */
+const SEUIL_LIQUIDE_DH=__SEUIL_LIQUIDITE_DH__,LISIBLE_DH=__SEUIL_LISIBLE_DH__,NON_LISIBLE_DH=__SEUIL_NON_LISIBLE_DH__;
 let REGIME_TECH=null;
 let FREQ_PUB=null, FREQ_PUB_P=null;
 const chargerFrequences=()=>FREQ_PUB_P||(FREQ_PUB_P=fetch("datasets/frequences_publiees.json?t="+vpub())
@@ -3243,7 +3245,7 @@ const Intro=()=>{
    score, le critère dans les critères. Sans logo, la pastille porte déjà le
    code : il ne se répète pas à côté. */
 const echangeDH=r=>r.echange_dh!=null?r.echange_dh:(r.vol||0)*(r.price||0);
-const peuEchange=r=>echangeDH(r)<100000;   // 26/12/2026 : une hausse sur 40 000 DH n'est pas un mouvement de marché
+const peuEchange=r=>echangeDH(r)<SEUIL_LIQUIDE_DH;   // 26/12/2026 : une hausse sur 40 000 DH n'est pas un mouvement de marché
 const Tuile=({r,score,ligne,onClick})=>{
   const chg=r?.chg,image=LOGOS.has(r.symbol);
   const c=chg>0?"#00e5a0":chg<0?"#ff4f5a":"#8892a4",coupe={whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"};
@@ -3924,7 +3926,7 @@ const Ranking=({rows,sort,setSort,setSel,setTab,fav=[],toggleFav=()=>{},isWatchl
                   {plus&&<td className="c-echange" style={{padding:"7px 8px",fontSize:12,color:"#c8d3e8",whiteSpace:"nowrap",textAlign:"right"}}>
                     {(()=>{const v=r.vol,dh=r.echange_dh;
                       if(!v&&!dh) return <span style={{color:"#8892a4"}}>{lex("—","Aucun échange relevé à cette séance.")}</span>;
-                      const bas=(dh!=null?dh:v*(r.price||0))<100000;
+                      const bas=(dh!=null?dh:v*(r.price||0))<SEUIL_LIQUIDE_DH;
                       return <>
                         <div style={{color:bas?"#ff8f00":"#c8d3e8",fontWeight:600}}
                           title={bas?"Moins de 100 000 DH échangés : la confiance est plafonnée à 2 sur 5.":""}>

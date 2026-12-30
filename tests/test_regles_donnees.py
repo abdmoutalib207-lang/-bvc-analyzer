@@ -109,7 +109,7 @@ def test_confiance_dans_l_echelle(titres):
 
 def test_source_du_prix_declaree_et_connue(titres):
     """Une source inconnue signale un chemin de repli non documenté."""
-    connues = {"cdg", "bmce", "idbourse", "medias24", "candles",
+    connues = {"cdg", "bourse_officielle", "bmce", "idbourse", "medias24", "candles",
                "idbourse_perime", "historical", "data_json_precedent",
                "financial", "static",
                # ⚠️ Ajoutée le 10/09/2026 avec la référence de prix des titres

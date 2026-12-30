@@ -1753,10 +1753,9 @@ const MACD_HISTO = "#8892a455";
 const SR_COUL = "#c8d3e8";
 const zoneRSI = v => v == null || !isFinite(v) ? "" : v > 70 ? "AU-DESSUS DE 70" : v < 30 ? "SOUS 30" : "ENTRE 30 ET 70";
 const techniqueMuette = r => !!(r.technique_neutralise || (r._meta || {}).suspendu);
-const SEUIL_LIQUIDE_DH = 125947;
 const montantRond = dh => {
   const p = dh >= 1e4 ? 1e3 : dh >= 1e3 ? 100 : 10;
-  return montantEntier(Math.min(Math.round(dh / p) * p, Math.floor(SEUIL_LIQUIDE_DH / 1e3) * 1e3));
+  return montantEntier(Math.min(Math.round(dh / p) * p, (dh < NON_LISIBLE_DH ? NON_LISIBLE_DH : LISIBLE_DH) - 1e3));
 };
 const phraseTechnique = (r, seance) => {
   const neu = r.technique_neutralise,
@@ -1769,7 +1768,7 @@ const phraseTechnique = (r, seance) => {
   if (m.suspendu) p.push("Titre suspendu.", sans);else if (neu) {
     const court = /^(historique|aucune)/.test(neu.motif || "");
     p.push(court ? `${neu.motif[0].toUpperCase() + neu.motif.slice(1)}.` : `Indicateurs non lisibles : titre ${neu.motif || "peu échangé"}.`);
-    if (neu.montant_median_dh < SEUIL_LIQUIDE_DH) p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), sous le seuil de ${montantEntier(Math.round(SEUIL_LIQUIDE_DH / 1e3) * 1e3)}.`);
+    if (/peu liquide/.test(neu.motif || "")) p.push(`Environ ${montantRond(neu.montant_median_dh)} par séance échangée (médiane), ${neu.montant_median_dh < NON_LISIBLE_DH ? `sous le seuil de ${montantEntier(NON_LISIBLE_DH)}` : `il en faut ${montantEntier(LISIBLE_DH)} pour redevenir lisible`}.`);
     if (e && e.sur > 0 && !court && e.n * 6 < e.sur * 5) p.push(`${e.n} séance${pl(e.n)} échangée${pl(e.n)} sur les ${e.sur} dernières.`);
     p.push(sans);
   }
@@ -2254,7 +2253,7 @@ const Perime = ({
   return React.createElement(Terme, {
     id: "date_ancienne",
     nu: true,
-    detail: `Cours du ${m.asof ? jjmm(m.asof) : "dernier run"} · source ${m.src === "cdg" ? "société de bourse agréée" : m.src}`,
+    detail: `Cours du ${m.asof ? jjmm(m.asof) : "dernier run"} · source ${m.src === "cdg" ? "société de bourse agréée" : m.src === "bourse_officielle" ? "Bourse de Casablanca, différé 15 min" : m.src}`,
     style: {
       marginLeft: ml,
       verticalAlign: "middle"
@@ -3523,6 +3522,9 @@ const PleinEcran = ({
     }
   }, "\u2715 Fermer")), children), document.body);
 };
+const SEUIL_LIQUIDE_DH = 100000,
+  LISIBLE_DH = 110000,
+  NON_LISIBLE_DH = 90000;
 let REGIME_TECH = null;
 let FREQ_PUB = null,
   FREQ_PUB_P = null;
@@ -5840,7 +5842,7 @@ const Intro = () => {
   }, phase === "attente" ? "TOUCHER POUR ENTRER" : "\u00a0"));
 };
 const echangeDH = r => r.echange_dh != null ? r.echange_dh : (r.vol || 0) * (r.price || 0);
-const peuEchange = r => echangeDH(r) < 100000;
+const peuEchange = r => echangeDH(r) < SEUIL_LIQUIDE_DH;
 const Tuile = ({
   r,
   score,
@@ -7596,7 +7598,7 @@ const Ranking = ({
           color: "#8892a4"
         }
       }, lex("—", "Aucun échange relevé à cette séance."));
-      const bas = (dh != null ? dh : v * (r.price || 0)) < 100000;
+      const bas = (dh != null ? dh : v * (r.price || 0)) < SEUIL_LIQUIDE_DH;
       return React.createElement(React.Fragment, null, React.createElement("div", {
         style: {
           color: bas ? "#ff8f00" : "#c8d3e8",

@@ -387,7 +387,7 @@ def test_les_faits_sont_ceux_du_moteur():
     assert re.search(r"^COUVERTURE_MIN = 70$", sd, re.M) and "sous 70 %" in g["couv"]
     # confiance : 15 séances échangées, 100 000 DH
     meta = _entre(moteur, "def _meta_ticker(", "\ndef ")
-    assert "n_echangees >= 15" in meta and ">= 100_000" in meta
+    assert "n_echangees >= 15" in meta and ">= SEUIL_LIQUIDITE_DH" in meta
     # indicateurs
     assert "def calc_rsi(closes: pd.Series, period: int = 14)" in moteur
     assert "def calc_macd(closes: pd.Series, fast=12, slow=26, signal=9)" in moteur
