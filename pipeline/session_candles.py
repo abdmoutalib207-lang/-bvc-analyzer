@@ -13,7 +13,10 @@ def preparer(live_prices, seance, aujourd_hui, dossier, tickers):
         return {}
     sorties = {}
     for sym, q in live_prices.items():
-        if sym not in tickers or q.get('src') not in ('cdg', 'bmce'):
+        # `relais` : la source de tête est en panne et IDBourse la remplace
+        # (30/12/2026, `update_data._relais_idbourse`). Sans cette marque, une
+        # ligne IDBourse n'écrit jamais de bougie.
+        if sym not in tickers or not (q.get('src') in ('cdg', 'bourse_officielle', 'bmce') or q.get('relais') is True):
             continue
         if q.get('asof') != seance or est_suspendu(sym, seance):
             continue
@@ -40,7 +43,7 @@ def preparer(live_prices, seance, aujourd_hui, dossier, tickers):
         # Seul le VOLUME change (ouverture et extrêmes stockés conservés), et
         # seulement depuis CDG : BMCE pourrait compter autrement.
         completer = (derniere and seance < aujourd_hui and derniere['d'] == seance)
-        if completer and not (q.get('src') == 'cdg' and v > derniere.get('v', 0)):
+        if completer and not (q.get('src') in ('cdg', 'bourse_officielle') and v > derniere.get('v', 0)):
             continue
         # ⚠️ 17/11/2026 — ET SI LA CLÔTURE A CHANGÉ, ELLE AUSSI. Le 16/11, les
         # runs du soir ont tous été refusés par la garde (titre hors registre,
