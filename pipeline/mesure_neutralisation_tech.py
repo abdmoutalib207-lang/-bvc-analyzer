@@ -40,7 +40,7 @@ RACINE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE / "pipeline"))
 from calibrage_signaux import _dividendes, _masi  # noqa: E402
 
-SEUIL_DH = 125_947
+SEUIL_DH = 125_947      # seuil de CETTE mesure (03/10/2026) ; la règle publiée est à 100 000 depuis le 29/12
 DEPUIS = "2026-08-12"
 HORIZONS = (5, 20)
 PALIERS = ((6.5, "ACHETER ★★"), (5.5, "SURVEILLER ★"), (4.5, "ATTENDRE"),

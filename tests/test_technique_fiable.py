@@ -20,8 +20,12 @@ def _bougies(n, prix, volume, plate=False):
              "l": prix if plate else prix * 0.98, "c": prix, "v": volume} for i in range(n)]
 
 
-def test_le_seuil_est_celui_de_l_etape_0():
-    assert SEUIL_DH == 125_947
+def test_le_seuil_est_la_convention_du_29_12_2026():
+    # Une convention choisie, pas le résultat de l'étape 0 (125 947, en archive).
+    assert SEUIL_DH == 100_000
+    src = (RACINE / "pipeline" / "technique_fiable.py").read_text(encoding="utf-8")
+    assert "PAS un résultat de mesure" in src
+    assert (RACINE / "datasets/calibrage_technique/LISEZ_MOI_SEUIL.md").exists()
 
 
 def test_un_titre_liquide_en_continu_garde_son_pilier_technique():
@@ -30,9 +34,12 @@ def test_un_titre_liquide_en_continu_garde_son_pilier_technique():
 
 
 def test_un_titre_peu_liquide_est_neutralise():
-    # 100 DH × 1 000 titres = 100 000 DH < 125 947
-    m = technique_non_fiable(_bougies(20, 100.0, 1_000))
-    assert m["motif"] == "peu liquide" and m["montant_median_dh"] == 100_000
+    # 100 DH × 999 titres = 99 900 DH ; à 100 000 DH pile, le titre est lisible
+    m = technique_non_fiable(_bougies(20, 100.0, 999))
+    assert m["motif"] == "peu liquide" and m["montant_median_dh"] == 99_900
+    assert technique_non_fiable(_bougies(20, 100.0, 1_000)) is None
+    # L'arrondi ne publie pas « 100 000 » pour un titre jugé sous 100 000.
+    assert technique_non_fiable(_bougies(20, 1.0, 99_999.7))["montant_median_dh"] == 99_999
 
 
 def test_un_titre_au_fixing_est_neutralise_meme_s_il_echange_beaucoup():
