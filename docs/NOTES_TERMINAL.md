@@ -408,3 +408,12 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 - **Marge à droite** : un sixième des séances affichées, 8 au plus.
 - « Critères remplis » devient « Mouvements et publications du jour » (accueil, briefing) et « Mouvements » (texte rédigé).
 - Garde : `tests/test_lecture_technique.py`, phrase refaite depuis data.json sur tous les titres.
+
+## § 18 — Une étiquette par niveau de Fibonacci (31/12/2026)
+
+- `createPriceLine` pose deux étiquettes, le nom sur les bougies puis le prix sur l'axe. FIB n'en garde qu'une, sur
+  l'axe : « 304,16 · 0,618 » (`creerEtiquettesFib`). Aucune ne couvre celle du cours ni sa voisine (`rangerEtiquettes`).
+- L'axe s'élargit : la vue garde ses séances et l'axe du MACD prend la même largeur. ⚠️ Sur un graphique neuf, la vue
+  lue avant le premier dessin est fausse (TOUT revenait à trois mois) : passer par `retour`.
+- `minBarSpacing` à 0,1 : sans lui, TOUT coupait les séances les plus anciennes sur téléphone.
+- Garde : `tests/test_etiquettes_fibonacci.py`.
