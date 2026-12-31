@@ -434,3 +434,16 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
   les 25 dernières. L'option de la bibliothèque `lockVisibleTimeRangeOnResize` règle tous les cas et remplace le
   rattrapage écrit pour FIB. → Chercher l'option native avant d'écrire un rattrapage.
 - Garde : `tests/test_etiquettes_fibonacci.py`.
+
+## § 21 — Dividendes : part exceptionnelle et versements (31/12/2026)
+
+- Aradei affichait 5,4 % sans dire que 17,29 DH sur 23 sont exceptionnels. La ligne « Dividende » le dit, et « Sans
+  l'exceptionnel » donne le rendement de la part ordinaire (ARD, CSR, SBS). Le Score BVC et le classement ne changent pas.
+- « Versements de 2024 à 2026 » : détachement, paiement, DH par action d'aujourd'hui, et le montant de l'époque quand le
+  nombre d'actions a changé (BOA, MNG, SOT).
+- `datasets/dividendes_publies.json` est écrit par `pipeline/dividendes_publies.py`, qui s'arrête si le calendrier de la
+  Bourse et la pièce de l'AMMC se contredisent. À relancer quand l'un des deux relevés change.
+- ⚠️ Immorente : le calendrier dit « ordinaire », l'assemblée « distribution exceptionnelle » sur la prime d'émission. Mais
+  la société y puise chaque année : la fiche dit d'où vient l'argent, sans second rendement.
+- Sans tableau : les huit titres entrés récemment en bourse ou sans comptes, dont on ne peut rien affirmer.
+- Garde : `tests/test_dividendes_fiche.py`.
