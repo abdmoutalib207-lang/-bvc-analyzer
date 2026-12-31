@@ -12,23 +12,36 @@ historique** — cela recréerait une référence exposée.
 
 # En cours — à lire au démarrage de chaque session
 
-## ▶ 29/12/2026 — Indicateurs techniques, six lots (une PR par lot, contrôle entre chaque)
+## ▶ REPRISE — état au 31/12/2026, 2 h (à lire en premier)
 
-| Lot | Contenu | État |
-|---|---|---|
-| 1 Courbes | calcul sur toute la série, 5J = 5 séances, Bollinger /20, CMT | fait, #512 en ligne ; garde du moteur adaptée : PR #513 |
-| 2 Titres non lisibles | avertissement et séances échangées en tête, pas de « tendance », date du dernier échange, OBV masqué | fait, #514 en ligne (et #515, test des figures) |
-| 3 Volumes de 2023 | écartés de l'affichage et de l'OBV, dit à l'écran, jamais réécrits ; OBV en variation sur 20 séances | fait, #516 en ligne |
-| 4 Niveaux | signe des distances, pas de bornes pour un titre suspendu, pivots de la dernière séance close | PR #520, en attente du contrôle |
-| 5 Périodes et Fibonacci | Watec tracé, message quand une courbe est vide, points 0 et 1 selon le mouvement (sens inchangé) | à faire |
-| 6 Lecture | bulles au toucher, couleurs, phrase de synthèse ; rendu à montrer avant | à faire |
+**Indicateurs techniques : les six lots en ligne** (#512 à #520, #523, #525), relais de la page officielle de la Bourse (#522),
+contrôle du soir sans fausse alerte (#524, fusionnée le 31/12).
 
-Seuil de liquidité unique à 100 000 DH (décision du 29/12) : PR #517, bâtie sur la #516, attend le contrôle.
-Bande de lecture 90 000 / 110 000 DH : PR #519, bâtie sur la #517, attend le contrôle.
-Allers-retours autour du seuil : bande 90 000 / 110 000 proposée, à décider.
+**Lot 6, lecture des fiches : en ligne** (#525, fusionnée le 31/12 après revérification). Moteur non relancé, à la demande
+d'Abd Moutalib : « Si c'est pas obligé ne le fais pas tout de suite ». Le passage habituel de 8h45 suffit.
 
-Point ouvert, hors lot 1 : le MACD de CMT garde une trace du cours d'avant l'OPA (84,7 publié contre
-65,8 en repartant de la reprise, au 29/12) ; il compte dans le Score BVC, donc rien n'est touché (R8).
+**À vérifier**
+1. Premier passage du moteur avec le nouveau code (vers 8h45 le 31/12) : garde franchie, 83 titres, Immorente, Salafin
+   et Stokvis lisibles.
+2. Contrôle du soir du 31/12, sur GitHub : aucune fausse alerte.
+3. Lot 6 sur un vrai téléphone, et « Mouvements » dans le briefing suivant.
+
+**À décider par Abd Moutalib**
+- PR #521 (bulletin du 29/12), verte.
+- Détail du Score BVC : « MACD au-dessus du signal » s'affiche aussi sur un titre non lisible (`pipeline/score_bvc.py`).
+- MACD de CMT : trace du cours d'avant l'OPA (84,7 publié contre 65,8 en repartant de la reprise, au 29/12) (R8).
+- Volumes écartés de 2023 dans la mesure du Score BVC : 9 641 → 9 377 observations, base 32,56 → 32,61 % (R8).
+- Lettre à la Bourse de Casablanca (accès aux cours) : « lorsque notre moteur sera stable ».
+
+**Ordre convenu ensuite** : Ennakl (états en dinars tunisiens) ; titres dont une pièce plus récente existe (CMT, SAF,
+CAR, ENK, STK, LPH) ; dividendes manquants (Eqdom 2021 à 2024, CMT, Unimer) ; nombre d'actions d'Auto Nejma (1 023 264).
+
+**À surveiller** : Cartier Saada, réduction de capital (AGM du 09/01/2027, communiqué d'après assemblée, R11) ; Eqdom,
+AGO du 29/01/2027 ; avis de la Bourse à reprendre à AV-2026-156 ; Bank Al-Maghrib, conseil du 23/03/2027.
+
+**Règles de travail rappelées** : aucune fusion sans son accord, PR par PR ; ni fusion ni passage du moteur entre 15h30 et
+16h00 ; un chiffre financier vient d'un document officiel de l'émetteur, sinon la case reste vide avec son motif ;
+contre-lecture avant toute PR d'états financiers ; Score BVC inchangé sans mesure ni accord ; réponses courtes et simples.
 
 ## ▶ 26/12/2026 — Réparations d'après l'audit indépendant (une PR par lot)
 
