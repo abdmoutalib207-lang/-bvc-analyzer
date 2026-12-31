@@ -1946,3 +1946,6 @@ n'étaient traduits nulle part.
 - **Règle** : tout sigle affiché s'explique au toucher ; une phrase dit l'essentiel avant les chiffres ; une couleur ne
   sert qu'à un calque ; ce qui est rare se replie. Vérifier au doigt, à 390 px, pas à la souris.
 - **Garde** : `tests/test_lecture_technique.py`, sur tous les titres.
+- **Suite, même jour** : la garde a isolé CTM à 11 h. Le test écrivait +DI 8,5 avec `:.0f` (8, arrondi au pair) et
+  l'écran avec `toFixed` (9). Un test qui relit un nombre affiché l'accepte **à la moitié près** et se rejoue avec
+  toutes les valeurs à ,5 : un test de garde faux prive un titre de son cours.
