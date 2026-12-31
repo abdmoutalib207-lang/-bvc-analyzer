@@ -44,7 +44,7 @@ def _attendu(t):
     if a is not None:
         sens = "" if t["adx_pdi"] == t["adx_mdi"] else " à la hausse" if t["adx_pdi"] > t["adx_mdi"] else " à la baisse"
         p.append("pas de tendance nette" if a <= 20 else
-                 ("tendance forte" if a > 40 else "tendance" if a > 25 else "début de tendance") + sens)
+                 ("tendance forte" if a > 40 else "tendance" if a > 25 else "tendance faible") + sens)
     return p
 
 
@@ -79,7 +79,8 @@ def test_un_titre_a_l_egalite_ou_sans_moyenne_longue(titres):  # noqa: F811
 
 
 def test_aucun_mot_d_action_dans_le_bloc(ecran):  # noqa: F811
-    mots = re.compile(r"achet|achat|vend|vente|évite|surveill|haussier|baissier|surachet|\brange\b|émergente", re.I)
+    # « début » : un ADX de 20 à 25 peut baisser (HPS, Sonasid, Salafin, Vicenne au 30/12/2026).
+    mots = re.compile(r"début de tendance|achet|achat|vend|vente|évite|surveill|haussier|baissier|surachet|\brange\b|émergente", re.I)
     assert {k: mots.findall(x) for k, x in ecran.items() if x and mots.search(x)} == {}
 
 

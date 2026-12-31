@@ -1828,7 +1828,7 @@ const syntheseTechnique = (r, seance) => {
   const d = (r.echanges_60 || {}).dernier || meta(r).asof || seance;
   return `Au ${jjmm(d)} : ${p.join(" ; ")}.`;
 };
-const motADX = r => r.adx == null || !isFinite(r.adx) ? "" : r.adx <= 20 ? "pas de tendance nette" : `${r.adx > 40 ? "tendance forte" : r.adx > 25 ? "tendance" : "début de tendance"}${r.adx_pdi == null || r.adx_mdi == null || r.adx_pdi === r.adx_mdi ? "" : r.adx_pdi > r.adx_mdi ? " à la hausse" : " à la baisse"}`;
+const motADX = r => r.adx == null || !isFinite(r.adx) ? "" : r.adx <= 20 ? "pas de tendance nette" : `${r.adx > 40 ? "tendance forte" : r.adx > 25 ? "tendance" : "tendance faible"}${r.adx_pdi == null || r.adx_mdi == null || r.adx_pdi === r.adx_mdi ? "" : r.adx_pdi > r.adx_mdi ? " à la hausse" : " à la baisse"}`;
 const obvTitres = o => `${o.titres > 0 ? "+" : o.titres < 0 ? "−" : ""}${Math.abs(o.titres).toLocaleString("fr-FR").replace(/[\s\u202f]/g, "\u00a0")}\u00a0titre${Math.abs(o.titres) > 1 ? "s" : ""}`;
 const obvPhrase = (o, muet) => muet ? "jours de hausse moins jours de baisse" : o.titres ? `plus de titres échangés les jours de ${o.titres > 0 ? "hausse que de baisse" : "baisse que de hausse"}` : "autant les jours de hausse que de baisse";
 const volumesDepuis = r => r.volumes_ecartes === undefined ? "2023-10-04" : (r.volumes_ecartes || {}).avant || "";

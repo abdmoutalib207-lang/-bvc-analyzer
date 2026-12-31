@@ -396,8 +396,9 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 
 - **La réponse d'abord** (`syntheseTechnique`) : une phrase datée, quatre faits (cours et moyennes, RSI, MACD, tendance),
   suivie de « Une description, pas une prévision ». Rien sur un titre non lisible : `phraseTechnique` dit pourquoi.
-- **Tendance (ADX)** : 20 ou moins, pas de tendance nette, et aucun sens n'est dit ; au-delà, début de tendance, tendance
+- **Tendance (ADX)** : 20 ou moins, pas de tendance nette, et aucun sens n'est dit ; au-delà, tendance faible, tendance
   (plus de 25), tendance forte (plus de 40), avec le sens donné par +DI et −DI. Seuils inchangés, mots changés.
+  Jamais « début » : l'ADX seul ne dit pas s'il monte ou s'il baisse (contrôle du 31/12, quatre fiches).
 - **Une couleur par calque** (`COUL`) : écarts OKLab vérifiés deux à deux, 13 au moins, et contre le vert et le rouge des
   cours. Pour un daltonien, MA20 et MA50 restent proches : MA50 est en tirets. Les trous de cotation gardent le vert et le
   rouge, sens d'un saut de cours. Extensions de Fibonacci : même couleur, plus pâle, points espacés.

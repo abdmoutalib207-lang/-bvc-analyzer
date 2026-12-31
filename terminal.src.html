@@ -1411,7 +1411,7 @@ const syntheseTechnique=(r,seance)=>{
 };
 /* Force de la tendance (ADX), en mots ; le sens n'est dit que s'il y en a une. */
 const motADX=r=>r.adx==null||!isFinite(r.adx)?"":r.adx<=20?"pas de tendance nette"
-  :`${r.adx>40?"tendance forte":r.adx>25?"tendance":"début de tendance"}${r.adx_pdi==null||r.adx_mdi==null||r.adx_pdi===r.adx_mdi?"":r.adx_pdi>r.adx_mdi?" à la hausse":" à la baisse"}`;
+  :`${r.adx>40?"tendance forte":r.adx>25?"tendance":"tendance faible"}${r.adx_pdi==null||r.adx_mdi==null||r.adx_pdi===r.adx_mdi?"":r.adx_pdi>r.adx_mdi?" à la hausse":" à la baisse"}`;
 /* OBV sur 20 séances, en titres (pipeline/volumes_lisibles.py). Le mot ne dit que
    le signe ; rien sur un titre dont la technique n'est pas lisible. */
 const obvTitres=o=>`${o.titres>0?"+":o.titres<0?"−":""}${Math.abs(o.titres).toLocaleString("fr-FR").replace(/[\s\u202f]/g,"\u00a0")}\u00a0titre${Math.abs(o.titres)>1?"s":""}`;
