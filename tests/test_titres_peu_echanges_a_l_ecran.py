@@ -12,11 +12,12 @@ import json
 import re
 import shutil
 import subprocess
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
 
-from bvc_config import SEUIL_LIQUIDITE_DH
+from bvc_config import SEUIL_LIQUIDITE_DH, SEUIL_LISIBLE_DH, SEUIL_NON_LISIBLE_DH
 from pipeline.risque import calendrier_seances
 from pipeline.technique_fiable import SEUIL_DH, echanges_recents, technique_non_fiable
 from pipeline.volumes_lisibles import obv_recent, volumes_ecartes
@@ -86,11 +87,10 @@ def titres():
     cal = calendrier_seances(series)
 
     def neutralise(t):
-        """Seuil passé de 125 947 à 100 000 DH le 29/12/2026 : un bloc publié avec
-        l'ancien seuil est recalculé ; sans effet après un passage du moteur."""
-        n = t.get("technique_neutralise")
-        ancien = n and "peu liquide" in n["motif"] and n["montant_median_dh"] >= SEUIL_DH
-        return technique_non_fiable(series[t["symbol"]]) if ancien else n
+        """Seuil, puis bande, changés le 29/12/2026 : un bloc publié avec l'ancienne
+        règle est recalculé ; sans effet après un passage du moteur."""
+        b = series[t["symbol"]]
+        return technique_non_fiable(b) if len(b) >= 20 else t.get("technique_neutralise")
 
     return [{**t, "technique_neutralise": neutralise(t), "echanges_60": t.get("echanges_60") or echanges_recents(series[t["symbol"]], cal),
              "obv_20": t["obv_20"] if "obv_20" in t else obv_recent(
@@ -144,11 +144,14 @@ def test_la_phrase_dit_le_motif_et_ce_qui_l_explique(titres, ecran):
             continue
         assert neu["motif"].lower() in x.lower(), t["symbol"]
         court = neu["motif"].startswith(("historique", "aucune"))
-        montant = re.search(r"Environ ([\d ]+) DH par séance échangée \(médiane\), sous le seuil de 100 000 DH", x)
+        montant = re.search(r"Environ ([\d ]+) DH par séance échangée \(médiane\), "
+                            r"(sous le seuil de 90 000 DH|il en faut 110 000 DH pour redevenir lisible)", x)
         assert bool(montant) == ("peu liquide" in neu["motif"]), (t["symbol"], x[:250])
         if montant:
             dit, vrai = int(montant[1].replace(" ", "")), neu["montant_median_dh"]
-            assert dit < 100_000 and abs(dit - vrai) <= max(1000 if vrai >= 1e4 else 50, 5), (t["symbol"], dit, vrai)
+            assert ("90 000" in montant[2]) == (vrai < SEUIL_NON_LISIBLE_DH)
+            assert dit < (90_000 if vrai < SEUIL_NON_LISIBLE_DH else 110_000)
+            assert abs(dit - vrai) <= max(1000 if vrai >= 1e4 else 50, 5), (t["symbol"], dit, vrai)
             vus["montant"] += 1
         rare = not court and e["n"] * 6 < e["sur"] * 5
         s60 = re.search(r"(\d+) séances? échangées? sur les (\d+) dernières", x)
@@ -161,28 +164,44 @@ def test_la_phrase_dit_le_motif_et_ce_qui_l_explique(titres, ecran):
 
 def test_le_seuil_de_l_ecran_est_celui_du_moteur(titres):
     assert SEUIL_DH == SEUIL_LIQUIDITE_DH == 100_000
-    assert "const SEUIL_LIQUIDE_DH=__SEUIL_LIQUIDITE_DH__;" in SOURCE       # écrit à la compilation
-    assert f"const SEUIL_LIQUIDE_DH = {SEUIL_DH};" in INDEX and "__SEUIL_LIQUIDITE_DH__" not in INDEX
-    # Juste sous le seuil : l'arrondi ne doit pas écrire « 100 000, sous 100 000 ».
+    assert "const SEUIL_LIQUIDE_DH=__SEUIL_LIQUIDITE_DH__," in SOURCE       # écrit à la compilation
+    assert re.search(rf"const SEUIL_LIQUIDE_DH = {SEUIL_DH},\s*LISIBLE_DH = {SEUIL_LISIBLE_DH},"
+                     rf"\s*NON_LISIBLE_DH = {SEUIL_NON_LISIBLE_DH};", INDEX)
+    assert not re.search(r"__SEUIL\w*_DH__", INDEX)
+    # Juste sous une borne : l'arrondi ne doit pas écrire « 90 000, sous 90 000 ».
     t = next(t for t in titres if "peu liquide" in (t.get("technique_neutralise") or {}).get("motif", ""))
-    t = {**t, "technique_neutralise": {**t["technique_neutralise"], "montant_median_dh": SEUIL_DH - 1}}
-    assert "Environ 99 000 DH" in _rendre([t])[t["symbol"]]
+    for borne, dit in ((SEUIL_NON_LISIBLE_DH, "89 000"), (SEUIL_LISIBLE_DH, "109 000")):
+        t = {**t, "technique_neutralise": {**t["technique_neutralise"], "motif": "peu liquide", "montant_median_dh": borne - 1}}
+        assert f"Environ {dit} DH" in _rendre([t])[t["symbol"]]
 
 
-def _fiche_a(titre, montant):
-    """La fiche d'un titre dont chaque séance échange `montant` DH, moteur puis écran."""
-    b = [{"d": f"2026-11-{i + 1:02d}", "o": 100.0, "h": 102.0, "l": 98.0, "c": 100.0, "v": montant / 100}
-         for i in range(20)]
+def _fiche_a(titre, *montants):
+    """La fiche d'un titre qui échange 20 séances à chaque montant, moteur puis écran."""
+    b = [{"d": str(date(2026, 1, 1) + timedelta(days=i)), "o": 100.0, "h": 102.0, "l": 98.0, "c": 100.0, "v": m / 100}
+         for i, m in enumerate(m for m in montants for _ in range(20))]
     return _rendre([{**titre, "technique_neutralise": technique_non_fiable(b)}])[titre["symbol"]]
 
 
 def test_un_titre_juste_sous_et_un_juste_au_dessus_de_100_000(titres):
     t = next(t for t in titres if not _muet(t) and t.get("adx") and t.get("rsi") and t.get("macd"))
     sous, pile, dessus = (_fiche_a(t, m) for m in (99_900, 100_000, 100_100))
-    assert "titre peu liquide" in sous and "Environ 99 000 DH" in sous and "sous le seuil de 100 000 DH" in sous
+    assert "titre peu liquide" in sous and "Environ 100 000 DH" in sous and "il en faut 110 000 DH" in sous
     assert not LECTURE.search(_sans_phrase(sous))
     for x in (pile, dessus):
         assert "non lisibles" not in x and "seuil" not in x and LECTURE.search(x)
+
+
+def test_entre_les_deux_bornes_le_titre_garde_son_etat(titres):
+    """Bande 90 000 / 110 000 : le même montant du jour, deux passés, deux réponses."""
+    t = next(t for t in titres if not _muet(t) and t.get("adx") and t.get("rsi") and t.get("macd"))
+    lisible = lambda *m: "non lisibles" not in _fiche_a(t, *m)          # noqa: E731
+    assert lisible(200_000, 95_000) and not lisible(50_000, 95_000)
+    assert lisible(200_000, 90_000) and not lisible(200_000, 89_900)     # la borne basse est comprise
+    assert lisible(50_000, 110_000) and not lisible(50_000, 109_900)     # la borne haute aussi
+    assert not lisible(200_000, 80_000, 105_000) and lisible(50_000, 120_000, 95_000)
+    x = _fiche_a(t, 50_000, 105_000)
+    assert "Environ 105 000 DH" in x and "il en faut 110 000 DH pour redevenir lisible" in x
+    assert "sous le seuil" not in x and not LECTURE.search(_sans_phrase(x))
 
 
 def test_le_seuil_n_est_ecrit_qu_une_fois():
@@ -191,6 +210,9 @@ def test_le_seuil_n_est_ecrit_qu_une_fois():
     code = lambda p: re.sub(r"#.*", "", (RACINE / p).read_text(encoding="utf-8"))   # noqa: E731
     assert copie.findall(code("bvc_config.py")) == ["100_000"]
     assert not copie.findall(code("pipeline/technique_fiable.py"))
+    bornes = re.compile(r"(?<![\d_])(?:110_000|110000|90_000|90000)(?![\d_])")
+    assert bornes.findall(code("bvc_config.py")) == ["110_000", "90_000"]
+    assert not bornes.findall(code("pipeline/technique_fiable.py")) and not bornes.findall(SOURCE)
     assert not re.search(r"echange\w*[^\n]*(?:<|>=) *100_000", code("update_data.py"))
     assert not re.search(r"< *(?:100000|125947)\b", SOURCE)
 

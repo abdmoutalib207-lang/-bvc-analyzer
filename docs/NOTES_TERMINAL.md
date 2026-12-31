@@ -354,6 +354,10 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 
 - Une seule valeur, `bvc_config.SEUIL_LIQUIDITE_DH`, pour la technique, la règle « non comparable », la confiance
   et l'écran. `tools/compiler_terminal.js` l'écrit dans index.html : recompiler après tout changement.
+- **Lecture de la technique : deux bornes.** Un titre devient lisible à partir de 110 000 DH
+  (`SEUIL_LISIBLE_DH`), cesse de l'être sous 90 000 DH (`SEUIL_NON_LISIBLE_DH`), garde son état entre les deux.
+  L'état est rejoué depuis le début de la série à chaque passage (`technique_fiable.assez_liquide`) : rien n'est
+  mémorisé. La phrase de la fiche dit la borne qui joue. La confiance et les listes du jour restent à 100 000 DH.
 - **Convention choisie, pas un résultat de mesure.** Le calibrage à 125 947 DH reste en archive
   (`datasets/calibrage_technique/LISEZ_MOI_SEUIL.md`).
 - La confiance lit une autre médiane que la technique (`_meta.echange_median_dh`, 20 dernières chandelles, séances
