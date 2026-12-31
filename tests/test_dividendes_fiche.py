@@ -91,6 +91,18 @@ def test_le_tableau_total_annee_vide_et_versement_a_venir():
 
 
 def test_la_fiche_dit_la_part_exceptionnelle_et_ses_limites():
-    assert "exceptionnels`" in JS and "Sans l'exceptionnel" in JS
+    assert "fePart(exc.e)" in JS and "Sans l'exceptionnel" in JS
     assert "Un dividende annoncé depuis n'y figure pas." in JS
     assert "rien au calendrier de la Bourse" in JS
+
+
+@pytest.mark.skipif(not NODE, reason="node absent")
+def test_le_singulier_sous_deux_dirhams():
+    # Cosumar : 1 DH exceptionnel ; la fiche écrivait « dont 1 exceptionnels ».
+    part = re.search(r"const fePart = .*;", JS).group(0)
+    dh = re.search(r"const feDH = .*;", JS).group(0)
+    dernier = {t: PUB["titres"][t]["dernier"]["e"] for t in ("CSR", "SBS", "ARD")}
+    r = subprocess.run([NODE, "-e", f"const fmt=n=>n.toFixed(2);{part}{dh}"
+                        f"console.log(JSON.stringify({json.dumps(list(dernier.values()))}.map(fePart)))"],
+                       capture_output=True, text=True, timeout=30)
+    assert json.loads(r.stdout) == ["dont 1 exceptionnel", "dont 20 exceptionnels", "dont 17,29 exceptionnels"], r.stderr

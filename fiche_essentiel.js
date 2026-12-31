@@ -183,6 +183,7 @@ function useDividendes(sym) {
   React.useEffect(() => { let vivant = true; feChargerDividendes().then(x => { if (vivant) setJ(x); }); return () => { vivant = false; }; }, [sym]);
   return j && j.titres && j.titres[sym] ? { ...j.titres[sym], source: j.source, releve: j.releve, annees: j.annees } : null;
 }
+const fePart = n => `dont ${feDH(n)} exceptionnel${n >= 2 ? "s" : ""}`;
 const feDH = n => fmt(n).replace(".", ",").replace(",00", "");
 /* Les lignes du tableau : l'année la plus récente d'abord, une année vide est dite,
    un total seulement quand l'année a plusieurs lignes. Fonction pure (test_dividendes_fiche.py). */
@@ -271,7 +272,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
           lien: src && feLien(src.url, src.page, `Rapport ${src.an}`) })),
 
     feH("section", { className: "fe-bloc fe-jaune" }, feH("h3", null, E && !financiere ? "Que verse-t-elle, que doit-elle ?" : "Que verse-t-elle ?"),
-      L("div", "Dividende", divFiche(r.div), !r.div_dh ? "voir pourquoi" : `${feDH(r.div_dh)} DH par action, ${exc ? `dont ${feDH(exc.e)} exceptionnels` : V && V.note && V.note.court || "dernier dividende"}`,
+      L("div", "Dividende", divFiche(r.div), !r.div_dh ? "voir pourquoi" : `${feDH(r.div_dh)} DH par action, ${exc ? fePart(exc.e) : V && V.note && V.note.court || "dernier dividende"}`,
         exc && `${explRatio("div", r, price)}\nCe rendement compte la part exceptionnelle, que la société peut ne pas renouveler.${feRang(r, "div")}`),
       exc && price > 0 && feH(FeLigne, { cle: "div_ordinaire", lib: "Sans l'exceptionnel", val: divFiche(exc.o / price * 100), sous: `${feDH(exc.o)} DH par action, part ordinaire`,
         texte: `Rendement de la seule part ordinaire.\n${feDH(exc.o)} DH ÷ ${px(price)} DH.`, lien: feLien(exc.url, exc.page, "Document de la société") }),
