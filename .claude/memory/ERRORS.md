@@ -1937,3 +1937,12 @@ de tête, qui lui refusait la réponse (403) même après son retour ; et la Bou
 - **Règle** : une convention apprise sur un exemple se teste aussi sur son contraire. Un prix calculé se borne
   à ce qui peut exister. Un calque vide dit pourquoi.
 - **Garde** : `tests/test_periodes_et_fibonacci.py`.
+
+## Famille 63 — Des chiffres justes que personne ne peut lire (31/12/2026)
+
+La fiche donnait quinze chiffres exacts et aucune réponse. L'explication des calques n'existait qu'au survol de la
+souris, donc jamais sur téléphone ; deux calques partageaient la même couleur trois fois ; « range ▼ » et « +94/-6 »
+n'étaient traduits nulle part.
+- **Règle** : tout sigle affiché s'explique au toucher ; une phrase dit l'essentiel avant les chiffres ; une couleur ne
+  sert qu'à un calque ; ce qui est rare se replie. Vérifier au doigt, à 390 px, pas à la souris.
+- **Garde** : `tests/test_lecture_technique.py`, sur tous les titres.
