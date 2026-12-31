@@ -6,8 +6,8 @@
 
    Demande d'Abd Moutalib : une fiche mieux organisée, sans copier un autre
    site. Trois questions, chaque chiffre une seule fois, sa source au toucher.
-   Aucun chiffre n'est calculé ici : tout vient de data.json et des états
-   financiers publiés. Une valeur absente reste « — », avec sa raison. */
+   Aucun chiffre n'est calculé ici, sauf le rendement de la part ordinaire
+   (part ordinaire ÷ cours) : tout vient de data.json et des fichiers publiés. Une valeur absente reste « — », avec sa raison. */
 "use strict";
 
 /* Les n dernières périodes annuelles d'une grandeur, valeurs publiées seules.
@@ -171,9 +171,51 @@ function FeBarres({ titre, serie }) {
       feH("b", null, x.v == null ? "—" : efNombre(Math.round(x.v), "actions")), feH("span", null, x.an.replace(/^20(\d\d\/\d\d)$/, "$1"))))));
 }
 
+/* ── DIVIDENDES VERSÉS — 31/12/2026 ── docs/NOTES_TERMINAL.md § 21.
+   datasets/dividendes_publies.json : le calendrier de la Bourse, déjà recoupé
+   avec les pièces de l'AMMC. Fichier illisible : la ligne « Dividende » reste
+   ce qu'elle était, le reste n'apparaît pas. */
+let FE_DIV_P = null;
+const feChargerDividendes = () => FE_DIV_P || (FE_DIV_P = fetch("datasets/dividendes_publies.json?t=" + vpub())
+  .then(x => x.ok ? x.json() : null).catch(() => null).then(j => { if (!j) FE_DIV_P = null; return j; }));
+function useDividendes(sym) {
+  const [j, setJ] = React.useState(null);
+  React.useEffect(() => { let vivant = true; feChargerDividendes().then(x => { if (vivant) setJ(x); }); return () => { vivant = false; }; }, [sym]);
+  return j && j.titres && j.titres[sym] ? { ...j.titres[sym], source: j.source, releve: j.releve, annees: j.annees } : null;
+}
+const feDH = n => fmt(n).replace(".", ",").replace(",00", "");
+/* Les lignes du tableau : l'année la plus récente d'abord, une année vide est dite,
+   un total seulement quand l'année a plusieurs lignes. Fonction pure (test_dividendes_fiche.py). */
+function feVersements(V, jour) {
+  return [...V.annees].reverse().flatMap(an => {
+    const l = V.l.filter(x => x.d.slice(0, 4) === an);
+    if (!l.length) return [{ an, vide: true }];
+    const lignes = l.map(x => ({ ...x, an, annonce: x.d > jour }));
+    return l.length > 1 ? [...lignes, { an, total: Math.round(l.reduce((s, x) => s + x.m, 0) * 1e4) / 1e4 }] : lignes;
+  });
+}
+function FeVersements({ V }) {
+  const bornes = `${V.annees[0]} à ${V.annees[V.annees.length - 1]}`;
+  if (!V.l.length) return feH("p", { className: "fe-s", "data-versements": "aucun" }, `Aucun versement de ${bornes} au calendrier de la Bourse.`);
+  const lignes = feVersements(V, new Date().toISOString().slice(0, 10));
+  return feH("details", { className: "fe-versements", "data-versements": V.l.length },
+    feH("summary", null, `Versements de ${bornes}`),
+    feH("table", null,
+      feH("thead", null, feH("tr", null, ["Détaché le", "Payé le", "DH par action"].map(t => feH("th", { key: t, scope: "col" }, t)))),
+      feH("tbody", null, lignes.map((x, i) => x.vide ? feH("tr", { key: i }, feH("td", null, x.an), feH("td", { colSpan: 2 }, "rien au calendrier de la Bourse"))
+        : x.total != null ? feH("tr", { key: i, className: "fe-total" }, feH("td", { colSpan: 2 }, `Total ${x.an}`), feH("td", null, feDH(x.total)))
+        : feH("tr", { key: i }, feH("td", null, jjmmaaaa(x.d), x.annonce && feH("small", null, "annoncé")), feH("td", null, jjmmaaaa(x.p)),
+          feH("td", null, feDH(x.m), x.e && feH("small", null, "exceptionnel"), x.v != null && feH("small", null, `${feDH(x.v)} à l'époque`)))))),
+    V.l.some(x => x.v != null) && feH("p", null, "Montants ramenés à une action d'aujourd'hui : le nombre d'actions a changé depuis."),
+    feH("p", null, "Qui achète l'action à partir du jour du détachement ne reçoit pas ce dividende."),
+    V.note && feH("p", null, V.note.texte, " ", V.note.url && feLien(V.note.url, V.note.page, "Document de la société")),
+    feH("p", null, `Source : ${V.source}, relevé le ${jjmmaaaa(V.releve)}. Un dividende annoncé depuis n'y figure pas.`));
+}
+
 function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
   const sym = r.symbol || r.ticker, m = meta(r);
   const [score, setScore] = React.useState(false), [al, setAl] = React.useState(false);
+  const V = useDividendes(sym), exc = V && V.dernier && Math.abs(V.dernier.o + V.dernier.e - r.div_dh) < 0.006 ? V.dernier : null;
   const E = useEtats(sym), deux = fePerimetres(r, E), cons = deux ? ` · ${deux.ratios}` : "", soc = deux ? ` · ${deux.etats}` : "";
   const act = feActivite(E, 3), ca = act.serie, rn = feBenefice(E, 3);
   const src = [...rn].reverse().find(x => x.url), barres = ca.some(x => x.v != null) && rn.some(x => x.v != null), rupture = feRupture(rn), detteLue = feDette(E, r.trimestre);
@@ -229,7 +271,11 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
           lien: src && feLien(src.url, src.page, `Rapport ${src.an}`) })),
 
     feH("section", { className: "fe-bloc fe-jaune" }, feH("h3", null, E && !financiere ? "Que verse-t-elle, que doit-elle ?" : "Que verse-t-elle ?"),
-      L("div", "Dividende", divFiche(r.div), r.div_dh ? `${fmt(r.div_dh).replace(".", ",").replace(",00", "")} DH par action, dernier dividende` : "voir pourquoi"),
+      L("div", "Dividende", divFiche(r.div), !r.div_dh ? "voir pourquoi" : `${feDH(r.div_dh)} DH par action, ${exc ? `dont ${feDH(exc.e)} exceptionnels` : V && V.note && V.note.court || "dernier dividende"}`,
+        exc && `${explRatio("div", r, price)}\nCe rendement compte la part exceptionnelle, que la société peut ne pas renouveler.${feRang(r, "div")}`),
+      exc && price > 0 && feH(FeLigne, { cle: "div_ordinaire", lib: "Sans l'exceptionnel", val: divFiche(exc.o / price * 100), sous: `${feDH(exc.o)} DH par action, part ordinaire`,
+        texte: `Rendement de la seule part ordinaire.\n${feDH(exc.o)} DH ÷ ${px(price)} DH.`, lien: feLien(exc.url, exc.page, "Document de la société") }),
+      V && feH(FeVersements, { V }),
       E && !financiere && feH(FeLigne, { cle: "dette", lib: "Dette nette publiée", val: dette ? `${efNombre(Math.round(dette.v), "actions")} M DH` : "—",
         sous: dette ? `au ${jjmmaaaa(dette.cloture)}, chiffre de la société${dette.base}` : ancienne ? `rien de lu après le ${jjmmaaaa(ancienne.cloture)}` : "non publiée par la société",
         texte: dette ? (dette.citation ? `« ${dette.citation} »` : "Chiffre publié par la société.") : ancienne ? `Dernier chiffre lu : ${efNombre(Math.round(ancienne.v), "actions")} millions de DH au ${jjmmaaaa(ancienne.cloture)}, trop ancien pour dire sa dette d'aujourd'hui.` : "La société ne publie pas ce chiffre dans les documents lus.",

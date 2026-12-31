@@ -49,7 +49,7 @@ def test_charge_avant_le_bloc_compile():
 def test_chaque_chiffre_une_seule_fois():
     lignes = re.findall(r'\bL\("(\w+)"', JS) + re.findall(r'FeLigne, \{ cle: "(\w+)"', JS)
     # P/B et ROE : deux branches exclusives, comptes en dirhams ou en devise.
-    assert sorted(lignes) == ["cap", "dette", "div", "pb", "pb", "pe", "pe12", "roe", "roe"]
+    assert sorted(lignes) == ["cap", "dette", "div", "div_ordinaire", "pb", "pb", "pe", "pe12", "roe", "roe"]
     assert JS.count("exactBVC(vBVC)") == 1 and JS.count("${px(price)} DH`)") == 1
     detail = SRC[SRC.index("const Detail="):]
     assert '"roe_2025"' not in detail and "Haut 90j" not in detail
