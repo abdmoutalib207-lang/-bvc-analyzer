@@ -14,12 +14,11 @@ historique** — cela recréerait une référence exposée.
 
 ## ▶ REPRISE — état au 31/12/2026, 2 h (à lire en premier)
 
-**Indicateurs techniques : lots 1 à 5 en ligne** (#512 à #520, #523), relais de la page officielle de la Bourse (#522),
+**Indicateurs techniques : les six lots en ligne** (#512 à #520, #523, #525), relais de la page officielle de la Bourse (#522),
 contrôle du soir sans fausse alerte (#524, fusionnée le 31/12).
 
-**Lot 6, lecture des fiches : PR #525**, tête `0ee15021`, tests GitHub verts. Accord d'Abd Moutalib du 31/12 : la
-fusionner après la revérification de « tendance faible » (qui remplace « début de tendance »). Sans relancer le
-moteur : « Si c'est pas obligé ne le fais pas tout de suite ». Vérifier l'état réel sur GitHub avant d'agir.
+**Lot 6, lecture des fiches : en ligne** (#525, fusionnée le 31/12 après revérification). Moteur non relancé, à la demande
+d'Abd Moutalib : « Si c'est pas obligé ne le fais pas tout de suite ». Le passage habituel de 8h45 suffit.
 
 **À vérifier**
 1. Premier passage du moteur avec le nouveau code (vers 8h45 le 31/12) : garde franchie, 83 titres, Immorente, Salafin
