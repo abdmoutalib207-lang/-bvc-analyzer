@@ -417,3 +417,11 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
   lue avant le premier dessin est fausse (TOUT revenait à trois mois) : passer par `retour`.
 - `minBarSpacing` à 0,1 : sans lui, TOUT coupait les séances les plus anciennes sur téléphone.
 - Garde : `tests/test_etiquettes_fibonacci.py`.
+
+## § 19 — TEND seulement quand il a une droite (31/12/2026)
+
+- Au 30/12, 4 titres sur 83 ont une droite (ATL, GAZ, INV, M2M) : ailleurs, le bouton n'est plus proposé (`tendDispo`).
+- « + CALQUES » charge le fichier des figures (14 ko compressés) pour le savoir ; rien n'est chargé à l'ouverture.
+- La droite est hors de la période affichée : le bouton reste, la légende invite à élargir. Fichier illisible : le bouton
+  reste aussi, et la légende dit la panne.
+- TEND allumé puis passage à un titre sans droite : le calque se tait (`showTend`), sans légende orpheline.
