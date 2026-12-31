@@ -1,28 +1,28 @@
 {
  "schema": "etat_service/1",
  "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py dans le commit de data.json ; ne pas éditer.",
- "genere_a": "2026-12-31T15:05:39+00:00",
+ "genere_a": "2026-12-31T16:03:40+00:00",
  "derniere_publication": {
-  "ecrit_a": "2026-12-31T14:58:46+0000",
+  "ecrit_a": "2026-12-31T15:56:30+0000",
   "seance": "2026-12-31",
-  "titres_seance": 67,
+  "titres_seance": 69,
   "titres": 83,
-  "cloture": false,
-  "motif": "écrit avant la clôture de 15h30"
+  "cloture": true,
+  "motif": "conforme"
  },
  "derniere_cloture": {
-  "seance": "2026-12-30",
-  "publiee_a": "2026-12-30T15:56:21+0000",
-  "titres": 65
+  "seance": "2026-12-31",
+  "publiee_a": "2026-12-31T15:56:30+0000",
+  "titres": 69
  },
- "prochaine_echeance": "2027-01-04T08:00:00+00:00",
- "seance_attendue_ensuite": "2026-12-31",
+ "prochaine_echeance": "2027-01-05T08:00:00+00:00",
+ "seance_attendue_ensuite": "2027-01-04",
  "statut": "à jour",
  "en_retard": [],
  "taches": [
   {
    "nom": "Publication de la clôture (update_bvc)",
-   "derniere": "2026-12-30",
+   "derniere": "2026-12-31",
    "en_retard": false,
    "statut": "à jour",
    "detail": "séance de la dernière clôture publiée à temps"
@@ -50,7 +50,7 @@
   },
   {
    "nom": "Briefing de clôture",
-   "derniere": "2026-12-30",
+   "derniere": "2026-12-31",
    "en_retard": false,
    "statut": "à jour",
    "detail": "séance du dernier briefing de clôture"
@@ -67,7 +67,7 @@
    "derniere": "2026-12-31",
    "en_retard": false,
    "statut": "à jour",
-   "detail": "cdg 67 · candles 14 · idbourse_perime 2"
+   "detail": "cdg 69 · candles 12 · idbourse 1 · idbourse_perime 1"
   },
   {
    "nom": "Contrôle du soir (verifier_seance)",
@@ -98,19 +98,13 @@
  "compteur": {
   "nom": "jours ouvrés consécutifs avec une clôture publiée à temps",
   "definition": "Jours ouvrés consécutifs, en remontant depuis la dernière séance échue, pour lesquels data.json a publié la clôture à temps : au moins 50 titres au prix de la séance, fichier écrit après la clôture de 15h30 et MASI daté de la séance, avant 8h00 (Casablanca) le jour ouvré suivant. Jour ouvré : du lundi au vendredi, hors fériés à date fixe et dates inscrites au registre (SEANCES_SANS_COTATION, SEANCES_ANNULEES). Une séance dont l'échéance n'est pas passée est en attente : elle ne compte ni ne rompt. Ce n'est PAS le verdict de verifier_seance, qui n'est lisible que dans GitHub Actions.",
-  "valeur": 57,
+  "valeur": 58,
   "au_moins": true,
   "derniere_rupture": null,
   "objectif": 30,
   "controle_du_soir": "non mesuré : le verdict de verifier_seance n'est lisible que par l'API GitHub"
  },
  "seances": [
-  {
-   "seance": "2026-11-19",
-   "statut": "a_temps",
-   "publiee_a": "2026-11-19T15:56:14+0000",
-   "passages_bloques": 0
-  },
   {
    "seance": "2026-11-20",
    "statut": "a_temps",
@@ -290,15 +284,24 @@
    "statut": "a_temps",
    "publiee_a": "2026-12-30T15:56:21+0000",
    "passages_bloques": 0
+  },
+  {
+   "seance": "2026-12-31",
+   "statut": "a_temps",
+   "publiee_a": "2026-12-31T15:56:30+0000",
+   "passages_bloques": 0,
+   "titres_en_quarantaine": [
+    "CTM"
+   ]
   }
  ],
  "blocages": {
   "definition": "Passages d'update_bvc qui n'ont pas publié : refusés par les contrôles bloquants (refus_garde), coupés avant la publication (coupure), en échec au commit (echec_publication) ou à une autre étape (echec_moteur). Un passage coupé APRÈS avoir publié n'en est pas un. Jour : date du passage à l'heure de Casablanca. Source : API GitHub Actions.",
   "sur_30_seances": {
-   "de": "2026-11-19",
-   "a": "2026-12-30",
+   "de": "2026-11-20",
+   "a": "2026-12-31",
    "mesure": "complete",
-   "passages": 613,
+   "passages": 595,
    "passages_bloques": 35,
    "jours_touches": 9,
    "par_motif": {
@@ -797,7 +800,7 @@
     "bloques": {}
    },
    "2026-12-31": {
-    "passages": 8,
+    "passages": 9,
     "bloques": {}
    }
   }
@@ -805,9 +808,10 @@
  "quarantaines": {
   "definition": "Passages publiés alors que la garde avait refusé un ou plusieurs titres (au plus 3) : ces titres sont revenus à leur dernier état publié, marqués périmés. Source : pipeline/quarantaines.json (pipeline/quarantaine_titres.py).",
   "sur_30_seances": {
-   "passages": 23,
-   "seances": 2,
+   "passages": 27,
+   "seances": 3,
    "titres": {
+    "CTM": 4,
     "IMI": 23
    }
   }
@@ -1041,6 +1045,10 @@
   "2026-12-30": {
    "publiee_a": "2026-12-30T15:56:21+0000",
    "titres": 65
+  },
+  "2026-12-31": {
+   "publiee_a": "2026-12-31T15:56:30+0000",
+   "titres": 69
   }
  }
 }
