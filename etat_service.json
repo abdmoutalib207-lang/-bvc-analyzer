@@ -1,14 +1,14 @@
 {
  "schema": "etat_service/1",
  "_quoi": "État du service publié (lots 3.1 et 3.5). Produit par pipeline/etat_service.py dans le commit de data.json ; ne pas éditer.",
- "genere_a": "2026-12-30T23:33:31+00:00",
+ "genere_a": "2026-12-31T10:01:30+00:00",
  "derniere_publication": {
-  "ecrit_a": "2026-12-30T23:28:17+0000",
-  "seance": "2026-12-30",
-  "titres_seance": 65,
+  "ecrit_a": "2026-12-31T09:56:21+0000",
+  "seance": "2026-12-31",
+  "titres_seance": 51,
   "titres": 83,
-  "cloture": true,
-  "motif": "conforme"
+  "cloture": false,
+  "motif": "écrit avant la clôture de 15h30"
  },
  "derniere_cloture": {
   "seance": "2026-12-30",
@@ -29,21 +29,21 @@
   },
   {
    "nom": "Indice MASI",
-   "derniere": "2026-12-30",
+   "derniere": "2026-12-31",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de l'indice dans data.json"
   },
   {
    "nom": "Chandelles (pipeline/candles)",
-   "derniere": "2026-12-30",
+   "derniere": "2026-12-31",
    "en_retard": false,
    "statut": "à jour",
    "detail": "dernière séance portée par au moins 50 titres"
   },
   {
    "nom": "Actualités (news.json)",
-   "derniere": "2026-12-30",
+   "derniere": "2026-12-31",
    "en_retard": false,
    "statut": "à jour",
    "detail": "date de collecte"
@@ -64,10 +64,10 @@
   },
   {
    "nom": "Sources de prix réelles",
-   "derniere": "2026-12-30",
+   "derniere": "2026-12-31",
    "en_retard": false,
    "statut": "à jour",
-   "detail": "cdg 65 · candles 16 · idbourse 1 · idbourse_perime 1"
+   "detail": "cdg 51 · candles 29 · idbourse_perime 3"
   },
   {
    "nom": "Contrôle du soir (verifier_seance)",
@@ -298,7 +298,7 @@
    "de": "2026-11-19",
    "a": "2026-12-30",
    "mesure": "complete",
-   "passages": 604,
+   "passages": 606,
    "passages_bloques": 35,
    "jours_touches": 9,
    "par_motif": {
@@ -793,7 +793,11 @@
     }
    },
    "2026-12-30": {
-    "passages": 23,
+    "passages": 24,
+    "bloques": {}
+   },
+   "2026-12-31": {
+    "passages": 1,
     "bloques": {}
    }
   }
