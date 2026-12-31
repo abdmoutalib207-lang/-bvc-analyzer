@@ -1481,6 +1481,8 @@ rangeait le dépôt en « autre » ; l'invariant de
 qu'un « indicateurs du … trimestre » finisse en « autre ». Correctif : la
 formule « trimestre de l'exercice (à cheval) AAAA-AAAA » est reconnue, période
 écrite telle qu'imprimée (`T2-2026/2027`), sans deviner de mois civils.
+  Récidive le 31/12/2026, « 1er semestre de l'exercice à cheval » : seul le trimestre avait été traité.
+  → Une forme nouvelle de titre se corrige pour le trimestre ET le semestre.
 
 **Leçon commune aux trois blocages du 27/11.** La garde de publication lance la
 suite ENTIÈRE, y compris des tests qui relisent des registres alimentés par le

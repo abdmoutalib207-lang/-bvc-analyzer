@@ -95,6 +95,13 @@ def test_trimestre_d_un_exercice_a_cheval():
     assert classer("Alpha - Indicateurs du trimestre, perspectives 2026-2027") == (AUTRE, None)
 
 
+def test_semestre_d_un_exercice_a_cheval():
+    # Cartier Saada, dépôt AMMC du 31/12/2026 : classé « autre », il restait hors de la file.
+    t = "Cartier Saada - Résultats financiers du 1er semestre de l'exercice à cheval 2026-2027"
+    assert classer(t) == (SEMESTRIELS, "S1-2026/2027")
+    assert classer("Alpha - Résultats du 1er semestre, perspectives 2026-2027") == (AUTRE, None)
+
+
 # ── file étendue : intégré ou non, par nature ───────────────────────────
 
 def _dep(ticker, date, titre):

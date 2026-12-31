@@ -147,6 +147,10 @@ _CONTENU_TRIM = re.compile(r"(?i)indicateurs|chiffre d.affaires|r[ée]sultats|co
 _SEMESTRE_PERIODE = re.compile(
     r"(?i)(?:\b(?:1er|premier)\s+semestre\s+(20\d\d)|\bS1[\s-]*(20\d\d)\b"
     r"|\bRFS\s+(?:de\s+)?juin\s+(20\d\d)|\b30\s+juin\s+(20\d\d))")
+# Même exercice décalé, au semestre (31/12/2026, Cartier Saada) : « résultats
+# financiers du 1er semestre de l'exercice à cheval 2026-2027 ».
+_SEMESTRE_CHEVAL = re.compile(
+    r"(?i)\b(?:1er|premier)\s+semestre\s+de\s+l['’]\s*exercice\s+(?:[àa]\s+cheval\s+)?(20\d\d)\s*[-/]\s*(20\d\d)")
 _ANNUEL = re.compile(
     r"(?i)comptes annuels|r[ée]sultats annuels|rapport financier annuel|\bRFA\b|[ée]tats de synth[èe]se"
     r"|[ée]tats financiers annuels|r[ée]sultats (?:financiers )?(?:de |du )?(?:l['’]\s*)?exercice"
@@ -199,6 +203,9 @@ def _periode_trimestre(titre: str) -> str | None:
 
 
 def _periode_semestre(titre: str) -> str | None:
+    m = _SEMESTRE_CHEVAL.search(titre)
+    if m:
+        return f"S1-{m.group(1)}/{m.group(2)}"
     m = _SEMESTRE_PERIODE.search(titre)
     return f"S1-{next(g for g in m.groups() if g)}" if m else None
 
