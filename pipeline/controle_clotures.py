@@ -17,7 +17,9 @@ de l'audit du 27/12) — le contrôle échoue, GitHub envoie son courriel :
      proposé par l'audit, aurait sonné à tort : jusqu'à 14 % d'écart légitime) ;
   4. un bulletin (ou son MASI) toujours pas lu le soir de la séance SUIVANTE.
      Le premier soir est dit sans alerte. On compte en séances : un week-end ou
-     un jour férié ne compte pas.
+     un jour férié ne compte pas. Un bulletin reçu incomplet compte comme non
+     lu (31/12/2026) : la Bourse réécrit le fichier plusieurs fois dans la
+     soirée, et l'a servi coupé le 30/12 à 17 h 58.
 
 Rejoué le 28/12/2026 sur les 94 contrôles du soir déjà passés (25/08 → 28/12),
 bougies telles qu'elles étaient à l'heure de chacun : depuis le 30/09, trois
@@ -244,6 +246,12 @@ def _json(chemin: Path) -> dict:
         return {}
 
 
+def complet(pdf_chemin: Path) -> bool:
+    """Un PDF entier commence par %PDF- et finit par %%EOF. Coupé, il se lirait à moitié."""
+    contenu = pdf_chemin.read_bytes()
+    return contenu.startswith(b"%PDF-") and b"%%EOF" in contenu[-1024:]
+
+
 def controler(seance: str, pdf_chemin: Path) -> tuple[bool, bool]:
     """(conforme, MASI lu au bulletin) pour une séance."""
     import pdfplumber
@@ -286,15 +294,18 @@ def main(argv=None) -> int:
     if a.seances or not a.dossier:
         print("\n".join(jours))
         return 0 if jours else 1
-    ok, lus, sans_masi = True, [], []
+    ok, lus, sans_masi, coupes = True, [], [], []
     for j in jours:
         f = a.dossier / f"{j}.pdf"
-        if f.is_file():
+        if f.is_file() and not complet(f):
+            coupes.append(j)
+        elif f.is_file():
             conforme, masi_lu = controler(j, f)
             ok = conforme and ok
             (lus if masi_lu else sans_masi).append(j)
     dits, alertes = non_lus(jours, lus, a.deja_lus.split())
     quoi = {j: "clôtures lues, mais pas le MASI au bulletin" if j in sans_masi
+            else "bulletin de la cote reçu incomplet, donc pas lu" if j in coupes
             else "bulletin de la cote pas lu" for j in jours}
     for j in dits:
         _dire(f"⚠️ Séance du {j} NON vérifiée : {quoi[j]}. Alerte s'il manque encore à la séance suivante."
