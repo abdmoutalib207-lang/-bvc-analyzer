@@ -92,3 +92,27 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
 - `tools/telecharger_bulletin_cote.js` échoue si l'accueil répond 502, alors que le
   PDF du bulletin se lit directement (deuxième matin de suite). → Règle : passer à
   la lecture directe du fichier sans attendre ; l'outil devrait le faire seul.
+
+## 30/12/2026
+
+- Avis de la Bourse : 156 à 159 répondent 404 (adresse exacte :
+  `/sites/default/files/avis/2026-12/av-2026-<n>_fr.pdf` ; toute autre forme répond 404 même
+  pour un avis existant). → Règle : lire d'abord 155 comme témoin. Reprendre à 156.
+- `tools/telecharger_bulletin_cote.js` : troisième matin d'échec sur l'accueil en 502, bulletin
+  lu directement du premier coup. Proposition à transformer en correctif de l'outil.
+- AMMC : un seul document nouveau, l'avis d'AGO d'Eqdom (29/01/2027), uniquement des mandats
+  d'administrateurs : ni dividende ni opération sur titres, rien aux registres.
+
+## 31/12/2026
+
+- Avis de la Bourse : 156, 157 et 158 répondent 404. Reprendre à 156.
+- Watec, communiqué des résultats de l'introduction (30/12) : 255 DH, 3 069 402 actions dont
+  1 132 040 nouvelles, 782 697 510 DH. Conforme au registre, rien à ajouter.
+- L'outil de téléchargement répond encore 502 depuis ce conteneur ; les fichiers se lisent en Python avec le
+  certificat intermédiaire fourni (`pipeline.bourse_officielle.INTERMEDIAIRE`), TLS vérifié. → Règle : lire ainsi
+  du premier coup, sans attendre les trois essais de l'outil (une minute chacun).
+- Une PR de bulletin encore ouverte la veille : ajouter la séance suivante sur sa branche plutôt qu'en ouvrir une
+  seconde, les deux écrivant au même endroit du fichier.
+- AMMC du 30/12 : Marsa Maroc finalise l'achat de la SNTL (100 %) et de la SOSIPO (environ 88,7 %), prix non donné ;
+  Label'Vie Groupe, taux révisés de l'emprunt de décembre 2024. Aucun fait à porter aux registres. Le périmètre de
+  Marsa Maroc change après le S1 2026 : à dire dans la prochaine lecture de ses comptes.
