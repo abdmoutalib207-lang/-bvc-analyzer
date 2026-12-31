@@ -2109,7 +2109,7 @@ const optionsTV=(LW,w,h)=>({
     vertLine:{color:"#8892a4",width:1,style:LW.LineStyle.LargeDashed,labelBackgroundColor:"#2a3550"},
     horzLine:{color:"#8892a4",width:1,style:LW.LineStyle.LargeDashed,labelBackgroundColor:"#2a3550"}},
   rightPriceScale:{borderColor:"#1a2540"},
-  timeScale:{borderColor:"#1a2540",rightOffset:TV_MARGE_DROITE,minBarSpacing:.1,fixLeftEdge:true,timeVisible:false},
+  timeScale:{borderColor:"#1a2540",rightOffset:TV_MARGE_DROITE,minBarSpacing:.1,lockVisibleTimeRangeOnResize:true,fixLeftEdge:true,timeVisible:false},
   localization:{locale:"fr-FR",priceFormatter:fmtPrixFR},
   kineticScroll:{touch:true,mouse:false},
   handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
@@ -2521,7 +2521,7 @@ const figFormes=(pris,dates,t,focus,tel)=>{
   });
   return out;
 };
-/* Niveaux de Fibonacci : UNE étiquette par niveau, sur l'axe des prix (« 304,16 · 0,618 »).
+/* Fibonacci et S/R : UNE étiquette par niveau, sur l'axe des prix (« 304,16 · 0,618 », « S 89,90 »).
    `createPriceLine` en pose deux, le nom puis le prix, et la première couvrait les dernières
    bougies (relevé sur iPhone, BCP, 31/12/2026). */
 const texteFib=(ratio,prix)=>`${fmtPrixFR(ratio===0||ratio===1||prix<1000?prix:Math.round(prix))} · ${String(ratio).replace(".",",")}`;
@@ -2533,7 +2533,7 @@ const rangerEtiquettes=(ys,yCours,pas=18)=>{
   if(yCours!=null)pose(ordre.filter(i=>ys[i]<yCours).sort((a,b)=>ys[b]-ys[a]),-1);
   return out;
 };
-const creerEtiquettesFib=()=>{
+const creerEtiquettesAxe=()=>{
   let P=null,vues=[],liste=[],cours=null;
   const hauteurs=()=>{
     if(!P)return[];
@@ -2871,10 +2871,10 @@ const StockChart=({r})=>{
                 ligne({color:COUL.ichi,lineWidth:1.5,lineStyle:LW.LineStyle.Dashed},i=>ichiData.kijun[i])];
     // Figures, obliques, gaps : une primitive de série, posée vide.
     const dessins=creerDessins();
-    const etiqFib=creerEtiquettesFib();
+    const etiqAxe=creerEtiquettesAxe();
     if(typeof cs.attachPrimitive==="function"){try{cs.attachPrimitive(dessins);}catch(e){}}
-    if(typeof cs.attachPrimitive==="function"){try{cs.attachPrimitive(etiqFib);}catch(e){}}
-    series.current={cs,ma,bb,ichi,lignes:[],candles,curPrice,LW,dessins,etiqFib};
+    if(typeof cs.attachPrimitive==="function"){try{cs.attachPrimitive(etiqAxe);}catch(e){}}
+    series.current={cs,ma,bb,ichi,lignes:[],candles,curPrice,LW,dessins,etiqAxe};
 
     /* Légende PERMANENTE, comme TradingView : dernière séance par défaut,
        séance visée dès que le doigt ou la souris passe sur le graphique.
@@ -2925,7 +2925,7 @@ const StockChart=({r})=>{
     });
 
     // ── MACD ────────────────────────────────────────────────
-    const macdChart=LW.createChart(refMacd.current,{...optionsTV(LW,W,H.macd),timeScale:{borderColor:"#1a2540",rightOffset:TV_MARGE_DROITE,minBarSpacing:.1,fixLeftEdge:true,timeVisible:false,visible:false}});
+    const macdChart=LW.createChart(refMacd.current,{...optionsTV(LW,W,H.macd),timeScale:{borderColor:"#1a2540",rightOffset:TV_MARGE_DROITE,minBarSpacing:.1,lockVisibleTimeRangeOnResize:true,fixLeftEdge:true,timeVisible:false,visible:false}});
     chartMacd.current=macdChart;
     bandeSusp(macdChart);   // mêmes créneaux que le cadre principal : axes alignés
     macdChart.__s=macdChart.addLineSeries({color:"#4db8ff",lineWidth:1.5,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});
@@ -2954,7 +2954,6 @@ const StockChart=({r})=>{
 
     // Double-clic = revenir à la vue de départ (toutes les séances + la marge).
     const retour=()=>vueEntiere(main,nAxe);
-    series.current.retour=retour;
     refMain.current.addEventListener("dblclick",retour);
 
     // ── Responsive resize ───────────────────────────────────
@@ -2993,9 +2992,14 @@ const StockChart=({r})=>{
     ichi.forEach(s=>s.applyOptions({visible:!!showIchi}));
     x.lignes.forEach(l=>{try{cs.removePriceLine(l);}catch(e){}});
     x.lignes=[];
+    const etiq=[];   // S/R et FIB partagent les étiquettes de l'axe : aucune n'en couvre une autre
+    // « S 89,90 » sur l'axe ; contacts et dates sont dans la légende sous le graphique.
+    const srData=(showSR&&sr)||{sup:[],res:[]};
+    [["S",srData.sup],["R",srData.res]].forEach(([cote,l])=>l.forEach(L=>{
+      x.lignes.push(cs.createPriceLine({price:L.niveau,color:SR_COUL+"60",lineWidth:1,lineStyle:LW.LineStyle.Dashed,axisLabelVisible:false}));
+      etiq.push({prix:L.niveau,texte:`${cote} ${fmtPrixFR(L.niveau)}`,fond:SR_COUL});}));
     /* Fibonacci : le mouvement de la fenêtre affichée (`fibAuto`), ou l'ancrage
        choisi au clic (point 1 puis point 0, comme TradingView). */
-    const etiq=[];
     if(showFib){
       const a=fibAncres||fibAuto;
       if(a){
@@ -3009,21 +3013,14 @@ const StockChart=({r})=>{
         x.lignes.push(cs.createPriceLine({price:fibAttente,color:COUL.fib,lineWidth:1,lineStyle:LW.LineStyle.Solid,axisLabelVisible:false}));
         etiq.push({prix:fibAttente,texte:texteFib(1,fibAttente),fond:COUL.fib});}
     }
-    const cadre=chartMain.current,bas=chartMacd.current,vue=cadre&&cadre.timeScale().getVisibleLogicalRange();
-    if(x.etiqFib)x.etiqFib.poser(etiq,candles.length?candles[candles.length-1].y[3]:null);
-    /* L'axe des prix s'élargit avec ses étiquettes : la vue garde les mêmes séances (sinon la dernière
-       sort du cadre), et l'axe du MACD prend la même largeur (sinon les dates se décalent). */
+    const cadre=chartMain.current,bas=chartMacd.current;
+    if(x.etiqAxe)x.etiqAxe.poser(etiq,candles.length?candles[candles.length-1].y[3]:null);
+    /* L'axe des prix s'élargit avec ses étiquettes. `lockVisibleTimeRangeOnResize` garde les mêmes séances
+       (sinon les dernières sortent du cadre) ; l'axe du MACD prend la même largeur (sinon les dates se décalent). */
     let img=requestAnimationFrame(()=>{img=requestAnimationFrame(()=>{try{
       if(chartMain.current!==cadre||chartMacd.current!==bas)return;
       bas.priceScale("right").applyOptions({minimumWidth:cadre.priceScale("right").width()});
-      if(!x.posee){x.posee=true;x.retour&&x.retour();}   // graphique neuf : sa vue lue avant le premier dessin est fausse
-      else if(vue)cadre.timeScale().setVisibleLogicalRange(vue);
     }catch(e){}});});
-    // Titre court sur la ligne (« S 89,90 · 4× ») ; le détail daté est dans
-    // la légende sous le graphique — une infobulle ne s'ouvre pas au doigt.
-    const srData=(showSR&&sr)||{sup:[],res:[]};
-    srData.sup.forEach(L=>x.lignes.push(cs.createPriceLine({price:L.niveau,color:SR_COUL+"60",lineWidth:1,lineStyle:LW.LineStyle.Dashed,title:`S ${fmtPrixFR(L.niveau)} · ${L.contacts}×`})));
-    srData.res.forEach(L=>x.lignes.push(cs.createPriceLine({price:L.niveau,color:SR_COUL+"60",lineWidth:1,lineStyle:LW.LineStyle.Dashed,title:`R ${fmtPrixFR(L.niveau)} · ${L.contacts}×`})));
     return()=>cancelAnimationFrame(img);
   },[sym,period,liveCandles,etat,plein,showBB,showIchi,showSR,showFib,fibAncres,fibAuto,fibAttente,mas,sr]);
 

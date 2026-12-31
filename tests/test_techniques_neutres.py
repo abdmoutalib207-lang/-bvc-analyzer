@@ -191,7 +191,7 @@ def test_le_glossaire_definit_ce_que_disent_les_etiquettes():
 def _zones_graphique(src: str = SRC) -> dict[str, str]:
     return {
         "légende datée S/R": _bloc("const LegendeSR=", "/* ── FIG · TEND · GAP", src),
-        "lignes S/R tracées": _bloc("srData.sup.forEach(", "},[sym,period", src),
+        "lignes S/R tracées": _bloc("const srData=(showSR&&sr)", "if(showFib){", src),
         "bouton S/R": _bloc("<Btn on={showSR}", "</Btn>", src),
         # Le vert et le rouge des trous de cotation, sens d'un saut de cours, viennent après.
         "légende des tracés": _bloc("const LegendeCalques=", "{on.gap&&<span", src),
@@ -233,8 +233,8 @@ def test_le_controle_voit_le_graphique_d_avant(cas):
 
 def test_supports_et_resistances_restent_distingues_par_le_mot():
     z = _zones_graphique()
-    assert "title:`S ${fmtPrixFR(L.niveau)}" in z["lignes S/R tracées"]
-    assert "title:`R ${fmtPrixFR(L.niveau)}" in z["lignes S/R tracées"]
+    assert '[["S",srData.sup],["R",srData.res]]' in z["lignes S/R tracées"]
+    assert "texte:`${cote} ${fmtPrixFR(L.niveau)}`" in z["lignes S/R tracées"]
     assert '["Résistance",SR_COUL,L]' in z["légende datée S/R"]
     assert '["Support",SR_COUL,L]' in z["légende datée S/R"]
     c = re.search(r'const SR_COUL="(#[0-9a-f]{6})";', SRC).group(1)

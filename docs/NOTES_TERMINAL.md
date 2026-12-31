@@ -413,8 +413,7 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 
 - `createPriceLine` pose deux étiquettes, le nom sur les bougies puis le prix sur l'axe. FIB n'en garde qu'une, sur
   l'axe : « 304,16 · 0,618 » (`creerEtiquettesFib`). Aucune ne couvre celle du cours ni sa voisine (`rangerEtiquettes`).
-- L'axe s'élargit : la vue garde ses séances et l'axe du MACD prend la même largeur. ⚠️ Sur un graphique neuf, la vue
-  lue avant le premier dessin est fausse (TOUT revenait à trois mois) : passer par `retour`.
+- L'axe s'élargit : `lockVisibleTimeRangeOnResize` garde les séances affichées, et l'axe du MACD prend la même largeur.
 - `minBarSpacing` à 0,1 : sans lui, TOUT coupait les séances les plus anciennes sur téléphone.
 - Garde : `tests/test_etiquettes_fibonacci.py`.
 
@@ -425,3 +424,13 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 - La droite est hors de la période affichée : le bouton reste, la légende invite à élargir. Fichier illisible : le bouton
   reste aussi, et la légende dit la panne.
 - TEND allumé puis passage à un titre sans droite : le calque se tait (`showTend`), sans légende orpheline.
+
+## § 20 — Une étiquette par niveau de S/R (31/12/2026)
+
+- S/R est allumé à l'ouverture : son nom, posé sur les bougies, cachait les dernières. Il passe sur l'axe, « S 253,16 »,
+  dans la même liste que FIB (`creerEtiquettesAxe`) : allumés ensemble, ils s'écartent. Les contacts restent dans la
+  légende datée.
+- ⚠️ L'élargissement de l'axe faisait sortir les séances récentes du cadre, S/R ou non : Maroc Telecom en TOUT perdait
+  les 25 dernières. L'option de la bibliothèque `lockVisibleTimeRangeOnResize` règle tous les cas et remplace le
+  rattrapage écrit pour FIB. → Chercher l'option native avant d'écrire un rattrapage.
+- Garde : `tests/test_etiquettes_fibonacci.py`.

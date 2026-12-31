@@ -1,4 +1,4 @@
-"""FIB : une seule étiquette par niveau, sur l'axe des prix (relevé sur iPhone, BCP, 31/12/2026)."""
+"""FIB et S/R : une seule étiquette par niveau, sur l'axe des prix (relevé sur iPhone, BCP, 31/12/2026)."""
 import json
 import re
 import subprocess
@@ -9,7 +9,7 @@ SRC = (Path(__file__).resolve().parents[1] / "terminal.src.html").read_text(enco
 
 def _node(expr):
     fmt = re.search(r"const fmtPrixFR=.*", SRC)[0]
-    bloc = SRC[SRC.index("const texteFib="):SRC.index("const creerEtiquettesFib=")]
+    bloc = SRC[SRC.index("const texteFib="):SRC.index("const creerEtiquettesAxe=")]
     out = subprocess.run(["node", "-e", f"{fmt}\n{bloc}\nconsole.log(JSON.stringify({expr}))"],
                          capture_output=True, text=True, check=True, timeout=30).stdout
     return json.loads(out)
@@ -17,11 +17,21 @@ def _node(expr):
 
 def test_le_calque_fib_ne_pose_aucune_etiquette_double():
     i = SRC.index("    if(showFib){")
-    bloc = SRC[i:SRC.index("x.etiqFib.poser(etiq", i)]
+    bloc = SRC[i:SRC.index("x.etiqAxe.poser(etiq", i)]
     lignes = re.findall(r"createPriceLine\(\{[^}]*\}", bloc)
     assert len(lignes) == 2
     assert all("axisLabelVisible:false" in l and "title" not in l for l in lignes)
     assert bloc.count("etiq.push(") == 2      # les niveaux, et le point 1 posé au doigt
+
+
+def test_le_calque_sr_ne_pose_aucune_etiquette_double():
+    """S/R est allumé à l'ouverture : son nom couvrait les dernières bougies de toutes les fiches."""
+    bloc = SRC[SRC.index("const srData=(showSR&&sr)"):SRC.index("    if(showFib){")]
+    assert '[["S",srData.sup],["R",srData.res]]' in bloc
+    assert bloc.count("createPriceLine(") == bloc.count("axisLabelVisible:false") == 1 and "title" not in bloc
+    assert "etiq.push({prix:L.niveau,texte:`${cote} ${fmtPrixFR(L.niveau)}`,fond:SR_COUL})" in bloc
+    # Même liste que FIB : allumés ensemble, leurs étiquettes s'écartent. Plus aucun titre posé sur les bougies.
+    assert SRC.count("x.etiqAxe.poser(etiq") == 1 and not re.search(r"createPriceLine\(\{[^}]*title:", SRC)
 
 
 def test_texte_prix_puis_niveau():
@@ -42,6 +52,7 @@ def test_aucune_etiquette_ne_couvre_celle_du_cours_ni_sa_voisine():
 
 
 def test_la_vue_garde_ses_seances_quand_l_axe_s_elargit():
-    assert "series.current.retour=retour;" in SRC
+    """Sans le verrou, Maroc Telecom en TOUT perdait ses 25 dernières séances (mesuré le 31/12/2026)."""
+    assert SRC.count("minBarSpacing:.1,lockVisibleTimeRangeOnResize:true") == 2      # le cours et le MACD
     assert 'bas.priceScale("right").applyOptions({minimumWidth:cadre.priceScale("right").width()})' in SRC
     assert SRC.count("minBarSpacing:.1") == 2   # TOUT tient sur un téléphone

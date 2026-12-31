@@ -3521,6 +3521,7 @@ const optionsTV = (LW, w, h) => ({
     borderColor: "#1a2540",
     rightOffset: TV_MARGE_DROITE,
     minBarSpacing: .1,
+    lockVisibleTimeRangeOnResize: true,
     fixLeftEdge: true,
     timeVisible: false
   },
@@ -4338,7 +4339,7 @@ const rangerEtiquettes = (ys, yCours, pas = 18) => {
   if (yCours != null) pose(ordre.filter(i => ys[i] < yCours).sort((a, b) => ys[b] - ys[a]), -1);
   return out;
 };
-const creerEtiquettesFib = () => {
+const creerEtiquettesAxe = () => {
   let P = null,
     vues = [],
     liste = [],
@@ -5119,7 +5120,7 @@ const StockChart = ({
       lineStyle: LW.LineStyle.Dashed
     }, i => ichiData.kijun[i])];
     const dessins = creerDessins();
-    const etiqFib = creerEtiquettesFib();
+    const etiqAxe = creerEtiquettesAxe();
     if (typeof cs.attachPrimitive === "function") {
       try {
         cs.attachPrimitive(dessins);
@@ -5127,7 +5128,7 @@ const StockChart = ({
     }
     if (typeof cs.attachPrimitive === "function") {
       try {
-        cs.attachPrimitive(etiqFib);
+        cs.attachPrimitive(etiqAxe);
       } catch (e) {}
     }
     series.current = {
@@ -5140,7 +5141,7 @@ const StockChart = ({
       curPrice,
       LW,
       dessins,
-      etiqFib
+      etiqAxe
     };
     const legende = i => {
       if (!refTooltip.current) return;
@@ -5197,6 +5198,7 @@ const StockChart = ({
         borderColor: "#1a2540",
         rightOffset: TV_MARGE_DROITE,
         minBarSpacing: .1,
+        lockVisibleTimeRangeOnResize: true,
         fixLeftEdge: true,
         timeVisible: false,
         visible: false
@@ -5252,7 +5254,6 @@ const StockChart = ({
     });
     vueEntiere(main, nAxe);
     const retour = () => vueEntiere(main, nAxe);
-    series.current.retour = retour;
     refMain.current.addEventListener("dblclick", retour);
     const ro = new ResizeObserver(([e]) => {
       const w = Math.floor(e.contentRect.width);
@@ -5307,6 +5308,24 @@ const StockChart = ({
     });
     x.lignes = [];
     const etiq = [];
+    const srData = showSR && sr || {
+      sup: [],
+      res: []
+    };
+    [["S", srData.sup], ["R", srData.res]].forEach(([cote, l]) => l.forEach(L => {
+      x.lignes.push(cs.createPriceLine({
+        price: L.niveau,
+        color: SR_COUL + "60",
+        lineWidth: 1,
+        lineStyle: LW.LineStyle.Dashed,
+        axisLabelVisible: false
+      }));
+      etiq.push({
+        prix: L.niveau,
+        texte: `${cote} ${fmtPrixFR(L.niveau)}`,
+        fond: SR_COUL
+      });
+    }));
     if (showFib) {
       const a = fibAncres || fibAuto;
       if (a) {
@@ -5343,9 +5362,8 @@ const StockChart = ({
       }
     }
     const cadre = chartMain.current,
-      bas = chartMacd.current,
-      vue = cadre && cadre.timeScale().getVisibleLogicalRange();
-    if (x.etiqFib) x.etiqFib.poser(etiq, candles.length ? candles[candles.length - 1].y[3] : null);
+      bas = chartMacd.current;
+    if (x.etiqAxe) x.etiqAxe.poser(etiq, candles.length ? candles[candles.length - 1].y[3] : null);
     let img = requestAnimationFrame(() => {
       img = requestAnimationFrame(() => {
         try {
@@ -5353,31 +5371,9 @@ const StockChart = ({
           bas.priceScale("right").applyOptions({
             minimumWidth: cadre.priceScale("right").width()
           });
-          if (!x.posee) {
-            x.posee = true;
-            x.retour && x.retour();
-          } else if (vue) cadre.timeScale().setVisibleLogicalRange(vue);
         } catch (e) {}
       });
     });
-    const srData = showSR && sr || {
-      sup: [],
-      res: []
-    };
-    srData.sup.forEach(L => x.lignes.push(cs.createPriceLine({
-      price: L.niveau,
-      color: SR_COUL + "60",
-      lineWidth: 1,
-      lineStyle: LW.LineStyle.Dashed,
-      title: `S ${fmtPrixFR(L.niveau)} · ${L.contacts}×`
-    })));
-    srData.res.forEach(L => x.lignes.push(cs.createPriceLine({
-      price: L.niveau,
-      color: SR_COUL + "60",
-      lineWidth: 1,
-      lineStyle: LW.LineStyle.Dashed,
-      title: `R ${fmtPrixFR(L.niveau)} · ${L.contacts}×`
-    })));
     return () => cancelAnimationFrame(img);
   }, [sym, period, liveCandles, etat, plein, showBB, showIchi, showSR, showFib, fibAncres, fibAuto, fibAttente, mas, sr]);
   useEffect(() => {

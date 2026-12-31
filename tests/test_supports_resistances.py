@@ -291,8 +291,6 @@ def test_la_legende_marque_un_niveau_proche_du_cours():
          "roles": [{"role": "support", "n": 2, "premier": 31 * JOUR, "dernier": 35 * JOUR}]}
     assert _suite(L, True, False) == (
         " · proche — 2 contacts du 01/02 au 05/02 : 2 par-dessus (tenu 2)")
-    # L'étiquette sur l'axe reste courte : pas de mention.
-    assert "proche" not in "title:`S ${fmtPrixFR(L.niveau)} · ${L.contacts}×`"
 
 
 def test_l_atr_est_la_moyenne_des_14_dernieres_etendues_vraies():
@@ -384,9 +382,8 @@ def test_legende_d_une_inversion_vers_le_role_oppose_a_la_position():
         " — 3 contacts : support jusqu'au 09/01 (2, tenu 2), résistance depuis (1)")
 
 
-def test_titre_court_sur_la_ligne_et_legende_datee():
-    assert "title:`S ${fmtPrixFR(L.niveau)} · ${L.contacts}×`" in SRC
-    assert "title:`R ${fmtPrixFR(L.niveau)} · ${L.contacts}×`" in SRC
+def test_etiquette_courte_sur_l_axe_et_legende_datee():
+    assert '[["S",srData.sup],["R",srData.res]]' in SRC and "texte:`${cote} ${fmtPrixFR(L.niveau)}`" in SRC
     leg = _bloc(SRC, "const LegendeSR=(")
     suite = _instruction(SRC, "const srSuite=")
     assert "srSuite(L,nom===\"Support\",an)" in leg

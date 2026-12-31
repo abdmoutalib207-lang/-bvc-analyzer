@@ -79,3 +79,4 @@
 | 31/12/2026 | « Lance lot 6 et alarme » (lot 6) | bloc technique : phrase de synthèse, bulle au toucher pour chaque calque, une couleur par calque, calques rares, stochastique et pivots repliés ; Score BVC non touché | PR #525 |
 | 31/12/2026 | « lorsque je clique sur fibo deux mesures s'affiche, il faut réparer ça » | FIB : une seule étiquette par niveau, prix et niveau, sur l'axe ; calcul des niveaux inchangé | PR #527 |
 | 31/12/2026 | « Prépare la PR TEND » (« sur TEND, je veux savoir si ça sert à quelque chose ») | le bouton TEND n'apparaît que sur les titres qui ont au moins une droite publiée ; calcul des droites inchangé | PR #529 |
+| 31/12/2026 | « Prépare la PR S/R » | S/R : une seule étiquette par niveau, sur l'axe, écartée de celles de FIB et du cours ; dernières séances toujours visibles ; calcul des niveaux inchangé | PR #530 |
