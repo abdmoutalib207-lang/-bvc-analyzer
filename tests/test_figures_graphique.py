@@ -124,7 +124,7 @@ def test_l_infobulle_fig_nomme_les_figures_en_toutes_lettres():
 
 def test_les_trois_boutons_sont_eteints_a_l_ouverture():
     chart = _stockchart(_source())
-    for v in ("showFig", "showTend", "showGap"):
+    for v in ("showFig", "veutTend", "showGap"):
         assert re.search(r"const \[" + v + r",set\w+\]=useState\(false\);", chart), v
 
 
@@ -136,11 +136,13 @@ def test_le_fichier_des_figures_n_est_lu_qu_au_premier_clic():
     assert src.count('fetch("datasets/figures_publiees.json') == 1
     charge = re.search(r"const chargerFigures=\(\)=>FIG_PUB_P\|\|\(FIG_PUB_P=fetch\(\"datasets/figures_publiees\.json", src)
     assert charge, "chargerFigures doit mémoriser sa promesse (un seul téléchargement)"
-    # chargerFigures() n'est appelé QUE dans le gestionnaire de clic.
+    # Un seul appel, dans lireFigures : au clic sur un bouton, ou à l'ouverture de « + CALQUES ».
     appels = [m.start() for m in re.finditer(r"chargerFigures\(\)\.", src)]
     assert len(appels) == 1, appels
-    bascule = _entre(src, "const basculeFig=set=>{", "\n  };")
-    assert "chargerFigures()" in bascule
+    assert "chargerFigures()" in _entre(src, "const lireFigures=()=>{", "\n  };")
+    assert "const basculeFig=set=>{set(v=>!v);lireFigures();};" in src
+    assert "if(raresVus&&!figPub&&figEtat===null)lireFigures();},[raresVus]);" in src
+    assert len(re.findall(r"lireFigures\(\)", src)) == 2
     # Et le gestionnaire n'est branché que sur les trois boutons.
     assert len(re.findall(r"basculeFig\(", _stockchart(src))) == 3
 
@@ -151,6 +153,21 @@ def test_le_chargement_garde_le_meme_chemin_relatif_que_les_autres_jeux():
     # cache rompu par la version de data.json (09/11/2026, plus à l'heure).
     assert 'fetch("datasets/frequences_publiees.json?t="+vpub())' in src
     assert 'fetch("datasets/figures_publiees.json?t="+vpub())' in src
+
+
+def test_tend_n_a_de_bouton_que_sur_un_titre_qui_a_une_droite():
+    """31/12/2026 : le bouton était vide sur 79 titres sur 83. L'expression du terminal est jouée sur le fichier publié."""
+    chart = _stockchart(_source())
+    regle = re.search(r"const tendDispo=(.+);\n", chart).group(1)
+    assert "{tendDispo&&<Btn on={showTend}" in chart and "const showTend=veutTend&&tendDispo;" in chart
+    pub = json.loads(FIGS.read_text(encoding="utf-8"))
+    code = (f"const f=(figPub,sym,veutTend,figEtat)=>{regle};"
+            f"const P=JSON.parse(require('fs').readFileSync({json.dumps(str(FIGS))},'utf8'));"
+            "console.log(JSON.stringify({t:Object.keys(P.titres).filter(s=>f(P,s,true,'ok')),"
+            "inconnu:f(P,'ABSENT',true,'ok'),attente:f(null,'ATW',false,'chargement'),panne:f(null,'ATW',false,'erreur')}))")
+    lu = json.loads(subprocess.run(["node", "-e", code], capture_output=True, text=True, check=True).stdout)
+    assert sorted(lu["t"]) == sorted(s for s, t in pub["titres"].items() if t.get("lignes"))
+    assert lu["inconnu"] is False and lu["attente"] is False and lu["panne"] is True
 
 
 # ── 3. Vision produit : ce que les phrases disent, et ne disent pas ──────────

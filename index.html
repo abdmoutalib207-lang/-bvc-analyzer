@@ -4746,7 +4746,7 @@ const StockChart = ({
   const [showSR, setShowSR] = useState(true);
   const [showFib, setShowFib] = useState(false);
   const [showFig, setShowFig] = useState(false);
-  const [showTend, setShowTend] = useState(false);
+  const [veutTend, setShowTend] = useState(false);
   const [rares, setRares] = useState(false);
   const [showGap, setShowGap] = useState(false);
   const [figPub, setFigPub] = useState(FIG_PUB);
@@ -4765,8 +4765,7 @@ const StockChart = ({
     return !v;
   });
   const [figFocus, setFigFocus] = useState(null);
-  const basculeFig = set => {
-    set(v => !v);
+  const lireFigures = () => {
     if (FIG_PUB) {
       setFigPub(FIG_PUB);
       setFigEtat("ok");
@@ -4779,6 +4778,10 @@ const StockChart = ({
         setFigEtat("ok");
       } else setFigEtat("erreur");
     });
+  };
+  const basculeFig = set => {
+    set(v => !v);
+    lireFigures();
   };
   const [fibAncres, setFibAncres] = useState(null);
   const [fibAttente, setFibAttente] = useState(null);
@@ -5380,6 +5383,8 @@ const StockChart = ({
   useEffect(() => {
     setFigFocus(null);
   }, [sym, period]);
+  const tendDispo = figPub ? (((figPub.titres || {})[sym] || {}).lignes || []).length > 0 : veutTend || figEtat === "erreur";
+  const showTend = veutTend && tendDispo;
   const figVue = useMemo(() => {
     if (!(showFig || showTend || showGap) || !figPub || etat !== "ok" || !liveCandles || !liveCandles.length) return null;
     const dates = axe.length ? axe : liveCandles.map(c => toDate(c.x));
@@ -5457,6 +5462,9 @@ const StockChart = ({
     MACD: true
   };
   const raresVus = rares || showIchi || showFib || showFig || showTend || showGap;
+  useEffect(() => {
+    if (raresVus && !figPub && figEtat === null) lireFigures();
+  }, [raresVus]);
   const muets = etat === "ok" ? vides.filter(v => allume[v.nom]) : [];
   const corps = React.createElement("div", null, React.createElement("div", {
     className: "barre-graphe",
@@ -5541,7 +5549,7 @@ const StockChart = ({
     c: COUL.fig,
     titre: "Figures chartistes \u2014 \xE9paule-t\xEAte-\xE9paule (ETE) et ETE invers\xE9e, double creux (2C), double sommet (2S), triangles, tasse avec anse, rebonds de Fibonacci : motifs constat\xE9s sur les 60 derni\xE8res s\xE9ances \xE9chang\xE9es, avec leurs dates. D\xE9tail et fr\xE9quences pass\xE9es sous le graphique.",
     onClick: () => basculeFig(setShowFig)
-  }, "FIG"), React.createElement(Btn, {
+  }, "FIG"), tendDispo && React.createElement(Btn, {
     on: showTend,
     c: COUL.tend,
     titre: "Lignes de tendance \u2014 obliques (droite par deux sommets descendants, ou deux creux montants) et canaux ascendants (la droite et sa parall\xE8le), prolong\xE9es jusqu'\xE0 la derni\xE8re s\xE9ance. D\xE9tail dat\xE9 sous le graphique.",
@@ -14112,7 +14120,7 @@ const Guide = ({
     titre: "FIG \u2014 figures chartistes du graphique"
   }, "Motifs relev\xE9s sur les cl\xF4tures des 60 derni\xE8res s\xE9ances \xE9chang\xE9es, r\xE8gles fix\xE9es avant toute mesure. Un sommet ou un creux est un retournement d'au moins 6 %, et n'existe qu'\xE0 sa date de ", React.createElement(T, null, "confirmation"), ". ", React.createElement(T, null, "Double creux (2C) / double sommet (2S)"), " : deux creux (sommets) \xE0 moins de 3 % l'un de l'autre, 15 \xE0 120 s\xE9ances d'\xE9cart, s\xE9par\xE9s d'au moins 8 %. ", React.createElement(T, null, "ETE / ETE invers\xE9e"), " : cinq pivots, \xE9paules \xE0 moins de 5 %, t\xEAte au-del\xE0 d'au moins 3 %. ", React.createElement(T, null, "Triangles"), " : quatre pivots altern\xE9s, c\xF4t\xE9 plat \xE0 2 %, c\xF4t\xE9 inclin\xE9 d'au moins 3 %. ", React.createElement(T, null, "Tasse avec anse"), " : creux de 12 \xE0 40 %. ", React.createElement(T, null, "Fibonacci"), " : rebond entre 38,2 et 61,8 % d'une hausse d'au moins 20 %. La silhouette relie les pivots \u2014 pour un triangle, ses deux bornes ; la ligne de cou est en pointill\xE9s, sur l'\xE9tendue de sa figure, et une croix marque la cassure. Une figure ou une droite s'arr\xEAte \xE0 sa cassure, son invalidation ou son expiration ; seule une figure arm\xE9e se prolonge jusqu'\xE0 la derni\xE8re s\xE9ance. Les figures invalid\xE9es ou expir\xE9es sont trac\xE9es en p\xE2le (\xAB Masquer les figures pass\xE9es \xBB dans la l\xE9gende) ; ETE, ETE invers\xE9e et doubles creux ou sommets portent une ligne de cou en trait plein et une aire translucide, sans aucune projection de cours ; un clic sur une ligne de la l\xE9gende met sa figure en \xE9vidence. ", React.createElement(T, null, "Arm\xE9e"), " : form\xE9e, pas encore cass\xE9e ; ", React.createElement(T, null, "cassure"), " : cl\xF4ture au-del\xE0 de la ligne de cou ; ", React.createElement(T, null, "invalid\xE9e"), " : cl\xF4ture au-del\xE0 du niveau d'invalidation avant ; ", React.createElement(T, null, "expir\xE9e"), " : 40 s\xE9ances sans cassure (60 pour la tasse). Vert, rouge, violet : sens que le manuel pr\xEAte au motif \u2014 un nom, pas une annonce. ", React.createElement(T, null, "La fr\xE9quence"), " : sur N cas pass\xE9s (2023-2026), la part qui a fait mieux (motif haussier) ou moins bien (baissier) que le MASI 20 s\xE9ances apr\xE8s la cassure, frais de 2 % d'aller-retour ", React.createElement(T, null, "non d\xE9duits"), ". Une figure arm\xE9e n'a pas de fr\xE9quence propre : le chiffre d\xE9crit les cas o\xF9 la cassure a eu lieu. Sous 30 cas : \xAB \xE9chantillon insuffisant \xBB, aucun pourcentage."), React.createElement(L, {
     titre: "TEND \u2014 obliques et canaux"
-  }, "M\xEAmes sommets et creux que FIG. ", React.createElement(T, null, "Oblique descendante"), " : la droite qui joint deux sommets descendants \xE9cart\xE9s de 20 \xE0 250 s\xE9ances, prolong\xE9e jusqu'\xE0 la derni\xE8re s\xE9ance ; cass\xE9e \xE0 la premi\xE8re cl\xF4ture au-dessus. ", React.createElement(T, null, "Oblique ascendante"), " : deux creux montants, cass\xE9e \xE0 la premi\xE8re cl\xF4ture en dessous. ", React.createElement(T, null, "Canal ascendant"), " : support par deux creux montants, parall\xE8le par le sommet qui les s\xE9pare (pointill\xE9s) ; rebond = retour \xE0 moins de 2 % du support puis cl\xF4ture 3 % au-dessus ; sortie par le bas = cl\xF4ture 2 % sous le support. Fr\xE9quence : m\xEAme lecture que FIG \u2014 apr\xE8s une cassure ou un rebond pass\xE9, frais non d\xE9duits, rien sous 30 cas."), React.createElement(L, {
+  }, "Le bouton n'appara\xEEt que sur les titres qui ont au moins une droite. M\xEAmes sommets et creux que FIG. ", React.createElement(T, null, "Oblique descendante"), " : la droite qui joint deux sommets descendants \xE9cart\xE9s de 20 \xE0 250 s\xE9ances, prolong\xE9e jusqu'\xE0 la derni\xE8re s\xE9ance ; cass\xE9e \xE0 la premi\xE8re cl\xF4ture au-dessus. ", React.createElement(T, null, "Oblique ascendante"), " : deux creux montants, cass\xE9e \xE0 la premi\xE8re cl\xF4ture en dessous. ", React.createElement(T, null, "Canal ascendant"), " : support par deux creux montants, parall\xE8le par le sommet qui les s\xE9pare (pointill\xE9s) ; rebond = retour \xE0 moins de 2 % du support puis cl\xF4ture 3 % au-dessus ; sortie par le bas = cl\xF4ture 2 % sous le support. Fr\xE9quence : m\xEAme lecture que FIG \u2014 apr\xE8s une cassure ou un rebond pass\xE9, frais non d\xE9duits, rien sous 30 cas."), React.createElement(L, {
     titre: "GAP \u2014 trous de cotation"
   }, "Une s\xE9ance dont le plus bas d\xE9passe d'au moins 1 % le plus haut de la veille (gap haussier), ou l'inverse (baissier) ; seules les s\xE9ances \xE0 extr\xEAmes r\xE9els comptent, et jamais un \xE9cart de plus de 10 % de la cl\xF4ture de la veille. La zone hachur\xE9e s'\xE9tend du plus haut de la veille au plus bas du jour du gap et s'arr\xEAte \xE0 son ", React.createElement(T, null, "comblement"), " : la zone enti\xE8rement travers\xE9e. ", React.createElement(T, null, "Partiellement combl\xE9"), " : le cours est revenu dans la zone sans la traverser. Fr\xE9quence : la part des gaps pass\xE9s combl\xE9s en 20 s\xE9ances au plus ; pour un gap ouvert depuis 20 s\xE9ances ou davantage, la part combl\xE9e dans les 60 s\xE9ances suivant l'ouverture ; \xE0 60 s\xE9ances et au-del\xE0, aucun taux : c'est hors de l'horizon mesur\xE9. Un fait de march\xE9, aucun achat suppos\xE9 ; rien sous 30 cas."));
 };
