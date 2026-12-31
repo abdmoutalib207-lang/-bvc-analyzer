@@ -266,6 +266,18 @@ def comptes_par_nature(classes: list[dict]) -> dict:
 METRIQUES_REQUISES = ("chiffre_affaires", "resultat_net_part_groupe")
 
 
+def _lue(donnees: dict, m: str) -> bool:
+    """La grandeur est-elle relevée ? Une société en comptes sociaux n'a pas de part du
+    groupe (« sans objet ») : son résultat net en tient lieu (Cartier Saada, 31/12/2026)."""
+    c = donnees.get(m)
+    if not isinstance(c, dict):
+        return False
+    if c.get("valeur_mdh") is not None:
+        return True
+    return (m == "resultat_net_part_groupe" and str(c.get("raison_null") or "").startswith("sans objet")
+            and (donnees.get("resultat_net_ensemble") or {}).get("valeur_mdh") is not None)
+
+
 def charger_integres(dossier: Path | None = None) -> dict:
     """{ticker: {périodes}} des `datasets/etats_financiers/<TICKER>.json`.
 
@@ -282,8 +294,7 @@ def charger_integres(dossier: Path | None = None) -> dict:
             periodes = set()
             for k, p in (d.get("periodes") or {}).items():
                 donnees = p.get("donnees") or {}
-                if all(isinstance(donnees.get(m), dict) and donnees[m].get("valeur_mdh") is not None
-                       for m in METRIQUES_REQUISES):
+                if all(_lue(donnees, m) for m in METRIQUES_REQUISES):
                     periodes.add(k)
             out[d.get("ticker") or f.stem] = periodes
         except (OSError, ValueError, AttributeError) as ex:
@@ -292,9 +303,10 @@ def charger_integres(dossier: Path | None = None) -> dict:
 
 
 def _cle_etats(periode: str) -> str | None:
-    """Clé `etats_financiers` d'une période : S1-2025 -> H1-2025 ; FY2025 inchangé."""
+    """Clé `etats_financiers` d'une période : S1-2025 -> H1-2025 ; FY2025 inchangé.
+    Exercice à cheval : S1-2026/2027 (avril à septembre 2026) -> H1-2026."""
     if periode.startswith("S1-"):
-        return "H1-" + periode[3:]
+        return "H1-" + periode[3:].split("/")[0]
     return periode if periode.startswith("FY") else None
 
 

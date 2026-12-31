@@ -1987,7 +1987,42 @@ _STK_S1_26 = {"source": "Stokvis_NA_S1_26.pdf", "url": "https://www.ammc.ma/site
               "sha256": "686668d07b1e9773d964fab67f26bad4c1114c3eb9a6c4f4719bcaef73060a92", "pages": [3]}
 _STR_S1_26 = {"source": "Stroc_industrie_S1_26.pdf", "url": "https://www.ammc.ma/sites/default/files/Stroc_industrie_S1_26.pdf",
               "sha256": "af7310ce400370633401cc3ea57da2276898ac9be0a72f0adc2e9c3defb75774"}
+_CAR_S1_26 = {"source": "cartier-saada-communication-financiere-resultats-semestriels-au-30092026-145745.pdf",
+              "url": "https://www.ammc.ma/sites/default/files/cartier-saada-communication-financiere-resultats-semestriels-au-30092026-145745.pdf",
+              "sha256": "850e661f4ce62b26a0371e19f38984ced72663cc4f6fbaca4e7dc30ee309f360", "date": "2026-09-30"}
 FAITS_SOCIETE: dict = {
+    # Cartier Saada, 31/12/2026 : l'attestation (pages en image, lues à l'écran) ne conclut pas. Un lecteur
+    # doit le savoir avant de lire la perte, les fonds propres ou le P/B qui en découle.
+    "CAR": [
+        {**_CAR_S1_26, "cle": "reserve_cac", "pages": [6, 7],
+         "titre": "Comptes au 30/09/2026 : les commissaires aux comptes n'ont pas pu conclure",
+         "texte": "Ils écrivent, le 28/12/2026 : « nous n'avons pas pu réunir tous les éléments probants nécessaires pour "
+                  "formuler une conclusion ». Documents reçus « provisoires et non exhaustifs » ; pas de quoi valider la "
+                  "valeur des stocks (75,3 MDH bruts) et leur dépréciation, ni « l'exhaustivité du chiffre d'affaires ».",
+         "citations": ["nous n'avons pas pu réunir tous les éléments probants nécessaires pour formuler une conclusion sur "
+                       "les comptes de la société CARTIER SAADA S.A arrêtés au 30/09/2026",
+                       "les documents comptables mis à notre disposition étaient provisoires et non exhaustifs",
+                       "stocks figurant à l'actif du bilan provisoire reçu pour un montant de : 75 310 976,29 MAD",
+                       "Nous n'avons pas obtenu l'état commercial détaillé […] qui permet de valider par des procédures "
+                       "alternatives l'exhaustivité du chiffre d'affaires ainsi que le cut-off (séparation des exercices)"]},
+        {**_CAR_S1_26, "cle": "fonds_propres", "fonds_propres_mdh": 78.491, "pages": [1, 2, 4],
+         "titre": "Perte de 88,6 MDH en six mois ; fonds propres à 78,5 MDH au 30/09/2026",
+         "texte": "Les fonds propres étaient de 167,1 MDH au 31/03/2026. Ceux du 30/09/2026 comprennent 115,1 MDH de "
+                  "réévaluation des terrains, qui n'est pas du bénéfice. La société attribue surtout la perte d'exploitation "
+                  "(83,1 MDH) à « l'assainissement du bilan, en particulier des stocks ».",
+         "citations": ["TOTAL DES CAPITAUX PROPRES ( a ) 78 491 175,83 167 108 094,68",
+                       "Ecarts de reévaluation 115 122 500,00", "RESULTAT NET ( XI - XII ) 0,00 0,00 -88 616 918,85 1 450 326,99",
+                       "rapport financier semestriel de la société, p.2 (sha256 "
+                       "dbadcc114bacc80f09893676e113e8ecc31f76022faa956f4fb2811b88b45998) : « Cette évolution provient "
+                       "principalement de l'assainissement du bilan, en particulier des stocks »"]},
+        {**_CAR_S1_26, "cle": "continuite", "pages": [7],
+         "titre": "Continuité d'exploitation : « des décisions s'imposent », écrivent les commissaires",
+         "texte": "Ils relèvent un cumul de pertes de 114,3 MDH (exercice clos le 31/03/2026 et semestre suivant) et, vu la "
+                  "situation financière, écrivent que « des décisions s'imposent concernant la continuité d'exploitation "
+                  "de la société ».",
+         "citations": ["un cumul de pertes de : 114 259 289,90 MAD, ainsi que de la situation financière de la société, des "
+                       "décisions s'imposent concernant la continuité d'exploitation de la société"]},
+    ],
     # Stroc Industrie, 28/12/2026 : même silence que Stokvis (« À savoir · rien de particulier »), alors que
     # le relevé porte ces trois faits. Comptes de la société seule : elle ne publie pas de consolidé.
     "STR": [

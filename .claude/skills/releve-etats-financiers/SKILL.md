@@ -179,6 +179,8 @@ valeur, PUIS seulement comparer.
 | (24/12) Montant du semestre égal à celui de la clôture précédente (Lesieur S1 2023 : -1 094) | erreur probable de l'émetteur : garder l'imprimé, poser une réserve |
 | (24/12/2026) Total absent du bilan (part du groupe, primes émises, minoritaires) : tentation d'additionner les lignes | chercher le total au tableau de variation des capitaux propres, à l'état des soldes de gestion, au communiqué ; introuvable = cellule vide avec raison, **jamais une addition publiée** |
 | (24/12/2026) « Part du groupe » du tableau de variation qui ne vaut pas la somme du bilan (BCP : fonds spéciaux de garantie compris) | publier le total imprimé, dire en note ce qu'il comprend ; la base des ratios est dite à part |
+| (31/12/2026) Attestation des commissaires aux comptes en image, qui ne conclut pas (Cartier Saada S1 2026/27) | la rendre et relire TOUS ses points numérotés : le 6e, omis à la première lecture, touchait le chiffre d'affaires ; inscrire le fait dans `FAITS_SOCIETE` (`bvc_config.py`), avec les mots de la pièce |
+| (31/12/2026) Montant négatif dont `valeur_source` perd le signe alors que la citation le porte | recopier le signe imprimé ; contrôler tout le dossier dès qu'un cas apparaît |
 
 ## 3. Contre-vérification (verificateur-finance)
 
