@@ -44,7 +44,8 @@ def _entre(debut, fin):
 FONCTIONS = (_entre("function calcMA(", "/* ⚠️ CONVENTION TRADINGVIEW")
              + _entre("// Même amorce que le moteur", "/* Note : docs/NOTES_TERMINAL.md § 1")
              + _entre("const JOURS_PERIODE=", "async function fetchChart("))
-DESSIN = _entre("const tout=serie.tout.filter", "const lwData=")
+DESSIN = (_entre("const neuve=((r._meta", "\n") + "\n"
+          + _entre("const tout=serie.tout.filter", "const lwData="))
 
 
 def _node(script, entree):

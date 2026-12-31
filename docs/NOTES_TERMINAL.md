@@ -375,3 +375,19 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 - La confiance lit une autre médiane que la technique (`_meta.echange_median_dh`, 20 dernières chandelles, séances
   sans échange comprises ; la technique ne prend que les séances échangées) : même seuil, deux mesures.
 - Effets et variantes contre les allers-retours : `docs/revue/SEUIL_LIQUIDITE_100000_2026-12-29.md`.
+
+## § 16 — Périodes et Fibonacci (30/12/2026)
+
+- **Points 0 et 1** (`fibMouvement`) : 0 au dernier des deux extrêmes de la fenêtre, 1 au premier. Dernière
+  hausse : 0 en haut, lecture du 04/10/2026 inchangée. Dernière baisse : 0 en bas, 0,382 = 38,2 % de la baisse
+  repris. Prix touché deux fois : la dernière fois compte. Même séance : le sens de sa bougie.
+  La ligne sous les boutons donne le sens, les deux prix et leurs dates.
+- Convention TradingView, ancrage au clic (point 1 puis point 0) et sens des extensions : inchangés.
+- **Aucun niveau à zéro ou moins** : filtré dans `calcFib`, au clic comme en automatique ; le nombre de
+  niveaux écartés est écrit.
+- **Référence remise à neuf (CMT)** : le mouvement automatique ignore les bougies d'avant la reprise.
+- **Plus de seuil de cinq séances** : une seule séance se dessine. L'état « trop court » a disparu.
+- **Tout bouton allumé trace ou explique** : `vides` liste les courbes sans aucun point sur la fenêtre et le nombre
+  de séances qu'il leur faut (compté depuis la reprise pour moyennes et bandes) ; FIG, TEND et GAP disent chacun
+  leur vide. Le MACD, dont le cadre est toujours là, s'explique toujours.
+- Garde : `tests/test_periodes_et_fibonacci.py` (toutes les séries, sept périodes).

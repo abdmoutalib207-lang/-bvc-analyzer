@@ -1918,3 +1918,15 @@ Bourse, seulement quand la source de tête est muette. Trois leçons :
   largeur et le montant du 29/12 sortaient à côté du MASI du 30/12.
 - **Droits** : les mentions légales du site exigent un accord écrit. Le relais
   est provisoire et la demande reste à faire.
+
+## Famille 62 — Un outil de tracé qui ne regarde pas le mouvement (30/12/2026, lot 5)
+
+- **Ce qui s'est passé** : le Fibonacci prenait toujours le plus haut pour point 0. Sur 3 mois, 53 séries sur 83
+  finissent par une baisse : elles se lisaient à l'envers. Sur 3 ans, 26 portaient des niveaux sous zéro, qu'aucun
+  cours ne peut atteindre. Watec, cinq séances, tenait à une séance près d'un graphique vide. Un bouton allumé pouvait ne
+  rien tracer sans un mot (MA200 de six titres).
+- **Pourquoi aucun test ne l'a vu** : la convention était testée sur UNE capture, une hausse. Aucun test ne
+  passait toute la cote, ni une baisse.
+- **Règle** : une convention apprise sur un exemple se teste aussi sur son contraire. Un prix calculé se borne
+  à ce qui peut exister. Un calque vide dit pourquoi.
+- **Garde** : `tests/test_periodes_et_fibonacci.py`.

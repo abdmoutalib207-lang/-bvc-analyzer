@@ -1119,7 +1119,7 @@ async function fetchChart(sym) {
       }
     } catch {}
   }
-  if (local.length >= 5) {
+  if (local.length) {
     let prevClose = null;
     return local.map(c => {
       const o = c.o != null ? c.o : prevClose != null ? prevClose : c.c;
@@ -1452,7 +1452,33 @@ function calcMA(closes, p) {
 const FIB_RETRACEMENTS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
 const FIB_EXTENSIONS = [1.272, 1.414, 1.618];
 function calcFib(p0, p1, ratios = FIB_RETRACEMENTS) {
-  return ratios.map(r => [r, +(p0 + (p1 - p0) * r).toFixed(2)]);
+  return ratios.map(r => [r, +(p0 + (p1 - p0) * r).toFixed(2)]).filter(([, v]) => v > 0);
+}
+function fibMouvement(candles) {
+  let h = -1,
+    b = -1;
+  candles.forEach((c, i) => {
+    if (h < 0 || c.y[1] >= candles[h].y[1]) h = i;
+    if (b < 0 || c.y[2] <= candles[b].y[2]) b = i;
+  });
+  if (h < 0 || !(candles[h].y[1] > candles[b].y[2])) return null;
+  const hausse = b < h || b === h && candles[h].y[3] >= candles[h].y[0];
+  const H = {
+      p: candles[h].y[1],
+      x: candles[h].x
+    },
+    B = {
+      p: candles[b].y[2],
+      x: candles[b].x
+    },
+    [f, d] = hausse ? [H, B] : [B, H];
+  return {
+    hausse,
+    p0: f.p,
+    p1: d.p,
+    d0: f.x,
+    d1: d.x
+  };
 }
 function calcEMA(arr, p) {
   const k = 2 / (p + 1);
@@ -4456,7 +4482,13 @@ const LegendeFigures = ({
     style: {
       color: "#8892a4"
     }
-  }, "Aucun \xE9l\xE9ment sur la fen\xEAtre ", period, hors > 0 ? ` — ${hors} plus ancien${hors > 1 ? "s" : ""} : élargir la fenêtre` : "", "."), pris.map(([k, e, id], n) => {
+  }, "Aucun \xE9l\xE9ment sur la fen\xEAtre ", period, hors > 0 ? ` — ${hors} plus ancien${hors > 1 ? "s" : ""} : élargir la fenêtre` : "", "."), pris.length > 0 && [["figures", show.fig], ["lignes", show.tend], ["gaps", show.gap]].filter(([k, on]) => on && !pris.some(p => p[0] === k)).map(([k]) => React.createElement("div", {
+    key: k,
+    "data-famille-vide": TAG[k],
+    style: {
+      color: "#8892a4"
+    }
+  }, TAG[k], " : aucun \xE9l\xE9ment sur la fen\xEAtre ", period, ".")), pris.map(([k, e, id], n) => {
     const faible = e.statut === "invalidee" || e.statut === "expiree" || e.statut === "comble";
     const estompe = focusVu != null && focusVu !== id;
     const c = k === "figures" ? FIG_COUL : k === "lignes" ? "#4db8ff" : e.type === "gap_baissier" ? "#ff4f5a" : "#00e5a0";
@@ -4634,8 +4666,11 @@ const StockChart = ({
     return n;
   });
   const volDepuis = volumesDepuis(r);
+  const neuve = ((r._meta || {}).suspensions || []).filter(p => p.reference_neuve).map(p => p.reprise).pop();
+  const [vides, setVides] = useState([]);
+  const fibAuto = useMemo(() => showFib && liveCandles ? fibMouvement(liveCandles.filter(c => !neuve || toDate(c.x) >= neuve)) : null, [showFib, liveCandles, neuve]);
   const suspJours = useMemo(() => {
-    if (!liveCandles || liveCandles.length < 5) return [];
+    if (!liveCandles || !liveCandles.length) return [];
     const jours = JOURS_PERIODE[rangeMap[period]];
     let debut = toDate(liveCandles[0].x);
     if (jours) {
@@ -4685,7 +4720,7 @@ const StockChart = ({
           vue
         });
         setIsLive(true);
-        setEtat(vue.length >= 5 ? "ok" : vue.length > 0 ? "court" : "vide");
+        setEtat(vue.length ? "ok" : "vide");
         setSerieDe(sym + "|" + period);
       } else {
         setSerie({
@@ -4720,14 +4755,13 @@ const StockChart = ({
     refMain.current.innerHTML = "";
     refMacd.current.innerHTML = "";
     if (refTooltip.current) refTooltip.current.innerHTML = "";
-    if (etat !== "ok" || !liveCandles || liveCandles.length < 5) return;
+    if (etat !== "ok" || !liveCandles || !liveCandles.length) return;
     const candles = liveCandles;
     const tout = serie.tout.filter(c => !c.live),
       sans = serie.tout.slice(tout.length).map(() => null);
     const closes = tout.map(c => c.y[3]),
       coupe = v => v.concat(sans).slice(-candles.length);
     const curPrice = candles[candles.length - 1].y[3] || 0;
-    const neuve = ((r._meta || {}).suspensions || []).filter(p => p.reference_neuve).map(p => p.reprise).pop();
     const k0 = neuve ? tout.findIndex(c => toDate(c.x) >= neuve) : -1;
     const net = (v, p) => coupe(v.map((x, i) => k0 > 0 && i >= k0 && i - p + 1 < k0 ? null : x));
     const maSeries = {
@@ -4763,6 +4797,15 @@ const StockChart = ({
       low: c.y[2],
       close: c.y[3]
     }));
+    const sec = v => !v.some(x => x != null),
+      nb = closes.length,
+      nr = k0 > 0 ? nb - k0 : nb;
+    setVides([["MA20", 20, maSeries[20], nr], ["MA50", 50, maSeries[50], nr], ["MA200", 200, maSeries[200], nr], ["BB", 20, bbData.upper, nr], ["ICHI (Tenkan)", 9, ichiData.tenkan, nb], ["ICHI (Kijun)", 26, ichiData.kijun, nb], ["MACD", 35, macdData.macd, nb]].filter(c => sec(c[2])).map(([nom, faut,, a]) => ({
+      nom,
+      faut,
+      a,
+      reprise: a < nb
+    })));
     const n = lwData.length;
     const nAxe = axe.length || n,
       iBougie = {},
@@ -5040,7 +5083,7 @@ const StockChart = ({
     };
   }, [sym, period, liveCandles, etat, plein, axe, suspJours, volDepuis]);
   const sr = useMemo(() => {
-    if (!showSR || etat !== "ok" || !liveCandles || liveCandles.length < 5) return null;
+    if (!showSR || etat !== "ok" || !liveCandles || !liveCandles.length) return null;
     return calcSR(srSansRecopie(liveCandles, volDepuis), liveCandles[liveCandles.length - 1].y[3] || 0);
   }, [showSR, etat, liveCandles, volDepuis]);
   useEffect(() => {
@@ -5071,12 +5114,7 @@ const StockChart = ({
     });
     x.lignes = [];
     if (showFib) {
-      const hh = candles.reduce((m, c) => Math.max(m, c.y[1]), -Infinity);
-      const ll = candles.reduce((m, c) => Math.min(m, c.y[2]), Infinity);
-      const a = fibAncres || (isFinite(hh) && isFinite(ll) && hh > ll ? {
-        p0: hh,
-        p1: ll
-      } : null);
+      const a = fibAncres || fibAuto;
       if (a) {
         const trace = (ratios, color) => calcFib(a.p0, a.p1, ratios).forEach(([ratio, val]) => x.lignes.push(cs.createPriceLine({
           price: val,
@@ -5116,12 +5154,12 @@ const StockChart = ({
       lineStyle: LW.LineStyle.Dashed,
       title: `R ${fmtPrixFR(L.niveau)} · ${L.contacts}×`
     })));
-  }, [sym, period, liveCandles, etat, plein, showBB, showIchi, showSR, showFib, fibAncres, fibAttente, mas, sr]);
+  }, [sym, period, liveCandles, etat, plein, showBB, showIchi, showSR, showFib, fibAncres, fibAuto, fibAttente, mas, sr]);
   useEffect(() => {
     setFigFocus(null);
   }, [sym, period]);
   const figVue = useMemo(() => {
-    if (!(showFig || showTend || showGap) || !figPub || etat !== "ok" || !liveCandles || liveCandles.length < 5) return null;
+    if (!(showFig || showTend || showGap) || !figPub || etat !== "ok" || !liveCandles || !liveCandles.length) return null;
     const dates = axe.length ? axe : liveCandles.map(c => toDate(c.x));
     const t = (figPub.titres || {})[sym] || null;
     return {
@@ -5178,10 +5216,22 @@ const StockChart = ({
   }, children);
   const MESSAGES = {
     chargement: ["Chargement de l'historique…", "#8892a4"],
-    court: [`Moins de 5 séances sur « ${period} » — élargir la fenêtre`, "#ffd740"],
     vide: ["Aucune chandelle pour ce titre", "#8892a4"]
   };
   const msg = etat !== "ok" ? MESSAGES[etat] : null;
+  const fibA = showFib && (fibAncres || fibAuto),
+    fibR = [...FIB_RETRACEMENTS, ...FIB_EXTENSIONS],
+    fibCaches = fibA ? fibR.length - calcFib(fibA.p0, fibA.p1, fibR).length : 0;
+  const allume = {
+    MA20: mas[20],
+    MA50: mas[50],
+    MA200: mas[200],
+    BB: showBB,
+    "ICHI (Tenkan)": showIchi,
+    "ICHI (Kijun)": showIchi,
+    MACD: true
+  };
+  const muets = etat === "ok" ? vides.filter(v => allume[v.nom]) : [];
   const corps = React.createElement("div", null, React.createElement("div", {
     className: "barre-graphe",
     style: {
@@ -5253,7 +5303,7 @@ const StockChart = ({
   }, "S/R"), React.createElement(Btn, {
     on: showFib,
     c: "#ffd740",
-    titre: "Fibonacci fa\xE7on TradingView : extr\xEAmes de la fen\xEAtre affich\xE9e, ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 \xB7 1,414 \xB7 1,618 en violet.",
+    titre: "Fibonacci fa\xE7on TradingView : dernier mouvement entre les extr\xEAmes de la fen\xEAtre affich\xE9e (0 \xE0 son arriv\xE9e, 1 \xE0 son d\xE9part), ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 \xB7 1,414 \xB7 1,618 en violet.",
     onClick: () => setShowFib(v => !v)
   }, "FIB"), React.createElement(Btn, {
     on: showFig,
@@ -5309,7 +5359,7 @@ const StockChart = ({
     style: {
       color: "#ffd740"
     }
-  }, "FIB"), React.createElement("span", null, fibAttente != null ? `point 1 à ${px(fibAttente)} — cliquez le point 0` : fibAncres ? `ancré ${px(fibAncres.p0)} (0) → ${px(fibAncres.p1)} (1)` : "extrêmes de la fenêtre · cliquez deux points (1 puis 0) pour ancrer sur un mouvement"), (fibAncres || fibAttente != null) && React.createElement("button", {
+  }, "FIB"), React.createElement("span", null, fibAttente != null ? `point 1 à ${px(fibAttente)} — cliquez le point 0` : fibAncres ? `ancré ${px(fibAncres.p0)} (0) → ${px(fibAncres.p1)} (1)` : fibAuto ? `${fibAuto.hausse ? "hausse" : "baisse"} de la fenêtre : ${px(fibAuto.p1)} (1) le ${dateFR(toDate(fibAuto.d1))} → ${px(fibAuto.p0)} (0) le ${dateFR(toDate(fibAuto.d0))} · ou cliquez deux points (1 puis 0)` : "aucun mouvement sur cette fenêtre : rien n'est tracé", fibCaches > 0 ? ` · ${fibCaches} niveau${fibCaches > 1 ? "x" : ""} sous zéro, non tracé${fibCaches > 1 ? "s" : ""}` : ""), (fibAncres || fibAttente != null) && React.createElement("button", {
     onClick: () => {
       fibRef.current.premier = null;
       setFibAttente(null);
@@ -5339,20 +5389,7 @@ const StockChart = ({
       color: msg[1],
       marginBottom: 6
     }
-  }, React.createElement("span", null, etat === "chargement" ? "⏳" : "⚠️"), React.createElement("span", null, msg[0]), etat === "court" && React.createElement("button", {
-    onClick: () => changePeriod("TOUT"),
-    style: {
-      marginLeft: "auto",
-      fontSize: 11,
-      padding: "2px 8px",
-      borderRadius: 3,
-      border: "1px solid rgba(77,184,255,.4)",
-      background: "rgba(77,184,255,.15)",
-      color: "#4db8ff",
-      cursor: "pointer",
-      fontFamily: "var(--font)"
-    }
-  }, "Tout l'historique")), React.createElement("div", {
+  }, React.createElement("span", null, etat === "chargement" ? "⏳" : "⚠️"), React.createElement("span", null, msg[0])), React.createElement("div", {
     style: {
       position: "relative"
     }
@@ -5396,7 +5433,16 @@ const StockChart = ({
     }
   }, "Signal")), React.createElement("div", {
     ref: refMacd
-  }), showSR && etat === "ok" && React.createElement(LegendeSR, {
+  }), muets.length > 0 && React.createElement("div", {
+    "data-calques": "vides",
+    style: {
+      fontSize: 11,
+      color: "#8892a4",
+      marginTop: 4
+    }
+  }, [false, true].map(rep => [rep, muets.filter(v => v.reprise === rep)]).filter(g => g[1].length).map(([rep, g]) => React.createElement("div", {
+    key: rep ? 1 : 0
+  }, g[0].a, " s\xE9ance", g[0].a > 1 ? "s" : "", " enregistr\xE9e", g[0].a > 1 ? "s" : "", rep ? ` depuis la reprise du ${dateFR(neuve)}` : "", ", trop peu pour tracer : ", g.map(v => `${v.nom} (il en faut ${v.faut})`).join(" · "), "."))), showSR && etat === "ok" && React.createElement(LegendeSR, {
     sr: sr,
     candles: liveCandles,
     period: period
