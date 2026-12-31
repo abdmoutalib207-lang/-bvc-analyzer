@@ -17,7 +17,7 @@ def test_jauge_datee():
 
 
 def test_ligne_graphique_datee():
-    assert 'RSI{meta(r).asof?` au ${jjmm(meta(r).asof)}`:""}:' in SRC
+    assert 'RSI{meta(r).asof?` au ${jjmm(meta(r).asof)}`:""}{"\\u00a0: "}' in SRC
 
 
 def test_classement_date_le_rsi():

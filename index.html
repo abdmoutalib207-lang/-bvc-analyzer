@@ -363,6 +363,14 @@
     .terme:hover{text-decoration-color:#4db8ff;}
     .terme::after{content:"";position:absolute;inset:auto!important;top:50%!important;left:50%!important;
       width:max(100%,24px);height:max(100%,24px);transform:translate(-50%,-50%);}
+    .tuiles-tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+    .tuile-tech{background:#0a1220;border-radius:4px;padding:7px 9px;font-size:11px;line-height:1.5;color:#8892a4;min-width:0}
+    .tuile-tech b{display:block;font-size:13px;color:#c8d3e8}
+    .tuile-tech i{font-style:normal;font-weight:400;font-size:11px;color:#8892a4}
+    .repli-tech{margin-top:6px}
+    .repli-tech>summary{cursor:pointer;color:#4db8ff;font-size:12px;min-height:32px;display:flex;align-items:center}
+    .repli-tech>summary::before{content:"▸";margin-right:6px}
+    .repli-tech[open]>summary::before{content:"▾"}
     .infobulle{box-sizing:border-box;background:#111c30;border:1px solid #2a3550;border-radius:6px;padding:8px 10px;
       font:400 12.5px/1.45 var(--font);color:#c8d3e8;text-align:left;text-transform:none;letter-spacing:0;white-space:normal;
       overflow-wrap:break-word;text-wrap:pretty;box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.45);
@@ -1802,10 +1810,29 @@ const phraseTechnique = (r, seance) => {
   if (der && seance && der < seance) p.push(`Dernier échange le ${jjmmaaaa(der)}${chiffres ? " : tout est calculé à cette date" : ""}.`);
   return p.join(" ").replace(/(\d) (?=\d{3}\b|DH)/g, "$1\u00a0");
 };
+const moyennesDuCours = r => [[20, r.ma20], [50, r.ma50], [200, r.ma200]].filter(([, m]) => r.price > 0 && m > 0);
+const syntheseTechnique = (r, seance) => {
+  if (techniqueMuette(r)) return "";
+  const M = moyennesDuCours(r),
+    et = l => l.length > 1 ? `${l.slice(0, -1).join(", ")} et ${l[l.length - 1]}` : `${l[0]}`,
+    p = [];
+  const g = [["au-dessus", m => r.price > m], ["au-dessous", m => r.price < m], ["au niveau", m => r.price === m]].map(([mot, f]) => [mot, M.filter(([, m]) => f(m)).map(([n]) => n)]).filter(([, l]) => l.length);
+  if (g.length) p.push(`cours ${g.map(([mot, l], i) => `${mot} de ${i ? l.length > 1 ? "celles" : "celle" : l.length > 1 ? "ses moyennes" : "sa moyenne"} de ${et(l)} séances`).join(", ")}`);
+  const v = r.rsi ?? r.rsi14,
+    mm = positionMACD(r.macd, r.macd_signal),
+    a = motADX(r);
+  if (v != null && isFinite(v)) p.push(`RSI à ${v.toFixed(0)}, ${zoneRSI(v).toLowerCase()}`);
+  if (mm) p.push(`MACD ${mm}`);
+  if (a) p.push(a);
+  if (!p.length) return "";
+  const d = (r.echanges_60 || {}).dernier || meta(r).asof || seance;
+  return `Au ${jjmm(d)} : ${p.join(" ; ")}.`;
+};
+const motADX = r => r.adx == null || !isFinite(r.adx) ? "" : r.adx <= 20 ? "pas de tendance nette" : `${r.adx > 40 ? "tendance forte" : r.adx > 25 ? "tendance" : "début de tendance"}${r.adx_pdi == null || r.adx_mdi == null || r.adx_pdi === r.adx_mdi ? "" : r.adx_pdi > r.adx_mdi ? " à la hausse" : " à la baisse"}`;
 const obvTitres = o => `${o.titres > 0 ? "+" : o.titres < 0 ? "−" : ""}${Math.abs(o.titres).toLocaleString("fr-FR").replace(/[\s\u202f]/g, "\u00a0")}\u00a0titre${Math.abs(o.titres) > 1 ? "s" : ""}`;
 const obvPhrase = (o, muet) => muet ? "jours de hausse moins jours de baisse" : o.titres ? `plus de titres échangés les jours de ${o.titres > 0 ? "hausse que de baisse" : "baisse que de hausse"}` : "autant les jours de hausse que de baisse";
 const volumesDepuis = r => r.volumes_ecartes === undefined ? "2023-10-04" : (r.volumes_ecartes || {}).avant || "";
-const positionMACD = (m, s) => m == null || s == null || !isFinite(m) || !isFinite(s) ? "" : m > s ? "> sa moyenne" : m < s ? "< sa moyenne" : "= sa moyenne";
+const positionMACD = (m, s) => m == null || s == null || !isFinite(m) || !isFinite(s) ? "" : m > s ? "au-dessus de sa moyenne" : m < s ? "au-dessous de sa moyenne" : "égal à sa moyenne";
 const varBandeau = c => c === 0 ? "0,00 %" : `${c > 0 ? "▲" : "▼"}${Math.abs(c).toFixed(2).replace(".", ",")} %`;
 const divClassement = d => d == null || !isFinite(d) ? "—" : `${(+d).toFixed(1).replace(".", ",")} %`;
 const divFiche = d => d == null || !isFinite(d) ? "—" : +d === 0 ? "0 %" : `${(+d).toFixed(1).replace(".", ",")} %`;
@@ -1987,6 +2014,41 @@ const GLOSSAIRE = {
     g: "technique",
     terme: "ADX (14)",
     def: "Indice de 0 à 100 de la force d'une tendance sur 14 séances, quel qu'en soit le sens ; +DI et −DI comparent les poussées à la hausse et à la baisse."
+  },
+  ichimoku: {
+    g: "technique",
+    terme: "ICHI · Tenkan et Kijun",
+    def: "Milieu entre le plus haut et le plus bas des 9 dernières séances (Tenkan, trait plein) et des 26 dernières (Kijun, tirets) ; le nuage d'Ichimoku n'est pas tracé."
+  },
+  sr: {
+    g: "technique",
+    terme: "S/R · support et résistance",
+    def: "Prix déjà touché au moins deux fois sur la fenêtre affichée, support sous le cours et résistance au-dessus ; « tenu » compte les fois où le cours est reparti sans le franchir."
+  },
+  fib: {
+    g: "technique",
+    terme: "FIB · Fibonacci",
+    def: "Repères à des parts fixes (0,382, 0,5, 0,618…) du dernier mouvement de la fenêtre, 0 à son arrivée et 1 à son départ : une convention de calcul, pas une mesure."
+  },
+  figures: {
+    g: "technique",
+    terme: "FIG · figures",
+    def: "Formes reconnues par des règles fixes sur les 60 dernières séances échangées (double creux, triangle, tête et épaules), avec leurs dates : un constat, pas une annonce."
+  },
+  tend: {
+    g: "technique",
+    terme: "TEND · obliques",
+    def: "Droite qui passe par deux sommets descendants ou deux creux montants, prolongée jusqu'à la dernière séance ; un canal ajoute sa parallèle."
+  },
+  gap: {
+    g: "technique",
+    terme: "GAP · trou de cotation",
+    def: "Séance entièrement au-dessus du plus haut de la veille, ou au-dessous de son plus bas, d'au moins 1 % ; la zone reste hachurée tant que le cours n'y est pas revenu."
+  },
+  pivots: {
+    g: "technique",
+    terme: "Pivot · R1, R2, S1, S2",
+    def: "Repères tirés du plus haut, du plus bas et de la clôture de la dernière séance close : pivot au milieu, R au-dessus, S au-dessous ; une convention de calcul, pas une mesure."
   },
   volatilite: {
     g: "risque",
@@ -2179,7 +2241,7 @@ const InfobulleRacine = () => {
       left: 0,
       top: 0,
       visibility: "hidden",
-      zIndex: 5000
+      zIndex: 7000
     }
   }, React.createElement("b", {
     className: "infobulle-terme"
@@ -3486,7 +3548,7 @@ const optionsTV = (LW, w, h) => ({
 });
 const vueEntiere = (ch, n, depuis = 0) => ch.timeScale().setVisibleLogicalRange({
   from: Math.max(0, depuis) - 0.5,
-  to: n - 0.5 + TV_MARGE_DROITE
+  to: n - 0.5 + Math.min(TV_MARGE_DROITE, Math.ceil((n - Math.max(0, depuis)) / 6))
 });
 const PleinEcran = ({
   titre,
@@ -3821,7 +3883,17 @@ const FIG_APRES = {
   fibo_rebond_382_618: "après un tel rebond",
   fibo_au_dela_786: "après un tel retracement"
 };
-const FIG_COUL = "#b388ff";
+const FIG_COUL = "#d91aff";
+const COUL = {
+  ma20: "#4db8ff",
+  ma50: "#b388ff",
+  ma200: "#ff9800",
+  bb: "#ffd740",
+  ichi: "#ff80d5",
+  fib: "#80ffea",
+  fig: FIG_COUL,
+  tend: "#c37322"
+};
 const figJour = (iso, an) => iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}${an && iso.slice(0, 4) !== an ? "/" + iso.slice(2, 4) : ""}` : "—";
 const figPct = x => (+x).toLocaleString("fr-FR", {
   maximumFractionDigits: 1
@@ -4149,7 +4221,7 @@ const figFormes = (pris, dates, t, focus, tel) => {
             if (v != null) out.push({
               k: "poly",
               pts: [[a0, v], [a1, v]],
-              c: "#ffd740",
+              c: COUL.fib,
               w: 1,
               al: .6 * (vu ? 1 : .3),
               tirets: [2, 3],
@@ -4197,7 +4269,7 @@ const figFormes = (pris, dates, t, focus, tel) => {
         });
       }
     } else if (k === "lignes") {
-      const c = "#4db8ff",
+      const c = COUL.tend,
         i0 = null;
       const d = droite2(e.points, i0, fin, arme, e.prix_a_la_derniere_seance);
       if (d) out.push({
@@ -4491,7 +4563,7 @@ const LegendeFigures = ({
   }, TAG[k], " : aucun \xE9l\xE9ment sur la fen\xEAtre ", period, ".")), pris.map(([k, e, id], n) => {
     const faible = e.statut === "invalidee" || e.statut === "expiree" || e.statut === "comble";
     const estompe = focusVu != null && focusVu !== id;
-    const c = k === "figures" ? FIG_COUL : k === "lignes" ? "#4db8ff" : e.type === "gap_baissier" ? "#ff4f5a" : "#00e5a0";
+    const c = k === "figures" ? FIG_COUL : k === "lignes" ? COUL.tend : e.type === "gap_baissier" ? "#ff4f5a" : "#00e5a0";
     const txt = k === "figures" ? figLegende(e, fp, liq, an) : k === "lignes" ? ligneLegende(e, fp, liq, an) : gapLegende(e, fp, liq, an);
     return React.createElement("div", {
       key: id || k + n,
@@ -4545,6 +4617,51 @@ const LegendeFigures = ({
     }
   }, passees ? "Masquer" : "Afficher", " les figures pass\xE9es (", nbPassees, ")"));
 };
+const LegendeCalques = ({
+  on
+}) => {
+  const L = [["ma20", "──", "mm", "MA20"], ["ma50", "╌╌", "mm", "MA50"], ["ma200", "──", "mm", "MA200"], ["bb", "╌╌", "bollinger", "Bollinger"], ["ichi", "──", "ichimoku", "Tenkan"], ["ichi", "╌╌", "ichimoku", "Kijun"], ["sr", "╌╌", "sr", "S support · R résistance"], ["fib", "┈┈", "fib", "Fibonacci"], ["fig", "──", "figures", "Figures"], ["tend", "──", "tend", "Obliques"]].filter(x => on[x[0]]);
+  if (!L.length && !on.gap) return null;
+  return React.createElement("div", {
+    "data-legende": "calques",
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "8px 14px",
+      fontSize: 11,
+      color: "#c8d3e8",
+      margin: "6px 0 4px"
+    }
+  }, L.map(([k, trait, id, nom]) => React.createElement("span", {
+    key: nom,
+    style: {
+      whiteSpace: "nowrap"
+    }
+  }, React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      color: COUL[k] || SR_COUL
+    }
+  }, trait), " ", React.createElement(Terme, {
+    id: id
+  }, nom))), on.gap && React.createElement("span", {
+    style: {
+      whiteSpace: "nowrap"
+    }
+  }, React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      color: "#00e5a0"
+    }
+  }, "\u25A8"), React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      color: "#ff4f5a"
+    }
+  }, "\u25A8"), " ", React.createElement(Terme, {
+    id: "gap"
+  }, "Trous de cotation")));
+};
 const StockChart = ({
   r
 }) => {
@@ -4567,6 +4684,7 @@ const StockChart = ({
   const [showFib, setShowFib] = useState(false);
   const [showFig, setShowFig] = useState(false);
   const [showTend, setShowTend] = useState(false);
+  const [rares, setRares] = useState(false);
   const [showGap, setShowGap] = useState(false);
   const [figPub, setFigPub] = useState(FIG_PUB);
   const [figEtat, setFigEtat] = useState(FIG_PUB ? "ok" : null);
@@ -4894,9 +5012,9 @@ const StockChart = ({
     };
     bandeSusp(main);
     const COULEUR_MA = {
-      20: "#4db8ff",
-      50: "#b388ff",
-      200: "#ff9800"
+      20: COUL.ma20,
+      50: COUL.ma50,
+      200: COUL.ma200
     };
     const ligne = (opts, f) => {
       const x = main.addLineSeries({
@@ -4918,19 +5036,19 @@ const StockChart = ({
       }, i => maSeries[p][i]);
     });
     const bb = [ligne({
-      color: "#ffd740",
+      color: COUL.bb,
       lineWidth: 1,
       lineStyle: LW.LineStyle.Dashed
     }, i => bbData.upper[i]), ligne({
-      color: "#ffd740",
+      color: COUL.bb,
       lineWidth: 1,
       lineStyle: LW.LineStyle.Dashed
     }, i => bbData.lower[i])];
     const ichi = [ligne({
-      color: "#ff6f40",
+      color: COUL.ichi,
       lineWidth: 1.5
     }, i => ichiData.tenkan[i]), ligne({
-      color: "#66b0ff",
+      color: COUL.ichi,
       lineWidth: 1.5,
       lineStyle: LW.LineStyle.Dashed
     }, i => ichiData.kijun[i])];
@@ -5116,20 +5234,20 @@ const StockChart = ({
     if (showFib) {
       const a = fibAncres || fibAuto;
       if (a) {
-        const trace = (ratios, color) => calcFib(a.p0, a.p1, ratios).forEach(([ratio, val]) => x.lignes.push(cs.createPriceLine({
+        const trace = (ratios, color, lineStyle) => calcFib(a.p0, a.p1, ratios).forEach(([ratio, val]) => x.lignes.push(cs.createPriceLine({
           price: val,
           color,
           lineWidth: 1,
-          lineStyle: LW.LineStyle.Dotted,
+          lineStyle,
           axisLabelVisible: true,
           title: `Fib ${ratio === 0 ? "0.0" : ratio === 1 ? "1.0" : ratio}`
         })));
-        trace(FIB_RETRACEMENTS, "#ffd74070");
-        trace(FIB_EXTENSIONS, "#b388ff70");
+        trace(FIB_RETRACEMENTS, COUL.fib + "70", LW.LineStyle.Dotted);
+        trace(FIB_EXTENSIONS, COUL.fib + "45", LW.LineStyle.SparseDotted);
       }
       if (fibAttente != null) x.lignes.push(cs.createPriceLine({
         price: fibAttente,
-        color: "#ffd740",
+        color: COUL.fib,
         lineWidth: 1,
         lineStyle: LW.LineStyle.Solid,
         axisLabelVisible: true,
@@ -5222,6 +5340,9 @@ const StockChart = ({
   const fibA = showFib && (fibAncres || fibAuto),
     fibR = [...FIB_RETRACEMENTS, ...FIB_EXTENSIONS],
     fibCaches = fibA ? fibR.length - calcFib(fibA.p0, fibA.p1, fibR).length : 0;
+  const derC = fibAuto && liveCandles && liveCandles.length ? liveCandles[liveCandles.length - 1].y[3] : null,
+    ecartFib = derC && fibAuto.p0 ? (derC / fibAuto.p0 - 1) * 100 : 0;
+  const depuisFib = Math.abs(ecartFib) >= 1 ? ` ; depuis, cours à ${px(derC)} (${ecartFib > 0 ? "+" : "−"}${Math.abs(ecartFib).toFixed(0)} %)` : "";
   const allume = {
     MA20: mas[20],
     MA50: mas[50],
@@ -5231,6 +5352,7 @@ const StockChart = ({
     "ICHI (Kijun)": showIchi,
     MACD: true
   };
+  const raresVus = rares || showIchi || showFib || showFig || showTend || showGap;
   const muets = etat === "ok" ? vides.filter(v => allume[v.nom]) : [];
   const corps = React.createElement("div", null, React.createElement("div", {
     className: "barre-graphe",
@@ -5267,17 +5389,17 @@ const StockChart = ({
     }
   }, "|"), React.createElement(Btn, {
     on: mas[20],
-    c: "#4db8ff",
+    c: COUL.ma20,
     titre: "Moyenne mobile 20 s\xE9ances",
     onClick: () => basculeMa(20)
   }, "MA20"), React.createElement(Btn, {
     on: mas[50],
-    c: "#b388ff",
+    c: COUL.ma50,
     titre: "Moyenne mobile 50 s\xE9ances",
     onClick: () => basculeMa(50)
   }, "MA50"), React.createElement(Btn, {
     on: mas[200],
-    c: "#ff9800",
+    c: COUL.ma200,
     titre: "Moyenne mobile 200 s\xE9ances \u2014 exige 200 s\xE9ances d'historique",
     onClick: () => basculeMa(200)
   }, "MA200"), React.createElement("span", {
@@ -5287,40 +5409,45 @@ const StockChart = ({
     }
   }, "|"), React.createElement(Btn, {
     on: showBB,
-    c: "#ffd740",
+    c: COUL.bb,
     titre: "Bandes de Bollinger (20, 2\u03C3)",
     onClick: () => setShowBB(v => !v)
   }, "BB"), React.createElement(Btn, {
-    on: showIchi,
-    c: "#ff6f40",
-    titre: "Ichimoku (Tenkan 9 / Kijun 26)",
-    onClick: () => setShowIchi(v => !v)
-  }, "ICHI"), React.createElement(Btn, {
     on: showSR,
     c: SR_COUL,
     titre: "Supports et r\xE9sistances : sommets et creux des s\xE9ances \xE9chang\xE9es, trac\xE9s s'ils ont \xE9t\xE9 touch\xE9s au moins 2 fois \u2014 d\xE9tail dat\xE9 sous le graphique",
     onClick: () => setShowSR(v => !v)
   }, "S/R"), React.createElement(Btn, {
+    on: false,
+    c: "#4db8ff",
+    titre: "Autres calques : Ichimoku, Fibonacci, figures, obliques, trous de cotation",
+    onClick: () => setRares(v => !v)
+  }, raresVus ? "− CALQUES" : "+ CALQUES"), raresVus && React.createElement(React.Fragment, null, React.createElement(Btn, {
+    on: showIchi,
+    c: COUL.ichi,
+    titre: "Ichimoku (Tenkan 9 / Kijun 26)",
+    onClick: () => setShowIchi(v => !v)
+  }, "ICHI"), React.createElement(Btn, {
     on: showFib,
-    c: "#ffd740",
-    titre: "Fibonacci fa\xE7on TradingView : dernier mouvement entre les extr\xEAmes de la fen\xEAtre affich\xE9e (0 \xE0 son arriv\xE9e, 1 \xE0 son d\xE9part), ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 \xB7 1,414 \xB7 1,618 en violet.",
+    c: COUL.fib,
+    titre: "Fibonacci fa\xE7on TradingView : dernier mouvement entre les extr\xEAmes de la fen\xEAtre affich\xE9e (0 \xE0 son arriv\xE9e, 1 \xE0 son d\xE9part), ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 \xB7 1,414 \xB7 1,618 plus p\xE2les.",
     onClick: () => setShowFib(v => !v)
   }, "FIB"), React.createElement(Btn, {
     on: showFig,
-    c: "#b388ff",
+    c: COUL.fig,
     titre: "Figures chartistes \u2014 \xE9paule-t\xEAte-\xE9paule (ETE) et ETE invers\xE9e, double creux (2C), double sommet (2S), triangles, tasse avec anse, rebonds de Fibonacci : motifs constat\xE9s sur les 60 derni\xE8res s\xE9ances \xE9chang\xE9es, avec leurs dates. D\xE9tail et fr\xE9quences pass\xE9es sous le graphique.",
     onClick: () => basculeFig(setShowFig)
   }, "FIG"), React.createElement(Btn, {
     on: showTend,
-    c: "#4db8ff",
+    c: COUL.tend,
     titre: "Lignes de tendance \u2014 obliques (droite par deux sommets descendants, ou deux creux montants) et canaux ascendants (la droite et sa parall\xE8le), prolong\xE9es jusqu'\xE0 la derni\xE8re s\xE9ance. D\xE9tail dat\xE9 sous le graphique.",
     onClick: () => basculeFig(setShowTend)
   }, "TEND"), React.createElement(Btn, {
     on: showGap,
-    c: "#ffb74d",
+    c: SR_COUL,
     titre: "Gaps \u2014 trous de cotation : s\xE9ance enti\xE8rement au-dessus du plus haut de la veille (ou au-dessous du plus bas) d'au moins 1 %. Zone hachur\xE9e jusqu'\xE0 son comblement. D\xE9tail dat\xE9 sous le graphique.",
     onClick: () => basculeFig(setShowGap)
-  }, "GAP"), React.createElement("span", {
+  }, "GAP")), React.createElement("span", {
     style: {
       color: "#1a2540",
       margin: "0 2px"
@@ -5345,7 +5472,7 @@ const StockChart = ({
     style: {
       color: "#00e5a0"
     }
-  }, "\u25CF "), "RSI", meta(r).asof ? ` au ${jjmm(meta(r).asof)}` : "", ":", (r.rsi ?? r.rsi14) != null ? (r.rsi ?? r.rsi14).toFixed(0) : "—", " \xB7 MA20:", r.ma20 ? px(r.ma20) : "—", r.ma20 && r.ma20_du ? ` (20 clôtures depuis le ${jjmm(r.ma20_du)})` : "", " \xB7 MA50:", r.ma50 ? px(r.ma50) : "—", " \xB7 MA200:", r.ma200 ? px(r.ma200) : "—")), showFib && React.createElement("div", {
+  }, "\u25CF "), "RSI", meta(r).asof ? ` au ${jjmm(meta(r).asof)}` : "", "\u00a0: ", (r.rsi ?? r.rsi14) != null ? (r.rsi ?? r.rsi14).toFixed(0) : "—", " \xB7 MA20", "\u00a0: ", r.ma20 ? px(r.ma20) : "—", r.ma20 && r.ma20_du ? ` (20 clôtures depuis le ${jjmm(r.ma20_du)})` : "", " \xB7 MA50", "\u00a0: ", r.ma50 ? px(r.ma50) : "—", " \xB7 MA200", "\u00a0: ", r.ma200 ? px(r.ma200) : "—")), showFib && React.createElement("div", {
     style: {
       display: "flex",
       gap: 8,
@@ -5357,9 +5484,9 @@ const StockChart = ({
     }
   }, React.createElement("span", {
     style: {
-      color: "#ffd740"
+      color: COUL.fib
     }
-  }, "FIB"), React.createElement("span", null, fibAttente != null ? `point 1 à ${px(fibAttente)} — cliquez le point 0` : fibAncres ? `ancré ${px(fibAncres.p0)} (0) → ${px(fibAncres.p1)} (1)` : fibAuto ? `${fibAuto.hausse ? "hausse" : "baisse"} de la fenêtre : ${px(fibAuto.p1)} (1) le ${dateFR(toDate(fibAuto.d1))} → ${px(fibAuto.p0)} (0) le ${dateFR(toDate(fibAuto.d0))} · ou cliquez deux points (1 puis 0)` : "aucun mouvement sur cette fenêtre : rien n'est tracé", fibCaches > 0 ? ` · ${fibCaches} niveau${fibCaches > 1 ? "x" : ""} sous zéro, non tracé${fibCaches > 1 ? "s" : ""}` : ""), (fibAncres || fibAttente != null) && React.createElement("button", {
+  }, "FIB"), React.createElement("span", null, fibAttente != null ? `point 1 à ${px(fibAttente)} — cliquez le point 0` : fibAncres ? `ancré ${px(fibAncres.p0)} (0) → ${px(fibAncres.p1)} (1)` : fibAuto ? `${fibAuto.hausse ? "hausse" : "baisse"} de la fenêtre : ${px(fibAuto.p1)} (1) le ${dateFR(toDate(fibAuto.d1))} → ${px(fibAuto.p0)} (0) le ${dateFR(toDate(fibAuto.d0))}${depuisFib} · ou cliquez deux points (1 puis 0)` : "aucun mouvement sur cette fenêtre : rien n'est tracé", fibCaches > 0 ? ` · ${fibCaches} niveau${fibCaches > 1 ? "x" : ""} sous zéro, non tracé${fibCaches > 1 ? "s" : ""}` : ""), (fibAncres || fibAttente != null) && React.createElement("button", {
     onClick: () => {
       fibRef.current.premier = null;
       setFibAttente(null);
@@ -5409,7 +5536,20 @@ const StockChart = ({
       textShadow: "0 0 4px #0d1829",
       overflow: "hidden"
     }
-  })), etat === "ok" && liveCandles && liveCandles.some(c => toDate(c.x) < volDepuis) && React.createElement("div", {
+  })), etat === "ok" && React.createElement(LegendeCalques, {
+    on: {
+      ma20: mas[20],
+      ma50: mas[50],
+      ma200: mas[200],
+      bb: showBB,
+      ichi: showIchi,
+      sr: showSR,
+      fib: showFib,
+      fig: showFig,
+      tend: showTend,
+      gap: showGap
+    }
+  }), etat === "ok" && liveCandles && liveCandles.some(c => toDate(c.x) < volDepuis) && React.createElement("div", {
     "data-volumes": "ecartes",
     style: {
       fontSize: 11,
@@ -5423,7 +5563,9 @@ const StockChart = ({
       letterSpacing: 1,
       marginTop: 2
     }
-  }, "MACD (12,26,9) \xB7 ", React.createElement("span", {
+  }, React.createElement(Terme, {
+    id: "macd"
+  }, "MACD (12,26,9)"), " \xB7 ", React.createElement("span", {
     style: {
       color: "#4db8ff"
     }
@@ -5431,7 +5573,7 @@ const StockChart = ({
     style: {
       color: "#ffd740"
     }
-  }, "Signal")), React.createElement("div", {
+  }, "sa moyenne")), React.createElement("div", {
     ref: refMacd
   }), muets.length > 0 && React.createElement("div", {
     "data-calques": "vides",
@@ -6262,7 +6404,7 @@ const Accueil = ({
     blocs: [1, 1],
     titre: "Chargement de l'accueil"
   }), React.createElement(Rangee, {
-    titre: "Crit\xE8res remplis aujourd'hui",
+    titre: "Mouvements et publications du jour",
     vers: "briefing",
     setTab: setTab,
     items: surv.map(z => t(par[z.symbol], {
@@ -10290,7 +10432,7 @@ const ASurveiller = ({
       textTransform: "uppercase",
       marginBottom: 2
     }
-  }, "Crit\xE8res remplis aujourd'hui"), React.createElement("div", {
+  }, "Mouvements et publications du jour"), React.createElement("div", {
     style: {
       fontSize: 11,
       color: "#8892a4",
@@ -12911,6 +13053,23 @@ const resumeSemestre = (c, ailleurs) => {
     }
   }, "\u26A0 ", n, " alerte", n > 1 ? "s" : "") : null;
 };
+const TuileTech = ({
+  id,
+  nom,
+  suite,
+  val,
+  dit
+}) => React.createElement("div", {
+  className: "tuile-tech"
+}, React.createElement("div", null, React.createElement(Terme, {
+  id: id
+}, nom), suite), React.createElement("b", null, val), dit && React.createElement("div", null, dit));
+const RepliTech = ({
+  titre,
+  children
+}) => React.createElement("details", {
+  className: "repli-tech"
+}, React.createElement("summary", null, titre), children);
 const Detail = ({
   rows,
   sel,
@@ -12942,7 +13101,9 @@ const Detail = ({
     const d = meta(x).asof;
     return d && d > a ? d : a;
   }, ""), [rows]);
-  const phraseTech = phraseTechnique(r, seance);
+  const phraseTech = phraseTechnique(r, seance),
+    synthese = syntheseTechnique(r, seance),
+    mCours = moyennesDuCours(r);
   const visRows = (detSearch.trim() ? rows.filter(d => {
     const q = detSearch.trim().toUpperCase();
     return (d.symbol || d.ticker || "").includes(q) || tk(d).includes(q) || (d.name || "").toUpperCase().includes(q);
@@ -12973,55 +13134,7 @@ const Detail = ({
     }
   }, "Graphique \u2014 chandeliers, volume, MACD \xB7 indicateurs au choix"), React.createElement(StockChart, {
     r: r
-  }), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      marginTop: 6
-    }
-  }, React.createElement("span", {
-    style: {
-      color: "#4db8ff"
-    }
-  }, "\u2500\u2500 ", React.createElement(Terme, {
-    id: "mm"
-  }, "MA20")), " \xA0 ", React.createElement("span", {
-    style: {
-      color: "#b388ff"
-    }
-  }, "\u2500\u2500 ", React.createElement(Terme, {
-    id: "mm"
-  }, "MA50")), " \xA0 ", React.createElement("span", {
-    style: {
-      color: "#ff9800"
-    }
-  }, "\u2500\u2500 ", React.createElement(Terme, {
-    id: "mm"
-  }, "MA200")), " \xA0 ", React.createElement("span", {
-    style: {
-      color: "#ffd740"
-    }
-  }, "\u2508 FIB"), " \xA0 ", React.createElement("span", {
-    style: {
-      color: SR_COUL
-    }
-  }, "\u2500\u2500 S support"), " \xA0 ", React.createElement("span", {
-    style: {
-      color: SR_COUL
-    }
-  }, "\u2500\u2500 R r\xE9sistance"), " \xA0 ", React.createElement("span", {
-    style: {
-      color: "#b388ff"
-    }
-  }, "\u2500\u2500 FIG figure"), " \xA0 ", React.createElement("span", {
-    style: {
-      color: "#4db8ff"
-    }
-  }, "\u2500\u2500 TEND oblique"), " \xA0 ", React.createElement("span", {
-    style: {
-      color: "#ffb74d"
-    }
-  }, "\u25A8 GAP")));
+  }));
   return React.createElement("div", {
     ref: refFiche,
     className: "fiche-gabarit fiche-groupee"
@@ -13233,7 +13346,7 @@ const Detail = ({
     }
   }, !tel && graphique, React.createElement(Pli, {
     titre: "Indicateurs techniques et niveaux",
-    resume: muet ? (r._meta || {}).suspendu ? "titre suspendu" : "non lisibles" : null
+    resume: muet ? (r._meta || {}).suspendu ? "titre suspendu" : "non lisibles" : mCours.length ? `cours au-dessus de ${mCours.filter(([, m]) => r.price > m).length} moyenne${mCours.filter(([, m]) => r.price > m).length > 1 ? "s" : ""} sur ${mCours.length}` : null
   }, React.createElement("div", {
     className: "carte",
     style: {
@@ -13250,7 +13363,7 @@ const Detail = ({
       marginBottom: 6,
       textTransform: "uppercase"
     }
-  }, "Indicateurs Techniques"), phraseTech && React.createElement("div", {
+  }, "Indicateurs Techniques"), (synthese || phraseTech) && React.createElement("div", {
     "data-technique": "phrase",
     style: {
       fontSize: 13,
@@ -13262,156 +13375,46 @@ const Detail = ({
       padding: "8px 10px",
       marginBottom: 8
     }
-  }, phraseTech), React.createElement("div", {
+  }, synthese, synthese && phraseTech ? " " : "", phraseTech, synthese && React.createElement("span", {
     style: {
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center"
-    }
-  }, React.createElement("div", null, (r.macd != null || r.bb_upper != null || r.stoch_k != null) && React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr 1fr",
-      gap: 5,
-      marginTop: 6
-    }
-  }, r.macd != null && React.createElement("div", {
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "5px 7px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      marginBottom: 1
-    }
-  }, React.createElement(Terme, {
-    id: "macd"
-  }, "MACD")), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#c8d3e8",
-      fontWeight: 700
-    }
-  }, r.macd > 0 ? "+" : "", r.macd != null ? fmt(r.macd) : ""), React.createElement("div", {
-    style: {
-      fontSize: 11,
       color: "#8892a4"
     }
-  }, muet ? "" : positionMACD(r.macd, r.macd_signal))), r.bb_upper != null && React.createElement("div", {
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "5px 7px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      marginBottom: 1
-    }
-  }, React.createElement(Terme, {
-    id: "bollinger"
-  }, "BB(20,2)")), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#ffd740",
-      fontWeight: 700
-    }
-  }, px(r.bb_upper)), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4"
-    }
-  }, px(r.bb_lower))), r.stoch_k != null && React.createElement("div", {
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "5px 7px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      marginBottom: 1
-    }
-  }, React.createElement(Terme, {
-    id: "stoch"
-  }, "STOCH")), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#c8d3e8",
-      fontWeight: 700
-    }
-  }, r.stoch_k?.toFixed(0)), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4"
-    }
-  }, muet ? "" : zoneStoch(r.stoch_k)))), (r.obv_20 || r.adx != null) && React.createElement("div", {
-    style: {
-      display: "grid",
-      gridTemplateColumns: "1fr 1fr",
-      gap: 5,
-      marginTop: 6
-    }
-  }, r.obv_20 && React.createElement("div", {
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "5px 7px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      marginBottom: 1
-    }
-  }, React.createElement(Terme, {
-    id: "obv"
-  }, "OBV"), " sur 20 s\xE9ances"), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#c8d3e8",
-      fontWeight: 700
-    }
-  }, obvTitres(r.obv_20)), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4"
-    }
-  }, obvPhrase(r.obv_20, muet))), r.adx != null && React.createElement("div", {
-    style: {
-      background: "#0a1220",
-      borderRadius: 4,
-      padding: "5px 7px"
-    }
-  }, React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4",
-      marginBottom: 1
-    }
-  }, React.createElement(Terme, {
-    id: "adx"
-  }, "ADX(14)")), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: muet ? "#c8d3e8" : r.adx > 25 ? "#ffd740" : "#8892a4",
-      fontWeight: 700
-    }
-  }, r.adx?.toFixed(0), r.adx_pdi != null ? ` +${r.adx_pdi?.toFixed(0)}` : "", r.adx_mdi != null ? `/-${r.adx_mdi?.toFixed(0)}` : ""), React.createElement("div", {
-    style: {
-      fontSize: 11,
-      color: "#8892a4"
-    }
-  }, muet ? "" : (r.adx > 40 ? "tendance forte" : r.adx > 25 ? "tendance" : r.adx > 20 ? "émergente" : "range") + (r.adx_pdi > r.adx_mdi ? " ▲" : " ▼"))))), React.createElement(RSIGauge, {
+  }, " Une description, pas une pr\xE9vision.")), React.createElement("div", {
+    className: "tuiles-tech"
+  }, React.createElement(RSIGauge, {
     value: rsiVal,
     asof: meta(r).asof,
     muet: muet
-  }))), r.niveaux && React.createElement("div", {
+  }), r.macd != null && React.createElement(TuileTech, {
+    id: "macd",
+    nom: "MACD",
+    val: `${r.macd > 0 ? "+" : ""}${fmt(r.macd)}`,
+    dit: muet ? "" : positionMACD(r.macd, r.macd_signal)
+  }), r.bb_upper != null && React.createElement(TuileTech, {
+    id: "bollinger",
+    nom: "Bollinger",
+    val: React.createElement(React.Fragment, null, px(r.bb_upper), " ", React.createElement("i", null, "haute"), React.createElement("br", null), px(r.bb_lower), " ", React.createElement("i", null, "basse"))
+  }), r.obv_20 && React.createElement(TuileTech, {
+    id: "obv",
+    nom: "OBV",
+    suite: " sur 20 s\xE9ances",
+    val: obvTitres(r.obv_20),
+    dit: obvPhrase(r.obv_20, muet)
+  }), r.adx != null && React.createElement(TuileTech, {
+    id: "adx",
+    nom: "ADX (14)",
+    val: r.adx.toFixed(0),
+    dit: React.createElement(React.Fragment, null, muet ? "" : motADX(r), r.adx_pdi != null && r.adx_mdi != null && React.createElement(React.Fragment, null, muet ? "" : React.createElement("br", null), "+DI ", r.adx_pdi.toFixed(0), " \xB7 \u2212DI ", r.adx_mdi.toFixed(0)))
+  })), r.stoch_k != null && React.createElement(RepliTech, {
+    titre: "Stochastique (proche du RSI)"
+  }, React.createElement("div", {
+    className: "tuiles-tech"
+  }, React.createElement(TuileTech, {
+    id: "stoch",
+    nom: "STOCH (14,3)",
+    val: r.stoch_k.toFixed(0),
+    dit: muet ? "" : zoneStoch(r.stoch_k)
+  })))), r.niveaux && React.createElement("div", {
     className: "carte",
     style: {
       background: "#0d1829",
@@ -13426,7 +13429,7 @@ const Detail = ({
       cv = nv.conventions || {},
       bs = f.bornes_seance,
       susp = (r._meta || {}).suspendu;
-    const L = (lbl, val, extra, coul) => React.createElement("div", {
+    const L = (lbl, val, extra, coul, id) => React.createElement("div", {
       key: lbl,
       style: {
         display: "flex",
@@ -13439,7 +13442,9 @@ const Detail = ({
       style: {
         color: "#8892a4"
       }
-    }, lbl), React.createElement("span", null, React.createElement("span", {
+    }, id ? React.createElement(Terme, {
+      id: id
+    }, lbl) : lbl), React.createElement("span", null, React.createElement("span", {
       style: {
         color: coul || "#c8d3e8",
         fontFamily: "monospace",
@@ -13479,7 +13484,9 @@ const Detail = ({
         letterSpacing: .6,
         marginBottom: 5
       }
-    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && !susp && L(`${bs.seance === "en cours" ? "Séance en cours" : "Prochaine séance"}, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), ecartCours(v, r.price))), Object.entries(f.extremes || {}).filter(([k]) => !/^_|_52s$/.test(k)).map(([k, v]) => L(k.replace("plus_", "").replace("_90j", " 90\u00a0j"), fr(v.niveau), ecartCours(v, r.price)))), cv.pivots && !susp && React.createElement("div", {
+    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && !susp && L(`${bs.seance === "en cours" ? "Séance en cours" : "Prochaine séance"}, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), ecartCours(v, r.price), null, "mm")), Object.entries(f.extremes || {}).filter(([k]) => !/^_|_52s$/.test(k)).map(([k, v]) => L(k.replace("plus_", "").replace("_90j", " 90\u00a0j"), fr(v.niveau), ecartCours(v, r.price), null, "extremes"))), cv.pivots && !susp && React.createElement(RepliTech, {
+      titre: "Pivots de la s\xE9ance (conventionnels)"
+    }, React.createElement("div", {
       style: {
         background: "#0a1220",
         border: "1px dashed #2a3550",
@@ -13500,7 +13507,7 @@ const Detail = ({
         color: "#8892a4",
         marginBottom: 5
       }
-    }, "Largement employ\xE9s, mais ils ne mesurent rien par eux-m\xEAmes."), L("R2 · R1", `${fr(cv.pivots.r2)} · ${fr(cv.pivots.r1)}`), L("Pivot", fr(cv.pivots.pivot), `séance du ${cv.pivots._seance ? jjmmaaaa(cv.pivots._seance) : "—"}`, "#ffd740"), L("S1 · S2", `${fr(cv.pivots.s1)} · ${fr(cv.pivots.s2)}`)), susp && React.createElement("div", {
+    }, "Largement employ\xE9s, mais ils ne mesurent rien par eux-m\xEAmes."), L("R2 · R1", `${fr(cv.pivots.r2)} · ${fr(cv.pivots.r1)}`), L("Pivot", fr(cv.pivots.pivot), `séance du ${cv.pivots._seance ? jjmmaaaa(cv.pivots._seance) : "—"}`, "#ffd740", "pivots"), L("S1 · S2", `${fr(cv.pivots.s1)} · ${fr(cv.pivots.s2)}`))), susp && React.createElement("div", {
       style: {
         fontSize: 11,
         color: "#8892a4",

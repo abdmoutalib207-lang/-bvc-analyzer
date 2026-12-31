@@ -391,3 +391,19 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
   de séances qu'il leur faut (compté depuis la reprise pour moyennes et bandes) ; FIG, TEND et GAP disent chacun
   leur vide. Le MACD, dont le cadre est toujours là, s'explique toujours.
 - Garde : `tests/test_periodes_et_fibonacci.py` (toutes les séries, sept périodes).
+
+## § 17 — Lecture du bloc technique (31/12/2026)
+
+- **La réponse d'abord** (`syntheseTechnique`) : une phrase datée, quatre faits (cours et moyennes, RSI, MACD, tendance),
+  suivie de « Une description, pas une prévision ». Rien sur un titre non lisible : `phraseTechnique` dit pourquoi.
+- **Tendance (ADX)** : 20 ou moins, pas de tendance nette, et aucun sens n'est dit ; au-delà, début de tendance, tendance
+  (plus de 25), tendance forte (plus de 40), avec le sens donné par +DI et −DI. Seuils inchangés, mots changés.
+- **Une couleur par calque** (`COUL`) : écarts OKLab vérifiés deux à deux, 13 au moins, et contre le vert et le rouge des
+  cours. Pour un daltonien, MA20 et MA50 restent proches : MA50 est en tirets. Les trous de cotation gardent le vert et le
+  rouge, sens d'un saut de cours. Extensions de Fibonacci : même couleur, plus pâle, points espacés.
+- **Bulles** : la légende ne nomme que ce qui est tracé ; chaque nom s'ouvre au toucher, plein écran compris (z-index 7000).
+- **Replis** : ICHI, FIB, FIG, TEND, GAP derrière « + CALQUES » (un calque allumé garde son bouton) ; stochastique et pivots
+  derrière leur titre.
+- **Marge à droite** : un sixième des séances affichées, 8 au plus.
+- « Critères remplis » devient « Mouvements et publications du jour » (accueil, briefing) et « Mouvements » (texte rédigé).
+- Garde : `tests/test_lecture_technique.py`, phrase refaite depuis data.json sur tous les titres.

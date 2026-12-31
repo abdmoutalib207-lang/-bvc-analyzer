@@ -220,8 +220,9 @@ def redaction_seche(b: dict) -> str:
         paras.append("Publications. " + " ".join(lignes))
     bouge = [code_affiche(z["symbol"]) for z in a.get("a_bouge") or [] if z.get("chg") is not None]
     if bouge:
-        paras.append("Critères remplis. " + ", ".join(bouge)
-                     + " remplissent au moins un critère mesuré — volume inhabituel, "
+        paras.append("Mouvements. " + ", ".join(bouge)
+                     + (" portent" if len(bouge) > 1 else " porte")
+                     + " au moins un fait mesuré — volume inhabituel, "
                        "extrême de douze mois ou variation parmi les plus fortes. "
                        "Le détail est dans le tableau ci-dessous.")
     return "\n\n".join(paras)

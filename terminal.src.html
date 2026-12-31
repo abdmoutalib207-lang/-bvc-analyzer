@@ -363,6 +363,14 @@
     .terme:hover{text-decoration-color:#4db8ff;}
     .terme::after{content:"";position:absolute;inset:auto!important;top:50%!important;left:50%!important;
       width:max(100%,24px);height:max(100%,24px);transform:translate(-50%,-50%);}
+    .tuiles-tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+    .tuile-tech{background:#0a1220;border-radius:4px;padding:7px 9px;font-size:11px;line-height:1.5;color:#8892a4;min-width:0}
+    .tuile-tech b{display:block;font-size:13px;color:#c8d3e8}
+    .tuile-tech i{font-style:normal;font-weight:400;font-size:11px;color:#8892a4}
+    .repli-tech{margin-top:6px}
+    .repli-tech>summary{cursor:pointer;color:#4db8ff;font-size:12px;min-height:32px;display:flex;align-items:center}
+    .repli-tech>summary::before{content:"▸";margin-right:6px}
+    .repli-tech[open]>summary::before{content:"▾"}
     .infobulle{box-sizing:border-box;background:#111c30;border:1px solid #2a3550;border-radius:6px;padding:8px 10px;
       font:400 12.5px/1.45 var(--font);color:#c8d3e8;text-align:left;text-transform:none;letter-spacing:0;white-space:normal;
       overflow-wrap:break-word;text-wrap:pretty;box-shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.45);
@@ -1384,6 +1392,26 @@ const phraseTechnique=(r,seance)=>{
   if(der&&seance&&der<seance)p.push(`Dernier échange le ${jjmmaaaa(der)}${chiffres?" : tout est calculé à cette date":""}.`);
   return p.join(" ").replace(/(\d) (?=\d{3}\b|DH)/g,"$1\u00a0");   // un montant ne se coupe pas
 };
+/* Lot 6 (31/12/2026) : la réponse avant les chiffres. Décrit, ne conclut pas ; rien sur
+   un titre non lisible, dont phraseTechnique dit le motif. */
+const moyennesDuCours=r=>[[20,r.ma20],[50,r.ma50],[200,r.ma200]].filter(([,m])=>r.price>0&&m>0);
+const syntheseTechnique=(r,seance)=>{
+  if(techniqueMuette(r))return "";
+  const M=moyennesDuCours(r),et=l=>l.length>1?`${l.slice(0,-1).join(", ")} et ${l[l.length-1]}`:`${l[0]}`,p=[];
+  const g=[["au-dessus",m=>r.price>m],["au-dessous",m=>r.price<m],["au niveau",m=>r.price===m]]
+    .map(([mot,f])=>[mot,M.filter(([,m])=>f(m)).map(([n])=>n)]).filter(([,l])=>l.length);
+  if(g.length)p.push(`cours ${g.map(([mot,l],i)=>`${mot} de ${i?(l.length>1?"celles":"celle"):l.length>1?"ses moyennes":"sa moyenne"} de ${et(l)} séances`).join(", ")}`);
+  const v=r.rsi??r.rsi14,mm=positionMACD(r.macd,r.macd_signal),a=motADX(r);
+  if(v!=null&&isFinite(v))p.push(`RSI à ${v.toFixed(0)}, ${zoneRSI(v).toLowerCase()}`);
+  if(mm)p.push(`MACD ${mm}`);
+  if(a)p.push(a);
+  if(!p.length)return "";
+  const d=(r.echanges_60||{}).dernier||meta(r).asof||seance;
+  return `Au ${jjmm(d)} : ${p.join(" ; ")}.`;
+};
+/* Force de la tendance (ADX), en mots ; le sens n'est dit que s'il y en a une. */
+const motADX=r=>r.adx==null||!isFinite(r.adx)?"":r.adx<=20?"pas de tendance nette"
+  :`${r.adx>40?"tendance forte":r.adx>25?"tendance":"début de tendance"}${r.adx_pdi==null||r.adx_mdi==null||r.adx_pdi===r.adx_mdi?"":r.adx_pdi>r.adx_mdi?" à la hausse":" à la baisse"}`;
 /* OBV sur 20 séances, en titres (pipeline/volumes_lisibles.py). Le mot ne dit que
    le signe ; rien sur un titre dont la technique n'est pas lisible. */
 const obvTitres=o=>`${o.titres>0?"+":o.titres<0?"−":""}${Math.abs(o.titres).toLocaleString("fr-FR").replace(/[\s\u202f]/g,"\u00a0")}\u00a0titre${Math.abs(o.titres)>1?"s":""}`;
@@ -1392,7 +1420,7 @@ const obvPhrase=(o,muet)=>muet?"jours de hausse moins jours de baisse"
 /* Volumes d'avant l'export de la Bourse : dirhams ou cours recopié. Champ absent
    (moteur pas encore passé) : la date la plus tardive, pour ne rien dessiner de faux. */
 const volumesDepuis=r=>r.volumes_ecartes===undefined?"2023-10-04":(r.volumes_ecartes||{}).avant||"";
-const positionMACD=(m,s)=>m==null||s==null||!isFinite(m)||!isFinite(s)?"":m>s?"> sa moyenne":m<s?"< sa moyenne":"= sa moyenne";
+const positionMACD=(m,s)=>m==null||s==null||!isFinite(m)||!isFinite(s)?"":m>s?"au-dessus de sa moyenne":m<s?"au-dessous de sa moyenne":"égal à sa moyenne";
 /* - Bandeau : une variation nulle s'écrivait « —0.00% », qui se lit −0,00 %
      (8 titres le 19/11 : ARD, INV, MOX…). Zéro n'a pas de flèche. */
 const varBandeau=c=>c===0?"0,00 %":`${c>0?"▲":"▼"}${Math.abs(c).toFixed(2).replace(".",",")} %`;
@@ -1454,6 +1482,13 @@ const GLOSSAIRE={
   stoch:{g:"technique",terme:"STOCH (14,3)",def:"Stochastique : place de la clôture entre le plus bas et le plus haut des 14 dernières séances, de 0 (au plus bas) à 100 (au plus haut)."},
   obv:{g:"technique",terme:"OBV",def:"On-Balance Volume : titres échangés les jours de hausse, moins ceux des jours de baisse, sur les 20 dernières séances ; un jour à cours inchangé compte zéro."},
   adx:{g:"technique",terme:"ADX (14)",def:"Indice de 0 à 100 de la force d'une tendance sur 14 séances, quel qu'en soit le sens ; +DI et −DI comparent les poussées à la hausse et à la baisse."},
+  ichimoku:{g:"technique",terme:"ICHI · Tenkan et Kijun",def:"Milieu entre le plus haut et le plus bas des 9 dernières séances (Tenkan, trait plein) et des 26 dernières (Kijun, tirets) ; le nuage d'Ichimoku n'est pas tracé."},
+  sr:{g:"technique",terme:"S/R · support et résistance",def:"Prix déjà touché au moins deux fois sur la fenêtre affichée, support sous le cours et résistance au-dessus ; « tenu » compte les fois où le cours est reparti sans le franchir."},
+  fib:{g:"technique",terme:"FIB · Fibonacci",def:"Repères à des parts fixes (0,382, 0,5, 0,618…) du dernier mouvement de la fenêtre, 0 à son arrivée et 1 à son départ : une convention de calcul, pas une mesure."},
+  figures:{g:"technique",terme:"FIG · figures",def:"Formes reconnues par des règles fixes sur les 60 dernières séances échangées (double creux, triangle, tête et épaules), avec leurs dates : un constat, pas une annonce."},
+  tend:{g:"technique",terme:"TEND · obliques",def:"Droite qui passe par deux sommets descendants ou deux creux montants, prolongée jusqu'à la dernière séance ; un canal ajoute sa parallèle."},
+  gap:{g:"technique",terme:"GAP · trou de cotation",def:"Séance entièrement au-dessus du plus haut de la veille, ou au-dessous de son plus bas, d'au moins 1 % ; la zone reste hachurée tant que le cours n'y est pas revenu."},
+  pivots:{g:"technique",terme:"Pivot · R1, R2, S1, S2",def:"Repères tirés du plus haut, du plus bas et de la clôture de la dernière séance close : pivot au milieu, R au-dessus, S au-dessous ; une convention de calcul, pas une mesure."},
   volatilite:{g:"risque",terme:"Volatilité annualisée",def:"Écart-type des variations quotidiennes de l'année écoulée, ramené à un an de 250 séances : l'ampleur habituelle des mouvements du cours."},
   beta:{g:"risque",terme:"Bêta",def:"Sensibilité du titre au MASI sur l'année écoulée : à 1, il a varié en moyenne comme l'indice ; au-dessus de 1, davantage."},
   perte_max:{g:"risque",terme:"Perte maximale",def:"Plus forte baisse, sur l'année écoulée, d'un sommet de clôture jusqu'au creux qui l'a suivi."},
@@ -1526,7 +1561,7 @@ const InfobulleRacine=()=>{const [e,setE]=useState(null);const ref=useRef(null);
   return ReactDOM.createPortal(<>
     <div hidden>{Object.keys(GLOSSAIRE).map(id=><span key={id} id={`def-${id}`}>{GLOSSAIRE[id].terme} : {GLOSSAIRE[id].def}</span>)}</div>
     {g&&<div ref={ref} key={e.id} className="infobulle" role="tooltip" data-infobulle={e.id}
-      style={{position:"fixed",left:0,top:0,visibility:"hidden",zIndex:5000}}>
+      style={{position:"fixed",left:0,top:0,visibility:"hidden",zIndex:7000}}>
       <b className="infobulle-terme">{g.terme}</b> {g.def}
       {e.detail&&<span className="infobulle-detail">{e.detail}</span>}
     </div>}</>,document.body);};
@@ -2082,7 +2117,7 @@ const optionsTV=(LW,w,h)=>({
 });
 // Vue de départ : toutes les séances chargées, plus la marge à droite.
 // `fitContent()` l'aurait supprimée.
-const vueEntiere=(ch,n,depuis=0)=>ch.timeScale().setVisibleLogicalRange({from:Math.max(0,depuis)-0.5,to:n-0.5+TV_MARGE_DROITE});
+const vueEntiere=(ch,n,depuis=0)=>ch.timeScale().setVisibleLogicalRange({from:Math.max(0,depuis)-0.5,to:n-0.5+Math.min(TV_MARGE_DROITE,Math.ceil((n-Math.max(0,depuis))/6))});
 const PleinEcran=({titre,fermer,children})=>{
   useEffect(()=>{
     const h=e=>{if(e.key==="Escape")fermer();};
@@ -2247,7 +2282,9 @@ const FIG_APRES={triangle_sym_haut:"après une cassure par le haut",triangle_sym
    ne promet pas. Toutes les figures prennent la couleur du bouton FIG. Les
    GAPS gardent vert et rouge : un gap est un saut de COURS constaté, à la
    hausse ou à la baisse, comme une bougie. */
-const FIG_COUL="#b388ff";
+const FIG_COUL="#d91aff";
+/* Une couleur par calque (lot 6) ; écarts vérifiés, daltonisme compris : docs/NOTES_TERMINAL.md § 17. */
+const COUL={ma20:"#4db8ff",ma50:"#b388ff",ma200:"#ff9800",bb:"#ffd740",ichi:"#ff80d5",fib:"#80ffea",fig:FIG_COUL,tend:"#c37322"};
 const figJour=(iso,an)=>iso?`${iso.slice(8,10)}/${iso.slice(5,7)}${an&&iso.slice(0,4)!==an?"/"+iso.slice(2,4):""}`:"—";
 const figPct=x=>(+x).toLocaleString("fr-FR",{maximumFractionDigits:1});
 const figMin=fp=>(fp&&fp.methode&&fp.methode.min_cas_pour_publier)||30;
@@ -2455,7 +2492,7 @@ const figFormes=(pris,dates,t,focus,tel)=>{
         });
         if(e.reperes_retracement&&piv.length>=3){const a0=I(piv[1].date),a1=I(piv[2].date);
           if(a0!=null&&a1!=null)["0.382","0.618"].forEach(r=>{const v=e.reperes_retracement[r];
-            if(v!=null)out.push({k:"poly",pts:[[a0,v],[a1,v]],c:"#ffd740",w:1,al:.6*(vu?1:.3),tirets:[2,3],id});});}
+            if(v!=null)out.push({k:"poly",pts:[[a0,v],[a1,v]],c:COUL.fib,w:1,al:.6*(vu?1:.3),tirets:[2,3],id});});}
         const pose=(p,s,dessus)=>{const ir=I(p.date);if(ir==null)return;const cle=ir+"|"+dessus;rangs[cle]=(rangs[cle]||0)+1;
           out.push({k:"txt",i:ir,p:p.prix,s,c,al,dessus,rang:rangs[cle]-1,id});};
         if((e.type==="ete"||e.type==="ete_inversee")&&piv.length>=5){
@@ -2469,7 +2506,7 @@ const figFormes=(pris,dates,t,focus,tel)=>{
         const d=niveau(nd,i0,ic,false),y=auPoint(d,ic);
         if(y!=null)out.push({k:"croix",i:ic,p:y,c,al,id});}
     }else if(k==="lignes"){
-      const c="#4db8ff",i0=null;
+      const c=COUL.tend,i0=null;
       const d=droite2(e.points,i0,fin,arme,e.prix_a_la_derniere_seance);
       if(d)out.push({k:"poly",pts:d,c,w:1.4+w,al:al*.95,id});
       if(e.parallele){const q=droite2(e.parallele.points,i0,fin,arme,e.parallele.prix_a_la_derniere_seance);
@@ -2571,7 +2608,7 @@ const LegendeFigures=({vue,etatF,fp,show,period,passees,basculePassees,focus,cho
     {pris.map(([k,e,id],n)=>{
       const faible=e.statut==="invalidee"||e.statut==="expiree"||e.statut==="comble";
       const estompe=focusVu!=null&&focusVu!==id;
-      const c=k==="figures"?FIG_COUL:k==="lignes"?"#4db8ff":e.type==="gap_baissier"?"#ff4f5a":"#00e5a0";
+      const c=k==="figures"?FIG_COUL:k==="lignes"?COUL.tend:e.type==="gap_baissier"?"#ff4f5a":"#00e5a0";
       const txt=k==="figures"?figLegende(e,fp,liq,an):k==="lignes"?ligneLegende(e,fp,liq,an):gapLegende(e,fp,liq,an);
       return(
         <div key={id||k+n} className="fig-ligne" data-type={e.type} data-statut={e.statut} data-id={id}
@@ -2588,6 +2625,17 @@ const LegendeFigures=({vue,etatF,fp,show,period,passees,basculePassees,focus,cho
       {pris.length>1&&<>Clic sur une ligne : mettre l'élément en évidence. </>}Univers des fréquences : {U.nom}. Parts brutes de frais (2 % d'aller-retour non déduits), observations chevauchantes ; sous {figMin(fp)} cas, aucun pourcentage. Détection sur les {(fp.methode&&fp.methode.fenetre_seances)||60} dernières séances échangées, arrêtée au {figJour(fp.derniere_seance_du_marche)}. Fréquences passées, pas des promesses — règles : « Comment lire ».
     </div>
   </>,nbPassees>0&&<button className="fig-interrupteur" onClick={basculePassees} aria-pressed={!passees} style={{...lien,fontSize:11}}>{passees?"Masquer":"Afficher"} les figures passées ({nbPassees})</button>);
+};
+
+/* Légende du graphique : seulement ce qui est tracé, chaque nom ouvre sa bulle. */
+const LegendeCalques=({on})=>{
+  const L=[["ma20","──","mm","MA20"],["ma50","╌╌","mm","MA50"],["ma200","──","mm","MA200"],["bb","╌╌","bollinger","Bollinger"],["ichi","──","ichimoku","Tenkan"],["ichi","╌╌","ichimoku","Kijun"],
+    ["sr","╌╌","sr","S support · R résistance"],["fib","┈┈","fib","Fibonacci"],["fig","──","figures","Figures"],["tend","──","tend","Obliques"]].filter(x=>on[x[0]]);
+  if(!L.length&&!on.gap)return null;
+  return <div data-legende="calques" style={{display:"flex",flexWrap:"wrap",gap:"8px 14px",fontSize:11,color:"#c8d3e8",margin:"6px 0 4px"}}>
+    {L.map(([k,trait,id,nom])=><span key={nom} style={{whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:COUL[k]||SR_COUL}}>{trait}</span> <Terme id={id}>{nom}</Terme></span>)}
+    {on.gap&&<span style={{whiteSpace:"nowrap"}}><span aria-hidden="true" style={{color:"#00e5a0"}}>▨</span><span aria-hidden="true" style={{color:"#ff4f5a"}}>▨</span> <Terme id="gap">Trous de cotation</Terme></span>}
+  </div>;
 };
 
 const StockChart=({r})=>{
@@ -2628,6 +2676,7 @@ const StockChart=({r})=>{
      datasets/figures_publiees.json (une seule fois pour tout le terminal). */
   const [showFig,setShowFig]=useState(false);
   const [showTend,setShowTend]=useState(false);
+  const [rares,setRares]=useState(false);
   const [showGap,setShowGap]=useState(false);
   const [figPub,setFigPub]=useState(FIG_PUB);
   const [figEtat,setFigEtat]=useState(FIG_PUB?"ok":null);   // null · chargement · ok · erreur
@@ -2784,14 +2833,14 @@ const StockChart=({r})=>{
       ch.priceScale("susp").applyOptions({scaleMargins:{top:0,bottom:0},visible:false});
       b.setData(suspJours.map(x=>({time:x.d,value:1,color:"#8892a42e"})));};
     bandeSusp(main);
-    const COULEUR_MA={20:"#4db8ff",50:"#b388ff",200:"#ff9800"};
+    const COULEUR_MA={20:COUL.ma20,50:COUL.ma50,200:COUL.ma200};
     const ligne=(opts,f)=>{const x=main.addLineSeries({priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,visible:false,...opts});x.setData(trait(f));return x;};
     const ma={};
     [20,50,200].forEach(p=>{ma[p]=ligne({color:COULEUR_MA[p],lineWidth:1.5,lineStyle:p===50?LW.LineStyle.Dashed:LW.LineStyle.Solid},i=>maSeries[p][i]);});
-    const bb=[ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.upper[i]),
-              ligne({color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.lower[i])];
-    const ichi=[ligne({color:"#ff6f40",lineWidth:1.5},i=>ichiData.tenkan[i]),
-                ligne({color:"#66b0ff",lineWidth:1.5,lineStyle:LW.LineStyle.Dashed},i=>ichiData.kijun[i])];
+    const bb=[ligne({color:COUL.bb,lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.upper[i]),
+              ligne({color:COUL.bb,lineWidth:1,lineStyle:LW.LineStyle.Dashed},i=>bbData.lower[i])];
+    const ichi=[ligne({color:COUL.ichi,lineWidth:1.5},i=>ichiData.tenkan[i]),
+                ligne({color:COUL.ichi,lineWidth:1.5,lineStyle:LW.LineStyle.Dashed},i=>ichiData.kijun[i])];
     // Figures, obliques, gaps : une primitive de série, posée vide.
     const dessins=creerDessins();
     if(typeof cs.attachPrimitive==="function"){try{cs.attachPrimitive(dessins);}catch(e){}}
@@ -2918,11 +2967,11 @@ const StockChart=({r})=>{
     if(showFib){
       const a=fibAncres||fibAuto;
       if(a){
-        const trace=(ratios,color)=>calcFib(a.p0,a.p1,ratios).forEach(([ratio,val])=>x.lignes.push(cs.createPriceLine({price:val,color,lineWidth:1,lineStyle:LW.LineStyle.Dotted,axisLabelVisible:true,title:`Fib ${ratio===0?"0.0":ratio===1?"1.0":ratio}`})));
-        trace(FIB_RETRACEMENTS,"#ffd74070");
-        trace(FIB_EXTENSIONS,"#b388ff70");
+        const trace=(ratios,color,lineStyle)=>calcFib(a.p0,a.p1,ratios).forEach(([ratio,val])=>x.lignes.push(cs.createPriceLine({price:val,color,lineWidth:1,lineStyle,axisLabelVisible:true,title:`Fib ${ratio===0?"0.0":ratio===1?"1.0":ratio}`})));
+        trace(FIB_RETRACEMENTS,COUL.fib+"70",LW.LineStyle.Dotted);
+        trace(FIB_EXTENSIONS,COUL.fib+"45",LW.LineStyle.SparseDotted);
       }
-      if(fibAttente!=null)x.lignes.push(cs.createPriceLine({price:fibAttente,color:"#ffd740",lineWidth:1,lineStyle:LW.LineStyle.Solid,axisLabelVisible:true,title:"Fib 1 — cliquez le point 0"}));
+      if(fibAttente!=null)x.lignes.push(cs.createPriceLine({price:fibAttente,color:COUL.fib,lineWidth:1,lineStyle:LW.LineStyle.Solid,axisLabelVisible:true,title:"Fib 1 — cliquez le point 0"}));
     }
     // Titre court sur la ligne (« S 89,90 · 4× ») ; le détail daté est dans
     // la légende sous le graphique — une infobulle ne s'ouvre pas au doigt.
@@ -2967,8 +3016,12 @@ const StockChart=({r})=>{
   };
   const msg=etat!=="ok"?MESSAGES[etat]:null;
   const fibA=showFib&&(fibAncres||fibAuto),fibR=[...FIB_RETRACEMENTS,...FIB_EXTENSIONS],fibCaches=fibA?fibR.length-calcFib(fibA.p0,fibA.p1,fibR).length:0;
+  // Le mouvement s'arrête à son dernier extrême : dire où en est le cours depuis (SMI, 31/12/2026).
+  const derC=fibAuto&&liveCandles&&liveCandles.length?liveCandles[liveCandles.length-1].y[3]:null,ecartFib=derC&&fibAuto.p0?(derC/fibAuto.p0-1)*100:0;
+  const depuisFib=Math.abs(ecartFib)>=1?` ; depuis, cours à ${px(derC)} (${ecartFib>0?"+":"−"}${Math.abs(ecartFib).toFixed(0)} %)`:"";
   // Tout bouton allumé trace ou explique ; le cadre du MACD, toujours là, s'explique toujours.
   const allume={MA20:mas[20],MA50:mas[50],MA200:mas[200],BB:showBB,"ICHI (Tenkan)":showIchi,"ICHI (Kijun)":showIchi,MACD:true};
+  const raresVus=rares||showIchi||showFib||showFig||showTend||showGap;   // un calque allumé garde son bouton
   const muets=etat==="ok"?vides.filter(v=>allume[v.nom]):[];
 
   const corps=(
@@ -2979,17 +3032,20 @@ const StockChart=({r})=>{
           <button key={p} className="btn-graphe" onClick={()=>changePeriod(p)} style={{background:period===p?"rgba(77,184,255,.15)":"transparent",border:period===p?"1px solid rgba(77,184,255,.4)":"1px solid #1a2540",color:period===p?"#4db8ff":"#8892a4",padding:"2px 8px",borderRadius:3,fontSize:11,cursor:"pointer",fontFamily:"var(--font)"}}>{p}</button>
         ))}
         <span style={{color:"#1a2540",margin:"0 2px"}}>|</span>
-        <Btn on={mas[20]} c="#4db8ff" titre="Moyenne mobile 20 séances" onClick={()=>basculeMa(20)}>MA20</Btn>
-        <Btn on={mas[50]} c="#b388ff" titre="Moyenne mobile 50 séances" onClick={()=>basculeMa(50)}>MA50</Btn>
-        <Btn on={mas[200]} c="#ff9800" titre="Moyenne mobile 200 séances — exige 200 séances d'historique" onClick={()=>basculeMa(200)}>MA200</Btn>
+        <Btn on={mas[20]} c={COUL.ma20} titre="Moyenne mobile 20 séances" onClick={()=>basculeMa(20)}>MA20</Btn>
+        <Btn on={mas[50]} c={COUL.ma50} titre="Moyenne mobile 50 séances" onClick={()=>basculeMa(50)}>MA50</Btn>
+        <Btn on={mas[200]} c={COUL.ma200} titre="Moyenne mobile 200 séances — exige 200 séances d'historique" onClick={()=>basculeMa(200)}>MA200</Btn>
         <span style={{color:"#1a2540",margin:"0 2px"}}>|</span>
-        <Btn on={showBB} c="#ffd740" titre="Bandes de Bollinger (20, 2σ)" onClick={()=>setShowBB(v=>!v)}>BB</Btn>
-        <Btn on={showIchi} c="#ff6f40" titre="Ichimoku (Tenkan 9 / Kijun 26)" onClick={()=>setShowIchi(v=>!v)}>ICHI</Btn>
+        <Btn on={showBB} c={COUL.bb} titre="Bandes de Bollinger (20, 2σ)" onClick={()=>setShowBB(v=>!v)}>BB</Btn>
         <Btn on={showSR} c={SR_COUL} titre="Supports et résistances : sommets et creux des séances échangées, tracés s'ils ont été touchés au moins 2 fois — détail daté sous le graphique" onClick={()=>setShowSR(v=>!v)}>S/R</Btn>
-        <Btn on={showFib} c="#ffd740" titre="Fibonacci façon TradingView : dernier mouvement entre les extrêmes de la fenêtre affichée (0 à son arrivée, 1 à son départ), ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 · 1,414 · 1,618 en violet." onClick={()=>setShowFib(v=>!v)}>FIB</Btn>
-        <Btn on={showFig} c="#b388ff" titre="Figures chartistes — épaule-tête-épaule (ETE) et ETE inversée, double creux (2C), double sommet (2S), triangles, tasse avec anse, rebonds de Fibonacci : motifs constatés sur les 60 dernières séances échangées, avec leurs dates. Détail et fréquences passées sous le graphique." onClick={()=>basculeFig(setShowFig)}>FIG</Btn>
-        <Btn on={showTend} c="#4db8ff" titre="Lignes de tendance — obliques (droite par deux sommets descendants, ou deux creux montants) et canaux ascendants (la droite et sa parallèle), prolongées jusqu'à la dernière séance. Détail daté sous le graphique." onClick={()=>basculeFig(setShowTend)}>TEND</Btn>
-        <Btn on={showGap} c="#ffb74d" titre="Gaps — trous de cotation : séance entièrement au-dessus du plus haut de la veille (ou au-dessous du plus bas) d'au moins 1 %. Zone hachurée jusqu'à son comblement. Détail daté sous le graphique." onClick={()=>basculeFig(setShowGap)}>GAP</Btn>
+        <Btn on={false} c="#4db8ff" titre="Autres calques : Ichimoku, Fibonacci, figures, obliques, trous de cotation" onClick={()=>setRares(v=>!v)}>{raresVus?"− CALQUES":"+ CALQUES"}</Btn>
+        {raresVus&&<>
+          <Btn on={showIchi} c={COUL.ichi} titre="Ichimoku (Tenkan 9 / Kijun 26)" onClick={()=>setShowIchi(v=>!v)}>ICHI</Btn>
+          <Btn on={showFib} c={COUL.fib} titre="Fibonacci façon TradingView : dernier mouvement entre les extrêmes de la fenêtre affichée (0 à son arrivée, 1 à son départ), ou deux clics sur le graphique (point 1 puis point 0). Extensions 1,272 · 1,414 · 1,618 plus pâles." onClick={()=>setShowFib(v=>!v)}>FIB</Btn>
+          <Btn on={showFig} c={COUL.fig} titre="Figures chartistes — épaule-tête-épaule (ETE) et ETE inversée, double creux (2C), double sommet (2S), triangles, tasse avec anse, rebonds de Fibonacci : motifs constatés sur les 60 dernières séances échangées, avec leurs dates. Détail et fréquences passées sous le graphique." onClick={()=>basculeFig(setShowFig)}>FIG</Btn>
+          <Btn on={showTend} c={COUL.tend} titre="Lignes de tendance — obliques (droite par deux sommets descendants, ou deux creux montants) et canaux ascendants (la droite et sa parallèle), prolongées jusqu'à la dernière séance. Détail daté sous le graphique." onClick={()=>basculeFig(setShowTend)}>TEND</Btn>
+          <Btn on={showGap} c={SR_COUL} titre="Gaps — trous de cotation : séance entièrement au-dessus du plus haut de la veille (ou au-dessous du plus bas) d'au moins 1 %. Zone hachurée jusqu'à son comblement. Détail daté sous le graphique." onClick={()=>basculeFig(setShowGap)}>GAP</Btn>
+        </>}
         <span style={{color:"#1a2540",margin:"0 2px"}}>|</span>
         <Btn on={false} c="#8892a4" titre="Revenir à la vue entière (ou double-clic sur le graphique)" onClick={reinitialiser}>⟳</Btn>
         <Btn on={plein} c="#4db8ff" titre={plein?"Réduire (Échap)":"Agrandir le graphique"} onClick={()=>setPlein(v=>!v)}>{plein?"⤡ RÉDUIRE":"⤢ AGRANDIR"}</Btn>
@@ -3001,15 +3057,15 @@ const StockChart=({r})=>{
               20/11/2026 (lot 1.4) : la ligne entière passait au vert quand la
               source est directe, ce qui peignait RSI et moyennes du vert des
               hausses ; seule la pastille garde la couleur de l'état. */}
-          {isLive&&<span style={{color:"#00e5a0"}}>● </span>}RSI{meta(r).asof?` au ${jjmm(meta(r).asof)}`:""}:{(r.rsi??r.rsi14)!=null?(r.rsi??r.rsi14).toFixed(0):"—"} · MA20:{r.ma20?px(r.ma20):"—"}{r.ma20&&r.ma20_du?` (20 clôtures depuis le ${jjmm(r.ma20_du)})`:""} · MA50:{r.ma50?px(r.ma50):"—"} · MA200:{r.ma200?px(r.ma200):"—"}
+          {isLive&&<span style={{color:"#00e5a0"}}>● </span>}RSI{meta(r).asof?` au ${jjmm(meta(r).asof)}`:""}{"\u00a0: "}{(r.rsi??r.rsi14)!=null?(r.rsi??r.rsi14).toFixed(0):"—"} · MA20{"\u00a0: "}{r.ma20?px(r.ma20):"—"}{r.ma20&&r.ma20_du?` (20 clôtures depuis le ${jjmm(r.ma20_du)})`:""} · MA50{"\u00a0: "}{r.ma50?px(r.ma50):"—"} · MA200{"\u00a0: "}{r.ma200?px(r.ma200):"—"}
         </span>
       </div>
       {showFib&&(
         <div style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",fontSize:11,color:"#8892a4",marginBottom:6}}>
-          <span style={{color:"#ffd740"}}>FIB</span>
+          <span style={{color:COUL.fib}}>FIB</span>
           <span>{fibAttente!=null?`point 1 à ${px(fibAttente)} — cliquez le point 0`
             :fibAncres?`ancré ${px(fibAncres.p0)} (0) → ${px(fibAncres.p1)} (1)`
-            :fibAuto?`${fibAuto.hausse?"hausse":"baisse"} de la fenêtre : ${px(fibAuto.p1)} (1) le ${dateFR(toDate(fibAuto.d1))} → ${px(fibAuto.p0)} (0) le ${dateFR(toDate(fibAuto.d0))} · ou cliquez deux points (1 puis 0)`
+            :fibAuto?`${fibAuto.hausse?"hausse":"baisse"} de la fenêtre : ${px(fibAuto.p1)} (1) le ${dateFR(toDate(fibAuto.d1))} → ${px(fibAuto.p0)} (0) le ${dateFR(toDate(fibAuto.d0))}${depuisFib} · ou cliquez deux points (1 puis 0)`
             :"aucun mouvement sur cette fenêtre : rien n'est tracé"}{fibCaches>0?` · ${fibCaches} niveau${fibCaches>1?"x":""} sous zéro, non tracé${fibCaches>1?"s":""}`:""}</span>
           {(fibAncres||fibAttente!=null)&&<button onClick={()=>{fibRef.current.premier=null;setFibAttente(null);setFibAncres(null);}} style={{fontSize:11,padding:"1px 6px",borderRadius:3,border:"1px solid #1a2540",background:"transparent",color:"#8892a4",cursor:"pointer",fontFamily:"var(--font)"}}>✕ effacer</button>}
         </div>
@@ -3023,8 +3079,9 @@ const StockChart=({r})=>{
         <div ref={refMain}/>
         <div ref={refTooltip} style={{position:"absolute",top:6,left:8,right:70,pointerEvents:"none",zIndex:3,fontSize:12,lineHeight:1.45,textShadow:"0 0 4px #0d1829",overflow:"hidden"}}/>
       </div>
+      {etat==="ok"&&<LegendeCalques on={{ma20:mas[20],ma50:mas[50],ma200:mas[200],bb:showBB,ichi:showIchi,sr:showSR,fib:showFib,fig:showFig,tend:showTend,gap:showGap}}/>}
       {etat==="ok"&&liveCandles&&liveCandles.some(c=>toDate(c.x)<volDepuis)&&<div data-volumes="ecartes" style={{fontSize:11,color:"#8892a4",marginTop:2}}>Volumes non affichés avant le {dateFR(volDepuis)} : ces chiffres n'étaient pas des nombres de titres vérifiés.</div>}
-      <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginTop:2}}>MACD (12,26,9) · <span style={{color:"#4db8ff"}}>MACD</span> · <span style={{color:"#ffd740"}}>Signal</span></div>
+      <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginTop:2}}><Terme id="macd">MACD (12,26,9)</Terme> · <span style={{color:"#4db8ff"}}>MACD</span> · <span style={{color:"#ffd740"}}>sa moyenne</span></div>
       <div ref={refMacd}/>
       {muets.length>0&&<div data-calques="vides" style={{fontSize:11,color:"#8892a4",marginTop:4}}>{[false,true].map(rep=>[rep,muets.filter(v=>v.reprise===rep)]).filter(g=>g[1].length).map(([rep,g])=><div key={rep?1:0}>{g[0].a} séance{g[0].a>1?"s":""} enregistrée{g[0].a>1?"s":""}{rep?` depuis la reprise du ${dateFR(neuve)}`:""}, trop peu pour tracer : {g.map(v=>`${v.nom} (il en faut ${v.faut})`).join(" · ")}.</div>)}</div>}
       {showSR&&etat==="ok"&&<LegendeSR sr={sr} candles={liveCandles} period={period}/>}
@@ -3384,7 +3441,7 @@ const Accueil=({rows,fav,ouvrir,setTab,setSort})=>{
           LIRE LE BRIEFING ›</button>
       </div>
       {b===undefined&&<Squelette blocs={[1,1]} titre="Chargement de l'accueil"/>}
-      <Rangee titre="Critères remplis aujourd'hui" vers="briefing" setTab={setTab}
+      <Rangee titre="Mouvements et publications du jour" vers="briefing" setTab={setTab}
         items={surv.map(z=>t(par[z.symbol],{ligne:z.criteres.map(c=>c.texte).join(" · ")}))}/>
       <Rangee titre="Plus fortes hausses" vers="ranking" tri="var" setSort={setSort} setTab={setTab} items={hausses.map(r=>t(r))}/>
       <Rangee titre="Plus fortes baisses" vers="ranking" tri="var_asc" setSort={setSort} setTab={setTab} items={baisses.map(r=>t(r))}/>
@@ -4844,7 +4901,7 @@ const ASurveiller=({a})=>{
   if(!groupes.length)return null;
   return(
     <div style={{background:"#0d1829",border:"1px solid rgba(0,229,160,.35)",borderRadius:8,padding:16}}>
-      <div style={{fontSize:11,color:"#00e5a0",letterSpacing:1,textTransform:"uppercase",marginBottom:2}}>Critères remplis aujourd'hui</div>
+      <div style={{fontSize:11,color:"#00e5a0",letterSpacing:1,textTransform:"uppercase",marginBottom:2}}>Mouvements et publications du jour</div>
       <div style={{fontSize:11,color:"#8892a4",marginBottom:10}}>
         Chaque titre remplit au moins un critère mesuré ; classés par nombre de critères, puis par montant échangé.
         {a.n_candidats>(a.a_publie||[]).length+(a.a_bouge||[]).length&&<> {a.n_candidats} titres en remplissaient un.</>}
@@ -5725,6 +5782,11 @@ const resumeSemestre=(c,ailleurs)=>{if(!c)return null;if(c.etat!=="releve")retur
   const n=(c.reserves||[]).length;return n?<span style={{color:"#ffb74d"}}>⚠ {n} alerte{n>1?"s":""}</span>:null;};
 
 
+/* Une tuile du bloc technique : le nom ouvre sa bulle, la valeur, puis ce qu'elle dit. */
+const TuileTech=({id,nom,suite,val,dit})=><div className="tuile-tech">
+  <div><Terme id={id}>{nom}</Terme>{suite}</div><b>{val}</b>{dit&&<div>{dit}</div>}</div>;
+const RepliTech=({titre,children})=><details className="repli-tech"><summary>{titre}</summary>{children}</details>;
+
 const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
   const [detSearch,setDetSearch]=useState("");
   const tel=useTelephone();
@@ -5747,7 +5809,7 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
      du classement, la trier en place la réordonnerait aussi dans l'onglet
      CLASSEMENT. Le tri porte sur le code AFFICHÉ (`tk`), pas sur le symbole
      interne, sinon l'œil ne suit pas. */
-  const phraseTech=phraseTechnique(r,seance);
+  const phraseTech=phraseTechnique(r,seance),synthese=syntheseTechnique(r,seance),mCours=moyennesDuCours(r);
   const visRows=(detSearch.trim()
     ? rows.filter(d=>{const q=detSearch.trim().toUpperCase();return (d.symbol||d.ticker||"").includes(q)||tk(d).includes(q)||(d.name||"").toUpperCase().includes(q);})
     : [...rows]).sort((a,b)=>tk(a).localeCompare(tk(b)));
@@ -5773,9 +5835,6 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
            est un mensonge de plus à corriger. */}
       <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginBottom:6,textTransform:"uppercase"}}>Graphique — chandeliers, volume, MACD · indicateurs au choix</div>
       <StockChart r={r}/>
-      <div style={{fontSize:11,color:"#8892a4",marginTop:6}}>
-        <span style={{color:"#4db8ff"}}>── <Terme id="mm">MA20</Terme></span> &nbsp; <span style={{color:"#b388ff"}}>── <Terme id="mm">MA50</Terme></span> &nbsp; <span style={{color:"#ff9800"}}>── <Terme id="mm">MA200</Terme></span> &nbsp; <span style={{color:"#ffd740"}}>┈ FIB</span> &nbsp; <span style={{color:SR_COUL}}>── S support</span> &nbsp; <span style={{color:SR_COUL}}>── R résistance</span> &nbsp; <span style={{color:"#b388ff"}}>── FIG figure</span> &nbsp; <span style={{color:"#4db8ff"}}>── TEND oblique</span> &nbsp; <span style={{color:"#ffb74d"}}>▨ GAP</span>
-      </div>
     </div>);
   return(
     <div ref={refFiche} className="fiche-gabarit fiche-groupee">
@@ -5844,61 +5903,21 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
           {/* Chart */}
           {!tel&&graphique}
 
-          <Pli titre="Indicateurs techniques et niveaux" resume={muet?((r._meta||{}).suspendu?"titre suspendu":"non lisibles"):null}>
+          <Pli titre="Indicateurs techniques et niveaux" resume={muet?((r._meta||{}).suspendu?"titre suspendu":"non lisibles"):mCours.length?`cours au-dessus de ${mCours.filter(([,m])=>r.price>m).length} moyenne${mCours.filter(([,m])=>r.price>m).length>1?"s":""} sur ${mCours.length}`:null}>
           {/* RSI */}
           <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
             <div style={{fontSize:11,color:"#8892a4",letterSpacing:1,marginBottom:6,textTransform:"uppercase"}}>Indicateurs Techniques</div>
-            {phraseTech&&<div data-technique="phrase" style={{fontSize:13,lineHeight:1.5,color:"#c8d3e8",background:"#0a1220",borderLeft:"3px solid #4db8ff",borderRadius:4,padding:"8px 10px",marginBottom:8}}>{phraseTech}</div>}
-            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-              <div>
-                {/* Indicateurs avancés si disponibles dans data.json */}
-                {(r.macd!=null||r.bb_upper!=null||r.stoch_k!=null)&&(
-                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:5,marginTop:6}}>
-                    {r.macd!=null&&(
-                      <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                        <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="macd">MACD</Terme></div>
-                        <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>{r.macd>0?"+":""}{r.macd!=null?fmt(r.macd):""}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{muet?"":positionMACD(r.macd,r.macd_signal)}</div>
-                      </div>
-                    )}
-                    {r.bb_upper!=null&&(
-                      <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                        <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="bollinger">BB(20,2)</Terme></div>
-                        <div style={{fontSize:11,color:"#ffd740",fontWeight:700}}>{px(r.bb_upper)}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{px(r.bb_lower)}</div>
-                      </div>
-                    )}
-                    {r.stoch_k!=null&&(
-                      <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                        <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="stoch">STOCH</Terme></div>
-                        <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>{r.stoch_k?.toFixed(0)}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{muet?"":zoneStoch(r.stoch_k)}</div>
-                      </div>
-                    )}
-                  </div>
-                )}
-                {/* OBV sur 20 séances + ADX, depuis les chandelles longues */}
-                {(r.obv_20||r.adx!=null)&&(
-                  <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:5,marginTop:6}}>
-                    {r.obv_20&&(
-                      <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                        <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="obv">OBV</Terme> sur 20 séances</div>
-                        <div style={{fontSize:11,color:"#c8d3e8",fontWeight:700}}>{obvTitres(r.obv_20)}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{obvPhrase(r.obv_20,muet)}</div>
-                      </div>
-                    )}
-                    {r.adx!=null&&(
-                      <div style={{background:"#0a1220",borderRadius:4,padding:"5px 7px"}}>
-                        <div style={{fontSize:11,color:"#8892a4",marginBottom:1}}><Terme id="adx">ADX(14)</Terme></div>
-                        <div style={{fontSize:11,color:muet?"#c8d3e8":r.adx>25?"#ffd740":"#8892a4",fontWeight:700}}>{r.adx?.toFixed(0)}{r.adx_pdi!=null?` +${r.adx_pdi?.toFixed(0)}`:""}{r.adx_mdi!=null?`/-${r.adx_mdi?.toFixed(0)}`:""}</div>
-                        <div style={{fontSize:11,color:"#8892a4"}}>{muet?"":(r.adx>40?"tendance forte":r.adx>25?"tendance":r.adx>20?"émergente":"range")+(r.adx_pdi>r.adx_mdi?" ▲":" ▼")}</div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+            {(synthese||phraseTech)&&<div data-technique="phrase" style={{fontSize:13,lineHeight:1.5,color:"#c8d3e8",background:"#0a1220",borderLeft:"3px solid #4db8ff",borderRadius:4,padding:"8px 10px",marginBottom:8}}>
+              {synthese}{synthese&&phraseTech?" ":""}{phraseTech}{synthese&&<span style={{color:"#8892a4"}}> Une description, pas une prévision.</span>}</div>}
+            <div className="tuiles-tech">
               <RSIGauge value={rsiVal} asof={meta(r).asof} muet={muet}/>
+              {r.macd!=null&&<TuileTech id="macd" nom="MACD" val={`${r.macd>0?"+":""}${fmt(r.macd)}`} dit={muet?"":positionMACD(r.macd,r.macd_signal)}/>}
+              {r.bb_upper!=null&&<TuileTech id="bollinger" nom="Bollinger" val={<>{px(r.bb_upper)} <i>haute</i><br/>{px(r.bb_lower)} <i>basse</i></>}/>}
+              {r.obv_20&&<TuileTech id="obv" nom="OBV" suite=" sur 20 séances" val={obvTitres(r.obv_20)} dit={obvPhrase(r.obv_20,muet)}/>}
+              {r.adx!=null&&<TuileTech id="adx" nom="ADX (14)" val={r.adx.toFixed(0)} dit={<>{muet?"":motADX(r)}{r.adx_pdi!=null&&r.adx_mdi!=null&&<>{muet?"":<br/>}+DI {r.adx_pdi.toFixed(0)} · −DI {r.adx_mdi.toFixed(0)}</>}</>}/>}
             </div>
+            {r.stoch_k!=null&&<RepliTech titre="Stochastique (proche du RSI)"><div className="tuiles-tech">
+              <TuileTech id="stoch" nom="STOCH (14,3)" val={r.stoch_k.toFixed(0)} dit={muet?"":zoneStoch(r.stoch_k)}/></div></RepliTech>}
           </div>
           {r.niveaux&&<div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12}}>
             {/* ⚠️ LES NIVEAUX — ajouté le 25/09/2026, et le point n'est pas
@@ -5912,9 +5931,9 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                 ⚠️ Aucun n'entre dans le score (R8) et aucun ne dit quoi faire. */}
             {(()=>{const nv=r.niveaux; if(!nv) return null;
               const f=nv.faits||{}, cv=nv.conventions||{}, bs=f.bornes_seance, susp=(r._meta||{}).suspendu;
-              const L=(lbl,val,extra,coul)=>(
+              const L=(lbl,val,extra,coul,id)=>(
                 <div key={lbl} style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",fontSize:11.5,padding:"2px 0"}}>
-                  <span style={{color:"#8892a4"}}>{lbl}</span>
+                  <span style={{color:"#8892a4"}}>{id?<Terme id={id}>{lbl}</Terme>:lbl}</span>
                   <span><span style={{color:coul||"#c8d3e8",fontFamily:"monospace",fontWeight:600}}>{val}</span>
                     {extra&&<span style={{color:"#8892a4",fontSize:11}}> {extra}</span>}</span>
                 </div>);
@@ -5930,21 +5949,21 @@ const Detail=({rows,sel,setSel,fav=[],toggleFav=()=>{}})=>{
                     Établis · ce que le marché a fait, ou ce que la règle interdit</div>
                   {bs&&!susp&&L(`${bs.seance==="en cours"?"Séance en cours":"Prochaine séance"}, bornes ±${bs.pct!=null?String(bs.pct).replace(".",","):"10"} %`,`${fr(bs.plancher)} — ${fr(bs.plafond)}`,bs.groupe?`groupe ${bs.groupe} (${bs.cycle}), seuil AMMC`:"seuil AMMC")}
                   {Object.entries(f.moyennes||{}).filter(([k])=>!k.startsWith("_")).map(([k,v])=>
-                    L(k.toUpperCase(),fr(v.niveau),ecartCours(v,r.price)))}
+                    L(k.toUpperCase(),fr(v.niveau),ecartCours(v,r.price),null,"mm"))}
                   {Object.entries(f.extremes||{}).filter(([k])=>!/^_|_52s$/.test(k)).map(([k,v])=>
-                    L(k.replace("plus_","").replace("_90j"," 90\u00a0j"),fr(v.niveau),ecartCours(v,r.price)))}
+                    L(k.replace("plus_","").replace("_90j"," 90\u00a0j"),fr(v.niveau),ecartCours(v,r.price),null,"extremes"))}
                 </div>
 
-                {cv.pivots&&!susp&&
+                {cv.pivots&&!susp&&<RepliTech titre="Pivots de la séance (conventionnels)">
                   <div style={{background:"#0a1220",border:"1px dashed #2a3550",borderRadius:4,padding:"8px 10px"}}>
                     <div style={{fontSize:11,color:"#ffd740",textTransform:"uppercase",letterSpacing:.6,marginBottom:2}}>
                       Conventionnels · arithmétique sur une séance</div>
                     <div style={{fontSize:11,color:"#8892a4",marginBottom:5}}>
                       Largement employés, mais ils ne mesurent rien par eux-mêmes.</div>
                     {L("R2 · R1",`${fr(cv.pivots.r2)} · ${fr(cv.pivots.r1)}`)}
-                    {L("Pivot",fr(cv.pivots.pivot),`séance du ${cv.pivots._seance?jjmmaaaa(cv.pivots._seance):"—"}`,"#ffd740")}
+                    {L("Pivot",fr(cv.pivots.pivot),`séance du ${cv.pivots._seance?jjmmaaaa(cv.pivots._seance):"—"}`,"#ffd740","pivots")}
                     {L("S1 · S2",`${fr(cv.pivots.s1)} · ${fr(cv.pivots.s2)}`)}
-                  </div>}
+                  </div></RepliTech>}
                 {susp&&<div style={{fontSize:11,color:"#8892a4",fontStyle:"italic"}}>
                     Titre suspendu : ni bornes ni pivots, la date et le cours de reprise ne sont pas connus.</div>}
                 {!cv.pivots&&!susp&&
