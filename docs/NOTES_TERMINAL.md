@@ -349,3 +349,62 @@ passage du moteur), rien ne change à l'écran. Le bloc « Prévisionnel IDBours
 - Les chandelles ne sont pas réécrites ; `c.vol` reste lu par les supports et résistances (lot 4).
 - Qui d'autre lit ces volumes : `docs/revue/VOLUMES_LECTEURS_2026-12-29.md`.
 - Garde : `tests/test_volumes_lisibles.py`.
+
+## § 15 — Niveaux (30/12/2026)
+
+- `ecart_cours_pct` = cours ÷ niveau − 1. « + » : le cours est au-dessus. L'écran le recalcule si
+  `data.json` date d'avant ce champ ; l'ancien `distance_pct` n'est plus lu.
+- Titre suspendu : ni bornes ni pivots (R11, la reprise peut se faire sur une référence neuve). Les moyennes
+  et les extrêmes restent, datés par la fiche.
+- Pivots : dernière séance TERMINÉE, prise dans la série du passage et non dans le fichier de chandelles.
+- En séance, les bornes sont celles de la séance en cours, autour du cours de référence ; après la
+  clôture, celles de la prochaine.
+- Supports et résistances : avant l'export de la Bourse, une séance dont le volume égale le cours est un jour
+  sans échange (`srSansRecopie`). Effet sur la seule période TOUT : 14 titres.
+
+## § 14 — Seuil de liquidité : 100 000 DH (29/12/2026)
+
+- Une seule valeur, `bvc_config.SEUIL_LIQUIDITE_DH`, pour la technique, la règle « non comparable », la confiance
+  et l'écran. `tools/compiler_terminal.js` l'écrit dans index.html : recompiler après tout changement.
+- **Lecture de la technique : deux bornes.** Un titre devient lisible à partir de 110 000 DH
+  (`SEUIL_LISIBLE_DH`), cesse de l'être sous 90 000 DH (`SEUIL_NON_LISIBLE_DH`), garde son état entre les deux.
+  L'état est rejoué depuis le début de la série à chaque passage (`technique_fiable.assez_liquide`) : rien n'est
+  mémorisé. La phrase de la fiche dit la borne qui joue. La confiance et les listes du jour restent à 100 000 DH.
+- **Convention choisie, pas un résultat de mesure.** Le calibrage à 125 947 DH reste en archive
+  (`datasets/calibrage_technique/LISEZ_MOI_SEUIL.md`).
+- La confiance lit une autre médiane que la technique (`_meta.echange_median_dh`, 20 dernières chandelles, séances
+  sans échange comprises ; la technique ne prend que les séances échangées) : même seuil, deux mesures.
+- Effets et variantes contre les allers-retours : `docs/revue/SEUIL_LIQUIDITE_100000_2026-12-29.md`.
+
+## § 16 — Périodes et Fibonacci (30/12/2026)
+
+- **Points 0 et 1** (`fibMouvement`) : 0 au dernier des deux extrêmes de la fenêtre, 1 au premier. Dernière
+  hausse : 0 en haut, lecture du 04/10/2026 inchangée. Dernière baisse : 0 en bas, 0,382 = 38,2 % de la baisse
+  repris. Prix touché deux fois : la dernière fois compte. Même séance : le sens de sa bougie.
+  La ligne sous les boutons donne le sens, les deux prix et leurs dates.
+- Convention TradingView, ancrage au clic (point 1 puis point 0) et sens des extensions : inchangés.
+- **Aucun niveau à zéro ou moins** : filtré dans `calcFib`, au clic comme en automatique ; le nombre de
+  niveaux écartés est écrit.
+- **Référence remise à neuf (CMT)** : le mouvement automatique ignore les bougies d'avant la reprise.
+- **Plus de seuil de cinq séances** : une seule séance se dessine. L'état « trop court » a disparu.
+- **Tout bouton allumé trace ou explique** : `vides` liste les courbes sans aucun point sur la fenêtre et le nombre
+  de séances qu'il leur faut (compté depuis la reprise pour moyennes et bandes) ; FIG, TEND et GAP disent chacun
+  leur vide. Le MACD, dont le cadre est toujours là, s'explique toujours.
+- Garde : `tests/test_periodes_et_fibonacci.py` (toutes les séries, sept périodes).
+
+## § 17 — Lecture du bloc technique (31/12/2026)
+
+- **La réponse d'abord** (`syntheseTechnique`) : une phrase datée, quatre faits (cours et moyennes, RSI, MACD, tendance),
+  suivie de « Une description, pas une prévision ». Rien sur un titre non lisible : `phraseTechnique` dit pourquoi.
+- **Tendance (ADX)** : 20 ou moins, pas de tendance nette, et aucun sens n'est dit ; au-delà, tendance faible, tendance
+  (plus de 25), tendance forte (plus de 40), avec le sens donné par +DI et −DI. Seuils inchangés, mots changés.
+  Jamais « début » : l'ADX seul ne dit pas s'il monte ou s'il baisse (contrôle du 31/12, quatre fiches).
+- **Une couleur par calque** (`COUL`) : écarts OKLab vérifiés deux à deux, 13 au moins, et contre le vert et le rouge des
+  cours. Pour un daltonien, MA20 et MA50 restent proches : MA50 est en tirets. Les trous de cotation gardent le vert et le
+  rouge, sens d'un saut de cours. Extensions de Fibonacci : même couleur, plus pâle, points espacés.
+- **Bulles** : la légende ne nomme que ce qui est tracé ; chaque nom s'ouvre au toucher, plein écran compris (z-index 7000).
+- **Replis** : ICHI, FIB, FIG, TEND, GAP derrière « + CALQUES » (un calque allumé garde son bouton) ; stochastique et pivots
+  derrière leur titre.
+- **Marge à droite** : un sixième des séances affichées, 8 au plus.
+- « Critères remplis » devient « Mouvements et publications du jour » (accueil, briefing) et « Mouvements » (texte rédigé).
+- Garde : `tests/test_lecture_technique.py`, phrase refaite depuis data.json sur tous les titres.

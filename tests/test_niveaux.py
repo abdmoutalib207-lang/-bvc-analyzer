@@ -141,16 +141,26 @@ def test_la_position_du_cours_est_explicite():
     r = nv.moyennes({"price": 680.5, "ma20": 701.21,
                      "_meta": {"n_candles": 810}})
     assert r["ma20"]["position"] == "en dessous"
-    # attendu à la main : 701,21 / 680,5 − 1 = +3,04 %
-    assert r["ma20"]["distance_pct"] == 3.04
+    # attendu à la main : 680,5 / 701,21 − 1 = −2,95 %
+    assert r["ma20"]["ecart_cours_pct"] == -2.95
+
+
+def test_l_ecart_a_toujours_le_signe_de_la_position():
+    """⚠️ SMI, 29/12/2026 : « cours en dessous · +114,6 % » pour un cours 53,4 % sous
+    sa MA200. Les 230 moyennes publiées portaient le signe contraire du texte."""
+    r = nv.moyennes({"price": 3010.0, "ma20": 3363.6, "ma50": 3010.0, "ma200": 2800.0,
+                     "_meta": {"n_candles": 810}})
+    assert (r["ma20"]["position"], r["ma20"]["ecart_cours_pct"]) == ("en dessous", -10.51)
+    assert (r["ma50"]["position"], r["ma50"]["ecart_cours_pct"]) == ("au niveau", 0.0)
+    assert (r["ma200"]["position"], r["ma200"]["ecart_cours_pct"]) == ("au-dessus", 7.5)
 
 
 def test_les_extremes_portent_leur_distance_au_cours():
-    """⚠️ « 804 » ne dit rien seul quand le titre vaut 680. C'est « 18 %
-    au-dessus » qui informe."""
+    """⚠️ « 804 » ne dit rien seul quand le titre vaut 680. C'est « cours 15 %
+    en dessous » qui informe."""
     r = nv.extremes({"price": 680.5, "h52w": 804.0, "l52w": 663.1})
-    assert r["plus_haut_52s"]["distance_pct"] == 18.15
-    assert r["plus_bas_52s"]["distance_pct"] == -2.56
+    assert r["plus_haut_52s"]["ecart_cours_pct"] == -15.36
+    assert r["plus_bas_52s"]["ecart_cours_pct"] == 2.62
 
 
 # ── ⚠️ Ce que ces niveaux ne font pas ──────────────────────────────────────
@@ -181,17 +191,109 @@ def test_la_sortie_ne_donne_aucun_conseil_de_position():
 
 # ── Le flux publié et l'écran ──────────────────────────────────────────────
 
-def test_tout_titre_publie_porte_au_moins_ses_bornes():
-    """⚠️ Les bornes ne dépendent d'aucune série : un titre qui n'en a pas
-    n'est pas une excuse."""
+def _fautes(titres) -> list[str]:
+    """Ce qui ne va pas dans les niveaux publiés, titre par titre."""
+    out = []
+    for x in titres:
+        nx, s, meta = x.get("niveaux") or {}, x.get("symbol"), x.get("_meta") or {}
+        f, pv = nx.get("faits") or {}, (nx.get("conventions") or {}).get("pivots")
+        if meta.get("suspendu"):
+            if f.get("bornes_seance") or pv:
+                out.append(f"{s} : suspendu, avec des bornes ou des pivots")
+        elif x.get("price") and not f.get("bornes_seance"):
+            out.append(f"{s} : sans bornes réglementaires")
+        for nom, m in {**(f.get("moyennes") or {}), **(f.get("extremes") or {})}.items():
+            if nom.startswith("_"):
+                continue
+            sens = (x["price"] > m["niveau"]) - (x["price"] < m["niveau"])
+            if m["ecart_cours_pct"] * sens < 0:
+                out.append(f"{s} : {nom} de signe contraire")
+            if "position" in m and m["position"] != ("au niveau", "au-dessus", "en dessous")[sens]:
+                out.append(f"{s} : {nom} de position contraire")
+    return out
+
+
+def test_les_niveaux_publies_se_lisent_dans_le_bon_sens():
+    """Tous les titres : écart du bon signe, bornes partout sauf chez un suspendu."""
     f = RACINE / "data.json"
     if not f.exists():
         pytest.skip("data.json absent de ce clone")
-    t = json.loads(f.read_text(encoding="utf-8")).get("tickers") or []
-    sans = [x.get("symbol") for x in t
-            if x.get("price") and not ((x.get("niveaux") or {})
-                                       .get("faits", {}).get("bornes_seance"))]
-    assert not sans, f"titres sans bornes réglementaires : {sans[:6]}"
+    contenu = f.read_text(encoding="utf-8")
+    if "ecart_cours_pct" not in contenu:
+        pytest.skip("data.json d'avant le 30/12/2026 : le moteur n'a pas encore tourné")
+    assert not _fautes(json.loads(contenu).get("tickers") or [])
+
+
+def test_le_controle_voit_les_trois_defauts():
+    """Un contrôle jamais vu échouer n'est pas un contrôle."""
+    x = {"symbol": "ATW", "price": 90.0, "ma20": 100.0, "_meta": {"n_candles": 300}}
+    bon = {**x, "niveaux": nv.composer(x)}
+    assert _fautes([bon]) == []
+    faux = json.loads(json.dumps(bon))
+    faux["niveaux"]["faits"]["moyennes"]["ma20"]["ecart_cours_pct"] = 11.11
+    assert _fautes([faux]) == ["ATW : ma20 de signe contraire"]
+    del faux["niveaux"]["faits"]["bornes_seance"]
+    assert "ATW : sans bornes réglementaires" in _fautes([faux])
+    assert _fautes([{**bon, "_meta": {"suspendu": True}}]) == [
+        "ATW : suspendu, avec des bornes ou des pivots"]
+
+
+# ── Titre suspendu, séance en cours (30/12/2026) ───────────────────────────
+
+VEILLE = {"d": "2026-12-28", "o": 100.0, "h": 104.0, "l": 98.0, "c": 101.0, "v": 10}
+JOUR = {"d": "2026-12-29", "o": 101.0, "h": 101.0, "l": 95.0, "c": 95.0, "v": 5}
+
+
+def test_un_titre_suspendu_n_a_ni_bornes_ni_pivots():
+    """Diac Salaf et Delattre Levivier, suspendus depuis 2023, annonçaient les bornes
+    de leur « prochaine séance »."""
+    r = nv.composer({"symbol": "DIS", "price": 26.25, "h90": 30.0,
+                     "_meta": {"suspendu": True}}, VEILLE)
+    assert "bornes_seance" not in r["faits"] and "conventions" not in r
+    assert "plus_haut_90j" in r["faits"]["extremes"], "un extrême atteint reste un fait"
+
+
+def test_les_pivots_attendent_la_fin_de_la_seance():
+    """29/12/2026, 11h59 : 53 titres avaient des pivots calculés sur la séance en cours."""
+    serie = [VEILLE, JOUR]
+    assert nv.derniere_seance_close(serie, "2026-12-29", True) == VEILLE
+    assert nv.derniere_seance_close(serie, "2026-12-29", False) == JOUR
+    assert nv.derniere_seance_close([VEILLE], "2026-12-29", True) == VEILLE
+    assert nv.derniere_seance_close([JOUR], "2026-12-29", True) is None
+    assert nv.derniere_seance_close([], "2026-12-29", False) is None
+
+
+def test_en_seance_les_bornes_sont_celles_de_la_seance_en_cours():
+    """Le cours de 11h59 n'est pas une clôture : il ne borne pas le lendemain."""
+    t = {"symbol": "ATW", "price": 95.0, "reference": 101.0,
+         "_meta": {"prix_asof": "2026-12-29"}}
+    b = nv.composer(t, VEILLE, True)["faits"]["bornes_seance"]
+    assert (b["seance"], b["plancher"], b["plafond"]) == ("en cours", 90.9, 111.1)
+    b = nv.composer(t, JOUR, False)["faits"]["bornes_seance"]
+    assert (b["seance"], b["plancher"], b["plafond"]) == ("prochaine", 85.5, 104.5)
+
+
+def test_l_ecran_ecrit_le_signe_de_la_position():
+    """« + » avec « au-dessus », « − » avec « en dessous », y compris sur un data.json
+    d'avant le champ (ancien `distance_pct`, au signe contraire, jamais lu)."""
+    from test_graphique_interactif import _instruction, _node
+    ecran = (RACINE / "terminal.src.html").read_text(encoding="utf-8")
+    vu = _node(_instruction(ecran, "const ecartCours=") + """
+      console.log(JSON.stringify([ecartCours({niveau:100,ecart_cours_pct:7.5},107.5),
+        ecartCours({niveau:6460.68,distance_pct:114.64,position:"en dessous"},3010),
+        ecartCours({niveau:100,ecart_cours_pct:-0.01},99.99), ecartCours({niveau:100},null)]));""")
+    assert vu == ["cours au-dessus +7,5\u00a0%", "cours en dessous −53,4\u00a0%", "cours au niveau", "—"]
+    assert "distance_pct" not in ecran
+
+
+def test_le_moteur_prend_la_serie_du_passage_pas_le_fichier():
+    """Le fichier n'a pas encore la séance du jour : les pivots du soir restaient ceux
+    d'un passage plus tôt (WTC : 269,37 puis 270,33 au passage suivant)."""
+    src = (RACINE / "update_data.py").read_text(encoding="utf-8")
+    i = src.index("from pipeline.niveaux import composer as _niv")
+    bloc = src[i:src.index('_t["niveaux"] = _v', i)]
+    assert "_close(_bougies_du_score(" in bloc and "_ouvert" in bloc
+    assert "read_text" not in bloc
 
 
 def test_l_ecran_distingue_visuellement_les_deux_familles():

@@ -111,7 +111,7 @@ def test_le_seuil_vaut_cent_mille_dirhams():
     étude externe de la liquidité de la cote, et il sépare les titres sur
     lesquels un ordre de taille normale passe de ceux où il déplace le cours."""
     src = (RACINE / "update_data.py").read_text(encoding="utf-8")
-    assert "echange_dh < 100_000" in src
+    assert "echange_dh < SEUIL_LIQUIDITE_DH" in src
 
 
 def test_le_repli_en_titres_subsiste_quand_le_montant_manque():

@@ -232,7 +232,9 @@ def _ids_ouverts(corps: str, src: str) -> set[str]:
     """Les termes qu'un bout de code ouvre : `<Terme id="x"`, les chaînes
     d'un `<Terme id={…}>` calculé (« roe » ou « marge_nette »), et les
     tables de correspondance que ce code consulte."""
-    ids = set(re.findall(r'<Terme id="(\w+)"', corps))
+    ids = set(re.findall(r'<(?:Terme|TuileTech) id="(\w+)"', corps))
+    ids |= set(re.findall(r'^\s+\{?L\(.*,"(\w+)"\)[)}]', corps, re.M))             # lignes « Niveaux »
+    ids |= set(re.findall(r'\["\w+","[─╌┈]+","(\w+)"', corps))              # légende des calques
     for expr in re.findall(r"<Terme id=\{(.*?)\}(?=[ >])", corps):
         ids |= set(re.findall(r'(?<=[?:])"(\w+)"', expr))   # résultats du ternaire, pas ses conditions
     for table in TABLES:
@@ -255,7 +257,10 @@ VUES = {
     "Detail": (["Detail", "ScoreBVC", "RisqueMesure", "RSIGauge", "Confiance", "Perime", "DateChiffre"],
                {"roe", "marge_nette", "score_bvc", "confiance", "semaine_close", "couv", "mm", "rsi", "macd",
                 "bollinger", "stoch", "obv", "adx", "date_ancienne", "volatilite", "beta",
-                "perte_max", "var95"}),
+                "perte_max", "var95", "extremes", "pivots"}),
+    # Lot 6 (31/12/2026) : chaque calque du graphique a sa bulle, au toucher.
+    "LegendeCalques": (["LegendeCalques", "StockChart"],
+                       {"mm", "bollinger", "ichimoku", "sr", "fib", "figures", "tend", "gap", "macd"}),
 }
 
 
@@ -387,7 +392,7 @@ def test_les_faits_sont_ceux_du_moteur():
     assert re.search(r"^COUVERTURE_MIN = 70$", sd, re.M) and "sous 70 %" in g["couv"]
     # confiance : 15 séances échangées, 100 000 DH
     meta = _entre(moteur, "def _meta_ticker(", "\ndef ")
-    assert "n_echangees >= 15" in meta and ">= 100_000" in meta
+    assert "n_echangees >= 15" in meta and ">= SEUIL_LIQUIDITE_DH" in meta
     # indicateurs
     assert "def calc_rsi(closes: pd.Series, period: int = 14)" in moteur
     assert "def calc_macd(closes: pd.Series, fast=12, slow=26, signal=9)" in moteur

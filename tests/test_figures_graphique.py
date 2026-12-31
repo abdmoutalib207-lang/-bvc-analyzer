@@ -104,7 +104,7 @@ console.log(JSON.stringify(out));
 @pytest.mark.parametrize("bouton", ["FIG", "TEND", "GAP"])
 def test_les_trois_boutons_sont_dans_la_barre_du_graphique(bouton):
     chart = _stockchart(_source())
-    m = re.search(r'<Btn on=\{show\w+\} c="#[0-9a-f]{6}" titre="([^"]+)" '
+    m = re.search(r'<Btn on=\{show\w+\} c=\{[\w.]+\} titre="([^"]+)" '
                   r'onClick=\{\(\)=>basculeFig\(setShow\w+\)\}>' + bouton + r"</Btn>", chart)
     assert m, f"bouton {bouton} absent de la barre du graphique"
     # Même composant que S/R et FIB, juste après eux.
@@ -567,7 +567,7 @@ def test_un_niveau_horizontal_reste_sur_l_etendue_de_sa_figure_et_dans_sa_couleu
     for x in formes:
         if x["k"] != "figures":
             continue
-        tirets = [f for f in x["f"] if f["k"] == "poly" and f.get("tirets") and f["c"] != "#ffd740"]
+        tirets = [f for f in x["f"] if f["k"] == "poly" and f.get("tirets") and f["c"] != "#80ffea"]
         couleur = {f["c"] for f in x["f"] if f["k"] == "poly" and not f.get("tirets")}
         for f in tirets:
             debut, fin = min(p[0] for p in f["pts"]), max(p[0] for p in f["pts"])

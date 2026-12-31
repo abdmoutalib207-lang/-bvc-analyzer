@@ -110,7 +110,7 @@ def _zones_fiche(src: str = SRC) -> dict[str, str]:
     i = src.index("const Detail=")
     return {
         "jauge RSI": _bloc("const RSIGauge=", "/* ── RED FLAGS", src),
-        "tuiles MACD, STOCH, OBV, ADX": _bloc("{r.macd!=null&&(", "<RSIGauge value={rsiVal}", src[i:]),
+        "tuiles MACD, STOCH, OBV, ADX": _bloc("{r.macd!=null&&<TuileTech", "</RepliTech>}", src[i:]),
         # La ligne « RSI:49 · MA20:… » au-dessus du graphique : son style et
         # son texte. La pastille ● de la source directe, un état, en est exclue.
         "ligne RSI · MA du graphique": _bloc('<span style={{marginLeft:"auto",fontSize:11,color:', ">", src)
@@ -157,12 +157,13 @@ def test_le_macd_dit_sa_position_par_rapport_a_sa_moyenne():
     « baissier » pour un MACD passé AU-DESSUS de sa moyenne."""
     cas = [[-0.251, -0.7995], [1.2417, 1.2112], [-1.3398, -1.309], [0.5, 0.5], [1, None], [None, 1]]
     res = _node(_formats() + f"\nconsole.log(JSON.stringify({json.dumps(cas)}.map(([m,s])=>positionMACD(m,s))));")
-    assert res == ["> sa moyenne", "> sa moyenne", "< sa moyenne", "= sa moyenne", "", ""]
+    assert res == ["au-dessus de sa moyenne", "au-dessus de sa moyenne", "au-dessous de sa moyenne",
+                   "égal à sa moyenne", "", ""]
 
 
 def test_les_valeurs_restent_affichees():
     z = _zones_fiche()["tuiles MACD, STOCH, OBV, ADX"]
-    for v in ("{r.macd!=null?fmt(r.macd):\"\"}", "{r.stoch_k?.toFixed(0)}", "{obvTitres(r.obv_20)}",
+    for v in ("${fmt(r.macd)}", "{r.stoch_k.toFixed(0)}", "{obvTitres(r.obv_20)}",
               "zoneStoch(r.stoch_k)}", "positionMACD(r.macd,r.macd_signal)}"):
         assert v in z, v
     j = _zones_fiche()["jauge RSI"]
@@ -192,7 +193,8 @@ def _zones_graphique(src: str = SRC) -> dict[str, str]:
         "légende datée S/R": _bloc("const LegendeSR=", "/* ── FIG · TEND · GAP", src),
         "lignes S/R tracées": _bloc("srData.sup.forEach(", "},[sym,period", src),
         "bouton S/R": _bloc("<Btn on={showSR}", "</Btn>", src),
-        "légende des tracés": _bloc("── S support", "── R résistance</span>", src),
+        # Le vert et le rouge des trous de cotation, sens d'un saut de cours, viennent après.
+        "légende des tracés": _bloc("const LegendeCalques=", "{on.gap&&<span", src),
         "histogramme MACD": _bloc("macdChart.addHistogramSeries(", ".filter(Boolean)", src),
         "niveaux établis": _bloc("{(()=>{const nv=r.niveaux;", "{cv.pivots&&", src),
     }
@@ -207,8 +209,8 @@ def test_les_figures_ne_prennent_plus_la_couleur_de_leur_orientation():
     code = _sans_commentaires(SRC)
     assert "figCoul" not in code and "figSens" not in code
     assert "orientation_classique" not in code      # plus aucune lecture du champ
-    assert 'const FIG_COUL="#b388ff";' in SRC
-    assert code.count("FIG_COUL") == 3              # définition + tracé + légende
+    assert 'const FIG_COUL="#d91aff";' in SRC
+    assert code.count("FIG_COUL") == 4              # définition + palette + tracé + légende
 
 
 def test_les_gaps_gardent_le_sens_du_saut_de_cours():

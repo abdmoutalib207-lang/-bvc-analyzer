@@ -1830,6 +1830,20 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Règle** : un test qui relit une donnée publiée prend sa date DANS cette donnée, et lit tous les titres.
 - **Contrôle** : rejoué sur dix séances, du 31/03 au 28/12/2026.
 
+## Famille 59 — Un contrôle posé à une entrée et pas à l'autre (29/12/2026, Watec et LBG)
+
+- **Ce qui s'est passé** : le moteur écarte les séries de moins de 20 bougies en lisant les fichiers, mais la
+  série du jour entrait dans le même cache sans ce contrôle. À chaque passage qui ajoutait une bougie, Watec
+  (4 séances) devenait « lisible », confiance 4 ; au passage suivant, confiance 2.
+- **Signal** : un état publié qui change d'un passage à l'autre alors que les données du titre n'ont pas changé
+  de nature.
+- **Règle** : un seuil d'entrée dans un cache vit dans UNE fonction, par laquelle passent toutes les entrées ; et
+  un rejeu se compare entre premier et second passage, pas seulement entre avant et après.
+- **Piège du correctif** : ranger ces séries ailleurs a d'abord fait lire au score descriptif le fichier de la
+  veille ; suite et CI vertes, mais la garde refusait de publier. Seul le rejeu complet, avec une bougie nouvelle, l'a
+  vu : le faire AVANT d'ouvrir la PR.
+- **Garde** : `tests/test_serie_courte_du_jour.py`.
+
 ## Famille 58 — Une colonne « volume » qui change d'unité en cours de série (29/12/2026, lot 3)
 
 - **Ce qui s'est passé** : jusqu'au 22/09 ou au 03/10/2023, 29 titres portent un montant en dirhams (ou le cours
@@ -1840,3 +1854,95 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
 - **Piège** : un volume faux sur 29 titres change la mesure des autres dès qu'un seuil ou un calendrier est
   calculé sur tout le marché.
 - **Garde** : `tests/test_volumes_lisibles.py` (OBV recalculé à part, barres dessinées, contre-épreuve).
+
+## Famille 60 — Un nombre juste, lu à l'envers ou au mauvais moment (30/12/2026, lot 4)
+
+- **Ce qui s'est passé** : l'écart allait du cours vers le niveau, le mot disait l'inverse : « cours en
+  dessous · +114,6 % » (SMI). 229 moyennes publiées sur 230, l'autre étant égale au cours. Trois titres suspendus annonçaient les bornes de leur « prochaine
+  séance » ; à 11h59, 53 pivots étaient calculés sur une séance en cours.
+- **Pourquoi aucun test ne l'a vu** : le test figeait le signe (« 3,04 ») sans le confronter au mot.
+- **Règle** : un nombre signé posé à côté d'un mot se teste AVEC ce mot. Un calcul « de la dernière séance »
+  dit laquelle, et elle est terminée. Un titre suspendu n'a pas de séance suivante.
+- **Piège** : un volume égal au cours, avant l'export de 2023, est un jour sans échange (525 séances) ; il
+  faisait de faux contacts dans les supports et résistances de la période TOUT.
+- **Garde** : `tests/test_niveaux.py` (`_fautes`, tous les titres, avec contrôle négatif).
+
+**Piège d'essai (30/12/2026)** : un rejeu du moteur dépend des sources du moment. La première source répondant
+403, aucune chandelle n'a été écrite, et la garde a refusé « 8 titres comparables » : ni le code ni minuit
+n'étaient en cause. Lire les avertissements de source du journal AVANT de chercher un défaut du code. En
+production, le même refus après la clôture bloquerait la publication (à traiter à part).
+
+## Famille 61 — La source de tête tombe, et son relais n'écrit pas de chandelle (30/12/2026)
+
+**Ce qui s'est passé.** Le serveur de la source de tête a répondu HTTP 403 vers
+00h38 (relevé depuis le conteneur seulement), puis HTTP 521 (serveur éteint) à
+partir de 08h48, depuis GitHub comme depuis le conteneur. BMCE était injoignable depuis
+le 28/12 au moins. Le moteur ne s'est pas arrêté : ses passages réussissaient,
+mais en « sans séance », IDBourse n'étant rafraîchie qu'APRÈS la clôture.
+
+**Ce qui allait casser.** Au premier cours daté du jour, IDBourse aurait fourni
+les prix sans les chandelles : cours et dernière bougie en désaccord sur tout
+le marché, donc garde en refus et séance entière perdue (rejoué le 30/12 :
+8 titres comparables pour 20 exigés). Et 9 titres sans échange portaient déjà
+la date du 29/12, IDBourse datant toute sa liste du jour.
+
+**Mesure avant de corriger.** Séance du 29/12 : ouverture, extrêmes, clôture et
+quantité d'IDBourse égaux aux nôtres sur 62 titres sur 62.
+
+**Parade.** `update_data._relais_idbourse` : seulement quand la source de tête
+est muette, une ligne IDBourse échangée peut écrire sa bougie ; une ligne sans
+échange, ou qui recopie la veille, est redatée. `tests/test_relais_idbourse.py`.
+
+**Ce que le relais ne donne pas.** Les titres absents d'IDBourse ou périmés chez
+elle (LHM, STR, NRJ, LPH, WTC, LBG le 29/12), le montant échangé, les limites
+de séance. En séance, IDBourse sert encore la veille : le site attend la clôture.
+
+**Signal.** « CDG Capital Bourse muette » au journal, puis « Relais IDBourse :
+N titres échangés ».
+
+**Règle : une chaîne de repli se teste maillon coupé, jusqu'à la publication —
+pas seulement jusqu'au prix.**
+
+**Suite, le même jour : le site officiel passe devant IDBourse.** Décision du
+product owner. `pipeline/bourse_officielle.py` lit la page des actions de la
+Bourse, seulement quand la source de tête est muette. Trois leçons :
+
+- **« Injoignable depuis Actions » était faux.** Le serveur répond ; il n'envoie
+  pas son certificat intermédiaire, et `curl` l'affichait comme une panne (000).
+  Certificat fourni dans `pipeline/certs/`, vérification TLS entière : 84
+  actions lues depuis GitHub le 30/12. Un code 000 ne dit pas QUI a échoué.
+- **La page dit le jour où on la lit, pas la séance qu'elle montre.** La date se
+  prouve sur le contenu (`dater`) : copie de nos bougies, ou séance ouverte.
+- **Un état du marché se compare à la date de l'indice avant d'être publié.** La
+  docstring de `_etat_marche` le promettait, le code ne le faisait pas : la
+  largeur et le montant du 29/12 sortaient à côté du MASI du 30/12.
+- **Droits** : les mentions légales du site exigent un accord écrit. Le relais
+  est provisoire et la demande reste à faire.
+
+**Suite, le soir même : l'alarme sonnait à tort.** Le contrôle du soir demandait la date de séance à la source
+de tête, qui lui refusait la réponse (403) même après son retour ; et la Bourse a servi un bulletin coupé à
+17 h 58, parce qu'elle réécrit ce fichier plusieurs fois dans la soirée. Les cours publiés étaient justes.
+- **Règle** : un contrôle a lui aussi un relais. Un fichier reçu se vérifie jusqu'à sa dernière ligne avant
+  d'être lu ; incomplet, il est « non lu », ni « conforme », ni « faux ».
+- **Garde** : `tests/test_controle_du_soir_sans_fausse_alerte.py`.
+
+## Famille 62 — Un outil de tracé qui ne regarde pas le mouvement (30/12/2026, lot 5)
+
+- **Ce qui s'est passé** : le Fibonacci prenait toujours le plus haut pour point 0. Sur 3 mois, 53 séries sur 83
+  finissent par une baisse : elles se lisaient à l'envers. Sur 3 ans, 26 portaient des niveaux sous zéro, qu'aucun
+  cours ne peut atteindre. Watec, cinq séances, tenait à une séance près d'un graphique vide. Un bouton allumé pouvait ne
+  rien tracer sans un mot (MA200 de six titres).
+- **Pourquoi aucun test ne l'a vu** : la convention était testée sur UNE capture, une hausse. Aucun test ne
+  passait toute la cote, ni une baisse.
+- **Règle** : une convention apprise sur un exemple se teste aussi sur son contraire. Un prix calculé se borne
+  à ce qui peut exister. Un calque vide dit pourquoi.
+- **Garde** : `tests/test_periodes_et_fibonacci.py`.
+
+## Famille 63 — Des chiffres justes que personne ne peut lire (31/12/2026)
+
+La fiche donnait quinze chiffres exacts et aucune réponse. L'explication des calques n'existait qu'au survol de la
+souris, donc jamais sur téléphone ; deux calques partageaient la même couleur trois fois ; « range ▼ » et « +94/-6 »
+n'étaient traduits nulle part.
+- **Règle** : tout sigle affiché s'explique au toucher ; une phrase dit l'essentiel avant les chiffres ; une couleur ne
+  sert qu'à un calque ; ce qui est rare se replie. Vérifier au doigt, à 390 px, pas à la souris.
+- **Garde** : `tests/test_lecture_technique.py`, sur tous les titres.
