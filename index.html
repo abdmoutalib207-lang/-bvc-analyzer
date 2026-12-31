@@ -3520,6 +3520,7 @@ const optionsTV = (LW, w, h) => ({
   timeScale: {
     borderColor: "#1a2540",
     rightOffset: TV_MARGE_DROITE,
+    minBarSpacing: .1,
     fixLeftEdge: true,
     timeVisible: false
   },
@@ -4322,6 +4323,68 @@ const figFormes = (pris, dates, t, focus, tel) => {
   });
   return out;
 };
+const texteFib = (ratio, prix) => `${fmtPrixFR(ratio === 0 || ratio === 1 || prix < 1000 ? prix : Math.round(prix))} · ${String(ratio).replace(".", ",")}`;
+const rangerEtiquettes = (ys, yCours, pas = 18) => {
+  const out = ys.slice(),
+    ordre = ys.map((y, i) => i).filter(i => ys[i] != null);
+  const pose = (liste, sens) => {
+    let der = yCours;
+    liste.forEach(i => {
+      if (der != null) out[i] = sens * Math.max(sens * ys[i], sens * der + pas);
+      der = out[i];
+    });
+  };
+  pose(ordre.filter(i => yCours == null || ys[i] >= yCours).sort((a, b) => ys[a] - ys[b]), 1);
+  if (yCours != null) pose(ordre.filter(i => ys[i] < yCours).sort((a, b) => ys[b] - ys[a]), -1);
+  return out;
+};
+const creerEtiquettesFib = () => {
+  let P = null,
+    vues = [],
+    liste = [],
+    cours = null;
+  const hauteurs = () => {
+    if (!P) return [];
+    const Y = v => {
+      const y = v == null ? null : P.series.priceToCoordinate(v);
+      return y == null || y < 0 ? null : y;
+    };
+    return rangerEtiquettes(liste.map(l => Y(l.prix)), Y(cours));
+  };
+  return {
+    attached: p => {
+      P = p;
+    },
+    detached: () => {
+      P = null;
+    },
+    updateAllViews: () => {},
+    priceAxisViews: () => vues,
+    poser: (l, prixCours) => {
+      liste = l;
+      cours = prixCours;
+      vues = l.map(({
+        texte,
+        fond
+      }, i) => {
+        const y = () => {
+          const h = hauteurs()[i];
+          return h == null ? -1000 : h;
+        };
+        return {
+          coordinate: y,
+          fixedCoordinate: y,
+          text: () => texte,
+          textColor: () => "#06101f",
+          backColor: () => fond,
+          visible: () => true,
+          tickVisible: () => false
+        };
+      });
+      if (P) P.requestUpdate();
+    }
+  };
+};
 const creerDessins = () => {
   let P = null,
     formes = [];
@@ -5053,9 +5116,15 @@ const StockChart = ({
       lineStyle: LW.LineStyle.Dashed
     }, i => ichiData.kijun[i])];
     const dessins = creerDessins();
+    const etiqFib = creerEtiquettesFib();
     if (typeof cs.attachPrimitive === "function") {
       try {
         cs.attachPrimitive(dessins);
+      } catch (e) {}
+    }
+    if (typeof cs.attachPrimitive === "function") {
+      try {
+        cs.attachPrimitive(etiqFib);
       } catch (e) {}
     }
     series.current = {
@@ -5067,7 +5136,8 @@ const StockChart = ({
       candles,
       curPrice,
       LW,
-      dessins
+      dessins,
+      etiqFib
     };
     const legende = i => {
       if (!refTooltip.current) return;
@@ -5123,6 +5193,7 @@ const StockChart = ({
       timeScale: {
         borderColor: "#1a2540",
         rightOffset: TV_MARGE_DROITE,
+        minBarSpacing: .1,
         fixLeftEdge: true,
         timeVisible: false,
         visible: false
@@ -5178,6 +5249,7 @@ const StockChart = ({
     });
     vueEntiere(main, nAxe);
     const retour = () => vueEntiere(main, nAxe);
+    series.current.retour = retour;
     refMain.current.addEventListener("dblclick", retour);
     const ro = new ResizeObserver(([e]) => {
       const w = Math.floor(e.contentRect.width);
@@ -5231,29 +5303,60 @@ const StockChart = ({
       } catch (e) {}
     });
     x.lignes = [];
+    const etiq = [];
     if (showFib) {
       const a = fibAncres || fibAuto;
       if (a) {
-        const trace = (ratios, color, lineStyle) => calcFib(a.p0, a.p1, ratios).forEach(([ratio, val]) => x.lignes.push(cs.createPriceLine({
-          price: val,
-          color,
-          lineWidth: 1,
-          lineStyle,
-          axisLabelVisible: true,
-          title: `Fib ${ratio === 0 ? "0.0" : ratio === 1 ? "1.0" : ratio}`
-        })));
-        trace(FIB_RETRACEMENTS, COUL.fib + "70", LW.LineStyle.Dotted);
-        trace(FIB_EXTENSIONS, COUL.fib + "45", LW.LineStyle.SparseDotted);
+        const trace = (ratios, color, lineStyle, fond) => calcFib(a.p0, a.p1, ratios).forEach(([ratio, val]) => {
+          x.lignes.push(cs.createPriceLine({
+            price: val,
+            color,
+            lineWidth: 1,
+            lineStyle,
+            axisLabelVisible: false
+          }));
+          etiq.push({
+            prix: val,
+            texte: texteFib(ratio, val),
+            fond
+          });
+        });
+        trace(FIB_RETRACEMENTS, COUL.fib + "70", LW.LineStyle.Dotted, COUL.fib);
+        trace(FIB_EXTENSIONS, COUL.fib + "45", LW.LineStyle.SparseDotted, "#4f9c93");
       }
-      if (fibAttente != null) x.lignes.push(cs.createPriceLine({
-        price: fibAttente,
-        color: COUL.fib,
-        lineWidth: 1,
-        lineStyle: LW.LineStyle.Solid,
-        axisLabelVisible: true,
-        title: "Fib 1 — cliquez le point 0"
-      }));
+      if (fibAttente != null) {
+        x.lignes.push(cs.createPriceLine({
+          price: fibAttente,
+          color: COUL.fib,
+          lineWidth: 1,
+          lineStyle: LW.LineStyle.Solid,
+          axisLabelVisible: false
+        }));
+        etiq.push({
+          prix: fibAttente,
+          texte: texteFib(1, fibAttente),
+          fond: COUL.fib
+        });
+      }
     }
+    const cadre = chartMain.current,
+      bas = chartMacd.current,
+      vue = cadre && cadre.timeScale().getVisibleLogicalRange();
+    if (x.etiqFib) x.etiqFib.poser(etiq, candles.length ? candles[candles.length - 1].y[3] : null);
+    let img = requestAnimationFrame(() => {
+      img = requestAnimationFrame(() => {
+        try {
+          if (chartMain.current !== cadre || chartMacd.current !== bas) return;
+          bas.priceScale("right").applyOptions({
+            minimumWidth: cadre.priceScale("right").width()
+          });
+          if (!x.posee) {
+            x.posee = true;
+            x.retour && x.retour();
+          } else if (vue) cadre.timeScale().setVisibleLogicalRange(vue);
+        } catch (e) {}
+      });
+    });
     const srData = showSR && sr || {
       sup: [],
       res: []
@@ -5272,6 +5375,7 @@ const StockChart = ({
       lineStyle: LW.LineStyle.Dashed,
       title: `R ${fmtPrixFR(L.niveau)} · ${L.contacts}×`
     })));
+    return () => cancelAnimationFrame(img);
   }, [sym, period, liveCandles, etat, plein, showBB, showIchi, showSR, showFib, fibAncres, fibAuto, fibAttente, mas, sr]);
   useEffect(() => {
     setFigFocus(null);
