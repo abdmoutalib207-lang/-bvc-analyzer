@@ -90,7 +90,9 @@ def test_bollinger_et_adx_nomment_leurs_chiffres(titres, ecran):  # noqa: F811
         if t.get("bb_upper") is not None:
             assert re.search(r"Bollinger [\d\s,]+ haute [\d\s,]+ basse", x), t["symbol"]
         if t.get("adx_pdi") is not None and t.get("adx") is not None:
-            assert f"+DI {t['adx_pdi']:.0f}"[:5] in x and "−DI" in x, t["symbol"]
+            # À la moitié près : 8,5 s'écrit 9 à l'écran et 8 en Python. Ce test a isolé CTM à tort (31/12/2026).
+            r = re.search(r"\+DI (\d+) · −DI (\d+)", x)
+            assert r and abs(int(r[1]) - t["adx_pdi"]) <= 0.5001 and abs(int(r[2]) - t["adx_mdi"]) <= 0.5001, t["symbol"]
 
 
 # ── Une couleur par calque ───────────────────────────────────────────────────
