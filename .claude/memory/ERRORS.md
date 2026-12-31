@@ -1919,6 +1919,13 @@ Bourse, seulement quand la source de tête est muette. Trois leçons :
 - **Droits** : les mentions légales du site exigent un accord écrit. Le relais
   est provisoire et la demande reste à faire.
 
+**Suite, le soir même : l'alarme sonnait à tort.** Le contrôle du soir demandait la date de séance à la source
+de tête, qui lui refusait la réponse (403) même après son retour ; et la Bourse a servi un bulletin coupé à
+17 h 58, parce qu'elle réécrit ce fichier plusieurs fois dans la soirée. Les cours publiés étaient justes.
+- **Règle** : un contrôle a lui aussi un relais. Un fichier reçu se vérifie jusqu'à sa dernière ligne avant
+  d'être lu ; incomplet, il est « non lu », ni « conforme », ni « faux ».
+- **Garde** : `tests/test_controle_du_soir_sans_fausse_alerte.py`.
+
 ## Famille 62 — Un outil de tracé qui ne regarde pas le mouvement (30/12/2026, lot 5)
 
 - **Ce qui s'est passé** : le Fibonacci prenait toujours le plus haut pour point 0. Sur 3 mois, 53 séries sur 83
