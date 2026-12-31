@@ -1524,6 +1524,10 @@ const SR_TOL = 0.012,
   SR_ATR = 14,
   SR_PROCHE_ATR = 2;
 const srCotee = c => (c.vol || 0) > 0 && !c.live;
+const srSansRecopie = (candles, depuis) => (candles || []).map(c => new Date(c.x).toISOString().slice(0, 10) < depuis && Math.abs((c.vol || 0) - c.y[3]) <= 1 ? {
+  ...c,
+  vol: 0
+} : c);
 const srAtrRel = cot => {
   if (!cot || cot.length < 2) return null;
   const tr = [];
@@ -2173,6 +2177,15 @@ const NON_COTE = React.createElement(Terme, {
 const jjmm = d => {
   const p = String(d || "").slice(0, 10).split("-");
   return p.length === 3 ? `${p[2]}/${p[1]}` : "";
+};
+const ecartCours = (v, p) => {
+  const e = v.ecart_cours_pct != null ? v.ecart_cours_pct : p > 0 && v.niveau > 0 ? (p / v.niveau - 1) * 100 : null;
+  if (e == null) return "—";
+  const m = Math.abs(e).toLocaleString("fr-FR", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1
+  });
+  return m === "0,0" ? "cours au niveau" : `cours ${e > 0 ? "au-dessus +" : "en dessous −"}${m}\u00a0%`;
 };
 const jjmmaaaa = d => {
   const s = String(d || "").slice(0, 10);
@@ -5028,8 +5041,8 @@ const StockChart = ({
   }, [sym, period, liveCandles, etat, plein, axe, suspJours, volDepuis]);
   const sr = useMemo(() => {
     if (!showSR || etat !== "ok" || !liveCandles || liveCandles.length < 5) return null;
-    return calcSR(liveCandles, liveCandles[liveCandles.length - 1].y[3] || 0);
-  }, [showSR, etat, liveCandles]);
+    return calcSR(srSansRecopie(liveCandles, volDepuis), liveCandles[liveCandles.length - 1].y[3] || 0);
+  }, [showSR, etat, liveCandles, volDepuis]);
   useEffect(() => {
     const x = series.current;
     if (!x) return;
@@ -13365,7 +13378,8 @@ const Detail = ({
     if (!nv) return null;
     const f = nv.faits || {},
       cv = nv.conventions || {},
-      bs = f.bornes_seance;
+      bs = f.bornes_seance,
+      susp = (r._meta || {}).suspendu;
     const L = (lbl, val, extra, coul) => React.createElement("div", {
       key: lbl,
       style: {
@@ -13419,7 +13433,7 @@ const Detail = ({
         letterSpacing: .6,
         marginBottom: 5
       }
-    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && L(`Prochaine séance, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), `cours ${v.position} · ${v.distance_pct > 0 ? "+" : ""}${fr(v.distance_pct, 1)} %`)), Object.entries(f.extremes || {}).filter(([k]) => !/^_|_52s$/.test(k)).map(([k, v]) => L(k.replace(/_/g, " "), fr(v.niveau), `${v.distance_pct > 0 ? "+" : ""}${fr(v.distance_pct, 1)} %`))), cv.pivots && React.createElement("div", {
+    }, "\xC9tablis \xB7 ce que le march\xE9 a fait, ou ce que la r\xE8gle interdit"), bs && !susp && L(`${bs.seance === "en cours" ? "Séance en cours" : "Prochaine séance"}, bornes ±${bs.pct != null ? String(bs.pct).replace(".", ",") : "10"} %`, `${fr(bs.plancher)} — ${fr(bs.plafond)}`, bs.groupe ? `groupe ${bs.groupe} (${bs.cycle}), seuil AMMC` : "seuil AMMC"), Object.entries(f.moyennes || {}).filter(([k]) => !k.startsWith("_")).map(([k, v]) => L(k.toUpperCase(), fr(v.niveau), ecartCours(v, r.price))), Object.entries(f.extremes || {}).filter(([k]) => !/^_|_52s$/.test(k)).map(([k, v]) => L(k.replace("plus_", "").replace("_90j", " 90\u00a0j"), fr(v.niveau), ecartCours(v, r.price)))), cv.pivots && !susp && React.createElement("div", {
       style: {
         background: "#0a1220",
         border: "1px dashed #2a3550",
@@ -13440,7 +13454,13 @@ const Detail = ({
         color: "#8892a4",
         marginBottom: 5
       }
-    }, "Largement employ\xE9s, mais ils ne mesurent rien par eux-m\xEAmes."), L("R2 · R1", `${fr(cv.pivots.r2)} · ${fr(cv.pivots.r1)}`), L("Pivot", fr(cv.pivots.pivot), `séance du ${cv.pivots._seance || "—"}`, "#ffd740"), L("S1 · S2", `${fr(cv.pivots.s1)} · ${fr(cv.pivots.s2)}`)), !cv.pivots && React.createElement("div", {
+    }, "Largement employ\xE9s, mais ils ne mesurent rien par eux-m\xEAmes."), L("R2 · R1", `${fr(cv.pivots.r2)} · ${fr(cv.pivots.r1)}`), L("Pivot", fr(cv.pivots.pivot), `séance du ${cv.pivots._seance ? jjmmaaaa(cv.pivots._seance) : "—"}`, "#ffd740"), L("S1 · S2", `${fr(cv.pivots.s1)} · ${fr(cv.pivots.s2)}`)), susp && React.createElement("div", {
+      style: {
+        fontSize: 11,
+        color: "#8892a4",
+        fontStyle: "italic"
+      }
+    }, "Titre suspendu : ni bornes ni pivots, la date et le cours de reprise ne sont pas connus."), !cv.pivots && !susp && React.createElement("div", {
       style: {
         fontSize: 11,
         color: "#8892a4",

@@ -1855,6 +1855,23 @@ aurait échoué à chaque passage, faute de bs4 et de pdfplumber.
   calculé sur tout le marché.
 - **Garde** : `tests/test_volumes_lisibles.py` (OBV recalculé à part, barres dessinées, contre-épreuve).
 
+## Famille 60 — Un nombre juste, lu à l'envers ou au mauvais moment (30/12/2026, lot 4)
+
+- **Ce qui s'est passé** : l'écart allait du cours vers le niveau, le mot disait l'inverse : « cours en
+  dessous · +114,6 % » (SMI). 229 moyennes publiées sur 230, l'autre étant égale au cours. Trois titres suspendus annonçaient les bornes de leur « prochaine
+  séance » ; à 11h59, 53 pivots étaient calculés sur une séance en cours.
+- **Pourquoi aucun test ne l'a vu** : le test figeait le signe (« 3,04 ») sans le confronter au mot.
+- **Règle** : un nombre signé posé à côté d'un mot se teste AVEC ce mot. Un calcul « de la dernière séance »
+  dit laquelle, et elle est terminée. Un titre suspendu n'a pas de séance suivante.
+- **Piège** : un volume égal au cours, avant l'export de 2023, est un jour sans échange (525 séances) ; il
+  faisait de faux contacts dans les supports et résistances de la période TOUT.
+- **Garde** : `tests/test_niveaux.py` (`_fautes`, tous les titres, avec contrôle négatif).
+
+**Piège d'essai (30/12/2026)** : un rejeu du moteur dépend des sources du moment. La première source répondant
+403, aucune chandelle n'a été écrite, et la garde a refusé « 8 titres comparables » : ni le code ni minuit
+n'étaient en cause. Lire les avertissements de source du journal AVANT de chercher un défaut du code. En
+production, le même refus après la clôture bloquerait la publication (à traiter à part).
+
 ## Famille 61 — La source de tête tombe, et son relais n'écrit pas de chandelle (30/12/2026)
 
 **Ce qui s'est passé.** Le serveur de la source de tête a répondu HTTP 403 vers
