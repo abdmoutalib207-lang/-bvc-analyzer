@@ -84,9 +84,12 @@ def test_le_cache_accumule_sans_doublon():
 def test_le_detecteur_voit_ce_que_les_actualites_ont_manque():
     """Le cas du 29/09 : CMGP a déposé, aucune actualité étiquetée ne le dit."""
     titres = [{"symbol": "CMGP", "_meta": {"fond_asof": "2026-06-18"}}]
-    assert par_ticker(titres, []) == {}
-    r = par_ticker(titres, [], {"CMGP": {"date": "2026-09-29", "titre": "t", "url": "u"}})
+    depot = {"CMGP": {"date": "2026-09-29", "titre": "t", "url": "u"}}
+    avant = {"CMGP": "2025-12-31"}                        # dernière clôture relevée ce jour-là
+    assert par_ticker(titres, [], clotures=avant) == {}
+    r = par_ticker(titres, [], depot, clotures=avant)
     assert r["CMGP"]["retard_jours"] == 103
+    assert par_ticker(titres, [], depot) == {}            # semestre relevé le 01/01/2027 : plus rien à signaler
 
 
 def test_des_indicateurs_trimestriels_ne_sont_pas_des_comptes():

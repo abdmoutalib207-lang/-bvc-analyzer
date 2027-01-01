@@ -164,8 +164,8 @@ def test_d_cim_perimetre_constant_sur_le_pro_forma_en_montants():
 
 def test_d_cmgp_ca_constant_resultat_publie_avec_reserve():
     m = douze_mois(JEU["titres"]["CMGP"], "CMGP")
-    assert m["croissance_ca"] == round((1588 / 1461 - 1) * 100, 1) == 8.7     # pro forma en montant
-    assert m["croissance_bpa"] == round((130 / 97 - 1) * 100, 1) == 34.0      # résultat pro forma « n.d »
+    assert m["croissance_ca"] == round((1587.733954 / 1461 - 1) * 100, 1) == 8.7     # pro forma en montant
+    assert m["croissance_bpa"] == round((130.12707 / 96.626621 - 1) * 100, 1) == 34.7   # le communiqué imprime +34,7 %
     assert m["perimetre"]["reserve"].startswith("périmètre élargi — résultat")
     from pipeline.smart_money.fond_score import detail_fond_score
     c = detail_fond_score("CMGP", FOND, per_publie=18.0, croissance_sourcee=True)["composantes"]["croissance"]
