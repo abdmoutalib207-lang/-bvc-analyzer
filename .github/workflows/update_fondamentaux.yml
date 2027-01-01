@@ -97,14 +97,18 @@ jobs:
           git config user.email "noreply@github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
 
+          # Ne publier que ce que ce passage a changé : pipeline/publication.py.
+          python3 pipeline/publication.py relever
           for attempt in 1 2 3; do
             git fetch origin main
             git reset origin/main
+            python3 pipeline/publication.py rapprocher
             git add fondamentaux.json
             if git diff --cached --quiet; then
               echo "Aucun changement dans fondamentaux.json — skip"
               exit 0
             fi
+            python3 pipeline/publication.py conflits
             DATE=$(TZ="Africa/Casablanca" date "+%Y-%m-%d")
             TICKER="${{ github.event.inputs.ticker }}"
             MSG="data: fondamentaux ${TICKER:-all} — ${DATE}"
