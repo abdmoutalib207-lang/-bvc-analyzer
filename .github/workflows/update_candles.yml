@@ -1,19 +1,20 @@
 # ════════════════════════════════════════════════════════════
 # BVC Candles Update — GitHub Actions
 # Régénère pipeline/candles/*.json depuis XLSX + Médias24
-# Quotidiennement à 16h UTC (17h Casablanca, après clôture)
+# À LA MAIN SEULEMENT depuis le 01/01/2027 : Médias24 rendait 0 point, et l'unité
+# de son volume n'est pas établie. Le moteur écrit les chandelles du jour.
 # ════════════════════════════════════════════════════════════
 
 name: BVC Candles Update
 
 on:
-  schedule:
-    # Après clôture BVC (16h UTC = 17h Casablanca)
-    - cron: '0 16 * * 1-5'
-
-  # Déclenchement manuel
   workflow_dispatch:
     inputs:
+      ecrire:
+        description: 'Publier le résultat (sinon : essai à blanc, liste des bougies dans le résumé)'
+        required: false
+        default: false
+        type: boolean
       xlsx_only:
         description: 'Générer uniquement depuis XLSX (sans Médias24)'
         required: false
@@ -56,7 +57,12 @@ jobs:
             python pipeline/generate_candles.py
           fi
 
+      - name: Garde du lancement à la main
+        shell: bash      # `pipefail` : un refus arrête le job malgré le `tee`
+        run: python pipeline/garde_lancement_manuel.py | tee -a $GITHUB_STEP_SUMMARY
+
       - name: Commit candles si modifiées
+        if: ${{ inputs.ecrire }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
