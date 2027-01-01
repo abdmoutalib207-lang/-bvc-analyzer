@@ -83,3 +83,4 @@
 | 31/12/2026 | « Prépare PR dividendes » | fiche : part exceptionnelle dite, rendement de la part ordinaire, versements 2024 à 2026 avec détachement et paiement ; Score BVC et classement inchangés | PR #531 |
 | 01/01/2027 | « Prépare la PR briefing » | les « résultats » d'un emprunt, d'une offre ou d'une introduction en bourse ne comptent plus comme un dépôt de comptes : une seule règle pour le briefing, le moteur, le contrôle Bourse et les actualités | PR #533 |
 | 01/01/2027 | « PR MASI puis bulletins » | « depuis le 1er janvier » du MASI et du MASI 20 : case vide, motif écrit, tant que la base de la source n'est pas notre clôture du 31/12 | PR #535 |
+| 01/01/2027 | « Prépare TGCC et robots » | TGCC était compté deux fois par son ancien code TGC : série archivée, quatre fréquences corrigées avec errata ; Score BVC inchangé | PR #536 |

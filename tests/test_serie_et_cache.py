@@ -707,8 +707,14 @@ def test_hors_series_corrigees_le_cache_livre_ne_differe_que_par_le_rsi():
     # ⚠️ Une série PROLONGÉE — qui a seulement gagné des séances — a le droit
     # de voir ses champs dérivés avancer. Une série RÉÉCRITE, non.
     prolongees = _series_prolongees_dans_cette_livraison()
+    # 01/01/2027 — une entrée peut DISPARAÎTRE si, et seulement si, le code n'est pas
+    # un titre de la cote et n'a plus de série (TGC, ancien code de TGCC).
+    import bvc_config as cfg
+    retires = {k for k in base if not k.startswith("_") and k not in livre
+               and k not in cfg.TICKERS_ALL and k not in cfg.VALEURS_RADIEES
+               and not (RACINE / "pipeline" / "candles" / f"{k}.json").exists()}
     fautifs = {}
-    for t in (k for k in base if not k.startswith("_") and k not in exceptions):
+    for t in (k for k in base if not k.startswith("_") and k not in exceptions | retires):
         d = {k for k in set(base[t]) | set(livre.get(t, {}))
              if base[t].get(k) != livre.get(t, {}).get(k)}
         toleres = _CHAMPS_QUI_AVANCENT if t in prolongees else {"rsi"}

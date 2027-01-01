@@ -196,6 +196,11 @@ _CAUSE_VOLUMES_2023 = (
     "Quelques cas de titres moins échangés entrent dans la mesure. La fréquence hors "
     "tendance est inchangée.")
 
+_CAUSE_TGCC = (
+    "TGCC était compté deux fois : son ancien code TGC gardait un second fichier de "
+    "chandelles (493 séances, du 13/05/2024 au 12/05/2026, mêmes clôtures). Le fichier "
+    "est archivé. Le doublon déplaçait aussi le seuil de liquidité commun à tout le marché.")
+
 # ⚠️ ERRATA — chaque correction d'une fréquence déjà publiée est inscrite ici
 # et publiée avec le fichier : un chiffre affiché qui change sans le dire
 # ruine la confiance dans tous les autres.
@@ -230,6 +235,26 @@ ERRATA = [
      "apres": {"n": 201, "pct_gagnants": 43.8, "alpha_moyen_pct": 2.71},
      "motif_court": "volumes de 2023 en dirhams écartés",
      "cause": _CAUSE_VOLUMES_2023},
+    {"date": "2027-01-01", "frequence": "cassure",
+     "avant": {"n": 139, "pct_gagnants": 54.0, "alpha_moyen_pct": 7.14},
+     "apres": {"n": 136, "pct_gagnants": 52.9, "alpha_moyen_pct": 6.79},
+     "motif_court": "TGCC compté deux fois",
+     "cause": _CAUSE_TGCC},
+    {"date": "2027-01-01", "frequence": "surachat",
+     "avant": {"n": 140, "pct_gagnants": 50.7, "alpha_moyen_pct": 7.4},
+     "apres": {"n": 134, "pct_gagnants": 50.0, "alpha_moyen_pct": 6.25},
+     "motif_court": "TGCC compté deux fois",
+     "cause": _CAUSE_TGCC},
+    {"date": "2027-01-01", "frequence": "pullback_on",
+     "avant": {"n": 201, "pct_gagnants": 43.8, "alpha_moyen_pct": 2.71},
+     "apres": {"n": 193, "pct_gagnants": 44.0, "alpha_moyen_pct": 2.81},
+     "motif_court": "TGCC compté deux fois",
+     "cause": _CAUSE_TGCC},
+    {"date": "2027-01-01", "frequence": "pullback_off",
+     "avant": {"n": 60, "pct_gagnants": 26.7, "alpha_moyen_pct": -3.25},
+     "apres": {"n": 60, "pct_gagnants": 26.7, "alpha_moyen_pct": -3.13},
+     "motif_court": "TGCC compté deux fois",
+     "cause": _CAUSE_TGCC},
 ]
 
 

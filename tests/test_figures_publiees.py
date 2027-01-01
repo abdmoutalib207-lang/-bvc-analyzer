@@ -470,9 +470,8 @@ def test_avant_17h45_le_script_n_ecrit_rien(tmp_path, monkeypatch):
     assert fp.main() == 0 and sortie.exists()
 
 
-def test_ecart_de_1299_a_1286_vient_du_fichier_tgc():
-    """76 titres de TICKERS_ALL avec ≥ 80 séances échangées → 1 286 signaux ;
-    le fichier TGC (alias, hors TICKERS_ALL) en ajoute 13, d'où 1 299 sur 77 fichiers."""
-    # Une valeur radiée par conversion garde sa série, archivée (LBV à partir
-    # du 15/12/2026, CONVERSIONS) : elle n'est pas un fichier « en trop ».
-    assert {p.stem for p in CANDLES.glob("*.json")} - set(cfg.TICKERS_ALL) - set(cfg.VALEURS_RADIEES) == {"TGC"}
+def test_chaque_serie_appartient_a_un_titre_de_la_cote():
+    """L'artefact de calibrage du 03/10/2026 compte 1 299 signaux, dont 13 venaient de
+    TGC, second fichier de TGCC (archivé le 01/01/2027) : plus aucun fichier en trop."""
+    # Une valeur radiée par conversion garde sa série (LBV, CONVERSIONS).
+    assert not {p.stem for p in CANDLES.glob("*.json")} - set(cfg.TICKERS_ALL) - set(cfg.VALEURS_RADIEES)

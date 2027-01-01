@@ -1976,3 +1976,13 @@ clôture de décembre enregistrée (MASI : `masi_history.json` ; MASI 20 :
 
 **Signal** : tout chiffre « depuis une date » dont le point de départ vient de
 la source. Le confronter à ce que nous avons enregistré à cette date.
+
+## Famille 66 — Un titre compté deux fois par son ancien code (01/01/2027)
+
+`TGC.json`, ancien code de TGCC, portait 493 séances aux mêmes clôtures que `TGCC.json`. Les mesures lisent
+tous les fichiers du dossier : TGCC pesait double dans les quatre fréquences publiées (cassure 139 cas au lieu
+de 136, surachat 140 au lieu de 134, repli 201 au lieu de 193). Un test **attendait** ce fichier en trop.
+- **Cause** : `collect_history_bvcscrap.py` nommait le titre d'après l'export (`TGC.xlsx`) sans passer par la cote.
+- **Règle** : un dossier lu en entier ne contient que des titres de la cote. Un test qui inscrit une anomalie
+  comme attendue la protège.
+- **Garde** : `tests/test_serie_unique.py` (aucune série copie d'une autre, l'ancien code ne revient pas).
