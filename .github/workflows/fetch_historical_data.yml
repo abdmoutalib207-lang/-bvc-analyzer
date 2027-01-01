@@ -41,13 +41,15 @@ jobs:
           pip install -c requirements_verrou.txt requests pandas numpy openpyxl BVCscrap rapidfuzz
 
       - name: Collect historical data & compute indicators
+        # Une saisie passe par `env`, jamais dans le texte du script : elle y serait exécutée.
+        env:
+          SAISIE_TICKERS: ${{ github.event.inputs.tickers }}
         run: |
-          TICKERS="${{ github.event.inputs.tickers }}"
-          ARGS=""
-          if [ -n "$TICKERS" ]; then
-            ARGS="--tickers $TICKERS"
+          ARGS=()
+          if [ -n "$SAISIE_TICKERS" ]; then
+            ARGS+=("--tickers=$SAISIE_TICKERS")
           fi
-          python pipeline/collect_history_bvcscrap.py $ARGS
+          python pipeline/collect_history_bvcscrap.py "${ARGS[@]}"
 
       - name: Garde du lancement à la main
         shell: bash      # `pipefail` : un refus arrête le job malgré le `tee`

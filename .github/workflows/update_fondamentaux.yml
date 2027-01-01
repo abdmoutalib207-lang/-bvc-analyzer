@@ -63,12 +63,16 @@ jobs:
 
       - name: Analyser ticker spécifique
         if: github.event.inputs.ticker != ''
+        # Une saisie passe par `env`, jamais dans le texte du script : elle y serait exécutée.
+        env:
+          SAISIE_TICKER: ${{ github.event.inputs.ticker }}
+          SAISIE_PDF: ${{ github.event.inputs.pdf_url }}
         run: |
-          ARGS="--ticker ${{ github.event.inputs.ticker }}"
-          if [ -n "${{ github.event.inputs.pdf_url }}" ]; then
-            ARGS="$ARGS --pdf-url ${{ github.event.inputs.pdf_url }}"
+          ARGS=("--ticker=$SAISIE_TICKER")
+          if [ -n "$SAISIE_PDF" ]; then
+            ARGS+=("--pdf-url=$SAISIE_PDF")
           fi
-          python pipeline/fetch_annual_reports.py $ARGS
+          python pipeline/fetch_annual_reports.py "${ARGS[@]}"
 
       - name: Analyser tous les tickers
         if: github.event.inputs.ticker == ''
@@ -91,6 +95,7 @@ jobs:
 
       - name: Commit fondamentaux.json
         env:
+          TICKER: ${{ github.event.inputs.ticker }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name  "BVC Fundamentals Bot"
@@ -110,7 +115,6 @@ jobs:
             fi
             python3 pipeline/publication.py conflits
             DATE=$(TZ="Africa/Casablanca" date "+%Y-%m-%d")
-            TICKER="${{ github.event.inputs.ticker }}"
             MSG="data: fondamentaux ${TICKER:-all} — ${DATE}"
             git commit -m "$MSG"
             git push origin HEAD:main && echo "✅ fondamentaux.json mis à jour" && exit 0
@@ -121,11 +125,13 @@ jobs:
 
       - name: Résumé
         if: always()
+        env:
+          TICKER: ${{ github.event.inputs.ticker }}
         run: |
           echo "## BVC Fondamentaux — Résumé" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "- **Date** : $(TZ='Africa/Casablanca' date +'%Y-%m-%d %H:%M')" >> $GITHUB_STEP_SUMMARY
-          echo "- **Ticker** : ${{ github.event.inputs.ticker || 'tous' }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Ticker** : ${TICKER:-tous}" >> $GITHUB_STEP_SUMMARY
           if [ -f fondamentaux.json ]; then
             python3 -c "
           import json

@@ -300,8 +300,13 @@ def fetch_bvcscrap_extension(name: str, from_date: pd.Timestamp) -> pd.DataFrame
                 col_map[col] = "high"
             elif any(k in cl for k in ["low", "bas", "min"]):
                 col_map[col] = "low"
-            elif any(k in cl for k in ["date", "index"]):
+            elif "date" in cl:
                 col_map[col] = "date"
+        # L'index ne sert de date que s'il en porte : un numéro de ligne se lisait
+        # « 1970-01-01 » (vu le 01/01/2027 ; la garde du lancement à la main l'arrêtait).
+        if "date" not in col_map.values() and "index" in df.columns \
+                and not pd.api.types.is_numeric_dtype(df["index"]):
+            col_map["index"] = "date"
         # 01/01/2027 : sur cette source, seule une colonne qui annonce des titres
         # compte ; « Volume » seul ne dit pas son unité, « Volume (MAD) » est un montant : 0.
         _vol = next((c for c in df.columns if designe_des_titres(c)), None)
