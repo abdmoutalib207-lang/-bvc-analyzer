@@ -8675,6 +8675,16 @@ const differeDeclare = m => {
   const x = /^delayed\w*?_(\d+)$/.exec(m || "");
   return x ? `différé ${Math.round(+x[1] / 60)} min` : m === "streaming" ? "sans différé déclaré" : null;
 };
+const UNITES_MATIERES = {
+  "COMEX:GC1!": "USD/once",
+  "COMEX:SI1!": "USD/once",
+  "COMEX:HG1!": "USD/livre",
+  "ICEEUR:BRN1!": "USD/baril",
+  "NYMEX:CL1!": "USD/baril",
+  "ICEEUR:ATW1!": "USD/tonne",
+  "NYMEX:NG1!": "USD/million de BTU",
+  "CBOT:ZW1!": "cents USD/boisseau"
+};
 const SourceCotation = ({
   l
 }) => {
@@ -8686,7 +8696,7 @@ const SourceCotation = ({
       fontSize: 11,
       color: "#8892a4"
     }
-  }, h && React.createElement(React.Fragment, null, "obs. ", h.slice(8, 10), "/", h.slice(5, 7), " ", h.slice(11, 16), " UTC"), d && React.createElement(React.Fragment, null, " \xB7 ", d), u && React.createElement(React.Fragment, null, " \xB7 ", React.createElement("a", {
+  }, UNITES_MATIERES[l.ticker] && React.createElement(React.Fragment, null, "contrat \xE0 terme \xB7 "), h && React.createElement(React.Fragment, null, "obs. ", h.slice(8, 10), "/", h.slice(5, 7), " ", h.slice(11, 16), " UTC"), d && React.createElement(React.Fragment, null, " \xB7 ", d), u && React.createElement(React.Fragment, null, " \xB7 ", React.createElement("a", {
     href: u,
     target: "_blank",
     rel: "noopener noreferrer",
@@ -10328,7 +10338,7 @@ const SeanceDetail = ({
     style: {
       color: "#c8d3e8"
     }
-  }, nfr(x.valeur), " ", x.devise, x.variation_pct != null && React.createElement("span", {
+  }, nfr(x.valeur), " ", UNITES_MATIERES[x.ticker] || x.devise, x.variation_pct != null && React.createElement("span", {
     style: {
       color: VARC(x.variation_pct),
       marginLeft: 8
@@ -11159,7 +11169,7 @@ const MarchesMondiaux = () => {
     }
   }, "Les march\xE9s mondiaux n'ont pas encore \xE9t\xE9 relev\xE9s par le moteur.");
   const VC = x => x > 0 ? "#00e5a0" : x < 0 ? "#ff4f5a" : "#8892a4";
-  const unite = l => l.devise === "MAD" ? " MAD" : l.devise === "USD" && l.nom !== "VIX" && l.nom !== "Indice dollar" ? l.nom.startsWith("Charbon") ? " USD/t" : " USD" : "";
+  const unite = l => UNITES_MATIERES[l.ticker] ? ` ${UNITES_MATIERES[l.ticker]}` : l.devise === "MAD" ? " MAD" : l.devise === "USD" && l.nom !== "VIX" && l.nom !== "Indice dollar" ? " USD" : "";
   const heure = iso => iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)} ${iso.slice(11, 16)} UTC` : "—";
   return React.createElement("div", {
     style: {
@@ -11270,6 +11280,7 @@ const TERME_FACTEUR_BVC = {
 const ScoreBVC = ({
   s,
   conf,
+  muet = false,
   sansValeur = false
 }) => {
   if (!s) return null;
@@ -11434,7 +11445,15 @@ const ScoreBVC = ({
     style: {
       color: ZERO
     }
-  }, "\u25A0"), " gris = 0 point.")), s.version && React.createElement("div", {
+  }, "\u25A0"), " gris = 0 point.")), muet && ok && React.createElement("div", {
+    className: "score-sans-lecture",
+    style: {
+      fontSize: 11,
+      color: "#8892a4",
+      marginTop: 8,
+      lineHeight: 1.5
+    }
+  }, "Indicateurs non lisibles sur ce titre : moyennes mobiles, RSI et MACD servent ici au calcul du score, pas \xE0 lire une tendance."), s.version && React.createElement("div", {
     style: {
       marginTop: 8,
       fontSize: 11,
@@ -11459,7 +11478,7 @@ const RisqueMesure = ({
   const motifAn = annuelles.every(m => !m || m.valeur == null) && q.volatilite && q.volatilite.motif;
   const visibles = motifAn ? lignes.slice(4) : lignes;
   const rd = q.rendements;
-  const ecartes = rd ? [rd.exclus_volume_nul ? `${rd.exclus_volume_nul} bougie${rd.exclus_volume_nul > 1 ? "s" : ""} à volume nul` : null, rd.exclus_saut ? `${rd.exclus_saut} saut${rd.exclus_saut > 1 ? "s" : ""} de plus de 10 %` : null].filter(Boolean) : [];
+  const ecartes = rd ? [rd.exclus_volume_nul ? `${rd.exclus_volume_nul} bougie${rd.exclus_volume_nul > 1 ? "s" : ""} à volume nul` : null, rd.exclus_saut ? `${rd.exclus_saut} saut${rd.exclus_saut > 1 ? "s" : ""} de plus de 10 %` : null, rd.sur_plusieurs_seances ? `${rd.sur_plusieurs_seances} rendement${rd.sur_plusieurs_seances > 1 ? "s" : ""} couvrant plusieurs séances (titre non échangé entre-temps)` : null].filter(Boolean) : [];
   return React.createElement("div", {
     className: "carte risque-mesure",
     style: {
@@ -11555,7 +11574,7 @@ const RisqueMesure = ({
       marginTop: 9,
       lineHeight: 1.5
     }
-  }, "Ce que le titre a fait sur l'ann\xE9e \xE9coul\xE9e \u2014 une description, pas une pr\xE9vision, et hors du Score BVC.", ecartes.length > 0 && ` Écartés des rendements : ${ecartes.join(" et ")}.`, q.liquidite && q.liquidite.motif_amihud && React.createElement("span", {
+  }, "Ce que le titre a fait sur l'ann\xE9e \xE9coul\xE9e \u2014 une description, pas une pr\xE9vision, et hors du Score BVC.", ecartes.length > 0 && ` Écartés des rendements : ${ecartes.join(" ; ")}.`, q.liquidite && q.liquidite.motif_amihud && React.createElement("span", {
     title: q.liquidite.motif_amihud
   }, " Montant échangé et ratio d'Amihud non calculés : nos chandelles ne portent que la quantité de titres.")));
 };
@@ -13714,7 +13733,7 @@ const Detail = ({
     sym: sym
   }))))));
 };
-const FACTEURS_BVC = [["moyennes_mobiles", "Moyennes mobiles", 35, "Cours au-dessus de sa MM20 → 15 · de sa MM50 → 10 · de sa MM200 → 10, sinon 0. Une moyenne indisponible (MM200 : 200 séances) ne compte pas."], ["momentum", "Momentum (RSI 14)", 15, "RSI entre 45 et 70 → 15 · entre 30 et 45 → 7,5 · sous 30 ou au-dessus de 70 → 0."], ["macd", "MACD (12, 26, 9)", 10, "MACD au-dessus de son signal et histogramme en hausse → 10 · au-dessus seulement → 5 · sinon 0."], ["activité", "Activité (volume)", 10, "Volume du jour ÷ médiane des 20 séances précédentes : de 0,8 à 3 → 10 · sous 0,8 → 5 · au-delà de 3 → 2."], ["liquidité", "Liquidité", 15, "Montant médian échangé sur 20 séances : ≥ 5 MDH → 15 · ≥ 1 MDH → 7,5 · sinon 0."], ["rentabilité", "Rentabilité (ROE)", 15, "ROE de l'exercice 2025 sur comptes déposés à l'AMMC : ≥ 12 % → 15 · ≥ 5 % → 7,5 · sinon 0."]];
+const FACTEURS_BVC = [["moyennes_mobiles", "Moyennes mobiles", 35, "Cours au-dessus de sa MM20 → 15 · de sa MM50 → 10 · de sa MM200 → 10, sinon 0. Une moyenne indisponible (MM200 : 200 séances) ne compte pas."], ["momentum", "Momentum (RSI 14)", 15, "RSI entre 45 et 70 → 15 · entre 30 et 45 → 7,5 · sous 30 ou au-dessus de 70 → 0."], ["macd", "MACD (12, 26, 9)", 10, "MACD au-dessus de son signal et histogramme en hausse → 10 · au-dessus seulement → 5 · sinon 0."], ["activité", "Activité (volume)", 10, "Volume de la séance notée ÷ médiane des 20 séances précédentes : de 0,8 à 3 → 10 · sous 0,8 → 5 · au-delà de 3 → 2."], ["liquidité", "Liquidité", 15, "Montant médian échangé sur 20 séances : ≥ 5 MDH → 15 · ≥ 1 MDH → 7,5 · sinon 0."], ["rentabilité", "Rentabilité (ROE)", 15, "ROE de l'exercice 2025 sur comptes déposés à l'AMMC : ≥ 12 % → 15 · ≥ 5 % → 7,5 · sinon 0."]];
 let MESURE_BVC = null,
   MESURE_BVC_P = null;
 const mesureValide = j => !!(j && j.schema === "mesure_score_bvc/1" && Array.isArray(j.tranches) && j.tranches.length && Number.isFinite(j.observations) && Number.isFinite(j.base_pct) && j.tranches.every(t => Number.isFinite(t.n) && Number.isFinite(t.part_battu_masi_pct)) && j.periode && j.conclusion && j.conclusion.texte);
@@ -13738,7 +13757,14 @@ const pctFr = x => x.toLocaleString("fr-FR", {
   minimumFractionDigits: 1,
   maximumFractionDigits: 1
 });
-const Weights = () => {
+const finSemaineScore = rows => (rows || []).reduce((m, x) => {
+  const f = ((x.score_bvc || {}).semaine || {}).fin;
+  return f && (!m || f > m) ? f : m;
+}, null);
+const semaineDite = fin => `à la clôture de la dernière semaine terminée${fin ? ` (${jjmmaaaa(fin)})` : ""}, pas à la séance du jour`;
+const Weights = ({
+  fin
+}) => {
   const [M, mesureChargee] = useMesureBVC();
   return React.createElement("div", null, React.createElement("div", {
     className: "carte",
@@ -13766,7 +13792,7 @@ const Weights = () => {
     style: {
       color: "#ffd740"
     }
-  }, "descriptif, pas une pr\xE9vision"), " : il d\xE9crit la situation du titre \xE0 la derni\xE8re s\xE9ance. Valeur = points obtenus \xF7 poids des facteurs disponibles \xD7 100 ; un facteur sans donn\xE9e ne compte pas. Publi\xE9 seulement si les facteurs disponibles couvrent au moins 70 % du poids (sinon ", React.createElement("b", null, "PARTIEL"), ", sans valeur) ; ", React.createElement("b", null, "NON CALCULABLE"), " sur un titre suspendu ou un cours p\xE9rim\xE9.")), React.createElement("div", {
+  }, "descriptif, pas une pr\xE9vision"), " : il d\xE9crit la situation du titre ", semaineDite(fin), ". Valeur = points obtenus \xF7 poids des facteurs disponibles \xD7 100 ; un facteur sans donn\xE9e ne compte pas. Publi\xE9 seulement si les facteurs disponibles couvrent au moins 70 % du poids (sinon ", React.createElement("b", null, "PARTIEL"), ", sans valeur) ; ", React.createElement("b", null, "NON CALCULABLE"), " sur un titre suspendu ou un cours p\xE9rim\xE9.")), React.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
@@ -13938,7 +13964,8 @@ const Weights = () => {
   }, (M.reserves || []).join(" "), " ", M.hors_echantillon && M.hors_echantillon.texte, " Source : ", M.artefact, "."))));
 };
 const Guide = ({
-  setTab
+  setTab,
+  fin
 }) => {
   const [M] = useMesureBVC();
   const ref = useRef(null);
@@ -14011,9 +14038,9 @@ const Guide = ({
     }
   }, React.createElement("b", null, "L'outil ne pr\xE9dit pas. Ce n'est pas un conseil en investissement. Bulletin J+1, pas de temps r\xE9el."), " Apr\xE8s 15h30, les cours sont ceux de la derni\xE8re cl\xF4ture, \xE9crits \xAB Cl\xF4ture du JJ/MM \xBB. Pendant la s\xE9ance, des relev\xE9s interm\xE9diaires (vers 10h et 12h) donnent la derni\xE8re valeur relev\xE9e, \xE9crite \xAB Cours de s\xE9ance \xB7 HHhMM \xB7 diff\xE9r\xE9 \xBB : pas un cours d\xE9finitif : une lecture \xAB \xE0 ce stade \xBB peut encore changer jusqu'\xE0 la cl\xF4ture. Il montre un score descriptif et des fr\xE9quences pass\xE9es."), React.createElement(L, {
     titre: "Score BVC /100"
-  }, "Six facteurs not\xE9s : ", React.createElement(T, null, "moyennes mobiles"), " 35 (cours au-dessus de ses MM20, MM50, MM200) \xB7 ", React.createElement(T, null, "momentum"), " 15 (RSI 14) \xB7 ", React.createElement(T, null, "MACD"), " 10 \xB7 ", React.createElement(T, null, "activit\xE9"), " 10 (volume du jour) \xB7 ", React.createElement(T, null, "liquidit\xE9"), " 15 (montant \xE9chang\xE9) \xB7 ", React.createElement(T, null, "rentabilit\xE9"), " 15 (ROE sur comptes d\xE9pos\xE9s). ", React.createElement(T, {
+  }, "Six facteurs not\xE9s : ", React.createElement(T, null, "moyennes mobiles"), " 35 (cours au-dessus de ses MM20, MM50, MM200) \xB7 ", React.createElement(T, null, "momentum"), " 15 (RSI 14) \xB7 ", React.createElement(T, null, "MACD"), " 10 \xB7 ", React.createElement(T, null, "activit\xE9"), " 10 (volume de la s\xE9ance not\xE9e) \xB7 ", React.createElement(T, null, "liquidit\xE9"), " 15 (montant \xE9chang\xE9) \xB7 ", React.createElement(T, null, "rentabilit\xE9"), " 15 (ROE sur comptes d\xE9pos\xE9s). ", React.createElement(T, {
     c: "#ffd740"
-  }, "Score descriptif, pas une pr\xE9vision"), " : il d\xE9crit la situation du titre \xE0 la derni\xE8re s\xE9ance. Classement : partie enti\xE8re ; fiche : valeur exacte et composition, facteur par facteur. ", React.createElement(T, null, "\u2014"), " : non calcul\xE9 \u2014 cours p\xE9rim\xE9 ou titre suspendu (non calculable), ou facteurs disponibles sous 70 % du poids (partiel). ", React.createElement("a", {
+  }, "Score descriptif, pas une pr\xE9vision"), " : il d\xE9crit la situation du titre ", semaineDite(fin), ". Classement : partie enti\xE8re ; fiche : valeur exacte et composition, facteur par facteur. ", React.createElement(T, null, "\u2014"), " : non calcul\xE9 \u2014 cours p\xE9rim\xE9 ou titre suspendu (non calculable), ou facteurs disponibles sous 70 % du poids (partiel). ", React.createElement("a", {
     onClick: () => setTab && setTab("weights"),
     style: {
       color: "#4db8ff",
@@ -14130,13 +14157,11 @@ const NewsFeed = () => {
   const [scope, setScope] = useState("ALL");
   const [ticker, setTicker] = useState("ALL");
   const [updated, setUpdated] = useState(null);
-  const [total, setTotal] = useState(0);
   useEffect(() => {
     fetch("news.json?t=" + vpub()).then(r => r.ok ? r.json() : null).then(d => {
       if (d?.articles) {
-        setAllNews(d.articles);
+        setAllNews(dedoublonnerArticles(d.articles));
         setUpdated(d.updated || null);
-        setTotal(d.count || d.articles.length);
       }
       setLoading(false);
     }).catch(() => setLoading(false));
@@ -15099,8 +15124,11 @@ function App() {
       lineHeight: 1.7,
       color: "#c8d3e8"
     }
-  }, "Valeur inconnue : aucun titre ne porte le code \xAB ", sel, " \xBB. Cherche-la depuis l'accueil ou le classement.")), tab === "weights" && React.createElement(Weights, null), tab === "guide" && React.createElement(Guide, {
-    setTab: changeTab
+  }, "Valeur inconnue : aucun titre ne porte le code \xAB ", sel, " \xBB. Cherche-la depuis l'accueil ou le classement.")), tab === "weights" && React.createElement(Weights, {
+    fin: finSemaineScore(rows)
+  }), tab === "guide" && React.createElement(Guide, {
+    setTab: changeTab,
+    fin: finSemaineScore(rows)
   }), tab === "briefing" && React.createElement(Briefing, {
     rows: rows,
     masi: masi,

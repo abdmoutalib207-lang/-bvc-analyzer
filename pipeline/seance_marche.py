@@ -100,6 +100,12 @@ MATIERES_TV = (
     ("NYMEX:NG1!", "Gaz naturel (Henry Hub)"),
     ("CBOT:ZW1!", "Blé (Chicago)"),
 )
+# L'unité de chaque contrat à terme (audit du 31/12/2026, M04) : « Cuivre 6,03 USD »
+# ne dit pas que c'est le prix d'une livre. Le briefing lit ce dictionnaire ; le
+# terminal porte les mêmes libellés (UNITES_MATIERES), un test les compare.
+UNITES = {"COMEX:GC1!": "USD/once", "COMEX:SI1!": "USD/once", "COMEX:HG1!": "USD/livre",
+          "ICEEUR:BRN1!": "USD/baril", "NYMEX:CL1!": "USD/baril", "ICEEUR:ATW1!": "USD/tonne",
+          "NYMEX:NG1!": "USD/million de BTU", "CBOT:ZW1!": "cents USD/boisseau"}
 COLONNES_TV = ("description", "close", "change", "currency", "update_time",
                "update_mode")
 

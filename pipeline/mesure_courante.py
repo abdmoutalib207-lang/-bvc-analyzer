@@ -8,7 +8,7 @@ récent. Écrit `datasets/backtests/score_bvc_mesure_courante.json`, que le
 terminal charge au lieu de chiffres écrits à la main (feuille de route, lot 1.7).
 
 Principes
-  * Aucune mesure n'est refaite : chaque chiffre est RECOPIÉ de l'artefact
+  * Aucune mesure n'est refaite (seule la dernière semaine mesurable se déduit du calendrier) : chaque chiffre est RECOPIÉ de l'artefact
     (variante `sans_rentabilite`, la seule sans biais d'anticipation), qui reste
     l'unique source. Le fichier porte le chemin et l'empreinte SHA-256 de
     l'artefact ; `tests/test_mesure_synchronisee.py` les recalcule.
@@ -23,6 +23,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -46,6 +47,27 @@ def _plage(nom: str) -> str:
 
 def _fr(d: str) -> str:
     return "/".join(reversed(d.split("-")))
+
+
+def derniere_semaine_mesurable(cal: dict, horizon: int, dates: int, masi: Path | None = None) -> str:
+    """La dernière fin de semaine qui a `horizon` séances de recul.
+
+    L'artefact ne nomme que la dernière semaine CLOSE (13/11/2026) ; une entrée
+    n'est mesurée que si 20 séances la suivent, et la dernière est donc celle du
+    16/10/2026 (audit du 31/12/2026, STAT-02). Le calendrier est celui de
+    l'indice, borné par l'artefact. Lève si le compte ne retombe pas sur les
+    dates d'entrée de l'artefact : pas de date devinée."""
+    serie = json.loads((masi or RACINE / "pipeline" / "masi_history.json").read_text(encoding="utf-8"))["seances"]
+    jours = sorted(d for d in serie if cal["du"] <= d <= cal["au"])
+    if len(jours) != cal["seances"]:
+        raise ValueError(f"calendrier : {len(jours)} séances lues, {cal['seances']} dans l'artefact")
+    fins: dict = {}
+    for i, d in enumerate(jours):
+        fins[date.fromisoformat(d).isocalendar()[:2]] = i
+    mesurables = [i for i in fins.values() if i + horizon < len(jours)]
+    if len(mesurables) != dates:
+        raise ValueError(f"{len(mesurables)} semaines mesurables, {dates} dates d'entrée dans l'artefact")
+    return jours[max(mesurables)]
 
 
 def construire(chemin: Path, racine: Path = RACINE) -> dict:
@@ -99,7 +121,7 @@ def construire(chemin: Path, racine: Path = RACINE) -> dict:
         "horizon_seances": art["horizon_seances"],
         "frais_aller_retour_pct": round(art["frais_aller_retour"] * 100, 1),
         "periode": {"calendrier_du": cal["du"], "calendrier_au": cal["au"],
-                    "premiere_semaine": fs["premiere"], "derniere_semaine": fs["derniere"],
+                    "premiere_semaine": fs["premiere"], "derniere_semaine": derniere_semaine_mesurable(cal, art["horizon_seances"], r["dates"]),
                     "du_fr": _fr(cal["du"]), "au_fr": _fr(cal["au"])},
         "observations": r["observations_total"],
         "dates_d_entree": r["dates"],
@@ -115,6 +137,7 @@ def construire(chemin: Path, racine: Path = RACINE) -> dict:
                      "effectif suffisant vers l'automne 2027. Tant qu'il n'est pas atteint, aucune conclusion."},
         "reserves": ["Descriptif, pas une prévision.",
                      "Un seul cycle de marché (environ trois ans) ; univers des titres cotés aujourd'hui (biais du survivant).",
+                     "Les titres sont mesurés dividendes compris, le MASI sans : la comparaison avantage un peu les titres.",
                      "Mesure faite sans le facteur rentabilité : le ROE 2025 n'était pas connu en 2023-2024.",
                      "Observations hebdomadaires qui se chevauchent : fourchettes par blocs de 20 séances."],
     }

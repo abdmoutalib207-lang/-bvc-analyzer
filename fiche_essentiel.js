@@ -291,7 +291,7 @@ function FicheEssentiel({ r, price, seance, favori, basculer, graphique }) {
         feH("span", null, feH("strong", null, "Score BVC sur 100"), feH("small", null, vBVC == null ? `${etatBVC(r)}${r.score_bvc && r.score_bvc.motif ? ` : ${r.score_bvc.motif}` : ""}` : "décrit la situation, ne prédit pas"), feH(DateScore, { s: r.score_bvc })),
         feH("span", { className: "fe-fiab" }, feH(Confiance, { r, sz: 13 }), feH("small", null, `données ${m.conf}/5`)),
         feH("u", { "aria-hidden": true }, score ? "⌄" : "›")),
-      score && feH("div", { className: "fe-score-detail" }, feH(ScoreBVC, { s: r.score_bvc, conf: m.conf, sansValeur: true }), feH(DetailConfiance, { r }))));
+      score && feH("div", { className: "fe-score-detail" }, feH(ScoreBVC, { s: r.score_bvc, conf: m.conf, muet: techniqueMuette(r), sansValeur: true }), feH(DetailConfiance, { r }))));
 }
 
 /* « Sources et méthode » : ce que la fiche classique répétait sous chaque carte. */

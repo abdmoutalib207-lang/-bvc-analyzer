@@ -1266,7 +1266,8 @@ def composer(data: dict, series=None, contexte=None) -> dict:
             f"{_fr(b['ytd_pct'])} %.")
     else:
         b["non_mesurable"].append(
-            "la performance annuelle de l'indice — la source ne l'a pas servie")
+            "la performance annuelle de l'indice — "
+            + (str(masi.get("ytd_motif") or "").strip().rstrip(".") or "la source ne l'a pas servie"))
 
     # ⚠️ L'enrichissement de clôture ne doit jamais empêcher le briefing :
     # un fichier illisible ou un champ inattendu le fait sauter, pas le reste.
@@ -1602,11 +1603,12 @@ def texte(b: dict) -> str:
     # cause n'est tiré entre elles et la cote.
     mp = b.get("matieres") or []
     if mp:
+        from pipeline.seance_marche import UNITES
         L.append("")
-        L.append("   Matières premières (TradingView, contrat le plus proche) :")
+        L.append("   Matières premières (TradingView, contrat à terme le plus proche) :")
         for x in mp:
             v = x.get("variation_pct")
-            L.append(f"     {x['nom']} {_fr(x['valeur'], 2)} {x.get('devise') or ''}"
+            L.append(f"     {x['nom']} {_fr(x['valeur'], 2)} {UNITES.get(x.get('ticker')) or x.get('devise') or ''}"
                      + (f" ({_signe(v)} %)" if v is not None else "")
                      + f" — valeur du {x['horodatage_utc'][8:10]}/"
                        f"{x['horodatage_utc'][5:7]} à {x['horodatage_utc'][11:16]} UTC")

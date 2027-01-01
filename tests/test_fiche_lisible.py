@@ -14,7 +14,7 @@ def test_les_replis_sont_au_toucher_et_dans_la_fiche():
     # 06/11/2026 : « Pourquoi cette note ? » (décomposition de la note v5.3)
     # quitte la fiche avec la note v5.3 ; la composition du Score BVC et les
     # mesures bancaires, en données, la remplacent.
-    for x in ("feH(ScoreBVC, { s: r.score_bvc, conf: m.conf, sansValeur: true })", "<IndicateursMetier sym={r.symbol||r.ticker}/>",
+    for x in ("feH(ScoreBVC, { s: r.score_bvc, conf: m.conf, muet: techniqueMuette(r), sansValeur: true })", "<IndicateursMetier sym={r.symbol||r.ticker}/>",
               "feH(DetailConfiance, { r })", "<details className=\"repli\""):
         assert x in SRC + JS, x
     assert "note_fond:t.note_fond" in SRC          # le champ traverse la fusion
