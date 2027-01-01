@@ -210,7 +210,7 @@ def test_legende_du_graphique():
     code = _sans_commentaires(SRC)
     assert 'lab(enSeance?"Dernier":"C")' in code
     assert "const lc=coursDe(r),enSeance=k===n-1&&" in code
-    assert "${lc.texte}</div>" in code
+    assert "${h(lc.texte)}</div>" in code
 
 
 def test_garanties_texte_du_moteur_inchange_precision_dessous():

@@ -87,6 +87,14 @@ def controler(t: dict) -> list[dict]:
         if v is not None and not (lo <= v <= hi):
             dire("hors_bornes", f"{champ} = {v}, hors [{lo}, {hi}]", "erreur")
 
+    # ── 1 bis. Une quantité échangée ne se soustrait pas (01/01/2027) ──────
+    # Un volume de −1 317 passait toute la suite (audit du 31/12/2026, INJ-01).
+    # Zéro reste permis : c'est un titre qui n'a pas été échangé.
+    for champ in ("vol", "echange_dh"):
+        v = _nb(t.get(champ))
+        if v is not None and not v >= 0:
+            dire("volume_negatif", f"{champ} = {v:g}, attendu zéro ou plus", "erreur")
+
     # ── 2. et 3. (retirés le 06/11/2026) ───────────────────────────────────
     # « poids_somme » et « score_irreproductible » vérifiaient que la note v5.3
     # se refaisait à la main depuis `score_fond`, `score_tech` et `poids`. Le

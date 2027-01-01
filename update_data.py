@@ -2459,7 +2459,10 @@ def calc_adx(highs: pd.Series, lows: pd.Series, closes: pd.Series,
         # ⚠️ Le classement n'était PAS faussé : `calc_score_tech` ne reçoit pas
         # l'ADX, il ne sert qu'à l'affichage. Mais toute lecture de force de
         # tendance était invalide.
-        adx = wilder(dx[period:], period) / period
+        # ⚠️ 01/01/2027 (TECH-01) : le premier DX valable est celui d'indice
+        # `period - 1`, où `wilder()` a sa première somme. Partir de `period` le
+        # sautait : sur une série courte, l'écart atteignait 0,4 point (NRJ).
+        adx = wilder(dx[period - 1:], period) / period
         if len(adx) == 0 or adx[-1] == 0:
             return None, None, None
         return (round(float(adx[-1]), 1),

@@ -54,15 +54,19 @@ jobs:
         run: pip install -c requirements_verrou.txt -r pipeline/requirements_pipeline.txt
 
       - name: Run pipeline v9
+        # Une saisie passe par `env`, jamais dans le texte du script : elle y serait exécutée.
+        env:
+          SAISIE_A_BLANC: ${{ github.event.inputs.dry_run }}
+          SAISIE_TICKERS: ${{ github.event.inputs.tickers }}
         run: |
-          ARGS=""
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            ARGS="--dry-run"
+          ARGS=()
+          if [ "$SAISIE_A_BLANC" = "true" ]; then
+            ARGS+=(--dry-run)
           fi
-          if [ -n "${{ github.event.inputs.tickers }}" ]; then
-            ARGS="$ARGS --tickers ${{ github.event.inputs.tickers }}"
+          if [ -n "$SAISIE_TICKERS" ]; then
+            ARGS+=("--tickers=$SAISIE_TICKERS")
           fi
-          python pipeline/collect_financial_data.py $ARGS
+          python pipeline/collect_financial_data.py "${ARGS[@]}"
 
       - name: Commit & push data files
         env:

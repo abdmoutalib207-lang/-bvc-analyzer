@@ -1437,6 +1437,8 @@ const divFiche=d=>d==null||!isFinite(d)?"—":+d===0?"0 %":`${(+d).toFixed(1).re
      deux passages de la même) ; IAM en montrait 2 doublons sur 6. Même titre
      une fois normalisé (casse, accents, ponctuation, espaces) = une entrée, la
      première du flux. */
+/* Un texte à écrire dans du HTML : ses balises deviennent du texte (audit du 31/12/2026, SEC-01). */
+const sansBalise=x=>String(x??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const cleTitreArticle=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
 const dedoublonnerArticles=l=>{const vus=new Set();return (l||[]).filter(a=>{const k=cleTitreArticle(a&&a.title);if(!k)return true;if(vus.has(k))return false;vus.add(k);return true;});};
 /* ⚠️ ROE « SANS OBJET » — 22/10/2026 (audit du 22/10, lot A). La fiche
@@ -2886,15 +2888,16 @@ const StockChart=({r})=>{
        en texte, `time` peut revenir sous une autre forme selon la version de
        la bibliothèque — l'ancienne info-bulle affichait parfois l'objet brut.
        La variation se calcule sur la clôture PRÉCÉDENTE, pas sur l'ouverture. */
+    const h=sansBalise;   // tout texte venu des données passe par là : la légende s'écrit en HTML
     const legende=i=>{
       if(!refTooltip.current)return;
       const t=axe[Math.max(0,Math.min(nAxe-1,i))];
       if(t&&suspDe[t]){
         const x=suspDe[t];
         refTooltip.current.innerHTML=
-          `<div><b style="color:#fff;font-size:13px">${tk(r)}</b> <span style="color:#8892a4">${r.name?"· "+r.name:""} · J · ${dateFR(t)}</span></div>`+
-          `<div><span style="color:#ffd740">Suspendu (AMMC/Bourse)</span> <span style="color:#8892a4">— pas de cotation ce jour${x.motif&&!tel?" · "+x.motif:""}</span></div>`+
-          `<div style="color:#8892a4">${x.source||""}${x.reprise?" · reprise le "+dateFR(x.reprise):""}</div>`;
+          `<div><b style="color:#fff;font-size:13px">${h(tk(r))}</b> <span style="color:#8892a4">${r.name?"· "+h(r.name):""} · J · ${h(dateFR(t))}</span></div>`+
+          `<div><span style="color:#ffd740">Suspendu (AMMC/Bourse)</span> <span style="color:#8892a4">— pas de cotation ce jour${x.motif&&!tel?" · "+h(x.motif):""}</span></div>`+
+          `<div style="color:#8892a4">${h(x.source)}${x.reprise?" · reprise le "+h(dateFR(x.reprise)):""}</div>`;
         return;
       }
       const k=t&&iBougie[t]!=null?iBougie[t]:Math.max(0,Math.min(n-1,i));
@@ -2907,11 +2910,11 @@ const StockChart=({r})=>{
       const val=x=>`<span style="color:${col}">${fmtPrixFR(x)}</span>`;
       const lc=coursDe(r),enSeance=k===n-1&&lc.etat!=="cloture"&&lc.etat!=="inconnu"&&d.time===lc.asof;
       refTooltip.current.innerHTML=
-        `<div><b style="color:#fff;font-size:13px">${tk(r)}</b> <span style="color:#8892a4">${r.name?"· "+r.name:""} · J · ${dateFR(d.time)}${candles[k].live&&getMarketStatus().isOpen&&d.time===maroc().toISOString().slice(0,10)?" · en séance":""}</span></div>`+
+        `<div><b style="color:#fff;font-size:13px">${h(tk(r))}</b> <span style="color:#8892a4">${r.name?"· "+h(r.name):""} · J · ${h(dateFR(d.time))}${candles[k].live&&getMarketStatus().isOpen&&d.time===maroc().toISOString().slice(0,10)?" · en séance":""}</span></div>`+
         `<div>${lab("O")} ${val(d.open)}&nbsp; ${lab("H")} ${val(d.high)}&nbsp; ${lab("B")} ${val(d.low)}&nbsp; ${lab(enSeance?"Dernier":"C")} ${val(d.close)}`+
         (dv!=null?`&nbsp; <span style="color:${cv}">${dv>=0?"+":""}${fmtPrixFR(dv)} (${dp>=0?"+":""}${dp.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})} %)</span>`:"")+`</div>`+
         `<div>${lab("Vol")} ${d.time<volDepuis?`<span style="color:#8892a4">non affiché</span>`:`<span style="color:${col}">${fmtVolFR(v)}</span>`}</div>`+
-        (enSeance?`<div class="legende-cours" style="color:${TONS_ETAT[lc.etat]}">${lc.texte}</div>`:"");
+        (enSeance?`<div class="legende-cours" style="color:${TONS_ETAT[lc.etat]}">${h(lc.texte)}</div>`:"");
     };
     legende(iDerAxe);
     main.subscribeCrosshairMove(prm=>legende(prm&&prm.point&&prm.logical!=null?Math.round(prm.logical):iDerAxe));
