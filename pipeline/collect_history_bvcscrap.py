@@ -10,7 +10,7 @@ except ImportError as _e:
     sys.exit(f"Dépendance manquante : {_e}\nInstalle : pip install -r requirements_pipeline.txt")
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from bvc_config import SPLITS
+from bvc_config import SPLITS, TICKERS_ALL, VALEURS_RADIEES
 from pipeline.seance import clotures_echangees  # noqa: E402
 # ⚠️ Règle unique du volume : un nombre de titres, jamais un montant ni un
 # cours. Elle vit dans un module parce qu'elle était violée à quatre endroits.
@@ -667,6 +667,15 @@ def serie_acceptee(ticker: str, dossier: Path | None = None) -> bool:
     return ((dossier or SERIES_ACCEPTEES) / f"{ticker}.json").exists()
 
 
+def tickers_des_exports(dossier: Path | None = None) -> set:
+    """Titres de la cote ayant un export XLSX. Un export nommé d'un ancien code
+    (TGC.xlsx, pour TGCC) est ignoré : il recréait une seconde série du même
+    titre, comptée deux fois dans les mesures (ERRORS.md, famille 66)."""
+    dossier = dossier or XLSX_DIR
+    noms = {f.stem for f in dossier.glob("*.xlsx")} if dossier.exists() else set()
+    return noms & (set(TICKERS_ALL) | set(VALEURS_RADIEES))
+
+
 def run(tickers_filter: list[str] | None = None) -> dict:
     try:
         import BVCscrap  # noqa: F401
@@ -675,7 +684,7 @@ def run(tickers_filter: list[str] | None = None) -> dict:
         log.warning("BVCscrap non disponible — extension BVCscrap désactivée")
         bvcscrap_ok = False
 
-    xlsx_tickers = {f.stem for f in XLSX_DIR.glob("*.xlsx")} if XLSX_DIR.exists() else set()
+    xlsx_tickers = tickers_des_exports()
     all_tickers = sorted(xlsx_tickers | set(MANUAL_MAP.keys()))
 
     if tickers_filter:

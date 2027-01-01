@@ -109,12 +109,14 @@ def test_frequences_egales_au_calibrage_du_03_10():
     # Erratum du 27/12/2026 : cassure 7,19 → 7,07 % (volumes corrigés au bulletin).
     # Errata du 29/12/2026 : volumes de 2023 en dirhams écartés du seuil de liquidité
     # (avant : 136 / 7,1 / 53, 137 / 5,6 / 50 et 200 / 2,8 / 44).
-    attendu = {"cassure": (139, 7.1, 54), "surachat": (140, 7.4, 51),
-               "pullback_on": (201, 2.7, 44),
+    # Errata du 01/01/2027 : TGCC compté deux fois (avant : 139 / 7,1 / 54,
+    # 140 / 7,4 / 51, 201 / 2,7 / 44 et 60 / −3,2 / 27).
+    attendu = {"cassure": (136, 6.8, 53), "surachat": (134, 6.2, 50),
+               "pullback_on": (193, 2.8, 44),
                # ⚠️ Erratum du 14/10/2026 (pipeline/frequences.py, ERRATA) :
                # 58 cas / −3,8 % / 24 % tant que masi_history.json n'avait pas
                # les séances du 07 au 15/09 ; deux cas n'étaient pas classables.
-               "pullback_off": (60, -3.2, 27)}
+               "pullback_off": (60, -3.1, 27)}
     publie = json.loads(PUBLIE.read_text(encoding="utf-8"))["frequences"]
     for cle, (n, alpha, gag) in attendu.items():
         assert publie[cle]["n"] == n

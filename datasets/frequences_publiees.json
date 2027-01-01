@@ -83,6 +83,70 @@
    },
    "motif_court": "volumes de 2023 en dirhams écartés",
    "cause": "avant l'export de l'opérateur (25/09 ou 04/10/2023), les volumes de 30 titres étaient des montants en dirhams, multipliés une seconde fois par le cours : le seuil de liquidité commun à tout le marché était trop haut (125 947 DH, 113 204 sans eux). Quelques cas de titres moins échangés entrent dans la mesure. La fréquence hors tendance est inchangée."
+  },
+  {
+   "date": "2027-01-01",
+   "frequence": "cassure",
+   "avant": {
+    "n": 139,
+    "pct_gagnants": 54.0,
+    "alpha_moyen_pct": 7.14
+   },
+   "apres": {
+    "n": 136,
+    "pct_gagnants": 52.9,
+    "alpha_moyen_pct": 6.79
+   },
+   "motif_court": "TGCC compté deux fois",
+   "cause": "TGCC était compté deux fois : son ancien code TGC gardait un second fichier de chandelles (493 séances, du 13/05/2024 au 12/05/2026, mêmes clôtures). Le fichier est archivé. Le doublon déplaçait aussi le seuil de liquidité commun à tout le marché."
+  },
+  {
+   "date": "2027-01-01",
+   "frequence": "surachat",
+   "avant": {
+    "n": 140,
+    "pct_gagnants": 50.7,
+    "alpha_moyen_pct": 7.4
+   },
+   "apres": {
+    "n": 134,
+    "pct_gagnants": 50.0,
+    "alpha_moyen_pct": 6.25
+   },
+   "motif_court": "TGCC compté deux fois",
+   "cause": "TGCC était compté deux fois : son ancien code TGC gardait un second fichier de chandelles (493 séances, du 13/05/2024 au 12/05/2026, mêmes clôtures). Le fichier est archivé. Le doublon déplaçait aussi le seuil de liquidité commun à tout le marché."
+  },
+  {
+   "date": "2027-01-01",
+   "frequence": "pullback_on",
+   "avant": {
+    "n": 201,
+    "pct_gagnants": 43.8,
+    "alpha_moyen_pct": 2.71
+   },
+   "apres": {
+    "n": 193,
+    "pct_gagnants": 44.0,
+    "alpha_moyen_pct": 2.81
+   },
+   "motif_court": "TGCC compté deux fois",
+   "cause": "TGCC était compté deux fois : son ancien code TGC gardait un second fichier de chandelles (493 séances, du 13/05/2024 au 12/05/2026, mêmes clôtures). Le fichier est archivé. Le doublon déplaçait aussi le seuil de liquidité commun à tout le marché."
+  },
+  {
+   "date": "2027-01-01",
+   "frequence": "pullback_off",
+   "avant": {
+    "n": 60,
+    "pct_gagnants": 26.7,
+    "alpha_moyen_pct": -3.25
+   },
+   "apres": {
+    "n": 60,
+    "pct_gagnants": 26.7,
+    "alpha_moyen_pct": -3.13
+   },
+   "motif_court": "TGCC compté deux fois",
+   "cause": "TGCC était compté deux fois : son ancien code TGC gardait un second fichier de chandelles (493 séances, du 13/05/2024 au 12/05/2026, mêmes clôtures). Le fichier est archivé. Le doublon déplaçait aussi le seuil de liquidité commun à tout le marché."
   }
  ],
  "frequences": {
@@ -100,16 +164,16 @@
    "univers": "titres liquides (deux tiers supérieurs du montant médian échangé)",
    "mesure": "alpha = rendement total du titre moins rendement du MASI, à 60 séances",
    "frais_inclus": false,
-   "n": 139,
-   "gagnants_k": 75,
-   "pct_gagnants": 54.0,
+   "n": 136,
+   "gagnants_k": 72,
+   "pct_gagnants": 52.9,
    "ic95_gagnants": [
-    45.7,
-    62.0
+    44.6,
+    61.1
    ],
-   "alpha_moyen_pct": 7.14,
-   "alpha_median_pct": 1.16,
-   "rendement_net_frais_moyen_pct": 8.0,
+   "alpha_moyen_pct": 6.79,
+   "alpha_median_pct": 0.77,
+   "rendement_net_frais_moyen_pct": 7.54,
    "source": {
     "fichier": "datasets/calibrage_technique/etape2_regime_2026-10-03.json",
     "commit": "5e66f6151"
@@ -129,16 +193,16 @@
    "univers": "titres liquides (deux tiers supérieurs du montant médian échangé)",
    "mesure": "alpha = rendement total du titre moins rendement du MASI, à 60 séances",
    "frais_inclus": false,
-   "n": 140,
-   "gagnants_k": 71,
-   "pct_gagnants": 50.7,
+   "n": 134,
+   "gagnants_k": 67,
+   "pct_gagnants": 50.0,
    "ic95_gagnants": [
-    42.5,
-    58.9
+    41.7,
+    58.3
    ],
-   "alpha_moyen_pct": 7.4,
-   "alpha_median_pct": 0.5,
-   "rendement_net_frais_moyen_pct": 8.14,
+   "alpha_moyen_pct": 6.25,
+   "alpha_median_pct": 0.21,
+   "rendement_net_frais_moyen_pct": 7.01,
    "source": {
     "fichier": "datasets/calibrage_technique/etape2_regime_2026-10-03.json",
     "commit": "5e66f6151"
@@ -158,16 +222,16 @@
    "univers": "titres liquides (deux tiers supérieurs du montant médian échangé)",
    "mesure": "alpha = rendement total du titre moins rendement du MASI, à 60 séances",
    "frais_inclus": false,
-   "n": 201,
-   "gagnants_k": 88,
-   "pct_gagnants": 43.8,
+   "n": 193,
+   "gagnants_k": 85,
+   "pct_gagnants": 44.0,
    "ic95_gagnants": [
-    37.1,
-    50.7
+    37.2,
+    51.1
    ],
-   "alpha_moyen_pct": 2.71,
+   "alpha_moyen_pct": 2.81,
    "alpha_median_pct": -1.46,
-   "rendement_net_frais_moyen_pct": 4.36,
+   "rendement_net_frais_moyen_pct": 4.58,
    "source": {
     "fichier": "datasets/calibrage_technique/etape2_regime_2026-10-03.json",
     "commit": "5e66f6151"
@@ -194,9 +258,9 @@
     17.1,
     39.0
    ],
-   "alpha_moyen_pct": -3.25,
-   "alpha_median_pct": -5.97,
-   "rendement_net_frais_moyen_pct": -4.51,
+   "alpha_moyen_pct": -3.13,
+   "alpha_median_pct": -6.54,
+   "rendement_net_frais_moyen_pct": -4.6,
    "source": {
     "fichier": "datasets/calibrage_technique/etape2_regime_2026-10-03.json",
     "commit": "5e66f6151"
@@ -207,52 +271,52 @@
   {
    "signal": "cassure90",
    "en_tendance": {
-    "n": 139,
-    "gagnants_k": 75,
-    "pct_gagnants": 54.0
+    "n": 136,
+    "gagnants_k": 72,
+    "pct_gagnants": 52.9
    },
    "hors_tendance": {
     "n": 15,
     "gagnants_k": 10,
     "pct_gagnants": 66.7
    },
-   "ecart_points": -12.7,
-   "z": -0.94,
-   "p": 0.347,
+   "ecart_points": -13.7,
+   "z": -1.01,
+   "p": 0.311,
    "verdict": "effectif trop faible pour conclure (un groupe < 30 cas)"
   },
   {
    "signal": "rsi_sortie_surachat",
    "en_tendance": {
-    "n": 140,
-    "gagnants_k": 71,
-    "pct_gagnants": 50.7
+    "n": 134,
+    "gagnants_k": 67,
+    "pct_gagnants": 50.0
    },
    "hors_tendance": {
-    "n": 19,
-    "gagnants_k": 11,
-    "pct_gagnants": 57.9
+    "n": 20,
+    "gagnants_k": 12,
+    "pct_gagnants": 60.0
    },
-   "ecart_points": -7.2,
-   "z": -0.59,
-   "p": 0.557,
+   "ecart_points": -10.0,
+   "z": -0.83,
+   "p": 0.404,
    "verdict": "effectif trop faible pour conclure (un groupe < 30 cas)"
   },
   {
    "signal": "pullback",
    "en_tendance": {
-    "n": 201,
-    "gagnants_k": 88,
-    "pct_gagnants": 43.8
+    "n": 193,
+    "gagnants_k": 85,
+    "pct_gagnants": 44.0
    },
    "hors_tendance": {
     "n": 60,
     "gagnants_k": 16,
     "pct_gagnants": 26.7
    },
-   "ecart_points": 17.1,
-   "z": 2.38,
-   "p": 0.0175,
+   "ecart_points": 17.4,
+   "z": 2.4,
+   "p": 0.0164,
    "verdict": "distingue les deux situations (p < 0,05, indépendance supposée)"
   }
  ]
