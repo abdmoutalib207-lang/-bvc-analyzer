@@ -102,6 +102,26 @@ def test_semestre_d_un_exercice_a_cheval():
     assert classer("Alpha - Résultats du 1er semestre, perspectives 2026-2027") == (AUTRE, None)
 
 
+def test_un_semestre_a_cheval_releve_en_comptes_sociaux_sort_de_la_file(tmp_path):
+    # Sans cela, Cartier Saada, lue le 31/12/2026, serait redemandée chaque soir.
+    dep = [{"date": "2026-12-31", "url": "u/car", "titre":
+            "AAA - Résultats financiers du 1er semestre de l'exercice à cheval 2026-2027"}]
+    lu = {"chiffre_affaires": {"valeur_mdh": 122.6}, "resultat_net_ensemble": {"valeur_mdh": -88.6},
+          "resultat_net_part_groupe": {"valeur_mdh": None, "raison_null": "sans objet : comptes sociaux uniquement"}}
+
+    def file(donnees):
+        (tmp_path / "AAA.json").write_text(json.dumps(
+            {"ticker": "AAA", "periodes": {"H1-2026": {"donnees": donnees}}}), encoding="utf-8")
+        f = file_attente_etendue(dep, JEU, charger_integres(tmp_path), resoudre=_res)
+        return [e["periode"] for e in f["a_lire"][SEMESTRIELS]]
+
+    assert file(lu) == []
+    # part du groupe seulement « non relevée », ou résultat net absent : le dossier reste à lire
+    assert file({**lu, "resultat_net_part_groupe": {"valeur_mdh": None, "raison_null": "non relevé dans ce lot"}}) \
+        == ["S1-2026/2027"]
+    assert file({**lu, "resultat_net_ensemble": {"valeur_mdh": None}}) == ["S1-2026/2027"]
+
+
 # ── file étendue : intégré ou non, par nature ───────────────────────────
 
 def _dep(ticker, date, titre):

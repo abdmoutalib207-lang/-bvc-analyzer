@@ -29,6 +29,12 @@ def test_stokvis_ne_dit_plus_rien_de_particulier():
     assert len(titres) == 3
 
 
+def test_cartier_saada_dit_que_les_commissaires_n_ont_pas_conclu():
+    titres = [f["titre"] for f in F.a_savoir("CAR", {}, "2026-12-31") if f.get("en_tete")]
+    assert titres[0] == "Comptes au 30/09/2026 : les commissaires aux comptes n'ont pas pu conclure"
+    assert len(titres) == 3 and "88,6 MDH" in titres[1]
+
+
 def test_chaque_fait_est_date_source_et_a_jour():
     for t, faits in C.FAITS_SOCIETE.items():
         for f in faits:

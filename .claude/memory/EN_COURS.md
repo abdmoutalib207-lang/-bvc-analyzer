@@ -34,9 +34,9 @@ d'Abd Moutalib : « Si c'est pas obligé ne le fais pas tout de suite ». Le pas
 - Lettre à la Bourse de Casablanca (accès aux cours) : « lorsque notre moteur sera stable ».
 
 **Ordre convenu ensuite** : Ennakl (états en dinars tunisiens) ; titres dont une pièce plus récente existe (CMT, SAF,
-CAR, ENK, STK, LPH) ; dividendes manquants (Eqdom 2021 à 2024, CMT, Unimer) ; nombre d'actions d'Auto Nejma (1 023 264).
+ENK, STK, LPH) ; dividendes manquants (Eqdom 2021 à 2024, CMT, Unimer) ; nombre d'actions d'Auto Nejma (1 023 264).
 
-**À surveiller** : Cartier Saada, réduction de capital (AGM du 09/01/2027, communiqué d'après assemblée, R11) ; Eqdom,
+**À surveiller** : Cartier Saada, comptes au 30/09/2026 sans conclusion des commissaires (relire tout dépôt rectificatif) et réduction de capital (AGM du 09/01/2027, communiqué d'après assemblée, R11) ; Eqdom,
 AGO du 29/01/2027 ; avis de la Bourse à reprendre à AV-2026-156 ; Bank Al-Maghrib, conseil du 23/03/2027.
 
 **Règles de travail rappelées** : aucune fusion sans son accord, PR par PR ; ni fusion ni passage du moteur entre 15h30 et
