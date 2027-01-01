@@ -74,9 +74,12 @@ jobs:
 
           # Boucle retry : fetch → reset sur origin/main → commit → push
           # Évite git pull --rebase qui échoue si un autre workflow a pushé en parallèle
+          # Ne publier que ce que ce passage a changé : pipeline/publication.py.
+          python3 pipeline/publication.py relever
           for attempt in 1 2 3; do
             git fetch origin main
             git reset origin/main          # mixed reset : préserve les fichiers générés
+            python3 pipeline/publication.py rapprocher
             # ⚠️ NE PAS ajouter data.json ici. Ce fichier appartient à
             # update_bvc, et lui seul. v9 le régénérait depuis l'instantané
             # qu'il avait lu au démarrage de son run : le 19/08, parti à
@@ -100,6 +103,7 @@ jobs:
               echo "Aucun changement vs origin/main — skip commit"
               exit 0
             fi
+            python3 pipeline/publication.py conflits
             HEURE=$(TZ="Africa/Casablanca" date "+%H:%M")
             DATE=$(TZ="Africa/Casablanca" date "+%d/%m/%Y")
             git commit -m "data: BVC pipeline v9 — ${DATE} ${HEURE} (Casablanca)"

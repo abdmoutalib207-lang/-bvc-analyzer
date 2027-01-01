@@ -90,6 +90,11 @@ on:
         required: false
         default: 'false'
         type: boolean
+      relance:
+        description: 'Posé par le robot : ce passage en remplace un autre, il ne relance pas'
+        required: false
+        default: 'false'
+        type: boolean
 
 permissions:
   contents: write
@@ -215,8 +220,8 @@ jobs:
       # désormais déclenché par cron-job.org huit fois par jour : il collecte
       # les actualités lui-même, AVANT le moteur, pour que le briefing lise les
       # plus fraîches. `fetch_news.yml` reste en place — il porte aussi le
-      # relais Telegram — et les deux écrivent le même fichier sans conflit :
-      # chacun repart de `origin/main` avant de commiter.
+      # relais Telegram. Les deux écrivent le même fichier : la collecte la plus
+      # récente gagne (pipeline/publication.py, 01/01/2027).
       #
       # Non bloquant : une actualité manquée ne doit pas empêcher de publier
       # les cours.
@@ -409,9 +414,12 @@ jobs:
           git config user.email "noreply@github.com"
           git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
 
+          # Ne publier que ce que ce passage a changé : pipeline/publication.py.
+          python3 pipeline/publication.py relever
           for attempt in 1 2 3; do
             git fetch origin main
             git reset origin/main
+            python3 pipeline/publication.py rapprocher
             # ⚠️ TOUT CE QUE LE RUN ÉCRIT DOIT ÊTRE COMMITÉ — corrigé le
             # 25/09/2026, et le défaut était silencieux depuis la veille.
             #
@@ -485,6 +493,20 @@ jobs:
               echo "Aucun changement — skip commit"
               exit 0
             fi
+            # Un fichier changé des deux côtés (correction fusionnée pendant le
+            # calcul) : ne rien écraser. Une relance, une seule, repart de la
+            # correction ; si elle bute aussi, l'échec prévient par courriel.
+            CODE=0
+            python3 pipeline/publication.py conflits || CODE=$?
+            if [ "$CODE" -eq 3 ] && [ "${{ github.event.inputs.relance }}" != "true" ]; then
+              GH_TOKEN="$GITHUB_TOKEN" gh api -X POST \
+                "repos/${{ github.repository }}/actions/workflows/update_bvc.yml/dispatches" \
+                -f ref=main -f 'inputs[relance]=true' \
+                -f 'inputs[forcer_ecriture]=${{ github.event.inputs.forcer_ecriture || 'false' }}'
+              echo "::warning::Un nouveau passage est demandé, il repart de la correction."
+              exit 0
+            fi
+            [ "$CODE" -eq 0 ] || exit 1
             # État du service (lots 3.1 et 3.5, 20/11/2026) : écrit ICI, une
             # fois établi qu'un autre fichier part déjà — il n'est jamais seul
             # dans un commit (quota Pages). Un échec n'empêche pas data.json.

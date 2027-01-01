@@ -1986,3 +1986,14 @@ de 136, surachat 140 au lieu de 134, repli 201 au lieu de 193). Un test **attend
 - **Règle** : un dossier lu en entier ne contient que des titres de la cote. Un test qui inscrit une anomalie
   comme attendue la protège.
 - **Garde** : `tests/test_serie_unique.py` (aucune série copie d'une autre, l'ancien code ne revient pas).
+
+## Famille 67 — Un passage republie sa vieille copie par-dessus une correction (01/01/2027)
+
+Un robot part d'une copie de main, calcule 7 à 14 minutes, puis se recale (`git reset origin/main`, qui laisse
+le dossier de travail en l'état) et ajoute des dossiers entiers. Tout fichier corrigé entre-temps sur main, et
+qu'il n'avait pas touché, repartait dans sa version d'avant. Cas réels : 17/08/2026 (19 cours reculés), 19/08 (57).
+- **Cause** : on publiait un dossier, pas ce que le passage avait changé. La correction du 25/08 ne visait que v9.
+- **Règle** : un écrivain relève ce qu'il a changé AVANT de se recaler ; le reste suit main. Même fichier changé
+  des deux côtés : on n'écrase pas, on relance une seule fois.
+- **Garde** : `pipeline/publication.py`, `tests/test_publication.py` (deux écrivains dans un vrai dépôt git ; tout
+  workflow qui se recale sur main doit passer par l'outil).

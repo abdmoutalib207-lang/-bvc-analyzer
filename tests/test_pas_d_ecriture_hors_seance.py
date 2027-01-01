@@ -107,12 +107,16 @@ def _etape(workflow: str, nom: str) -> str:
     raise AssertionError(f"étape « {nom} » introuvable dans {workflow}")
 
 
-def _executer(script: str, cwd: Path, date: str, forcer: str = "") -> subprocess.CompletedProcess:
+def _executer(script: str, cwd: Path, date: str, forcer: str = "",
+              relance: str = "") -> subprocess.CompletedProcess:
     """Exécute une étape de workflow telle qu'écrite, trois lignes neutralisées."""
     lignes = [l for l in script.splitlines() if "git remote set-url origin" not in l]
     s = "\n".join(lignes)
     s = s.replace("${{ github.event.inputs.forcer_ecriture }}", forcer)
+    s = s.replace("${{ github.event.inputs.forcer_ecriture || 'false' }}", forcer or "false")
+    s = s.replace("${{ github.event.inputs.relance }}", relance)
     s = s.replace("${{ github.event.inputs.dry_run }}", "")
+    s = s.replace("${{ github.repository }}", "proprietaire/depot")
     s = s.replace("${{ github.event.inputs.tickers }}", "")
     # La garde du dépôt testé, à la date du scénario (si elle existe : sur la
     # version d'avant le correctif, l'étape ne l'appelle pas).
@@ -121,6 +125,8 @@ def _executer(script: str, cwd: Path, date: str, forcer: str = "") -> subprocess
                   f"python3 {garde} cotation --date {date}")
     s = s.replace("python3 pipeline/garde_hors_seance.py seance",
                   f"python3 {garde} seance --date {date}")
+    s = s.replace("python3 pipeline/publication.py",
+                  f"python3 {RACINE / 'pipeline' / 'publication.py'}")
     # L'état du service écrirait dans le dépôt réel : remplacé par un témoin.
     s = s.replace("python3 pipeline/etat_service.py",
                   "python3 -c \"open('etat_service.json','w').write('{}')\"")
