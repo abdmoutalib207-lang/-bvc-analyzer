@@ -719,12 +719,12 @@ def depots_du_jour(entrees: list, seance: str, resoudre=None) -> dict:
     `depots_ammc.py`, pas une seconde définition : deux définitions
     finiraient par diverger (même raison que pour `material`).
     """
-    from pipeline.depots_ammc import _RESULTATS, emetteur
+    from pipeline.depots_ammc import emetteur, est_depot_de_resultats
     if resoudre is None:
         from pipeline.depots_ammc import resoudre_emetteur as resoudre
     cotes, autres = [], []
     for e in entrees or []:
-        if e.get("date") != seance or not _RESULTATS.search(e.get("titre") or ""):
+        if e.get("date") != seance or not est_depot_de_resultats(e.get("titre")):
             continue
         nom = emetteur(e["titre"])
         t = resoudre(nom)
