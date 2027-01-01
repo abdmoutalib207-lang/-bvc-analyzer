@@ -116,3 +116,8 @@ Aucun chiffre non mesuré, aucune donnée personnelle.
 - AMMC du 30/12 : Marsa Maroc finalise l'achat de la SNTL (100 %) et de la SOSIPO (environ 88,7 %), prix non donné ;
   Label'Vie Groupe, taux révisés de l'emprunt de décembre 2024. Aucun fait à porter aux registres. Le périmètre de
   Marsa Maroc change après le S1 2026 : à dire dans la prochaine lecture de ses comptes.
+
+## 01/01/2027 — férié, rien à lire hors le bulletin du 31/12
+- Bulletin du 31/12 (n° 244) relevé, additions bouclées : marché central 1 214,75 MDH, transferts 0,91 MDH, aucun bloc.
+- `tools/bourse_casablanca.js publications` répond de nouveau. Aucun avis au-delà du n° 2026-155 (156 à 164 et 2027-001 : 404).
+- File des comptes vide. Cartier Saada (31/12) est relevé depuis la PR #532.
