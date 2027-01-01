@@ -81,3 +81,4 @@
 | 31/12/2026 | « Prépare la PR TEND » (« sur TEND, je veux savoir si ça sert à quelque chose ») | le bouton TEND n'apparaît que sur les titres qui ont au moins une droite publiée ; calcul des droites inchangé | PR #529 |
 | 31/12/2026 | « Prépare la PR S/R » | S/R : une seule étiquette par niveau, sur l'axe, écartée de celles de FIB et du cours ; dernières séances toujours visibles ; calcul des niveaux inchangé | PR #530 |
 | 31/12/2026 | « Prépare PR dividendes » | fiche : part exceptionnelle dite, rendement de la part ordinaire, versements 2024 à 2026 avec détachement et paiement ; Score BVC et classement inchangés | PR #531 |
+| 01/01/2027 | « Prépare la PR briefing » | les « résultats » d'un emprunt, d'une offre ou d'une introduction en bourse ne comptent plus comme un dépôt de comptes : une seule règle pour le briefing, le moteur, le contrôle Bourse et les actualités | PR #533 |

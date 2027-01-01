@@ -1951,3 +1951,12 @@ n'étaient traduits nulle part.
 - **Suite, même jour** : la garde a isolé CTM à 11 h. Le test écrivait +DI 8,5 avec `:.0f` (8, arrondi au pair) et
   l'écran avec `toFixed` (9). Un test qui relit un nombre affiché l'accepte **à la moitié près** et se rejoue avec
   toutes les valeurs à ,5 : un test de garde faux prive un titre de son cours.
+
+## Famille 64 — Un mot pris pour un sens (01/01/2027)
+
+« Résultats de l'emprunt obligataire » a été compté comme un dépôt de comptes : le briefing du 31/12 annonçait deux
+dépôts de résultats, il n'y en avait qu'un. Cinq titres AMMC sur 132 étaient dans ce cas, et pour CMT il masquait
+le dernier vrai dépôt, celui du 27/09. Les actualités avaient la même faute dans une seconde règle.
+- **Règle** : un mot-clé se juge avec son complément, et la définition vit à un seul endroit
+  (`depots_ammc.est_depot_de_resultats`). Liste d'exclusions fermée : un libellé inconnu reste retenu.
+- **Garde** : `tests/test_resultats_operation.py`, sur les 323 titres réels figés.

@@ -19,7 +19,11 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # lancé aussi comme script
+from pipeline.depots_ammc import est_resultat_d_operation  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 NEWS = ROOT / "news.json"
@@ -97,6 +101,10 @@ EVENT_WEIGHT = {
 
 
 def _event(text: str, category: str) -> str:
+    # « Résultats de l'emprunt obligataire », « de l'introduction en bourse » : une
+    # opération, pas des comptes (ATW 31/12/2026). Même règle que les dépôts AMMC.
+    if est_resultat_d_operation(text):
+        return "operation_capital"
     for name, rx in EVENTS:
         if rx.search(text):
             return name

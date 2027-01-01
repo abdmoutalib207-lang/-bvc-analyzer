@@ -93,6 +93,37 @@ ALIAS_AMMC = {
 _RESULTATS = re.compile(r"(?i)r[ée]sultats|rapport financier|\bRFS\b|profit warning")
 _AVERTISSEMENT = re.compile(r"(?i)profit warning|avertissement")
 
+# ⚠️ « RÉSULTATS » D'UNE OPÉRATION ≠ COMPTES — 01/01/2027. Le briefing du 31/12
+# annonçait un dépôt de résultats d'Attijariwafa : c'étaient les « résultats de
+# l'emprunt obligataire » (montants souscrits). Cinq des 132 titres retenus
+# étaient dans ce cas (ATW, WTC, LPH, CMT, HAL), et le plus récent masquait le
+# dernier vrai dépôt quand le registre en avait un (CMT). La liste des opérations est FERMÉE : un libellé
+# inconnu reste retenu, car manquer des comptes coûte plus qu'un titre de trop.
+_RESULTATS_OPERATION = re.compile(
+    r"(?i)\br[ée]sultats\s+(?:provisoires\s+|d[ée]finitifs\s+)?(?:de\s+la\s+|de\s+l['’]\s*|des\s+|du\s+|de\s+|d['’]\s*)"
+    r"(?:op[ée]rations?\s+(?:de\s+la\s+|de\s+l['’]\s*|de\s+|d['’]\s*))?"
+    r"(?:emprunts?|[ée]missions?|placements?|souscriptions?|augmentations?\s+(?:de|du)\s+capital"
+    r"|introductions?\s+en\s+bourse|IPO|OP[AVRE]|offres?|rachats?\s+d['’]\s*actions)\b")
+# Le même titre peut annoncer les deux : « … de l'OPA et du 1er semestre ».
+_PERIODE_COMPTABLE = re.compile(r"(?i)\bsemestre|\btrimestre|\bcomptes\b|\bannuels\b|[ée]tats financiers")
+
+
+def est_resultat_d_operation(texte: str | None) -> bool:
+    """« Résultats » d'un emprunt, d'une introduction, d'une offre… et rien d'autre. Pure."""
+    t = texte or ""
+    if not _RESULTATS_OPERATION.search(t):
+        return False
+    reste = _RESULTATS_OPERATION.sub(" ", t)
+    return not (_RESULTATS.search(reste) or _PERIODE_COMPTABLE.search(reste))
+
+
+def est_depot_de_resultats(titre: str | None) -> bool:
+    """Ce titre annonce-t-il des résultats comptables (ou un avertissement) ? Pure.
+
+    LA définition, commune au briefing, au moteur et au contrôle avec la Bourse."""
+    t = titre or ""
+    return bool(_RESULTATS.search(t)) and not est_resultat_d_operation(t)
+
 
 def parser_page(page: str) -> list[dict]:
     """Les entrées d'une page de la liste. Fonction pure."""
@@ -134,7 +165,7 @@ def depots_par_ticker(entrees: list[dict]) -> dict:
     """
     out: dict[str, dict] = {}
     for e in entrees:
-        if not _RESULTATS.search(e.get("titre") or ""):
+        if not est_depot_de_resultats(e.get("titre")):
             continue
         t = resoudre_emetteur(emetteur(e["titre"]))
         if not t:
