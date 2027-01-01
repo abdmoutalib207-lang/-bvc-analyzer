@@ -4003,6 +4003,17 @@ def _masi20_precedent(chemin=None):
     return m if asof and not _jour_sans_seance(asof) else None
 
 
+def _ytd_masi20(etat, seance):
+    """`ytd_pct` du MASI 20, vide avec son motif si la base annuelle de la
+    source n'est pas sa clôture de fin décembre (même contrôle que le MASI)."""
+    from pipeline.marche_history import enregistrer_masi20, ytd_controle
+    if not seance:
+        return {"ytd_pct": None}
+    if ECRITURE_AUTORISEE:
+        enregistrer_masi20(etat.get("cours"), seance)
+    return ytd_controle(etat, seance, "MASI20")
+
+
 def fetch_masi20():
     """Le MASI 20 — les vingt valeurs les plus liquides parmi les quarante plus
     grandes capitalisations flottantes (fiche signalétique de la Bourse). Ou None.
@@ -4031,8 +4042,14 @@ def fetch_masi20():
         ligne = _ligne_indice_cdg("MSI20")
         if not ligne:
             o = _indice_officiel("MSI20")
-            return o and {"value": o["value"], "change_pct": o["chg"],
-                          "ytd_pct": o["ytd_pct"], "asof": o["asof"], "libelle": "MASI 20"}
+            if not o:
+                return None
+            y = o.get("ytd_exact")
+            base = None if y is None else o["value"] / (1 + y / 100)
+            return {"value": o["value"], "change_pct": o["chg"],
+                    **_ytd_masi20({"cours": o["value"], "ytd_pct": o["ytd_pct"],
+                                   "cloture_annee_precedente": base}, o["asof"]),
+                    "asof": o["asof"], "libelle": "MASI 20"}
         from pipeline.marche_history import extraire
         e = extraire(ligne)
         brut = str(ligne.get("DateCotation") or "")
@@ -4052,7 +4069,7 @@ def fetch_masi20():
             "change_pct": e.get("variation_pct"),
             # ⚠️ RECALCULÉ, jamais recopié — le champ de la source décrit la
             # veille. Le détail dans `marche_history._ytd()`.
-            "ytd_pct": e.get("ytd_pct"),
+            **_ytd_masi20(e, asof),
             "asof": asof,
             "libelle": ligne.get("Libelle"),
         }
@@ -5826,6 +5843,9 @@ def run(dry_run=False, push=False, token=""):
                 # RECALCULÉ depuis la clôture et l'ancrage du 31/12 : le champ
                 # tout fait de la source décrit la veille (cf. `_ytd()`).
                 "ytd_pct": e.get("ytd_pct"),
+                # Renseigné quand la base annuelle de la source n'est pas notre
+                # clôture de fin décembre : la case reste vide (01/01/2027).
+                "ytd_motif": e.get("ytd_motif"),
             })(_etat_marche(masi.get("asof"))),
         },
         # ⚠️ LE MASI 20 — ajouté le 25/09/2026, à côté du MASI et non à sa

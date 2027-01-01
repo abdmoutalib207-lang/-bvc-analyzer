@@ -1960,3 +1960,19 @@ le dernier vrai dépôt, celui du 27/09. Les actualités avaient la même faute 
 - **Règle** : un mot-clé se juge avec son complément, et la définition vit à un seul endroit
   (`depots_ammc.est_depot_de_resultats`). Liste d'exclusions fermée : un libellé inconnu reste retenu.
 - **Garde** : `tests/test_resultats_operation.py`, sur les 323 titres réels figés.
+
+## Famille 65 — Une base annuelle crue sur parole (01/01/2027)
+
+**Trouvé avant l'incident**, en relisant le « depuis le 1er janvier » du MASI
+(−13,39 % au 31/12/2026). Le chiffre se calcule sur la base servie par la
+source (`CoursPremiereCotation`), que rien ne confrontait à notre propre
+clôture du 31 décembre. Une source en retard d'un jour aurait fait publier, le
+4 janvier, la baisse de toute l'année 2026 comme celle de 2027.
+
+**Parade** : `marche_history.controler_base()` exige que la base soit la
+clôture de décembre enregistrée (MASI : `masi_history.json` ; MASI 20 :
+`clotures_masi20` de `marche_history.json`). Sinon la case reste vide et
+`ytd_motif` dit pourquoi.
+
+**Signal** : tout chiffre « depuis une date » dont le point de départ vient de
+la source. Le confronter à ce que nous avons enregistré à cette date.

@@ -1347,7 +1347,8 @@ def parties(b: dict, data: dict, contexte: dict, bougies=None) -> dict:
                     "variation_pct": _n(m20.get("change_pct")),
                     "ytd_pct": _n(m20.get("ytd_pct")), "asof": m20.get("asof")}
                    if m20_ok else _absent("MASI 20 non relevé pour cette séance")),
-        "ytd_pct": chiffre(masi.get("ytd_pct"), "la source ne l'a pas servi"),
+        "ytd_pct": chiffre(masi.get("ytd_pct"),
+                           masi.get("ytd_motif") or "la source ne l'a pas servi"),
         "capitalisation_dh": chiffre(jour.get("capitalisation"),
                                      "absente de l'état du marché de la séance"),
         "montant_dh": chiffre(masi.get("volume_mad"), "montant non servi par l'indice"),
