@@ -86,4 +86,3 @@
 | 01/01/2027 | « PR MASI puis bulletins » | « depuis le 1er janvier » du MASI et du MASI 20 : case vide, motif écrit, tant que la base de la source n'est pas notre clôture du 31/12 | PR #535 |
 | 01/01/2027 | « Prépare TGCC et robots » | TGCC était compté deux fois par son ancien code TGC : série archivée, quatre fréquences corrigées avec errata ; Score BVC inchangé | PR #536 |
 | 01/01/2027 | « Oui Continue » (préparer la PR de publication du site) | un passage ne publie que les fichiers qu'il a changés ; un fichier corrigé entre-temps n'est jamais écrasé, une seule relance | PR #538 |
-| 01/01/2027 | « Accomplir les chantiers ouverts » | CMGP : comptes consolidés au 30/06/2026 relevés au dirham (ils remplacent les arrondis du communiqué) ; P/B sur les capitaux propres de juin | PR #541 |
