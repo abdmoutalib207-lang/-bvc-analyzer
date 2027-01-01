@@ -175,6 +175,85 @@ def _ytd(etat: dict):
     return round((cours / base - 1) * 100, 2)
 
 
+# ── La base annuelle, confrontée à NOTRE clôture du 31 décembre ────────────
+# ⚠️ 01/01/2027. `CoursPremiereCotation` est cru sur parole : si la source
+# tarde à le remettre à neuf, la première séance de janvier publierait la
+# baisse de TOUTE l'année passée (MASI : 18 846,35 → 16 321,97, soit environ
+# −13 %) sous « depuis le 1er janvier ». On exige donc qu'il soit la clôture
+# de décembre que nous avons enregistrée nous-mêmes.
+#
+# Écart toléré : 0,01 %, soit au plus 0,01 point sur le chiffre publié.
+# Il absorbe l'arrondi (18 846,35 contre 18 846,3502), rien d'autre.
+TOLERANCE_BASE = 1e-4
+CHEMIN_MASI = RACINE / "pipeline" / "masi_history.json"
+MOTIF_BASE_PERIMEE = ("base annuelle de la source différente de la clôture "
+                      "de fin décembre enregistrée")
+MOTIF_BASE_ABSENTE = "base annuelle non servie par la source"
+MOTIF_BASE_INCONNUE = "clôture de fin décembre non enregistrée, base annuelle invérifiable"
+
+
+def cloture_de_decembre(jour: str, indice: str = "MASI", chemin: Path | None = None):
+    """La dernière clôture de l'année qui PRÉCÈDE `jour`, ou None.
+
+    Une dernière séance antérieure au 20 décembre n'est pas une clôture
+    d'année : la série s'est arrêtée avant, on ne sait pas."""
+    annee = int(str(jour)[:4]) - 1
+    if indice == "MASI":
+        serie = _charger(Path(chemin) if chemin else CHEMIN_MASI)
+    else:
+        try:
+            p = Path(chemin) if chemin else CHEMIN
+            serie = json.loads(p.read_text(encoding="utf-8")).get("clotures_masi20") or {}
+        except (OSError, json.JSONDecodeError, AttributeError):
+            serie = {}
+    jours = [d for d in serie if f"{annee}-12-20" <= d <= f"{annee}-12-31"]
+    return _nombre(serie[max(jours)]) if jours else None
+
+
+def controler_base(base, jour: str, indice: str = "MASI", chemin: Path | None = None):
+    """Le motif pour lequel la performance annuelle ne se publie pas, ou None."""
+    if not base:
+        return MOTIF_BASE_ABSENTE
+    attendue = cloture_de_decembre(jour, indice, chemin)
+    if not attendue:
+        return MOTIF_BASE_INCONNUE
+    if abs(base / attendue - 1) > TOLERANCE_BASE:
+        return MOTIF_BASE_PERIMEE
+    return None
+
+
+def ytd_controle(etat: dict, jour: str, indice: str = "MASI",
+                 chemin: Path | None = None) -> dict:
+    """{ytd_pct} si la base est la bonne, sinon {ytd_pct: None, ytd_motif}."""
+    motif = controler_base(etat.get("cloture_annee_precedente"), jour, indice, chemin)
+    return {"ytd_pct": None, "ytd_motif": motif} if motif else {"ytd_pct": etat.get("ytd_pct")}
+
+
+def enregistrer_masi20(cours, jour: str, chemin: Path | None = None) -> bool:
+    """Garde la dernière clôture du MASI 20 de chaque année — une ligne par an.
+
+    Le MASI a son historique ; le MASI 20 n'en avait aucun, et sa base de
+    janvier n'aurait pu être confrontée à rien."""
+    p = Path(chemin) if chemin else CHEMIN
+    jour, cours = str(jour or "")[:10], _nombre(cours)
+    if not cours or len(jour) < 10:
+        return False
+    try:
+        charge = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return False
+    serie = charge.get("clotures_masi20") or {}
+    if any(d[:4] == jour[:4] and d > jour for d in serie) or serie.get(jour) == cours:
+        return False
+    serie = {d: v for d, v in serie.items() if d[:4] != jour[:4]}
+    serie[jour] = cours
+    charge["clotures_masi20"] = dict(sorted(serie.items()))
+    tmp = p.with_suffix(".tmp")
+    tmp.write_text(json.dumps(charge, ensure_ascii=False, indent=1), encoding="utf-8")
+    tmp.replace(p)
+    return True
+
+
 def largeur(etat: dict) -> dict:
     """Ce que la largeur de marché dit, sous une forme comparable.
 
@@ -228,6 +307,7 @@ def enregistrer(ligne: dict, asof: str, chemin: Path | None = None,
     if not etat.get("cours") or not asof or len(str(asof)) < 10:
         return False
     jour = str(asof)[:10]
+    etat.update(ytd_controle(etat, jour))
 
     if aujourd_hui is None:
         import sys

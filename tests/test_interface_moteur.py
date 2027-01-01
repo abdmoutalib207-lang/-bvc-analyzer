@@ -169,6 +169,11 @@ def test_le_masi_annuel_est_affiche():
 
 def test_le_ytd_est_publie_dans_le_flux(flux):
     m = flux.get("masi") or {}
+    # ⚠️ 01/01/2027 : une absence DÉCLARÉE est admise — la base annuelle de la
+    # source n'est pas encore notre clôture du 31/12. Sans motif, c'est une panne.
+    if m.get("ytd_motif"):
+        assert m.get("ytd_pct") is None
+        return
     assert m.get("ytd_pct") is not None, (
         "l'en-tête afficherait du vide — `_etat_marche()` ne remonte pas le YTD")
 
