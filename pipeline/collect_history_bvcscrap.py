@@ -16,6 +16,7 @@ from pipeline.seance import clotures_echangees  # noqa: E402
 # cours. Elle vit dans un module parce qu'elle était violée à quatre endroits.
 from pipeline.volume_titres import (  # noqa: E402
     choisir_colonne as choisir_colonne_volume,
+    designe_des_titres,
 )
 
 logging.basicConfig(
@@ -301,14 +302,20 @@ def fetch_bvcscrap_extension(name: str, from_date: pd.Timestamp) -> pd.DataFrame
                 col_map[col] = "low"
             elif any(k in cl for k in ["date", "index"]):
                 col_map[col] = "date"
-        _vol = choisir_colonne_volume(df.columns)
+        # 01/01/2027 : sur cette source, seule une colonne qui annonce des titres
+        # compte ; « Volume » seul ne dit pas son unité, « Volume (MAD) » est un montant : 0.
+        _vol = next((c for c in df.columns if designe_des_titres(c)), None)
+        df = df.drop(columns=[c for c in df.columns if c != _vol and c not in col_map
+                              and "vol" in str(c).lower()])
         if _vol is not None:
             col_map[_vol] = "volume"
         df = df.rename(columns=col_map)
         if "date" not in df.columns:
-            df["date"] = pd.date_range(end=datetime.now(), periods=len(df), freq="B")
-        else:
-            df["date"] = pd.to_datetime(df["date"], dayfirst=True, errors="coerce")
+            # 01/01/2027 : des dates étaient fabriquées (jours ouvrés jusqu'à
+            # aujourd'hui, fériés compris). Une séance sans date ne s'écrit pas.
+            log.warning(f"  loadata({name}) : aucune colonne de date, extension ignorée")
+            return pd.DataFrame()
+        df["date"] = pd.to_datetime(df["date"], dayfirst=True, errors="coerce")
         if "close" not in df.columns:
             return pd.DataFrame()
         for c in ["open", "high", "low"]:

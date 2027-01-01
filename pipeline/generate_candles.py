@@ -135,7 +135,9 @@ def _med_history(isin: str, days: int = 400) -> pd.DataFrame:
                 "c": round(c, 2),
                 "h": round(float(rec.get("max")    or c), 2),
                 "l": round(float(rec.get("min")    or c), 2),
-                "v": int(float(rec.get("volume")   or 0)),
+                # 01/01/2027 : rien ne dit si ce « volume » compte des titres ou
+                # des dirhams. Inconnu vaut 0 (pipeline/volume_titres.py).
+                "v": 0,
             })
         except Exception as _err:  # noqa: BLE001
             log.warning(f"_med_history : ignoré, {_err!r}")

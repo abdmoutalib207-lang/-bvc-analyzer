@@ -1,10 +1,15 @@
 name: Fetch BVC Historical Data (BVCscrap)
 
+# À LA MAIN SEULEMENT depuis le 01/01/2027 : chaque soir, ce passage ne changeait
+# que l'horodatage du cache. Le moteur tient le cache et les chandelles.
 on:
-  schedule:
-    - cron: '30 15 * * 1-5'   # Lun-Ven 15h30 UTC = après clôture BVC (15h30 Casablanca)
   workflow_dispatch:
     inputs:
+      ecrire:
+        description: 'Publier le résultat (sinon : essai à blanc, liste des bougies dans le résumé)'
+        required: false
+        default: false
+        type: boolean
       tickers:
         description: 'Tickers separés par virgule (vide = tous)'
         required: false
@@ -44,7 +49,12 @@ jobs:
           fi
           python pipeline/collect_history_bvcscrap.py $ARGS
 
+      - name: Garde du lancement à la main
+        shell: bash      # `pipefail` : un refus arrête le job malgré le `tee`
+        run: python pipeline/garde_lancement_manuel.py | tee -a $GITHUB_STEP_SUMMARY
+
       - name: Commit and push results
+        if: ${{ inputs.ecrire }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
