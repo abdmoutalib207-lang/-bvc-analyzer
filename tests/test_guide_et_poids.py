@@ -126,7 +126,7 @@ def test_guide_dit_ce_que_l_outil_ne_fait_pas():
 def test_guide_atteignable_depuis_l_en_tete():
     assert '{id:"guide",label:"? COMMENT LIRE"}' in SRC
     assert 'onClick={()=>setTab("guide")}' in _entre(SRC, "const Header=(", "\n};\n")
-    assert '{tab==="guide"    &&<Guide setTab={changeTab}/>}' in SRC
+    assert '{tab==="guide"    &&<Guide setTab={changeTab} fin={finSemaineScore(rows)}/>}' in SRC
     assert '{id:"guide",icone:"?"' in SRC     # menu latéral (téléphone)
 
 

@@ -4335,10 +4335,14 @@ const jm=iso=>iso?`${iso.slice(8,10)}/${iso.slice(5,7)}`:"—";
 // 10 min), pas une estimation.
 const lienSource=t=>t&&t.includes(":")?`https://www.tradingview.com/symbols/${t.replace(":","-")}/`:null;
 const differeDeclare=m=>{const x=/^delayed\w*?_(\d+)$/.exec(m||"");return x?`différé ${Math.round(+x[1]/60)} min`:m==="streaming"?"sans différé déclaré":null;};
+/* L'unité de chaque contrat à terme, écrite en clair (audit du 31/12/2026, M04) ; mêmes libellés que UNITES dans
+   pipeline/seance_marche.py, que tests/test_textes_justes_2701.py compare. Un contrat absent d'ici garde sa devise seule. */
+const UNITES_MATIERES={"COMEX:GC1!":"USD/once","COMEX:SI1!":"USD/once","COMEX:HG1!":"USD/livre","ICEEUR:BRN1!":"USD/baril",
+  "NYMEX:CL1!":"USD/baril","ICEEUR:ATW1!":"USD/tonne","NYMEX:NG1!":"USD/million de BTU","CBOT:ZW1!":"cents USD/boisseau"};
 const SourceCotation=({l})=>{
   const u=lienSource(l.ticker), d=differeDeclare(l.mode_source), h=l.horodatage_utc;
   return <span style={{fontSize:11,color:"#8892a4"}}>
-    {h&&<>obs. {h.slice(8,10)}/{h.slice(5,7)} {h.slice(11,16)} UTC</>}{d&&<> · {d}</>}
+    {UNITES_MATIERES[l.ticker]&&<>contrat à terme · </>}{h&&<>obs. {h.slice(8,10)}/{h.slice(5,7)} {h.slice(11,16)} UTC</>}{d&&<> · {d}</>}
     {u&&<> · <a href={u} target="_blank" rel="noopener noreferrer" style={{color:"#4db8ff",textDecoration:"none"}}
       title={`Vérifier ${l.nom||l.ticker} chez la source`}>Source ↗</a></>}
   </span>;
@@ -4856,7 +4860,7 @@ const SeanceDetail=({b,rows,masi,ouvrir})=>{
         {mp.map(x=>(
           <div key={x.ticker} style={{display:"flex",justifyContent:"space-between",gap:10,fontSize:12.5,padding:"4px 0",borderBottom:"1px solid #0a1220",flexWrap:"wrap"}}>
             <span style={{color:"#c8d3e8"}}>{x.nom} <span style={{color:"#8892a4",fontSize:11}}>{x.ticker}</span></span>
-            <span className="tdb-num" style={{color:"#c8d3e8"}}>{nfr(x.valeur)} {x.devise}
+            <span className="tdb-num" style={{color:"#c8d3e8"}}>{nfr(x.valeur)} {UNITES_MATIERES[x.ticker]||x.devise}
               {x.variation_pct!=null&&<span style={{color:VARC(x.variation_pct),marginLeft:8}}>{sgp(x.variation_pct)}</span>}
             </span>
             <span style={{flexBasis:"100%",textAlign:"right"}}><SourceCotation l={x}/></span>
@@ -5224,7 +5228,7 @@ const MarchesMondiaux=()=>{
   if(etat==="chargement")return <Squelette blocs={[4,4,4]} titre="Chargement des marchés mondiaux"/>;
   if(etat==="absent")return <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:20,color:"#8892a4"}}>Les marchés mondiaux n'ont pas encore été relevés par le moteur.</div>;
   const VC=x=>x>0?"#00e5a0":x<0?"#ff4f5a":"#8892a4";
-  const unite=l=>l.devise==="MAD"?" MAD":l.devise==="USD"&&l.nom!=="VIX"&&l.nom!=="Indice dollar"?(l.nom.startsWith("Charbon")?" USD/t":" USD"):"";
+  const unite=l=>UNITES_MATIERES[l.ticker]?` ${UNITES_MATIERES[l.ticker]}`:l.devise==="MAD"?" MAD":l.devise==="USD"&&l.nom!=="VIX"&&l.nom!=="Indice dollar"?" USD":"";
   const heure=iso=>iso?`${iso.slice(8,10)}/${iso.slice(5,7)} ${iso.slice(11,16)} UTC`:"—";
   return(
     <div style={{display:"flex",flexDirection:"column",gap:12}}>
@@ -5265,9 +5269,9 @@ const MarchesMondiaux=()=>{
 const NOMS_FACTEURS_BVC={moyennes_mobiles:"Moyennes mobiles",momentum:"Momentum (RSI)",macd:"MACD",
   "activité":"Activité (volume)","liquidité":"Liquidité","rentabilité":"Rentabilité (ROE)"};
 const ORDRE_FACTEURS_BVC=["moyennes_mobiles","momentum","macd","activité","liquidité","rentabilité"];
-// Le terme du glossaire qui définit chaque facteur (l'activité n'en a pas : « volume du jour » se lit seul).
+// Le terme du glossaire qui définit chaque facteur (l'activité n'en a pas : sa mesure se lit seule).
 const TERME_FACTEUR_BVC={moyennes_mobiles:"mm",momentum:"rsi",macd:"macd","liquidité":"liquidite","rentabilité":"roe"};
-const ScoreBVC=({s,conf,sansValeur=false})=>{
+const ScoreBVC=({s,conf,muet=false,sansValeur=false})=>{
   if(!s) return null;
   const ok=s.etat==="CALCULABLE";
   // Règle d'affichage (CLAUDE.md) : confiance ≤ 1 → la valeur passe en gris.
@@ -5307,6 +5311,7 @@ const ScoreBVC=({s,conf,sansValeur=false})=>{
           </div>);})}
         <div style={{fontSize:11,color:"#8892a4",marginTop:8,lineHeight:1.5}}>Couleurs : proportion de points obtenus dans chaque facteur, sans prévision de rendement. <span aria-hidden="true" style={{color:PLEIN}}>■</span> <span style={{color:PLEIN}}>bleu soutenu</span> = plein · <span aria-hidden="true" style={{color:PARTIEL}}>■</span> <span style={{color:PARTIEL}}>bleu pâle</span> = partiel · <span aria-hidden="true" style={{color:ZERO}}>■</span> gris = 0 point.</div>
       </>}
+      {muet&&ok&&<div className="score-sans-lecture" style={{fontSize:11,color:"#8892a4",marginTop:8,lineHeight:1.5}}>Indicateurs non lisibles sur ce titre : moyennes mobiles, RSI et MACD servent ici au calcul du score, pas à lire une tendance.</div>}
       {s.version&&<div style={{marginTop:8,fontSize:11,color:"#8892a4"}}>formule {s.version}</div>}
     </div>);
 };
@@ -5332,7 +5337,8 @@ const RisqueMesure=({q})=>{
   const visibles=motifAn?lignes.slice(4):lignes;
   const rd=q.rendements;
   const ecartes=rd?[rd.exclus_volume_nul?`${rd.exclus_volume_nul} bougie${rd.exclus_volume_nul>1?"s":""} à volume nul`:null,
-    rd.exclus_saut?`${rd.exclus_saut} saut${rd.exclus_saut>1?"s":""} de plus de 10 %`:null].filter(Boolean):[];
+    rd.exclus_saut?`${rd.exclus_saut} saut${rd.exclus_saut>1?"s":""} de plus de 10 %`:null,
+    rd.sur_plusieurs_seances?`${rd.sur_plusieurs_seances} rendement${rd.sur_plusieurs_seances>1?"s":""} couvrant plusieurs séances (titre non échangé entre-temps)`:null].filter(Boolean):[];
   return(
     <div className="carte risque-mesure" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,marginBottom:10}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",marginBottom:10,gap:8,flexWrap:"wrap"}}>
@@ -5356,7 +5362,7 @@ const RisqueMesure=({q})=>{
         </div></>}
       <div style={{fontSize:11,color:"#8892a4",marginTop:9,lineHeight:1.5}}>
         Ce que le titre a fait sur l'année écoulée — une description, pas une prévision, et hors du Score BVC.
-        {ecartes.length>0&&` Écartés des rendements : ${ecartes.join(" et ")}.`}
+        {ecartes.length>0&&` Écartés des rendements : ${ecartes.join(" ; ")}.`}
         {q.liquidite&&q.liquidite.motif_amihud&&<span title={q.liquidite.motif_amihud}>{" Montant échangé et ratio d'Amihud non calculés : nos chandelles ne portent que la quantité de titres."}</span>}
       </div>
     </div>);
@@ -6089,7 +6095,7 @@ const FACTEURS_BVC=[
   ["moyennes_mobiles","Moyennes mobiles",35,"Cours au-dessus de sa MM20 → 15 · de sa MM50 → 10 · de sa MM200 → 10, sinon 0. Une moyenne indisponible (MM200 : 200 séances) ne compte pas."],
   ["momentum","Momentum (RSI 14)",15,"RSI entre 45 et 70 → 15 · entre 30 et 45 → 7,5 · sous 30 ou au-dessus de 70 → 0."],
   ["macd","MACD (12, 26, 9)",10,"MACD au-dessus de son signal et histogramme en hausse → 10 · au-dessus seulement → 5 · sinon 0."],
-  ["activité","Activité (volume)",10,"Volume du jour ÷ médiane des 20 séances précédentes : de 0,8 à 3 → 10 · sous 0,8 → 5 · au-delà de 3 → 2."],
+  ["activité","Activité (volume)",10,"Volume de la séance notée ÷ médiane des 20 séances précédentes : de 0,8 à 3 → 10 · sous 0,8 → 5 · au-delà de 3 → 2."],
   ["liquidité","Liquidité",15,"Montant médian échangé sur 20 séances : ≥ 5 MDH → 15 · ≥ 1 MDH → 7,5 · sinon 0."],
   ["rentabilité","Rentabilité (ROE)",15,"ROE de l'exercice 2025 sur comptes déposés à l'AMMC : ≥ 12 % → 15 · ≥ 5 % → 7,5 · sinon 0."],
 ];
@@ -6107,13 +6113,16 @@ const useMesureBVC=()=>{
 };
 const dateFr=d=>d&&d.length>=10?d.slice(8,10)+"/"+d.slice(5,7)+"/"+d.slice(0,4):"";
 const pctFr=x=>x.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1});
-const Weights=()=>{
+/* La semaine que décrit le score affiché : sa fin, lue dans les données (audit du 31/12/2026, SCORE-01). */
+const finSemaineScore=rows=>(rows||[]).reduce((m,x)=>{const f=((x.score_bvc||{}).semaine||{}).fin;return f&&(!m||f>m)?f:m;},null);
+const semaineDite=fin=>`à la clôture de la dernière semaine terminée${fin?` (${jjmmaaaa(fin)})`:""}, pas à la séance du jour`;
+const Weights=({fin})=>{
   const [M,mesureChargee]=useMesureBVC();
   return(
     <div>
       <div className="carte" style={{background:"#0d1829",border:"1px solid #1a2540",borderRadius:8,padding:12,marginBottom:12}}>
         <div style={{fontSize:13,color:"#c8d3e8",fontWeight:600,marginBottom:4}}>SCORE BVC — SIX FACTEURS, 100 POINTS</div>
-        <div style={{fontSize:12,color:"#8892a4",lineHeight:1.6}}>Score <b style={{color:"#ffd740"}}>descriptif, pas une prévision</b> : il décrit la situation du titre à la dernière séance. Valeur = points obtenus ÷ poids des facteurs disponibles × 100 ; un facteur sans donnée ne compte pas. Publié seulement si les facteurs disponibles couvrent au moins 70 % du poids (sinon <b>PARTIEL</b>, sans valeur) ; <b>NON CALCULABLE</b> sur un titre suspendu ou un cours périmé.</div>
+        <div style={{fontSize:12,color:"#8892a4",lineHeight:1.6}}>Score <b style={{color:"#ffd740"}}>descriptif, pas une prévision</b> : il décrit la situation du titre {semaineDite(fin)}. Valeur = points obtenus ÷ poids des facteurs disponibles × 100 ; un facteur sans donnée ne compte pas. Publié seulement si les facteurs disponibles couvrent au moins 70 % du poids (sinon <b>PARTIEL</b>, sans valeur) ; <b>NON CALCULABLE</b> sur un titre suspendu ou un cours périmé.</div>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:12,marginBottom:12}}>
         {FACTEURS_BVC.map(([k,nom,w,regle])=>(
@@ -6158,7 +6167,7 @@ const Weights=()=>{
    06/11/2026, à la place des seuils de `compute_v53`), critères de confiance
    dans `_meta_ticker`, fréquences dans `SignauxTechniques`. Les fréquences du
    Score BVC sont lues dans score_bvc_mesure_courante.json (aucun chiffre en dur). */
-const Guide=({setTab})=>{
+const Guide=({setTab,fin})=>{
   const [M]=useMesureBVC();
   // Sur téléphone l'en-tête n'est pas collant et occupe ~600 px : sans ce
   // défilement, le guide s'ouvrirait sous la ligne de flottaison.
@@ -6176,7 +6185,7 @@ const Guide=({setTab})=>{
       <div style={{fontSize:12,color:"#ffd740",lineHeight:1.45,background:"rgba(255,215,64,.07)",border:"1px solid rgba(255,215,64,.3)",borderRadius:6,padding:"6px 9px",marginBottom:3}}>
         <b>L'outil ne prédit pas. Ce n'est pas un conseil en investissement. Bulletin J+1, pas de temps réel.</b> Après 15h30, les cours sont ceux de la dernière clôture, écrits « Clôture du JJ/MM ». Pendant la séance, des relevés intermédiaires (vers 10h et 12h) donnent la dernière valeur relevée, écrite « Cours de séance · HHhMM · différé » : pas un cours définitif : une lecture « à ce stade » peut encore changer jusqu'à la clôture. Il montre un score descriptif et des fréquences passées.
       </div>
-      <L titre="Score BVC /100">Six facteurs notés : <T>moyennes mobiles</T> 35 (cours au-dessus de ses MM20, MM50, MM200) · <T>momentum</T> 15 (RSI 14) · <T>MACD</T> 10 · <T>activité</T> 10 (volume du jour) · <T>liquidité</T> 15 (montant échangé) · <T>rentabilité</T> 15 (ROE sur comptes déposés). <T c="#ffd740">Score descriptif, pas une prévision</T> : il décrit la situation du titre à la dernière séance. Classement : partie entière ; fiche : valeur exacte et composition, facteur par facteur. <T>—</T> : non calculé — cours périmé ou titre suspendu (non calculable), ou facteurs disponibles sous 70 % du poids (partiel). <a onClick={()=>setTab&&setTab("weights")} style={{color:"#4db8ff",cursor:"pointer",textDecoration:"underline"}}>Détail des facteurs</a></L>
+      <L titre="Score BVC /100">Six facteurs notés : <T>moyennes mobiles</T> 35 (cours au-dessus de ses MM20, MM50, MM200) · <T>momentum</T> 15 (RSI 14) · <T>MACD</T> 10 · <T>activité</T> 10 (volume de la séance notée) · <T>liquidité</T> 15 (montant échangé) · <T>rentabilité</T> 15 (ROE sur comptes déposés). <T c="#ffd740">Score descriptif, pas une prévision</T> : il décrit la situation du titre {semaineDite(fin)}. Classement : partie entière ; fiche : valeur exacte et composition, facteur par facteur. <T>—</T> : non calculé — cours périmé ou titre suspendu (non calculable), ou facteurs disponibles sous 70 % du poids (partiel). <a onClick={()=>setTab&&setTab("weights")} style={{color:"#4db8ff",cursor:"pointer",textDecoration:"underline"}}>Détail des facteurs</a></L>
       <L titre="Couleur du score">Le Score BVC est coloré selon sa tranche, sur une échelle neutre qui va du gris au bleu de plus en plus soutenu, sans mot d'action : <T c={couleurPlage("t75")}>● 75 et plus</T> · <T c={couleurPlage("t60")}>● 60 à 74</T> · <T c={couleurPlage("t40")}>● 40 à 59</T> · <T c={couleurPlage("t0")}>● sous 40</T> · <T c={couleurPlage("nc")}>◌ non calculé</T>. La couleur situe le score dans sa tranche ; elle ne dit pas quoi faire. Le vert et le rouge sont réservés aux hausses et aux baisses de cours. <T c="#8892a4">Données insuffisantes</T> : confiance 0 ou 1, score gris. <T c="#ff6b6b">SUSPENDU</T> : le titre ne cote pas.</L>
       <L titre="Ce que le score a mesuré">{!M?"Mesure indisponible : le fichier de mesure n'a pas pu être lu.":<>Sur {M.observations.toLocaleString("fr-FR")} observations (semaines closes du {dateFr(M.periode.premiere_semaine)} au {dateFr(M.periode.derniere_semaine)}), part des cas qui ont fait mieux que le MASI {M.horizon_seances} séances plus tard, frais de {String(M.frais_aller_retour_pct).replace(".",",")} % compris : {M.tranches.map(t=>`${pctFr(t.part_battu_masi_pct)} % ${t.plage}`).join(" · ")} — pour {pctFr(M.base_pct)} % en moyenne. {M.conclusion.texte} Mesure faite sans le facteur rentabilité (ROE 2025 inconnu en 2023-2024).</>}</L>
       {/* GLOSSAIRE — 20/11/2026 (lot 1.6) : toutes les définitions, lues dans
@@ -6215,12 +6224,11 @@ const NewsFeed=()=>{
   const [scope,setScope]=useState("ALL");   // ALL | MAROC | INTERNATIONAL
   const [ticker,setTicker]=useState("ALL");
   const [updated,setUpdated]=useState(null);
-  const [total,setTotal]=useState(0);
 
   useEffect(()=>{
     fetch("news.json?t="+vpub())
       .then(r=>r.ok?r.json():null)
-      .then(d=>{if(d?.articles){setAllNews(d.articles);setUpdated(d.updated||null);setTotal(d.count||d.articles.length);}setLoading(false);})
+      .then(d=>{if(d?.articles){setAllNews(dedoublonnerArticles(d.articles));setUpdated(d.updated||null);}setLoading(false);})
       .catch(()=>setLoading(false));
   },[]);
 
@@ -6786,8 +6794,8 @@ function App(){
         {tab==="watchlist"&&<><ChangementsFavoris rows={rows} fav={fav} ouvrir={sym=>{choisirTitre(sym);changeTab("detail");}}/><Ranking rows={rows.filter(r=>fav.includes(r.symbol||r.ticker))} sort={sort} setSort={setSort} setSel={sym=>{choisirTitre(sym);changeTab("detail");}} setTab={changeTab} fav={fav} toggleFav={toggleFav} isWatchlist={true}/></>}
         {tab==="detail"   &&(rows.some(x=>x.symbol===sel)?<Detail rows={rows} sel={sel} setSel={choisirTitre} fav={fav} toggleFav={toggleFav}/>
           :<div className="carte" role="status" data-inconnue style={{padding:20,fontSize:14,lineHeight:1.7,color:"#c8d3e8"}}>Valeur inconnue : aucun titre ne porte le code « {sel} ». Cherche-la depuis l'accueil ou le classement.</div>)}
-        {tab==="weights"  &&<Weights/>}
-        {tab==="guide"    &&<Guide setTab={changeTab}/>}
+        {tab==="weights"  &&<Weights fin={finSemaineScore(rows)}/>}
+        {tab==="guide"    &&<Guide setTab={changeTab} fin={finSemaineScore(rows)}/>}
         {tab==="briefing" &&<Briefing rows={rows} masi={masi} ouvrir={sym=>{choisirTitre(sym);changeTab("detail");}}/>}
         {tab==="monde" &&<MarchesMondiaux/>}
         {tab==="news"     &&<NewsFeed/>}
