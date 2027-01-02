@@ -87,3 +87,6 @@
 | 01/01/2027 | « Prépare TGCC et robots » | TGCC était compté deux fois par son ancien code TGC : série archivée, quatre fréquences corrigées avec errata ; Score BVC inchangé | PR #536 |
 | 01/01/2027 | « Oui Continue » (préparer la PR de publication du site) | un passage ne publie que les fichiers qu'il a changés ; un fichier corrigé entre-temps n'est jamais écrasé, une seule relance | PR #538 |
 | 01/01/2027 | « Accomplir les chantiers ouverts » | textes de l'écran : le score dit sa semaine close, chaque matière première son unité, la mesure sa vraie date de fin (16/10/2026), le risque tous les rendements écartés ; actualités sans doublon | PR #539 |
+| 01/01/2027 | « Accomplir les chantiers ouverts » | contrôles du moteur : volume négatif refusé, texte venu d'un nom jamais exécuté dans la légende du graphique, saisie manuelle des workflows isolée, ADX aligné sur sa définition (seul NRJ change) | PR #540 |
+| 01/01/2027 | « Accomplir les chantiers ouverts » | comptes de CMGP au 30/06/2026 relevés sur le dépôt AMMC complet ; réserve sur les sociétés intégrées corrigée après contre-lecture | PR #541 |
+| 02/01/2027 | « Prépare les 7 titres » | 11 dividendes relevés sur pièce (CMT, Eqdom, Unimer) ; sans pièce officielle, la case reste vide avec son motif | PR #542 |
