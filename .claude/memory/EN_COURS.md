@@ -33,8 +33,12 @@ d'Abd Moutalib : « Si c'est pas obligé ne le fais pas tout de suite ». Le pas
 - Volumes écartés de 2023 dans la mesure du Score BVC : 9 641 → 9 377 observations, base 32,56 → 32,61 % (R8).
 - Lettre à la Bourse de Casablanca (accès aux cours) : « lorsque notre moteur sera stable ».
 
-**Ordre convenu ensuite** : Ennakl (états en dinars tunisiens) ; titres dont une pièce plus récente existe (CMT, SAF,
-ENK, STK, LPH) ; dividendes manquants (Eqdom 2021 à 2024, CMT, Unimer) ; nombre d'actions d'Auto Nejma (1 023 264).
+**Sept titres (CMT, Sanlam, Stokvis, Laprophan, Eqdom, Unimer, Auto Nejma), revus le 02/01/2027** : PR #542, en attente
+d'accord. Aucun compte plus récent que le 30/06/2026 déposé pour CMT, Sanlam, Stokvis et Laprophan ; les 11 dividendes
+manquants sont relevés sur pièce ; nombre d'actions d'Auto Nejma déjà à 1 023 264 partout. PER et P/B de Sanlam, PER et
+P/B de Stokvis, P/B de Laprophan et PER annuel d'Unimer restent vides, motif écrit à l'écran.
+
+**Reste ensuite** : Ennakl (états en dinars tunisiens), après le lundi 04/01.
 
 **À surveiller** : Cartier Saada, comptes au 30/09/2026 sans conclusion des commissaires (relire tout dépôt rectificatif) et réduction de capital (AGM du 09/01/2027, communiqué d'après assemblée, R11) ; Eqdom,
 AGO du 29/01/2027 ; avis de la Bourse à reprendre à AV-2026-156 ; Bank Al-Maghrib, conseil du 23/03/2027.
